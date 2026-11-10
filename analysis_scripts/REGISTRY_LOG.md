@@ -13,6 +13,7 @@
 | 2 | 2026-11-10 | 9 קבצים: 5 סקריפטים ו־4 לוגים מקוריים |
 | 3 | 2026-11-10 | 7 קבצים: 4 קובצי נתונים, 2 קובצי צירופים, `run_all.sh` |
 | — | 2026-11-10 | נוצרו 2 קבצים חדשים: `PASS.md` ו־`FAIL.md` (הפרדת חיוויי PASS/FAIL) |
+| 4 | 2026-11-10 | 10 קבצי CSV על הקובץ המלא (4,558 שורות), נשמרו ב־`full_4558/` |
 
 סה״כ: 26 קבצים שהתקבלו ו־2 קבצים שנוצרו. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
 
@@ -53,6 +54,16 @@
 | 29 | SYNTHESIS.md | נוצר | תמונה מסכמת | 101 | 7,180 | `ee8f81de53b5a829` |
 | 30 | DOMAINS.md | נוצר | מפת תחומים | 122 | 9,011 | `1599d8b1840c1863` |
 | 31 | GAPS.md | נוצר | הצלבה מול מסמך חיצוני | 142 | 8,987 | `c9b11039c180668e` |
+| 32 | full_4558/final_overall_transition_rules.csv | 4 | נתונים | 3 | 443 | `fdfab9d9c394a0d9` |
+| 33 | full_4558/final_transition_rules_by_column.csv | 4 | נתונים | 8 | 750 | `9a4a6f8aaa590fcd` |
+| 34 | full_4558/cross_correlation_spearman_full.csv | 4 | נתונים | 8 | 875 | `7fc014aca3dbb92c` |
+| 35 | full_4558/final_spearman_correlation_matrix.csv | 4 | נתונים | 8 | 875 | `7fc014aca3dbb92c` (זהה ל־34) |
+| 36 | full_4558/cross_correlation_pearson_full.csv | 4 | נתונים | 8 | 869 | `d4498abf911ead13` |
+| 37 | full_4558/final_pearson_correlation_matrix.csv | 4 | נתונים | 8 | 869 | `d4498abf911ead13` (זהה ל־36) |
+| 38 | full_4558/descriptive_statistics.csv | 4 | נתונים | 8 | 518 | `69be3cdb2c5aa726` |
+| 39 | full_4558/final_descriptive_statistics.csv | 4 | נתונים | 8 | 518 | `69be3cdb2c5aa726` (זהה ל־38) |
+| 40 | full_4558/final_lag_autocorrelations_1_20.csv | 4 | נתונים | 21 | 3,340 | `a1cd4de4e8da9f49` |
+| 41 | full_4558/complete_fft_spectrum_4558.csv | 4 | נתונים | 2,281 | 309,749 | `c55f2db65f6d9599` |
 
 ---
 
@@ -223,6 +234,37 @@
 - [x] סעיף 2, הכיוון ההפוך: 7 פריטים שהמסמך מסמן כחסרים ונמצאים בתיקייה, וביניהם expected_logs, ספירות העליות, F1, מספר השכנים, קובצי ה־CSV, answer4q.py, verify_codec.py
 - [x] סעיף 3: מה עדיין חסר לשני הצדדים (jspreadsheet.xlsx, סדר א', תאריכים, פלט FFT, 11 לוגים)
 
+### 32–41) full_4558/ — 10 קבצים על הקובץ המלא (4,558 שורות)
+שלושה זוגות זהים לגמרי (sha256 זהה): 34=35, 36=37, 38=39. לכן ב־10 הקבצים יש 7 תכנים שונים.
+העמודות בכולם נקראות `Q, W, E, R, T, y, Abc` (באותיות קטנות חלקית).
+
+**32) final_overall_transition_rules.csv** — 2 חוקים, בעמודות Rule_Name, Formula, Correlation_r, R_squared, Description
+- [x] G_linear(z): z_{t+1} = 0.5291·z_t + 6,792,207.38. r = 0.5291, R² = 0.2800
+- [x] G_momentum(dz): dz_t = −0.4728·dz_{t−1} − 1,180.64. r = −0.4728, R² = 0.2235
+
+**33) final_transition_rules_by_column.csv** — רגרסיה של כל עמודה על הערך הקודם שלה, בעמודות Slope_a, Intercept_b, Correlation_r, R_squared, MAE
+- [x] 7 שורות. השיפוע לכל עמודה: Q −0.0053, W 0.0276, E 0.0584, R 0.1223, T 0.2040, y 0.3649, Abc 0.5027
+- [x] MAE: Q 3.58, W 4.82, E 5.43, R 5.42, T 5.08, y 4.09, Abc 7.78
+
+**34 / 35) cross_correlation_spearman_full.csv = final_spearman_correlation_matrix.csv**
+- [x] מטריצת Spearman 7×7. זוגות סמוכים: Q–W 0.620, W–E 0.723, E–R 0.753, R–T 0.729, T–y 0.708. Abc עם y: 0.352, ועם Q: 0.026
+
+**36 / 37) cross_correlation_pearson_full.csv = final_pearson_correlation_matrix.csv**
+- [x] מטריצת Pearson 7×7. זוגות סמוכים: Q–W 0.661, W–E 0.742, E–R 0.760, R–T 0.746, T–y 0.739. Abc עם y: 0.365, ועם Q: 0.042
+
+**38 / 39) descriptive_statistics.csv = final_descriptive_statistics.csv** — count, mean, std, min, 25%, 50%, 75%, max
+- [x] count = 4,558 בכל עמודה
+- [x] מקסימום: Q 31, W 37, E 44, R 46, T 48, y 49, Abc 49
+- [x] ממוצע: Q 5.68, W 11.37, E 17.04, R 22.81, T 28.61, y 34.42, Abc 12.28
+
+**40) final_lag_autocorrelations_1_20.csv** — אוטוקורלציה בפיגורים 1 עד 20, ל־8 סדרות (Q, W, E, R, T, y, Abc, z_index)
+- [x] פיגור 1: Q −0.005, W 0.028, E 0.058, R 0.122, T 0.204, y 0.365, Abc 0.503, z_index 0.529
+- [x] פיגורים 2–20: Abc בין 0.511 ל־0.538, z_index בין 0.485 ל־0.543
+
+**41) complete_fft_spectrum_4558.csv** — ספקטרום FFT
+- [x] 2,280 שורות, k מ־0 עד 2279. העמודות: k, Frequency (k/4558, מ־0 עד 0.5), Period_Rows, Real, Imag, Magnitude, Phase_rad, Power
+- [x] על איזו סדרה חושב הספקטרום — לא מצוין בקובץ
+
 ---
 
 ## 3. קבצים שמוזכרים אך חסרים
@@ -245,3 +287,4 @@
 | 2026-11-10 | נוצר `SYNTHESIS.md`: הבחנה בין מה שעבר למה שלא עבר, בתמונה אחת |
 | 2026-11-10 | נוצר `DOMAINS.md`: 16 תחומים, מטריצה של קובץ × תחום, ותחומים שלא מכוסים |
 | 2026-11-10 | נוצר `GAPS.md`: הצלבה מול המסמך החיצוני "מיפוי מלא (שלב 14)". 8 תחומי מידע חדשים, ו־7 פריטים שהמסמך מסמן כחסרים וקיימים בתיקייה |
+| 2026-11-10 | מנה 4: 10 קבצי CSV על הקובץ המלא (4,558 שורות) נשמרו ב־`full_4558/`: חוקי מעבר, מטריצות Pearson ו־Spearman, סטטיסטיקה תיאורית, אוטוקורלציות בפיגורים 1–20, ספקטרום FFT. שלושה זוגות זהים. הקובץ הגולמי `jspreadsheet.xlsx` עצמו עדיין לא התקבל |
