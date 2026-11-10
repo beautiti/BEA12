@@ -14,6 +14,7 @@
 | 3 | 2026-11-10 | 7 קבצים: 4 קובצי נתונים, 2 קובצי צירופים, `run_all.sh` |
 | — | 2026-11-10 | נוצרו 2 קבצים חדשים: `PASS.md` ו־`FAIL.md` (הפרדת חיוויי PASS/FAIL) |
 | 4 | 2026-11-10 | 10 קבצי CSV על הקובץ המלא (4,558 שורות), נשמרו ב־`full_4558/` |
+| 5 | 2026-11-10 | 10 קבצי CSV נוספים על הקובץ המלא, נשמרו ב־`full_4558/` |
 
 סה״כ: 26 קבצים שהתקבלו ו־2 קבצים שנוצרו. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
 
@@ -64,6 +65,16 @@
 | 39 | full_4558/final_descriptive_statistics.csv | 4 | נתונים | 8 | 518 | `69be3cdb2c5aa726` (זהה ל־38) |
 | 40 | full_4558/final_lag_autocorrelations_1_20.csv | 4 | נתונים | 21 | 3,340 | `a1cd4de4e8da9f49` |
 | 41 | full_4558/complete_fft_spectrum_4558.csv | 4 | נתונים | 2,281 | 309,749 | `c55f2db65f6d9599` |
+| 42 | full_4558/transition_rules_by_column.csv | 5 | נתונים | 8 | 107 | `99855bce1a18146c` |
+| 43 | full_4558/time_trend_correlations.csv | 5 | נתונים | 9 | 223 | `31e04b904a264da6` |
+| 44 | full_4558/time_trend_correlations_full.csv | 5 | נתונים | 9 | 223 | `31e04b904a264da6` (זהה ל־43) |
+| 45 | full_4558/transition_regression_parameters.csv | 5 | נתונים | 4 | 289 | `a5ce9d7bc0e9b02e` |
+| 46 | full_4558/overall_transition_rules_summary.csv | 5 | נתונים | 5 | 355 | `e1df0362aae5963f` |
+| 47 | full_4558/pearson_correlation_matrix.csv | 5 | נתונים | 8 | 869 | `d4498abf911ead13` (זהה ל־36, 37) |
+| 48 | full_4558/spearman_correlation_matrix.csv | 5 | נתונים | 8 | 875 | `7fc014aca3dbb92c` (זהה ל־34, 35) |
+| 49 | full_4558/lag_autocorrelations_1_20.csv | 5 | נתונים | 21 | 3,340 | `a1cd4de4e8da9f49` (זהה ל־40) |
+| 50 | full_4558/total_lag_autocorrelations.csv | 5 | נתונים | 21 | 3,340 | `a1cd4de4e8da9f49` (זהה ל־40) |
+| 51 | full_4558/total_lag_autocorrelations_full.csv | 5 | נתונים | 21 | 3,340 | `a1cd4de4e8da9f49` (זהה ל־40) |
 
 ---
 
@@ -265,6 +276,33 @@
 - [x] 2,280 שורות, k מ־0 עד 2279. העמודות: k, Frequency (k/4558, מ־0 עד 0.5), Period_Rows, Real, Imag, Magnitude, Phase_rad, Power
 - [x] על איזו סדרה חושב הספקטרום — לא מצוין בקובץ
 
+### 42–51) full_4558/ — מנה 5 (10 קבצים)
+ב־10 הקבצים יש 4 תכנים חדשים בלבד (42, 43=44, 45, 46). חמשת האחרים זהים בדיוק לקבצים ממנה 4:
+- 47 זהה ל־36 ול־37 (מטריצת Pearson)
+- 48 זהה ל־34 ול־35 (מטריצת Spearman)
+- 49, 50 ו־51 זהים ל־40 (אוטוקורלציות בפיגורים 1–20)
+
+**42) transition_rules_by_column.csv** — אילוץ מעבר לכל עמודה, בעמודות Column, Transition_Constraint
+- [x] Q < W, W < E, E < R, R < T, T < y
+- [x] y ≤ 49
+- [x] Abc: "Mod 7 sync with Rank"
+
+**43 / 44) time_trend_correlations.csv = time_trend_correlations_full.csv** — מתאם של כל משתנה עם הזמן
+- [x] Q −0.039, W −0.072, E −0.102, R −0.143, T −0.190, y −0.268, Abc −0.599, z_index −0.274
+
+**45) transition_regression_parameters.csv** — Slope, Intercept, Correlation, R_squared ל־3 משתנים
+- [x] z_index: שיפוע 0.5291, חיתוך 6,792,207.38, r 0.5291, R² 0.2800
+- [x] Abc: שיפוע 0.5027, חיתוך 6.11, r 0.5027, R² 0.2527
+- [x] y: שיפוע 0.3649, חיתוך 21.86, r 0.3649, R² 0.1331
+
+**46) overall_transition_rules_summary.csv** — 4 חוקים, בעמודות Rule_Name, Formula_Description, Status
+- [x] Slack Invariant: סכום ה־slack g_i = 31. סטטוס "Active & Verified"
+- [x] Modular Synchronization: ΔRank mod 7 == ΔAbc mod 7. סטטוס "Active & Verified"
+- [x] Mean Reversion Autocorrelation: Rank(t+1) ≈ 0.522·Rank(t). סטטוס "Active & Verified"
+- [x] Primary Resonance Frequency: שיא ספקטרלי שולט ב־f = 1/7 מחזורים לצעד. סטטוס "Active & Verified"
+
+**47–51)** תוכן זהה לקבצים 34–37 ו־40 שתוארו למעלה
+
 ---
 
 ## 3. קבצים שמוזכרים אך חסרים
@@ -288,3 +326,4 @@
 | 2026-11-10 | נוצר `DOMAINS.md`: 16 תחומים, מטריצה של קובץ × תחום, ותחומים שלא מכוסים |
 | 2026-11-10 | נוצר `GAPS.md`: הצלבה מול המסמך החיצוני "מיפוי מלא (שלב 14)". 8 תחומי מידע חדשים, ו־7 פריטים שהמסמך מסמן כחסרים וקיימים בתיקייה |
 | 2026-11-10 | מנה 4: 10 קבצי CSV על הקובץ המלא (4,558 שורות) נשמרו ב־`full_4558/`: חוקי מעבר, מטריצות Pearson ו־Spearman, סטטיסטיקה תיאורית, אוטוקורלציות בפיגורים 1–20, ספקטרום FFT. שלושה זוגות זהים. הקובץ הגולמי `jspreadsheet.xlsx` עצמו עדיין לא התקבל |
+| 2026-11-10 | מנה 5: 10 קבצי CSV נשמרו ב־`full_4558/`. 4 תכנים חדשים: אילוצי מעבר לפי עמודה, מתאמי מגמה מול זמן, פרמטרי רגרסיית מעבר, סיכום 4 חוקי מעבר. 6 קבצים זהים לקבצים קיימים. `jspreadsheet.xlsx` עדיין לא התקבל |
