@@ -11,7 +11,10 @@
 |---|---|
 | תאריך פתיחת היומן | 2026-11-10 |
 | מנה 1 (קבצים שהתקבלו) | 10 קבצים: 9 סקריפטי Python + README |
-| הורצו בסשן הזה? | ☐ לא. אין עדיין קובצי נתונים (CSV/XLSX), ולכן אף סקריפט לא יכול לרוץ |
+| מנה 2 (קבצים שהתקבלו) | 9 קבצים: 5 סקריפטים + 4 לוגים מקוריים (`expected_logs/`) |
+| סה״כ בתיקייה | 19 קבצים + היומן |
+| הורצו בסשן הזה? | ☐ לא. אין עדיין קובצי נתונים (CSV/XLSX), ולכן אף סקריפט לא יכול לרוץ. יש 4 לוגים מקוריים להשוואה |
+| שלמות (sha256) | ☑ ה־sha256 שמודפסים ב־`expected_logs/` תואמים לקבצים שהתקבלו: math_axioms.py, verify_structure.py, structure_tests.py, constraints.py, structure_log.py. כלומר הלוגים נוצרו בדיוק מגרסאות הקוד שבתיקייה |
 | שמות הקבצים | הוסרה הקידומת של ההעלאה (למשל `6a27d71e-math_axioms.py` ← `math_axioms.py`), כי README ו־`structure_log.py` קוראים לסקריפטים בשמם הנקי |
 
 ### טבלת קבצים (מנה 1)
@@ -21,13 +24,27 @@
 | 1 | README.md | 37 | 2,614 | `aca6ee59a8f0d536` | — | ☑ נקרא |
 | 2 | verify_structure.py | 193 | 9,755 | `3a771bfabb482d32` | 2 CSV + 2 XLSX, numpy/pandas/openpyxl | ☐ חסר קלט |
 | 3 | structure_tests.py | 176 | 10,199 | `05ed3fa621fc31ab` | CSV ×2 + C1.xlsx, numpy/pandas/openpyxl | ☐ חסר קלט |
-| 4 | structure_log.py | 116 | 8,887 | `bdc4fe60798090ce` | CSV, facts.json, tests.json, **constraints.json** | ☐ חסר קלט + חסר constraints.py |
+| 4 | structure_log.py | 116 | 8,887 | `bdc4fe60798090ce` | CSV, facts.json, tests.json, **constraints.json** | ☐ חסר קלט (constraints.py התקבל במנה 2) |
 | 5 | recheck_table.py | 63 | 5,080 | `34e301012e0fef2c` | table7_sorted.csv | ☐ חסר קלט |
 | 6 | math_structure.py | 113 | 8,326 | `77862def90512eb5` | table7_sorted.csv | ☐ חסר קלט |
 | 7 | math_axioms.py | 189 | 14,548 | `acc6b20672ced6a7` | table7_sorted.csv | ☐ חסר קלט · ⚠ ראו הערות |
 | 8 | why_329.py | 27 | 1,790 | `10c53eb109d64fe6` | table7_sorted.csv | ☐ חסר קלט |
 | 9 | verify_answers.py | 109 | 6,070 | `8dafdf50d9753205` | table7_sorted.csv | ☐ חסר קלט · ⚠ FAIL ידוע |
 | 10 | filter_enum.py | 65 | 3,596 | `fa2c33b333d197b6` | table7_sorted.csv | ☐ חסר קלט |
+
+### טבלת קבצים (מנה 2)
+
+| # | קובץ | שורות | בייטים | sha256 (16 תווים ראשונים) | תלוי ב־ | סטטוס |
+|---|---|---|---|---|---|---|
+| 11 | constraints.py | 131 | 10,250 | `19920553d75b7147` | table7_sorted.csv (כולל עמודה `row`), numpy/pandas | ☐ חסר קלט · ☑ ה־sha תואם ל־structure_log.txt |
+| 12 | chi_D.py | 87 | 4,269 | `ded3a726e5140704` | CSV עם `--file`, או ללא קלט (`--count`, שורה בודדת) | ☑ אפשר להריץ כבר עכשיו במצבים בלי קובץ |
+| 13 | answer4q.py | 26 | 1,838 | `100dba2eefce7485` | table7_sorted.csv | ☐ חסר קלט · ⚠ |
+| 14 | facts4q.py | 24 | 1,763 | `a2de6dbb8a6fbc72` | table7_sorted.csv | ☐ חסר קלט |
+| 15 | codec/verify_codec.py | 264 | 13,980 | `452aaf5261d74b49` | combinations_QWERTYABC.csv | ☐ חסר קלט · ⚠ FAIL ידוע (#52) |
+| 16 | expected_logs/math_axioms.txt | 98 | 8,001 | `abb402e9fc0b6d34` | — | ☑ 74/74 PASS |
+| 17 | expected_logs/filter_enum.txt | 29 | 1,805 | `9343a99bad314ffb` | — | ☑ נקרא |
+| 18 | expected_logs/structure_log.txt | 98 | 6,274 | `e8863e8f7c094579` | — | ☑ 84/84 PASS |
+| 19 | expected_logs/codec_file_order.txt | 125 | 11,069 | `4ffbf05a98873a11` | — | ☑ 34/35, FAIL #52 |
 
 sha256 מלאים נמצאים ב־`.saved-uploads.jsonl` של ההעלאה, ואפשר לחשב מחדש: `sha256sum analysis_scripts/*`.
 
@@ -81,7 +98,7 @@ sha256 מלאים נמצאים ב־`.saved-uploads.jsonl` של ההעלאה, ו�
 - [x] חלק 1, מבנה: 15 בדיקות
 - [x] חלק 2, אילוצים: P1–P3, D1–D11, G1–G3, ביטים, אנטרופיות, 342 תת־קבוצות
 - [x] חלק 3, חוקים: A3 (קורלציות חיוביות ודועכות), A4 (ABC אינו מבנה, 4/6 היפוכי סימן), E1–E7 (תצפיות שאינן נגזרות מהאקסיומות)
-- [ ] ⚠ תלוי ב־`constraints.py` / `constraints.json`, **שעוד לא התקבלו**
+- [x] `constraints.py` התקבל במנה 2. עדיין צריך להריץ אותו כדי לייצר את `constraints.json`
 - [ ] ⚠ קורא את `verify_structure.py`, `structure_tests.py`, `constraints.py`, `structure_log.py` מתוך `{SP}`, ולכן כולם חייבים להיות באותה תיקייה
 
 ### 5) recheck_table.py — אימות של כל מספר בטבלאות D/G מתוך ה־CSV בלבד
@@ -128,6 +145,55 @@ sha256 מלאים נמצאים ב־`.saved-uploads.jsonl` של ההעלאה, ו�
 - [x] מנייה לקסיקוגרפית מלאה: מספר הנקודות שעוברות, מיקום שורות הנתונים ברצף
 - [x] תנאי הכרחי: הנתונים חייבים להיות עולים בסדר המנייה. נבדק עבור 6 סדרים
 
+### 11) constraints.py — טבלת האילוצים (יוצר `constraints.json` עבור structure_log)
+- **קלט:** `{UP}/d20451ca-table7_sorted.csv`. ⚠ דורש גם עמודה בשם `row`
+- **פלט:** JSON בנתיב `argv[2]`, כלומר `constraints.json`
+- [x] P1–P3 (יסוד), D1.1–D11 (נגזרים). לכל אילוץ: ניסוח, גזירה, כמה שורות מקיימות/מפרות, שורות שבהן הוא הדוק (עד 6), שרידות ב־342 תת־קבוצות, צורה בכל ייצוג (R1–R9)
+- [x] אילוצים מצרפיים G1–G3
+- [x] אילוצים אמפיריים E1–E7, שמתקיימים בנתונים אבל לא נגזרים מהאקסיומות (כולל E6: רצף עוקבים ≤ 4)
+- [x] טבלת ביטים: 37⁷ ← P3 ← D4 ← P2. סה״כ 12.510 ביט שהוסרו לשורה
+- [ ] ⚠ E1 נכתב כמחרוזת קבועה (`'53,628/53,628'`, `'342/342'`) ולא מחושב. המשתנה `uniq` מחושב ולא משמש
+
+### 12) chi_D.py — פונקציית החוקיות χ_D (כלי שורת פקודה)
+- [x] χ_D(x)=1 ⇔ 1≤Q<…<Y≤37 ו־1≤ABC≤7. מחזירה גם את סיבות הפסילה
+- [x] מצבים: שורה בודדת, `--file`, `--count` (מנייה מלאה), `--strict` (מוסיף D5), `--observed` (מוסיף את חלונות F1)
+- [x] חלונות `--observed` (OBS_LO/OBS_HI) תואמים לטווחים שנצפו ב־`expected_logs/math_axioms.txt`
+- [ ] ⚠ חלונות `--observed` קשיחים בקוד, ולא נגזרים מהנתונים
+
+### 13) answer4q.py — ארבע שאלות על רצף ה־z
+- [x] Q1: המיפוי f(z_i)=z_(i+1). Q2: ערכי Δz השונים, עליות וירידות, מחזוריות p≤163
+- [x] Q3: חמש "שמורות" ושרשרת קינון. Q4: מונוטוניות לפי 6 סדרים
+- [ ] ⚠ **אפיסטמולוגית:** Q1 טאוטולוגי, כי f נבנה מאותם מעברים שהוא "משחזר" (327/327 מובטח כל עוד אין z כפול). גם 5 השמורות ב־Q3 מתקיימות בכל נקודה של D, ולכן לא מבחינות בין הנתונים לבין כל קבוצה אחרת (why_329.py אומר זאת במפורש)
+
+### 14) facts4q.py — עובדות נוספות על z ו־Δz
+- [x] F1: z שונים, f חד־חד־ערכי, טווח, autocorr(z). F2: Σ Δz (זהות טלסקופית), ממוצע וחציון, autocorr(Δz), corr(z, Δz), חציות סביב N/2, ריצות סימן, Δz mod 7 מול ΔABC
+- [x] F3: הדרגה של שורה 328 בסדר z. F4: סדר בתוך השורה
+- [ ] הערה: "Δz mod 7 == ΔABC mod 7" נובע ישירות מהגדרת z, ולכן צפוי 327/327
+
+### 15) codec/verify_codec.py — קידוד ללא אובדן: 328 שורות ← 985 בתים
+- **קלט:** `combinations_QWERTYABC.csv` (ברירת המחדל `DEFAULT` מפנה לנתיב מסשן אחר ⚠)
+- [x] שני דירוגים (colex ו־lex), קידוד למספר שלם אחד בבסיס 16,273,488, פענוח מהדיסק, השוואה שורה־שורה
+- [x] תכולת מידע 7,857.57 ביט = 982.2 בתים. קובץ בפועל 985 בתים (כולל כותרת של 2 בתים)
+- [x] השוואה ל־gzip, bz2 ו־xz
+- [ ] ⚠ FAIL #52: הערכים הצפויים (1466, 1327, 1452) נקבעו על הסדר הממוין. על סדר הקובץ התוצאה היא (1504, 1322, 1608)
+- [ ] ⚠ בדיקה 53 משווה לקבוע 1322 שכתוב בקוד. בדיקות 13 ו־23 עוברות על 234 נקודות בלבד (צעד 9973), לא על כל המרחב
+- [ ] ⚠ הערות הקוד בשורות 222–225 ("סדר א' — ממוין") סותרות את הלוג: קובץ הצירופים שהורץ הוא בסדר המקורי
+
+### 16)–19) expected_logs/ — פלטים מקוריים מהריצה הקודמת
+| לוג | סקריפט | תוצאה | נתונים מרכזיים |
+|---|---|---|---|
+| math_axioms.txt | math_axioms.py | 74/74 PASS | 7 קודקודים; נפח 1,232,644.0014; מהלכי יחידה 4..12; 5 שורות "נכפות" מוקדם (104, 127, 151, 177, 216); אף שורה אינה תמונת מראה של שורה אחרת; שבירת S7 (חפיפה מקסימלית 41/328); שורות לפי שכבה c=1..7: [38, 53, 39, 45, 60, 50, 43] |
+| filter_enum.txt | filter_enum.py | — | F0: 16,273,488 נקודות עוברות; F1: 16,178,162. התאמה של שורה i לנקודה ה־i: 0/328. מעברים עולים: lex 166, z 156 מתוך 327. **מסקנה: הנתונים אינם מנייה מסוננת בשום סדר שנבדק** |
+| structure_log.txt | structure_log.py | 84/84 PASS | sha256 של כל קובצי הקלט (4) ושל 4 סקריפטים; אנטרופיות Q..ABC; A4: max\|r(ABC,·)\| = 0.0535 |
+| codec_file_order.txt | verify_codec.py | 34/35 | 985 בתים; FAIL #52 (ראו סעיף 15) |
+
+- [x] sha256 של קובצי הנתונים שעוד לא התקבלו, לפי הלוגים. כשיגיעו, אפשר לוודא שהם המקוריים:
+  - `d20451ca-table7_sorted.csv` = `0e4f1c1232bfd44b…d8d9997f`
+  - `966b16f7-table_____________.csv` = `5721fc901273162a…2b98ab1a`
+  - `edc8af2e-C1.xlsx` = `025bbb3b26c67555…45f9f595`
+  - `61d7427c-order_statistics_7.xlsx` = `2228feeeefe86956…a45526f`
+- [ ] חסרים לוגים מקוריים עבור: recheck_table, math_structure, verify_answers, why_329, answer4q, facts4q, chi_D, constraints, verify_structure, structure_tests, וקודק על הקובץ הממוין
+
 ---
 
 ## 3. קבצים שמוזכרים אך **חסרים** (כדי שאפשר יהיה להריץ הכל)
@@ -138,14 +204,11 @@ sha256 מלאים נמצאים ב־`.saved-uploads.jsonl` של ההעלאה, ו�
 | `966b16f7-table_____________.csv` | verify_structure, structure_tests, structure_log | 🔴 |
 | `edc8af2e-C1.xlsx` | verify_structure, structure_tests, structure_log | 🔴 |
 | `61d7427c-order_statistics_7.xlsx` | verify_structure, structure_log | 🔴 |
-| `constraints.py` | מייצר `constraints.json` ל־structure_log | 🔴 |
+| ~~`constraints.py`~~ | ☑ התקבל במנה 2 | — |
 | `run_all.sh` | סדר ההרצה המלא | 🟠 |
-| `chi_D.py` | סקריפט 8 ב־README | 🟠 |
-| `answer4q.py` | סקריפט 9 | 🟠 |
-| `facts4q.py` | סקריפט 10 | 🟠 |
-| `codec/verify_codec.py` | סקריפט 14 | 🟠 |
-| `combinations_QWERTYABC.csv`, `combinations_QWERTYABC_sorted.csv` | verify_codec | 🟡 |
-| `expected_logs/*` | השוואה לריצה המקורית | 🟡 |
+| ~~`chi_D.py`, `answer4q.py`, `facts4q.py`, `codec/verify_codec.py`~~ | ☑ התקבלו במנה 2 | — |
+| `combinations_QWERTYABC.csv`, `combinations_QWERTYABC_sorted.csv` | verify_codec | 🟠 |
+| `expected_logs/*`: 11 לוגים נוספים (ראו סעיף 16–19) | השוואה לריצה המקורית | 🟡 |
 
 ---
 
@@ -154,3 +217,4 @@ sha256 מלאים נמצאים ב־`.saved-uploads.jsonl` של ההעלאה, ו�
 | תאריך | פעולה |
 |---|---|
 | 2026-11-10 | מנה 1: התקבלו 10 קבצים ונשמרו ב־`analysis_scripts/`. נפתח היומן. נרשמו 12 קבצים חסרים |
+| 2026-11-10 | מנה 2: התקבלו 9 קבצים. 5 סקריפטים: constraints, chi_D, answer4q, facts4q, codec/verify_codec. 4 לוגים נשמרו ב־`expected_logs/`. אומת שה־sha256 בלוגים תואמים לקוד. עדיין חסרים: 4 קובצי נתונים, 2 קובצי צירופים, run_all.sh, 11 לוגים |
