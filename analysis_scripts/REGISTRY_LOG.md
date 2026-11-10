@@ -12,11 +12,11 @@
 | 1 | 2026-11-10 | 10 קבצים: README ו־9 סקריפטים |
 | 2 | 2026-11-10 | 9 קבצים: 5 סקריפטים ו־4 לוגים מקוריים |
 | 3 | 2026-11-10 | 7 קבצים: 4 קובצי נתונים, 2 קובצי צירופים, `run_all.sh` |
-| — | 2026-11-10 | נוצרו 2 קבצים חדשים: `PASS.md` ו־`FAIL.md` (הפרדת חיוויי PASS/FAIL) |
+| — | 2026-11-10 | נוצרו 5 קבצים: `PASS.md`, `FAIL.md`, `SYNTHESIS.md`, `DOMAINS.md`, `GAPS.md` |
 | 4 | 2026-11-10 | 10 קבצי CSV על הקובץ המלא (4,558 שורות), נשמרו ב־`full_4558/` |
 | 5 | 2026-11-10 | 10 קבצי CSV נוספים על הקובץ המלא, נשמרו ב־`full_4558/` |
 
-סה״כ: 26 קבצים שהתקבלו ו־2 קבצים שנוצרו. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
+סה״כ: 46 קבצים שהתקבלו (26 במנות 1–3, ו־20 במנות 4–5) ו־5 קבצים שנוצרו. ב־20 הקבצים של מנות 4–5 יש 11 תכנים שונים, כי 9 קבצים הם עותקים זהים. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
 
 ---
 
@@ -307,9 +307,18 @@
 
 ## 3. קבצים שמוזכרים אך חסרים
 
-| קובץ | איפה הוא מוזכר |
-|---|---|
-| ☐ `expected_logs/`: 11 לוגים נוספים (constraints, verify_structure, structure_tests, recheck_table, math_structure, chi_D, answer4q, facts4q, why_329, verify_answers, codec_sorted) | README ("פלט הריצה שבוצעה בפועל נמצא ב־`expected_logs/`") |
+| ☐ | קובץ | איפה הוא מוזכר |
+|---|---|---|
+| ☐ | `expected_logs/`: 11 לוגים נוספים (constraints, verify_structure, structure_tests, recheck_table, math_structure, chi_D, answer4q, facts4q, why_329, verify_answers, codec_sorted) | README |
+| ☐ | `jspreadsheet.xlsx`: הקובץ הגולמי של 4,558 השורות | GAPS.md (המסמך החיצוני), ומנות 4–5 מחושבות ממנו |
+| ☐ | "סדר א'" של 328 השורות | GAPS.md (K14) |
+| ☐ | עמודת התאריכים של 328 השורות | GAPS.md (ציר הזמן) |
+| ☐ | נוסחאות שהוכרזו ולא הודבקו (V(z), ליאפונוב, Φ(ABC), N_viable ועוד) | GAPS.md |
+| ☐ | הצירוף של `z_and_dz_comprehensive_dynamics.csv` (4,558 שורות: מזהה, תאריך, Rank, Delta_Rank, Abc, Delta_Abc) | הועלה, וממתין לאישור לשמירה ורישום |
+
+| ☑ | התקבל מאז שסומן כחסר | |
+|---|---|---|
+| ☑ | פלט FFT | `full_4558/complete_fft_spectrum_4558.csv` (מנה 4) |
 
 ---
 
