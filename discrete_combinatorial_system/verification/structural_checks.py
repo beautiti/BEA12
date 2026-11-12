@@ -142,6 +142,9 @@ for k, f in inv.items():
     bad = sum(1 for a in D6 for c in (1, 7) if not f(a, c))
     rep('ENUM', f'"{k}" holds on all of D ⇒ constant function on the state space; it separates no states and no orbits', bad == 0)
 
+dabc = Counter((C[i+1]-C[i]) % 7 for i in range(n-1))
+rep('ENUM', 'internal clock steps ΔABC mod 7 between consecutive rows (count): all 7 steps occur ⇒ c is not a constant-step cyclic counter', len(dabc) == 7, str(sorted(dabc.items())))
+
 print('structural_checks.py — deterministic only (no probability model)')
 print('\n'.join(out))
 print(f"TOTAL: {len(out)} checks, {sum(l.startswith('[PASS]') for l in out)} PASS, {sum(l.startswith('[FAIL]') for l in out)} FAIL.")

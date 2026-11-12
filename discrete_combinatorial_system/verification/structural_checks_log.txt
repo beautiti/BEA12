@@ -27,4 +27,5 @@ structural_checks.py — deterministic only (no probability model)
 [PASS] ENUM | "Σslack=31" holds on all of D ⇒ constant function on the state space; it separates no states and no orbits
 [PASS] ENUM | "ΣA+ΣAᶜ=703" holds on all of D ⇒ constant function on the state space; it separates no states and no orbits
 [PASS] ENUM | "z mod 7 = c−1" holds on all of D ⇒ constant function on the state space; it separates no states and no orbits
-TOTAL: 28 checks, 28 PASS, 0 FAIL.
+[PASS] ENUM | internal clock steps ΔABC mod 7 between consecutive rows (count): all 7 steps occur ⇒ c is not a constant-step cyclic counter | [(0, 45), (1, 63), (2, 45), (3, 39), (4, 42), (5, 43), (6, 50)]
+TOTAL: 29 checks, 29 PASS, 0 FAIL.

@@ -22,7 +22,7 @@
 - **[CODE]** גודל הקודק הוא 985 בתים לכל 328 נקודות של D (נבדק על 4 קבוצות).
 - **[ALG]** זהויות אופרטור ההפרש: ‏−0.4727 ו־−0.6978 נובעים מ־ρ₁ ומ־ρ₂.
 
-**תוצאה: 28/28 PASS.** לוג: `structural_checks_log.txt`. הרצה:
+**תוצאה: 29/29 PASS.** לוג: `structural_checks_log.txt`. הרצה:
 ```
 python3 structural_checks.py ../sources/zip_A_scripts_14/scripts_14/uploads/d20451ca-table7_sorted.csv
 ```
