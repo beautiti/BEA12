@@ -1,4 +1,4 @@
-"""שלב 1, ציר הזמן: (א) מתי השתנו ימי ההגרלה בשבוע, (ב) מרווחי הימים, (ג) הקשר בין התאריך לבין Q..y ו־Abc.
+"""שלב 1, ציר הזמן: (א) מתי השתנו ימי המועדים בשבוע, (ב) מרווחי הימים, (ג) הקשר בין התאריך לבין Q..y ו־Abc.
 הקשר נבדק בתוך כל משטר, כדי ששינויי הכללים בין משטרים לא ייראו כ"השפעה של הזמן".
 שימוש: python3 stage1_time_analysis.py <stage1_sec2_params.csv> <out_dir>"""
 import sys, csv, json, datetime as dt
@@ -58,17 +58,17 @@ R.sort(key=lambda r: r['date'])
 res = {}
 print(f"שורות: {len(R)} | {R[0]['date']} עד {R[-1]['date']}")
 
-# ---------- (א) ימי ההגרלה בשבוע ----------
-print('\n(א) ימי ההגרלה בשבוע, לפי שנה:')
+# ---------- (א) ימי המועדים בשבוע ----------
+print('\n(א) ימי המועדים בשבוע, לפי שנה:')
 by_year = defaultdict(Counter)
 for r in R: by_year[r['date'].year][r['date'].weekday()] += 1
 prev = None; schedule = []
 for y in sorted(by_year):
-    c = by_year[y]; days = tuple(sorted(d for d in c if c[d] >= 3))       # יום "קבוע" = לפחות 3 הגרלות בשנה
+    c = by_year[y]; days = tuple(sorted(d for d in c if c[d] >= 3))       # יום "קבוע" = לפחות 3 שורות בשנה
     line = ', '.join(f"{DAYS[d]}:{c[d]}" for d in sorted(c))
-    print(f"  {y}: {sum(c.values())} הגרלות | {line}")
+    print(f"  {y}: {sum(c.values())} שורות | {line}")
     if days != prev: schedule.append((y, [DAYS[d] for d in days])); prev = days
-print('\n  שינויים בהרכב הימים הקבועים (יום עם ≥ 3 הגרלות בשנה):')
+print('\n  שינויים בהרכב הימים הקבועים (יום עם ≥ 3 שורות בשנה):')
 for y, d in schedule: print(f"    מ־{y}: {' + '.join(d)}")
 # תאריך מדויק: הופעה ראשונה/אחרונה של כל יום בשבוע
 print('\n  הופעה ראשונה ואחרונה של כל יום בשבוע:')
@@ -76,7 +76,7 @@ first = {}; last = {}; cnt = Counter()
 for r in R:
     w = r['date'].weekday(); first.setdefault(w, r['date']); last[w] = r['date']; cnt[w] += 1
 for w in range(7):
-    if w in first: print(f"    {DAYS[w]}: {cnt[w]} הגרלות | ראשונה {first[w]} | אחרונה {last[w]}")
+    if w in first: print(f"    {DAYS[w]}: {cnt[w]} שורות | ראשונה {first[w]} | אחרונה {last[w]}")
 res['weekday_first_last'] = {DAYS[w]: dict(n=cnt[w], first=str(first[w]), last=str(last[w])) for w in first}
 # מעבר לסדרה של ימים: איתור רצפים של אותו הרכב ימים (חלון של 8 שבועות)
 print('\n  רצפי לוח זמנים (לפי חלון נע של 56 יום, ימים שמופיעים בו ≥ 3 פעמים):')
@@ -97,10 +97,10 @@ for d, pat in segs:
 for k, (d, pat) in enumerate(merged):
     end = merged[k + 1][0] - dt.timedelta(days=1) if k + 1 < len(merged) else dates[-1]
     n = sum(1 for x in dates if d <= x <= end)
-    if n >= 10: print(f"    {d} → {end}: {' + '.join(DAYS[w] for w in pat)} ({n} הגרלות)")
+    if n >= 10: print(f"    {d} → {end}: {' + '.join(DAYS[w] for w in pat)} ({n} שורות)")
 
 # ---------- (ב) מרווחי ימים ----------
-print('\n(ב) מרווחי ימים בין הגרלות עוקבות, לפי משטר:')
+print('\n(ב) מרווחי ימים בין שורות עוקבות, לפי משטר:')
 gaps_by_reg = defaultdict(Counter)
 for a, b in zip(R, R[1:]):
     if a['reg'] == b['reg']: gaps_by_reg[a['reg']][(b['date'] - a['date']).days] += 1
