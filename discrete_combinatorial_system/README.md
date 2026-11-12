@@ -22,6 +22,7 @@
 ```
 discrete_combinatorial_system/
 ├── README.md
+├── SEGMENTS.md           ← המקטעים S1–S11, יחס המיזוג לפי מקטע, כיוון הזמן, ניווט
 ├── FRAMEWORK.md          ← מסגרת המערכת, יחס המיזוג, תחימה מול ניווט, הבעיה הפתוחה F
 ├── REGISTRY_LOG.md        ← יומן: כל קובץ, מה הוא מכיל, A מול B
 ├── FINDINGS_TABLE.md      ← 123 ממצאים (M = מרחב, O = נתונים, T = מסלול), סטטוס וראיה
@@ -30,10 +31,12 @@ discrete_combinatorial_system/
 ├── SYNTHESIS.md           ← התמונה המאחדת
 ├── sources/
 │   ├── zip_A_scripts_14/scripts_14/   ← חבילת אימות
-│   └── zip_B_scripts_all/scripts/     ← צינור הפקה
+│   ├── zip_B_scripts_all/scripts/     ← צינור הפקה
+│   └── stage2_colex_formal/           ← הקובץ המלא: 4,558 שורות, S1–S11
 └── verification/
     ├── REPRODUCTION.md
-    └── structural_checks.py, structural_checks_log.txt
+    ├── structural_checks.py, structural_checks_log.txt
+    └── segments_checks.py, segments_checks_log.txt
 ```
 
 ## השורה התחתונה
