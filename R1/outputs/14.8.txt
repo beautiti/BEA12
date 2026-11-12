@@ -1,0 +1,20 @@
+CHECK 14.8
+TASK: 14.8 לגזור את Interval_Counting_via_Mobius_Inversion.
+Poset: Delta with componentwise order x <= w iff x_k <= w_k for all k. rank function rho(x) = sum_k (x_k - k).
+
+=== Definition ===
+Interval count |[x,y]| = #{w in Delta : x <= w <= y}, computed by the transfer recursion f_1(v)=1 (x1<=v<=y1), f_k(v) = sum_{u<v} f_{k-1}(u) (x_k<=v<=y_k).
+Mobius inversion: with f(w) = |[x,w]| = sum_{x<=u<=w} 1, inversion gives sum_{x<=u<=y} mu(u,y) f(u) = 1 for every x <= y (and = delta for x>y).
+
+=== Verification on small lattices (brute force) ===
+  Delta(10,6): pairs 13860 ; inversion identity holds: True ; brute-force counts == transfer recursion: True
+  Delta(12,3): pairs 15730 ; inversion identity holds: True ; brute-force counts == transfer recursion: True
+
+=== Application to Delta(37,6) ===
+|[bottom, top]| = 2324784 (= C(N_A,6) = 2324784 )
+|[meet(S11), join(S11)]| = 2322672
+  S11 row 0 x=[2, 17, 19, 21, 26, 31] : |[bottom,x]| = 186772 ; |[x,top]| = 301588
+  S11 row 1 x=[2, 7, 8, 9, 13, 28] : |[bottom,x]| = 8078 ; |[x,top]| = 1429017
+  S11 row 2 x=[3, 7, 14, 17, 18, 20] : |[bottom,x]| = 21188 ; |[x,top]| = 1088424
+  S11 row 3 x=[4, 11, 18, 19, 22, 28] : |[bottom,x]| = 145035 ; |[x,top]| = 573588
+  S11 row 4 x=[8, 10, 17, 19, 24, 32] : |[bottom,x]| = 299216 ; |[x,top]| = 355502
