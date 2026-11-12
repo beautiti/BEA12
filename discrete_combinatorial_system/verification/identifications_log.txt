@@ -1,7 +1,0 @@
-1. sum distribution == q-binomial [37,6]_q coefficients: True
-   symmetric: True | unimodal: True | mode sum = 114 | total 2324784
-   (Johnson distance d corresponds to Hamming distance 2d between incidence vectors)
-2. Johnson J(37,6) valencies k_d (d=0..6): [1, 186, 6975, 89900, 471975, 1019466, 736281] | sum = 2324784 == C(37,6): True
-   observed overlap -> Johnson distance d=6-overlap: {6: 16804, 5: 23575, 4: 10935, 3: 2162, 2: 150, 1: 2}
-   expected count at distance d = C(328,2)*k_d/C(37,6): {0: 0.0, 1: 4.3, 2: 160.9, 3: 2073.8, 4: 10887.5, 5: 23517.0, 6: 16984.5}
-3. constant-weight code: length 37, weight 6, size 328 | max overlap 5 -> min Hamming distance 2
