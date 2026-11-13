@@ -10,6 +10,8 @@ python3 -I "$I/i3_order.py" "$R" 2000 > "$R/order_output.txt"
 python3 -I "$I/i3_selftest.py" "$R" 500 > "$R/selftest_output.txt"
 python3 -I "$I/i3_order2.py" "$R" 10000 order2.json > "$R/order2_output.txt"
 python3 -I "$I/i3_selftest2.py" "$R" 2000 > "$R/selftest2_output.txt"
+python3 -I "$I/i3_space.py" "$R" 2000 space.json > "$R/space_output.txt"
+python3 -I "$I/i3_selftest3.py" "$R" 1400 4 > "$R/selftest3_output.txt"
 python3 -I "$I/i3_render.py" "$R" "$R/report_marked.md" --mark
 python3 -I "$I/i3_check.py" "$R" "$R/report_marked.md" | tee "$R/check_output.txt"
 python3 -I "$I/i3_render.py" "$R" "$I/REPORT_investigation3_U1_U2.md"

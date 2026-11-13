@@ -4,7 +4,7 @@ except inside test/metric labels (a digit glued to a Latin letter) and the defin
 Usage: python3 -I i3_check.py <results_dir> <marked.md>"""
 import sys, os, re, json
 R, md = sys.argv[1], open(sys.argv[2]).read()
-J = {f: json.load(open(os.path.join(R, f))) for f in ["data.json", "metrics.json", "order.json", "selftest.json", "order2.json", "selftest2.json"]}
+J = {f: json.load(open(os.path.join(R, f))) for f in ["data.json", "metrics.json", "order.json", "selftest.json", "order2.json", "selftest2.json", "space.json", "selftest3.json"]}
 sys.argv = [sys.argv[0], R, "/dev/null"]
 def get(f, path):
     v = J[f]
@@ -28,7 +28,7 @@ for ln in rest.split("\n"):
             if tok not in CONST: errs.append(f"non-constant number in code span: {tok} in `{code}`")
     ln2 = re.sub(r"`[^`]*`", " ", ln)
     ln2 = re.sub(r"חקירה \d+", " ", ln2)                                  # references to investigations 1, 2, 3 (labels)
-    for tok in re.findall(r"(?<![A-Za-z_\d.])\d+(?:[.,/]\d+)*", ln2):
+    for tok in re.findall(r"(?<![A-Za-z_\d.א-ת])\d+(?:[.,/]\d+)*", ln2):                # a digit glued to a letter is a label (A1, ג1)
         errs.append(f"number without source: {tok} | {ln2.strip()[:90]}")
 print(f"marked numbers checked: {len(marks)}"); print(f"errors: {len(errs)}")
 for e in errs: print("  ", e)
