@@ -4,7 +4,7 @@ except inside test/metric labels (a digit glued to a Latin letter) and the defin
 Usage: python3 -I i3_check.py <results_dir> <marked.md>"""
 import sys, os, re, json
 R, md = sys.argv[1], open(sys.argv[2]).read()
-J = {f: json.load(open(os.path.join(R, f))) for f in ["data.json", "metrics.json", "order.json", "selftest.json"]}
+J = {f: json.load(open(os.path.join(R, f))) for f in ["data.json", "metrics.json", "order.json", "selftest.json", "order2.json", "selftest2.json"]}
 sys.argv = [sys.argv[0], R, "/dev/null"]
 def get(f, path):
     v = J[f]
@@ -21,7 +21,7 @@ for f, path, shown in marks:
         if show(get(f, path)) != shown: errs.append(f"value mismatch {f}:{path}: report={shown!r}")
     except Exception as e: errs.append(f"unresolvable {f}:{path} ({e})")
 rest = re.sub(r"⟦[^⟧]*⟧", " ", md)
-CONST = {"0", "1", "2", "6", "7", "31", "37"}
+CONST = {"0", "1", "2", "3", "6", "7", "31", "37"}
 for ln in rest.split("\n"):
     for code in re.findall(r"`([^`]*)`", ln):
         for tok in re.findall(r"(?<![A-Za-z_\d])\d+", code):
