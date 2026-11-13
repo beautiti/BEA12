@@ -53,9 +53,15 @@ COVER = {
  "F12.1": ["claims_numeric", "claims_numeric_verdict_counts"], "F12.2": ["claims_text"], "F12.3": ["claims_numeric"],
  "F13.1": ["minbits_D", "rank_function_min_max"], "F13.2": ["claims_numeric_verdict_counts"],
  "Q.1": ["crosscheck_n", "crosscheck_mismatches"], "Q.2": [], "Q.3": [], "Q.4": [],
+ "F14.2": ["S11_distinct_z", "S11_repeated_z_values", "S11_steps"],
 }
 TEXT_ONLY = {"F5.2": "(F5.2)", "F7.5": "מחזור אחד", "Q.2": None, "Q.3": None, "Q.4": None}   # prose anchors / process items
-ids = re.findall(r"^\| ((?:F\d+|Q)\.\d+) \|", chk, re.M)
+rows = [l for l in chk.split("\n") if re.match(r"^\| (?:F\d+|Q)\.\d+ \|", l)]
+def status(l):
+    cells = [x.strip() for x in re.split(r"(?<!\\)\|", l.strip().strip("|"))]
+    return next((s for s in ["✔", "⇄", "◐", "✗", "⊘", "?"] if s in cells), None)
+open_items = [l.split("|")[1].strip() for l in rows if status(l) in ("✗", "◐", "?")]
+ids = [l.split("|")[1].strip() for l in rows if status(l) not in ("✗", "◐", "?")]   # closed items must have evidence
 marked_keys = set(m.split("|")[0] for m in re.findall(r"⟦([^⟧]+)⟧", md))
 errs = []
 for i in ids:
@@ -66,7 +72,8 @@ for i in ids:
     if not COVER[i] and i in TEXT_ONLY and TEXT_ONLY[i] and TEXT_ONLY[i] not in md: errs.append(f"{i}: prose anchor missing: {TEXT_ONLY[i]}")
     if not COVER[i] and i not in TEXT_ONLY: errs.append(f"{i}: no evidence mapped")
 for i in COVER:
-    if i not in ids: errs.append(f"mapped item not in checklist: {i}")
-print(f"checklist items: {len(ids)} ; mapped: {sum(1 for i in ids if i in COVER)} ; coverage errors: {len(errs)}")
+    if i not in ids and i not in open_items: errs.append(f"mapped item not in checklist: {i}")
+    if i in open_items: errs.append(f"item mapped but still marked open: {i}")
+print(f"closed checklist items: {len(ids)} ; mapped: {sum(1 for i in ids if i in COVER)} ; open items (not yet required): {len(open_items)} ; coverage errors: {len(errs)}")
 for e in errs: print("  ", e)
 sys.exit(1 if errs else 0)

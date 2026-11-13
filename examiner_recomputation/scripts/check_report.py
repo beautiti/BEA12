@@ -40,7 +40,7 @@ for ln in rest.split("\n"):
     if ln.lstrip().startswith("#"): continue
     ln2 = re.sub(r"^\s*\d+\.\s", "", ln)                                   # ordered-list markers
     ln2 = re.sub(r"ddof=[01]", " ", ln2)                                  # convention labels
-    ln2 = re.sub(r"(טענה|טענות|סעיף|סעיפים)\s+\d+(\.\d+)?(?:(?:–|,\s*)\d+(\.\d+)?)*", " ", ln2)  # internal references
+    ln2 = re.sub(r"(טענה|טענות|סעיף|סעיפים|חקירה)\s+\d+(\.\d+)?(?:(?:–|,\s*)\d+(\.\d+)?)*", " ", ln2)  # internal references
     for code in re.findall(r"`([^`]*)`", ln2):
         for tok in re.findall(r"(?<![A-Za-z_\d.])\d+(?:\.\d+)?(?![\d])", code):
             if tok not in CODE_WL: code_bad.append((tok, code))
