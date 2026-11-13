@@ -1,0 +1,108 @@
+{
+ "log2_CN_50": {
+  "value": "21.14866524829534673520694149632902012987676481135739",
+  "kind": "PROOF",
+  "how": "exact form log2(2324784)"
+ },
+ "log2_7_50": {
+  "value": "2.80735492205760410744196931723183080864102662596614",
+  "kind": "PROOF",
+  "how": ""
+ },
+ "log2_D_50": {
+  "value": "23.95602017035295084264891081356085093851779143732353",
+  "kind": "PROOF",
+  "how": "exact form log2(16273488)"
+ },
+ "log2_D_minus_sum_parts_50": {
+  "value": "0.00000000000000000000000000000000000000000000000000",
+  "kind": "PROOF",
+  "how": ""
+ },
+ "six_log2_37_50": {
+  "value": "31.25672019377369869114682506567905299856854981803312",
+  "kind": "PROOF",
+  "how": ""
+ },
+ "six_log2_37_plus_log2_7_50": {
+  "value": "34.06407511583130279858879438291088380720957644399926",
+  "kind": "PROOF",
+  "how": ""
+ },
+ "difference_50": {
+  "value": "10.10805494547835195593988356935003286869178500667572",
+  "kind": "PROOF",
+  "how": "= log2(37^6/C(37,6)) exactly"
+ },
+ "difference_equals_log2_37pow6_over_CN": {
+  "value": true,
+  "kind": "PROOF",
+  "how": ""
+ },
+ "ratio_50": {
+  "value": "1.42194216207864493187580758906813677267062937780767",
+  "kind": "PROOF",
+  "how": ""
+ },
+ "minbits_Delta": {
+  "value": 22,
+  "kind": "PROOF",
+  "how": ""
+ },
+ "minbits_Delta_check": {
+  "value": [
+   2097152,
+   2324784,
+   4194304
+  ],
+  "kind": "PROOF",
+  "how": "2^(b-1) < n <= 2^b"
+ },
+ "minbits_K": {
+  "value": 3,
+  "kind": "PROOF",
+  "how": ""
+ },
+ "minbits_K_check": {
+  "value": [
+   4,
+   7,
+   8
+  ],
+  "kind": "PROOF",
+  "how": "2^(b-1) < n <= 2^b"
+ },
+ "minbits_D": {
+  "value": 24,
+  "kind": "PROOF",
+  "how": ""
+ },
+ "minbits_D_check": {
+  "value": [
+   8388608,
+   16273488,
+   16777216
+  ],
+  "kind": "PROOF",
+  "how": "2^(b-1) < n <= 2^b"
+ },
+ "minbits_coordinate_37": {
+  "value": 6,
+  "kind": "PROOF",
+  "how": ""
+ },
+ "minbits_coordinate_37_check": {
+  "value": [
+   32,
+   37,
+   64
+  ],
+  "kind": "PROOF",
+  "how": "2^(b-1) < n <= 2^b"
+ },
+ "fieldwise_bits_6x6_plus_3": {
+  "value": 39,
+  "kind": "PROOF",
+  "how": ""
+ }
+}
