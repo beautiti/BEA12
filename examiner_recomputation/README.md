@@ -1,5 +1,12 @@
 # Examiner recomputation
 
+## Status
+Coverage is tracked item by item in `examiner_recomputation/CHECKLIST.md`: 112 requirements derived from the blind-audit package
+(`TEST_SPEC.md` T01–T19 and every claim in `SUBMITTED_FINDINGS.txt`). The pipeline fails if any checklist item is not mapped to
+evidence shown in the report (`check_coverage.py`), if any number in the report has no source (`check_report.py`), or if two
+computations disagree (consistency constraints, and `merge` in `make_all.sh`). Read the checklist for the exact status of every item;
+this README makes no coverage claim of its own.
+
 ## Running
 From the repository root (or from anywhere):
 
@@ -26,6 +33,9 @@ Requirements: Python 3 with numpy and openpyxl. Run time is about one minute. Al
 | `c3_structure.py` | Sections 09, 11, 14, 15, 16: bijection, symmetry and Aut, lattice and Möbius, rigidity, perturbation |
 | `c4_info.py` | Section 12: code lengths |
 | `c5_derived.py` | Closed-form quantities used in the proofs |
+| `c6_completion.py` | Second-round items: cell types, id jumps, row-by-row date proof, whole-file encode/decode, per-row G/S, Möbius disagreement list, multiplication table, per-segment minima, parity by 1-based index, coordinate means over Δ, float determinant cross-check |
+| `c7_claims.py` | Claim-by-claim verdicts for every numeric and verbal claim in `SUBMITTED_FINDINGS.txt` (numeric verdicts computed) |
+| `check_coverage.py` | Coverage checker: every checklist item must map to evidence shown in the report |
 | `crosscheck.py` | Merges results into `sources.json` and cross-checks against T01–T19 |
 | `render.py` | Generates the report from `sources.json` only |
 | `check_report.py` | Automatic checker: values, verbatim quotes, no hand-typed numbers, consistency constraints |
@@ -38,4 +48,5 @@ Requirements: Python 3 with numpy and openpyxl. Run time is about one minute. Al
 | `examiner_recomputation/results/sources.json` | Every value cited in the report, with its kind and method |
 | `examiner_recomputation/results/crosscheck.json` | Cross-check result (132 checks) |
 | `examiner_recomputation/results/report_marked.md` | Report with provenance markers, as read by the checker |
+| `examiner_recomputation/results/S11_G_S_per_row.csv` | G and S for every S11 row (checklist F3.4) |
 | `examiner_recomputation/results/stage0_core.json`, `c1.json` … `c5.json`, `*_output.txt` | Raw outputs of each step |

@@ -4405,5 +4405,3865 @@
   "value": 0,
   "kind": "PROOF",
   "how": "crosscheck.py"
+ },
+ "F0.2_cell_types_per_column": {
+  "value": {
+   "id": {
+    "int": 19,
+    "str": 4539
+   },
+   "date": {
+    "datetime": 19,
+    "str": 4539
+   },
+   "Q": {
+    "int": 19,
+    "str": 4539
+   },
+   "W": {
+    "int": 19,
+    "str": 4539
+   },
+   "E": {
+    "int": 14,
+    "str": 4544
+   },
+   "R": {
+    "int": 14,
+    "str": 4544
+   },
+   "T": {
+    "int": 14,
+    "str": 4544
+   },
+   "y": {
+    "int": 14,
+    "str": 4544
+   },
+   "Abc": {
+    "int": 14,
+    "str": 4544
+   }
+  },
+  "kind": "EMP",
+  "how": ""
+ },
+ "F0.2_row_type_patterns": {
+  "value": {
+   "int datetime int int int int int int int": 14,
+   "int datetime int int str str str str str": 5,
+   "str str str str str str str str str": 4539
+  },
+  "kind": "EMP",
+  "how": ""
+ },
+ "F0.3_id_min_max": {
+  "value": [
+   1035,
+   9934
+  ],
+  "kind": "EMP",
+  "how": ""
+ },
+ "F0.3_id_jumps_count": {
+  "value": 33,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F0.3_id_jumps": {
+  "value": [
+   [
+    3982,
+    6801
+   ],
+   [
+    6818,
+    6901
+   ],
+   [
+    6952,
+    7001
+   ],
+   [
+    7052,
+    7101
+   ],
+   [
+    7151,
+    7201
+   ],
+   [
+    7252,
+    7301
+   ],
+   [
+    7350,
+    7401
+   ],
+   [
+    7453,
+    7501
+   ],
+   [
+    7552,
+    7601
+   ],
+   [
+    7652,
+    7701
+   ],
+   [
+    7752,
+    7801
+   ],
+   [
+    7851,
+    7901
+   ],
+   [
+    7952,
+    8001
+   ],
+   [
+    8053,
+    8101
+   ],
+   [
+    8152,
+    8201
+   ],
+   [
+    8252,
+    8301
+   ],
+   [
+    8352,
+    8401
+   ],
+   [
+    8452,
+    8501
+   ],
+   [
+    8553,
+    8601
+   ],
+   [
+    8652,
+    8701
+   ],
+   [
+    8752,
+    8801
+   ],
+   [
+    8852,
+    8901
+   ],
+   [
+    8952,
+    9001
+   ],
+   [
+    9052,
+    9101
+   ],
+   [
+    9152,
+    9201
+   ],
+   [
+    9252,
+    9301
+   ],
+   [
+    9352,
+    9401
+   ],
+   [
+    9452,
+    9501
+   ],
+   [
+    9539,
+    9541
+   ],
+   [
+    9552,
+    9601
+   ],
+   [
+    9653,
+    9701
+   ],
+   [
+    9752,
+    9801
+   ],
+   [
+    9851,
+    9901
+   ]
+  ],
+  "kind": "EMP",
+  "how": ""
+ },
+ "F0.3_ids_missing_inside_range": {
+  "value": 4342,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F0.8_anchor_rows": {
+  "value": 2875,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F0.8_anchor_rows_equal_fields": {
+  "value": 147,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F0.8_ambiguous_rows": {
+  "value": 1683,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F0.8_ambiguous_decided_ddmm_only": {
+  "value": 1682,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F0.8_ambiguous_undecided": {
+  "value": [
+   {
+    "id": 6801,
+    "src": "03/09/1968",
+    "ddmm_ok": true,
+    "mmdd_ok": true
+   }
+  ],
+  "kind": "EMP",
+  "how": ""
+ },
+ "F0.8_anchor_sequence_strictly_increasing_within_blocks": {
+  "value": true,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F0.8_id_blocks": {
+  "value": 34,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F2.6_rows_encoded_decoded": {
+  "value": 4558,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F2.7_max_err_z": {
+  "value": 0,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F2.7_max_err_rank": {
+  "value": 0,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F2.7_max_err_Abc": {
+  "value": 0,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F2.8_max_err_x_vs_given": {
+  "value": 10,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F2.8_max_err_x_vs_sorted": {
+  "value": 10,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F2.8_rows_with_any_error": {
+  "value": [
+   {
+    "id": 8316,
+    "date": "1983-04-19",
+    "seg": "S4",
+    "K": 40,
+    "x": [
+     6,
+     12,
+     13,
+     31,
+     34,
+     33
+    ],
+    "Abc": 14,
+    "z": 46848533,
+    "decoded_x": [
+     1,
+     17,
+     23,
+     24,
+     26,
+     34
+    ],
+    "decoded_Abc": 14,
+    "err_x_given": 10,
+    "err_x_sorted": 10
+   }
+  ],
+  "kind": "EMP",
+  "how": ""
+ },
+ "F2.6_unrank_remainder_nonzero": {
+  "value": 0,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F3.1_A_gap": {
+  "value": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    -1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    -1,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    -1,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    -1,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    -1,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1
+   ]
+  ],
+  "kind": "DEF",
+  "how": ""
+ },
+ "F3.1_b_gap": {
+  "value": [
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   37
+  ],
+  "kind": "DEF",
+  "how": ""
+ },
+ "F3.1_b_slack": {
+  "value": [
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
+   37
+  ],
+  "kind": "DEF",
+  "how": ""
+ },
+ "F6.1_J_rev": {
+  "value": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "kind": "DEF",
+  "how": ""
+ },
+ "F6.1_J_rev_7": {
+  "value": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "kind": "DEF",
+  "how": ""
+ },
+ "F3.4_file": {
+  "value": "results/S11_G_S_per_row.csv",
+  "kind": "DEF",
+  "how": ""
+ },
+ "F3.4_rows_written": {
+  "value": 1749,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F3.4_file_sha256": {
+  "value": "0be7a614446cbbca4f4c11e7f5b709b6b5f73f3c413db0448e90b4f743fcb870",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F3.4_first_row": {
+  "value": {
+   "date": "2011-03-05",
+   "x": [
+    2,
+    17,
+    19,
+    21,
+    26,
+    31
+   ],
+   "G": [
+    1,
+    15,
+    2,
+    2,
+    5,
+    5,
+    6
+   ],
+   "S": [
+    1,
+    14,
+    1,
+    1,
+    4,
+    4,
+    6
+   ]
+  },
+  "kind": "EMP",
+  "how": ""
+ },
+ "F3.4_last_row": {
+  "value": {
+   "date": "2026-11-07",
+   "x": [
+    2,
+    27,
+    28,
+    32,
+    35,
+    36
+   ],
+   "G": [
+    1,
+    25,
+    1,
+    4,
+    3,
+    1,
+    1
+   ],
+   "S": [
+    1,
+    24,
+    0,
+    3,
+    2,
+    0,
+    1
+   ]
+  },
+  "kind": "EMP",
+  "how": ""
+ },
+ "F3.4_G_column_min": {
+  "value": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "kind": "EMP",
+  "how": ""
+ },
+ "F3.4_S_column_min": {
+  "value": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "kind": "EMP",
+  "how": ""
+ },
+ "F3.4_G_column_max": {
+  "value": [
+   23,
+   27,
+   30,
+   25,
+   27,
+   22,
+   26
+  ],
+  "kind": "EMP",
+  "how": ""
+ },
+ "F4.15_pct_nS11_over_D": {
+  "value": "1325/123284",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F4.15_pct_nS11_over_D_50": {
+  "value": "0.01074754226014730216410888679796242821452905486518",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F4.15_pct_nS11_over_Deff": {
+  "value": "3300/305711",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F4.15_pct_nS11_over_Deff_50": {
+  "value": "0.01079450853911046707511342411624050165025138120643",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F5.6_first10_disagreements": {
+  "value": [
+   {
+    "x": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "y": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7
+    ],
+    "mu_recursion": 0,
+    "mu_claimed": 1,
+    "mu_corrected": 0
+   },
+   {
+    "x": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "y": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7
+    ],
+    "mu_recursion": 0,
+    "mu_claimed": -1,
+    "mu_corrected": 0
+   },
+   {
+    "x": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "y": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7
+    ],
+    "mu_recursion": 0,
+    "mu_claimed": 1,
+    "mu_corrected": 0
+   },
+   {
+    "x": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "y": [
+     1,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "mu_recursion": 0,
+    "mu_claimed": -1,
+    "mu_corrected": 0
+   },
+   {
+    "x": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "y": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "mu_recursion": 0,
+    "mu_claimed": 1,
+    "mu_corrected": 0
+   },
+   {
+    "x": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "y": [
+     5,
+     6,
+     7,
+     8,
+     10,
+     11
+    ],
+    "mu_recursion": 0,
+    "mu_claimed": 1,
+    "mu_corrected": 0
+   },
+   {
+    "x": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "y": [
+     5,
+     6,
+     7,
+     9,
+     10,
+     11
+    ],
+    "mu_recursion": 0,
+    "mu_claimed": -1,
+    "mu_corrected": 0
+   },
+   {
+    "x": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "y": [
+     5,
+     6,
+     8,
+     9,
+     10,
+     11
+    ],
+    "mu_recursion": 0,
+    "mu_claimed": 1,
+    "mu_corrected": 0
+   },
+   {
+    "x": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "y": [
+     5,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "mu_recursion": 0,
+    "mu_claimed": -1,
+    "mu_corrected": 0
+   },
+   {
+    "x": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "y": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "mu_recursion": 0,
+    "mu_claimed": 1,
+    "mu_corrected": 0
+   }
+  ],
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F5.2_replacement_note": {
+  "value": "T17(b) random sampling replaced by full proof (claim 14.1) covering all pairs",
+  "kind": "DEF",
+  "how": ""
+ },
+ "F6.8_multiplication_table_g_after_h": {
+  "value": {
+   "id": {
+    "id": "id",
+    "mux": "mux",
+    "muK": "muK",
+    "mux*muK": "mux*muK"
+   },
+   "mux": {
+    "id": "mux",
+    "mux": "id",
+    "muK": "mux*muK",
+    "mux*muK": "muK"
+   },
+   "muK": {
+    "id": "muK",
+    "mux": "mux*muK",
+    "muK": "id",
+    "mux*muK": "mux"
+   },
+   "mux*muK": {
+    "id": "mux*muK",
+    "mux": "muK",
+    "muK": "mux",
+    "mux*muK": "id"
+   }
+  },
+  "kind": "ENUM",
+  "how": "entry [g][h] = the unique element equal to g∘h on every state of D"
+ },
+ "F6.8_element_orders": {
+  "value": {
+   "id": 1,
+   "mux": 2,
+   "muK": 2,
+   "mux*muK": 2
+  },
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F7.2_distinct_x_in_S11": {
+  "value": 1749,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F7.2_distinct_rank_among_them": {
+  "value": 1749,
+  "kind": "EMP",
+  "how": ""
+ },
+ "F8.3-5_segment_min_max_violations": {
+  "value": [
+   {
+    "seg": "S1",
+    "min_six": 1,
+    "max_six": 39,
+    "min_abc": 1,
+    "max_abc": 39,
+    "rows_value_gt_NA": 0,
+    "rows_abc_gt_K": 0,
+    "rows_any_violation": 0,
+    "rows_value_lt1": 0
+   },
+   {
+    "seg": "S2",
+    "min_six": 2,
+    "max_six": 36,
+    "min_abc": 1,
+    "max_abc": 8,
+    "rows_value_gt_NA": 0,
+    "rows_abc_gt_K": 0,
+    "rows_any_violation": 0,
+    "rows_value_lt1": 0
+   },
+   {
+    "seg": "S3",
+    "min_six": 1,
+    "max_six": 39,
+    "min_abc": 1,
+    "max_abc": 39,
+    "rows_value_gt_NA": 0,
+    "rows_abc_gt_K": 0,
+    "rows_any_violation": 0,
+    "rows_value_lt1": 0
+   },
+   {
+    "seg": "S4",
+    "min_six": 1,
+    "max_six": 40,
+    "min_abc": 1,
+    "max_abc": 40,
+    "rows_value_gt_NA": 0,
+    "rows_abc_gt_K": 0,
+    "rows_any_violation": 0,
+    "rows_value_lt1": 0
+   },
+   {
+    "seg": "S5",
+    "min_six": 1,
+    "max_six": 42,
+    "min_abc": 1,
+    "max_abc": 42,
+    "rows_value_gt_NA": 0,
+    "rows_abc_gt_K": 0,
+    "rows_any_violation": 0,
+    "rows_value_lt1": 0
+   },
+   {
+    "seg": "S6",
+    "min_six": 1,
+    "max_six": 45,
+    "min_abc": 1,
+    "max_abc": 45,
+    "rows_value_gt_NA": 0,
+    "rows_abc_gt_K": 0,
+    "rows_any_violation": 0,
+    "rows_value_lt1": 0
+   },
+   {
+    "seg": "S7",
+    "min_six": 1,
+    "max_six": 49,
+    "min_abc": 1,
+    "max_abc": 49,
+    "rows_value_gt_NA": 0,
+    "rows_abc_gt_K": 0,
+    "rows_any_violation": 0,
+    "rows_value_lt1": 0
+   },
+   {
+    "seg": "S8",
+    "min_six": 1,
+    "max_six": 45,
+    "min_abc": 1,
+    "max_abc": 45,
+    "rows_value_gt_NA": 0,
+    "rows_abc_gt_K": 0,
+    "rows_any_violation": 0,
+    "rows_value_lt1": 0
+   },
+   {
+    "seg": "S9",
+    "min_six": 1,
+    "max_six": 34,
+    "min_abc": 1,
+    "max_abc": 10,
+    "rows_value_gt_NA": 0,
+    "rows_abc_gt_K": 0,
+    "rows_any_violation": 0,
+    "rows_value_lt1": 0
+   },
+   {
+    "seg": "S10",
+    "min_six": 1,
+    "max_six": 37,
+    "min_abc": 1,
+    "max_abc": 8,
+    "rows_value_gt_NA": 0,
+    "rows_abc_gt_K": 0,
+    "rows_any_violation": 0,
+    "rows_value_lt1": 0
+   },
+   {
+    "seg": "S11",
+    "min_six": 1,
+    "max_six": 37,
+    "min_abc": 1,
+    "max_abc": 7,
+    "rows_value_gt_NA": 0,
+    "rows_abc_gt_K": 0,
+    "rows_any_violation": 0,
+    "rows_value_lt1": 0
+   }
+  ],
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_even_n": {
+  "value": 874,
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_even_mean_z50": {
+  "value": "8208272.26315789473684210526315789473684210526315789473684",
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_even_std0_z50": {
+  "value": "4676916.14042646660023614664331778869031326937370285141846",
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_even_std1_z50": {
+  "value": "4679594.01991323307248252763082836566883733509461999040852",
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_even_mean_rowsum50": {
+  "value": "113.73569794050343249427917620137299771167048054919908",
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_even_mean_rank50": {
+  "value": "1172609.89359267734553775743707093821510297482837528604118",
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_even_sumG_set": {
+  "value": [
+   36
+  ],
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_even_sumS_set": {
+  "value": [
+   31
+  ],
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_odd_n": {
+  "value": 875,
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_odd_mean_z50": {
+  "value": "8123561.50628571428571428571428571428571428571428571428571",
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_odd_std0_z50": {
+  "value": "4681640.17966476173440202132879610096608959191677046800447",
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_odd_std1_z50": {
+  "value": "4684317.69785886301553101641228347618163488757690117374151",
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_odd_mean_rowsum50": {
+  "value": "114.54628571428571428571428571428571428571428571428571",
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_odd_mean_rank50": {
+  "value": "1160508.35428571428571428571428571428571428571428571428571",
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_odd_sumG_set": {
+  "value": [
+   36
+  ],
+  "kind": "EMP",
+  "how": ""
+ },
+ "tr_parity1_odd_sumS_set": {
+  "value": [
+   31
+  ],
+  "kind": "EMP",
+  "how": ""
+ },
+ "F8.15_Delta_mean_x1": {
+  "value": "38/7",
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_Delta_mean_x1_50": {
+  "value": "5.42857142857142857142857142857142857142857142857142",
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_equals_k*38/7_x1": {
+  "value": true,
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_S11_minus_Delta_mean_x1": {
+  "value": "211/4081",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F8.15_S11_minus_Delta_mean_x1_50": {
+  "value": "0.05170301396716491056113697623131585395736339132565",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F8.15_Delta_mean_x2": {
+  "value": "76/7",
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_Delta_mean_x2_50": {
+  "value": "10.85714285714285714285714285714285714285714285714285",
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_equals_k*38/7_x2": {
+  "value": true,
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_S11_minus_Delta_mean_x2": {
+  "value": "811/12243",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F8.15_S11_minus_Delta_mean_x2_50": {
+  "value": "0.06624193416646246834926080209099077023605325492117",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F8.15_Delta_mean_x3": {
+  "value": "114/7",
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_Delta_mean_x3_50": {
+  "value": "16.28571428571428571428571428571428571428571428571428",
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_equals_k*38/7_x3": {
+  "value": true,
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_S11_minus_Delta_mean_x3": {
+  "value": "268/12243",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F8.15_S11_minus_Delta_mean_x3_50": {
+  "value": "0.02189005962590868251245609736175773911622968226741",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F8.15_Delta_mean_x4": {
+  "value": "152/7",
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_Delta_mean_x4_50": {
+  "value": "21.71428571428571428571428571428571428571428571428571",
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_equals_k*38/7_x4": {
+  "value": true,
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_S11_minus_Delta_mean_x4": {
+  "value": "-241/4081",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F8.15_S11_minus_Delta_mean_x4_50": {
+  "value": "-0.05905415339377603528546924773339867679490320999754",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F8.15_Delta_mean_x5": {
+  "value": "190/7",
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_Delta_mean_x5_50": {
+  "value": "27.14285714285714285714285714285714285714285714285714",
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_equals_k*38/7_x5": {
+  "value": true,
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_S11_minus_Delta_mean_x5": {
+  "value": "3/371",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F8.15_S11_minus_Delta_mean_x5_50": {
+  "value": "0.00808625336927223719676549865229110512129380053908",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F8.15_Delta_mean_x6": {
+  "value": "228/7",
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_Delta_mean_x6_50": {
+  "value": "32.57142857142857142857142857142857142857142857142857",
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_equals_k*38/7_x6": {
+  "value": true,
+  "kind": "ENUM",
+  "how": ""
+ },
+ "F8.15_S11_minus_Delta_mean_x6": {
+  "value": "641/12243",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F8.15_S11_minus_Delta_mean_x6_50": {
+  "value": "0.05235644858286367720329984480927877154292248631871",
+  "kind": "EMP",
+  "how": ""
+ },
+ "F9.3_det_float64": {
+  "value": "41687.999999999345",
+  "kind": "PROOF",
+  "how": ""
+ },
+ "F9.3_abs_gap_float_vs_exact": {
+  "value": "6.548361852765083e-10",
+  "kind": "PROOF",
+  "how": ""
+ },
+ "claims_numeric": {
+  "value": [
+   {
+    "id": "N001",
+    "line": 10,
+    "quote": "|Delta| = comb(37, 6) = 2,324,784",
+    "claimed": "2,324,784",
+    "correct": "2324784",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N002",
+    "line": 11,
+    "quote": "|K| = 7",
+    "claimed": "7",
+    "correct": "7",
+    "correct_label": "הגדרה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N003",
+    "line": 13,
+    "quote": "|D| = 7 * comb(37, 6) = 16,273,488",
+    "claimed": "16,273,488",
+    "correct": "16273488",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N004",
+    "line": 14,
+    "quote": "887,503,681 / 720",
+    "claimed": "887,503,681",
+    "correct": "887503681",
+    "correct_label": "31^6",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N005",
+    "line": 14,
+    "quote": "= 108,211.77916666667",
+    "claimed": "108,211.77916666667",
+    "correct": "1232644.00138888888888888888888888888888888888888888888888",
+    "correct_label": "Vol(P), 50 ספרות",
+    "verdict": "לא תואם",
+    "note": ""
+   },
+   {
+    "id": "N006",
+    "line": 15,
+    "quote": "[S1:39, S2:36, S3:39, S4:40, S5:42, S6:45, S7:49, S8:45, S9:34, S10:37, S11:37]",
+    "claimed": "[39, 36, 39, 40, 42, 45, 49, 45, 34, 37, 37]",
+    "correct": "[39, 36, 39, 40, 42, 45, 49, 45, 34, 37, 37]",
+    "correct_label": "segments.csv (מותנה)",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N007",
+    "line": 16,
+    "quote": "Total_1968_2026: 4558",
+    "claimed": "4558",
+    "correct": "4558",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N008",
+    "line": 16,
+    "quote": "S11_Segment: 1749",
+    "claimed": "1749",
+    "correct": "1749",
+    "correct_label": "S11 בלי מודל",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N009",
+    "line": 16,
+    "quote": "Active_328_Window: 328",
+    "claimed": "328",
+    "correct": "328",
+    "correct_label": "W328",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N010",
+    "line": 43,
+    "quote": "= 16,252,467 / 16,273,488",
+    "claimed": "16,252,467",
+    "correct": "16252467",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N011",
+    "line": 43,
+    "quote": "(99.870827%",
+    "claimed": "99.870827",
+    "correct": "99.87082670906200317965023847376788553259141494435612  (= 251275/2516)",
+    "correct_label": "אחוז מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N012",
+    "line": 43,
+    "quote": "Rejected = 21,021)",
+    "claimed": "21,021",
+    "correct": "21021",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N013",
+    "line": 44,
+    "quote": "= 16,272,018 / 16,273,488",
+    "claimed": "16,272,018",
+    "correct": "16272018",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N014",
+    "line": 44,
+    "quote": "(99.990967%",
+    "claimed": "99.990967",
+    "correct": "99.99096690273160861396155513802572626102037866743749  (= 1383675/13838)",
+    "correct_label": "אחוז מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N015",
+    "line": 44,
+    "quote": "Rejected = 1,470)",
+    "claimed": "1,470",
+    "correct": "1470",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N016",
+    "line": 45,
+    "quote": "= 16,266,320 / 16,273,488",
+    "claimed": "16,266,320",
+    "correct": "16266320",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N017",
+    "line": 45,
+    "quote": "(99.955953%",
+    "claimed": "99.955953",
+    "correct": "99.95595289712936771760301172065877948230889407359995  (= 14523500/145299)",
+    "correct_label": "אחוז מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N018",
+    "line": 45,
+    "quote": "Rejected = 7,168)",
+    "claimed": "7,168",
+    "correct": "7168",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N019",
+    "line": 46,
+    "quote": "= 16,242,324 / 16,273,488",
+    "claimed": "16,242,324",
+    "correct": "16242324",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N020",
+    "line": 46,
+    "quote": "(99.808504%",
+    "claimed": "99.808504",
+    "correct": "99.80849833791010261598496892614539673363202774967480  (= 690575/6919)",
+    "correct_label": "אחוז מדויק",
+    "verdict": "לא תואם",
+    "note": ""
+   },
+   {
+    "id": "N021",
+    "line": 46,
+    "quote": "Rejected = 31,164)",
+    "claimed": "31,164",
+    "correct": "31164",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N022",
+    "line": 47,
+    "quote": "= 16,256,982 / 16,273,488",
+    "claimed": "16,256,982",
+    "correct": "16256982",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N023",
+    "line": 47,
+    "quote": "(99.898571%",
+    "claimed": "99.898571",
+    "correct": "99.89857122210063386533974769268886915945739475151239  (= 9676775/96866)",
+    "correct_label": "אחוז מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N024",
+    "line": 47,
+    "quote": "Rejected = 16,506)",
+    "claimed": "16,506",
+    "correct": "16506",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N025",
+    "line": 48,
+    "quote": "= 16,263,286 / 16,273,488",
+    "claimed": "16,263,286",
+    "correct": "16263286",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N026",
+    "line": 48,
+    "quote": "(99.937309%",
+    "claimed": "99.937309",
+    "correct": "99.93730907596453814941209899193092470403394773142672  (= 203291075/2034186)",
+    "correct_label": "אחוז מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N027",
+    "line": 48,
+    "quote": "Rejected = 10,202)",
+    "claimed": "10,202",
+    "correct": "10202",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N028",
+    "line": 51,
+    "quote": "= 2,318,040  / 2,324,784",
+    "claimed": "2,318,040",
+    "correct": "2318040",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N029",
+    "line": 51,
+    "quote": "(99.709909%",
+    "claimed": "99.709909",
+    "correct": "99.70990853343794520265108500402618049676873206284970",
+    "correct_label": "אחוז מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N030",
+    "line": 51,
+    "quote": "Rejected = 6,744)",
+    "claimed": "6,744",
+    "correct": "6744",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N031",
+    "line": 52,
+    "quote": "= 16,202,683 / 16,273,488",
+    "claimed": "16,202,683",
+    "correct": "16202683",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N032",
+    "line": 52,
+    "quote": "(99.564906%",
+    "claimed": "99.564906",
+    "correct": "99.56490581490581490581490581490581490581490581490581",
+    "correct_label": "אחוז מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N033",
+    "line": 52,
+    "quote": "Rejected = 70,805)",
+    "claimed": "70,805",
+    "correct": "70805",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N034",
+    "line": 53,
+    "quote": "= 0.0001074754",
+    "claimed": "0.0001074754",
+    "correct": "0.00010747542260147302164108886797962428214529054865  (= 53/493136)",
+    "correct_label": "יחס מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N035",
+    "line": 53,
+    "quote": "(0.01074754%)",
+    "claimed": "0.01074754",
+    "correct": "0.01074754226014730216410888679796242821452905486518  (= 1325/123284)",
+    "correct_label": "באחוזים",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N036",
+    "line": 54,
+    "quote": "= 0.0001079451",
+    "claimed": "0.0001079451",
+    "correct": "0.00010794508539110467075113424116240501650251381206  (= 33/305711)",
+    "correct_label": "יחס מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N037",
+    "line": 54,
+    "quote": "(0.01079451%)",
+    "claimed": "0.01079451",
+    "correct": "0.01079450853911046707511342411624050165025138120643  (= 3300/305711)",
+    "correct_label": "באחוזים",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N038",
+    "line": 67,
+    "quote": "Rank(A_gap) = 6",
+    "claimed": "6",
+    "correct": "6",
+    "correct_label": "דרגה מדויקת",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N039",
+    "line": 78,
+    "quote": "Verified 1749 / 1749 S11 rows",
+    "claimed": "1749",
+    "correct": "1749",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N040",
+    "line": 87,
+    "quote": "Row_Sums(E_supp) = [2324784, 2324784, 2324784, 2324784, 2324784, 2324784]^T",
+    "claimed": "2324784",
+    "correct": "2324784",
+    "correct_label": "סכום שורה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N041",
+    "line": 88,
+    "quote": "each = comb(36, 5) = 376,992",
+    "claimed": "376,992",
+    "correct": "376992",
+    "correct_label": "סכום עמודה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N042",
+    "line": 91,
+    "quote": "Row 0 (Q): [",
+    "claimed": "[376992, 324632, 278256, 237336, 201376, 169911, 142506, 118755, 98280, 80730, 65780, 53130, 42504, 33649, 26334, 20349, 15504, 11628, 8568, 6188, 4368, 3003, 2002, 1287, 792, 462, 252, 126, 56, 21, 6, 1, 0, 0, 0, 0, 0]",
+    "correct": "[376992, 324632, 278256, 237336, 201376, 169911, 142506, 118755, 98280, 80730, 65780, 53130, 42504, 33649, 26334, 20349, 15504, 11628, 8568, 6188, 4368, 3003, 2002, 1287, 792, 462, 252, 126, 56, 21, 6, 1, 0, 0, 0, 0, 0]",
+    "correct_label": "נוסחה = ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N043",
+    "line": 92,
+    "quote": "Row 1 (W): [",
+    "claimed": "[0, 52360, 92752, 122760, 143840, 157325, 164430, 166257, 163800, 157950, 149500, 139150, 127512, 115115, 102410, 89775, 77520, 65892, 55080, 45220, 36400, 28665, 22022, 16445, 11880, 8250, 5460, 3402, 1960, 1015, 450, 155, 32, 0, 0, 0, 0]",
+    "correct": "[0, 52360, 92752, 122760, 143840, 157325, 164430, 166257, 163800, 157950, 149500, 139150, 127512, 115115, 102410, 89775, 77520, 65892, 55080, 45220, 36400, 28665, 22022, 16445, 11880, 8250, 5460, 3402, 1960, 1015, 450, 155, 32, 0, 0, 0, 0]",
+    "correct_label": "נוסחה = ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N044",
+    "line": 93,
+    "quote": "Row 2 (E): [",
+    "claimed": "[0, 0, 5984, 16368, 29760, 44950, 60900, 76734, 91728, 105300, 117000, 126500, 133584, 138138, 140140, 139650, 136800, 131784, 124848, 116280, 106400, 95550, 84084, 72358, 60720, 49500, 39000, 29484, 21168, 14210, 8700, 4650, 1984, 528, 0, 0, 0]",
+    "correct": "[0, 0, 5984, 16368, 29760, 44950, 60900, 76734, 91728, 105300, 117000, 126500, 133584, 138138, 140140, 139650, 136800, 131784, 124848, 116280, 106400, 95550, 84084, 72358, 60720, 49500, 39000, 29484, 21168, 14210, 8700, 4650, 1984, 528, 0, 0, 0]",
+    "correct_label": "נוסחה = ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N045",
+    "line": 94,
+    "quote": "Row 3 (R): [",
+    "claimed": "[0, 0, 0, 528, 1984, 4650, 8700, 14210, 21168, 29484, 39000, 49500, 60720, 72358, 84084, 95550, 106400, 116280, 124848, 131784, 136800, 139650, 140140, 138138, 133584, 126500, 117000, 105300, 91728, 76734, 60900, 44950, 29760, 16368, 5984, 0, 0]",
+    "correct": "[0, 0, 0, 528, 1984, 4650, 8700, 14210, 21168, 29484, 39000, 49500, 60720, 72358, 84084, 95550, 106400, 116280, 124848, 131784, 136800, 139650, 140140, 138138, 133584, 126500, 117000, 105300, 91728, 76734, 60900, 44950, 29760, 16368, 5984, 0, 0]",
+    "correct_label": "נוסחה = ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N046",
+    "line": 95,
+    "quote": "Row 4 (T): [",
+    "claimed": "[0, 0, 0, 0, 32, 155, 450, 1015, 1960, 3402, 5460, 8250, 11880, 16445, 22022, 28665, 36400, 45220, 55080, 65892, 77520, 89775, 102410, 115115, 127512, 139150, 149500, 157950, 163800, 166257, 164430, 157325, 143840, 122760, 92752, 52360, 0]",
+    "correct": "[0, 0, 0, 0, 32, 155, 450, 1015, 1960, 3402, 5460, 8250, 11880, 16445, 22022, 28665, 36400, 45220, 55080, 65892, 77520, 89775, 102410, 115115, 127512, 139150, 149500, 157950, 163800, 166257, 164430, 157325, 143840, 122760, 92752, 52360, 0]",
+    "correct_label": "נוסחה = ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N047",
+    "line": 96,
+    "quote": "Row 5 (y): [",
+    "claimed": "[0, 0, 0, 0, 0, 1, 6, 21, 56, 126, 252, 462, 792, 1287, 2002, 3003, 4368, 6188, 8568, 11628, 15504, 20349, 26334, 33649, 42504, 53130, 65780, 80730, 98280, 118755, 142506, 169911, 201376, 237336, 278256, 324632, 376992]",
+    "correct": "[0, 0, 0, 0, 0, 1, 6, 21, 56, 126, 252, 462, 792, 1287, 2002, 3003, 4368, 6188, 8568, 11628, 15504, 20349, 26334, 33649, 42504, 53130, 65780, 80730, 98280, 118755, 142506, 169911, 201376, 237336, 278256, 324632, 376992]",
+    "correct_label": "נוסחה = ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N048",
+    "line": 101,
+    "quote": "Theoretical_Coordinate_Bounds_Vector_Min = [1, 2, 3, 4, 5, 6]^T",
+    "claimed": "[1, 2, 3, 4, 5, 6]",
+    "correct": "[1, 2, 3, 4, 5, 6]",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N049",
+    "line": 102,
+    "quote": "Theoretical_Coordinate_Bounds_Vector_Max = [32, 33, 34, 35, 36, 37]^T",
+    "claimed": "[32, 33, 34, 35, 36, 37]",
+    "correct": "[32, 33, 34, 35, 36, 37]",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N050",
+    "line": 103,
+    "quote": "Theoretical_Row_Sum_Bounds = [21, 207]",
+    "claimed": "[21, 207]",
+    "correct": "[21, 207]",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N051",
+    "line": 104,
+    "quote": "Empirical_S11_Coordinate_Min = [1, 2, 3, 4, 7, 11]^T",
+    "claimed": "[1, 2, 3, 4, 7, 11]",
+    "correct": "[1, 2, 3, 4, 7, 11]",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N052",
+    "line": 105,
+    "quote": "Empirical_S11_Coordinate_Max = [24, 32, 34, 35, 36, 37]^T",
+    "claimed": "[24, 32, 34, 35, 36, 37]",
+    "correct": "[24, 32, 34, 35, 36, 37]",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N053",
+    "line": 106,
+    "quote": "Empirical_S11_Row_Sum_Bounds = [39, 187]",
+    "claimed": "[39, 187]",
+    "correct": "[39, 187]",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N054",
+    "line": 106,
+    "quote": "(Mean = 114.15",
+    "claimed": "114.15",
+    "correct": "114.14122355631789594053744997141223556317895940537449  (= 199633/1749)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "לא תואם",
+    "note": ""
+   },
+   {
+    "id": "N055",
+    "line": 106,
+    "quote": "Std = 26.84)",
+    "claimed": "26.84",
+    "correct": "24.46834477065541268272967693701569966270731367920255",
+    "correct_label": "ddof=0",
+    "verdict": "לא תואם",
+    "note": ""
+   },
+   {
+    "id": "N056",
+    "line": 108,
+    "quote": "= 1,716 tuples",
+    "claimed": "1,716",
+    "correct": "3003",
+    "correct_label": "ספירה מלאה, Q>23",
+    "verdict": "לא תואם",
+    "note": ""
+   },
+   {
+    "id": "N057",
+    "line": 108,
+    "quote": "(12,012 states)",
+    "claimed": "12,012",
+    "correct": "21021",
+    "correct_label": "ספירה מלאה, מצבים",
+    "verdict": "לא תואם",
+    "note": ""
+   },
+   {
+    "id": "N058",
+    "line": 109,
+    "quote": "= 210 tuples",
+    "claimed": "210",
+    "correct": "210",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N059",
+    "line": 109,
+    "quote": "(1,470 states)",
+    "claimed": "1,470",
+    "correct": "1470",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N060",
+    "line": 110,
+    "quote": "Q=24 (1 row)",
+    "claimed": "1",
+    "correct": "1",
+    "correct_label": "שורות S11 שנכשלות ב־E4 (Q>23)",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N061",
+    "line": 110,
+    "quote": "Abc in {R,T,y} (2 rows)",
+    "claimed": "2",
+    "correct": "2",
+    "correct_label": "שורות S11 שנכשלות ב־E2",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N062",
+    "line": 110,
+    "quote": "(min=39)",
+    "claimed": "39",
+    "correct": "39",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N063",
+    "line": 110,
+    "quote": "(max=187)",
+    "claimed": "187",
+    "correct": "187",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N064",
+    "line": 116,
+    "quote": "n=874)",
+    "claimed": "874",
+    "correct": "874",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N065",
+    "line": 116,
+    "quote": "z_mean=8,044,098.24",
+    "claimed": "8,044,098.24",
+    "correct": "8044098.23569794050343249427917620137299771167048054919908  (= 3515270929/437)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N066",
+    "line": 116,
+    "quote": "z_std=4,762,278.61",
+    "claimed": "4,762,278.61",
+    "correct": "4762278.61250277834706008801870477005288590331194502045782",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": "המוסכמה לא צוינה בממצאים; נבדקו שתיהן"
+   },
+   {
+    "id": "N067",
+    "line": 116,
+    "quote": "sum_mean=113.76",
+    "claimed": "113.76",
+    "correct": "113.75629290617848970251716247139588100686498855835240  (= 99423/874)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N068",
+    "line": 117,
+    "quote": "n=875)",
+    "claimed": "875",
+    "correct": "875",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N069",
+    "line": 117,
+    "quote": "z_mean=8,287,547.91",
+    "claimed": "8,287,547.91",
+    "correct": "8287547.90628571428571428571428571428571428571428571428571  (= 7251604418/875)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N070",
+    "line": 117,
+    "quote": "z_std=4,597,495.77",
+    "claimed": "4,597,495.77",
+    "correct": "4597495.76859452586869669282531638697346952944898999337019",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": "המוסכמה לא צוינה בממצאים; נבדקו שתיהן"
+   },
+   {
+    "id": "N071",
+    "line": 117,
+    "quote": "sum_mean=114.53",
+    "claimed": "114.53",
+    "correct": "114.52571428571428571428571428571428571428571428571428  (= 20042/175)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N072",
+    "line": 119,
+    "quote": "n=875)",
+    "claimed": "875",
+    "correct": "875",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N073",
+    "line": 119,
+    "quote": "z_mean=8,123,561.51",
+    "claimed": "8,123,561.51",
+    "correct": "8123561.50628571428571428571428571428571428571428571428571  (= 7108116318/875)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N074",
+    "line": 119,
+    "quote": "z_std=4,684,317.70",
+    "claimed": "4,684,317.70",
+    "correct": "4684317.69785886301553101641228347618163488757690117374151",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": "המוסכמה לא צוינה בממצאים; נבדקו שתיהן"
+   },
+   {
+    "id": "N075",
+    "line": 119,
+    "quote": "sum_mean=114.55",
+    "claimed": "114.55",
+    "correct": "114.54628571428571428571428571428571428571428571428571  (= 100228/875)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N076",
+    "line": 120,
+    "quote": "n=874)",
+    "claimed": "874",
+    "correct": "874",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N077",
+    "line": 120,
+    "quote": "z_mean=8,208,272.26",
+    "claimed": "8,208,272.26",
+    "correct": "8208272.26315789473684210526315789473684210526315789473684  (= 155957173/19)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N078",
+    "line": 120,
+    "quote": "z_std=4,679,594.02",
+    "claimed": "4,679,594.02",
+    "correct": "4679594.01991323307248252763082836566883733509461999040852",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": "המוסכמה לא צוינה בממצאים; נבדקו שתיהן"
+   },
+   {
+    "id": "N079",
+    "line": 120,
+    "quote": "sum_mean=113.74",
+    "claimed": "113.74",
+    "correct": "113.73569794050343249427917620137299771167048054919908  (= 99405/874)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N080",
+    "line": 122,
+    "quote": "n=583)",
+    "claimed": "583",
+    "correct": "583",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N081",
+    "line": 122,
+    "quote": "z_mean=8,184,734.62",
+    "claimed": "8,184,734.62",
+    "correct": "8184734.62092624356775300171526586620926243567753001715265  (= 4771700284/583)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N082",
+    "line": 122,
+    "quote": "z_std=4,742,281.16",
+    "claimed": "4,742,281.16",
+    "correct": "4742281.16177535213290077594252095397264015681264673651211",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": "המוסכמה לא צוינה בממצאים; נבדקו שתיהן"
+   },
+   {
+    "id": "N083",
+    "line": 122,
+    "quote": "sum_mean=114.22",
+    "claimed": "114.22",
+    "correct": "114.22469982847341337907375643224699828473413379073756  (= 66593/583)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N084",
+    "line": 123,
+    "quote": "n=583)",
+    "claimed": "583",
+    "correct": "583",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N085",
+    "line": 123,
+    "quote": "z_mean=8,004,477.51",
+    "claimed": "8,004,477.51",
+    "correct": "8004477.51114922813036020583190394511149228130360205831903  (= 4666610389/583)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N086",
+    "line": 123,
+    "quote": "z_std=4,759,447.87",
+    "claimed": "4,759,447.87",
+    "correct": "4759447.87056089579501195650939498875596657862166776545444",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": "המוסכמה לא צוינה בממצאים; נבדקו שתיהן"
+   },
+   {
+    "id": "N087",
+    "line": 123,
+    "quote": "sum_mean=113.64",
+    "claimed": "113.64",
+    "correct": "113.63636363636363636363636363636363636363636363636363  (= 1250/11)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N088",
+    "line": 124,
+    "quote": "n=583)",
+    "claimed": "583",
+    "correct": "583",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N089",
+    "line": 124,
+    "quote": "z_mean=8,308,465.87",
+    "claimed": "8,308,465.87",
+    "correct": "8308465.87135506003430531732418524871355060034305317324185  (= 4843835603/583)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N090",
+    "line": 124,
+    "quote": "z_std=4,540,578.20",
+    "claimed": "4,540,578.20",
+    "correct": "4540578.20381001661964432722267784226941757784224087763165",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": "המוסכמה לא צוינה בממצאים; נבדקו שתיהן"
+   },
+   {
+    "id": "N091",
+    "line": 124,
+    "quote": "sum_mean=114.56",
+    "claimed": "114.56",
+    "correct": "114.56260720411663807890222984562607204116638078902229  (= 66790/583)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N092",
+    "line": 130,
+    "quote": "Mean_Vector_Empirical   = [5.48, 10.92, 16.31, 21.66, 27.15, 32.62]^T",
+    "claimed": "[5.48, 10.92, 16.31, 21.66, 27.15, 32.62]",
+    "correct": "[3195/583, 19105/1749, 28522/1749, 12625/583, 1439/53, 57059/1749]",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N093",
+    "line": 131,
+    "quote": "= [5.4286, 10.8571, 16.2857, 21.7143, 27.1429, 32.5714]^T",
+    "claimed": "[5.4286, 10.8571, 16.2857, 21.7143, 27.1429, 32.5714]",
+    "correct": "[38/7, 76/7, 114/7, 152/7, 190/7, 228/7]",
+    "correct_label": "ממוצע על כל Δ, ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N094",
+    "line": 132,
+    "quote": "Std_Vector_Empirical    = [4.36, 5.59, 6.18, 6.00, 5.46, 4.19]^T",
+    "claimed": "[4.36, 5.59, 6.18, 6.00, 5.46, 4.19]",
+    "correct": "[4.36287184381498149833901303133865526231381260148461, 5.59204923293689123973853527074296426781964536669904, 6.18000896364530008259702041656892082229443343714105, 6.00272176211160757198620285522807931350130429416320, 5.45997245109374582919013836702092303265978509309810, 4.19452968258718977658826834515663286375073232471555]",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N095",
+    "line": 132,
+    "quote": "Std_Vector_Empirical    = [4.36, 5.59, 6.18, 6.00, 5.46, 4.19]^T",
+    "claimed": "[4.36, 5.59, 6.18, 6.00, 5.46, 4.19]",
+    "correct": "[4.36162441795851451656852339969730435482911997975464, 5.59045036250165467114120900932672553206248218635108, 6.17824198463458775540897850659162989715201890917577, 6.00100547279500746527973994549624471999995783744942, 5.45841134385637711785027568941062205522866931135913, 4.19333038887215774872441078546756424816738136687638]",
+    "correct_label": "ddof=0",
+    "verdict": "תואם",
+    "note": "אותה טענה מול המוסכמה השנייה"
+   },
+   {
+    "id": "N096",
+    "line": 133,
+    "quote": "Interval_Mean_Vector_G  = [4.4803, 5.4431, 5.3842, 5.3476, 5.4957, 5.4728, 4.3762]^T",
+    "claimed": "[4.4803, 5.4431, 5.3842, 5.3476, 5.4957, 5.4728, 4.3762]",
+    "correct": "[2612/583, 9520/1749, 3139/583, 9353/1749, 3204/583, 9572/1749, 7654/1749]",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N097",
+    "line": 135,
+    "quote": "occupied = 262",
+    "claimed": "262",
+    "correct": "262",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N098",
+    "line": 135,
+    "quote": "comb(37, 2)=666",
+    "claimed": "666",
+    "correct": "666",
+    "correct_label": "C(37,2)",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N099",
+    "line": 135,
+    "quote": "(39.3393%)",
+    "claimed": "39.3393",
+    "correct": "39.33933933933933933933933933933933933933933933933933",
+    "correct_label": "אחוז",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N100",
+    "line": 135,
+    "quote": "max_cell_freq = 55",
+    "claimed": "55",
+    "correct": "55",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N101",
+    "line": 136,
+    "quote": "occupied = 1,102",
+    "claimed": "1,102",
+    "correct": "1102",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N102",
+    "line": 136,
+    "quote": "comb(37, 3)=7,770",
+    "claimed": "7,770",
+    "correct": "7770",
+    "correct_label": "C(37,3)",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N103",
+    "line": 136,
+    "quote": "(14.1828%)",
+    "claimed": "14.1828",
+    "correct": "14.18275418275418275418275418275418275418275418275418",
+    "correct_label": "אחוז",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N104",
+    "line": 136,
+    "quote": "max_cell_freq = 10",
+    "claimed": "10",
+    "correct": "10",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N105",
+    "line": 149,
+    "quote": "Max_Error_z(4558 rows) = 0",
+    "claimed": "0",
+    "correct": "0",
+    "correct_label": "כל הקובץ (מותנה)",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N106",
+    "line": 149,
+    "quote": "Max_Error_rank(4558 rows) = 0",
+    "claimed": "0",
+    "correct": "0",
+    "correct_label": "כל הקובץ (מותנה)",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N107",
+    "line": 149,
+    "quote": "Max_Error_Abc(4558 rows) = 0",
+    "claimed": "0",
+    "correct": "0",
+    "correct_label": "כל הקובץ (מותנה)",
+    "verdict": "תואם",
+    "note": "הממצאים לא דיווחו את השגיאה ב־x, שאינה אפס (סעיף 09)"
+   },
+   {
+    "id": "N108",
+    "line": 150,
+    "quote": "Unique_z_S11 = 1749",
+    "claimed": "1749",
+    "correct": "1749",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N109",
+    "line": 160,
+    "quote": "Mean(dz) = +5,139.65",
+    "claimed": "+5,139.65",
+    "correct": "5139.65217391304347826086956521739130434782608695652173  (= 118212/23)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N110",
+    "line": 160,
+    "quote": "Std(dz) = 6,499,365.24",
+    "claimed": "6,499,365.24",
+    "correct": "6499365.24458217511521008079293922292128784695556109652730",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": "המוסכמה לא צוינה"
+   },
+   {
+    "id": "N111",
+    "line": 160,
+    "quote": "Min(dz) = -16,189,066",
+    "claimed": "-16,189,066",
+    "correct": "-16189066",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N112",
+    "line": 160,
+    "quote": "Max(dz) = +15,706,594",
+    "claimed": "+15,706,594",
+    "correct": "15706594",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N113",
+    "line": 161,
+    "quote": "mean = 35.43",
+    "claimed": "35.43",
+    "correct": "35.43135011441647597254004576659038901601830663615560  (= 30967/874)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N114",
+    "line": 161,
+    "quote": "min = 4",
+    "claimed": "4",
+    "correct": "4",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N115",
+    "line": 161,
+    "quote": "max = 115",
+    "claimed": "115",
+    "correct": "115",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N116",
+    "line": 162,
+    "quote": "mean = 11.18",
+    "claimed": "11.18",
+    "correct": "11.18135011441647597254004576659038901601830663615560  (= 19545/1748)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N117",
+    "line": 162,
+    "quote": "min = 2",
+    "claimed": "2",
+    "correct": "2",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N118",
+    "line": 162,
+    "quote": "max = 27",
+    "claimed": "27",
+    "correct": "27",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N119",
+    "line": 163,
+    "quote": "Corr(z_t, dz_t) = -0.6942",
+    "claimed": "-0.6942",
+    "correct": "-0.69416970305416999328572493880772895157635832383898",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N120",
+    "line": 163,
+    "quote": "(328-window: -0.6978)",
+    "claimed": "-0.6978",
+    "correct": "-0.69761169803150694829591646039881284211252603873019",
+    "correct_label": "W328 כרונולוגי",
+    "verdict": "תואם רק במוסכמה חלופית: W328 בסדר הפוך",
+    "note": ""
+   },
+   {
+    "id": "N121",
+    "line": 164,
+    "quote": "Corr(dz_t, dz_{t+1}) = -0.4728",
+    "claimed": "-0.4728",
+    "correct": "-0.48415328255422438316289610712135473143273277675030",
+    "correct_label": "S11",
+    "verdict": "לא תואם: הערך שייך ל־W328 ולא ל־S11",
+    "note": ""
+   },
+   {
+    "id": "N122",
+    "line": 165,
+    "quote": "= -0.8061",
+    "claimed": "-0.8061",
+    "correct": "-0.80608003709485116006972688333667797454003352210693",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N123",
+    "line": 165,
+    "quote": "(328-window: -0.8133)",
+    "claimed": "-0.8133",
+    "correct": "-0.81328942574049282293901155444321805172850692553032",
+    "correct_label": "W328 כרונולוגי",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N124",
+    "line": 166,
+    "quote": "Mean(dz_even) = +90,922.8",
+    "claimed": "+90,922.8",
+    "correct": "90922.84439359267734553775743707093821510297482837528604  (= 39733283/437)",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N125",
+    "line": 166,
+    "quote": "Mean(dz_odd) = -80,643.5",
+    "claimed": "-80,643.5",
+    "correct": "-80643.54004576659038901601830663615560640732265446224256  (= -35241227/437)",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N126",
+    "line": 167,
+    "quote": "Mean(dz_even) = -388,495.9",
+    "claimed": "-388,495.9",
+    "correct": "-388495.90243902439024390243902439024390243902439024390243  (= -15928332/41)",
+    "correct_label": "W328 כרונולוגי",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N127",
+    "line": 167,
+    "quote": "Mean(dz_odd) = +465,417.6",
+    "claimed": "+465,417.6",
+    "correct": "465417.62576687116564417177914110429447852760736196319018  (= 75863073/163)",
+    "correct_label": "W328 כרונולוגי",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N128",
+    "line": 168,
+    "quote": "79.47% (S11)",
+    "claimed": "79.47",
+    "correct": "79.41730513542545036898223812074791807892498998497700",
+    "correct_label": "(i) f>0.25",
+    "verdict": "תואם רק במוסכמה חלופית: (ii) f>=0.25",
+    "note": "הווריאנט לא צוין"
+   },
+   {
+    "id": "N129",
+    "line": 168,
+    "quote": "76.41% (328-window)",
+    "claimed": "76.41",
+    "correct": "76.40801046800006296092464458056355182275790537570100",
+    "correct_label": "(i) f>0.25",
+    "verdict": "תואם",
+    "note": "הווריאנט לא צוין"
+   },
+   {
+    "id": "N130",
+    "line": 188,
+    "quote": "Duality_Verification_S11: 1749 / 1749",
+    "claimed": "1749",
+    "correct": "1749",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N131",
+    "line": 193,
+    "quote": "= 21.14879715 bits",
+    "claimed": "21.14879715",
+    "correct": "21.14866524829534673520694149632902012987676481135739",
+    "correct_label": "log2 C(37,6)",
+    "verdict": "לא תואם",
+    "note": ""
+   },
+   {
+    "id": "N132",
+    "line": 194,
+    "quote": "H_Control = log2(7) = 2.80735492",
+    "claimed": "2.80735492",
+    "correct": "2.80735492205760410744196931723183080864102662596614",
+    "correct_label": "log2 7",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N133",
+    "line": 195,
+    "quote": "= 23.95615207 bits/state",
+    "claimed": "23.95615207",
+    "correct": "23.95602017035295084264891081356085093851779143732353",
+    "correct_label": "log2 |D|",
+    "verdict": "לא תואם",
+    "note": ""
+   },
+   {
+    "id": "N134",
+    "line": 196,
+    "quote": "= 31.25672133 + 2.80735492",
+    "claimed": "31.25672133",
+    "correct": "31.25672019377369869114682506567905299856854981803312",
+    "correct_label": "6 log2 37",
+    "verdict": "לא תואם",
+    "note": ""
+   },
+   {
+    "id": "N135",
+    "line": 196,
+    "quote": "= 34.06407625 bits/state",
+    "claimed": "34.06407625",
+    "correct": "34.06407511583130279858879438291088380720957644399926",
+    "correct_label": "6 log2 37 + log2 7",
+    "verdict": "לא תואם",
+    "note": ""
+   },
+   {
+    "id": "N136",
+    "line": 197,
+    "quote": "= 10.10792418 bits/state",
+    "claimed": "10.10792418",
+    "correct": "10.10805494547835195593988356935003286869178500667572",
+    "correct_label": "הפרש",
+    "verdict": "לא תואם",
+    "note": ""
+   },
+   {
+    "id": "N137",
+    "line": 197,
+    "quote": "(Ratio = 1.4219x)",
+    "claimed": "1.4219",
+    "correct": "1.42194216207864493187580758906813677267062937780767",
+    "correct_label": "יחס",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N138",
+    "line": 203,
+    "quote": "Rank(X_coord) = 7",
+    "claimed": "7",
+    "correct": "7",
+    "correct_label": "דרגה מדויקת",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N139",
+    "line": 203,
+    "quote": "= 41,688.00 != 0",
+    "claimed": "41,688.00",
+    "correct": "41688",
+    "correct_label": "det מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N140",
+    "line": 205,
+    "quote": "Rank(M_inc) = 37",
+    "claimed": "37",
+    "correct": "37",
+    "correct_label": "דרגה מדויקת",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N141",
+    "line": 206,
+    "quote": "M_inc @ 1_37 = 6 * 1_1749",
+    "claimed": "6",
+    "correct": "6",
+    "correct_label": "סכומי שורות",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N142",
+    "line": 207,
+    "quote": "[41.32, 17.67, 17.53, 17.40, 17.08]",
+    "claimed": "[41.32, 17.67, 17.53, 17.40, 17.08]",
+    "correct": "[41.31890205819266178787939448820080248057788595344668, 17.66591800903330623804888573026557013372448584916519, 17.53156954789085245740622243947386172861401755856099, 17.40377458987702450319478030186363666370074515664074, 17.07865860776301552687226394457609961236257476932525]",
+    "correct_label": "ערכים סינגולריים, 50 ספרות",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N143",
+    "line": 208,
+    "quote": "Min_Singular_Value(M_inc) = 13.6006",
+    "claimed": "13.6006",
+    "correct": "13.60061864498170228944988221987303494134842057032180",
+    "correct_label": "ערך סינגולרי מינימלי",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N144",
+    "line": 210,
+    "quote": "Rank(M_full) = 43",
+    "claimed": "43",
+    "correct": "43",
+    "correct_label": "דרגה מדויקת",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N145",
+    "line": 215,
+    "quote": "6 * (37 - 6) = 186",
+    "claimed": "186",
+    "correct": "186",
+    "correct_label": "ספירה מלאה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N146",
+    "line": 219,
+    "quote": "(rank = 0)",
+    "claimed": "0",
+    "correct": "0",
+    "correct_label": "colex",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N147",
+    "line": 220,
+    "quote": "(rank = 2,324,783)",
+    "claimed": "2,324,783",
+    "correct": "2324783",
+    "correct_label": "colex",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N148",
+    "line": 235,
+    "quote": "mean = +0.0074",
+    "claimed": "+0.0074",
+    "correct": "0.00743281875357347055460263007432818753573470554602  (= 13/1749)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N149",
+    "line": 235,
+    "quote": "min = -28",
+    "claimed": "-28",
+    "correct": "-28",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N150",
+    "line": 235,
+    "quote": "max = +29",
+    "claimed": "+29",
+    "correct": "29",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N151",
+    "line": 242,
+    "quote": "cycle length L = 16,273,488",
+    "claimed": "16,273,488",
+    "correct": "16273488",
+    "correct_label": "|D| (הוכחה)",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N152",
+    "line": 244,
+    "quote": "0 repeated z states",
+    "claimed": "0",
+    "correct": "0",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N153",
+    "line": 253,
+    "quote": "בדיוק 16,273,488 מצבים",
+    "claimed": "16,273,488",
+    "correct": "16273488",
+    "correct_label": "|D|",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N154",
+    "line": 254,
+    "quote": "מכיל 1,749 שורות",
+    "claimed": "1,749",
+    "correct": "1749",
+    "correct_label": "n_S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N155",
+    "line": 254,
+    "quote": "מתוך 4,558 שורות",
+    "claimed": "4,558",
+    "correct": "4558",
+    "correct_label": "ספירה",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N156",
+    "line": 270,
+    "quote": "Q_{\\min} = 1",
+    "claimed": "1",
+    "correct": "1",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N157",
+    "line": 270,
+    "quote": "Q_{\\max} = 24",
+    "claimed": "24",
+    "correct": "24",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N158",
+    "line": 270,
+    "quote": "Y_{\\min} = 11",
+    "claimed": "11",
+    "correct": "11",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N159",
+    "line": 270,
+    "quote": "Y_{\\max} = 37",
+    "claimed": "37",
+    "correct": "37",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N160",
+    "line": 271,
+    "quote": "מינימום של 39",
+    "claimed": "39",
+    "correct": "39",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N161",
+    "line": 271,
+    "quote": "מקסימום של 187",
+    "claimed": "187",
+    "correct": "187",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N162",
+    "line": 280,
+    "quote": "1,148,831.9",
+    "claimed": "1,148,831.9",
+    "correct": "1148831.86171428571428571428571428571428571428571428571428  (= 1005227879/875)",
+    "correct_label": "חצאים B: ‏875 הראשונות",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N163",
+    "line": 280,
+    "quote": "1,184,299.7",
+    "claimed": "1,184,299.7",
+    "correct": "1184299.74599542334096109839816933638443935926773455377574  (= 517538989/437)",
+    "correct_label": "חצאים B: ‏874 האחרונות",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N164",
+    "line": 282,
+    "quote": "1,172,609.9",
+    "claimed": "1,172,609.9",
+    "correct": "1172609.89359267734553775743707093821510297482837528604118",
+    "correct_label": "זוגי לפי אינדקס 1",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N165",
+    "line": 282,
+    "quote": "1,160,508.4",
+    "claimed": "1,160,508.4",
+    "correct": "1160508.35428571428571428571428571428571428571428571428571",
+    "correct_label": "אי־זוגי לפי אינדקס 1",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N166",
+    "line": 285,
+    "quote": "ממוצע 5.48",
+    "claimed": "5.48",
+    "correct": "5.48027444253859348198970840480274442538593481989708  (= 3195/583)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N167",
+    "line": 285,
+    "quote": "סטיית תקן 4.36",
+    "claimed": "4.36",
+    "correct": "4.36287184381498149833901303133865526231381260148461",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N168",
+    "line": 285,
+    "quote": "טווח 1\\text{–}24",
+    "claimed": "1",
+    "correct": "1",
+    "correct_label": "מינימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N169",
+    "line": 285,
+    "quote": "טווח 1\\text{–}24",
+    "claimed": "24",
+    "correct": "24",
+    "correct_label": "מקסימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N170",
+    "line": 286,
+    "quote": "ממוצע 10.92",
+    "claimed": "10.92",
+    "correct": "10.92338479130931961120640365923384791309319611206403  (= 19105/1749)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N171",
+    "line": 286,
+    "quote": "סטיית תקן 5.59",
+    "claimed": "5.59",
+    "correct": "5.59204923293689123973853527074296426781964536669904",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N172",
+    "line": 286,
+    "quote": "טווח 2\\text{–}32",
+    "claimed": "2",
+    "correct": "2",
+    "correct_label": "מינימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N173",
+    "line": 286,
+    "quote": "טווח 2\\text{–}32",
+    "claimed": "32",
+    "correct": "32",
+    "correct_label": "מקסימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N174",
+    "line": 287,
+    "quote": "ממוצע 16.31",
+    "claimed": "16.31",
+    "correct": "16.30760434534019439679817038307604345340194396798170  (= 28522/1749)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N175",
+    "line": 287,
+    "quote": "סטיית תקן 6.18",
+    "claimed": "6.18",
+    "correct": "6.18000896364530008259702041656892082229443343714105",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N176",
+    "line": 287,
+    "quote": "טווח 3\\text{–}34",
+    "claimed": "3",
+    "correct": "3",
+    "correct_label": "מינימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N177",
+    "line": 287,
+    "quote": "טווח 3\\text{–}34",
+    "claimed": "34",
+    "correct": "34",
+    "correct_label": "מקסימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N178",
+    "line": 288,
+    "quote": "ממוצע 21.66",
+    "claimed": "21.66",
+    "correct": "21.65523156089193825042881646655231560891938250428816  (= 12625/583)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N179",
+    "line": 288,
+    "quote": "סטיית תקן 6.00",
+    "claimed": "6.00",
+    "correct": "6.00272176211160757198620285522807931350130429416320",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N180",
+    "line": 288,
+    "quote": "טווח 4\\text{–}35",
+    "claimed": "4",
+    "correct": "4",
+    "correct_label": "מינימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N181",
+    "line": 288,
+    "quote": "טווח 4\\text{–}35",
+    "claimed": "35",
+    "correct": "35",
+    "correct_label": "מקסימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N182",
+    "line": 289,
+    "quote": "ממוצע 27.15",
+    "claimed": "27.15",
+    "correct": "27.15094339622641509433962264150943396226415094339622  (= 1439/53)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N183",
+    "line": 289,
+    "quote": "סטיית תקן 5.46",
+    "claimed": "5.46",
+    "correct": "5.45997245109374582919013836702092303265978509309810",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N184",
+    "line": 289,
+    "quote": "טווח 7\\text{–}36",
+    "claimed": "7",
+    "correct": "7",
+    "correct_label": "מינימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N185",
+    "line": 289,
+    "quote": "טווח 7\\text{–}36",
+    "claimed": "36",
+    "correct": "36",
+    "correct_label": "מקסימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N186",
+    "line": 290,
+    "quote": "ממוצע 32.62",
+    "claimed": "32.62",
+    "correct": "32.62378502001143510577472841623785020011435105774728  (= 57059/1749)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N187",
+    "line": 290,
+    "quote": "סטיית תקן 4.19",
+    "claimed": "4.19",
+    "correct": "4.19452968258718977658826834515663286375073232471555",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N188",
+    "line": 290,
+    "quote": "טווח 11\\text{–}37",
+    "claimed": "11",
+    "correct": "11",
+    "correct_label": "מינימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N189",
+    "line": 290,
+    "quote": "טווח 11\\text{–}37",
+    "claimed": "37",
+    "correct": "37",
+    "correct_label": "מקסימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N190",
+    "line": 300,
+    "quote": "ממוצע מעבר של 5,139.65",
+    "claimed": "5,139.65",
+    "correct": "5139.65217391304347826086956521739130434782608695652173  (= 118212/23)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N191",
+    "line": 300,
+    "quote": "סטיית תקן של 6,499,365.24",
+    "claimed": "6,499,365.24",
+    "correct": "6499365.24458217511521008079293922292128784695556109652730",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N192",
+    "line": 301,
+    "quote": "r = -0.6942",
+    "claimed": "-0.6942",
+    "correct": "-0.69416970305416999328572493880772895157635832383898",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N193",
+    "line": 310,
+    "quote": "1,749 שורות ייחודיות",
+    "claimed": "1,749",
+    "correct": "1749",
+    "correct_label": "ערכי z שונים",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N194",
+    "line": 310,
+    "quote": "כ־0.0107\\%",
+    "claimed": "0.0107",
+    "correct": "0.01074754226014730216410888679796242821452905486518  (= 1325/123284)",
+    "correct_label": "באחוזים",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N195",
+    "line": 320,
+    "quote": "ממוצע 4.48 (טווח 0\\text{–}23)",
+    "claimed": "4.48",
+    "correct": "4.48027444253859348198970840480274442538593481989708  (= 2612/583)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N196",
+    "line": 320,
+    "quote": "ממוצע 4.48 (טווח 0\\text{–}23)",
+    "claimed": "0",
+    "correct": "0",
+    "correct_label": "מינימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N197",
+    "line": 320,
+    "quote": "ממוצע 4.48 (טווח 0\\text{–}23)",
+    "claimed": "23",
+    "correct": "23",
+    "correct_label": "מקסימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N198",
+    "line": 321,
+    "quote": "סביב 5.35 \\dots 5.50",
+    "claimed": "5.35",
+    "correct": "5.34762721555174385363064608347627215551743853630646  (= 9353/1749)",
+    "correct_label": "המינימום של ממוצעי g2..g6",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N199",
+    "line": 321,
+    "quote": "סביב 5.35 \\dots 5.50",
+    "claimed": "5.50",
+    "correct": "5.49571183533447684391080617495711835334476843910806  (= 3204/583)",
+    "correct_label": "המקסימום של ממוצעי g2..g6",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N200",
+    "line": 321,
+    "quote": "מינימום קשיח של 1.00",
+    "claimed": "1.00",
+    "correct": "1",
+    "correct_label": "המינימום של g2..g6",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N201",
+    "line": 321,
+    "quote": "ומקסימום מקומי עד 30",
+    "claimed": "30",
+    "correct": "30",
+    "correct_label": "המקסימום של g2..g6",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N202",
+    "line": 322,
+    "quote": "ממוצע 4.38 (טווח 0\\text{–}26)",
+    "claimed": "4.38",
+    "correct": "4.37621497998856489422527158376214979988564894225271  (= 7654/1749)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N203",
+    "line": 322,
+    "quote": "ממוצע 4.38 (טווח 0\\text{–}26)",
+    "claimed": "26",
+    "correct": "26",
+    "correct_label": "מקסימום",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N204",
+    "line": 329,
+    "quote": "[8, 13, 18, 20, 22, 37]",
+    "claimed": "[8, 13, 18, 20, 22, 37]",
+    "correct": "[8, 13, 18, 20, 22, 37]",
+    "correct_label": "39−x (החשבון; האופרטור עצמו שגוי, ראה טבלת הטענות המילוליות)",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N205",
+    "line": 344,
+    "quote": "21.149+2.807=23.956",
+    "claimed": "21.149",
+    "correct": "21.14866524829534673520694149632902012987676481135739",
+    "correct_label": "log2 C(37,6)",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N206",
+    "line": 344,
+    "quote": "21.149+2.807=23.956",
+    "claimed": "2.807",
+    "correct": "2.80735492205760410744196931723183080864102662596614",
+    "correct_label": "log2 7",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N207",
+    "line": 344,
+    "quote": "21.149+2.807=23.956",
+    "claimed": "23.956",
+    "correct": "23.95602017035295084264891081356085093851779143732353",
+    "correct_label": "log2 |D|",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N208",
+    "line": 357,
+    "quote": "\\mathbf{41,688.00}",
+    "claimed": "41,688.00",
+    "correct": "41688",
+    "correct_label": "det מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N209",
+    "line": 362,
+    "quote": "(1,749 מתוך 1,749)",
+    "claimed": "1,749",
+    "correct": "1749",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N210",
+    "line": 366,
+    "quote": "\\mathbf{[1, 2, 3, 4, 7, 11]}",
+    "claimed": "[1, 2, 3, 4, 7, 11]",
+    "correct": "[1, 2, 3, 4, 7, 11]",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N211",
+    "line": 367,
+    "quote": "\\mathbf{[24, 32, 34, 35, 36, 37]}",
+    "claimed": "[24, 32, 34, 35, 36, 37]",
+    "correct": "[24, 32, 34, 35, 36, 37]",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N212",
+    "line": 371,
+    "quote": "סביב 4.38 \\dots 5.50",
+    "claimed": "4.38",
+    "correct": "4.37621497998856489422527158376214979988564894225271  (= 7654/1749)",
+    "correct_label": "המינימום של ממוצעי g1..g7",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N213",
+    "line": 371,
+    "quote": "סביב 4.38 \\dots 5.50",
+    "claimed": "5.50",
+    "correct": "5.49571183533447684391080617495711835334476843910806  (= 3204/583)",
+    "correct_label": "המקסימום של ממוצעי g1..g7",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N214",
+    "line": 371,
+    "quote": "(g_1 = 4.48, g_2 = 5.44, g_3 = 5.38, g_4 = 5.35, g_5 = 5.50, g_6 = 5.47, g_7 = 4.38)",
+    "claimed": "[4.48, 5.44, 5.38, 5.35, 5.50, 5.47, 4.38]",
+    "correct": "[2612/583, 9520/1749, 3139/583, 9353/1749, 3204/583, 9572/1749, 7654/1749]",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N215",
+    "line": 374,
+    "quote": "(1,749 מתוך 1,749",
+    "claimed": "1,749",
+    "correct": "1749",
+    "correct_label": "ערכי z שונים",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N216",
+    "line": 377,
+    "quote": "הוא 0 (0 מתוך 1,749)",
+    "claimed": "0",
+    "correct": "0",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N217",
+    "line": 382,
+    "quote": "1,749 מתוך 1,749 שורות",
+    "claimed": "1,749",
+    "correct": "1749",
+    "correct_label": "Phi_Axiomatic",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N218",
+    "line": 386,
+    "quote": "כ־0.010747\\%",
+    "claimed": "0.010747",
+    "correct": "0.01074754226014730216410888679796242821452905486518  (= 1325/123284)",
+    "correct_label": "באחוזים",
+    "verdict": "לא תואם",
+    "note": ""
+   },
+   {
+    "id": "N219",
+    "line": 393,
+    "quote": "5,139.65",
+    "claimed": "5,139.65",
+    "correct": "5139.65217391304347826086956521739130434782608695652173  (= 118212/23)",
+    "correct_label": "ממוצע מדויק",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N220",
+    "line": 394,
+    "quote": "6,499,365.24",
+    "claimed": "6,499,365.24",
+    "correct": "6499365.24458217511521008079293922292128784695556109652730",
+    "correct_label": "ddof=1",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N221",
+    "line": 395,
+    "quote": "מינימום של -16,189,066.0",
+    "claimed": "-16,189,066.0",
+    "correct": "-16189066",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N222",
+    "line": 395,
+    "quote": "מקסימום של +15,706,594.0",
+    "claimed": "+15,706,594.0",
+    "correct": "15706594",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N223",
+    "line": 396,
+    "quote": "r = -0.6942",
+    "claimed": "-0.6942",
+    "correct": "-0.69416970305416999328572493880772895157635832383898",
+    "correct_label": "S11",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N224",
+    "line": 399,
+    "quote": "על 1,749 מתוך 1,749",
+    "claimed": "1,749",
+    "correct": "1749",
+    "correct_label": "ערכי z שונים",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N225",
+    "line": 404,
+    "quote": "comb(37, 6) * 7 = 16,273,488",
+    "claimed": "16,273,488",
+    "correct": "16273488",
+    "correct_label": "|D|",
+    "verdict": "תואם",
+    "note": ""
+   },
+   {
+    "id": "N226",
+    "line": 405,
+    "quote": "= 108,211.77",
+    "claimed": "108,211.77",
+    "correct": "1232644.00138888888888888888888888888888888888888888888888",
+    "correct_label": "Vol(P)",
+    "verdict": "לא תואם",
+    "note": ""
+   },
+   {
+    "id": "N227",
+    "line": 406,
+    "quote": "= 23.956",
+    "claimed": "23.956",
+    "correct": "23.95602017035295084264891081356085093851779143732353",
+    "correct_label": "log2 |D|",
+    "verdict": "תואם",
+    "note": ""
+   }
+  ],
+  "kind": "PROOF",
+  "how": "computed verdicts"
+ },
+ "claims_text": {
+  "value": [
+   {
+    "id": "T001",
+    "line": 28,
+    "quote": "pos(Abc in sort([Q, W, E, R, T, y, Abc])) <= 4   <=>   (R >= Abc)",
+    "verdict": "נכון רק במוסכמה ש־Abc ממוקם לפני ערכים שווים",
+    "ref": "טענה 2.1"
+   },
+   {
+    "id": "T002",
+    "line": 31,
+    "quote": "[max consecutive run length <= 4]",
+    "verdict": "נכון",
+    "ref": "טענה 2.2"
+   },
+   {
+    "id": "T003",
+    "line": 67,
+    "quote": "(Full column rank)",
+    "verdict": "נכון",
+    "ref": "סעיף 04"
+   },
+   {
+    "id": "T004",
+    "line": 79,
+    "quote": "1_7^T @ G = 1_7^T @ b_gap",
+    "verdict": "נכון, אבל זו זהות שמתקיימת לכל x בשלמים, ולכן אינה מידע על המערכת",
+    "ref": "סעיף 04"
+   },
+   {
+    "id": "T005",
+    "line": 86,
+    "quote": "Formula: E_supp[k, v-1] = comb(v - 1, k) * comb(37 - v, 5 - k)",
+    "verdict": "נכון. השם \"ארהארט\" אינו מדויק",
+    "ref": "סעיף 05"
+   },
+   {
+    "id": "T006",
+    "line": 173,
+    "quote": "Automorphism_Group: Aut(Delta x K) ~= Z_2 x Z_2",
+    "verdict": "שגוי: Aut(D) הוא החבורה הטריוויאלית. רק תת־החבורה שנוצרת על ידי μx ו־μK איזומורפית ל־ℤ2×ℤ2",
+    "ref": "טענות 11.2, 11.6"
+   },
+   {
+    "id": "T007",
+    "line": 185,
+    "quote": "Dual_Rank: rank(mu_x(x)) = (comb(37, 6) - 1) - rank(x)",
+    "verdict": "שגוי. הנוסחה הנכונה מחליפה את סדר colex בסדר lex",
+    "ref": "טענה 11.3"
+   },
+   {
+    "id": "T008",
+    "line": 193,
+    "quote": "H_Simplex = log2(comb(37, 6))",
+    "verdict": "מושג שגוי: אנטרופיית Shannon שווה ל־log2 של גודל הקבוצה רק תחת התפלגות אחידה",
+    "ref": "סעיף 12"
+   },
+   {
+    "id": "T009",
+    "line": 195,
+    "quote": "H_Total_Shannon_Kolmogorov_Bound",
+    "verdict": "מושג שגוי (Shannon ו־Kolmogorov)",
+    "ref": "סעיף 12"
+   },
+   {
+    "id": "T010",
+    "line": 208,
+    "quote": "(Full-rank non-singular Gram matrix M_inc^T @ M_inc)",
+    "verdict": "נכון",
+    "ref": "סעיף 13"
+   },
+   {
+    "id": "T011",
+    "line": 210,
+    "quote": "single linear relation: M_inc @ 1_37 - 6 * M_abc @ 1_7 = 0",
+    "verdict": "נכון",
+    "ref": "סעיף 13"
+   },
+   {
+    "id": "T012",
+    "line": 215,
+    "quote": "is a Bounded Distributive Lattice",
+    "verdict": "נכון: Δ היא תת־סריג של ℤ^6 (סגורה למינימום ולמקסימום), ולכן דיסטריבוטיבית",
+    "ref": "טענות 14.1, 14.2"
+   },
+   {
+    "id": "T013",
+    "line": 222,
+    "quote": "mu(x, y) = (-1)^(sum_{k=1}^{6} (y_k - x_k))   if (y_k - x_k) in {0, 1} for all k in {1..6}",
+    "verdict": "שגוי. חסר התנאי ש־x + e_k נמצא ב־Δ",
+    "ref": "טענה 14.3"
+   },
+   {
+    "id": "T014",
+    "line": 225,
+    "quote": "for non-overlapping intervals (x_{k+1} > y_k)",
+    "verdict": "נכון (אם ורק אם). השם \"היפוך מוביוס\" אינו קשור",
+    "ref": "טענה 14.4"
+   },
+   {
+    "id": "T015",
+    "line": 235,
+    "quote": "(non-convex discrete slack distribution)",
+    "verdict": "לא מבוסס: לא הוגדר מה \"לא קמור\" ולא בוצעה בדיקה",
+    "ref": "סעיף 15"
+   },
+   {
+    "id": "T016",
+    "line": 237,
+    "quote": "1 scalar (z) -> 100% unique recovery",
+    "verdict": "נכון",
+    "ref": "סעיף 09"
+   },
+   {
+    "id": "T017",
+    "line": 239,
+    "quote": "5 coordinates + row_sum -> 100% unique recovery",
+    "verdict": "נכון, אבל זו זהות אלגברית ולא תכונה של המרחב",
+    "ref": "סעיף 15"
+   },
+   {
+    "id": "T018",
+    "line": 242,
+    "quote": "1 single closed Hamiltonian orbit",
+    "verdict": "נכון באופן טריוויאלי: מתקיים לכל n",
+    "ref": "סעיף 15"
+   },
+   {
+    "id": "T019",
+    "line": 251,
+    "quote": "הגבלת מעטפת כגון Q \\le 24 (במשטר S11)",
+    "verdict": "סותר את E4 (Q ≤ 23)",
+    "ref": "סעיף 02"
+   },
+   {
+    "id": "T020",
+    "line": 257,
+    "quote": "אומתה בפועל על 100% מהשורות בקובץ באפס שגיאות",
+    "verdict": "שגוי: שורה אחת בקובץ אינה עולה ממש, ושגיאת x בפענוח שלה שונה מאפס",
+    "ref": "סעיף 09"
+   },
+   {
+    "id": "T021",
+    "line": 275,
+    "quote": "מוכיח מעל לכל ספק שחוקי המעטפת הללו הם אילוצי דגימה תצפיתיים חיצוניים",
+    "verdict": "התוכן נכון (המסננים אינם נגררים מ־Δ: ספירות הדחייה על D אינן אפס). הביטוי \"מעל לכל ספק\" מנופח",
+    "ref": "סעיף 03"
+   },
+   {
+    "id": "T022",
+    "line": 291,
+    "quote": "ללא מרווחים ריקים (Holes) במרחב הכתובות הדיסקרטי",
+    "verdict": "שגוי: יש ערכים שלא נצפו ב־W, ב־T וב־y",
+    "ref": "סעיף 08"
+   },
+   {
+    "id": "T023",
+    "line": 291,
+    "quote": "בהתאם לפולינומי ארהארט",
+    "verdict": "לא מבוסס",
+    "ref": "סעיף 05"
+   },
+   {
+    "id": "T024",
+    "line": 301,
+    "quote": "המעיד על אטרקטור מרחבי וכוח מחזיר מובנה",
+    "verdict": "לא מבוסס: לא בוצע מבחן, והמתאם נקבע ממטריצת השונות המשותפת של ערכים עוקבים",
+    "ref": "סעיף 10"
+   },
+   {
+    "id": "T025",
+    "line": 310,
+    "quote": "תוך שמירה מלאה על כל אילוצי המעטפת",
+    "verdict": "שגוי: יש שורות שנכשלות במסננים",
+    "ref": "סעיף 02"
+   },
+   {
+    "id": "T026",
+    "line": 316,
+    "quote": "מבנה זה יוצר היררכיה מרחבית סגורה שבה כל קואורדינטה מהווה תת־מרחב מוכל בתוך קודמתה",
+    "verdict": "לא מבוסס: אין הגדרה מתמטית שהטענה מתייחסת אליה",
+    "ref": "סעיף 01"
+   },
+   {
+    "id": "T027",
+    "line": 327,
+    "quote": "\\mu(x) = (N_A + 2) - x",
+    "verdict": "שגוי: 39−x אינו שולח את Δ לתוך עצמה",
+    "ref": "טענה 11.7"
+   },
+   {
+    "id": "T028",
+    "line": 334,
+    "quote": "כל כתובת z ממפה מרחב אינסופי לכאורה של ששיות לתוך צפיפות מידע אחידה",
+    "verdict": "לא מבוסס, ומניח התפלגות אחידה",
+    "ref": "סעיף 12"
+   },
+   {
+    "id": "T029",
+    "line": 345,
+    "quote": "זהו האורך הבינארי האבסולוטי והמינימלי האפשרי לדחיסה ללא אובדן מידע של כל מצב במערכת",
+    "verdict": "שגוי מושגית: זה אורך קוד שמבוסס על גודל הקבוצה, ולא חסם דחיסה של הנתונים",
+    "ref": "סעיף 12"
+   },
+   {
+    "id": "T030",
+    "line": 350,
+    "quote": "אם בקואורדינטות כגון [2, 17, 19, 21, 26, 31] מנוסה שינוי שבו E משתווה ל־W",
+    "verdict": "נכון שהשינוי מפר את Δ, אבל השינוי הוא של שתי יחידות ולא של יחידה אחת",
+    "ref": "סעיף 16"
+   },
+   {
+    "id": "T031",
+    "line": 353,
+    "quote": "כל שינוי מינימלי בקואורדינטה גורר בהכרח קיזוז הפוך במרווח הסמוך",
+    "verdict": "נכון כזהות, שמתקיימת גם מחוץ ל־Δ. הטענה ש\"אין קריסה\" מתעלמת מההפרעות שיוצאות מ־Δ",
+    "ref": "סעיף 16"
+   },
+   {
+    "id": "T032",
+    "line": 357,
+    "quote": "מה שמוכיח מתמטית שהמערכת אינה סינגולרית, וכי וקטורי המצבים בלתי תלויים לינארית לחלוטין",
+    "verdict": "שגוי",
+    "ref": "סעיף 13"
+   },
+   {
+    "id": "T033",
+    "line": 371,
+    "quote": "המאפשרים הגדרת מטרואיד קומבינטורי על תאי החופש",
+    "verdict": "לא מבוסס",
+    "ref": "סעיף 04"
+   },
+   {
+    "id": "T034",
+    "line": 376,
+    "quote": "מהווים את מספר האילוצים והמשתנים המינימלי הנדרש והמספיק לנעילת כתובת z יחידה",
+    "verdict": "שגוי: סקלר אחד (z) מספיק",
+    "ref": "סעיפים 09, 13"
+   },
+   {
+    "id": "T035",
+    "line": 396,
+    "quote": "המאשר פעולה כמתנד הרמוני בדיד",
+    "verdict": "לא מבוסס",
+    "ref": "סעיף 10"
+   }
+  ],
+  "kind": "PROOF",
+  "how": "verdict with proof reference"
+ },
+ "claims_numeric_count": {
+  "value": 227,
+  "kind": "PROOF",
+  "how": ""
+ },
+ "claims_numeric_verdict_counts": {
+  "value": {
+   "תואם": 211,
+   "לא תואם": 14,
+   "תואם רק במוסכמה חלופית": 2
+  },
+  "kind": "PROOF",
+  "how": ""
+ },
+ "claims_text_count": {
+  "value": 35,
+  "kind": "PROOF",
+  "how": ""
  }
 }

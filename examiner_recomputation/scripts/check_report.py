@@ -30,17 +30,17 @@ for src, q in quotes:
     if q not in (FIND if src == "F" else REP): errs.append(f"quote not found verbatim in {src}: {q}")
 rest = re.sub(r"⟦[^⟧]*⟧", " ", md); rest = re.sub(r"⟪[^⟫]*⟫", " ", rest)
 CODE_WL = {"0", "1", "2", "3", "4", "5", "6", "7", "10", "12", "14", "17", "19", "24", "31", "36", "37", "38", "39", "41", "46",
-           "8", "11", "21", "23", "26", "50", "130", "182", "190", "228", "874", "875", "3649", "3976", "0.25", "2017", "2026"}
+           "8", "11", "21", "100", "23", "26", "50", "130", "182", "190", "228", "874", "875", "3649", "3976", "0.25", "2017", "2026"}
 # justification: 1..7 indices/K/sizes; 10,14,24 interval bounds in proofs; 12 month bound; 17,19 spec example tuple;
 # 31,36 slack/gap totals; 37,38,39 N, N+1, N+2 (operators under test); 41,182 E7 bounds; 46 = 228-182; 228 = 6*38;
-# 8 = K+1 (mu_K); 11, 23 E5/E4 thresholds (spec); 21, 26 spec example tuple; 50 reporting digits; 130 internal decimal precision; 190 bisection width exponent; 874/875 split sizes (spec); 3649/3976 W328 ids (spec); 0.25 frequency cut (spec)
+# 8 = K+1 (mu_K); 100 percent scale; 11, 23 E5/E4 thresholds (spec); 21, 26 spec example tuple; 50 reporting digits; 130 internal decimal precision; 190 bisection width exponent; 874/875 split sizes (spec); 3649/3976 W328 ids (spec); 0.25 frequency cut (spec)
 free = []
 code_bad = []
 for ln in rest.split("\n"):
     if ln.lstrip().startswith("#"): continue
     ln2 = re.sub(r"^\s*\d+\.\s", "", ln)                                   # ordered-list markers
     ln2 = re.sub(r"ddof=[01]", " ", ln2)                                  # convention labels
-    ln2 = re.sub(r"(טענה|טענות|סעיף)\s+\d+(\.\d+)?(–\d+(\.\d+)?)?", " ", ln2)  # internal references
+    ln2 = re.sub(r"(טענה|טענות|סעיף|סעיפים)\s+\d+(\.\d+)?(?:(?:–|,\s*)\d+(\.\d+)?)*", " ", ln2)  # internal references
     for code in re.findall(r"`([^`]*)`", ln2):
         for tok in re.findall(r"(?<![A-Za-z_\d.])\d+(?:\.\d+)?(?![\d])", code):
             if tok not in CODE_WL: code_bad.append((tok, code))
@@ -76,6 +76,19 @@ C = [
  ("Gram trace == 6 n_S11", V("Gram_trace") == 6 * V("n_S11")),
  ("segments rows sum == total", V("segments_rows_sum") == V("rows_total")),
  ("crosscheck mismatches == 0", V("crosscheck_mismatches") == 0),
+ ("F2: whole-file error rows == non-strictly-increasing rows", [r["id"] for r in V("F2.8_rows_with_any_error")] == [r["id"] for r in V("file_rows_not_strictly_increasing")]),
+ ("F2: rows processed == total", V("F2.6_rows_encoded_decoded") == V("rows_total")),
+ ("F0.8: anchors + ambiguous == string+cell dates", V("F0.8_anchor_rows") + V("F0.8_ambiguous_rows") == V("rows_total")),
+ ("F0.8: decided + undecided == ambiguous", V("F0.8_ambiguous_decided_ddmm_only") + len(V("F0.8_ambiguous_undecided")) == V("F0.8_ambiguous_rows")),
+ ("F0.8 ambiguous == core ambiguous minus equal fields", V("F0.8_ambiguous_rows") == V("core:string_dates_both_fields_le12_(ambiguous_alone)") - V("F0.8_anchor_rows_equal_fields")),
+ ("F0.3 jumps == id blocks - 1", V("F0.3_id_jumps_count") == V("F0.8_id_blocks") - 1),
+ ("F7.2 distinct x == n_S11 == distinct ranks", V("F7.2_distinct_x_in_S11") == V("n_S11") == V("F7.2_distinct_rank_among_them")),
+ ("F3.4 rows == n_S11", V("F3.4_rows_written") == V("n_S11")),
+ ("F8.11 parity1 even == parity0 odd", V("tr_parity1_even_mean_z50") == V("tr_parity0_odd_mean_z50") and V("tr_parity1_odd_std1_z50") == V("tr_parity0_even_std1_z50")),
+ ("F8.15 set means equal k*38/7", all(V(f"F8.15_equals_k*38/7_x{k}") for k in range(1, 7))),
+ ("F8.3-5 segment maxima agree with conditional table", [t["max_six"] for t in V("F8.3-5_segment_min_max_violations")] == [t["max_six"] for t in V("segments_conditional_table")]),
+ ("F12 verdict counts sum == number of numeric claims", sum(V("claims_numeric_verdict_counts").values()) == V("claims_numeric_count") == len(V("claims_numeric"))),
+ ("F6.8 table is Klein: every element self-inverse", all(V("F6.8_multiplication_table_g_after_h")[g][g] == "id" for g in ["id", "mux", "muK", "mux*muK"])),
 ]
 for nm, ok in C:
     if not ok: errs.append(f"consistency failed: {nm}")
