@@ -71,3 +71,19 @@
 | `inv2/results/selftest_output.txt` | פלט מכונה גולמי | 28 | `4f67cac9974d24cf0a4eed27acab9e47daca6e6769aaa276fde1a820faef81d2` |
 | `inv2/results/seq.json` | פלט מכונה גולמי | 1 | `64428087f628e0ac82425a2e66c379faa3f6727da1440a61b85d803273e13acf` |
 | `inv2/results/sources2.json` | פלט מכונה גולמי | 1370 | `fb3249e5184af8f3e30215ab2e2ab180614d4c3180c4acd7f0e3244e7185020e` |
+
+## ביקורת על חקירה 2 ותיקונים (הושלמה)
+
+הבדיקות מפורטות ב־`CHECKLIST.md`, חלק ו.
+
+| קובץ | תפקיד | מספר שורות | sha256 |
+|---|---|---|---|
+| `inv2/review/r_fixes.py` | חישובי התיקונים, R1.1–R3.2 | 170 | `14f8643b900b6a0fab24496cbc1ab43de1c033e8f3b2d0bc683b924fe4e91a22` |
+| `inv2/review/render_review.py` | יצירת דוח הביקורת | 157 | `9a801cb6f5d3ded524e260f9999fc841b9c17d10b38467242cc303015312acb2` |
+| `inv2/review/check_review.py` | בודק נכונות וכיסוי לדוח הביקורת | 72 | `c0ad82a3b4885a6d013be4c26b62186a82af49326cf34bd44c8b841f31c06dd5` |
+| `inv2/review/make_review.sh` | הרצת הביקורת לפי הסדר | 8 | `a0c44f8399febb0794c12b65b561e8bcc58f0e26b5ea893808a7c9a167bed401` |
+| `REPORT_investigation2_review.md` | דוח הביקורת על חקירה 2 | 118 | `99cc39542ec76b7476fb383079a5532c72ea3bb2c31bb9ebc924f873f9eb9341` |
+| `inv2/review/results/fixes.json` | פלט מכונה גולמי | 167 | `2de4e06c4cb2e4130aabcfb90d4161a4f1e5d544bfd9a573355c413aab7504e2` |
+| `inv2/review/results/fixes_output.txt` | פלט מכונה גולמי | 54 | `1ea2d236cbe031650d583235edcc58df11587d38303fa0a079090e92dbc6237a` |
+| `inv2/review/results/review_marked.md` | פלט מכונה גולמי | 118 | `0944ffe5c88895d927c320151e46e0de32966ec28a03b6b75085b6cb18c2653c` |
+| `inv2/review/results/sources_review.json` | פלט מכונה גולמי | 1496 | `62db3c24a76a36a66f42e156a041f1c8c07311b8e5965fb41e98a3729c9d6444` |

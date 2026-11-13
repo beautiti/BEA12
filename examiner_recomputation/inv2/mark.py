@@ -5,12 +5,12 @@ from collections import Counter
 p, status, evid, ids = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
 t = open(p).read(); L = t.split("\n")
 for i, l in enumerate(L):
-    m = re.match(r"\| ((?:F\d+|M\d+|Q)\.\d+) \|", l)
+    m = re.match(r"\| ((?:F\d+|M\d+|R\d+|Q)\.\d+) \|", l)
     if m and m.group(1) in ids:
         c = [x.strip() for x in re.split(r"(?<!\\)\|", l.strip().strip("|"))]
         c[3] = status; c[4] = evid; L[i] = "| " + " | ".join(c) + " |"
 t = "\n".join(L)
-rows = [l for l in t.split("\n") if re.match(r"\| (F\d+|M\d+|Q)\.\d+ \|", l)]
+rows = [l for l in t.split("\n") if re.match(r"\| (F\d+|M\d+|R\d+|Q)\.\d+ \|", l)]
 def st(l):
     c = [x.strip() for x in re.split(r"(?<!\\)\|", l.strip().strip("|"))]
     return next(s for s in ["✔", "◐", "✗", "⊘", "⇄", "?"] if s in c)
