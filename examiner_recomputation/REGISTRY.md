@@ -46,6 +46,28 @@
 | `CHECKLIST.md` | יומן הבדיקות. הטביעה היא של הגרסה ב־commit 5641b20, לפני שנוסף חלק ה | 269 | `4a2367f941755d15658a28ba414911e6f687cd0a1d0ed67a6ec24862a9e80fef` |
 | `README.md` | הוראות הרצה ורשימת נתיבים | 52 | `4b91d870b0dfe270f48a80bdc0b97e3b2bae4c95408591bd1eb62c8bad7c6069` |
 
-## חקירה 2: פונקציית המעבר והצעד הבא (פתוחה)
+## חקירה 2: פונקציית המעבר והצעד הבא (הושלמה)
 
-הבדיקות מפורטות ב־`CHECKLIST.md`, חלק ה (משפחות F14–F17). הסקריפטים והפלטים יירשמו כאן כשייווצרו.
+הבדיקות מפורטות ב־`CHECKLIST.md`, חלק ה (מודולים M0–M6).
+
+| קובץ | תפקיד | מספר שורות | sha256 |
+|---|---|---|---|
+| `inv2/i2_lib.py` | ספריית האלגוריתמים | 304 | `d3ea88ea376444c0b4a1beefbd9bddc4f9abf22fd77b1502fec80e347f5043fd` |
+| `inv2/i2_selftest.py` | אימות סינתטי, M0.3–M0.8 | 121 | `9e91c23b169f568d002652bae3dae285f44a9758dbf6eb4ab0de381b4cb40d29` |
+| `inv2/i2_data.py` | חילוץ הנתונים, M0.1–M0.2 | 38 | `6c10daa4f55a64c4d5c49d4dfd0e61142268e8552e530ed3ab541db355206e55` |
+| `inv2/i2_modules.py` | מודולים 1–5 והטבלה המאוחדת | 198 | `f169abf525a6d1c2cc11a7d29b0270f0f5a9cd3a2d76f3669f246e4c614b99e6` |
+| `inv2/render2.py` | יצירת דוח חקירה 2 | 212 | `f75fa76f43d069f5caae04c26b690c0b37474b496368a7e0d50db77b3265b8d2` |
+| `inv2/check2.py` | בודק נכונות וכיסוי לחקירה 2 | 80 | `060f3827d843130fa43ee0cd95cf8512c9a2c2a2f4a20117c077d1ce7fb559b8` |
+| `inv2/mark.py` | סימון פריטים ביומן וחישוב הסיכום | 34 | `5fee6e03aee82d42950529116c02e68f30e687deea0324eaf60ecf7849c3a4f8` |
+| `inv2/make_inv2.sh` | הרצת חקירה 2 לפי הסדר | 12 | `ffa111293f41bb02970c44e4f9f0fa5bab40253d52782ffb04e475f6fc739ab7` |
+| `REPORT_investigation2.md` | דוח חקירה 2 | 301 | `e0ef0926fa6d84749995d9a983e58dc2791e3e8c6c14c5e983f8d189a93968c9` |
+| `inv2/results/S_train.json` | פלט מכונה גולמי | 1 | `04401024dbacee6138a16cbde293fffbf2232758605610cef0de9cafacfd46b7` |
+| `inv2/results/m0.json` | פלט מכונה גולמי | 33 | `4fe7c90ec03219623b1ad9814d6ceb5130ef8e86b4cbdf36a869eef00ae943bd` |
+| `inv2/results/m0_output.txt` | פלט מכונה גולמי | 14 | `78e82fb9bb869bb7ec4d4f653aaf16dafe75c517a19954aa90261afe0c57e732` |
+| `inv2/results/modules.json` | פלט מכונה גולמי | 1040 | `dc33c1704ee343ebc97c2b17e6e7eebb3367b700693c27fd671da90ea641a091` |
+| `inv2/results/modules_output.txt` | פלט מכונה גולמי | 62 | `a8aa3005afddb01b6a1d09392c4863643a4c3997322e34f8c6a381e7e447ecce` |
+| `inv2/results/report2_marked.md` | פלט מכונה גולמי | 301 | `348c79da0d910ec2cf64776bc832f6889f79812c456f0e746aaa35c02ebed5bd` |
+| `inv2/results/selftest.json` | פלט מכונה גולמי | 93 | `7901209b1b315ee5ea8ca59c0ea9ae61f3f31348f31e1261fc287c822452b1c2` |
+| `inv2/results/selftest_output.txt` | פלט מכונה גולמי | 28 | `4f67cac9974d24cf0a4eed27acab9e47daca6e6769aaa276fde1a820faef81d2` |
+| `inv2/results/seq.json` | פלט מכונה גולמי | 1 | `64428087f628e0ac82425a2e66c379faa3f6727da1440a61b85d803273e13acf` |
+| `inv2/results/sources2.json` | פלט מכונה גולמי | 1370 | `fb3249e5184af8f3e30215ab2e2ab180614d4c3180c4acd7f0e3244e7185020e` |

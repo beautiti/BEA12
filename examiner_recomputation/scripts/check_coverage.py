@@ -54,8 +54,9 @@ COVER = {
  "F13.1": ["minbits_D", "rank_function_min_max"], "F13.2": ["claims_numeric_verdict_counts"],
  "Q.1": ["crosscheck_n", "crosscheck_mismatches"], "Q.2": [], "Q.3": [], "Q.4": [],
  "F14.2": ["S11_distinct_z", "S11_repeated_z_values", "S11_steps"],
+ "Q.5": [],   # investigation 2 quality control: verified by inv2/check2.py
 }
-TEXT_ONLY = {"F5.2": "(F5.2)", "F7.5": "מחזור אחד", "Q.2": None, "Q.3": None, "Q.4": None}   # prose anchors / process items
+TEXT_ONLY = {"F5.2": "(F5.2)", "F7.5": "מחזור אחד", "Q.2": None, "Q.3": None, "Q.4": None, "Q.5": None}   # prose anchors / process items
 rows = [l for l in chk.split("\n") if re.match(r"^\| (?:F\d+|Q)\.\d+ \|", l)]
 def status(l):
     cells = [x.strip() for x in re.split(r"(?<!\\)\|", l.strip().strip("|"))]
