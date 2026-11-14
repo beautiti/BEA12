@@ -100,6 +100,16 @@ def lg(v): return math.log2(v) if v > 0 else 0.0
 def lcomb_vec(a, b): return LF(a) - LF(b) - LF(a - b)
 
 # ------------------------------------------------------------------ description-length engine (MDL)
+_MSET = {}
+def lmultiset(m, asize):
+    """log2 C(m + asize - 1, asize - 1) for an array m, exact up to float rounding: cumulative table per alphabet size"""
+    m = np.asarray(m, dtype=np.int64)
+    if asize - 1 + int(m.max(initial=0)) < len(_LF): return _LF[m + asize - 1] - _LF[asize - 1] - _LF[m]
+    T = _MSET.get(asize)
+    if T is None or len(T) <= int(m.max(initial=0)):
+        top = max(int(m.max(initial=0)), 5000) + 1; i = np.arange(1, top, dtype=float)
+        T = np.concatenate([[0.0], np.cumsum(np.log2((asize - 1 + i) / i))]); _MSET[asize] = T
+    return T[m]
 def code_lengths(vals, ctx, asize, warm=0):
     """vals in 0..asize-1, ctx >= 0. Returns (L_enum, L_exc):
     L_enum: warm literals + for every context the order-free enumerative code (which multiset, which arrangement)
@@ -108,13 +118,13 @@ def code_lengths(vals, ctx, asize, warm=0):
     v = np.asarray(vals[warm:], dtype=np.int64); c = np.asarray(ctx[warm:], dtype=np.int64); w0 = warm * lg(asize)
     if len(v) == 0: return w0, w0
     uc, inv = np.unique(c, return_inverse=True); G = len(uc)
-    if asize * G <= 50_000_000:
+    if asize * G <= max(1_000_000, 20 * len(v)):
         cnt = np.bincount(inv * asize + v, minlength=G * asize).reshape(G, asize); mg = cnt.sum(1)
         within = float(LF(cnt).sum()); agree_first = None
     else:                                                   # huge alphabet: sparse counts
         key = inv.astype(np.int64) * asize + v; uk, kc = np.unique(key, return_counts=True)
         mg = np.bincount(inv, minlength=G); within = float(LF(kc).sum()); cnt = None
-    Lenum = w0 + float((LF(mg + asize - 1) - LF(np.full(G, asize - 1)) - LF(mg)).sum()) + float(LF(mg).sum()) - within
+    Lenum = w0 + float(lmultiset(mg, asize).sum()) + float(LF(mg).sum()) - within
     order = np.argsort(inv, kind="stable"); first_pos = order[np.r_[0, np.cumsum(mg)[:-1]]]; fv = v[first_pos]
     if cnt is not None: agree = cnt[np.arange(G), fv] - 1
     else:
@@ -129,7 +139,7 @@ def rule_gain(vals, ctx, asize, warm=0, base=None):
     return b - min(code_lengths(vals, ctx, asize, warm))
 def exc_code(n, e, asize): return lg(n + 1) + lcomb(n, e) + e * lg(max(asize - 1, 1))
 def enum_code_counts(cnt, asize):
-    m = int(np.sum(cnt)); return lcomb(m + asize - 1, asize - 1) + float(LF(m)) - float(LF(np.asarray(cnt)).sum())
+    m = int(np.sum(cnt)); return float(lmultiset(np.array([m]), asize)[0]) + float(LF(m)) - float(LF(np.asarray(cnt)).sum())
 
 # ------------------------------------------------------------------ exact algebra over GF(p)
 def rank_mod(M, p):
