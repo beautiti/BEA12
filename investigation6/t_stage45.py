@@ -12,10 +12,18 @@ from t_lib import *
 from math import factorial
 
 DS, OUT = sys.argv[1], sys.argv[2]
+S01 = sys.argv[3] if len(sys.argv) > 3 else None
 data = load(DS); C = clocks(data); PRJ = projections(data)
 d = data["d"]; n = data["n"]; X = data["X"]; N = space_N(X); out = {}
 P = lambda k, v: put(out, k, v)
 P("S45_dataset", DS)
+reg = np.zeros(n, dtype=np.int64)
+if S01:
+    s01 = json.load(open(S01))
+    if "S1_6_space_regimes" in s01:
+        dates_ = [str(x) for x in data["dates"]]
+        for r_, sg in enumerate(s01["S1_6_space_regimes"]): reg[dates_.index(sg["first_date"]):] = r_
+NREG = int(reg.max()) + 1
 def want(sec):
     s = os.environ.get("T_SECTIONS")
     return (not s) or sec in s.split(",")
@@ -49,7 +57,9 @@ P("S4_1_ordinal_patterns", r41)
 
 r42 = {}
 for pname, (v, A_) in (PRJ.items() if want("4.2") else []):
-    va = v.astype(np.int64); v = va.tolist(); res = {}; base = baseline(va, A_)
+    va = v.astype(np.int64); v = va.tolist(); res = {}
+    if NREG > 1: Lc0, Le0 = code_lengths(va, reg, A_); base = min(Lc0, Le0)      # FULL: reference inside each space regime
+    else: base = baseline(va, A_)
     for k in range(1, 12):
         if A_ ** k > 4 * n: break
         words = collections.Counter(tuple(v[i:i + k]) for i in range(n - k + 1)); win = n - k + 1
@@ -60,7 +70,7 @@ for pname, (v, A_) in (PRJ.items() if want("4.2") else []):
         if k >= 2:
             ctx = np.zeros(n, dtype=np.int64)
             for j in range(1, k): ctx = ctx * A_ + np.r_[[0] * j, va[:-j]]
-            g = rule_gain(va, ctx, A_, warm=k - 1, base=base)[0]
+            g = rule_gain(va, ctx * NREG + reg if NREG > 1 else ctx, A_, warm=k - 1, base=base)[0]
         else: g = 0.0
         res[f"k{k}"] = dict(possible=A_ ** k, observed=len(words), missing=miss, forced_missing=forced,
                             rauzy_vertices=len(words), rauzy_edges=edges, raw_gain_3dp=f3(g), raw_gain=g)

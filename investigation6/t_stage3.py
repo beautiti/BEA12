@@ -39,13 +39,18 @@ if DS == "S11":
     metrics["mu_intersection"] = (np.einsum("ij,ij->i", MU[I], B[J]).astype(np.int64), 7)
 order = np.argsort(H, kind="stable"); Hs = H[order]; hs, starts = np.unique(Hs, return_index=True); ends = np.r_[starts[1:], len(Hs)]
 r31 = {}; tried31 = 0
+NREG = int(reg.max()) + 1; preg = reg[I][order]                       # regime of each pair (both records in it)
 for mname, (vals, A_) in (metrics.items() if want("3.1") else []):
-    vs = vals[order]; pool = np.bincount(vals, minlength=A_).astype(float); ppool = pool / pool.sum()
-    nl = -np.log2(np.where(ppool > 0, ppool, 1.0))
+    vs = vals[order]; pool = np.bincount(vals, minlength=A_).astype(float)
+    regpool = np.zeros((NREG, A_))
+    np.add.at(regpool, (reg[I], vals), 1)
+    nlr = -np.log2(np.where(regpool > 0, regpool / np.maximum(regpool.sum(1, keepdims=True), 1), 1.0))
+    nl = nlr[0]
     best = None; gains = []
     for h, a, b in zip(hs.tolist(), starts.tolist(), ends.tolist()):
-        seg = vs[a:b]; cnt = np.bincount(seg, minlength=A_)
-        Lpool = float((cnt * nl).sum()); Lemp = L_free_counts(cnt, A_); g = Lpool - Lemp; tried31 += 1
+        seg = vs[a:b]; rg = preg[a:b]; cntr = np.zeros((NREG, A_), dtype=np.int64); np.add.at(cntr, (rg, seg), 1)
+        cnt = cntr.sum(0)
+        Lpool = float((cntr * nlr).sum()); Lemp = sum(L_free_counts(cntr[r_], A_) for r_ in range(NREG) if cntr[r_].sum()); g = Lpool - Lemp; tried31 += 1
         gains.append(g)
         if best is None or g > best[0]: best = (g, h, int(b - a), cnt.tolist())
     gains = np.array(gains)
@@ -65,7 +70,9 @@ for pname, (v, A_) in (PRJ.items() if want("3.2") else []):
     for h, a, b in zip(hs.tolist(), starts.tolist(), ends.tolist()):
         if b - a < 2: continue
         ctx = vi[a:b]; tgt = vj[a:b]; tried32 += 1
-        g, Lr, Lb = rule_gain(tgt, ctx, A_)
+        if NREG > 1:
+            rg = preg[a:b]; Lc0, Le0 = code_lengths(tgt, rg, A_); g, Lr, Lb = rule_gain(tgt, ctx * NREG + rg, A_, base=min(Lc0, Le0))
+        else: g, Lr, Lb = rule_gain(tgt, ctx, A_)
         uc, inv = np.unique(ctx, return_inverse=True); cnt = np.bincount(inv * A_ + tgt, minlength=len(uc) * A_).reshape(len(uc), A_)
         mg = cnt.sum(1); conf += int((cnt * (cnt - 1) // 2).sum()); contra += int(((mg * (mg - 1)) // 2).sum() - (cnt * (cnt - 1) // 2).sum())
         if g > 0: pos += 1
@@ -154,9 +161,12 @@ def ctxs_for(v, A_):
     return c
 warm = {"memory1": 1, "memory2": 2, "memory3": 3, "memory4": 4}
 for pname, (v, A_) in PRJ35.items():
-    v = v.astype(np.int64); base = baseline(v, A_); res = {}
+    v = v.astype(np.int64); res = {}
+    if NREG > 1: Lc0, Le0 = code_lengths(v, reg, A_); base = min(Lc0, Le0)
+    else: base = baseline(v, A_)
     for cname, ctx in ctxs_for(v, A_).items():
         ctx = np.asarray(ctx, dtype=np.int64); w = warm.get(cname, 1 if cname.startswith("memory1") else 0)
+        if NREG > 1: ctx = ctx * NREG + reg
         g, Lr, Lb = rule_gain(v, ctx, A_, warm=w, base=base); tried35 += 1
         res[cname] = f3(g)
     bestc = max(res, key=lambda k: float(res[k]))

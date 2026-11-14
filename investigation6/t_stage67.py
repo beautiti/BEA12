@@ -22,6 +22,11 @@ def want(sec):
     return (not s) or sec in s.split(",")
 Bm = membership(X, N)
 slot = C["c3_slot"]; gap = C["gap_before"]; month = C["month"]
+reg = np.zeros(n, dtype=np.int64)
+if "S1_6_space_regimes" in s01:
+    dates_ = [str(x) for x in data["dates"]]
+    for r_, sg in enumerate(s01["S1_6_space_regimes"]): reg[dates_.index(sg["first_date"]):] = r_
+NREG = int(reg.max()) + 1          # FULL: references are taken inside each space regime
 
 # ================= 6.1 FCA implications =================
 if want("6.1"):
@@ -37,7 +42,8 @@ if want("6.1"):
     for v in range(1, N + 1): rattr[f"{v} in x"] = Bm[:, v - 1] == 1; rattr[f"{v} not in x"] = Bm[:, v - 1] == 0
     for a in sorted(set(Abc.tolist())): rattr[f"Abc={a}"] = Abc == a
     rnames = list(rattr); RM = np.array([rattr[k] for k in rnames])               # (R, n)
-    freq = RM.mean(1); bits_per = -np.log2(np.where(freq > 0, freq, 1.0))
+    freq_r = np.stack([RM[:, reg == r_].mean(1) for r_ in range(NREG)], 1)          # (R, regimes)
+    bits_rec = -np.log2(np.where(freq_r > 0, freq_r, 1.0))[:, reg]                   # (R, n): bits of each attribute value per record
     tnames = list(tattr); impl = []; tried61 = 0
     prem = [(a,) for a in tnames] + list(itertools.combinations(tnames, 2))
     for pr in prem:
@@ -45,7 +51,7 @@ if want("6.1"):
         if m < 2: continue
         allr = RM[:, ext].all(1); tried61 += len(rnames)
         for ri in np.nonzero(allr)[0]:
-            impl.append(dict(premise=list(pr), conclusion=rnames[ri], support=m, raw_gain=float(m * bits_per[ri])))
+            impl.append(dict(premise=list(pr), conclusion=rnames[ri], support=m, raw_gain=float(bits_rec[ri, ext].sum())))
     impl.sort(key=lambda r: -r["raw_gain"])
     for r in impl: r["raw_gain_3dp"] = f3(r["raw_gain"])
     P("S6_1_time_attributes", len(tnames)); P("S6_1_record_attributes", len(rnames)); P("S6_1_rules_tried", tried61)
@@ -104,16 +110,24 @@ if want("6.2"):
 if want("7.1"):
     I, J = np.triu_indices(n, 1)
     inter_all = (Bm[I] * Bm[J]).sum(1)
-    pool = np.bincount(inter_all, minlength=7).astype(float); nl = -np.log2(np.where(pool > 0, pool / pool.sum(), 1.0))
+    pool = np.bincount(inter_all, minlength=7).astype(float)
+    rp = np.zeros((NREG, 7)); okp = reg[I] == reg[J]; np.add.at(rp, (reg[I][okp], inter_all[okp]), 1)
+    nlr = -np.log2(np.where(rp > 0, rp / np.maximum(rp.sum(1, keepdims=True), 1), 1.0))
+    nl_pair = nlr[reg[I], inter_all]                                                  # per-pair code length, regime pooled
     wk = C["c3_week"]; same = wk[I] == wk[J]
-    types = collections.defaultdict(list)
-    for i, j, s in zip(I[same].tolist(), J[same].tolist(), (inter_all[same]).tolist()): types[f"{SLOT_NAMES[slot[i]]}-{SLOT_NAMES[slot[j]]}"].append(s)
+    same = same & (reg[I] == reg[J])
+    def wk_gain(mask):
+        idx = np.nonzero(mask)[0]; vals = inter_all[idx]; rg = reg[I][idx]
+        Lp = float(nl_pair[idx].sum()); Le = 0.0
+        for r_ in np.unique(rg): Le += L_free_counts(np.bincount(vals[rg == r_], minlength=7), 7)
+        return Lp - Le, np.bincount(vals, minlength=7)
+    sidx = np.nonzero(same)[0]
+    tkey = np.array([f"{SLOT_NAMES[slot[I[q]]]}-{SLOT_NAMES[slot[J[q]]]}" for q in sidx.tolist()])
     r71 = {}
-    for k, vals in sorted(types.items(), key=lambda kv: -len(kv[1])):
-        c = np.bincount(np.array(vals), minlength=7); g = float((c * nl).sum()) - L_free_counts(c, 7)
-        r71[k] = dict(pairs=len(vals), counts=c.tolist(), raw_gain_3dp=f3(g), raw_gain=g)
-    c = np.bincount(inter_all[same], minlength=7); g = float((c * nl).sum()) - L_free_counts(c, 7)
-    r71["all_same_week_pairs"] = dict(pairs=int(same.sum()), counts=c.tolist(), raw_gain_3dp=f3(g), raw_gain=g)
+    for k, cntk in collections.Counter(tkey.tolist()).most_common():
+        m_ = np.zeros(len(I), dtype=bool); m_[sidx[tkey == k]] = True
+        g, c = wk_gain(m_); r71[k] = dict(pairs=int(cntk), counts=c.tolist(), raw_gain_3dp=f3(g), raw_gain=g)
+    g, c = wk_gain(same); r71["all_same_week_pairs"] = dict(pairs=int(same.sum()), counts=c.tolist(), raw_gain_3dp=f3(g), raw_gain=g)
     P("S7_1_pooled_all_pairs", pool.astype(int).tolist()); P("S7_1_same_week", r71)
     wk_groups = collections.defaultdict(list)
     for i, w_ in enumerate(wk.tolist()): wk_groups[w_].append(i)

@@ -128,8 +128,17 @@ def mealy_best(y, inp, Sigma, s, asize):
 
 # ----------------------------------------------------------------- per projection
 def work(args):
-    name, v, asize, data, C, regimes = args
-    n = len(v); base = baseline(v, asize); res = {}; tried = collections.Counter()
+    name, v, asize, data, C, regimes, reg = args
+    n = len(v); res = {}; tried = collections.Counter()
+    gbase = baseline(v, asize)
+    nreg = int(reg.max()) + 1
+    # FULL: the reference is the time-free code inside each space regime, so that a rule is credited only with what it
+    # adds beyond the (trivial) change of space; every context is combined with the regime id. S11: one regime.
+    if nreg > 1:
+        Lc, Le = code_lengths(v, reg, asize); base = min(Lc, Le)
+    else: base = gbase
+    def rg_(v_, ctx, asize_, warm=0, base=None):
+        return rule_gain(v_, ctx * nreg + reg if nreg > 1 else ctx, asize_, warm=warm, base=base)
     def rec(cls, rule, gain, extra=None):
         tried[cls] += 1
         b = res.get(cls)
@@ -137,14 +146,14 @@ def work(args):
     span = int(C["c1_day"][-1]); W = int(C["c3_week"].max()) + 1
     # 2.2 periodic on clocks 1, 2, 3
     for clk, c, pmax in (("c1", C["c1_day"], span // 2), ("c2", C["c2_event"], n // 2)):
-        for rule, ctx in periodic_family(c, pmax): rec(f"2.2_periodic_{clk}", rule, rule_gain(v, ctx, asize, base=base)[0])
-        for rule, ctx in crt_family(c, pmax): rec(f"2.4_crt_{clk}", rule, rule_gain(v, ctx, asize, base=base)[0])
+        for rule, ctx in periodic_family(c, pmax): rec(f"2.2_periodic_{clk}", rule, rg_(v, ctx, asize, base=base)[0])
+        for rule, ctx in crt_family(c, pmax): rec(f"2.4_crt_{clk}", rule, rg_(v, ctx, asize, base=base)[0])
         for p in range(2, min(pmax, 400) + 1):
             tg = toeplitz_gain(v, c % p, asize, base); tried[f"2.5_toeplitz_{clk}"] += 1
             if tg is not None:
                 b = res.get(f"2.5_toeplitz_{clk}")
                 if b is None or tg[0] > b["raw_gain"]: res[f"2.5_toeplitz_{clk}"] = dict(rule=f"p{p}", raw_gain=tg[0], constant_classes=tg[1])
-    for rule, ctx in week_slot_family(C, W // 2): rec("2.2_periodic_c3", rule, rule_gain(v, ctx, asize, base=base)[0])
+    for rule, ctx in week_slot_family(C, W // 2): rec("2.2_periodic_c3", rule, rg_(v, ctx, asize, base=base)[0])
     # 2.3 low-degree polynomials over GF(q) of the projection reduced mod q (reference: best constant, same code)
     if asize > 2:
         for clk, c in (("c1", C["c1_day"]), ("c2", C["c2_event"])):
@@ -158,7 +167,7 @@ def work(args):
                     b = res.get(f"2.3_poly_{clk}")
                     if b is None or g > b["raw_gain"]: res[f"2.3_poly_{clk}"] = dict(rule=f"mod{q}_deg{k}", raw_gain=g, agreements=a, best_constant_agreements=a0)
     # 2.6 rotations on the circular clock derived from c1
-    for rule, ctx in rotation_family(C["c1_day"]): rec("2.6_rotation_c4", rule, rule_gain(v, ctx, asize, base=base)[0])
+    for rule, ctx in rotation_family(C["c1_day"]): rec("2.6_rotation_c4", rule, rg_(v, ctx, asize, base=base)[0])
     # 2.7 automatic sequences: kernel lower bound -> upper bound on the gain
     for clk, c in (("c1", C["c1_day"]), ("c2", C["c2_event"])):
         best = None
@@ -177,14 +186,14 @@ def work(args):
             g = base - cost; b = res.get("2.8_mealy")
             if b is None or g > b["raw_gain"]: res["2.8_mealy"] = dict(rule=f"{s}states_input_{iname}", raw_gain=g, exceptions=emin)
     # 2.9 calendar clock
-    for rule, ctx in calendar_family(data, C): rec("2.9_calendar_c5", rule, rule_gain(v, ctx, asize, base=base)[0])
+    for rule, ctx in calendar_family(data, C): rec("2.9_calendar_c5", rule, rg_(v, ctx, asize, base=base)[0])
     # 2.10 regimes: time-free code inside each regime + boundary cost, against one regime
     for rname, bounds in regimes.items():
         cuts = [0] + bounds + [n]; cost = len(bounds) * lg(n)
         cost += sum(baseline(v[a:b], asize) for a, b in zip(cuts[:-1], cuts[1:]) if b > a)
-        rec("2.10_regimes", rname, base - cost)
+        rec("2.10_regimes", rname, gbase - cost)
     for k in res: res[k]["raw_gain_3dp"] = f3(res[k]["raw_gain"])
-    return name, dict(alphabet=asize, baseline_bits_3dp=f3(base), classes=res, rules_tried=dict(tried))
+    return name, dict(alphabet=asize, baseline_bits_3dp=f3(base), global_baseline_bits_3dp=f3(gbase), regimes_in_reference=nreg, classes=res, rules_tried=dict(tried))
 
 if __name__ == "__main__":
     DS, S01, OUT = sys.argv[1], sys.argv[2], sys.argv[3]; only = sys.argv[4:]
@@ -198,7 +207,10 @@ if __name__ == "__main__":
     if "S1_6_space_regimes" in s01:
         regimes["space_regimes"] = [dates.index(sg["first_date"]) for sg in s01["S1_6_space_regimes"][1:]]
         regimes["space_and_weekly"] = sorted(set(regimes["space_regimes"]) | set(regimes["weekly_pattern_segments"]))
-    jobs = [(k, v.astype(np.int64), int(a), data, C, regimes) for k, (v, a) in PRJ.items() if not only or k in only]
+    reg = np.zeros(data["n"], dtype=np.int64)
+    if "S1_6_space_regimes" in s01:
+        for r_, sg in enumerate(s01["S1_6_space_regimes"]): reg[dates.index(sg["first_date"]):] = r_
+    jobs = [(k, v.astype(np.int64), int(a), data, C, regimes, reg) for k, (v, a) in PRJ.items() if not only or k in only]
     out = {}
     with Pool(4) as pool:
         for name, r in pool.imap_unordered(work, jobs):
