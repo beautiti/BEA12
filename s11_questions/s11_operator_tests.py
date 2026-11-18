@@ -50,24 +50,31 @@ for k in range(6):
     fam.append((f"e{k+1} mod 37", 37, np.bincount(ED[:, k], minlength=37) * 7, EX[:, k]))
 R1 = sum(m * m for _, m, _, _ in fam)          # (phi, phi0, kappa) hypotheses
 def mdl_level(vals, cnt, m):
-    best = None
-    valid = np.array([0 < cnt[v] < ND for v in range(m)])
-    if not valid.any(): return None
-    lc = np.array([log2(c) if c > 0 else 0.0 for c in cnt]); lnc = np.array([log2(ND - c) if c < ND else 0.0 for c in cnt])
+    """law: phi(s(d)) = (phi0 + kappa*day) mod m. The target value changes with the date, so the level-set size is taken
+    per date: inside dates cost log2 |L_value(d)|, exceptions cost log2(|D| - |L_value(d)|)."""
+    with np.errstate(divide="ignore"):
+        lc = np.where(cnt > 0, np.log2(np.maximum(cnt, 1)), -np.inf); lnc = np.where(cnt < ND, np.log2(np.maximum(ND - cnt, 1)), -np.inf)
+    share = cnt / ND; best = None
     for kap in range(m):
-        inside_cnt = np.bincount((vals - kap * t) % m, minlength=m)
-        for v0 in np.nonzero(valid)[0]:
-            k = n - int(inside_cnt[v0])
-            Lbits = log2(R1) + log2(n + 1) + log2C(n, k) + (n - k) * lc[v0] + k * lnc[v0]
+        r = (kap * t) % m; rh = np.bincount(r, minlength=m)
+        w = (vals - r) % m                                           # the phi0 for which date d is inside
+        ins_cnt = np.bincount(w, minlength=m)
+        ins_lc = np.bincount(w, weights=lc[vals], minlength=m); ins_lnc = np.bincount(w, weights=lnc[vals], minlength=m)
+        idx = (np.arange(m)[:, None] + np.arange(m)[None, :]) % m   # [phi0, r] -> value
+        ex_all = (lnc[idx] * rh[None, :]).sum(1); exp_in = (share[idx] * rh[None, :]).sum(1)
+        for v0 in range(m):
+            k = n - int(ins_cnt[v0])
+            if not np.isfinite(ex_all[v0]) and k > 0: continue
+            Lbits = log2(R1) + log2(n + 1) + log2C(n, k) + ins_lc[v0] + (ex_all[v0] - ins_lnc[v0])
             g = L0 - Lbits
-            if best is None or g > best[0]: best = (g, int(v0), kap, k, cnt[v0] / ND, (n - k) / n > cnt[v0] / ND)
+            if best is None or g > best[0]: best = (float(g), v0, kap, k, float(exp_in[v0] / n), bool(ins_cnt[v0] > exp_in[v0]))
     return best
 rows = []
 for nm, m, cnt, vals in fam:
     res = mdl_level(vals, cnt, m)
     if res is None: continue
     g, v0, kap, k, share, os_ = res
-    rows.append(dict(phi=nm, m=m, phi0=v0, kappa=kap, exceptions=k, share_of_D=share, net_gain_bits=g, inside_exceeds_share=os_))
+    rows.append(dict(phi=nm, m=m, phi0=v0, kappa=kap, exceptions=k, mean_share_of_D_of_target_level_set=share, net_gain_bits=g, inside_exceeds_share=os_))
 rows.sort(key=lambda r: -r["net_gain_bits"])
 THR = 7.643856
 O["T1_level_sets"] = dict(hypotheses_R=R1, log2R=log2(R1), threshold_bits=f"net gain >= {THR} (after log2 R)",
@@ -106,16 +113,29 @@ for a in range(n):
         for off, r in enumerate(Arr):
             w = stx.get(tuple(r))
             if w is not None and w != a and w != a + 1 + off: hits.append((a, a + 1 + off, w))
+hom_ok = hom_bad = 0
 for a, b, w in hits:
-    ds = {int(DAY[a]), int(DAY[b]), int(DAY[w])}
+    is_meet = tuple(np.minimum(X[a], X[b])) == tuple(X[w])
     for h in set(int(dd) - int(DAY[a]) for dd in DAY if dd > DAY[a]):
-        if all((x0 + h) in dayset for x0 in ds): testable += 1
-O["T3_homomorphism"] = dict(observed_triples_with_meet_or_join_observed=len(hits), testable_instances=testable,
+        if all((int(DAY[q]) + h) in idx for q in (a, b, w)):
+            testable += 1
+            A2, B2, W2 = X[idx[int(DAY[a]) + h]], X[idx[int(DAY[b]) + h]], X[idx[int(DAY[w]) + h]]
+            pred = np.minimum(A2, B2) if is_meet else np.maximum(A2, B2)
+            if (pred == W2).all(): hom_ok += 1
+            else: hom_bad += 1
+O["T3_homomorphism"] = dict(observed_triples_with_meet_or_join_observed=len(hits), testable_instances=testable, homomorphism_satisfied=hom_ok, homomorphism_violated=hom_bad, exact_lattice_homomorphism=(testable > 0 and hom_bad == 0),
     meaning="number of (pair, pair) at the same h whose meet or join is itself an observed state that also has an observation h days later")
 # ======================= T4: affine / linear classes on the simplex =======================
 srt = {}
 for j, r in enumerate(np.sort(S, 1)): srt.setdefault(tuple(r), []).append(j)
 s7_pairs = sum(1 for js in srt.values() for a in js for b in js if DAY[b] > DAY[a])   # same slack multiset = some sigma in S7 maps s(d) to s(d')
+sig = collections.Counter()
+for js in srt.values():
+    for a in js:
+        for b in js:
+            if DAY[b] > DAY[a]:
+                for p in itertools.permutations(range(7)):
+                    if (S[a][list(p)] == S[b]).all(): sig[p] += 1
 sset = {tuple(r): j for j, r in enumerate(S)}
 mu_pairs = sum(1 for j, r in enumerate(S) if tuple(r[::-1]) in sset and DAY[sset[tuple(r[::-1])]] > DAY[j])
 xset = {frozenset(r.tolist()): j for j, r in enumerate(X)}; agl = collections.Counter(); agl_pairs = 0
@@ -127,7 +147,7 @@ for a_ in range(1, 37):
             k2 = xset.get(img)
             if k2 is not None and DAY[k2] > DAY[j]: agl[(a_, b_)] += 1; agl_pairs += 1
 O["T4_affine_linear"] = dict(date_pairs_total=sum(len(v) for v in byh.values()),
-    pairs_explained_by_some_S7_permutation_of_s=s7_pairs, pairs_explained_by_mu=mu_pairs,
+    pairs_explained_by_some_S7_permutation_of_s=s7_pairs, best_single_S7_permutation=[(list(k), v) for k, v in sig.most_common(1)], pairs_explained_by_mu=mu_pairs,
     pairs_explained_by_some_AGL_1_37_element=agl_pairs, best_single_AGL_element=agl.most_common(1),
     orbit_bounds_from_facts_file={"S7 x (S7|AGL(1,7))": 84, "linear 0/1 x c": 89, "AGL(1,37) x c": 444})
 # ======================= T5: calibration of T1 =======================
