@@ -1,0 +1,197 @@
+{
+ "raw_sha256": "92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a",
+ "S11": {
+  "n": 1749,
+  "first": "2011-03-05",
+  "last": "2026-11-07"
+ },
+ "D": {
+  "simplex_points": 2324784,
+  "C37_6": 2324784,
+  "all_slack_nonneg_sum31": true,
+  "size_D": 16273488
+ },
+ "Q1_closure": {
+  "coordinate_closure": {
+   "z_is_bijection_D_to_0_to_size_minus_1": true,
+   "S11_c_recovered_from_z": true,
+   "bits_to_fix_state_without_c": 2.807355,
+   "bits_without_c_after_adding_c": 0.0,
+   "meaning": "(x,c) is a complete coordinate system of a state; z=7*colex(x)+(c-1) is one-to-one onto D"
+  },
+  "dynamical_closure": {
+   "distinct_states_S11": 1749,
+   "distinct_x_S11": 1749,
+   "date_pairs": 1528626,
+   "distinct_day_differences": 5706,
+   "pairs_of_date_pairs_with_identical_source_state": 0,
+   "meaning": "s(d+h)=F_h(s(d)) cannot be contradicted on full states: no source state repeats"
+  }
+ },
+ "Q2_symmetry": {
+  "simplex_as_point_set": {
+   "group": "S7 (permutations of the 7 slack coordinates)",
+   "order": 5040,
+   "theorem": "a permutation keeps s>=0 and sum s=31; affine automorphisms of a simplex = permutations of its 7 vertices 31*e_i"
+  },
+  "simplex_as_lattice": {
+   "automorphisms": "{id}",
+   "anti_automorphism": "mu = reversal of the slack vector",
+   "mu_is_slack_reversal_on_all_Delta": true,
+   "rank_mu_eq_186_minus_rank": true
+  },
+  "D": {
+   "product_of_orders": "Z2 = {id, mu_x x mu_c}, mu_c(c)=8-c",
+   "c_nominal": "S7 x S7",
+   "c_ordinal": "S7 x Z2"
+  },
+  "S11_data_set": {
+   "largest_overlap_of_S11_with_its_image_under_a_nonidentity_S7_permutation": 188,
+   "permutation": [
+    0,
+    3,
+    2,
+    1,
+    4,
+    5,
+    6
+   ],
+   "overlap_under_mu": 2,
+   "n": 1749
+  }
+ },
+ "Q3_coding_invariance": {
+  "day_difference": 7,
+  "pairs": 1456,
+  "quantities": {
+   "corr(z(d), z(d+7))": {
+    "colex_c_low": 0.003288056654107458,
+    "lex_c_low": -0.035285677206157204,
+    "colex_after_mu": -0.035285677206157204,
+    "colex_c_high": -0.03912128453674189,
+    "verdict": "changes with the convention -> not a property of the system"
+   },
+   "mean |x(d) cap x(d+7)|": {
+    "original": 0.9910714285714286,
+    "after_mu": 0.9910714285714286,
+    "verdict": "identical -> invariant"
+   },
+   "mean |rank(d+7)-rank(d)|, rank=sum(x_i-i)": {
+    "original": 28.626373626373628,
+    "after_mu": 28.626373626373628,
+    "verdict": "identical -> invariant"
+   },
+   "states equal / distinct count": {
+    "original": 1749,
+    "after_mu": 1749,
+    "verdict": "invariant"
+   }
+  }
+ },
+ "Q4_identity_vs_conservation": {
+  "spatial_identities_constant_on_all_of_D": {
+   "sum s = 31": true,
+   "sum g = 36": true,
+   "|x| = 6": true,
+   "y - Q = g1+..+g5": true,
+   "1^T dG = 0 for every pair (follows from sum g = 36 for both states)": true
+  },
+  "candidate_family_size": 750,
+  "candidates_conserved_exactly": [],
+  "best_strict": [
+   [
+    "c mod 2",
+    2,
+    2,
+    749,
+    749,
+    0
+   ],
+   [
+    "rank_sum mod 2",
+    2,
+    2,
+    852,
+    852,
+    0
+   ],
+   [
+    "sum x mod 2",
+    2,
+    2,
+    852,
+    852,
+    0
+   ],
+   [
+    "(sum x + 1c) mod 2",
+    2,
+    2,
+    852,
+    852,
+    0
+   ],
+   [
+    "c mod 3",
+    3,
+    3,
+    1032,
+    1032,
+    0
+   ]
+  ],
+  "best_with_drift": [
+   [
+    "c mod 2",
+    2,
+    2,
+    749,
+    749,
+    0
+   ],
+   [
+    "rank_sum mod 2",
+    2,
+    2,
+    852,
+    852,
+    0
+   ],
+   [
+    "sum x mod 2",
+    2,
+    2,
+    852,
+    852,
+    0
+   ],
+   [
+    "(sum x + 1c) mod 2",
+    2,
+    2,
+    852,
+    852,
+    0
+   ],
+   [
+    "c mod 3",
+    3,
+    3,
+    1032,
+    1032,
+    0
+   ]
+  ],
+  "columns": "(phi, modulus m, distinct values in S11, exceptions strict, exceptions with best drift kappa*d, kappa)"
+ },
+ "Q5_operator": {
+  "max_distinct_states_on_one_orbit": {
+   "S7 on s  x  (S7 or AGL(1,7) on c)": 84,
+   "0/1 column-stochastic linear on s  x  same on c": 89,
+   "AGL(1,37) on elements  x  same on c": 444
+  },
+  "source": "facts_symmetry_operators_output.txt (exhaustive element orders)",
+  "distinct_states_S11": 1749,
+  "conclusion": "1749 > 444: the S11 states cannot lie on one orbit of any linear or affine operator of the simplex lattice (nor AGL(1,37))"
+ }
+}
