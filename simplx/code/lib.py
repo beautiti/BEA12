@@ -92,3 +92,37 @@ def next_prime_ge(n):
 
 def out(*a):
     print(*a, flush=True)
+
+
+# ---------- shared definitions for the q* scripts ----------
+def arrays(d):
+    A = d[COLS].to_numpy(int)
+    c = d["Abc"].to_numpy(int)
+    merge = (A == c[:, None]).any(1)
+    return A, c, merge
+
+
+def thetas(d):
+    """theta_s = (N, K, mu): N = max x6, K = max Abc, mu = 1 iff some row has Abc in x (declared: observed maxima)."""
+    A, c, merge = arrays(d)
+    th = {}
+    for s in SEG_ORDER:
+        i = (d.segment == s).to_numpy()
+        th[s] = (int(A[i, 5].max()), int(c[i].max()), int(merge[i].any()))
+    return th
+
+
+def inD_rows(A, c, merge, th):
+    N, K, mu = th
+    return (A[:, 0] >= 1) & (A[:, 5] <= N) & (c >= 1) & (c <= K) & (bool(mu) | ~merge)
+
+
+def sizeD(N, K, mu):
+    """|D(N,K,mu)|; mu=1: C(N,6)*K ; mu=0: sum over c<=K of C(N-[c<=N],6)."""
+    if mu:
+        return comb(N, 6) * K
+    return sum(comb(N - (1 if cc <= N else 0), 6) for cc in range(1, K + 1))
+
+
+def yn(b):
+    return "כן" if b else "לא"
