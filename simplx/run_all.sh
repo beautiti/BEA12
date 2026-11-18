@@ -14,5 +14,10 @@ for v in V1 V2; do for k in static dynamic; do
   python3 code/c01_poly.py $v $k > outputs/c01_poly_${v}_${k}.txt 2>&1 & pids+=($!)
 done; done
 for p in "${pids[@]}"; do wait $p; done
+python3 code/c06_excess_check.py > outputs/c06_excess_check.txt 2>&1
 python3 code/make_report.py > outputs/make_report.txt 2>&1
 sha256sum data/* code/*.py run_all.sh outputs/*.txt outputs/*.json REPORT.md > MANIFEST.sha256
+rm -f simplx_package.zip
+zip -q -X -r simplx_package.zip data code/*.py run_all.sh outputs REPORT.md MANIFEST.sha256
+sha256sum simplx_package.zip > PACKAGE.sha256
+echo RUN_ALL_COMPLETE
