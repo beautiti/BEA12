@@ -111,3 +111,57 @@ print(f'      unknowns of a degree-<=d polynomial in 6 gaps, C(6+d,d): { {d: com
 for d in range(1, 8):
     m = comb(6 + d, d)
     print(f'      d={d}: fibres with more transitions than unknowns (falsifiable inside the fibre): {sum(v > m for v in fib.values())}')
+
+# [N17] chronological windows: from each start t take transitions t, t+1, ... until the source design rows reach full rank m.
+# If a law (with m parameters) holds on all transitions except e of them, every window that contains no exception recovers it
+# exactly. An exception at transition u lies in at most S windows (S = longest window span), so if e*S < W (W = number of windows)
+# at least one window is clean: the window search is GUARANTEED to recover any such law with e <= ceil(W/S) - 1 exceptions.
+P37 = 37
+chart = np.concatenate([gaps[:, :6], Cw], axis=1)          # s0..s5, C, w  (iota_37 / iota_Z chart)
+def design_rows(V, d):
+    cols = [np.ones(len(V), dtype=np.int64)]
+    for k in range(1, d + 1):
+        for comb_ in combinations_with_replacement(range(V.shape[1]), k):
+            c = np.ones(len(V), dtype=np.int64)
+            for v in comb_: c = (c * V[:, v]) % P37
+            cols.append(c)
+    return np.array(cols).T % P37
+def windows(Mrows, m):
+    spans = []
+    N = len(Mrows)
+    for t in range(N):
+        basis = {}  # pivot col -> row
+        k = t
+        while k < N and len(basis) < m:
+            r = Mrows[k].copy()
+            for c, b in basis.items():
+                if r[c]:
+                    r = (r - r[c] * b) % P37
+            nz = np.nonzero(r)[0]
+            if nz.size:
+                c = nz[0]; r = (r * pow(int(r[c]), P37 - 2, P37)) % P37
+                for c2 in list(basis):
+                    if basis[c2][c]:
+                        basis[c2] = (basis[c2] - basis[c2][c] * r) % P37
+                basis[c] = r
+            k += 1
+        if len(basis) < m:
+            break
+        spans.append(k - t)
+    return spans
+src_rows = chart[:-1]
+for d, label in ((1, 'affine (H2/H4)'), (2, 'degree 2 (H1)'), (3, 'degree 3 (H1)')):
+    M = design_rows(src_rows, d)
+    m = M.shape[1]
+    sp = windows(M, m)
+    W, S = len(sp), max(sp)
+    print(f'[N17] {label}: parameters m={m}; windows W={W}; longest span S={S}; '
+          f'guaranteed recovery of a law with at most {-(-W // S) - 1} exceptions')
+
+# [N18] size of the support space of a k-sparse polynomial of degree <= 7 in 8 variables (6435 monomials)
+import math
+for k in (20, 50):
+    lg = (math.lgamma(6436) - math.lgamma(k + 1) - math.lgamma(6436 - k)) / math.log(10)
+    sym = (math.lgamma(6436) - math.lgamma(k + 1) - math.lgamma(6436 - k)) / math.log(37)
+    print(f'[N18] k={k}: number of supports C(6435,{k}) = 10^{lg:.1f}; naming a support costs {math.ceil(sym)} symbols of F_37; '
+          f'description of a {k}-term law = {k} + {math.ceil(sym)} = {k + math.ceil(sym)} symbols vs {n-1} data symbols per target')
