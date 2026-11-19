@@ -1,4 +1,4 @@
-H1. day gaps between consecutive S11 draws: {2: 346, 3: 737, 4: 594, 5: 64, 7: 2, 9: 1, 11: 1, 21: 1, 33: 1, 39: 1}
+H1. day gaps between consecutive S11 observations: {2: 346, 3: 737, 4: 594, 5: 64, 7: 2, 9: 1, 11: 1, 21: 1, 33: 1, 39: 1}
     Tue -> Sat with gap 4: 571 ; Sat -> Tue with gap 3: 712 ; nominal week (4,3), 4 + 3 = 7
 H2. compositions of 7 (anchored): 64 = 2^6 = 64
     k=1 parts: 1 compositions = lattice points of 6*Delta_0: True (C(6,0) = 1)
@@ -10,11 +10,11 @@ H2. compositions of 7 (anchored): 64 = 2^6 = 64
     k=7 parts: 1 compositions = lattice points of 0*Delta_6: True (C(6,6) = 1)
     k=2 lattice points (a1-1, a2-1) in 5*Delta_1: [(0, 5), (1, 4), (2, 3), (3, 2), (4, 1), (5, 0)]
 H3. cut sets of all 64 compositions = all subsets of {1..6}: True ; closed under union (meet = common refinement) and intersection (join = coarsening): True
-    draw-day set of (4,3) = {0,4}; of (3,4) = {0,3}; same Z/7 orbit: True ; orbit size: 7 ; rotation taking {0,4} to {0,3}: r = [3]
-    anchoring (offset 0 = Tuesday must be a draw day) picks one representative per orbit containing 0: [[0, 3], [0, 4]]
-H4. Tuesday-anchored weeks spanned by S11: 819 ; weeks with at least one draw: 809 ; weeks with no draw: 10
-    weeks whose draw-day set contains Tuesday (anchor defined): 760 ; not containing Tuesday: 49
-    every draw-day set that occurs (offsets from Tuesday), with the anchored composition when Tuesday is in the set:
+    observation-day set of (4,3) = {0,4}; of (3,4) = {0,3}; same Z/7 orbit: True ; orbit size: 7 ; rotation taking {0,4} to {0,3}: r = [3]
+    anchoring (offset 0 = Tuesday must be a observation day) picks one representative per orbit containing 0: [[0, 3], [0, 4]]
+H4. Tuesday-anchored weeks spanned by S11: 819 ; weeks with at least one observation: 809 ; weeks with no observation: 10
+    weeks whose observation-day set contains Tuesday (anchor defined): 760 ; not containing Tuesday: 49
+    every observation-day set that occurs (offsets from Tuesday), with the anchored composition when Tuesday is in the set:
       ['Tue', 'Sat']: 565 weeks; composition (4, 3)
       ['Tue', 'Thu', 'Sat']: 137 weeks; composition (2, 2, 3)
       ['Tue', 'Sun']: 34 weeks; composition (5, 2)
@@ -27,7 +27,7 @@ H4. Tuesday-anchored weeks spanned by S11: 819 ; weeks with at least one draw: 8
       ['Tue', 'Thu', 'Sun']: 3 weeks; composition (2, 3, 2)
       ['Tue']: 3 weeks; composition (7,)
       ['Tue', 'Fri']: 1 weeks; composition (3, 4)
-H5. draws as marked parts of their week: distinct (draw-day set, part index) pairs: 26 ; draws in nominal weeks {Tue,Sat}: part 0 (Tue) 565 , part 1 (Sat) 565
-    draws: 1749 ; weeks with draws: 809 -> h is a function of the week, not of the draw; a draw is (h, phase)
+H5. observations as marked parts of their week: distinct (observation-day set, part index) pairs: 26 ; observations in nominal weeks {Tue,Sat}: part 0 (Tue) 565 , part 1 (Sat) 565
+    observations: 1749 ; weeks with observations: 809 -> h is a function of the week, not of the observation; a observation is (h, phase)
 H6. subsets of Z/7: 128 (= 2^7); containing offset 0 (Tuesday): 64 (= 2^6, the anchored ones = compositions of 7); rotation orbits (necklaces): 20
     S11 weeks whose set has no Tuesday: 49 -> for these the Tuesday anchor gives no composition; their set is a vertex of {0,1}^7 outside the anchored face {offset 0 = 1}
