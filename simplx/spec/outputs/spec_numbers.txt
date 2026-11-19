@@ -19,3 +19,16 @@
 [N12] an affine map on an 8-dimensional affine space is fixed by 8+1 = 9 affinely independent points (9 unknowns per target coordinate: 8 coefficients + 1 constant)
 [N13] S11 states with at least one gap s_i = 0 (on the boundary of the simplex): 1304 of 1749
 [N14] |S7| = 5040 permutations of (s0..s6); mu: x -> 38-x acts on gaps as the reversal (6,5,4,3,2,1,0), which is one of them: True; checked on all S11 states: True
+[N15] degree 1: rank over F_37 of the degree-<=d design on the 1749 S11 states, dropping s0..s6 in turn: [9, 9, 9, 9, 9, 9, 9]; identical: True
+[N15] degree 2: rank over F_37 of the degree-<=d design on the 1749 S11 states, dropping s0..s6 in turn: [45, 45, 45, 45, 45, 45, 45]; identical: True
+[N15] degree 3: rank over F_37 of the degree-<=d design on the 1749 S11 states, dropping s0..s6 in turn: [165, 165, 165, 165, 165, 165, 165]; identical: True
+[N16] source fibres (C,w) with at least one transition: 42 of 49; transitions per fibre: min 1, max 127
+      fibres with w in (Tue=3, Sat=7): sizes [91, 95, 97, 98, 103, 109, 109, 111, 112, 113, 115, 116, 120, 127]
+      unknowns of a degree-<=d polynomial in 6 gaps, C(6+d,d): {1: 7, 2: 28, 3: 84, 4: 210, 5: 462, 6: 924, 7: 1716}
+      d=1: fibres with more transitions than unknowns (falsifiable inside the fibre): 22
+      d=2: fibres with more transitions than unknowns (falsifiable inside the fibre): 16
+      d=3: fibres with more transitions than unknowns (falsifiable inside the fibre): 14
+      d=4: fibres with more transitions than unknowns (falsifiable inside the fibre): 0
+      d=5: fibres with more transitions than unknowns (falsifiable inside the fibre): 0
+      d=6: fibres with more transitions than unknowns (falsifiable inside the fibre): 0
+      d=7: fibres with more transitions than unknowns (falsifiable inside the fibre): 0

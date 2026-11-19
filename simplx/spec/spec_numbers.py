@@ -72,3 +72,42 @@ mux = np.sort(38 - X, axis=1)
 mu_ok = bool((np.concatenate([mux[:, :1] - 1, np.diff(mux, axis=1) - 1, 37 - mux[:, 5:]], axis=1) == mu_gap).all())
 print(f'[N14] |S7| = {len(P7)} permutations of (s0..s6); mu: x -> 38-x acts on gaps as the reversal (6,5,4,3,2,1,0), '
       f'which is one of them: {tuple(range(6,-1,-1)) in P7}; checked on all S11 states: {mu_ok}')
+
+# [N15] chart invariance: the space of polynomial functions of degree <= d on Delta does not depend on which gap is dropped.
+# rank of the design matrix of degree <= d in (6 kept gaps, C, w) over F_37 on all 1749 S11 states, for each dropped gap.
+from itertools import combinations_with_replacement
+def rank_mod(M, p):
+    M = M.copy() % p; r = 0
+    for c in range(M.shape[1]):
+        nz = np.nonzero(M[r:, c])[0]
+        if nz.size == 0: continue
+        k = r + nz[0]; M[[r, k]] = M[[k, r]]
+        M[r] = (M[r] * pow(int(M[r, c]), p - 2, p)) % p
+        idx = np.nonzero(M[r + 1:, c])[0] + r + 1
+        if idx.size: M[idx] = (M[idx] - np.outer(M[idx, c], M[r])) % p
+        r += 1
+        if r == M.shape[0]: break
+    return r
+Cw = np.array([[a, ww] for _, a, ww in st])
+for d in (1, 2, 3):
+    ranks = []
+    for drop in range(7):
+        V = np.concatenate([np.delete(gaps, drop, axis=1), Cw], axis=1)
+        cols = [np.ones(n, dtype=np.int64)]
+        for k in range(1, d + 1):
+            for comb_ in combinations_with_replacement(range(8), k):
+                c = np.ones(n, dtype=np.int64)
+                for v in comb_: c = (c * V[:, v]) % 37
+                cols.append(c)
+        ranks.append(rank_mod(np.array(cols).T, 37))
+    print(f'[N15] degree {d}: rank over F_37 of the degree-<=d design on the 1749 S11 states, dropping s0..s6 in turn: {ranks}; identical: {len(set(ranks)) == 1}')
+
+# [N16] fibres of D over (C, w) that occur as SOURCES of transitions, and the unknowns of a degree-<=d polynomial in the 6 free gaps
+from collections import Counter
+fib = Counter((st[t][1], st[t][2]) for t in range(n - 1))
+print(f'[N16] source fibres (C,w) with at least one transition: {len(fib)} of 49; transitions per fibre: min {min(fib.values())}, max {max(fib.values())}')
+print(f'      fibres with w in (Tue=3, Sat=7): sizes {sorted(v for (c, ww), v in fib.items() if ww in (3, 7))}')
+print(f'      unknowns of a degree-<=d polynomial in 6 gaps, C(6+d,d): { {d: comb(6 + d, d) for d in range(1, 8)} }')
+for d in range(1, 8):
+    m = comb(6 + d, d)
+    print(f'      d={d}: fibres with more transitions than unknowns (falsifiable inside the fibre): {sum(v > m for v in fib.values())}')
