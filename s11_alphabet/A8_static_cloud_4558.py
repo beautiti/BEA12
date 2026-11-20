@@ -17,20 +17,24 @@ def as_date(v):
     return v.date() if isinstance(v, datetime.datetime) else datetime.datetime.strptime(str(v).strip(), "%d/%m/%Y").date()
 raw = [(as_date(r[1]), tuple(int(r[k]) for k in range(2, 8)), int(r[8]))
        for r in list(openpyxl.load_workbook(SRC, read_only=True).active.iter_rows(values_only=True))[1:]]
-NB = max(max(x) for d, x, c in raw)
+NB = int(sys.argv[2]) if len(sys.argv) > 2 else max(max(x) for d, x, c in raw)
+n_all = len(raw)
 dates = sorted(d for d, x, c in raw); prevd = {dates[i]: dates[i - 1] for i in range(1, len(dates))}
 P = []
 for d, x, c in raw:
+    if max(x) > NB: continue          # points outside NB-6 simplex are ignored (owner's decision for bound 37)
     xs = sorted(x)                      # one record (19/04/1983) is not increasing as given; reported below
     s = (xs[0] - 1,) + tuple(xs[i + 1] - xs[i] - 1 for i in range(5)) + (NB - xs[5],)
     P.append(dict(x=xs, given=x, s=s, C=c, phi=(d.weekday() - 1) % 7, h=(d - prevd[d]).days if d in prevd else None))
 n = len(P)
 print("################ 0. THE CLOUD ################")
+print("records in the file: %d ; kept (all QWERTY values <= %d): %d ; ignored: %d" % (n_all, NB, len(P), n_all - len(P)))
 print("points: %d ; common bound N = %d -> s in %d*Delta_6 ; sum s = %d on %d / %d"
       % (n, NB, NB - 6, NB - 6, sum(sum(p["s"]) == NB - 6 and min(p["s"]) >= 0 for p in P), n))
 print("columns not increasing as given:", [(p["given"]) for p in P if list(p["given"]) != p["x"]], "(set read as its sorted 6 values)")
 in31 = sum(max(p["x"]) <= 37 for p in P)
 print("points that lie in 31*Delta_6 (all values <= 37): %d ; points outside 31*Delta_6 (some value in 38..49): %d" % (in31, n - in31))
+print("C <= 7 on %d points ; C > 7 on %d points (C kept as given, a label)" % (sum(p["C"] <= 7 for p in P), sum(p["C"] > 7 for p in P)))
 print("C label values: %d distinct, range %d..%d ; phi values: %s ; h defined on %d points (the earliest date has no predecessor), values %s"
       % (len({p["C"] for p in P}), min(p["C"] for p in P), max(p["C"] for p in P), sorted({p["phi"] for p in P}),
          sum(p["h"] is not None for p in P), sorted({p["h"] for p in P if p["h"] is not None})))
