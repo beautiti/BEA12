@@ -19,16 +19,18 @@ raw = [(as_date(r[1]), tuple(int(r[k]) for k in range(2, 8)), int(r[8]))
        for r in list(openpyxl.load_workbook(SRC, read_only=True).active.iter_rows(values_only=True))[1:]]
 NB = int(sys.argv[2]) if len(sys.argv) > 2 else max(max(x) for d, x, c in raw)
 n_all = len(raw)
+CMAX = int(sys.argv[3]) if len(sys.argv) > 3 else 10 ** 9
 dates = sorted(d for d, x, c in raw); prevd = {dates[i]: dates[i - 1] for i in range(1, len(dates))}
 P = []
 for d, x, c in raw:
-    if max(x) > NB: continue          # points outside NB-6 simplex are ignored (owner's decision for bound 37)
+    if max(x) > NB: continue
+    if c > CMAX: continue             # points with C above the declared alphabet are ignored (owner's decision)          # points outside NB-6 simplex are ignored (owner's decision for bound 37)
     xs = sorted(x)                      # one record (19/04/1983) is not increasing as given; reported below
     s = (xs[0] - 1,) + tuple(xs[i + 1] - xs[i] - 1 for i in range(5)) + (NB - xs[5],)
     P.append(dict(x=xs, given=x, s=s, C=c, phi=(d.weekday() - 1) % 7, h=(d - prevd[d]).days if d in prevd else None))
 n = len(P)
 print("################ 0. THE CLOUD ################")
-print("records in the file: %d ; kept (all QWERTY values <= %d): %d ; ignored: %d" % (n_all, NB, len(P), n_all - len(P)))
+print("records in the file: %d ; kept (all QWERTY values <= %d and C <= %s): %d ; ignored: %d" % (n_all, NB, CMAX if CMAX < 10 ** 9 else "any", len(P), n_all - len(P)))
 print("points: %d ; common bound N = %d -> s in %d*Delta_6 ; sum s = %d on %d / %d"
       % (n, NB, NB - 6, NB - 6, sum(sum(p["s"]) == NB - 6 and min(p["s"]) >= 0 for p in P), n))
 print("columns not increasing as given:", [(p["given"]) for p in P if list(p["given"]) != p["x"]], "(set read as its sorted 6 values)")
