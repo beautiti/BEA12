@@ -9,3 +9,4 @@ python3 -I code/08_census_quick.py > outputs/08_census_quick.txt 2>&1; echo "exi
 python3 -I code/09_week_regime_explore.py > outputs/09_week_regime_explore.txt 2>&1; echo "exit=$?" >> outputs/09_week_regime_explore.txt
 python3 -I code/10_identity.py > outputs/10_identity.txt 2>&1; echo "exit=$?" >> outputs/10_identity.txt
 python3 -I code/11_identity_stubbed_section7_test.py > outputs/11_identity_stubbed_section7_test.txt 2>&1; echo "exit=$?" >> outputs/11_identity_stubbed_section7_test.txt
+python3 -I code/12_joint_geometry.py > outputs/12_joint_geometry.txt 2>&1; echo "exit=$?" >> outputs/12_joint_geometry.txt
