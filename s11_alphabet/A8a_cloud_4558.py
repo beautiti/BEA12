@@ -1,3 +1,4 @@
+# A8a_cloud_4558: all 4,558 points, common simplex 43*Delta_6 (fixed parameters, no arguments)
 # A8: the WHOLE empirical system as ONE STATIC point cloud: all 4,558 elements, no row index, no order,
 # no steps, no regimes, no split. Only set-level and pairwise (p_i <-> p_j) properties.
 # Element (owner's definition): X = (s, C, phi, h), 10 integer coordinates.
@@ -12,14 +13,14 @@ import numpy as np, openpyxl
 from scipy.spatial import ConvexHull
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import maximum_bipartite_matching
-SRC = sys.argv[1] if len(sys.argv) > 1 else "R1/data/jspreadsheet.xlsx"
+SRC = "R1/data/jspreadsheet.xlsx"
 def as_date(v):
     return v.date() if isinstance(v, datetime.datetime) else datetime.datetime.strptime(str(v).strip(), "%d/%m/%Y").date()
 raw = [(as_date(r[1]), tuple(int(r[k]) for k in range(2, 8)), int(r[8]))
        for r in list(openpyxl.load_workbook(SRC, read_only=True).active.iter_rows(values_only=True))[1:]]
-NB = int(sys.argv[2]) if len(sys.argv) > 2 else max(max(x) for d, x, c in raw)
+NB = max(max(x) for d, x, c in raw)
 n_all = len(raw)
-CMAX = int(sys.argv[3]) if len(sys.argv) > 3 else 10 ** 9
+CMAX = 10 ** 9
 dates = sorted(d for d, x, c in raw); prevd = {dates[i]: dates[i - 1] for i in range(1, len(dates))}
 P = []
 for d, x, c in raw:
