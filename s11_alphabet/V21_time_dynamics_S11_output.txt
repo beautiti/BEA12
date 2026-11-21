@@ -1,43 +1,45 @@
-S11 1749 records (2011-03-05 .. 2026-11-07) ; transitions 1748 ; with source time state (phi,h) defined 1747
+S11 1749 records (2011-03-05 .. 2026-11-07) ; consecutive pairs 1748 ; pairs whose first record has h defined 1747
+0. data check: every S11 date is in R1/data/jspreadsheet.xlsx: True ; records of R1/data/jspreadsheet.xlsx inside the S11 date range that are not in S11: 0
 
-1. EXACT UPDATE RULE OF THE CLOCK
-   d+ = d + h+ : 1748/1748 ; phi+ = phi + h+ (mod 7) : 1748/1748 ; h+ = (phi+ - phi) mod 7 when h+ < 7 : 1741/1741
+1. DEFINITIONAL IDENTITIES (encoding check, not a law): d+ = d + h+ : 1748/1748 ; phi+ = phi + h+ (mod 7) : 1748/1748
 
-2. TIME STATES OCCUPIED: weekday of the record
-   {'Tue': 760, 'Wed': 21, 'Thu': 164, 'Fri': 1, 'Sat': 756, 'Sun': 37, 'Mon': 9}
+2. GAPS h+ >= 7 and the number of records of the full file strictly inside each gap
+   2020-03-17 -> 2020-04-25 : h+ = 39 ; full-file records inside: 0
+   2020-04-25 -> 2020-05-02 : h+ = 7 ; full-file records inside: 0
+   2020-09-17 -> 2020-10-20 : h+ = 33 ; full-file records inside: 0
+   2023-10-03 -> 2023-10-24 : h+ = 21 ; full-file records inside: 0
+   2025-06-12 -> 2025-06-21 : h+ = 9 ; full-file records inside: 0
+   2025-06-21 -> 2025-06-28 : h+ = 7 ; full-file records inside: 0
+   2026-02-24 -> 2026-03-07 : h+ = 11 ; full-file records inside: 0
 
-3. WEEKDAY TRANSITION phi -> phi+ (count)
-   Sat -> Tue : 712
-   Tue -> Sat : 573
-   Tue -> Thu : 151
-   Thu -> Sat : 151
-   Sun -> Tue : 36
-   Tue -> Sun : 34
-   Sat -> Wed : 21
-   Wed -> Sat : 21
-   Sat -> Thu : 12
-   Thu -> Tue : 10
-   Sat -> Mon : 9
-   Mon -> Sat : 9
-   Thu -> Sun : 3
-   Sat -> Sat : 2
-   Tue -> Fri : 1
-   Fri -> Tue : 1
-   Tue -> Tue : 1
-   Sun -> Thu : 1
+3. RECORDS PER WEEKDAY: {'Tue': 760, 'Wed': 21, 'Thu': 164, 'Fri': 1, 'Sat': 757, 'Sun': 37, 'Mon': 9}
 
-4. IS THE NEXT TIME STEP h+ DETERMINED BY THE CURRENT TIME STATE?
-   by phi      states 7 ; states with a single h+ 3 (carrying 31 of 1747 transitions)
-      Tue : h+ counts {2: 151, 3: 1, 4: 571, 5: 34, 11: 1, 21: 1, 39: 1}
-      Wed : h+ counts {3: 21}
-      Thu : h+ counts {2: 150, 3: 3, 5: 9, 9: 1, 33: 1}
-      Fri : h+ counts {4: 1}
-      Sat : h+ counts {2: 9, 3: 711, 4: 21, 5: 12, 7: 2}
-      Sun : h+ counts {2: 36, 4: 1}
-      Mon : h+ counts {5: 9}
-   by (phi, h) states 22 ; states with a single h+ 14 (carrying 64 of 1747 transitions)
+4. CONSECUTIVE WEEKDAY PAIRS (phi, phi+) with h+ (count)
+   Sat -> Tue, h+ = 3  : 712
+   Tue -> Sat, h+ = 4  : 571
+   Tue -> Thu, h+ = 2  : 151
+   Thu -> Sat, h+ = 2  : 150
+   Sun -> Tue, h+ = 2  : 36
+   Tue -> Sun, h+ = 5  : 34
+   Wed -> Sat, h+ = 3  : 21
+   Sat -> Wed, h+ = 4  : 21
+   Sat -> Thu, h+ = 5  : 12
+   Thu -> Tue, h+ = 5  : 9
+   Sat -> Mon, h+ = 2  : 9
+   Mon -> Sat, h+ = 5  : 9
+   Thu -> Sun, h+ = 3  : 3
+   Sat -> Sat, h+ = 7  : 2
+   Tue -> Tue, h+ = 21 : 1
+   Tue -> Fri, h+ = 3  : 1
+   Tue -> Sat, h+ = 11 : 1
+   Tue -> Sat, h+ = 39 : 1
+   Thu -> Tue, h+ = 33 : 1
+   Thu -> Sat, h+ = 9  : 1
+   Fri -> Tue, h+ = 4  : 1
+   Sun -> Thu, h+ = 4  : 1
 
-5. THE TWO-STATE CYCLE Tue -> Sat -> Tue (h+ = 4 then 3, period 7 days)
-   transitions Tue->Sat with h+=4 or Sat->Tue with h+=3: 1283 of 1748 ; other transitions 465
+5. IS h+ A FUNCTION OF THE CURRENT TIME STATE?
+   by phi      states 7 ; states with a single h+ 3 (carrying 31 of 1747 pairs) -> h+ is a function of phi: False
+   by (phi, h) states 22 ; states with a single h+ 14 (carrying 64 of 1747 pairs) -> h+ is a function of (phi, h): False
 
-6. ROTATION: exact mean time step over the real transitions = 2863/874 days (= 874/409 per 7 days)
+6. exact mean of h+ over the 1748 pairs: 2863/874 days
