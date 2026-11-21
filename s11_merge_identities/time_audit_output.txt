@@ -1,22 +1,22 @@
 all records: 4558, dates 1968-09-03 .. 2026-11-07
 last record violating the filter: 2011-03-01 (id 2233, max x = 35, C = 8)
-SYS = 2505 = 1749 contiguous records from 2011-03-05 (pure 37/7 regime) + 756 records before it that pass the filter by truncation
-pre-regime passing records by era (max x of their game era unknown per record; years): {1968: 6, 1969: 6, 1970: 4, 1971: 8, 1972: 11, 1973: 3, 1974: 10, 1975: 7, 1976: 9, 1977: 10, 1978: 5, 1979: 7, 1980: 6, 1981: 6, 1982: 5, 1983: 4, 1984: 6, 1985: 5, 1986: 4, 1987: 4, 1988: 6, 1989: 5, 1990: 6, 1991: 5, 1992: 3, 1993: 3, 1994: 2, 1995: 1, 1996: 3, 1997: 1, 1998: 1, 2000: 1, 2001: 4, 2002: 6, 2003: 3, 2004: 62, 2005: 74, 2006: 75, 2007: 80, 2008: 77, 2009: 97, 2010: 98, 2011: 17}
+SYS = 2505 = 1749 contiguous records from 2011-03-05 (stable value ranges: x in [37], C in [7]) + 756 earlier records whose values happen to pass the filter
+earlier passing records by year: {1968: 6, 1969: 6, 1970: 4, 1971: 8, 1972: 11, 1973: 3, 1974: 10, 1975: 7, 1976: 9, 1977: 10, 1978: 5, 1979: 7, 1980: 6, 1981: 6, 1982: 5, 1983: 4, 1984: 6, 1985: 5, 1986: 4, 1987: 4, 1988: 6, 1989: 5, 1990: 6, 1991: 5, 1992: 3, 1993: 3, 1994: 2, 1995: 1, 1996: 3, 1997: 1, 1998: 1, 2000: 1, 2001: 4, 2002: 6, 2003: 3, 2004: 62, 2005: 74, 2006: 75, 2007: 80, 2008: 77, 2009: 97, 2010: 98, 2011: 17}
 
 (1) goodness of fit of j under H0 (x uniform 6-subset of [37], C uniform [7], independent):
 SYS (as used in V11-V13 / REPORT)  n=2505  O=[1526, 760, 186, 33]  E=[1537.9, 744.5, 195.3, 27.3]  chi2=2.033 df=3 p=0.5656
-pure regime only                   n=1749  O=[1073, 526, 126, 24]  E=[1073.8, 519.8, 136.3, 19.1]  chi2=2.128 df=3 p=0.5463
-pre-regime filtered records        n= 756  O=[453, 234, 60, 9]  E=[464.1, 224.7, 58.9, 8.2]  chi2=0.740 df=3 p=0.8637
-    note: the pre-regime records come from other draw mechanisms, selected by conditioning on max x <= 37 and C <= 7 (see (1b))
+from 2011-03-05 only               n=1749  O=[1073, 526, 126, 24]  E=[1073.8, 519.8, 136.3, 19.1]  chi2=2.128 df=3 p=0.5463
+earlier records passing filter     n= 756  O=[453, 234, 60, 9]  E=[464.1, 224.7, 58.9, 8.2]  chi2=0.740 df=3 p=0.8637
+    note: the earlier records come from periods with other value ranges, selected by their values (see (1b))
 
-(1b) generating mechanism of the pre-regime records, by era (as visible in the data):
+(1b) value ranges of the earlier periods (measured, no assumption on origin):
     1968-01-01..2004-03-31: all n=2045, max x=49, C range 1..49, C in x: 3 ; passing filter: 183, of them C in x: 3
     2004-04-01..2008-12-31: all n=525, max x=34, C range 1..10, C in x: 90 ; passing filter: 361, of them C in x: 59
     2009-01-01..2011-03-04: all n=239, max x=37, C range 1..9, C in x: 57 ; passing filter: 212, of them C in x: 49
 
-(2) selection effect on the pre-regime records: mean x = 18.44 (pure 19.02, H0 19.00); mean C = 3.99 (pure 4.02, H0 4.00)
+(2) selection effect on the earlier records: mean x = 18.44 (from 2011 19.02, H0 19.00); mean C = 3.99 (from 2011 4.02, H0 4.00)
 
-(3) time homogeneity of j inside the pure regime (8 consecutive blocks, j pooled 0/1/>=2):
+(3) time homogeneity of j from 2011-03-05 (8 consecutive blocks, j pooled 0/1/>=2):
     2011-03-05 .. 2013-02-12  [133, 61, 24]
     2013-02-16 .. 2015-03-21  [135, 67, 17]
     2015-03-24 .. 2017-04-15  [136, 65, 17]
@@ -27,13 +27,13 @@ pre-regime filtered records        n= 756  O=[453, 234, 60, 9]  E=[464.1, 224.7,
     2024-12-24 .. 2026-11-07  [123, 73, 23]
     chi2 homogeneity = 10.665, df = 14, p = 0.7121
 
-(4) serial dependence inside the pure regime (consecutive draws):
+(4) serial dependence from 2011-03-05 (consecutive records):
     lag-1 autocorrelation of C: r = 0.0550, z = 2.30, two-sided p = 0.02143
     lag-1 autocorrelation of j: r = 0.0116, z = 0.48, two-sided p = 0.6283
     C_t vs C_{t+1} independence (7x7): chi2 = 47.038, df = 36, p = 0.103
     overlap |x_t ∩ x_{t+1}| (0/1/>=2): O=[517, 820, 411] E=[553.6, 766.5, 427.9] chi2=6.814 df=2 p=0.03314
 
-(5) data-dependent algebra on the pure regime only:
+(5) data-dependent algebra on the records from 2011-03-05 only:
     records with r_i > 0: [676, 150, 24, 0, 0, 0] ; max j = 3
     rank[Z] = 8 ; rank[Z,r] = 11 ; rank[Z,m] = 11
-    j distribution (pure): {0: 1073, 1: 526, 2: 126, 3: 24}
+    j distribution (from 2011-03-05): {0: 1073, 1: 526, 2: 126, 3: 24}
