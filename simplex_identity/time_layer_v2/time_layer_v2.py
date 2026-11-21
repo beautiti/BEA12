@@ -220,7 +220,10 @@ def quantities(p):
     return q
 obs = quantities(np.arange(N)); names = list(obs)
 def chunk(a):
-    ss, k = a; rg = np.random.default_rng(ss); return [[quantities(rg.permutation(N))[nm] for nm in names] for _ in range(k)]
+    ss, k = a; rg = np.random.default_rng(ss); out = []
+    for _ in range(k):
+        qq = quantities(rg.permutation(N)); out.append([qq[nm] for nm in names])   # one permutation -> all quantities
+    return out
 B, NW = S4["B"], S4["workers"]; per = [B // NW + (1 if i < B % NW else 0) for i in range(NW)]
 log("\n================ SECTION 4 - Sigma_N and decision ================")
 log("[4] Sigma_N: permutations of the state index, dates fixed ; seed %d, streams SeedSequence(%d).spawn(%d), B = %d" % (S4["seed"], S4["seed"], NW, B))
