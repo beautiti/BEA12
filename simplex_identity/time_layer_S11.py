@@ -161,11 +161,14 @@ if exe:
         with tempfile.TemporaryDirectory() as td:
             f = os.path.join(td, "e.in")
             open(f, "w").write("amb_space 7\nvertices %d\n%s\nVolume\nSupportHyperplanes\n" % (len(pts), "\n".join(" ".join(map(str, p)) + " 1" for p in pts)))
-            subprocess.run([exe, "-x=4", f], capture_output=True, text=True, timeout=1200)
-            o = open(os.path.join(td, "e.out")).read()
-        nv = re.search(r"(\d+) vertices of polyhedron", o); dimm = re.search(r"embedding dimension = (\d+)", o); rk = re.search(r"rank = (\d+)", o)
+            try:
+                subprocess.run([exe, "-x=4", f], capture_output=True, text=True, timeout=300)
+                o = open(os.path.join(td, "e.out")).read()
+            except subprocess.TimeoutExpired:
+                log("     phi=%d n=%4d: NOT COMPUTED (Normaliz exceeded the 300 s limit for this hull)" % (g, len(pts))); continue
+        nv = re.search(r"(\d+) vertices of polyhedron", o); dimm = re.search(r"embedding dimension = (\d+)", o); rk = re.search(r"affine dimension of the polyhedron = (\d+)", o)
         vol = re.search(r"volume \(lattice normalized\) = (\d+)", o); nf = re.search(r"(\d+) support hyperplanes", o)
-        d_aff = int(rk.group(1)) - 1 if rk else None
+        d_aff = int(rk.group(1)) if rk else None
         log("     phi=%d n=%4d: affine dimension %s ; vertices %s ; facets %s ; normalized volume %s%s" % (
             g, len(pts), d_aff, nv.group(1) if nv else "?", nf.group(1) if nf else "?", vol.group(1) if vol else "?",
             (" = %.4f of conv(S)" % (int(vol.group(1)) / 33693524850)) if (vol and d_aff == 7) else " (lower-dimensional: volume is relative to its own lattice)"))
