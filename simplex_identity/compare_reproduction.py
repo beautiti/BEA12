@@ -4,9 +4,10 @@
 # Usage: python3 -I simplex_identity/compare_reproduction.py <dir_run_A> <dir_run_B>
 import sys, re, os, hashlib
 FILES = ["verify_36D7_output.txt", "hull_convS_output.txt", "verify_certificate_output.txt", "independent_check_output.txt",
-         "time_layer_S11_output.txt", "time_layer_S11_states.csv", "time_layer_S11_transitions.csv", "certificates/convS_certificate.json"]
+         "time_layer_v2/report.txt", "time_layer_v2/states.csv", "time_layer_v2/transitions.csv", "certificates/convS_certificate.json"]
 TIME = [re.compile(p) for p in (r"\(\d+(\.\d+)?s\)", r"\[\d+(\.\d+)?s\]", r"total time \d+(\.\d+)?s", r"time \d+s", r"real\s+\S+", r"user\s+\S+", r"sys\s+\S+", r"\d+m\d+\.\d+s")]
 def norm(txt):
+    txt = "\n".join(l for l in txt.splitlines() if not l.startswith("exit status:"))   # line appended by the host runner, not by the script
     for p in TIME: txt = p.sub("<time>", txt)
     return txt
 bad = 0

@@ -19,4 +19,4 @@ RUN python3 -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir \
       numpy==2.5.3 scipy==1.18.1 openpyxl==3.1.5 pycddlib==3.0.2 pytest
 ENV PATH=/opt/venv/bin:$PATH
 WORKDIR /work
-CMD ["bash", "-o", "pipefail", "-c", "make -f simplex_identity/Makefile all && python3 -I simplex_identity/time_layer_S11.py > simplex_identity/time_layer_S11_output.txt 2>&1 && tail -3 simplex_identity/time_layer_S11_output.txt"]
+CMD ["bash", "-o", "pipefail", "-c", "make -f simplex_identity/Makefile all && python3 -I simplex_identity/time_layer_v2/time_layer_v2.py > simplex_identity/time_layer_v2/report.txt && tail -3 simplex_identity/time_layer_v2/report.txt"]
