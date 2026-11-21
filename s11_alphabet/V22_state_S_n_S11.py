@@ -6,7 +6,7 @@
 #   |pi^-1(m)| = number of (x, C) in D with sorted(x + [C]) = y(m): enumerated exactly (C ranges over the values of y that are <= K;
 #   x = y with one copy of C removed must be 6 distinct values). Exact counts only: no model, no permutation, no probability.
 #   The coupling variable Psi_n is NOT computed: its formula was not given.
-import csv, datetime, collections
+import csv, datetime, collections, hashlib
 SRC = "R1/data/stage2_colex_formal.csv"
 with open(SRC, newline="") as fh:
     rows = [r for r in csv.DictReader(fh) if r["segment"] == "S11"]
@@ -49,13 +49,21 @@ P = list(zip(S, S[1:]))
 print("\n2. ALONG CONSECUTIVE PAIRS n -> n+1 (%d pairs)" % len(P))
 print("   Delta|pi^-1|_{n+1} counts:", dict(sorted(collections.Counter(b["f"] - a["f"] for a, b in P).items())))
 print("   I(j_{n+1} != j_n): 1 on %d, 0 on %d" % (sum(a["j"] != b["j"] for a, b in P), sum(a["j"] == b["j"] for a, b in P)))
+print("   (every cell is printed with its exact count; no cell is merged, no interval, no model)")
 print("\n3. BY TIME STEP h_{n+1}: pairs ; I(j change)=1 ; Delta|pi^-1| counts")
-g = collections.defaultdict(list)
-for a, b in P: g[b["h"]].append((a, b))
-for h in sorted(g):
-    L = g[h]; print("   h=%-2d pairs %-4d j-change %-4d Delta|pi^-1| %s" % (h, len(L), sum(a["j"] != b["j"] for a, b in L), dict(sorted(collections.Counter(b["f"] - a["f"] for a, b in L).items()))))
+by_h = collections.defaultdict(list)
+for a, b in P: by_h[b["h"]].append((a, b))
+for h in sorted(by_h):
+    L = by_h[h]; print("   h=%-2d pairs %-4d j-change %-4d Delta|pi^-1| %s" % (h, len(L), sum(a["j"] != b["j"] for a, b in L), dict(sorted(collections.Counter(b["f"] - a["f"] for a, b in L).items()))))
 print("\n4. BY TIME STATE (phi_n, h_{n+1}) with at least one pair: pairs ; j-change ; Delta|pi^-1| counts")
-W = "Tue Wed Thu Fri Sat Sun Mon".split(); g = collections.defaultdict(list)
-for a, b in P: g[(a["phi"], b["h"])].append((a, b))
-for k in sorted(g, key=lambda k: -len(g[k])):
-    L = g[k]; print("   (%s, %-2d) pairs %-4d j-change %-4d Delta|pi^-1| %s" % (W[k[0]], k[1], len(L), sum(a["j"] != b["j"] for a, b in L), dict(sorted(collections.Counter(b["f"] - a["f"] for a, b in L).items()))))
+W = "Tue Wed Thu Fri Sat Sun Mon".split(); by_state = collections.defaultdict(list)
+for a, b in P: by_state[(a["phi"], b["h"])].append((a, b))
+for k in sorted(by_state, key=lambda k: (-len(by_state[k]), k)):
+    L = by_state[k]; print("   (%s, %-2d) pairs %-4d j-change %-4d Delta|pi^-1| %s" % (W[k[0]], k[1], len(L), sum(a["j"] != b["j"] for a, b in L), dict(sorted(collections.Counter(b["f"] - a["f"] for a, b in L).items()))))
+
+# structured output: one row per n (the full state S_n and the time coordinates), and its sha256
+CSV = "s11_alphabet/V22_state_S_n_S11.csv"
+with open(CSV, "w", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n"); w.writerow(["n", "d", "phi", "h"] + ["m%d" % k for k in range(8)] + ["j", "fibre_size", "C_in_x"])
+    for s_ in S: w.writerow([s_["n"], s_["d"], s_["phi"], "" if s_["h"] is None else s_["h"]] + list(s_["m"]) + [s_["j"], s_["f"], int(s_["Cin"])])
+with open(CSV, "rb") as fh: print("\n5. structured output %s : %d rows ; sha256 %s" % (CSV, len(S), hashlib.sha256(fh.read()).hexdigest()))
