@@ -11,7 +11,7 @@ Output: verification/adhoc_checks.json
 import io, itertools, json, os, subprocess
 import numpy as np, pandas as pd, gudhi, sympy
 ROOT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
-d = pd.read_csv(io.BytesIO(subprocess.check_output(["git", "-C", ROOT, "show", "origin/claude/fervent-knuth-gd0wpk:R1/data/stage2_colex_formal.csv"])))
+d = pd.read_csv(io.BytesIO(subprocess.check_output(["git", "-C", ROOT, "show", "e1c38e0b6ec72900d491e107591d17620fdfe486:R1/data/stage2_colex_formal.csv"])))
 X = np.sort(d[["Q", "W", "E", "R", "T", "y"]].values, 1)
 out = {}
 primes = list(sympy.primerange(2, 200)) + [46337]

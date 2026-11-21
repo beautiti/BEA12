@@ -20,7 +20,7 @@ from math import comb
 import numpy as np, pandas as pd
 
 ROOT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
-d = pd.read_csv(io.BytesIO(subprocess.check_output(["git", "-C", ROOT, "show", "origin/claude/fervent-knuth-gd0wpk:R1/data/stage2_colex_formal.csv"])))
+d = pd.read_csv(io.BytesIO(subprocess.check_output(["git", "-C", ROOT, "show", "e1c38e0b6ec72900d491e107591d17620fdfe486:R1/data/stage2_colex_formal.csv"])))
 g = d[d.segment == "S11"]
 recs = [(sorted(map(int, r[:6])), int(r[6])) for r in g[["Q", "W", "E", "R", "T", "y", "Abc"]].values]
 N, K = 37, 7

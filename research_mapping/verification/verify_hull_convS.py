@@ -17,13 +17,14 @@ that script is reused. All arithmetic is exact (Python integers / Fractions).
 import itertools, json, math, os, re, sys, subprocess
 from fractions import Fraction as Fr
 import numpy as np
-REF = "origin/claude/simplex-merge-identity-iilny6"
+REF = "00a0873a2a3fd94931ca4b3db3dc2c9e174a7a7d"   # PINNED: the reviewed version of hull_convS.py (commit 00a0873); the branch has moved since
 ROOT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
 if len(sys.argv) > 1:                        # optional: a local output file (e.g. a fresh rerun of hull_convS.py)
     src = sys.argv[1]; txt = open(src).read()
 else:                                        # default: the committed output, read from git (reproducible)
     src = REF + ":simplex_identity/hull_convS_output.txt"
-    subprocess.run(["git", "-C", ROOT, "fetch", "-q", "origin", "+refs/heads/%s:refs/remotes/%s" % (REF.split("/", 1)[1], REF)], check=True)
+    if subprocess.run(["git", "-C", ROOT, "cat-file", "-e", REF], capture_output=True).returncode != 0:
+        subprocess.run(["git", "-C", ROOT, "fetch", "-q", "origin", "+refs/heads/claude/simplex-merge-identity-iilny6:refs/remotes/origin/claude/simplex-merge-identity-iilny6"], check=True)
     txt = subprocess.check_output(["git", "-C", ROOT, "show", src], text=True)
 F = []
 for line in txt.splitlines():

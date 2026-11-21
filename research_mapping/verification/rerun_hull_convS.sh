@@ -4,7 +4,7 @@
 # (timing lines excluded). Writes hull_convS_rerun_output.txt and hull_convS_rerun_diff.txt next to this file.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(git -C "$HERE" rev-parse --show-toplevel)
-REF=origin/claude/simplex-merge-identity-iilny6
+REF=00a0873a2a3fd94931ca4b3db3dc2c9e174a7a7d   # PINNED: reviewed version (00a0873)
 git -C "$ROOT" fetch -q origin +refs/heads/claude/simplex-merge-identity-iilny6:refs/remotes/origin/claude/simplex-merge-identity-iilny6
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 git -C "$ROOT" show $REF:simplex_identity/hull_convS.py > "$TMP/hull_convS.py"
