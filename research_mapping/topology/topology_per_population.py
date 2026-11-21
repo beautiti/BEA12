@@ -203,7 +203,7 @@ def analyse(name, g):
         h0max = float(minimum_spanning_tree(M).max())       # = largest finite H0 death (single linkage)
         cap = h0max + 6                                       # uniform rule for every population
         dv = M[np.triu_indices(len(Xu), 1)]
-        EDGE_BUDGET = 1_500_000                               # compute budget (memory) for the H2 expansion
+        EDGE_BUDGET = 700_000                               # compute budget (memory) for the H2 expansion
         cap_rule_applied = "max H0 death + 6"
         while (dv <= cap).sum() > EDGE_BUDGET:
             cap -= 1; cap_rule_applied = f"lowered to the largest integer scale with <= {EDGE_BUDGET:,} edges"
@@ -252,8 +252,8 @@ def analyse(name, g):
 
 
 results = {"source": SRC, "sha256": SHA, "populations": {}}
-results["populations"]["A_full_4558"] = analyse("A_full_4558", df)
-for s in [f"S{i}" for i in range(1, 11)]:
-    results["populations"][s] = analyse(s, df[df.segment == s])
-results["populations"]["S11"] = analyse("S11", df[df.segment == "S11"])
-json.dump(results, open(os.path.join(OUT, "results.json"), "w"), indent=1, default=str)
+def save():
+    json.dump(results, open(os.path.join(OUT, "results.json"), "w"), indent=1, default=str)
+for s in ["S11"] + [f"S{i}" for i in range(1, 11)]:
+    results["populations"][s] = analyse(s, df[df.segment == s]); save()
+results["populations"]["A_full_4558"] = analyse("A_full_4558", df); save()
