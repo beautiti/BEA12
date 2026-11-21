@@ -17,8 +17,14 @@ that script is reused. All arithmetic is exact (Python integers / Fractions).
 import itertools, json, math, os, re, sys, subprocess
 from fractions import Fraction as Fr
 import numpy as np
-src = sys.argv[1]
-txt = open(src).read()
+REF = "origin/claude/simplex-merge-identity-iilny6"
+ROOT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
+if len(sys.argv) > 1:                        # optional: a local output file (e.g. a fresh rerun of hull_convS.py)
+    src = sys.argv[1]; txt = open(src).read()
+else:                                        # default: the committed output, read from git (reproducible)
+    src = REF + ":simplex_identity/hull_convS_output.txt"
+    subprocess.run(["git", "-C", ROOT, "fetch", "-q", "origin", REF.split("/", 1)[1]], check=False)
+    txt = subprocess.check_output(["git", "-C", ROOT, "show", src], text=True)
 F = []
 for line in txt.splitlines():
     m = re.match(r"\s+(.+?)\s+<=\s+(-?\d+)\s+vertices on facet: (\d+)", line)
