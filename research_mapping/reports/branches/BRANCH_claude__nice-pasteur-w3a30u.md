@@ -50,34 +50,34 @@
 
 | domain | שם | 1 | 2 | 3 | 4 | void | coverage% |
 |---|---|---|---|---|---|---|---|
-| audit_meta | ביקורת, בקרה וניהול מחקר | 1 | 5 | 33 | 7 | 0 | 67.0 |
+| audit_meta | ביקורת, בקרה וניהול מחקר | 1 | 4 | 33 | 7 | 0 | 67.0 |
 | coding_ranking | קידוד, דירוג והעתקות חח"ע | 0 | 4 | 12 | 4 | 0 | 67.0 |
 | literature | סקירת ספרות ומקורות | 0 | 3 | 5 | 4 | 0 | 69.0 |
 | logic_computability | לוגיקה מתמטית ותורת החישוביות | 0 | 1 | 4 | 4 | 0 | 78.0 |
-| verification_repro | אימות ושחזוריות | 0 | 3 | 8 | 3 | 0 | 67.0 |
-| protocol_spec | פרוטוקול מחקר ומפרט מוקפא | 1 | 3 | 14 | 2 | 1 | 58.0 |
-| data_encoding | קליטת נתונים וקידוד מצב | 0 | 3 | 4 | 2 | 0 | 63.0 |
+| verification_repro | אימות ושחזוריות | 0 | 3 | 7 | 3 | 0 | 67.0 |
+| protocol_spec | פרוטוקול מחקר ומפרט מוקפא | 2 | 4 | 14 | 2 | 1 | 55.0 |
+| data_encoding | קליטת נתונים וקידוד מצב | 0 | 2 | 4 | 2 | 0 | 67.0 |
 | order_statistics | סטטיסטיקות סדר וסטטיסטיקה לא-פרמטרית | 0 | 0 | 4 | 2 | 0 | 78.0 |
+| partitions_q | חלוקות שלמים ו-q-אנלוגים | 0 | 11 | 2 | 2 | 0 | 47.0 |
 | power_prereg | רישום מוקדם ועוצמה סטטיסטית | 0 | 0 | 1 | 2 | 0 | 89.0 |
-| recurrence_ordinal | ניתוח חזרות ודפוסים סודרים | 0 | 0 | 0 | 2 | 0 | 100.0 |
 | contingency_tables | טבלאות שכיחות | 0 | 0 | 7 | 1 | 0 | 71.0 |
-| time_clocks | איבר הזמן, שעונים ולוח שנה | 0 | 0 | 3 | 1 | 0 | 75.0 |
-| partitions_q | חלוקות שלמים ו-q-אנלוגים | 0 | 11 | 2 | 1 | 0 | 43.0 |
+| time_clocks | איבר הזמן, שעונים ולוח שנה | 0 | 0 | 6 | 1 | 0 | 71.0 |
 | epistemology | אפיסטמולוגיה ותורת המדידה | 0 | 0 | 1 | 1 | 0 | 83.0 |
 | compression_mdl | דחיסה ואורך תיאור | 0 | 1 | 0 | 1 | 0 | 67.0 |
+| recurrence_ordinal | ניתוח חזרות ודפוסים סודרים | 0 | 0 | 0 | 1 | 0 | 100.0 |
 | series_descriptive | ניתוח סדרות תיאורי | 0 | 3 | 10 | 0 | 0 | 59.0 |
 | graph_theory | תורת הגרפים וטופולוגיה דיסקרטית | 0 | 2 | 3 | 0 | 0 | 53.0 |
 | combinatorics | קומבינטוריקה מנייתית | 0 | 6 | 2 | 0 | 0 | 42.0 |
-| information_theory | תורת האינפורמציה | 0 | 2 | 2 | 0 | 0 | 50.0 |
-| regimes_segments | משטרים, מקטעים ונקודות שבר | 0 | 2 | 2 | 0 | 0 | 50.0 |
 | automata_sysid | תורת האוטומטים וזיהוי מערכות | 0 | 0 | 2 | 0 | 0 | 67.0 |
-| dynamical_systems | מערכות דינמיות בדידות | 1 | 5 | 1 | 0 | 0 | 33.0 |
+| dynamical_systems | מערכות דינמיות בדידות | 2 | 5 | 1 | 0 | 0 | 29.0 |
+| regimes_segments | משטרים, מקטעים ונקודות שבר | 0 | 3 | 1 | 0 | 0 | 42.0 |
+| information_theory | תורת האינפורמציה | 0 | 2 | 1 | 0 | 0 | 44.0 |
 | number_theory | תורת המספרים וחשבון מודולרי | 0 | 2 | 1 | 0 | 0 | 44.0 |
 | linear_algebra | אלגברה ליניארית ומופשטת | 0 | 4 | 0 | 0 | 0 | 33.0 |
-| sensitivity_jackknife | ניתוח רגישות וג'קנייף | 2 | 2 | 0 | 0 | 0 | 17.0 |
 | null_models | מודלי אפס ומבחני ערבוב | 0 | 2 | 0 | 0 | 0 | 33.0 |
 | order_lattice | תורת הסדר והסריגים | 0 | 2 | 0 | 0 | 0 | 33.0 |
 | prediction_eval | הערכת חיזוי מחוץ למדגם | 0 | 2 | 0 | 0 | 0 | 33.0 |
+| sensitivity_jackknife | ניתוח רגישות וג'קנייף | 0 | 2 | 0 | 0 | 0 | 33.0 |
 | simplex_geometry | גאומטריה דיסקרטית של סריג הסימפלקס | 0 | 2 | 0 | 0 | 0 | 33.0 |
 | measure_spaces | תורת המידה ומרחבים בדידים | 0 | 1 | 0 | 0 | 0 | 33.0 |
 | group_symmetry | תורת החבורות וסימטריות | 2 | 0 | 0 | 0 | 0 | 0.0 |
@@ -85,7 +85,7 @@
 
 
 - **תחומים שאין להם אף קובץ בענף:** קמירות ומבנה אפיני
-- **תחומים תקועים ברמה 1–2 בלבד:** אלגברה ליניארית ומופשטת, ניתוח רגישות וג'קנייף, מודלי אפס ומבחני ערבוב, תורת הסדר והסריגים, הערכת חיזוי מחוץ למדגם, גאומטריה דיסקרטית של סריג הסימפלקס, תורת המידה ומרחבים בדידים, תורת החבורות וסימטריות, הומולוגיית מסלולים וניתוח טופולוגי
+- **תחומים תקועים ברמה 1–2 בלבד:** אלגברה ליניארית ומופשטת, מודלי אפס ומבחני ערבוב, תורת הסדר והסריגים, הערכת חיזוי מחוץ למדגם, ניתוח רגישות וג'קנייף, גאומטריה דיסקרטית של סריג הסימפלקס, תורת המידה ומרחבים בדידים, תורת החבורות וסימטריות, הומולוגיית מסלולים וניתוח טופולוגי
 
 ## 5. תלויות (tree-sitter imports + הפניות לקבצים)
 
@@ -98,17 +98,16 @@
 
 | cluster | files | top_domain | share_not_in_main | top_terms |
 |---|---|---|---|---|
-| 5 | 8 | partitions_q | 0.0 | sum int pass mean idx tot fail n11 keys over |
-| 14 | 8 | coding_ranking | 0.111 | rank n_a abc unranking ranking משטר rem six vec generator |
-| 11 | 7 | dynamical_systems | 0.0 | המעבר delta z_t הצעד התצפיות המערכת מקדם text במערכת הצעדים |
-| 9 | 6 | literature | 0.143 | מנה full_4558 קלט מודבק טקסט במנה expected_logs uploads הקבצים הכי |
-| 4 | 5 | data_encoding | 0.0 | max min segment sub obs segs over_x over_k cols6 int |
-| 19 | 4 | audit_meta | 0.333 | key sep path mark else s11_failing_rows show core isinstance quote |
-| 20 | 3 | audit_meta | 0.625 | הסוכן צודק העבודה מזהה חלק כללית טענה גוש ואל עיוורון |
-| 21 | 3 | audit_meta | 0.2 | ביקורת התיקון דחיסה אמת נמצאה מודול נוסחה inv2 רצף בחקירה |
-| 13 | 2 | epistemology | 0.714 | אמפירי מלאה ספירה הוכחה core טענה התאריך הגדרה מחרוזות s11 |
-| 16 | 2 | verification_repro | 0.842 | python3 tests echo data exit run_all sha256 xlsx jspreadsheet sha256sum |
-| 23 | 1 | information_theory | 0.125 | הזמן מספר כלל time מידע הייחוס זמן rules נבדק נקודת |
+| 3 | 21 | partitions_q | 0.0 | sum int max mean min dtype int64 len std pass |
+| 7 | 8 | coding_ranking | 0.111 | rank n_a abc unranking ranking משטר rem six vec generator |
+| 8 | 7 | dynamical_systems | 0.0 | delta המעבר הצעד z_t התצפיות המערכת מקדם text הצעדים במערכת |
+| 9 | 5 | literature | 0.167 | מנה full_4558 קלט מודבק במנה טקסט expected_logs הקבצים הכי math_axioms |
+| 15 | 4 | audit_meta | 0.286 | key path mark sep else show isinstance s11_failing_rows core argv |
+| 17 | 3 | audit_meta | 0.625 | הסוכן צודק העבודה מזהה חלק כללית טענה גוש לכל run_all |
+| 14 | 2 | verification_repro | 0.85 | python3 tests echo data exit run_all sha256 zip xlsx sha256sum |
+| 10 | 2 | epistemology | 0.714 | אמפירי ספירה מלאה הוכחה core טענה התאריך הגדרה מחרוזות s11 |
+| 18 | 1 | protocol_spec | 0.0 | הזמן מספר כלל שלב s11_stage01 מידע הייחוס ימים יום נבדק |
+| 21 | 1 | sensitivity_jackknife | 0.97 | קבצים main תחומים קוד ענף ב-main חקירה claude analysis_scripts קבצי |
 
 
 ## 7. תוכן ייחודי לענף (לא קיים ב-main)

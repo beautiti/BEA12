@@ -2,93 +2,92 @@
 
 ## א. אשכולות מחקר: קבצי קוד ומסמכים בלבד
 
-רעש (לא שויכו לאשכול): 409 מתוך 673 blobs של קוד ומסמכים. אשכול שכל התוכן שלו מחוץ ל-main הוא **תת-תחום שלא מוזג**.
+רעש (לא שויכו לאשכול): 440 מתוך 734 blobs של קוד ומסמכים. אשכול שכל התוכן שלו מחוץ ל-main הוא **תת-תחום שלא מוזג**.
 
 | cluster | n_blobs | share_not_in_main | top_domain | top_dirs | only_in | top_terms |
 |---|---|---|---|---|---|---|
-| 7 | 20 | 1.0 | path_homology_tda | simplx/structure_Ch;simplx/foundations;simplx/joint | nan | delta phase mod tuesday range order lattice tue len joint |
-| 25 | 18 | 1.0 | simplex_geometry | s11_alphabet/A8a_cloud_4558.py;s11_alphabet/A8b_cloud_31Delta6.py;s11_alphabet/A8c_cloud_31Delta6_C7.py | claude/festive-brown-05zgwx;claude/upbeat-brown-osjnq5 | הבסיס points נקודות הופרך המערכת הענן ignored phi given owner |
-| 22 | 14 | 1.0 | audit_meta | branch_mapping_report/00_INDEX.md;branch_mapping_report/01_hopeful-darwin-6rj5pd.md;branch_mapping_report/02_brave-brown-zobtpd.md | claude/blissful-gauss-a9wsla | חקירה ענף בדיקות הזמן הפסיקה הענף נדחפו claude בגלל שורה |
-| 26 | 12 | 1.0 | verification_repro | R1/tests | claude/R1-blind | passed total name rep rejected share enum_delta לחשב נדחים state_counts_over_d |
-| 17 | 10 | 1.0 | combinatorics | R1/tests | claude/R1-blind | min comb e_supp task fractions v-1 check pandas warnings itertools |
-| 3 | 9 | 1.0 | data_encoding | simplx/code;simplx/decisions;simplx/s00_data.py | claude/dazzling-edison-5c0ijv;claude/upbeat-davinci-lmgylr;simplx | out tue sat date weekday int rows s11 gap other |
-| 1 | 8 | 1.0 | dynamical_systems | simplx/code;simplx/decisions;simplx/deg23 | claude/dazzling-edison-5c0ijv;claude/upbeat-davinci-lmgylr;simplx | regime set row rank_q system criterion regimes degree out clock |
-| 15 | 8 | 1.0 | number_theory | R1/tests | claude/R1-blind | array_split idx halves thirds based index rows sum_mean z_std z_mean |
-| 2 | 7 | 1.0 | data_encoding | system_identity/package | claude/upbeat-brown-osjnq5 | date seg raw segment to_datetime value_counts system_identity rows duplicated pdate |
-| 6 | 7 | 1.0 | coding_ranking | R1/tests | claude/R1-blind | is_valid rho x_k axis w_k componentwise poset sum_k meet asarray |
-| 28 | 7 | 1.0 | coding_ranking | R1/tests | claude/R1-blind | rank ctx task לבנות fractions check abs pandas warnings itertools |
-| 10 | 6 | 1.0 | group_symmetry | R1/tests | claude/R1-blind | mu_x mu_k int64 fliplr eye asarray dtype array_equal xdm bool |
-| 12 | 6 | 1.0 | linear_algebra | R1/tests | claude/R1-blind | m_inc hstack zeros m_full arange int64 linalg x_coord dx7 row-incidence |
-| 27 | 6 | 1.0 | measure_spaces | R1/tests | claude/R1-blind | לחשב task fractions check pandas warnings itertools numpy math std |
-| 0 | 5 | 1.0 | coding_ranking | s11_alphabet/V10_rank_36D7;s11_alphabet/V4_check_three_component_premise.py;s11_alphabet/V7_merge_C_check.py | claude/festive-brown-05zgwx | sys merged range sum len col qwerty records delta_7 sorted |
-| 29 | 5 | 1.0 | partitions_q | R1/tests | claude/R1-blind | mean task bool fractions ctx המרווחים check pandas warnings itertools |
-| 30 | 5 | 1.0 | time_clocks | R1/tests | claude/R1-blind | n_viable task fractions check pandas warnings itertools numpy math openpyxl |
-| 16 | 19 | 0.842 | verification_repro | R1/run_all.sh;analysis_scripts/blind_audit;examiner_recomputation/inv2 | nan | python3 tests echo data exit run_all sha256 xlsx jspreadsheet sha256sum |
-| 13 | 7 | 0.714 | epistemology | agent2_examiner_package/final_pipeline;examiner_recomputation/REPORT_corrected_research.md;examiner_recomputation/results | nan | אמפירי מלאה ספירה הוכחה core טענה התאריך הגדרה מחרוזות s11 |
-| 20 | 8 | 0.625 | audit_meta | R1/AGENT_INSTRUCTIONS.md;R1_COMPARISON.md;R2/T1_definitions | nan | הסוכן צודק העבודה מזהה חלק כללית טענה גוש ואל עיוורון |
-| 18 | 6 | 0.333 | epistemology | investigation3/i3_check.py;investigation3/i3_render.py;investigation6/t_check.py | nan | path errs ln2 report tok sub marked list kind findall |
-| 19 | 6 | 0.333 | audit_meta | examiner_recomputation/inv2;examiner_recomputation/scripts;agent2_examiner_package/earlier_runs | nan | key sep path mark else s11_failing_rows show core isinstance quote |
-| 21 | 5 | 0.2 | audit_meta | examiner_recomputation/inv2;branch2_protocol_review/REPORT_v2.md;examiner_recomputation/REPORT_investigation2_review.md | nan | ביקורת התיקון דחיסה אמת נמצאה מודול נוסחה inv2 רצף בחקירה |
-| 9 | 7 | 0.143 | literature | analysis_scripts/REGISTRY_LOG.md;analysis_scripts/FAIL.md;analysis_scripts/PASS.md | nan | מנה full_4558 קלט מודבק טקסט במנה expected_logs uploads הקבצים הכי |
-| 23 | 8 | 0.125 | information_theory | investigation3/results;examiner_recomputation/inv3_time;examiner_review/TIME_IN_DISCRETE_SYSTEMS.md | nan | הזמן מספר כלל time מידע הייחוס זמן rules נבדק נקודת |
-| 14 | 9 | 0.111 | coding_ranking | analysis_scripts/generator;analysis_scripts/full_4558;analysis_scripts/stage2 | nan | rank n_a abc unranking ranking משטר rem six vec generator |
-| 5 | 8 | 0.0 | partitions_q | analysis_scripts/blind_audit | nan | sum int pass mean idx tot fail n11 keys over |
-| 8 | 8 | 0.0 | contingency_tables | discrete_combinatorial_system/sources | nan | span class append tbl המבנה div ltr dir head join |
-| 24 | 8 | 0.0 | contingency_tables | discrete_combinatorial_system/CONVERSIONS.md;discrete_combinatorial_system/DOMAINS_MAP.md;discrete_combinatorial_system/FINDINGS_TABLE.md | nan | thm-d דיסקרטית סופית מחייבת מסגרת קומבינטורית framework מערכת ודטרמיניסטית המסלול |
-| 11 | 7 | 0.0 | dynamical_systems | analysis_scripts/full_4558 | nan | המעבר delta z_t הצעד התצפיות המערכת מקדם text במערכת הצעדים |
-| 4 | 5 | 0.0 | data_encoding | analysis_scripts/blind_audit | nan | max min segment sub obs segs over_x over_k cols6 int |
+| 19 | 25 | 1.0 | simplex_geometry | s11_alphabet/A8a_cloud_4558.py;s11_alphabet/A8b_cloud_31Delta6.py;s11_alphabet/ANSWERS_STANDARD.md | claude/festive-brown-05zgwx;claude/simplex-merge-identity-iilny6;claude/upbeat-brown-osjnq5 | קיים הבסיס נקודות מרחב הענן המערכת ספרות חושב s11_alphabet נצפה |
+| 5 | 18 | 1.0 | path_homology_tda | simplx/structure_Ch;simplx/foundations;simplx/joint | nan | phase delta tuesday tue order points phi lattice joint len |
+| 24 | 12 | 1.0 | verification_repro | R1/tests | claude/R1-blind | passed total name rep rejected enum_delta share לחשב נדחים state_counts_over_d |
+| 20 | 10 | 1.0 | combinatorics | R1/tests | claude/R1-blind | min task env e_supp comb check fractions v-1 warnings pandas |
+| 1 | 9 | 1.0 | dynamical_systems | simplx/code;s11_questions/s11_operator_tests.py;simplx/decisions | nan | regime set rank_q row system criterion regimes degree clock over |
+| 11 | 8 | 1.0 | coding_ranking | R1/tests | claude/R1-blind | is_valid rho axis x_k w_k componentwise poset sum_k minimum meet |
+| 23 | 8 | 1.0 | number_theory | R1/tests | claude/R1-blind | array_split idx halves thirds based index rows sum_mean z_std z_mean |
+| 4 | 7 | 1.0 | time_clocks | simplx/code;simplx/decisions;simplx/s00_data.py | claude/dazzling-edison-5c0ijv;claude/upbeat-davinci-lmgylr;simplx | out tue sat weekday rows s11 date gap int other |
+| 28 | 7 | 1.0 | time_clocks | R1/tests | claude/R1-blind | math task n_viable check fractions warnings pandas numpy itertools openpyxl |
+| 2 | 6 | 1.0 | data_encoding | system_identity/package | claude/upbeat-brown-osjnq5 | date seg raw to_datetime rows abc duplicated pdate system_identity sum |
+| 13 | 6 | 1.0 | group_symmetry | R1/tests | claude/R1-blind | mu_x mu_k int64 fliplr eye asarray dtype array_equal xdm bool |
+| 16 | 6 | 1.0 | linear_algebra | R1/tests | claude/R1-blind | m_inc hstack zeros m_full arange int64 x_coord linalg dx7 onehot |
+| 26 | 6 | 1.0 | coding_ranking | R1/tests | claude/R1-blind | rank ctx formula task check fractions warnings pandas numpy itertools |
+| 25 | 5 | 1.0 | measure_spaces | R1/tests | claude/R1-blind | לחשב std task ddof check fractions warnings pandas numpy itertools |
+| 27 | 5 | 1.0 | partitions_q | R1/tests | claude/R1-blind | mean task bool check fractions ctx המרווחים warnings pandas non-increasing |
+| 21 | 33 | 0.97 | sensitivity_jackknife | research_mapping/reports;analysis_scripts/DOMAINS.md;branch_mapping_report/00_INDEX.md | nan | קבצים main תחומים קוד ענף ב-main חקירה claude analysis_scripts קבצי |
+| 14 | 20 | 0.85 | verification_repro | R1/run_all.sh;analysis_scripts/blind_audit;examiner_recomputation/inv2 | nan | python3 tests echo data exit run_all sha256 zip xlsx sha256sum |
+| 10 | 7 | 0.714 | epistemology | agent2_examiner_package/final_pipeline;examiner_recomputation/REPORT_corrected_research.md;examiner_recomputation/results | nan | אמפירי ספירה מלאה הוכחה core טענה התאריך הגדרה מחרוזות s11 |
+| 17 | 8 | 0.625 | audit_meta | R1/AGENT_INSTRUCTIONS.md;R1_COMPARISON.md;R2/T1_definitions | nan | הסוכן צודק העבודה מזהה חלק כללית טענה גוש לכל run_all |
+| 0 | 6 | 0.333 | time_clocks | investigation6/t_aggregate.py;investigation7/run.py;investigation7/s8.py | nan | time tried item recs stage log2 enumerative get counts rng |
+| 12 | 6 | 0.333 | protocol_spec | investigation3/i3_check.py;investigation6/t_check.py;investigation7/check.py | nan | path errs ln2 report marked tok sub list kind findall |
+| 15 | 7 | 0.286 | audit_meta | examiner_recomputation/inv2;examiner_recomputation/scripts;agent2_examiner_package/earlier_runs | nan | key path mark sep else show isinstance s11_failing_rows core argv |
+| 22 | 9 | 0.222 | dynamical_systems | research_mapping/topology;discrete_combinatorial_system/CONVERSIONS.md;discrete_combinatorial_system/DOMAINS_MAP.md | nan | thm-d מערכת סופית קומבינטורית דיסקרטית מחייבת framework מסגרת מסדר ודטרמיניסטית |
+| 9 | 6 | 0.167 | literature | analysis_scripts/REGISTRY_LOG.md;analysis_scripts/FAIL.md;analysis_scripts/PASS.md | nan | מנה full_4558 קלט מודבק במנה טקסט expected_logs הקבצים הכי math_axioms |
+| 7 | 9 | 0.111 | coding_ranking | analysis_scripts/generator;analysis_scripts/full_4558;analysis_scripts/stage2 | nan | rank n_a abc unranking ranking משטר rem six vec generator |
+| 3 | 21 | 0.0 | partitions_q | analysis_scripts/blind_audit;agent2_examiner_package/earlier_runs | nan | sum int max mean min dtype int64 len std pass |
+| 18 | 9 | 0.0 | protocol_spec | investigation3/results;examiner_recomputation/inv3_time;examiner_review/PROTOCOL_CHECKLIST.md | nan | הזמן מספר כלל שלב s11_stage01 מידע הייחוס ימים יום נבדק |
+| 6 | 8 | 0.0 | contingency_tables | discrete_combinatorial_system/sources | nan | span class append tbl div המבנה dir ltr head join |
+| 8 | 7 | 0.0 | dynamical_systems | analysis_scripts/full_4558 | nan | delta המעבר הצעד z_t התצפיות המערכת מקדם text הצעדים במערכת |
 
 
 ## ב. אשכולות על כל הקבצים (כולל פלטים)
 
-רעש: 814 מתוך 1521.
+רעש: 833 מתוך 1637.
 
 | cluster | n_blobs | share_not_in_main | top_domain | domain_purity | top_dirs | top_terms |
 |---|---|---|---|---|---|---|
-| 33 | 28 | 1.0 | simplex_geometry | 0.429 | simplx/coords;simplx/foundations;simplx/joint | delta vertices simplex points lattice affine dimension mod joint range |
-| 36 | 14 | 1.0 | audit_meta | 0.786 | branch_mapping_report/00_CRITERIA.md;branch_mapping_report/00_INDEX.md;branch_mapping_report/01_hopeful-darwin-6rj5pd.md | חקירה ענף הזמן בדיקות הפסיקה הענף נדחפו בדיקה תקפה claude |
-| 41 | 9 | 1.0 | number_theory | 0.333 | R1/tests | array_split idx halves thirds based index rows z_std sum_mean z_mean |
-| 40 | 9 | 1.0 | partitions_q | 0.444 | R1/outputs | slack rows sums ddof entries z_mean sum_mean z_std per-row array_split |
-| 39 | 15 | 1.0 | coding_ranking | 0.333 | R1/tests;R1/outputs | rho is_valid x_k axis w_k minimum poset constraints sum_k componentwise |
-| 38 | 11 | 1.0 | measure_spaces | 0.455 | s11_alphabet/ANSWERS_STANDARD.md;s11_alphabet/FINAL_ANSWERS.md;s11_alphabet/IDENTITY_IN_SPACE.md | הבסיס המערכת הופרך הענן מרחב נקודות הנקודות במרחב המשטרים הזהות |
-| 42 | 18 | 1.0 | compression_mdl | 0.444 | R1/outputs | z_t dz_t window definition ids chronological corr row order task |
-| 43 | 12 | 1.0 | verification_repro | 0.75 | R1/tests | passed total name rep enum_delta rejected share state_counts_over_d לחשב env |
-| 44 | 8 | 1.0 | coding_ranking | 0.375 | R1/tests | ctx לבנות fractions warnings pandas numpy itertools abs math task |
-| 29 | 9 | 1.0 | coding_ranking | 0.333 | R1/outputs | m_inc x_coord m_full row-incidence onehot values לחשב task abc check |
-| 28 | 12 | 1.0 | simplex_geometry | 0.333 | s11_alphabet/A8a_cloud_4558.py;s11_alphabet/A8a_cloud_4558_output.txt;s11_alphabet/A8b_cloud_31Delta6.py | points phi cloud delta_6 sum merged values value qwerty function |
-| 18 | 13 | 1.0 | dynamical_systems | 0.615 | simplx/outputs;simplx/code;simplx/decisions | f_2 f_5 regime f_1000000007 f_3 f_11 f_7 rank_q excess system |
-| 17 | 10 | 1.0 | time_clocks | 0.5 | system_identity/package;agent2_examiner_package/earlier_runs;system_identity/identity_log.txt | default workbook style apply contains base openpyxl t-1 law single-valued |
-| 14 | 19 | 1.0 | partitions_q | 0.632 | R1/outputs | viol observed abc s11 empirical max run min envelope filter |
-| 45 | 35 | 1.0 | time_clocks | 0.229 | R1/tests | math fractions warnings pandas numpy itertools task datetime openpyxl check |
-| 31 | 8 | 1.0 | epistemology | 0.375 | simplx/structure;simplx/structure2;simplx/structure_Ch | tue sat phase tuesday week nominal weeks composition phases anchored |
-| 32 | 13 | 1.0 | time_clocks | 0.308 | simplx/outputs;simplx/code;simplx/decisions | tue out weekday sat days other gap int s11 date |
-| 34 | 20 | 0.85 | verification_repro | 0.45 | simplx/structure_Ch;R1/run_all.sh;analysis_scripts/blind_audit | python3 tests echo data exit run_all sha256 xlsx jspreadsheet sha256sum |
-| 27 | 8 | 0.5 | audit_meta | 0.5 | R1/AGENT_INSTRUCTIONS.md;R2/T1_definitions;R2/T2_exact | העבודה טענה מזהה כללית חלק כללי לכל עיוורון ביצוע ואל |
-| 26 | 22 | 0.318 | partitions_q | 0.409 | analysis_scripts/blind_audit;system_identity/package | sum int log2 quantize date tot seg decimal mean int64 |
-| 35 | 17 | 0.176 | audit_meta | 0.294 | examiner_recomputation/inv2;examiner_recomputation/scripts;agent2_examiner_package/final_pipeline | path key show isinstance sub errs else mark sep get |
-| 0 | 15 | 0.133 | audit_meta | 0.4 | investigation6/results;investigation3/results;investigation8_time_element/results | real user checked errors numbers marked investigation6 investigation3 sys check_output |
-| 19 | 9 | 0.111 | coding_ranking | 0.667 | analysis_scripts/generator;analysis_scripts/codec;analysis_scripts/stage2 | rank unranking ranking n_a משטר rem six abc vec ביותר |
-| 30 | 25 | 0.08 | data_encoding | 0.44 | analysis_scripts/full_4558;analysis_scripts/uploads;analysis_scripts/generator | header analysis_scripts full_4558 rows x-1 n_a dec_e uploads dec_q dec_w |
-| 5 | 18 | 0.0 | group_symmetry | 0.5 | investigation6/results | month day_mod4 entries s67_dataset slot day_mod7 s6_1_record_attributes s6_1_max_raw_gain s7_1_pooled_all_pairs s7_1_same_week |
-| 2 | 9 | 0.0 | verification_repro | 0.444 | investigation7/outputs | s11_subset150 seconds unit spec_sha256 dataset item investigation7 rules_tried keys slot |
-| 1 | 55 | 0.0 | prediction_eval | 0.982 | investigation7/outputs | s11_subset150 tried_by_class residual_sizes kernel_lower_bounds c2_base10 c2_base2 c2_base3 c2_base4 c1_base2 c1_base3 |
-| 4 | 18 | 0.0 | prediction_eval | 0.889 | investigation6/results | weekly_pattern_segments s2_rules_tried_by_class s2_projections s2_rules_tried_total s2_regime_boundaries s2_dataset is_upper_bound baseline_bits_3dp constant_classes base_2 |
-| 3 | 14 | 0.0 | graph_theory | 0.857 | investigation6/results;investigation3/results | s3_2_rules_tried s3_3_autonomous_laws s3_4_composition s3_5_6_rules_tried s3_1_by_difference s3_1_pairs_total s3_1_rules_tried s3_5_6_skew_and_hidden_state s3_2_by_projection s3_dataset |
-| 6 | 10 | 0.0 | verification_repro | 1.0 | investigation7/outputs | s11_subset150 canonical_tables fullabc b21 b22 b23 b24 b25 b18 b19 |
-| 13 | 38 | 0.0 | time_clocks | 0.368 | investigation6/results | validation dates investigation6 keys abc p_toeplitz_c1_q075_data p_toeplitz_c1_q100_data p_poly_c1_q050_data p_regimes_q075_data p_regimes_q100_data |
-| 12 | 18 | 0.0 | time_clocks | 0.333 | investigation3/results | investigation3 selftest3 date keys s11 abc selftest2 v4_weekday_number1 s_c1_rank_drift s_c2_above_previous |
-| 11 | 12 | 0.0 | power_prereg | 0.333 | examiner_recomputation/inv2 | seq examples train_solutions candidates train mod bit train_and_test_solutions inv2 put |
-| 10 | 31 | 0.0 | automata_sysid | 0.645 | investigation7/outputs | s11_subset150 canonical_tables fullabc b23 b24 b25 b26 b27 b28 b29 |
-| 9 | 15 | 0.0 | automata_sysid | 1.0 | investigation7/outputs | s11_subset150 canonical_tables fullabc b20 b18 b19 b30 b29 b16 b17 |
-| 8 | 10 | 0.0 | recurrence_ordinal | 1.0 | investigation6/results | s45_dataset s4_1_ordinal_patterns s4_2_forbidden_words thu sat r1_circular_cell_dependent r1_circular_autonomous r3_circular_autonomous r2_linear_with_next_slot r2_linear_autonomous |
-| 7 | 11 | 0.0 | recurrence_ordinal | 1.0 | investigation6/results | forced_missing missing s4_1_ordinal_patterns s4_2_forbidden_words s45_dataset windows z_event_clock z_same_weekday_7_days rank_same_weekday_7_days rank_event_clock |
-| 21 | 10 | 0.0 | null_models | 1.0 | investigation3/results | observed_6dp output_metric input_metric metric null_mean_6dp observed_exact d_l1x d_j record null_mean_exact |
-| 22 | 14 | 0.0 | order_statistics | 1.0 | investigation3/results | over statistics h_h_dil_bands h_h_tr_bands h_h_dil_by_gap a2_coverage_pair c1_rank_calendar d_s_calendar c5_front_min c1_rank_autocov_by_gap |
-| 23 | 10 | 0.0 | contingency_tables | 0.3 | discrete_combinatorial_system/sources;discrete_combinatorial_system/verification | class span append המבנה tbl div ltr dir head קבוצה |
-| 24 | 8 | 0.0 | series_descriptive | 0.625 | investigation3/results | statistics pass pp_lag1 max_abs_z_3dp aa_lag1 omnibus_p_6dp omnibus_p_exact positions order2_output v1_statistics_total |
-| 25 | 8 | 0.0 | series_descriptive | 1.0 | investigation3/results | positions xx_lag6 xx_lag9 xx_lag7 ss_lag6 ss_lag9 ss_lag8 xx_lag8 pa_lag9 pa_lag7 |
-| 16 | 9 | 0.0 | data_encoding | 0.444 | agent2_examiner_package/earlier_runs | str obs remain date int mean sumg any min abc |
-| 15 | 8 | 0.0 | dynamical_systems | 0.25 | discrete_combinatorial_system/sources | recomputed claim pass cells_occupied cells_allowed pair survive statement obs_min_diff max_diff_allowed |
-| 20 | 14 | 0.0 | recurrence_ordinal | 0.5 | investigation3/results | done permutations statistics families min_maxt_adjusted_p_6dp families_rejected_holm families_with_maxt_rejection a1_numbers_bands min_omnibus_p_6dp omnibus_p_exact |
-| 37 | 8 | 0.0 | contingency_tables | 0.25 | analysis_scripts/DOMAINS.md;discrete_combinatorial_system/CONVERSIONS.md;discrete_combinatorial_system/DOMAINS_MAP.md | thm-d סופית דיסקרטית קבצים מחייבת קומבינטורית מסגרת framework תורת מערכת |
+| 14 | 19 | 1.0 | partitions_q | 0.632 | R1/outputs | viol observed abc s11 empirical max run min filter envelope |
+| 34 | 19 | 1.0 | simplex_geometry | 0.368 | s11_alphabet/ANSWERS_STANDARD.md;s11_alphabet/ANSWER_36D7_STANDARD.md;s11_alphabet/ANSWER_SIMPLEX_STANDARD.md | מרחב הבסיס קיים המערכת חושב נקודות הענן ספרות הזהות הופרך |
+| 45 | 12 | 1.0 | verification_repro | 0.75 | R1/tests | passed total name rep enum_delta rejected share state_counts_over_d לחשב אחוז |
+| 43 | 8 | 1.0 | number_theory | 0.375 | R1/tests | array_split idx halves thirds based index split_metrics sum_mean z_std z_mean |
+| 42 | 9 | 1.0 | partitions_q | 0.444 | R1/outputs | slack rows entries sums ddof z_mean sum_mean z_std per-row based |
+| 41 | 14 | 1.0 | coding_ranking | 0.357 | R1/tests;R1/outputs | rho x_k is_valid w_k minimum axis constraints poset scalar componentwise |
+| 40 | 9 | 1.0 | coding_ranking | 0.333 | R1/outputs | m_inc x_coord m_full row-incidence onehot abc values לחשב task gram |
+| 46 | 82 | 1.0 | time_clocks | 0.244 | R1/tests;R1/outputs | math fractions pandas task numpy warnings itertools check tests openpyxl |
+| 26 | 12 | 1.0 | path_homology_tda | 0.833 | research_mapping/topology | topology diagrams png research_mapping s9_rips s6_rips s7_rips s8_rips s5_rips s4_rips |
+| 30 | 14 | 1.0 | audit_meta | 0.643 | research_mapping/data;branch_mapping_report/02_brave-brown_CHECK_LEDGER.csv | header research_mapping data domain cluster void role branch blob macro |
+| 27 | 10 | 1.0 | audit_meta | 0.4 | research_mapping/viz;research_mapping/data | viz html research_mapping treemap_branches_dirs sunburst_domains_levels treemap_non_main_content npz heatmap_macro_all embeddings_bge_m3 heatmap_main |
+| 21 | 10 | 1.0 | order_lattice | 0.2 | simplx/decisions;simplx/structure;simplx/structure2 | cset set structure order regimes c-1 criterion states regime boundary |
+| 18 | 18 | 1.0 | convex_affine | 0.278 | research_mapping/verification;s11_alphabet/A8a_cloud_4558.py;s11_alphabet/A8a_cloud_4558_output.txt | points phi range cloud sum qwerty merged delta_6 values sorted |
+| 17 | 8 | 1.0 | dynamical_systems | 0.875 | simplx/outputs;simplx/code;simplx/deg23 | f_2 f_5 f_11 f_3 f_1000000007 f_7 excess rank_q degree rank |
+| 15 | 10 | 1.0 | time_clocks | 0.6 | system_identity/package;agent2_examiner_package/earlier_runs;system_identity/identity_log.txt | default workbook style apply base contains t-1 openpyxl law singletons |
+| 44 | 17 | 1.0 | compression_mdl | 0.471 | R1/outputs | z_t dz_t window definition ids chronological corr row order task |
+| 32 | 35 | 1.0 | simplex_geometry | 0.429 | simplx/coords;simplx/foundations;simplx/joint | delta vertices simplex lattice points affine dimension joint out mod |
+| 33 | 21 | 1.0 | epistemology | 0.238 | simplx/outputs;simplx/code;simplx/coords | tue sat phase week tuesday weekday days composition nominal anchored |
+| 38 | 33 | 0.97 | sensitivity_jackknife | 0.485 | research_mapping/reports;analysis_scripts/DOMAINS.md;branch_mapping_report/00_INDEX.md | קבצים תחומים main קוד ענף ב-main חקירה claude analysis_scripts מחקר |
+| 35 | 22 | 0.818 | verification_repro | 0.545 | simplx/structure_Ch;R1/run_all.sh;analysis_scripts/blind_audit | python3 tests echo run_all data exit sha256 sha256sum xlsx manifest |
+| 25 | 22 | 0.318 | data_encoding | 0.318 | analysis_scripts/blind_audit;system_identity/package | sum int date int64 max tot seg min dtype segment |
+| 37 | 8 | 0.25 | information_theory | 0.25 | investigation3/results;examiner_review/TIME_IN_DISCRETE_SYSTEMS.md;examiner_review/WORK_PROTOCOL_TIME.md | הזמן מספר כלל הייחוס זמן מידע נבדק המצב הסדר rules |
+| 39 | 9 | 0.222 | dynamical_systems | 0.333 | research_mapping/topology;discrete_combinatorial_system/CONVERSIONS.md;discrete_combinatorial_system/DOMAINS_MAP.md | thm-d מערכת סופית קומבינטורית דיסקרטית מחייבת מסגרת framework המסלול מסדר |
+| 36 | 16 | 0.188 | audit_meta | 0.312 | examiner_recomputation/inv2;examiner_recomputation/scripts;agent2_examiner_package/earlier_runs | path key show isinstance errs sub else sep mark get |
+| 16 | 13 | 0.154 | audit_meta | 0.462 | investigation3/results;investigation6/results;investigation8_time_element/results | real user errors checked numbers marked investigation3 sys investigation6 check_output |
+| 31 | 22 | 0.091 | data_encoding | 0.5 | analysis_scripts/full_4558;analysis_scripts/uploads;analysis_scripts/generator | header analysis_scripts full_4558 x-1 rows n_a dec_w dec_e dec_q r_squared |
+| 5 | 18 | 0.0 | prediction_eval | 0.889 | investigation6/results | weekly_pattern_segments s2_rules_tried_by_class s2_projections s2_rules_tried_total s2_regime_boundaries s2_dataset is_upper_bound constant_classes baseline_bits_3dp base_2 |
+| 0 | 55 | 0.0 | prediction_eval | 0.982 | investigation7/outputs | s11_subset150 tried_by_class residual_sizes kernel_lower_bounds c2_base2 c2_base3 c2_base4 c2_base5 c1_base10 c1_base2 |
+| 1 | 9 | 0.0 | verification_repro | 0.444 | investigation7/outputs | s11_subset150 seconds unit spec_sha256 dataset item investigation7 rules_tried keys slot |
+| 4 | 26 | 0.0 | automata_sysid | 0.808 | investigation7/outputs | s11_subset150 canonical_tables fullabc b34 b35 b36 b37 b12 b13 b24 |
+| 3 | 12 | 0.0 | automata_sysid | 1.0 | investigation7/outputs | s11_subset150 canonical_tables fullabc b24 b28 b29 b27 b26 b25 b36 |
+| 13 | 9 | 0.0 | dynamical_systems | 0.222 | discrete_combinatorial_system/sources | pass recomputed claim claimed cells_occupied cells_allowed chi_d pair survive statement |
+| 12 | 38 | 0.0 | time_clocks | 0.737 | investigation6/results | validation dates investigation6 keys abc p_rotation_c4_q100_data p_toeplitz_c1_q010_data p_toeplitz_c1_q025_data p_mealy_q100_data p_poly_c1_q010_data |
+| 11 | 18 | 0.0 | time_clocks | 0.389 | investigation3/results | investigation3 selftest3 date keys s11 abc selftest2 v4_weekday_number1 s_a2_pairs_gap50 s_b_johnson_gap7 |
+| 10 | 12 | 0.0 | power_prereg | 0.333 | examiner_recomputation/inv2 | seq train_solutions examples train candidates mod bit train_and_test_solutions inv2 put |
+| 8 | 11 | 0.0 | recurrence_ordinal | 1.0 | investigation6/results | forced_missing missing s4_1_ordinal_patterns s4_2_forbidden_words s45_dataset windows z_same_weekday_7_days z_event_clock rank_same_weekday_7_days rank_event_clock |
+| 9 | 10 | 0.0 | recurrence_ordinal | 1.0 | investigation6/results | s4_1_ordinal_patterns s4_2_forbidden_words s45_dataset thu sat r3_circular_autonomous r3_circular_with_next_slot r2_circular_autonomous r1_linear_with_next_slot r1_linear_cell_dependent |
+| 7 | 18 | 0.0 | group_symmetry | 0.5 | investigation6/results | month day_mod4 entries s67_dataset slot day_mod7 investigation6 s7_1_same_week s6_1_max_raw_gain s6_1_max_raw_gain_3dp |
+| 6 | 14 | 0.0 | graph_theory | 0.571 | investigation6/results;investigation3/results | s3_space_regimes_used s3_dataset s3_1_pairs_total s3_1_by_difference s3_3_autonomous_laws s3_4_composition s3_2_by_projection s3_1_rules_tried s3_5_6_rules_tried s3_5_6_skew_and_hidden_state |
+| 2 | 10 | 0.0 | verification_repro | 1.0 | investigation7/outputs | s11_subset150 canonical_tables fullabc b27 b28 b29 b30 b31 b24 b25 |
+| 29 | 8 | 0.0 | series_descriptive | 1.0 | investigation3/results | positions xx_lag6 xx_lag9 xx_lag7 ss_lag7 pp_lag9 ss_lag9 xx_lag8 ss_lag8 pp_lag8 |
+| 24 | 10 | 0.0 | null_models | 1.0 | investigation3/results | observed_6dp output_metric input_metric metric null_mean_6dp observed_exact d_l1x d_j record d_l1s |
+| 28 | 8 | 0.0 | series_descriptive | 0.625 | investigation3/results | statistics pp_lag1 max_abs_z_3dp pass aa_lag1 omnibus_p_6dp omnibus_p_exact positions order2_output v2_statistics_rejected_maxt |
+| 20 | 10 | 0.0 | contingency_tables | 0.3 | discrete_combinatorial_system/sources;discrete_combinatorial_system/verification | class span append div המבנה tbl ltr dir head tbody |
+| 19 | 8 | 0.0 | data_encoding | 0.5 | agent2_examiner_package/earlier_runs | str obs remain date int mean sumg abc any n_a |
+| 22 | 14 | 0.0 | recurrence_ordinal | 0.429 | investigation3/results | done permutations statistics families min_maxt_adjusted_p_6dp families_rejected_holm families_with_maxt_rejection a1_numbers_bands min_omnibus_p_6dp omnibus_p_exact |
+| 23 | 14 | 0.0 | order_statistics | 1.0 | investigation3/results | over statistics h_h_dil_by_gap h_h_dil_bands h_h_tr_bands c1_rank_autocov_by_gap c1_rank_calendar d_s_calendar c5_front_min a2_coverage_pair |
 

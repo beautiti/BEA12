@@ -58,41 +58,42 @@
 | domain | שם | 1 | 2 | 3 | 4 | void | coverage% |
 |---|---|---|---|---|---|---|---|
 | logic_computability | לוגיקה מתמטית ותורת החישוביות | 1 | 4 | 7 | 10 | 0 | 73.0 |
-| audit_meta | ביקורת, בקרה וניהול מחקר | 4 | 7 | 55 | 9 | 0 | 64.0 |
-| verification_repro | אימות ושחזוריות | 0 | 6 | 10 | 8 | 0 | 69.0 |
-| order_statistics | סטטיסטיקות סדר וסטטיסטיקה לא-פרמטרית | 2 | 1 | 5 | 6 | 0 | 69.0 |
+| audit_meta | ביקורת, בקרה וניהול מחקר | 3 | 4 | 43 | 9 | 0 | 66.0 |
+| verification_repro | אימות ושחזוריות | 0 | 6 | 9 | 8 | 0 | 70.0 |
+| order_statistics | סטטיסטיקות סדר וסטטיסטיקה לא-פרמטרית | 2 | 2 | 5 | 6 | 0 | 67.0 |
 | coding_ranking | קידוד, דירוג והעתקות חח"ע | 0 | 4 | 15 | 5 | 0 | 68.0 |
-| literature | סקירת ספרות ומקורות | 0 | 6 | 5 | 4 | 0 | 62.0 |
-| measure_spaces | תורת המידה ומרחבים בדידים | 1 | 3 | 2 | 4 | 0 | 63.0 |
-| protocol_spec | פרוטוקול מחקר ומפרט מוקפא | 11 | 10 | 271 | 3 | 2 | 63.0 |
-| null_models | מודלי אפס ומבחני ערבוב | 3 | 2 | 80 | 3 | 0 | 65.0 |
-| epistemology | אפיסטמולוגיה ותורת המדידה | 0 | 0 | 11 | 3 | 0 | 74.0 |
-| data_encoding | קליטת נתונים וקידוד מצב | 4 | 5 | 8 | 3 | 0 | 50.0 |
+| null_models | מודלי אפס ומבחני ערבוב | 3 | 2 | 86 | 4 | 0 | 65.0 |
+| literature | סקירת ספרות ומקורות | 0 | 3 | 5 | 4 | 0 | 69.0 |
+| partitions_q | חלוקות שלמים ו-q-אנלוגים | 0 | 11 | 4 | 4 | 0 | 54.0 |
+| measure_spaces | תורת המידה ומרחבים בדידים | 1 | 3 | 3 | 4 | 0 | 64.0 |
+| protocol_spec | פרוטוקול מחקר ומפרט מוקפא | 12 | 11 | 271 | 3 | 2 | 63.0 |
+| data_encoding | קליטת נתונים וקידוד מצב | 4 | 6 | 21 | 3 | 0 | 56.0 |
 | combinatorics | קומבינטוריקה מנייתית | 0 | 10 | 5 | 3 | 0 | 54.0 |
-| partitions_q | חלוקות שלמים ו-q-אנלוגים | 0 | 11 | 4 | 3 | 0 | 52.0 |
-| recurrence_ordinal | ניתוח חזרות ודפוסים סודרים | 0 | 5 | 2 | 3 | 0 | 60.0 |
 | order_lattice | תורת הסדר והסריגים | 0 | 3 | 1 | 3 | 0 | 67.0 |
 | contingency_tables | טבלאות שכיחות | 0 | 5 | 9 | 2 | 0 | 60.0 |
+| epistemology | אפיסטמולוגיה ותורת המדידה | 1 | 1 | 3 | 2 | 0 | 62.0 |
+| recurrence_ordinal | ניתוח חזרות ודפוסים סודרים | 0 | 5 | 2 | 2 | 0 | 56.0 |
 | number_theory | תורת המספרים וחשבון מודולרי | 0 | 2 | 2 | 2 | 0 | 67.0 |
 | prediction_eval | הערכת חיזוי מחוץ למדגם | 0 | 2 | 1 | 2 | 0 | 67.0 |
 | power_prereg | רישום מוקדם ועוצמה סטטיסטית | 0 | 0 | 1 | 2 | 0 | 89.0 |
-| series_descriptive | ניתוח סדרות תיאורי | 0 | 3 | 10 | 1 | 0 | 62.0 |
+| series_descriptive | ניתוח סדרות תיאורי | 0 | 4 | 10 | 1 | 0 | 60.0 |
 | automata_sysid | תורת האוטומטים וזיהוי מערכות | 0 | 4 | 6 | 1 | 0 | 58.0 |
+| time_clocks | איבר הזמן, שעונים ולוח שנה | 1 | 1 | 6 | 1 | 0 | 59.0 |
 | graph_theory | תורת הגרפים וטופולוגיה דיסקרטית | 0 | 3 | 3 | 1 | 0 | 57.0 |
-| time_clocks | איבר הזמן, שעונים ולוח שנה | 1 | 1 | 3 | 1 | 0 | 56.0 |
-| compression_mdl | דחיסה ואורך תיאור | 0 | 3 | 1 | 1 | 0 | 53.0 |
-| simplex_geometry | גאומטריה דיסקרטית של סריג הסימפלקס | 1 | 3 | 5 | 0 | 0 | 48.0 |
-| information_theory | תורת האינפורמציה | 0 | 2 | 4 | 0 | 0 | 56.0 |
-| regimes_segments | משטרים, מקטעים ונקודות שבר | 0 | 3 | 2 | 0 | 0 | 47.0 |
-| dynamical_systems | מערכות דינמיות בדידות | 2 | 6 | 1 | 0 | 0 | 30.0 |
-| sensitivity_jackknife | ניתוח רגישות וג'קנייף | 2 | 4 | 0 | 0 | 0 | 22.0 |
+| compression_mdl | דחיסה ואורך תיאור | 0 | 4 | 1 | 1 | 0 | 50.0 |
+| convex_affine | קמירות ומבנה אפיני | 0 | 0 | 5 | 0 | 0 | 67.0 |
+| information_theory | תורת האינפורמציה | 0 | 2 | 3 | 0 | 0 | 53.0 |
+| dynamical_systems | מערכות דינמיות בדידות | 3 | 8 | 1 | 0 | 0 | 28.0 |
+| regimes_segments | משטרים, מקטעים ונקודות שבר | 0 | 4 | 1 | 0 | 0 | 40.0 |
 | linear_algebra | אלגברה ליניארית ומופשטת | 0 | 4 | 0 | 0 | 0 | 33.0 |
+| simplex_geometry | גאומטריה דיסקרטית של סריג הסימפלקס | 1 | 2 | 0 | 0 | 0 | 22.0 |
+| sensitivity_jackknife | ניתוח רגישות וג'קנייף | 0 | 2 | 0 | 0 | 0 | 33.0 |
 | group_symmetry | תורת החבורות וסימטריות | 2 | 0 | 0 | 0 | 0 | 0.0 |
 | path_homology_tda | הומולוגיית מסלולים וניתוח טופולוגי | 1 | 0 | 0 | 0 | 0 | 0.0 |
 
 
-- **תחומים שאין להם אף קובץ בענף:** קמירות ומבנה אפיני
-- **תחומים תקועים ברמה 1–2 בלבד:** ניתוח רגישות וג'קנייף, אלגברה ליניארית ומופשטת, תורת החבורות וסימטריות, הומולוגיית מסלולים וניתוח טופולוגי
+- **תחומים שאין להם אף קובץ בענף:** —
+- **תחומים תקועים ברמה 1–2 בלבד:** אלגברה ליניארית ומופשטת, גאומטריה דיסקרטית של סריג הסימפלקס, ניתוח רגישות וג'קנייף, תורת החבורות וסימטריות, הומולוגיית מסלולים וניתוח טופולוגי
 
 ## 5. תלויות (tree-sitter imports + הפניות לקבצים)
 
@@ -105,58 +106,58 @@
 
 | cluster | files | top_domain | share_not_in_main | top_terms |
 |---|---|---|---|---|
-| 5 | 8 | partitions_q | 0.0 | sum int pass mean idx tot fail n11 keys over |
-| 14 | 8 | coding_ranking | 0.111 | rank n_a abc unranking ranking משטר rem six vec generator |
-| 8 | 8 | contingency_tables | 0.0 | span class append tbl המבנה div ltr dir head join |
-| 24 | 8 | contingency_tables | 0.0 | thm-d דיסקרטית סופית מחייבת מסגרת קומבינטורית framework מערכת ודטרמיניסטית המסלול |
-| 2 | 7 | data_encoding | 1.0 | date seg raw segment to_datetime value_counts system_identity rows duplicated pdate |
-| 11 | 7 | dynamical_systems | 0.0 | המעבר delta z_t הצעד התצפיות המערכת מקדם text במערכת הצעדים |
-| 9 | 7 | literature | 0.143 | מנה full_4558 קלט מודבק טקסט במנה expected_logs uploads הקבצים הכי |
-| 23 | 7 | information_theory | 0.125 | הזמן מספר כלל time מידע הייחוס זמן rules נבדק נקודת |
-| 4 | 5 | data_encoding | 0.0 | max min segment sub obs segs over_x over_k cols6 int |
-| 21 | 4 | audit_meta | 0.2 | ביקורת התיקון דחיסה אמת נמצאה מודול נוסחה inv2 רצף בחקירה |
-| 19 | 4 | audit_meta | 0.333 | key sep path mark else s11_failing_rows show core isinstance quote |
-| 16 | 4 | verification_repro | 0.842 | python3 tests echo data exit run_all sha256 xlsx jspreadsheet sha256sum |
-| 18 | 4 | epistemology | 0.333 | path errs ln2 report tok sub marked list kind findall |
-| 20 | 3 | audit_meta | 0.625 | הסוכן צודק העבודה מזהה חלק כללית טענה גוש ואל עיוורון |
-| 13 | 2 | epistemology | 0.714 | אמפירי מלאה ספירה הוכחה core טענה התאריך הגדרה מחרוזות s11 |
-| 25 | 2 | simplex_geometry | 1.0 | הבסיס points נקודות הופרך המערכת הענן ignored phi given owner |
-| 7 | 1 | path_homology_tda | 1.0 | delta phase mod tuesday range order lattice tue len joint |
+| 3 | 21 | partitions_q | 0.0 | sum int max mean min dtype int64 len std pass |
+| 18 | 9 | protocol_spec | 0.0 | הזמן מספר כלל שלב s11_stage01 מידע הייחוס ימים יום נבדק |
+| 7 | 8 | coding_ranking | 0.111 | rank n_a abc unranking ranking משטר rem six vec generator |
+| 6 | 8 | contingency_tables | 0.0 | span class append tbl div המבנה dir ltr head join |
+| 22 | 7 | dynamical_systems | 0.222 | thm-d מערכת סופית קומבינטורית דיסקרטית מחייבת framework מסגרת מסדר ודטרמיניסטית |
+| 8 | 7 | dynamical_systems | 0.0 | delta המעבר הצעד z_t התצפיות המערכת מקדם text הצעדים במערכת |
+| 9 | 6 | literature | 0.167 | מנה full_4558 קלט מודבק במנה טקסט expected_logs הקבצים הכי math_axioms |
+| 2 | 6 | data_encoding | 1.0 | date seg raw to_datetime rows abc duplicated pdate system_identity sum |
+| 15 | 5 | audit_meta | 0.286 | key path mark sep else show isinstance s11_failing_rows core argv |
+| 0 | 4 | time_clocks | 0.333 | time tried item recs stage log2 enumerative get counts rng |
+| 12 | 4 | protocol_spec | 0.333 | path errs ln2 report marked tok sub list kind findall |
+| 14 | 4 | verification_repro | 0.85 | python3 tests echo data exit run_all sha256 zip xlsx sha256sum |
+| 17 | 3 | audit_meta | 0.625 | הסוכן צודק העבודה מזהה חלק כללית טענה גוש לכל run_all |
+| 19 | 2 | simplex_geometry | 1.0 | קיים הבסיס נקודות מרחב הענן המערכת ספרות חושב s11_alphabet נצפה |
+| 10 | 2 | epistemology | 0.714 | אמפירי ספירה מלאה הוכחה core טענה התאריך הגדרה מחרוזות s11 |
+| 5 | 1 | path_homology_tda | 1.0 | phase delta tuesday tue order points phi lattice joint len |
+| 21 | 1 | sensitivity_jackknife | 0.97 | קבצים main תחומים קוד ענף ב-main חקירה claude analysis_scripts קבצי |
 
 
 ## 7. תוכן ייחודי לענף (לא קיים ב-main)
 
 | path | role | domain | level_intrinsic | void | lines | path_in_main |
 |---|---|---|---|---|---|---|
-| system_identity/identity.py | code-core | simplex_geometry | 4 | False | 388 | False |
-| system_identity/package/code/10_identity.py | code-core | simplex_geometry | 4 | False | 388 | False |
+| system_identity/identity.py | code-core | convex_affine | 4 | False | 388 | False |
+| system_identity/package/code/10_identity.py | code-core | convex_affine | 4 | False | 388 | False |
 | system_identity/REPORT.md | report | measure_spaces | 4 | False | 167 | False |
-| system_identity/package/run_all.sh | code-core | audit_meta | 4 | False | 13 | False |
-| system_identity/package/outputs/07_loader_final.txt | output-data | audit_meta | 3 | False | 8 | False |
+| system_identity/package/run_all.sh | code-core | data_encoding | 4 | False | 13 | False |
+| system_identity/package/outputs/07_loader_final.txt | output-data | data_encoding | 3 | False | 8 | False |
 | system_identity/package/code/06_xlsx_column_types.py | code-core | data_encoding | 3 | False | 6 | False |
 | system_identity/package/code/11_identity_stubbed_section7_test.py | code-test | compression_mdl | 3 | False | 6 | False |
-| system_identity/package/outputs/02_explore_segments.txt | output-data | audit_meta | 3 | False | 6 | False |
-| system_identity/package/outputs/09_week_regime_explore.txt | output-data | audit_meta | 3 | False | 59 | False |
+| system_identity/package/outputs/02_explore_segments.txt | output-data | data_encoding | 3 | False | 6 | False |
+| system_identity/package/outputs/09_week_regime_explore.txt | output-data | data_encoding | 3 | False | 59 | False |
 | system_identity/package/code/13_exact_facts.py | code-core | data_encoding | 3 | False | 35 | False |
-| system_identity/identity_summary.json | output-data | simplex_geometry | 3 | False | 33 | False |
-| system_identity/package/system_identity/identity_summary.json | output-data | simplex_geometry | 3 | False | 33 | False |
-| system_identity/package/outputs/13_exact_facts.txt | output-data | audit_meta | 3 | False | 28 | False |
-| system_identity/package/outputs/12_joint_geometry.txt | output-data | audit_meta | 3 | False | 255 | False |
-| system_identity/package/outputs/10_identity.txt | output-data | audit_meta | 3 | False | 252 | False |
-| system_identity/package/outputs/11_identity_stubbed_section7_test.txt | output-data | audit_meta | 3 | False | 252 | False |
-| system_identity/identity_log.txt | output-log | simplex_geometry | 3 | False | 251 | False |
-| system_identity/package/outputs/04_xlsx_types_check.txt | output-data | audit_meta | 3 | False | 22 | False |
-| system_identity/package/outputs/08_census_quick.txt | output-data | audit_meta | 3 | False | 22 | False |
+| system_identity/identity_summary.json | output-data | convex_affine | 3 | False | 33 | False |
+| system_identity/package/system_identity/identity_summary.json | output-data | convex_affine | 3 | False | 33 | False |
+| system_identity/package/outputs/13_exact_facts.txt | output-data | data_encoding | 3 | False | 28 | False |
+| system_identity/package/outputs/12_joint_geometry.txt | output-data | data_encoding | 3 | False | 255 | False |
+| system_identity/package/outputs/10_identity.txt | output-data | data_encoding | 3 | False | 252 | False |
+| system_identity/package/outputs/11_identity_stubbed_section7_test.txt | output-data | data_encoding | 3 | False | 252 | False |
+| system_identity/identity_log.txt | output-log | convex_affine | 3 | False | 251 | False |
+| system_identity/package/outputs/04_xlsx_types_check.txt | output-data | data_encoding | 3 | False | 22 | False |
+| system_identity/package/outputs/08_census_quick.txt | output-data | data_encoding | 3 | False | 22 | False |
 | system_identity/package/code/04_xlsx_types_check.py | code-test | data_encoding | 3 | False | 19 | False |
 | system_identity/package/code/08_census_quick.py | code-core | contingency_tables | 3 | False | 18 | False |
-| system_identity/package/outputs/01_explore_raw.txt | output-data | audit_meta | 3 | False | 17 | False |
+| system_identity/package/outputs/01_explore_raw.txt | output-data | data_encoding | 3 | False | 17 | False |
 | system_identity/package/code/09_week_regime_explore.py | code-core | contingency_tables | 3 | False | 16 | False |
 | system_identity/package/code/07_loader_final.py | code-core | data_encoding | 3 | False | 13 | False |
-| system_identity/package/outputs/06_xlsx_column_types.txt | output-data | audit_meta | 3 | False | 13 | False |
+| system_identity/package/outputs/06_xlsx_column_types.txt | output-data | data_encoding | 3 | False | 13 | False |
 | system_identity/FACTS_MAP.md | theory-spec | regimes_segments | 2 | False | 81 | False |
-| system_identity/package/outputs/05_loader_attempt2.txt | output-data | audit_meta | 2 | False | 8 | False |
+| system_identity/package/outputs/05_loader_attempt2.txt | output-data | data_encoding | 2 | False | 8 | False |
 | system_identity/JOINT_IDENTITY.md | theory-spec | measure_spaces | 2 | False | 48 | False |
-| system_identity/package/outputs/03_loader_attempt1_dateparse.txt | output-log | audit_meta | 2 | False | 25 | False |
+| system_identity/package/outputs/03_loader_attempt1_dateparse.txt | output-log | data_encoding | 2 | False | 25 | False |
 | system_identity/package/README.md | readme | automata_sysid | 2 | False | 21 | False |
 | system_identity/META_COGNITION.md | theory-spec | measure_spaces | 2 | False | 149 | False |
 | system_identity/package/code/01_explore_raw.py | code-core | data_encoding | 1 | False | 3 | False |

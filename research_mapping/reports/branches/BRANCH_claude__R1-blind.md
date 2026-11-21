@@ -50,35 +50,35 @@
 | domain | שם | 1 | 2 | 3 | 4 | void | coverage% |
 |---|---|---|---|---|---|---|---|
 | series_descriptive | ניתוח סדרות תיאורי | 0 | 0 | 218 | 0 | 0 | 67.0 |
-| time_clocks | איבר הזמן, שעונים ולוח שנה | 0 | 0 | 42 | 0 | 1 | 65.0 |
-| coding_ranking | קידוד, דירוג והעתקות חח"ע | 0 | 0 | 22 | 0 | 0 | 67.0 |
+| time_clocks | איבר הזמן, שעונים ולוח שנה | 0 | 0 | 49 | 0 | 1 | 65.0 |
+| coding_ranking | קידוד, דירוג והעתקות חח"ע | 0 | 0 | 21 | 0 | 0 | 67.0 |
 | partitions_q | חלוקות שלמים ו-q-אנלוגים | 0 | 0 | 19 | 0 | 0 | 67.0 |
 | verification_repro | אימות ושחזוריות | 1 | 0 | 18 | 0 | 0 | 63.0 |
+| measure_spaces | תורת המידה ומרחבים בדידים | 0 | 0 | 13 | 0 | 0 | 67.0 |
 | data_encoding | קליטת נתונים וקידוד מצב | 0 | 0 | 12 | 0 | 0 | 67.0 |
-| measure_spaces | תורת המידה ומרחבים בדידים | 0 | 0 | 12 | 0 | 0 | 67.0 |
 | audit_meta | ביקורת, בקרה וניהול מחקר | 1 | 2 | 10 | 0 | 0 | 56.0 |
-| logic_computability | לוגיקה מתמטית ותורת החישוביות | 0 | 2 | 10 | 0 | 0 | 61.0 |
-| recurrence_ordinal | ניתוח חזרות ודפוסים סודרים | 0 | 0 | 10 | 0 | 0 | 67.0 |
-| simplex_geometry | גאומטריה דיסקרטית של סריג הסימפלקס | 0 | 0 | 10 | 0 | 0 | 67.0 |
+| logic_computability | לוגיקה מתמטית ותורת החישוביות | 0 | 2 | 9 | 0 | 0 | 61.0 |
+| automata_sysid | תורת האוטומטים וזיהוי מערכות | 1 | 0 | 9 | 0 | 0 | 60.0 |
 | information_theory | תורת האינפורמציה | 0 | 0 | 9 | 0 | 0 | 67.0 |
-| linear_algebra | אלגברה ליניארית ומופשטת | 0 | 2 | 8 | 0 | 0 | 60.0 |
-| dynamical_systems | מערכות דינמיות בדידות | 0 | 1 | 7 | 0 | 0 | 62.0 |
-| automata_sysid | תורת האוטומטים וזיהוי מערכות | 1 | 0 | 7 | 0 | 0 | 58.0 |
-| combinatorics | קומבינטוריקה מנייתית | 0 | 0 | 7 | 0 | 0 | 67.0 |
-| compression_mdl | דחיסה ואורך תיאור | 0 | 0 | 7 | 0 | 0 | 67.0 |
+| recurrence_ordinal | ניתוח חזרות ודפוסים סודרים | 0 | 0 | 9 | 0 | 0 | 67.0 |
+| compression_mdl | דחיסה ואורך תיאור | 0 | 0 | 8 | 0 | 0 | 67.0 |
+| simplex_geometry | גאומטריה דיסקרטית של סריג הסימפלקס | 0 | 0 | 8 | 0 | 0 | 67.0 |
+| linear_algebra | אלגברה ליניארית ומופשטת | 0 | 2 | 7 | 0 | 0 | 59.0 |
+| dynamical_systems | מערכות דינמיות בדידות | 1 | 1 | 7 | 0 | 0 | 56.0 |
 | number_theory | תורת המספרים וחשבון מודולרי | 0 | 0 | 7 | 0 | 0 | 67.0 |
 | literature | סקירת ספרות ומקורות | 0 | 2 | 6 | 0 | 0 | 58.0 |
 | protocol_spec | פרוטוקול מחקר ומפרט מוקפא | 0 | 2 | 6 | 0 | 0 | 58.0 |
 | group_symmetry | תורת החבורות וסימטריות | 0 | 0 | 6 | 0 | 0 | 67.0 |
 | null_models | מודלי אפס ומבחני ערבוב | 0 | 0 | 6 | 0 | 0 | 67.0 |
 | order_lattice | תורת הסדר והסריגים | 0 | 2 | 5 | 0 | 0 | 57.0 |
-| path_homology_tda | הומולוגיית מסלולים וניתוח טופולוגי | 2 | 0 | 5 | 0 | 0 | 48.0 |
+| combinatorics | קומבינטוריקה מנייתית | 0 | 0 | 5 | 0 | 0 | 67.0 |
 | regimes_segments | משטרים, מקטעים ונקודות שבר | 0 | 2 | 4 | 0 | 0 | 56.0 |
-| contingency_tables | טבלאות שכיחות | 0 | 0 | 4 | 0 | 0 | 67.0 |
 | epistemology | אפיסטמולוגיה ותורת המדידה | 0 | 0 | 4 | 0 | 0 | 67.0 |
-| order_statistics | סטטיסטיקות סדר וסטטיסטיקה לא-פרמטרית | 0 | 0 | 3 | 0 | 0 | 67.0 |
+| path_homology_tda | הומולוגיית מסלולים וניתוח טופולוגי | 1 | 0 | 3 | 0 | 0 | 50.0 |
+| contingency_tables | טבלאות שכיחות | 0 | 0 | 3 | 0 | 0 | 67.0 |
+| power_prereg | רישום מוקדם ועוצמה סטטיסטית | 0 | 0 | 3 | 0 | 0 | 67.0 |
 | convex_affine | קמירות ומבנה אפיני | 0 | 0 | 2 | 0 | 0 | 67.0 |
-| power_prereg | רישום מוקדם ועוצמה סטטיסטית | 0 | 0 | 2 | 0 | 0 | 67.0 |
+| order_statistics | סטטיסטיקות סדר וסטטיסטיקה לא-פרמטרית | 0 | 0 | 2 | 0 | 0 | 67.0 |
 | sensitivity_jackknife | ניתוח רגישות וג'קנייף | 0 | 0 | 2 | 0 | 0 | 67.0 |
 | graph_theory | תורת הגרפים וטופולוגיה דיסקרטית | 0 | 0 | 1 | 0 | 0 | 67.0 |
 | prediction_eval | הערכת חיזוי מחוץ למדגם | 0 | 0 | 1 | 0 | 0 | 67.0 |
@@ -98,20 +98,21 @@
 
 | cluster | files | top_domain | share_not_in_main | top_terms |
 |---|---|---|---|---|
-| 26 | 12 | verification_repro | 1.0 | passed total name rep rejected share enum_delta לחשב נדחים state_counts_over_d |
-| 17 | 10 | combinatorics | 1.0 | min comb e_supp task fractions v-1 check pandas warnings itertools |
-| 15 | 8 | number_theory | 1.0 | array_split idx halves thirds based index rows sum_mean z_std z_mean |
-| 28 | 7 | coding_ranking | 1.0 | rank ctx task לבנות fractions check abs pandas warnings itertools |
-| 6 | 7 | coding_ranking | 1.0 | is_valid rho x_k axis w_k componentwise poset sum_k meet asarray |
-| 10 | 6 | group_symmetry | 1.0 | mu_x mu_k int64 fliplr eye asarray dtype array_equal xdm bool |
-| 27 | 6 | measure_spaces | 1.0 | לחשב task fractions check pandas warnings itertools numpy math std |
-| 20 | 6 | audit_meta | 0.625 | הסוכן צודק העבודה מזהה חלק כללית טענה גוש ואל עיוורון |
-| 12 | 6 | linear_algebra | 1.0 | m_inc hstack zeros m_full arange int64 linalg x_coord dx7 row-incidence |
-| 29 | 5 | partitions_q | 1.0 | mean task bool fractions ctx המרווחים check pandas warnings itertools |
-| 30 | 5 | time_clocks | 1.0 | n_viable task fractions check pandas warnings itertools numpy math openpyxl |
-| 13 | 2 | epistemology | 0.714 | אמפירי מלאה ספירה הוכחה core טענה התאריך הגדרה מחרוזות s11 |
-| 19 | 2 | audit_meta | 0.333 | key sep path mark else s11_failing_rows show core isinstance quote |
-| 16 | 1 | verification_repro | 0.842 | python3 tests echo data exit run_all sha256 xlsx jspreadsheet sha256sum |
+| 24 | 12 | verification_repro | 1.0 | passed total name rep rejected enum_delta share לחשב נדחים state_counts_over_d |
+| 20 | 10 | combinatorics | 1.0 | min task env e_supp comb check fractions v-1 warnings pandas |
+| 11 | 8 | coding_ranking | 1.0 | is_valid rho axis x_k w_k componentwise poset sum_k minimum meet |
+| 23 | 8 | number_theory | 1.0 | array_split idx halves thirds based index rows sum_mean z_std z_mean |
+| 28 | 7 | time_clocks | 1.0 | math task n_viable check fractions warnings pandas numpy itertools openpyxl |
+| 16 | 6 | linear_algebra | 1.0 | m_inc hstack zeros m_full arange int64 x_coord linalg dx7 onehot |
+| 13 | 6 | group_symmetry | 1.0 | mu_x mu_k int64 fliplr eye asarray dtype array_equal xdm bool |
+| 17 | 6 | audit_meta | 0.625 | הסוכן צודק העבודה מזהה חלק כללית טענה גוש לכל run_all |
+| 26 | 6 | coding_ranking | 1.0 | rank ctx formula task check fractions warnings pandas numpy itertools |
+| 25 | 5 | measure_spaces | 1.0 | לחשב std task ddof check fractions warnings pandas numpy itertools |
+| 27 | 5 | partitions_q | 1.0 | mean task bool check fractions ctx המרווחים warnings pandas non-increasing |
+| 3 | 2 | partitions_q | 0.0 | sum int max mean min dtype int64 len std pass |
+| 15 | 2 | audit_meta | 0.286 | key path mark sep else show isinstance s11_failing_rows core argv |
+| 10 | 2 | epistemology | 0.714 | אמפירי ספירה מלאה הוכחה core טענה התאריך הגדרה מחרוזות s11 |
+| 14 | 1 | verification_repro | 0.85 | python3 tests echo data exit run_all sha256 zip xlsx sha256sum |
 
 
 ## 7. תוכן ייחודי לענף (לא קיים ב-main)

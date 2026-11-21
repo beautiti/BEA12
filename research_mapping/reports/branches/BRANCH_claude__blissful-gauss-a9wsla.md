@@ -59,42 +59,42 @@
 
 | domain | שם | 1 | 2 | 3 | 4 | void | coverage% |
 |---|---|---|---|---|---|---|---|
-| verification_repro | אימות ושחזוריות | 0 | 6 | 2 | 13 | 0 | 78.0 |
-| logic_computability | לוגיקה מתמטית ותורת החישוביות | 4 | 4 | 31 | 10 | 0 | 65.0 |
-| audit_meta | ביקורת, בקרה וניהול מחקר | 9 | 14 | 58 | 9 | 0 | 58.0 |
-| coding_ranking | קידוד, דירוג והעתקות חח"ע | 0 | 4 | 9 | 7 | 0 | 72.0 |
-| order_statistics | סטטיסטיקות סדר וסטטיסטיקה לא-פרמטרית | 0 | 1 | 3 | 6 | 0 | 83.0 |
+| verification_repro | אימות ושחזוריות | 1 | 6 | 3 | 13 | 0 | 74.0 |
+| logic_computability | לוגיקה מתמטית ותורת החישוביות | 4 | 4 | 32 | 10 | 0 | 65.0 |
+| audit_meta | ביקורת, בקרה וניהול מחקר | 6 | 12 | 47 | 9 | 0 | 60.0 |
+| coding_ranking | קידוד, דירוג והעתקות חח"ע | 0 | 4 | 13 | 7 | 0 | 71.0 |
+| order_statistics | סטטיסטיקות סדר וסטטיסטיקה לא-פרמטרית | 0 | 2 | 3 | 6 | 0 | 79.0 |
+| null_models | מודלי אפס ומבחני ערבוב | 4 | 2 | 86 | 5 | 0 | 65.0 |
+| literature | סקירת ספרות ומקורות | 1 | 4 | 5 | 5 | 0 | 64.0 |
 | combinatorics | קומבינטוריקה מנייתית | 0 | 9 | 4 | 5 | 0 | 59.0 |
-| literature | סקירת ספרות ומקורות | 1 | 7 | 4 | 5 | 0 | 59.0 |
-| measure_spaces | תורת המידה ומרחבים בדידים | 0 | 0 | 1 | 5 | 0 | 94.0 |
-| null_models | מודלי אפס ומבחני ערבוב | 3 | 2 | 80 | 4 | 0 | 65.0 |
-| partitions_q | חלוקות שלמים ו-q-אנלוגים | 0 | 11 | 3 | 4 | 0 | 54.0 |
-| contingency_tables | טבלאות שכיחות | 0 | 6 | 2 | 4 | 0 | 61.0 |
+| partitions_q | חלוקות שלמים ו-q-אנלוגים | 0 | 11 | 3 | 5 | 0 | 56.0 |
+| measure_spaces | תורת המידה ומרחבים בדידים | 0 | 0 | 2 | 5 | 0 | 90.0 |
+| contingency_tables | טבלאות שכיחות | 0 | 7 | 3 | 4 | 0 | 60.0 |
 | order_lattice | תורת הסדר והסריגים | 0 | 2 | 1 | 4 | 0 | 76.0 |
-| protocol_spec | פרוטוקול מחקר ומפרט מוקפא | 13 | 10 | 271 | 3 | 2 | 63.0 |
-| epistemology | אפיסטמולוגיה ותורת המדידה | 0 | 0 | 11 | 3 | 0 | 74.0 |
-| data_encoding | קליטת נתונים וקידוד מצב | 0 | 6 | 8 | 3 | 0 | 61.0 |
+| protocol_spec | פרוטוקול מחקר ומפרט מוקפא | 14 | 11 | 271 | 3 | 2 | 62.0 |
+| data_encoding | קליטת נתונים וקידוד מצב | 0 | 5 | 9 | 3 | 0 | 63.0 |
 | prediction_eval | הערכת חיזוי מחוץ למדגם | 0 | 1 | 3 | 3 | 0 | 76.0 |
-| recurrence_ordinal | ניתוח חזרות ודפוסים סודרים | 0 | 5 | 2 | 3 | 0 | 60.0 |
+| time_clocks | איבר הזמן, שעונים ולוח שנה | 1 | 1 | 1 | 3 | 0 | 67.0 |
 | number_theory | תורת המספרים וחשבון מודולרי | 0 | 1 | 1 | 3 | 0 | 80.0 |
-| time_clocks | איבר הזמן, שעונים ולוח שנה | 1 | 1 | 0 | 2 | 0 | 58.0 |
+| epistemology | אפיסטמולוגיה ותורת המדידה | 1 | 1 | 3 | 2 | 0 | 62.0 |
+| recurrence_ordinal | ניתוח חזרות ודפוסים סודרים | 0 | 5 | 2 | 2 | 0 | 56.0 |
 | power_prereg | רישום מוקדם ועוצמה סטטיסטית | 0 | 0 | 0 | 2 | 0 | 100.0 |
-| series_descriptive | ניתוח סדרות תיאורי | 0 | 3 | 5 | 1 | 0 | 59.0 |
+| series_descriptive | ניתוח סדרות תיאורי | 0 | 4 | 5 | 1 | 0 | 57.0 |
 | automata_sysid | תורת האוטומטים וזיהוי מערכות | 0 | 3 | 4 | 1 | 0 | 58.0 |
 | graph_theory | תורת הגרפים וטופולוגיה דיסקרטית | 0 | 3 | 2 | 1 | 0 | 56.0 |
-| information_theory | תורת האינפורמציה | 0 | 2 | 2 | 1 | 0 | 60.0 |
-| compression_mdl | דחיסה ואורך תיאור | 0 | 3 | 0 | 1 | 0 | 50.0 |
-| regimes_segments | משטרים, מקטעים ונקודות שבר | 0 | 2 | 0 | 1 | 0 | 56.0 |
-| dynamical_systems | מערכות דינמיות בדידות | 2 | 6 | 0 | 0 | 0 | 25.0 |
-| sensitivity_jackknife | ניתוח רגישות וג'קנייף | 2 | 4 | 0 | 0 | 0 | 22.0 |
+| regimes_segments | משטרים, מקטעים ונקודות שבר | 0 | 3 | 2 | 1 | 0 | 56.0 |
+| compression_mdl | דחיסה ואורך תיאור | 0 | 4 | 0 | 1 | 0 | 47.0 |
+| information_theory | תורת האינפורמציה | 0 | 2 | 2 | 0 | 0 | 50.0 |
+| dynamical_systems | מערכות דינמיות בדידות | 3 | 8 | 0 | 0 | 0 | 24.0 |
 | linear_algebra | אלגברה ליניארית ומופשטת | 0 | 4 | 0 | 0 | 0 | 33.0 |
-| simplex_geometry | גאומטריה דיסקרטית של סריג הסימפלקס | 0 | 3 | 0 | 0 | 0 | 33.0 |
+| sensitivity_jackknife | ניתוח רגישות וג'קנייף | 0 | 2 | 0 | 0 | 0 | 33.0 |
+| simplex_geometry | גאומטריה דיסקרטית של סריג הסימפלקס | 0 | 2 | 0 | 0 | 0 | 33.0 |
 | group_symmetry | תורת החבורות וסימטריות | 2 | 0 | 0 | 0 | 0 | 0.0 |
 | path_homology_tda | הומולוגיית מסלולים וניתוח טופולוגי | 1 | 0 | 0 | 0 | 0 | 0.0 |
 
 
 - **תחומים שאין להם אף קובץ בענף:** קמירות ומבנה אפיני
-- **תחומים תקועים ברמה 1–2 בלבד:** מערכות דינמיות בדידות, ניתוח רגישות וג'קנייף, אלגברה ליניארית ומופשטת, גאומטריה דיסקרטית של סריג הסימפלקס, תורת החבורות וסימטריות, הומולוגיית מסלולים וניתוח טופולוגי
+- **תחומים תקועים ברמה 1–2 בלבד:** מערכות דינמיות בדידות, אלגברה ליניארית ומופשטת, ניתוח רגישות וג'קנייף, גאומטריה דיסקרטית של סריג הסימפלקס, תורת החבורות וסימטריות, הומולוגיית מסלולים וניתוח טופולוגי
 
 ## 5. תלויות (tree-sitter imports + הפניות לקבצים)
 
@@ -107,21 +107,20 @@
 
 | cluster | files | top_domain | share_not_in_main | top_terms |
 |---|---|---|---|---|
-| 22 | 14 | audit_meta | 1.0 | חקירה ענף בדיקות הזמן הפסיקה הענף נדחפו claude בגלל שורה |
-| 8 | 8 | contingency_tables | 0.0 | span class append tbl המבנה div ltr dir head join |
-| 5 | 8 | partitions_q | 0.0 | sum int pass mean idx tot fail n11 keys over |
-| 24 | 8 | contingency_tables | 0.0 | thm-d דיסקרטית סופית מחייבת מסגרת קומבינטורית framework מערכת ודטרמיניסטית המסלול |
-| 14 | 8 | coding_ranking | 0.111 | rank n_a abc unranking ranking משטר rem six vec generator |
-| 11 | 7 | dynamical_systems | 0.0 | המעבר delta z_t הצעד התצפיות המערכת מקדם text במערכת הצעדים |
-| 9 | 7 | literature | 0.143 | מנה full_4558 קלט מודבק טקסט במנה expected_logs uploads הקבצים הכי |
-| 23 | 7 | information_theory | 0.125 | הזמן מספר כלל time מידע הייחוס זמן rules נבדק נקודת |
-| 4 | 5 | data_encoding | 0.0 | max min segment sub obs segs over_x over_k cols6 int |
-| 19 | 4 | audit_meta | 0.333 | key sep path mark else s11_failing_rows show core isinstance quote |
-| 18 | 4 | epistemology | 0.333 | path errs ln2 report tok sub marked list kind findall |
-| 21 | 4 | audit_meta | 0.2 | ביקורת התיקון דחיסה אמת נמצאה מודול נוסחה inv2 רצף בחקירה |
-| 20 | 3 | audit_meta | 0.625 | הסוכן צודק העבודה מזהה חלק כללית טענה גוש ואל עיוורון |
-| 16 | 3 | verification_repro | 0.842 | python3 tests echo data exit run_all sha256 xlsx jspreadsheet sha256sum |
-| 13 | 2 | epistemology | 0.714 | אמפירי מלאה ספירה הוכחה core טענה התאריך הגדרה מחרוזות s11 |
+| 3 | 21 | partitions_q | 0.0 | sum int max mean min dtype int64 len std pass |
+| 21 | 13 | sensitivity_jackknife | 0.97 | קבצים main תחומים קוד ענף ב-main חקירה claude analysis_scripts קבצי |
+| 18 | 9 | protocol_spec | 0.0 | הזמן מספר כלל שלב s11_stage01 מידע הייחוס ימים יום נבדק |
+| 6 | 8 | contingency_tables | 0.0 | span class append tbl div המבנה dir ltr head join |
+| 7 | 8 | coding_ranking | 0.111 | rank n_a abc unranking ranking משטר rem six vec generator |
+| 8 | 7 | dynamical_systems | 0.0 | delta המעבר הצעד z_t התצפיות המערכת מקדם text הצעדים במערכת |
+| 22 | 7 | dynamical_systems | 0.222 | thm-d מערכת סופית קומבינטורית דיסקרטית מחייבת framework מסגרת מסדר ודטרמיניסטית |
+| 9 | 6 | literature | 0.167 | מנה full_4558 קלט מודבק במנה טקסט expected_logs הקבצים הכי math_axioms |
+| 15 | 5 | audit_meta | 0.286 | key path mark sep else show isinstance s11_failing_rows core argv |
+| 0 | 4 | time_clocks | 0.333 | time tried item recs stage log2 enumerative get counts rng |
+| 12 | 4 | protocol_spec | 0.333 | path errs ln2 report marked tok sub list kind findall |
+| 14 | 3 | verification_repro | 0.85 | python3 tests echo data exit run_all sha256 zip xlsx sha256sum |
+| 17 | 3 | audit_meta | 0.625 | הסוכן צודק העבודה מזהה חלק כללית טענה גוש לכל run_all |
+| 10 | 2 | epistemology | 0.714 | אמפירי ספירה מלאה הוכחה core טענה התאריך הגדרה מחרוזות s11 |
 
 
 ## 7. תוכן ייחודי לענף (לא קיים ב-main)
@@ -136,13 +135,13 @@
 | branch_mapping_report/evidence_reruns/inv7_tests.txt | output-log | null_models | 3 | False | 57 | False |
 | branch_mapping_report/evidence_reruns/branch2_full4558_check_output.txt | output-log | data_encoding | 3 | False | 5 | False |
 | branch_mapping_report/evidence_reruns/branch2_t13_identity_output.txt | output-log | audit_meta | 3 | False | 5 | False |
-| branch_mapping_report/evidence_reruns/branch2_build_coverage.py | code-test | audit_meta | 3 | False | 43 | False |
-| branch_mapping_report/evidence_reruns/branch2_segment_bounds.py | code-core | audit_meta | 3 | False | 33 | False |
+| branch_mapping_report/evidence_reruns/branch2_build_coverage.py | code-test | verification_repro | 3 | False | 43 | False |
+| branch_mapping_report/evidence_reruns/branch2_segment_bounds.py | code-core | regimes_segments | 3 | False | 33 | False |
 | branch_mapping_report/evidence_reruns/branch2_recheck_output.txt | output-log | data_encoding | 3 | False | 29 | False |
-| branch_mapping_report/evidence_reruns/branch2_segment_bounds_output.txt | output-log | audit_meta | 3 | False | 23 | False |
+| branch_mapping_report/evidence_reruns/branch2_segment_bounds_output.txt | output-log | regimes_segments | 3 | False | 23 | False |
 | branch_mapping_report/02_brave-brown_CHECK_LEDGER.csv | output-data | verification_repro | 3 | False | 2288 | False |
 | branch_mapping_report/evidence_reruns/branch2_full4558_check.py | code-test | data_encoding | 3 | False | 16 | False |
-| branch_mapping_report/evidence_reruns/np_make_all.txt | output-data | audit_meta | 3 | False | 14 | False |
+| branch_mapping_report/evidence_reruns/np_make_all.txt | output-data | literature | 3 | False | 14 | False |
 | branch_mapping_report/evidence_reruns/np_inv2.txt | output-data | audit_meta | 3 | False | 12 | False |
 | branch_mapping_report/evidence_reruns/branch2_recheck.py | code-test | data_encoding | 3 | False | 101 | False |
 | branch_mapping_report/00_INDEX.md | theory-spec | audit_meta | 2 | False | 84 | False |
@@ -153,7 +152,7 @@
 | branch_mapping_report/02_brave-brown_FULL_178_FILES.md | theory-spec | contingency_tables | 2 | False | 293 | False |
 | branch_mapping_report/02_brave-brown_ALL_CHECKS.md | theory-spec | audit_meta | 2 | False | 2577 | False |
 | branch_mapping_report/02_brave-brown-zobtpd_CHECK_BY_CHECK.md | theory-spec | audit_meta | 2 | False | 248 | False |
-| branch_mapping_report/02_brave-brown_COVERAGE_178.md | theory-spec | audit_meta | 2 | False | 207 | False |
+| branch_mapping_report/02_brave-brown_COVERAGE_178.md | theory-spec | contingency_tables | 2 | False | 207 | False |
 | branch_mapping_report/evidence_reruns/branch2_poset_extrema.py | code-core | data_encoding | 2 | False | 19 | False |
 | branch_mapping_report/03_nice-pasteur-w3a30u.md | theory-spec | audit_meta | 2 | False | 116 | False |
 | branch_mapping_report/05_R1-blind.md | theory-spec | audit_meta | 2 | False | 113 | False |
@@ -162,9 +161,9 @@
 | branch_mapping_report/01_hopeful-darwin-6rj5pd.md | theory-spec | audit_meta | 1 | False | 56 | False |
 | branch_mapping_report/02_brave-brown-zobtpd_WHAT_SHOULD_HAVE_BEEN_DONE.md | theory-spec | audit_meta | 1 | False | 209 | False |
 | branch_mapping_report/evidence_reruns/branch2_modsync_output.txt | output-log | audit_meta | 1 | False | 2 | False |
-| branch_mapping_report/04_focused-ramanujan-rznyro.md | theory-spec | audit_meta | 1 | False | 162 | False |
+| branch_mapping_report/04_focused-ramanujan-rznyro.md | theory-spec | null_models | 1 | False | 162 | False |
 | s11_work_spec/SPEC_DRAFT_S11.md | note-draft | protocol_spec | 1 | False | 160 | False |
-| branch_mapping_report/evidence_reruns/manifests.txt | output-log | audit_meta | 1 | False | 1 | False |
+| branch_mapping_report/evidence_reruns/manifests.txt | output-log | verification_repro | 1 | False | 1 | False |
 | "branch_mapping_zips/\327\242\327\240\327\243_1_hopeful-darwin-6rj5pd.zip" | archive | compression_mdl |  | False | 0 | False |
 | "branch_mapping_zips/\327\242\327\240\327\243_2_brave-brown-zobtpd.zip" | archive | compression_mdl |  | False | 0 | False |
 | "branch_mapping_zips/\327\242\327\240\327\243_3_nice-pasteur-w3a30u.zip" | archive | compression_mdl |  | False | 0 | False |
