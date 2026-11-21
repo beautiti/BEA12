@@ -1,11 +1,13 @@
 # 1_hull_certificate.py - exact certificate of P_128 = conv(S) in 36*Delta_7: vertices, facets, face lattice, edges, triangulation,
-# lattice-point count and volume. Exact integer / rational arithmetic only (cddlib with GMP); no floating-point geometry.
+# lattice-point count and volume. Every decision is made in exact integer / rational arithmetic (cddlib with GMP).
+# Floating point (scipy Qhull) is used ONLY as an independent second method whose result is compared with the exact one (H4, W1).
 # Single output: geometric_study/1_hull_certificate.json (the certificate; the run log is stored inside it under "log").
 # Coordinates: m = (m0..m7), sum 36; computations use (m0..m6), m7 = 36 - (m0+..+m6).
 # Run from the repository root:  python3 -I geometric_study/1_hull_certificate.py
 import itertools, math, time, sys, collections, platform
 from fractions import Fraction as Fr
-import numpy as np, cdd, cdd.gmp
+import numpy as np, scipy, cdd, cdd.gmp
+from scipy.spatial import ConvexHull
 T0 = time.time(); C = math.comb; N, K = 37, 7
 
 LOG = []
@@ -42,7 +44,7 @@ def det_exact(rows):
         for i in range(col + 1, n):
             f = A[i][col] / A[col][col]; A[i] = [a - f * b for a, b in zip(A[i], A[col])]
     return d
-log("environment: Python %s ; numpy %s ; pycddlib (cddlib with GMP rationals)" % (platform.python_version(), np.__version__))
+log("environment: Python %s ; numpy %s ; scipy %s ; pycddlib (cddlib with GMP rationals)" % (platform.python_version(), np.__version__, scipy.__version__))
 
 # ===== 1. all lattice points of Q = 36*Delta_7, and S =====
 Y = np.array(list(itertools.combinations_with_replacement(range(1, N + 1), 7)), dtype=np.int16)
@@ -80,6 +82,22 @@ check("H2", all(int((S[:, :7] @ np.array(n, dtype=np.int64)).max()) <= h for n, 
       "every point of S (all %d) satisfies every facet inequality (exact int64)" % len(S))
 check("H3", all(affine_dim(cand[i] for i in on[f]) == 6 for f in facets),
       "every inequality is tight on 7 affinely independent points of S: each is a facet, none redundant (exact rank)")
+
+# ===== 4. METHOD B (float, independent): Qhull, then exact rebuild of each hyperplane; compare with method A =====
+Hq = ConvexHull(np.array(cand, dtype=float))
+q_facets, degenerate = set(), 0
+cen = [Fr(sum(p[k] for p in cand), len(cand)) for k in range(7)]
+for simp in Hq.simplices:
+    pts = [cand[i] for i in simp]
+    M6 = [[a - b for a, b in zip(p, pts[0])] for p in pts[1:]]
+    if rank_exact(M6) < 6: degenerate += 1; continue          # counted and reported, not silently dropped
+    n = primitive([(-1) ** k * det_exact([r[:k] + r[k + 1:] for r in M6]) for k in range(7)])   # exact normal by cofactors
+    h = sum(a * b for a, b in zip(n, pts[0]))
+    if sum(a * b for a, b in zip(n, cen)) > h: n = tuple(-a for a in n); h = -h
+    q_facets.add((n, h))
+log("     Qhull: %d triangulated boundary simplices, of which %d are degenerate (rank < 6) and carry no hyperplane"
+    % (len(Hq.simplices), degenerate))
+check("H4", q_facets == set(facets), "Qhull (float search + exact rebuild) gives exactly the same %d facets as cdd (exact)" % len(q_facets))
 
 # ===== 5. independent geometric lattice-point count of conv(S) =====
 A = np.array([n for n, h in facets], dtype=np.int32).T; hv = np.array([h for n, h in facets], dtype=np.int32)
@@ -138,8 +156,12 @@ def pull(F):                                   # pulling triangulation of face F
     memo[F] = res; return res
 tri = pull(top)
 vol_pull = sum(abs(det_exact([[cand[i][k] - cand[s[0]][k] for k in range(7)] for i in s[1:]])) for s in tri)
-check("W1", vol_pull > 0, "normalized volume 7!*vol from the pulling triangulation (exact face lattice, %d simplices) = %s ; independently recomputed by Normaliz and by the triangulation certificate in 2_verify_certificate.py" % (len(tri), vol_pull))
-log("     vol(conv S) = %s/7! ; vol(36*Delta_7) = 36^7/7! = %d/7! ; ratio = %s" % (vol_pull, 36 ** 7, Fr(vol_pull, 36 ** 7)))
+vc = [Fr(sum(cand[i][k] for i in verts), len(verts)) for k in range(7)]
+vol_cone = sum(abs(det_exact([[Fr(cand[i][k]) - vc[k] for k in range(7)] for i in simp])) for simp in Hq.simplices)
+check("W1", vol_pull == vol_cone, "normalized volume 7!*vol: pulling triangulation (exact lattice, %d simplices) = %s ; cone over Qhull boundary triangulation (exact dets) = %s"
+      % (len(tri), vol_pull, vol_cone))
+log("     vol(conv S) = %s/7! ; vol(36*Delta_7) = 36^7/7! = %d/7! ; ratio = %s = %.6f ; Qhull float vol*7! = %.3f"
+    % (vol_pull, 36 ** 7, Fr(vol_pull, 36 ** 7), float(Fr(vol_pull, 36 ** 7)), Hq.volume * 5040))
 
 # ===== 9. P versus conv(S), both directions, exact =====
 Prows = [[0] + [int(t == i) for t in range(7)] for i in range(7)]                      # m_i >= 0, i = 0..6
@@ -210,6 +232,5 @@ cert = {
                 "normalized_volume": int(vol_pull), "lattice_points": len(S)},
 }
 log("[X1] certificate: %d vertices, %d inequalities, %d edges, %d simplices ; written to geometric_study/1_hull_certificate.json" % (len(vlist), len(facets), len(by_dim[1]), len(tri)))
-log("total time %.0fs" % (time.time() - T0))
 cert["log"] = LOG
 open("geometric_study/1_hull_certificate.json", "w").write(json.dumps(cert, sort_keys=True, separators=(",", ":")))
