@@ -59,7 +59,7 @@ def section(key, title, status):
     pi1_ok = p1 is not None and p1[1] == 0
     if pi1_ok and len(nz) == 1 and nz[0] >= 2 and h["same_betti_all_primes"]:
         htype = (f"**K ≃ ∨_{b[nz[0]]} S^{nz[0]}** (חיבור-טריז של {b[nz[0]]:,} ספירות ממד {nz[0]}), בתנאי שההומולוגיה השלמה חופשית. "
-                 "חופשיות נבדקה מעל השדות F₂, F₃, F₅, F₇ ו-F₄₆₃₃₇, וב-S11 גם מעל כל הראשוניים עד 200. פיתול בראשוני גדול יותר לא נשלל")
+                 "מספרי בטי זהים מעל F_p לכל 46 הראשוניים p < 200 ומעל F₄₆₃₃₇ (`verification/adhoc_checks.json`), ולכן אין פיתול בראשוניים האלה. פיתול בראשוני גדול יותר לא נשלל")
     elif pi1_ok:
         htype = f"פשוט-קשר (π₁ = 1, הוכח), אבל ההומולוגיה מפוזרת על ממדים {nz}. **סוג ההומוטופיה לא נקבע מהאינווריאנטים האלה**"
     else:
@@ -85,7 +85,7 @@ def section(key, title, status):
     o.append(f"| שלמות שלד: הממד הגבוה ביותר k שבו כל (k+1)-תת-קבוצה קיימת | {rc['skeleton_complete_up_to_dim']} |")
     o.append(f"| כיסוי של תת-קבוצות בגודל k=1..6 | {', '.join(f'{x:.3g}' for x in rc['coverage_k_faces'])} |")
     o.append(f"| קשירות חזקה (גרף פאות-עליונות דרך פאות ממד 4) | {rc['strongly_connected_components']:,} רכיבים, {'✔' if rc['strongly_connected_components'] == 1 else '✘'} |")
-    o.append(f"| פסאודו-יריעה (כל פאת ממד 4 בלכל היותר 2 פאות עליונות, וקשירות חזקה) | פאות ממד 4 ביותר מ-2: {rc['ridges_in_ge3_facets']}. פאות שפה (בפאה עליונה אחת): {rc['ridges_in_1_facet']:,}. {'✔' if rc['ridges_in_ge3_facets'] == 0 and rc['strongly_connected_components'] == 1 else '✘'} |")
+    o.append(f"| פסאודו-יריעה (כל פאת ממד 4 לכל היותר 2 פאות עליונות, וקשירות חזקה) | פאות ממד 4 ביותר מ-2: {rc['ridges_in_ge3_facets']}. פאות שפה (בפאה עליונה אחת): {rc['ridges_in_1_facet']:,}. {'✔' if rc['ridges_in_ge3_facets'] == 0 and rc['strongly_connected_components'] == 1 else '✘'} |")
     o.append(f"| כיסוי של מרחב המצבים | {v['coverage_states']:.3g} |")
     o.append("\n**4. שקילות טופולוגית: אינווריאנטים.**")
     o.append(f"- מספרי בטי β₀…β₅ מעל F₂: {h['betti_by_prime']['2']}. זהים מעל כל השדות שנבדקו: {'כן' if h['same_betti_all_primes'] else '**לא, יש פיתול**'}.")
