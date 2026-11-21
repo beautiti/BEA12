@@ -401,9 +401,7 @@ def VC_block(c, rng): idx = [n for n in range(*rng) if TC[n] == c]; return Vv[id
 for label, items, classes, blocks, blockfun, ncls in (
         ("carrier face", CAR, phi.tolist(), BS, SC_block, SC),
         ("cell j", J.tolist(), phi.tolist(), BS, SC_block, SC),
-        ("fibre size f", F.tolist(), phi.tolist(), BS, SC_block, SC),
-        ("cell transition", list(zip(J[:-1].tolist(), J[1:].tolist())), TC, BT, VC_block, VC),
-        ("face transition", list(zip(CAR[:-1], CAR[1:])), TC, BT, VC_block, VC)):
+        ("fibre size f", F.tolist(), phi.tolist(), BS, SC_block, SC)):
     occ = exclusive_items(items, classes, range(len(items)))
     cand = [(it, list(cnt)[0], cnt[list(cnt)[0]]) for it, cnt in occ.items() if len(cnt) == 1 and list(cnt.values())[0] >= 8]
     log("[4.9] exclusive %-16s items occupied by one class only and holding >= 8 points of it: %d" % (label, len(cand)))
