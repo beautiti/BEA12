@@ -12,3 +12,9 @@ python3 $S/03_depgraph.py               # import / reference dependency graph
 python3 $S/04_embed_classify_cluster.py # BGE-M3 embeddings, zero-shot domains, HDBSCAN clusters
 python3 $S/06_validate_classifier.py    # accuracy against the hand-labelled gold sample
 python3 $S/05_maturity_reports.py       # maturity levels, heatmaps, treemaps, orphan + per-branch reports
+python3 research_mapping/s11_identity/rerun_s11_and_charts.py          # recommendations 1-3
+python3 research_mapping/topology/topology_per_population.py           # recommendation 5 (about 3 minutes)
+python3 research_mapping/topology/render_report.py
+python3 research_mapping/verification/reproduce_adhoc_checks.py
+python3 research_mapping/verification/verify_merge_claims_S11.py       # exhaustive over 16,273,488 states (about 2 minutes)
+python3 research_mapping/recommendation6/arxiv_verify.py               # needs network access to export.arxiv.org
