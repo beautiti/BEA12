@@ -2,9 +2,8 @@
 #   (1) rank test: if m were an affine function of (s, C), adding the 8 columns of m to [s, C, 1] would not raise the rank.
 #   (2) pieces: which gap of QWERTY C falls into (j) - the formula for m changes with j.
 #   (3) a concrete pair: same s, C changed by 1 across a QWERTY value -> how m moves.
-import warnings, collections
+import collections
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import openpyxl
 rows = list(openpyxl.load_workbook("R1/data/jspreadsheet.xlsx", read_only=True).active.iter_rows(values_only=True))[1:]
 SYS = [([int(r[k]) for k in range(2, 8)], int(r[8])) for r in rows if max(int(r[k]) for k in range(2, 8)) <= 37 and int(r[8]) <= 7]

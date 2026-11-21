@@ -1,9 +1,8 @@
 # V2: recomputes every "observed in the system" fact of the pasted five-question answer, from the repository data
 # and code, and prints TRUE/FALSE per fact. Inputs: R1/data/jspreadsheet.xlsx (raw), R1/data/stage2_colex_formal.csv
 # (segments, flags), examiner_recomputation/scripts/xcommon.py (A_GAP, B_GAP, B_SLACK, S11 rule).
-import csv, datetime, warnings, collections, math, re, itertools
+import csv, datetime, collections, math, re, itertools
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import numpy as np, openpyxl
 out = []
 def V(code, claim, ok, ev): out.append((code, ok)); print("%-6s %-5s | %s\n              evidence: %s" % (code, "TRUE" if ok else "FALSE", claim, ev))

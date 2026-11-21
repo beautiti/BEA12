@@ -1,8 +1,7 @@
 # V4: checks the premise of the pasted critique ("s has three components, sum 31, so at most 528 / 435 distinct vectors")
 # against the data. SYS = all QWERTY <= 37 and C <= 7 (owner's system). Exact integer arithmetic.
-import warnings, datetime, math, collections
+import datetime, math, collections
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import numpy as np, openpyxl
 from scipy.spatial import ConvexHull
 def as_date(v): return v.date() if isinstance(v, datetime.datetime) else datetime.datetime.strptime(str(v).strip(), "%d/%m/%Y").date()

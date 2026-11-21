@@ -1,7 +1,6 @@
 # V5: shows, on real records of SYS, how the element X = (s, C, phi, h) is built from the file columns:
 # 10 integer coordinates = 7 (s) + 1 (C) + 1 (phi) + 1 (h). Prints the first 3 SYS records (by date) and the latest one.
-import warnings, datetime
-warnings.filterwarnings("ignore")
+import datetime
 import openpyxl
 def as_date(v): return v.date() if isinstance(v, datetime.datetime) else datetime.datetime.strptime(str(v).strip(), "%d/%m/%Y").date()
 rows = sorted((as_date(r[1]), int(r[0]), tuple(int(r[k]) for k in range(2, 8)), int(r[8]))

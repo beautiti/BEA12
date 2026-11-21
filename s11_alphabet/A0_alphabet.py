@@ -1,8 +1,7 @@
 # A0: the base alphabet (state space as a bare finite Set) of regime S11.
 # Layer 0 only: elements are labels. No order, no addition, no distance,
 # no cyclic structure is used anywhere below (only equality and counting).
-import sys, warnings, datetime, itertools, math, collections, hashlib
-warnings.filterwarnings("ignore")
+import sys, datetime, itertools, math, collections, hashlib
 import openpyxl
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else "R1/data/jspreadsheet.xlsx"

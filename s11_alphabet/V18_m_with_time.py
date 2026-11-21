@@ -1,9 +1,8 @@
 # V18: the merged point m (36*Delta_7) TOGETHER WITH the time coordinates, on SYS (2,505 records).
 #   d = days since Tuesday 2011-03-01 (day clock), phi = d mod 7 (Tue = 0), h = days since the previous record in the file.
 #   Affine rank and lattice index of (m, phi, h), (m, j, phi, h), (m, d); occupancy of the time base.
-import warnings, datetime, itertools, math, collections
+import datetime, itertools, math, collections
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import openpyxl, sympy
 from sympy.matrices.normalforms import smith_normal_form
 def as_date(v): return v.date() if isinstance(v, datetime.datetime) else datetime.datetime.strptime(str(v).strip(), "%d/%m/%Y").date()

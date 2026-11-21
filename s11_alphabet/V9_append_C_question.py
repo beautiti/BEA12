@@ -1,9 +1,8 @@
 # V9: "merging" = appending C as the 8th coordinate: v = (s1..s7, C). On SYS (2,505 records: QWERTY <= 37, Abc <= 7):
 #   is v a point of Delta_7(36) (8 non-negative coordinates with sum 36)?  Option A: C constant = 5.
 #   Option B: conservation law C = 36 - sum(s).  Plus: the exact relation between s and C, and which maps are one-to-one.
-import warnings, collections
+import collections
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import openpyxl
 rows = list(openpyxl.load_workbook("R1/data/jspreadsheet.xlsx", read_only=True).active.iter_rows(values_only=True))[1:]
 SYS = [([int(r[k]) for k in range(2, 8)], int(r[8])) for r in rows if max(int(r[k]) for k in range(2, 8)) <= 37 and int(r[8]) <= 7]

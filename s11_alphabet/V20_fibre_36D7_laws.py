@@ -1,8 +1,7 @@
 # V20: transition-law tests on the FIBRE 36*Delta_7 ONLY: fibre point (m, j), m in 36*Delta_7, j = position of C in y.
 #   No base coordinate (phi, h, d) enters any vector. Population SYS (D1). Real transitions only (D3): consecutive in time, both in SYS.
 #   Polynomial relations of degree <= 1 and <= 2 between (m0..m6, j) and (m0+..m6+, j+). Full rank mod a prime implies full rank over Q.
-import warnings, datetime, itertools
-warnings.filterwarnings("ignore")
+import datetime, itertools
 import openpyxl
 def as_date(v): return v.date() if isinstance(v, datetime.datetime) else datetime.datetime.strptime(str(v).strip(), "%d/%m/%Y").date()
 raw = sorted((as_date(r[1]), [int(r[k]) for k in range(2, 8)], int(r[8])) for r in list(openpyxl.load_workbook("R1/data/jspreadsheet.xlsx", read_only=True).active.iter_rows(values_only=True))[1:])

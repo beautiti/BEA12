@@ -2,8 +2,7 @@
 # created when S is dropped, the redundancy between gap and phase, and the
 # degree structure of the joint transition graph with S included.
 # Counting and equality only; no probability model.
-import sys, warnings, datetime, collections, itertools
-warnings.filterwarnings("ignore")
+import sys, datetime, collections, itertools
 import openpyxl
 SRC = sys.argv[1] if len(sys.argv) > 1 else "R1/data/jspreadsheet.xlsx"
 def as_date(v):

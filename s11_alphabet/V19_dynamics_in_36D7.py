@@ -2,9 +2,8 @@
 #   Element point: m in 36*Delta_7 (8 parts, sum 36) and j = position of C in y = sorted(QWERTY + [C]).
 #   Transition p -> F(p): consecutive records in the date-sorted full file (4,558), BOTH in SYS (D1).
 #   A transition that skips an excluded record is NOT used (D3). No probability model, no shuffling, exact arithmetic.
-import warnings, datetime, math, collections
+import datetime, math, collections
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import numpy as np, openpyxl, sympy
 from scipy.spatial import ConvexHull
 from sympy.matrices.normalforms import smith_normal_form

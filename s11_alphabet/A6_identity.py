@@ -3,9 +3,8 @@
 # No sorting of the file's columns (the given order Q<W<E<R<T<y is used as is; checked), no "space of all
 # combinations", no label symmetry, no probability. Nothing below depends on the order of the rows except the
 # definition p+ = the point with the next value of the clock coordinate d.
-import sys, warnings, datetime, itertools, collections, math
+import sys, datetime, itertools, collections, math
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import numpy as np, openpyxl
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import maximum_bipartite_matching

@@ -1,8 +1,7 @@
 # A5: which "mod" makes the declared wrap-around true on Delta?
 # D1 = owner's L31 = 31*A6 acting on s (gaps).  D2 = Z/37 acting on the elements x of S (AGL(1,37): x -> a x + b).
 # Criterion (from the owner's own text): a step that crosses the boundary must wrap back INTO Delta (closure).
-import sys, warnings, datetime, itertools, math
-warnings.filterwarnings("ignore")
+import sys, datetime, itertools, math
 import openpyxl
 def s_of(x): return (x[0] - 1,) + tuple(x[i + 1] - x[i] - 1 for i in range(5)) + (37 - x[5],)
 

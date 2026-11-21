@@ -1,9 +1,8 @@
 # A9: identity of the observed system in space: points AND transitions.
 # System = the 2,505 elements X = (s, C, phi, h) with s in 31*Delta_6, C in 1..7 (owner's decisions).
 # Transition = consecutive elements of the system on the day clock d (no file row index).
-import sys, warnings, datetime, itertools, math
+import sys, datetime, itertools, math
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import numpy as np, openpyxl
 from scipy.spatial import ConvexHull
 def as_date(v):

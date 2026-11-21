@@ -1,8 +1,7 @@
 # A6c: explains the 16 degree-3 relations of A6/A3. k = (phi + h+ - phi+)/7 is the number of week wraps of a step.
 # If k is in {0,1} except on r pairs, then k(k-1) * l (l linear in the 18 variables, vanishing on those r pairs)
 # vanishes on the whole graph: 19 - r independent relations of degree 3.
-import openpyxl, datetime, warnings, collections
-warnings.filterwarnings("ignore")
+import openpyxl, datetime, collections
 def dt(v): return v.date() if isinstance(v, datetime.datetime) else datetime.datetime.strptime(str(v).strip(), "%d/%m/%Y").date()
 R = sorted(dt(r[1]) for r in list(openpyxl.load_workbook("R1/data/jspreadsheet.xlsx", read_only=True).active.iter_rows(values_only=True))[1:])
 i0 = R.index(datetime.date(2011, 3, 5)); D0 = R[i0 - 1]

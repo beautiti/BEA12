@@ -1,9 +1,8 @@
 # V14: the observed cloud in the merged simplex 36*Delta_7: m = A y + b, y = sorted(QWERTY + [C]), SYS = 2,505 records.
 # Same measures as V6 did for s in 31*Delta_6: sanity, affine rank, lattice index (Smith normal form, own + sympy),
 # vertices present, zero patterns, convex hull volume ratio, share of lattice points.
-import warnings, math, itertools
+import math, itertools
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import openpyxl, sympy, numpy as np
 from sympy.matrices.normalforms import smith_normal_form
 from scipy.spatial import ConvexHull

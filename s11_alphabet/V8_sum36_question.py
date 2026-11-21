@@ -1,9 +1,8 @@
 # V8: answers, by computation on the system SYS (2,505 records: all QWERTY <= 37, Abc <= 7), the question:
 #   is sum(s) = 31, does merging C give a point of Delta_7(36), and is 36 due to "C constant = 5" or to an exact
 #   conservation law between s and C ?
-import warnings, collections
+import collections
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import openpyxl
 rows = list(openpyxl.load_workbook("R1/data/jspreadsheet.xlsx", read_only=True).active.iter_rows(values_only=True))[1:]
 SYS = [([int(r[k]) for k in range(2, 8)], int(r[8])) for r in rows if max(int(r[k]) for k in range(2, 8)) <= 37 and int(r[8]) <= 7]

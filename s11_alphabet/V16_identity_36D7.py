@@ -4,8 +4,7 @@
 #   Characterisation of I in m-coordinates (to be verified):  at most one internal zero among m1..m6 ;
 #     if an internal zero m_k = 0 exists, the doubled value y_k = 1 + m0 + ... + m_{k-1} <= K ;
 #     if none exists, y_1 = 1 + m0 <= K.
-import math, itertools, warnings
-warnings.filterwarnings("ignore")
+import math, itertools
 import numpy as np, openpyxl
 def in_I(m, K):
     z = [k for k in range(1, len(m) - 1) if m[k] == 0]

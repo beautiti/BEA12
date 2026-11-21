@@ -9,9 +9,8 @@
 # Three proofs: ALGEBRAIC (S7 permutations; delta s as a function of C; switching only through B),
 # GEOMETRIC (layers of distance to the boundary; step polytopes per regime), COMBINATORIAL (regime SFT, entropy,
 # zeta function, directed path homology). Counting and exact arithmetic only; no probability model.
-import sys, warnings, datetime, itertools, collections, math
+import sys, datetime, itertools, collections, math
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import numpy as np, openpyxl
 from scipy.spatial import ConvexHull
 SRC = sys.argv[1] if len(sys.argv) > 1 else "R1/data/jspreadsheet.xlsx"

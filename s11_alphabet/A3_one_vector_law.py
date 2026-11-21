@@ -1,8 +1,7 @@
 # A3: one vector X_t = (s_t, C_t, h_t) on one clock; h is the clock (point (4,3) or (3,4) of 7*Delta_1),
 # sigma(h) = 7 - h. Tests, exactly over F_7, the declared law C' = w.s + alpha*C + beta (mod 7),
 # globally and per clock branch, and the clock law h_{t+1} = sigma(h_t). Counting / exact linear algebra only.
-import sys, warnings, datetime, collections
-warnings.filterwarnings("ignore")
+import sys, datetime, collections
 import openpyxl
 SRC = sys.argv[1] if len(sys.argv) > 1 else "R1/data/jspreadsheet.xlsx"
 def as_date(v):

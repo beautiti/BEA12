@@ -1,9 +1,8 @@
 # V3: facts that involve the whole element X = (s, C, phi, h), not s alone.
 # SYS = all QWERTY <= 37 and C <= 7 (owner's system, 2,505). Native transition = consecutive records in the file, both in SYS.
 # ALL (4,558) only where a fact refers to the whole file. Exact arithmetic; no probability model.
-import warnings, datetime, itertools, collections, math
+import datetime, itertools, collections, math
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import numpy as np, openpyxl
 from scipy.spatial import ConvexHull
 def as_date(v): return v.date() if isinstance(v, datetime.datetime) else datetime.datetime.strptime(str(v).strip(), "%d/%m/%Y").date()

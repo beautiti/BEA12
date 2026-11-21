@@ -2,8 +2,7 @@
 # Part 1: exact facts of the quotient restricted to Delta = 31*Delta_6.
 # Part 2: one global clock d (days on the helix Z), all 1748 transitions, no branches:
 #         test s' = A s + b(C) (mod L31) exactly over F_31 (31 is prime), and variants with the clock step.
-import sys, warnings, datetime, itertools, math
-warnings.filterwarnings("ignore")
+import sys, datetime, itertools, math
 import openpyxl
 SRC = sys.argv[1] if len(sys.argv) > 1 else "R1/data/jspreadsheet.xlsx"
 Q = 31

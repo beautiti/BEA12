@@ -6,9 +6,8 @@
 #       so s0 = x1 - 1, s_i = x_{i+1} - x_i - 1, s6 = 49 - x6, sum s = 43 (43*Delta_6). (31*Delta_6 = bound 37 holds
 #       only for points with max <= 37; their number is reported.)
 #   C : the Abc value, a label.  phi : weekday, Tue = 0 (Z/7).  h : days since the previous date in the file (clock d).
-import sys, warnings, datetime, itertools, collections, math
+import sys, datetime, itertools, collections, math
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import numpy as np, openpyxl
 from scipy.spatial import ConvexHull
 from scipy.sparse import csr_matrix

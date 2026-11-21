@@ -1,9 +1,8 @@
 # V1: every claim (owner's = H*, mine = M*) as a precise proposition, decided TRUE/FALSE by computation on the data.
 # Populations: ALL = 4,558 records ; SYS = the system fixed by the owner: all QWERTY <= 37 (s in 31*Delta_6) and C <= 7 ;
 # S11 = 2011-03-05 .. 2026-11-07. Native transitions = records consecutive in the file (by date), both endpoints in the population.
-import warnings, datetime, itertools, collections, math
+import datetime, itertools, collections, math
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import numpy as np, openpyxl
 from scipy.spatial import ConvexHull
 def as_date(v):

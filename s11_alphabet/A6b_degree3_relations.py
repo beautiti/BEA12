@@ -1,6 +1,5 @@
 # A6b: locate the 16 degree<=3 relations found in A6/A3: which variables do they involve?
-import sys, itertools, math, datetime, warnings
-warnings.filterwarnings("ignore")
+import sys, itertools, math, datetime
 sys.argv = [sys.argv[0]]
 src = open("s11_alphabet/A6_identity.py").read().split("print(\"\\n################ GEOMETRY")[0]
 exec(src)

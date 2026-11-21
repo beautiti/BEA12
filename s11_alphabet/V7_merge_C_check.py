@@ -1,8 +1,7 @@
 # V7: checks, on the system SYS (2,505 records: all QWERTY <= 37, Abc <= 7), every statement made about s, G and the
 # merge of C: sum s = 31 ; G = s + (0,1,1,1,1,1,0) and sum G = 36 ; merged 8-part vector sum 36 ; how often C equals an
 # element of QWERTY ; whether the merged point ALONE (without the position label) already identifies (QWERTY, C) on the data.
-import warnings, collections
-warnings.filterwarnings("ignore")
+import collections
 import openpyxl
 rows = list(openpyxl.load_workbook("R1/data/jspreadsheet.xlsx", read_only=True).active.iter_rows(values_only=True))[1:]
 SYS = [(int(r[0]), [int(r[k]) for k in range(2, 8)], int(r[8])) for r in rows if max(int(r[k]) for k in range(2, 8)) <= 37 and int(r[8]) <= 7]

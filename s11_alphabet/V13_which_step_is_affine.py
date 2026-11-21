@@ -3,9 +3,7 @@
 #   step 2: (x, C) -> y = sorted(x + [C])   (insertion of C into the list)
 #   step 3: y -> m = A y + b   (A: 8x7 differences, b = (-1, 0, 0, 0, 0, 0, 0, 37))
 # Test for each step: the output is an affine function of the input iff rank[input, 1] == rank[input, 1, output].
-import warnings
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import openpyxl
 rows = list(openpyxl.load_workbook("R1/data/jspreadsheet.xlsx", read_only=True).active.iter_rows(values_only=True))[1:]
 SYS = [([int(r[k]) for k in range(2, 8)], int(r[8])) for r in rows if max(int(r[k]) for k in range(2, 8)) <= 37 and int(r[8]) <= 7]

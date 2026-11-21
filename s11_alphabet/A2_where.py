@@ -1,8 +1,7 @@
 # A2: where the 1,749 joint points x_t = (s_t, C_t, p_t) sit inside D = Delta(31,7) x [7] x Z/7,
 # and what lattice the steps x_{t+1}-x_t live in. Exact integer arithmetic, counting only.
-import sys, warnings, datetime, collections
+import sys, datetime, collections
 from fractions import Fraction as Fr
-warnings.filterwarnings("ignore")
 import openpyxl
 SRC = sys.argv[1] if len(sys.argv) > 1 else "R1/data/jspreadsheet.xlsx"
 def as_date(v):
