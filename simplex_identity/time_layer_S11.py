@@ -19,6 +19,8 @@ import json, datetime, itertools, collections, math, sys, time, warnings, shutil
 import multiprocessing as mp
 from fractions import Fraction as Fr
 import numpy as np, openpyxl
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from stats_core import ids, mi, cmi, between, ks, dcenter, dcor, perm_p_two_sided, bh_by
 warnings.filterwarnings("ignore")
 T0 = time.time()
 def log(*a): print(*a); sys.stdout.flush()
@@ -312,31 +314,7 @@ RQO = {eps: rqa(Dy, eps) for eps in EPS}
 for eps in EPS: log("[2D] RQA eps=%d (L1 on y, quantile): RR %.6f, DET %.6f, ENTR %.6f ; RR is invariant under any reordering (fixed point set), DET and ENTR are order-dependent" % ((eps,) + RQO[eps]))
 
 # =================================== PART II: Sigma_N ===================================
-def ids(a):
-    a = np.asarray(a); return np.unique(a, axis=0, return_inverse=True)[1].ravel() if a.ndim > 1 else np.unique(a, return_inverse=True)[1]
-def mi(a, b):
-    ia, ib = ids(a), ids(b); na, nb = ia.max() + 1, ib.max() + 1
-    c = np.bincount(ia * nb + ib, minlength=na * nb).reshape(na, nb).astype(float); p = c / c.sum()
-    pa = p.sum(1, keepdims=True); pb = p.sum(0, keepdims=True); nz = p > 0
-    return float((p[nz] * np.log2(p[nz] / (pa @ pb)[nz])).sum())
-def cmi(a, b, cnd):
-    ic = ids(cnd); a = np.asarray(a); b = np.asarray(b); tot = 0.0
-    for v in range(ic.max() + 1):
-        s = ic == v; tot += s.mean() * mi(a[s], b[s])
-    return tot
-def between(vals, groups):
-    vals = np.asarray(vals, dtype=float); ig = ids(groups); mu = vals.mean(); tot = 0.0
-    for v in range(ig.max() + 1):
-        s = ig == v; tot += s.sum() * (vals[s].mean() - mu) ** 2
-    return tot
-def ks(a, b):
-    a = np.sort(a); b = np.sort(b); z = np.concatenate([a, b])
-    return float(np.abs(np.searchsorted(a, z, side="right") / len(a) - np.searchsorted(b, z, side="right") / len(b)).max())
-def dcenter(D):
-    return D - D.mean(0, keepdims=True) - D.mean(1, keepdims=True) + D.mean()
-def dcor(Ac, Bc):
-    v = (Ac * Bc).mean(); va = (Ac * Ac).mean(); vb = (Bc * Bc).mean()
-    return float(np.sqrt(max(v, 0) / np.sqrt(va * vb))) if va > 0 and vb > 0 else 0.0
+# statistical functions: unit-tested module simplex_identity/stats_core.py (tests/test_stats_core.py)
 DM = np.abs(M[:, None, :] - M[None, :, :]).sum(2).astype(float)
 TH = phi[:-1] * 100 + H1; DTH = (TH[:, None] != TH[None, :]).astype(float); DTHc = dcenter(DTH)
 REPALL = dict(REP); [REPALL.__setitem__("m%d" % i, M[:, i]) for i in range(8)]
@@ -425,14 +403,57 @@ require(not degen, "degenerate quantities over Sigma_N (forbidden by the specifi
 log("[II] no quantity is constant over Sigma_N (degeneracy check passed for all %d quantities)" % len(names))
 res = {}; e_lo, e_hi = CFG["decision"]["envelope"]
 for k in names:
-    pd = PERM[k]; o = obs[k]; lo, hi = np.quantile(pd, [e_lo, e_hi])
-    pl_ = (1 + (pd <= o + 1e-12).sum()) / (len(pd) + 1); pu_ = (1 + (pd >= o - 1e-12).sum()) / (len(pd) + 1)
-    res[k] = dict(o=o, lo=lo, hi=hi, p=min(1.0, 2 * min(pl_, pu_)), inside=bool(lo - 1e-12 <= o <= hi + 1e-12))
-order = sorted(names, key=lambda k: res[k]["p"]); prev = 1.0
-for r_, k in reversed(list(enumerate(order, 1))): prev = min(prev, res[k]["p"] * len(order) / r_); res[k]["q"] = prev
-log("%-74s %11s %25s %8s %8s %s" % ("quantity", "observed", "Sigma_N central 95%", "p(2s)", "q_BH", "flag"))
+    pd = PERM[k]; o = obs[k]; lo, hi = np.quantile(pd, [e_lo, e_hi]); pp = perm_p_two_sided(o, pd); sd = float(pd.std(ddof=1))
+    res[k] = dict(o=o, lo=lo, hi=hi, p=pp, inside=bool(lo - 1e-12 <= o <= hi + 1e-12), z=(o - float(pd.mean())) / sd, mcse=math.sqrt(pp * (1 - pp) / (len(pd) + 1)))
+qbh, qby = bh_by([res[k]["p"] for k in names])
+for k, a_, b_ in zip(names, qbh, qby): res[k]["q"] = float(a_); res[k]["qBY"] = float(b_)
+log("p: two-sided permutation p-value (Phipson & Smyth 2010 form, (1+b)/(B+1), doubled minimum tail) ; MCSE: Monte Carlo standard error of p ; "
+    "z: standardised effect (observed - mean_perm) / sd_perm ; q_BH: Benjamini-Hochberg ; q_BY: Benjamini-Yekutieli (valid under arbitrary dependence)")
+log("%-70s %11s %25s %7s %7s %7s %7s %7s %s" % ("quantity", "observed", "Sigma_N central 95%", "z", "p(2s)", "MCSE", "q_BH", "q_BY", "flag"))
 for k in names:
-    r = res[k]; log("%-74s %11.5g [%11.5g,%11.5g] %8.4f %8.4f %s" % (k[:74], r["o"], r["lo"], r["hi"], r["p"], r["q"], ("OUTSIDE" if not r["inside"] else "") + ("  q<%.2f" % CFG["decision"]["fdr_q"] if r["q"] < CFG["decision"]["fdr_q"] else "")))
+    r = res[k]; log("%-70s %11.5g [%11.5g,%11.5g] %7.2f %7.4f %7.4f %7.4f %7.4f %s" % (k[:70], r["o"], r["lo"], r["hi"], r["z"], r["p"], r["mcse"], r["q"], r["qBY"], ("OUTSIDE" if not r["inside"] else "") + ("  q_BH<%.2f" % CFG["decision"]["fdr_q"] if r["q"] < CFG["decision"]["fdr_q"] else "")))
+
+# =================================== PART II-b: positive controls (power) ===================================
+# The null distribution of every statistic is the same for ANY ordering of the same 1,749 states with the same dates,
+# so planted orderings (same states, known coupling of strength alpha) are evaluated against the Sigma_N envelopes above.
+PCC = CFG["positive_controls"]; rgc = np.random.default_rng(np.random.SeedSequence(SEED).spawn(2 * NW + 1)[-1])
+def plant_persistence(alpha):                # with prob alpha the next state is the nearest unused state (L1 on m) to the current one
+    unused = np.ones(N, bool); cur = int(rgc.integers(N)); seq = [cur]; unused[cur] = False
+    for _ in range(N - 1):
+        cand = np.nonzero(unused)[0]
+        nxt = int(cand[np.argmin(DM[cur, cand])]) if rgc.random() < alpha else int(rgc.choice(cand))
+        seq.append(nxt); unused[nxt] = False; cur = nxt
+    return np.array(seq)
+TOP = set(np.argsort(-M[:, 0])[: N // 3].tolist())
+def plant_time(alpha):                       # with prob alpha, a position following phi = 6 receives a state from the top third of m_0
+    pool_top = [i for i in rgc.permutation(N) if i in TOP]; pool_rest = [i for i in rgc.permutation(N) if i not in TOP]; seq = []
+    for n in range(N):
+        want_top = n > 0 and phi[n - 1] == 6 and rgc.random() < alpha
+        src = pool_top if (want_top and pool_top) or not pool_rest else pool_rest
+        seq.append(src.pop())
+    return np.array(seq)
+def plant_drift(alpha):                      # with prob alpha the next state is the unused state with the smallest m_0 (a time trend)
+    unused = np.ones(N, bool); seq = []; order0 = np.argsort(M[:, 0], kind="stable")
+    for _ in range(N):
+        cand = np.nonzero(unused)[0]
+        nxt = int(next(i for i in order0 if unused[i])) if rgc.random() < alpha else int(rgc.choice(cand))
+        seq.append(nxt); unused[nxt] = False
+    return np.array(seq)
+def stat_c1(p): Dp = DM[np.ix_(p, p)]; return dcor(dcenter(Dp[:-1, :-1]), dcenter(Dp[1:, 1:]))
+def stat_c2(p): Dp = DM[np.ix_(p, p)]; return dcor(DTHc, dcenter(Dp[1:, 1:]))
+def stat_c3(p): m = M[p]; da = np.abs(m[JA] - m[IA]).sum(1); return float(np.polyfit(DTA[KEEP], da[KEEP], 1)[0])
+controls = [("condition 1 (state persistence)", plant_persistence, stat_c1, "C1 dCor(m_n, m_n+1) [raw states]"),
+            ("condition 2 (dependence on phi)", plant_time, stat_c2, "C2 dCor((phi_n,h_n+1), m_n+1) [raw states]"),
+            ("condition 3 (drift in time)", plant_drift, stat_c3, "C3 D1(dt) slope")]
+log("\n" + "=" * 30 + " PART II-b - positive controls (power of the decision statistics) " + "=" * 30)
+log("planted orderings of the SAME 1,749 states (same dates): R = %d per strength ; power = fraction outside the Sigma_N central 95%% interval" % PCC["R"])
+POWER = {}
+for label, gen, stat, key in controls:
+    lo, hi = res[key]["lo"], res[key]["hi"]; row = []
+    for a in PCC["alphas"]:
+        vals = np.array([stat(gen(a)) for _ in range(PCC["R"])]); pw = float(((vals < lo) | (vals > hi)).mean()); POWER[(key, a)] = pw; row.append("alpha=%.2f: power %.3f" % (a, pw))
+    log("[II-b] %-34s %s" % (label, " ; ".join(row)))
+log("     positive controls done (%.0fs)" % (time.time() - T0))
 
 # =================================== PART III: decision ===================================
 log("\n" + "=" * 30 + " PART III - decision (section 4) " + "=" * 30)
@@ -452,9 +473,10 @@ else:
     require(c_ok, "a decision condition was not measured")
     cond_sig = [k for k in sig if k[:3] in ("C1 ", "C2 ", "C3 ")]
     if not sig:
-        log("DECISION: every specified quantity was measured on a non-degenerate representation with B = %d (RQA %d); none deviates from Sigma_N after BH. "
-            "Conditions 1-3 hold within the concentration bounds -> the measured quantities support case A (t_n is an order index not coupled to P_128 or Phi). "
-            "This is a statement about these quantities, not a proof that no coupling of any kind exists." % (B, B_RQA))
+        log("DECISION: every specified quantity was measured on a non-degenerate representation with B = %d (RQA %d); none deviates from Sigma_N after BH or BY. "
+            "Conditions 1-3 are inside the Sigma_N concentration bounds. Case B and case C are therefore NOT supported by these data at the measured sensitivity, "
+            "and the data are CONSISTENT WITH case A. Non-rejection is not proof of case A: the sensitivity is quantified by the positive controls above "
+            "(a coupling weaker than the smallest planted strength with high power can be present without being detected)." % (B, B_RQA))
     else:
         log("DECISION: case A is NOT supported. Deviating quantities (q < %.2f) and the coupling type they define:" % fq)
         for k in sig: log("   %s -> %s" % (k, ctype(k)))

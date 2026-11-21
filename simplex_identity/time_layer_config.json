@@ -1,28 +1,129 @@
 {
   "data_path": "R1/data/jspreadsheet.xlsx",
-  "regime": {"name": "S11", "first_date": "2011-03-05", "expected_N": 1749,
-             "definition": "contiguous date block from first_date to the end of the file (as in A0_alphabet.py)"},
-  "space": {"N_values": 37, "K_values_of_C": 7, "k_regular": 6,
-            "Phi": "y = sorted(x + [C]); m = (y1-1, y2-y1, ..., y7-y6, 37-y7)",
-            "Psi": "(x, C) -> (m, j), j = y.index(C) = #{i : x_i < C}"},
-  "P128": {"certificate": "simplex_identity/certificates/convS_certificate.json",
-           "certificate_sha256_file": "simplex_identity/certificates/convS_certificate.json.sha256",
-           "expected_vertices": 79, "expected_facets": 128, "expected_edges": 465, "expected_simplices": 2915},
-  "pi": {"definition": "pi^{-1}(m) = {(x, C) in D : Phi(x, C) = m}, enumerated for every observed m by trying C = 1..7",
-         "expected_range": [1, 5]},
-  "contraction": {"rho": "||y_{n+1}-y_n||_1 / (||x_{n+1}-x_n||_1 + |C_{n+1}-C_n|)",
-                  "Delta": "(||x_{n+1}-x_n||_1 + |C_{n+1}-C_n|) - ||y_{n+1}-y_n||_1",
-                  "isometry": "Delta_n = 0", "strict_contraction": "Delta_n > 0"},
-  "skeleton": {"mapping": "nearest_vertices", "metric": "L1 on y", "ties": "all vertices at minimal distance",
-               "step_distance": "min graph distance on the 465-edge graph between the two vertex sets",
-               "note": "the simplex mapping is degenerate for the certified pulling triangulation (all simplices share one apex vertex) and is not used"},
-  "representations_for_information_quantities": ["facet_set", "class3", "j", "f", "dim_min_face", "n_facets", "m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7"],
+  "regime": {
+    "name": "S11",
+    "first_date": "2011-03-05",
+    "expected_N": 1749,
+    "definition": "contiguous date block from first_date to the end of the file (as in A0_alphabet.py)"
+  },
+  "space": {
+    "N_values": 37,
+    "K_values_of_C": 7,
+    "k_regular": 6,
+    "Phi": "y = sorted(x + [C]); m = (y1-1, y2-y1, ..., y7-y6, 37-y7)",
+    "Psi": "(x, C) -> (m, j), j = y.index(C) = #{i : x_i < C}"
+  },
+  "P128": {
+    "certificate": "simplex_identity/certificates/convS_certificate.json",
+    "certificate_sha256_file": "simplex_identity/certificates/convS_certificate.json.sha256",
+    "expected_vertices": 79,
+    "expected_facets": 128,
+    "expected_edges": 465,
+    "expected_simplices": 2915
+  },
+  "pi": {
+    "definition": "pi^{-1}(m) = {(x, C) in D : Phi(x, C) = m}, enumerated for every observed m by trying C = 1..7",
+    "expected_range": [
+      1,
+      5
+    ]
+  },
+  "contraction": {
+    "rho": "||y_{n+1}-y_n||_1 / (||x_{n+1}-x_n||_1 + |C_{n+1}-C_n|)",
+    "Delta": "(||x_{n+1}-x_n||_1 + |C_{n+1}-C_n|) - ||y_{n+1}-y_n||_1",
+    "isometry": "Delta_n = 0",
+    "strict_contraction": "Delta_n > 0"
+  },
+  "skeleton": {
+    "mapping": "nearest_vertices",
+    "metric": "L1 on y",
+    "ties": "all vertices at minimal distance",
+    "step_distance": "min graph distance on the 465-edge graph between the two vertex sets",
+    "note": "the simplex mapping is degenerate for the certified pulling triangulation (all simplices share one apex vertex) and is not used"
+  },
+  "representations_for_information_quantities": [
+    "facet_set",
+    "class3",
+    "j",
+    "f",
+    "dim_min_face",
+    "n_facets",
+    "m0",
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6",
+    "m7"
+  ],
   "raw_state_dependence": "distance correlation (metric: L1 on m for states; discrete metric for (phi, h))",
-  "functional_rule": {"memories_k": [1, 2, 3], "representations": ["facet_set", "class3", "j", "f", "dim_min_face", "n_facets"],
-                      "raw_state_nearest_neighbour": {"metric": "sum of L1 on y over the k-history", "theiler_window": "k"}},
-  "D1": {"max_lag_k": 30, "min_pairs_per_dt": 30},
-  "lags_vector": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-  "rqa": {"metric": "L1 on y", "eps_quantiles": [0.01, 0.05], "l_min": 2},
-  "permutations": {"seed": 20261121, "B": 10000, "B_RQA": 500, "workers": 4, "min_B_final": 5000, "min_B_RQA_final": 500},
-  "decision": {"fdr_q": 0.05, "envelope": [0.025, 0.975]}
+  "functional_rule": {
+    "memories_k": [
+      1,
+      2,
+      3
+    ],
+    "representations": [
+      "facet_set",
+      "class3",
+      "j",
+      "f",
+      "dim_min_face",
+      "n_facets"
+    ],
+    "raw_state_nearest_neighbour": {
+      "metric": "sum of L1 on y over the k-history",
+      "theiler_window": "k"
+    }
+  },
+  "D1": {
+    "max_lag_k": 30,
+    "min_pairs_per_dt": 30
+  },
+  "lags_vector": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "rqa": {
+    "metric": "L1 on y",
+    "eps_quantiles": [
+      0.01,
+      0.05
+    ],
+    "l_min": 2
+  },
+  "permutations": {
+    "seed": 20261121,
+    "B": 10000,
+    "B_RQA": 500,
+    "workers": 4,
+    "min_B_final": 5000,
+    "min_B_RQA_final": 500
+  },
+  "decision": {
+    "fdr_q": 0.05,
+    "envelope": [
+      0.025,
+      0.975
+    ]
+  },
+  "positive_controls": {
+    "alphas": [
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "R": 200,
+    "note": "planted orderings of the same states; null envelopes reused (exact, since the null depends only on the multiset of states and the dates)"
+  }
 }
