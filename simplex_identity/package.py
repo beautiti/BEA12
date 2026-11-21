@@ -21,6 +21,7 @@ STATUS = [
  ("simplex_identity/tests/test_analogues.py", "ran: host and container (make all), passed", "(stdout in reproduction_container_outputs/container.log)"),
  ("simplex_identity/time_layer_v2/time_layer_v2.py", "ran: host (202ea09; live foreground run 14:35:46-14:38:42) and container, exit 0", "time_layer_v2/report.txt, states.csv, transitions.csv"),
  ("simplex_identity/time_layer_v3/time_layer_v3.py", "ran: exit 0 (82.6 s); exact algebraic/geometric section 4 (no statistics)", "time_layer_v3/report.txt, states.csv, transitions.csv"),
+ ("simplex_identity/time_layer_v4/time_layer_v4.py", "ran: exit 0 (342.9 s); owner's text read word by word: lattice metric, carrier faces, placing triangulation, face-transition relation, hull containment/intersection, integer separations, cones, decision without added conditions", "time_layer_v4/report.txt, states.csv, transitions.csv, face_transitions.csv"),
  ("simplex_identity/compare_reproduction.py", "ran: host vs container comparison", "REPRODUCTION_REPORT.md"),
  ("simplex_identity/claims_check/verify_claims.py", "ran: exit 0, 37 claims, 36 MATCH, 1 MISMATCH (claim 9.5 was false)", "claims_check/verify_claims_output.txt"),
  ("simplex_identity/session_scripts/verify_data.py", "ran from the repo copy, exit 0", "session_scripts/outputs/verify_data.output.txt"),
