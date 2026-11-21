@@ -1,54 +1,79 @@
-# time_layer_S11.py - implementation of the owner's specification "the time component of the system", sections 1, 2A-2D, 3,
-# item by item, without substitutions. Regime S11 only (N = 1,749). Output lines are labelled with the section of the spec.
+# time_layer_S11.py - the time component of regime S11, as specified by the data owner (reformulated specification).
 #
-# Section 1 (objects):  O = {(t_n, x_n, C_n)}, t_n = day number (proleptic Gregorian ordinal), h_{n+1} = t_{n+1} - t_n,
-#   phi_n = t_n mod 7. State S_n = m_n = Phi(x_n, C_n) in S ⊂ Q = 36*Delta_7 ; j_n from Psi. P_128 = conv(S) (certificate).
-# Reference set Sigma_N (section 3): permutations of the STATE index n with the date axis {t_n} fixed, so (phi_n, h_{n+1})
-#   stay in place and the states move. B = 10,000 permutations (RQA: 200, cost), seed 20261121.
-# "Within the empirical concentration bounds of Sigma_N" := observed value inside the central 95% interval of the
-#   permutation distribution. Two-sided permutation p-values are also reported, and Benjamini-Hochberg q-values over
-#   all reported quantities (the owner's methodology, section 5, requires multiple-testing correction).
-# Exactness: facet incidence, face dimensions, triangulation membership, skeleton distances, contraction ratios,
-#   barycentres and inertia are exact (integers / Fractions). Information quantities and p-values are statistics (float).
-# Where the specification leaves a parameter open, the value used is printed on a line starting with "PARAMETER".
-# Where a specified quantity is not identifiable on these data, it is still computed exactly as specified and the
-#   reason is printed on a line starting with "NON-IDENTIFIABLE"; supplementary quantities are labelled "SUPPLEMENTARY"
-#   and never replace a specified one.
-# Run (repository root):  python3 -I simplex_identity/time_layer_S11.py
-import json, datetime, itertools, collections, math, sys, time, warnings, shutil, subprocess, tempfile, os, re
+#   PART I   (primary, deterministic, no probabilistic assumption): exact state of every observation, exact difference
+#            object of every transition, direct support constraints / forbidden transitions under phi_n and h_{n+1},
+#            conv(E_phi) ⊆ P_128, isometry vs strict contraction (Delta_n), step directions, functional-rule tests.
+#   PART II  (secondary sensitivity check): the same quantities against Sigma_N = permutations of the state index with the
+#            date axis {t_n} fixed. Final runs require B >= 5000 and B_RQA >= 500 (enforced).
+#   PART III decision (section 4 of the specification). Case A may be stated only if every specified condition was measured
+#            on a non-degenerate quantity with the full number of permutations; otherwise no decision is printed.
+#
+# Every definition that is not derivable from the data (P_128, pi, the contraction formula, representations, metrics,
+# seeds, B) is read from simplex_identity/time_layer_config.json and validated; nothing is invented in code.
+# A quantity that is constant over Sigma_N (degenerate) aborts the run instead of being reported as a result.
+# Outputs: this report on stdout, plus exact per-observation and per-transition tables:
+#   simplex_identity/time_layer_S11_states.csv, simplex_identity/time_layer_S11_transitions.csv
+# Usage (repository root):  python3 -I simplex_identity/time_layer_S11.py            (final run)
+#                           python3 -I simplex_identity/time_layer_S11.py --trial B BR (trial: small B, NO decision)
+import json, datetime, itertools, collections, math, sys, time, warnings, shutil, subprocess, tempfile, os, re, hashlib, csv
+import multiprocessing as mp
 from fractions import Fraction as Fr
 import numpy as np, openpyxl
 warnings.filterwarnings("ignore")
-T0 = time.time(); SEED = 20261121; RNG = np.random.default_rng(SEED); B = 10000; B_RQA = 200
+T0 = time.time()
 def log(*a): print(*a); sys.stdout.flush()
+def require(cond, msg):
+    if not cond: raise ValueError("CONFIGURATION/VALIDATION ERROR: " + msg)
 
-# =============================== Section 1: the objects ===============================
+# =================================== configuration ===================================
+CFG = json.load(open("simplex_identity/time_layer_config.json"))
+PC = CFG["permutations"]; SEED = PC["seed"]; B = PC["B"]; B_RQA = PC["B_RQA"]; NW = PC["workers"]
+TRIAL = len(sys.argv) > 1 and sys.argv[1] == "--trial"
+if TRIAL: B, B_RQA = int(sys.argv[2]), int(sys.argv[3])
+FINAL = not TRIAL
+if FINAL:
+    require(B >= PC["min_B_final"], "final run needs B >= %d (got %d)" % (PC["min_B_final"], B))
+    require(B_RQA >= PC["min_B_RQA_final"], "final run needs B_RQA >= %d (got %d)" % (PC["min_B_RQA_final"], B_RQA))
+log("RUN TYPE: %s ; B = %d ; B_RQA = %d ; seed = %d ; workers = %d" % ("FINAL" if FINAL else "TRIAL (NOT FINAL - no decision will be printed)", B, B_RQA, SEED, NW))
+log("config sha256: %s" % hashlib.sha256(open("simplex_identity/time_layer_config.json", "rb").read()).hexdigest())
+log("data sha256:   %s" % hashlib.sha256(open(CFG["data_path"], "rb").read()).hexdigest())
+NV, KC = CFG["space"]["N_values"], CFG["space"]["K_values_of_C"]
+
+# =================================== Section 1: objects ===================================
 def as_date(v):
     if isinstance(v, datetime.datetime): return v.date()
     return datetime.datetime.strptime(str(v).strip(), "%d/%m/%Y").date()
-rows = [r for r in list(openpyxl.load_workbook("R1/data/jspreadsheet.xlsx", read_only=True).active.iter_rows(values_only=True))[1:] if r[2] is not None]
+rows = [r for r in list(openpyxl.load_workbook(CFG["data_path"], read_only=True).active.iter_rows(values_only=True))[1:] if r[2] is not None]
 recs = sorted((as_date(r[1]), [int(r[q]) for q in range(2, 8)], int(r[8])) for r in rows)
-i0 = next(i for i, r in enumerate(recs) if r[0] == datetime.date(2011, 3, 5)); O = recs[i0:]
-N = len(O); assert N == 1749
-t = np.array([d.toordinal() for d, _, _ in O], dtype=np.int64); assert (np.diff(t) > 0).all()
-phi = t % 7
-H1 = np.diff(t)                         # H1[n] = h_{n+1} = t_{n+1} - t_n, attached to the transition n -> n+1 (n = 0..N-2)
-Hprev = np.concatenate([[-1], H1])      # h_n = t_n - t_{n-1} for n >= 1 (gap preceding state n); -1 marks n = 0
+d0 = datetime.date.fromisoformat(CFG["regime"]["first_date"])
+i0 = next(i for i, r in enumerate(recs) if r[0] == d0); O = recs[i0:]; N = len(O)
+require(N == CFG["regime"]["expected_N"], "regime size %d != expected %d" % (N, CFG["regime"]["expected_N"]))
+t = np.array([d.toordinal() for d, _, _ in O], dtype=np.int64); require(bool((np.diff(t) > 0).all()), "dates not strictly increasing")
+phi = t % 7; H1 = np.diff(t); Hprev = np.concatenate([[-1], H1])
 X = np.array([x for _, x, _ in O], dtype=np.int64); Cv = np.array([c for _, _, c in O], dtype=np.int64)
+require(bool((np.diff(X, axis=1) > 0).all() and (X >= 1).all() and (X <= NV).all() and (Cv >= 1).all() and (Cv <= KC).all()), "records outside D = X x [7]")
 Y = np.sort(np.hstack([X, Cv[:, None]]), axis=1)
-M = np.hstack([Y[:, :1] - 1, np.diff(Y, axis=1), 37 - Y[:, 6:7]]); assert (M.sum(1) == 36).all()
+M = np.hstack([Y[:, :1] - 1, np.diff(Y, axis=1), NV - Y[:, 6:7]]); require(bool((M.sum(1) == 36).all() and (M >= 0).all()), "Phi(x,C) not in Q ∩ Lambda")
 J = (X < Cv[:, None]).sum(1); INX = (X == Cv[:, None]).any(1)
-F = np.where(INX, 1, (Y <= 7).sum(1))
-log("[1] O: N = %d, t_0 = %s, t_{N-1} = %s ; all states m_n distinct: %s" % (N, O[0][0], O[-1][0], len({tuple(r) for r in M.tolist()}) == N))
-log("[1] phi_n = t_n mod 7, mapping to weekdays %s ; counts %s" % ({int(p): datetime.date.fromordinal(int(tt)).strftime("%a") for p, tt in sorted({int(a): int(b) for a, b in zip(phi, t)}.items())}, dict(sorted(collections.Counter(phi.tolist()).items()))))
-log("[1] h_{n+1} values and counts: %s" % dict(sorted(collections.Counter(H1.tolist()).items())))
-log("[1] fibre sizes f_n: %s" % dict(sorted(collections.Counter(F.tolist()).items())))
-
-cert = json.load(open("simplex_identity/certificates/convS_certificate.json"))
-V = [tuple(v) for v in cert["vertices"]]; Hs = [(tuple(x["a"]), x["b"]) for x in cert["inequalities_a_dot_m_le_b"]]
+for n in range(N): require(int(Y[n, J[n]]) == int(Cv[n]) and (J[n] == 0 or Y[n, J[n] - 1] < Cv[n]), "Psi: j != y.index(C) at n=%d" % n)
+def fibre(m):                                       # pi^{-1}(m) by enumeration, as defined in the configuration
+    y = [1 + sum(m[:k]) for k in range(1, 8)]; out = []
+    for c in range(1, KC + 1):
+        if c in y:
+            yy = list(y); yy.remove(c)
+            if all(a < b for a, b in zip(yy, yy[1:])) and yy[0] >= 1 and yy[-1] <= NV: out.append((tuple(yy), c))
+    return out
+F = np.array([len(fibre(list(M[n]))) for n in range(N)])
+for n in range(N): require((tuple(X[n]), int(Cv[n])) in fibre(list(M[n])), "observation %d not in its own fibre" % n)
+lo_, hi_ = CFG["pi"]["expected_range"]; require(int(F.min()) >= lo_ and int(F.max()) <= hi_, "fibre sizes outside configured range")
+cert_blob = open(CFG["P128"]["certificate"], "rb").read()
+require(hashlib.sha256(cert_blob).hexdigest() == open(CFG["P128"]["certificate_sha256_file"]).read().split()[0], "P_128 certificate sha256 mismatch")
+cert = json.loads(cert_blob)
+V = [tuple(v) for v in cert["vertices"]]; Hs = [(tuple(x["a"]), x["b"]) for x in cert["inequalities_a_dot_m_le_b"]]; TRI = cert["triangulation_simplices"]
+require((len(V), len(Hs), len(cert["edges"]), len(TRI)) == (CFG["P128"]["expected_vertices"], CFG["P128"]["expected_facets"], CFG["P128"]["expected_edges"], CFG["P128"]["expected_simplices"]), "P_128 certificate counts differ from configuration")
 A = np.array([a for a, b in Hs], dtype=np.int64); bvec = np.array([b for a, b in Hs], dtype=np.int64)
-assert ((M @ A.T) <= bvec).all()
-INC = (M @ A.T) == bvec                                                   # exact facet incidence, N x 128
+require(bool(((M @ A.T) <= bvec).all()), "an observation violates an inequality of P_128")
+INC = (M @ A.T) == bvec
 def irank(rows_):
     Mx = [list(r) for r in rows_]
     if not Mx: return 0
@@ -61,34 +86,47 @@ def irank(rows_):
         prev = Mx[rk][c]; rk += 1
     return rk
 A7 = [[a[k] - a[7] for k in range(7)] for a, b in Hs]
-NF = INC.sum(1)
-DIM = np.array([7 - irank([A7[i] for i in np.nonzero(INC[n])[0]]) for n in range(N)])
-pat_ids = {}; PAT = np.array([pat_ids.setdefault(tuple(np.nonzero(INC[n])[0].tolist()), len(pat_ids)) for n in range(N)])
-CLS = np.where(NF == 0, 0, np.where(INX, 2, 1))                          # 0 interior, 1 boundary with C not in x, 2 inner boundary (C in x)
-assert all((NF[n] >= 1) for n in range(N) if INX[n])                        # inner boundary is part of the boundary (facets m_k >= 0)
+NF = INC.sum(1); DIM = np.array([7 - irank([A7[i] for i in np.nonzero(INC[n])[0]]) for n in range(N)])
+FSET = [tuple(np.nonzero(INC[n])[0].tolist()) for n in range(N)]
+pid = {}; PAT = np.array([pid.setdefault(s, len(pid)) for s in FSET])
+CLS = np.where(NF == 0, 0, np.where(INX, 2, 1)); CLSN = ["interior", "boundary(C not in x)", "inner boundary(C in x)"]
+require(all(NF[n] >= 1 for n in range(N) if INX[n]), "inner boundary point not on the boundary")
+log("[1] N = %d ; %s .. %s ; all states m_n distinct: %s ; phi -> weekday %s" % (N, O[0][0], O[-1][0], len({tuple(r) for r in M.tolist()}) == N,
+    {int(p): datetime.date.fromordinal(int(tt)).strftime("%a") for p, tt in sorted({int(a): int(b) for a, b in zip(phi, t)}.items())}))
+log("[1] Phi, Psi, pi validated on all %d observations ; P_128 certificate validated (79 vertices, 128 facets, 465 edges, 2915 simplices)" % N)
 
-# exact triangulation membership (2B skeleton): simplex s contains m iff barycentric coordinates >= 0 (integer adjugate form)
-TRI = cert["triangulation_simplices"]; P7 = np.array([v[:7] for v in V], dtype=np.int64)
-def adj_det(Mx):
-    n = len(Mx); Aug = [[Fr(x) for x in Mx[i]] + [Fr(int(i == j)) for j in range(n)] for i in range(n)]; d = Fr(1)
-    for c in range(n):
-        p = next(i for i in range(c, n) if Aug[i][c] != 0)
-        if p != c: Aug[c], Aug[p] = Aug[p], Aug[c]; d = -d
-        d *= Aug[c][c]; pv_ = Aug[c][c]; Aug[c] = [x / pv_ for x in Aug[c]]
-        for i in range(n):
-            if i != c and Aug[i][c] != 0: Aug[i] = [x - Aug[i][c] * y for x, y in zip(Aug[i], Aug[c])]
-    inv = [r[n:] for r in Aug]; return [[int(x * d) for x in r] for r in inv], int(d)
-CONT = np.zeros((N, len(TRI)), dtype=bool)
-M7 = M[:, :7]
-for si, s in enumerate(TRI):
-    base = P7[s[0]]; E = (P7[list(s[1:])] - base).T                       # 7x7, columns = edge vectors
-    adj, d = adj_det(E.tolist()); lam = (np.array(adj, dtype=np.int64) @ (M7 - base).T).T  # = d * barycentric (7 coords)
-    if d < 0: lam = -lam; d = -d
-    CONT[:, si] = (lam >= 0).all(1) & (lam.sum(1) <= d)
-assert CONT.any(1).all()
-VSET = np.zeros((N, len(V)), dtype=bool)                                    # vertices of all triangulation simplices containing m_n
-for n in range(N):
-    for si in np.nonzero(CONT[n])[0]: VSET[n, TRI[si]] = True
+# exact transition objects
+V8 = np.diff(M, axis=0)                                                      # v_n = m_{n+1} - m_n in V_0
+require(bool((V8.sum(1) == 0).all()), "v_n not in V_0")
+DEN = np.abs(np.diff(X, axis=0)).sum(1) + np.abs(np.diff(Cv)); NUM = np.abs(np.diff(Y, axis=0)).sum(1)
+require(bool((DEN > 0).all()), "zero denominator in rho (two consecutive identical (x, C))")
+DELTA = DEN - NUM; require(bool((DELTA >= 0).all()), "Delta_n < 0 contradicts Theorem 7")
+RHO = [Fr(int(a), int(b)) for a, b in zip(NUM, DEN)]
+L1 = np.abs(V8).sum(1); L2S = (V8 * V8).sum(1); LI = np.abs(V8).max(1)
+DOT1 = (V8[:-1] * V8[1:]).sum(1)                                             # v_n . v_{n+1}
+# exact centroid of P_128 (volume-weighted over the certified triangulation)
+P8 = [list(v) for v in V]
+def idet(rows_):
+    Mx = [list(r) for r in rows_]; n_ = len(Mx); sign, prev = 1, 1
+    for c in range(n_ - 1):
+        p = next((i for i in range(c, n_) if Mx[i][c] != 0), None)
+        if p is None: return 0
+        if p != c: Mx[c], Mx[p] = Mx[p], Mx[c]; sign = -sign
+        for i in range(c + 1, n_):
+            for j in range(c + 1, n_): Mx[i][j] = (Mx[c][c] * Mx[i][j] - Mx[i][c] * Mx[c][j]) // prev
+        prev = Mx[c][c]
+    return sign * Mx[n_ - 1][n_ - 1]
+wsum = 0; csum = [0] * 8
+for s in TRI:
+    w = abs(idet([[P8[i][k] - P8[s[0]][k] for k in range(7)] for i in s[1:]])); wsum += w
+    for k in range(8): csum[k] += w * sum(P8[i][k] for i in s)
+CENT = [Fr(csum[k], 8 * wsum) for k in range(8)]
+require(sum(CENT) == 36 and wsum == cert["claimed"]["normalized_volume"], "centroid / volume check failed")
+CENTf = np.array([float(c) for c in CENT])
+# skeleton (configured: nearest vertices, L1 on y)
+require(CFG["skeleton"]["mapping"] == "nearest_vertices" and CFG["skeleton"]["metric"] == "L1 on y", "unsupported skeleton configuration")
+YV = np.array([[1 + sum(v[:k]) for k in range(1, 8)] for v in V], dtype=np.int64)
+DNV = np.abs(Y[:, None, :] - YV[None, :, :]).sum(2); VNEAR = DNV == DNV.min(1, keepdims=True)
 adjl = collections.defaultdict(set)
 for a, b in cert["edges"]: adjl[a].add(b); adjl[b].add(a)
 GD = np.full((len(V), len(V)), 99, dtype=np.int64)
@@ -100,34 +138,192 @@ for s0 in range(len(V)):
             for w in adjl[u]:
                 if GD[s0, w] == 99: GD[s0, w] = GD[s0, u] + 1; nq.append(w)
         q = nq
-DMIN = np.array([GD[VSET[n]].min(0) for n in range(N)])                     # DMIN[n, w] = min_{u in VSET[n]} GD[u, w]
-YV = np.array([[1 + sum(v[:k]) for k in range(1, 8)] for v in V], dtype=np.int64)       # vertices in y-coordinates
-DN = np.abs(Y[:, None, :] - YV[None, :, :]).sum(2)                                      # exact L1 distance on y, N x 79
-VNEAR = DN == DN.min(1, keepdims=True)
-DMIN_N = np.array([GD[VNEAR[n]].min(0) for n in range(N)])
-log("NON-IDENTIFIABLE 2B skeleton, simplex option: every simplex of the certified (pulling) triangulation contains the apex vertex %s, so any two states share a vertex and the step distance is 0 for every order ; reported, and the 'nearest vertices' option is computed as well"
-    % (str(list(V[min(set.intersection(*[set(s) for s in TRI]))])) if set.intersection(*[set(s) for s in TRI]) else "none",))
-log("PARAMETER 2B skeleton, nearest-vertex option: metric L1 on y (= 7 x Wasserstein-1), all vertices at minimal distance are kept (ties)")
-log("PARAMETER 2B skeleton: the specification offers 'nearest vertices' or 'simplex decomposition in the 2,915 simplices'; BOTH are computed. "
-    "Simplex option: m_n -> vertex set of the triangulation simplices containing m_n (exact). Step distance = min graph distance (465 edges) between the two vertex sets")
-log("[1] states contained in exactly one simplex: %d ; in several (on shared simplex boundaries): %d" % (int((CONT.sum(1) == 1).sum()), int((CONT.sum(1) > 1).sum())))
+require(int(GD.max()) < 99, "skeleton graph not connected")
+DMIN = np.array([GD[VNEAR[n]].min(0) for n in range(N)])
+SK = np.where(VNEAR[1:], DMIN[:-1], 99).min(1)
 
-# =============================== statistics helpers ===============================
+# =================================== write exact tables ===================================
+with open("simplex_identity/time_layer_S11_states.csv", "w", newline="") as fh:
+    w_ = csv.writer(fh)
+    w_.writerow(["n", "date", "t", "phi", "h_n", "x", "C", "y", "m", "j", "tight_facets", "n_tight", "dim_min_face", "class", "C_in_x", "fibre_size", "nearest_vertices"])
+    for n in range(N):
+        w_.writerow([n, O[n][0].isoformat(), int(t[n]), int(phi[n]), int(Hprev[n]) if n else "", " ".join(map(str, X[n])), int(Cv[n]), " ".join(map(str, Y[n])),
+                     " ".join(map(str, M[n])), int(J[n]), " ".join(map(str, FSET[n])), int(NF[n]), int(DIM[n]), CLSN[CLS[n]], int(INX[n]), int(F[n]),
+                     " ".join(map(str, np.nonzero(VNEAR[n])[0]))])
+with open("simplex_identity/time_layer_S11_transitions.csv", "w", newline="") as fh:
+    w_ = csv.writer(fh)
+    w_.writerow(["n", "h_n+1", "phi_n", "phi_n+1", "v_n", "L1", "L2_squared", "Linf", "j_n", "j_n+1", "rho", "Delta", "isometry", "v_n.v_n+1", "class_n", "class_n+1", "skeleton_distance"])
+    for n in range(N - 1):
+        w_.writerow([n, int(H1[n]), int(phi[n]), int(phi[n + 1]), " ".join(map(str, V8[n])), int(L1[n]), int(L2S[n]), int(LI[n]), int(J[n]), int(J[n + 1]),
+                     str(RHO[n]), int(DELTA[n]), int(DELTA[n] == 0), int(DOT1[n]) if n < N - 2 else "", CLSN[CLS[n]], CLSN[CLS[n + 1]], int(SK[n])])
+log("[1] exact tables written: time_layer_S11_states.csv (%d rows), time_layer_S11_transitions.csv (%d rows)" % (N, N - 1))
+
+# =================================== PART I: deterministic ===================================
+def dist(a): return dict(sorted(collections.Counter(np.asarray(a).tolist()).items()))
+PHIV = sorted(set(phi.tolist())); HV = sorted(set(H1.tolist()))
+log("\n" + "=" * 30 + " PART I - deterministic (primary) " + "=" * 30)
+log("[I.1] phi_n counts %s ; h_n+1 counts %s ; fibre sizes %s" % (dist(phi), dist(H1), dist(F)))
+# ---- 2A facet incidence ----
+log("\n--- 2A facet incidence F(m_n) (exact; full per-observation list in time_layer_S11_states.csv) ---")
+log("[2A] |F(m_n)| %s ; dim of minimal face %s ; distinct facet sets %d ; facets tight at >= 1 observation: %d of 128" % (dist(NF), dist(DIM), len(pid), int((INC.sum(0) > 0).sum())))
+log("[2A] tight-facet frequency (facet index: number of observations): %s" % {int(f): int(c) for f, c in enumerate(INC.sum(0)) if c})
+for nm, g_arr, vals in (("phi_n", phi, PHIV), ("h_n", Hprev, HV), ("h_n+1", np.concatenate([H1, [-1]]), HV)):
+    for g in vals:
+        s = g_arr == g
+        if not s.any(): continue
+        tight = set(np.nonzero(INC[s].sum(0))[0].tolist())
+        log("[2A] %s=%-2d n=%4d |F| %s dim %s ; facets present %d" % (nm, g, s.sum(), dist(NF[s]), dist(DIM[s]), len(tight)))
+allt = set(np.nonzero(INC.sum(0))[0].tolist())
+for nm, g_arr, vals in (("phi_n", phi, PHIV), ("h_n+1", np.concatenate([H1, [-1]]), HV)):
+    big = [g for g in vals if (g_arr == g).sum() >= 100]
+    for g in big:
+        s = g_arr == g; tight = set(np.nonzero(INC[s].sum(0))[0].tolist())
+        log("[2A] support: %s=%d (n=%d): facets tight overall but never tight in this group: %s" % (nm, g, s.sum(), sorted(allt - tight)))
+log("[2A] (support differences are listed only for groups with >= 100 observations; smaller groups cannot show absence meaningfully)")
+# ---- 2A E_phi ----
+log("\n--- 2A sub-clouds E_phi ---")
+for g in PHIV:
+    s = np.nonzero(phi == g)[0]; rows_g = [tuple(int(v) for v in M[n]) for n in s]
+    inside = all(sum(a * b for a, b in zip(h_[0], r)) <= h_[1] for r in rows_g for h_ in Hs)
+    bc = [Fr(sum(r[k] for r in rows_g), len(rows_g)) for k in range(8)]
+    cov = [[Fr(sum((r[a] - bc[a]) * (r[b] - bc[b]) for r in rows_g), len(rows_g)) for b in range(8)] for a in range(8)]
+    log("[2A] phi=%d n=%4d conv(E_phi) ⊆ P_128 (all points satisfy all 128 inequalities, exact): %s" % (g, len(s), inside))
+    log("      barycentre = (%s)" % ", ".join(str(x) for x in bc))
+    log("      inertia matrix (covariance, exact, shown to 3 decimals) = %s ; trace = %s" % ([[round(float(cov[a][b]), 3) for b in range(8)] for a in range(8)], sum(cov[a][a] for a in range(8))))
+log("[2A] centroid of P_128 (exact, volume-weighted): (%s)" % ", ".join(str(c) for c in CENT))
+exe = shutil.which("normaliz")
+for g in PHIV:
+    pts = sorted({tuple(int(v) for v in M[n][:7]) for n in range(N) if phi[n] == g})
+    if not exe: log("[2A] conv(E_phi) phi=%d: normaliz not installed - not computed" % g); continue
+    if len(pts) < 2: log("[2A] conv(E_phi) phi=%d: a single point" % g); continue
+    with tempfile.TemporaryDirectory() as td:
+        f_ = os.path.join(td, "e.in")
+        open(f_, "w").write("amb_space 7\nvertices %d\n%s\nVolume\nSupportHyperplanes\n" % (len(pts), "\n".join(" ".join(map(str, p_)) + " 1" for p_ in pts)))
+        try:
+            subprocess.run([exe, "-x=4", f_], capture_output=True, text=True, timeout=300); o = open(os.path.join(td, "e.out")).read()
+        except subprocess.TimeoutExpired:
+            log("[2A] conv(E_phi) phi=%d n=%d: hull NOT COMPUTED (Normaliz > 300 s)" % (g, len(pts))); continue
+    gi = lambda pat_: (re.search(pat_, o).group(1) if re.search(pat_, o) else "?")
+    da, vo = gi(r"affine dimension of the polyhedron = (\d+)"), gi(r"volume \(lattice normalized\) = (\d+)")
+    log("[2A] conv(E_phi) phi=%d n=%4d: affine dim %s, vertices %s, facets %s, normalized volume %s%s" % (g, len(pts), da, gi(r"(\d+) vertices of polyhedron"), gi(r"(\d+) support hyperplanes"), vo,
+        (" = %s of P_128" % Fr(int(vo), 33693524850)) if (da == "7" and vo != "?") else ""))
+# ---- 2A interior / boundary / inner boundary ----
+log("\n--- 2A interior / boundary / inner boundary along n ---")
+tm = np.zeros((3, 3), dtype=int)
+for a, b in zip(CLS[:-1], CLS[1:]): tm[a, b] += 1
+log("[2A] class counts %s ; transition matrix (rows class_n, cols class_n+1; order %s): %s" % (dict(zip(CLSN, np.bincount(CLS, minlength=3).tolist())), CLSN, tm.tolist()))
+log("[2A] binary sequence interior/boundary: %d switches in %d steps ; inner-boundary on/off: %d switches" % (int((np.diff((NF > 0).astype(int)) != 0).sum()), N - 1, int((np.diff(INX.astype(int)) != 0).sum())))
+for g in PHIV: log("[2A] class by phi=%d: %s" % (g, dict(zip(CLSN, np.bincount(CLS[phi == g], minlength=3).tolist()))))
+# ---- 2B norms ----
+log("\n--- 2B step vectors v_n in V_0 (exact; full list in time_layer_S11_transitions.csv) ---")
+log("[2B] distinct v_n: %d of %d ; sum(v_n) = 0 for all n: True ; max ||v||_inf = %d" % (len({tuple(v) for v in V8.tolist()}), N - 1, int(LI.max())))
+def qs(a):
+    a = np.sort(a); f = lambda q: int(a[min(len(a) - 1, int(q * (len(a) - 1)))]); return "min %d q25 %d med %d q75 %d max %d mean %s=%.3f" % (a[0], f(.25), f(.5), f(.75), a[-1], Fr(int(a.sum()), len(a)), a.mean())
+for g in HV + ["3", "4", ">=7"]:
+    s = (H1 >= 7) if g == ">=7" else (H1 == int(g))
+    if isinstance(g, str) and g in ("3", "4"): continue
+    log("[2B] h=%-3s n=%4d | L1 %s | L2^2 %s | Linf %s" % (g, s.sum(), qs(L1[s]), qs(L2S[s]), qs(LI[s])))
+log("[2B] exact distributions of L1 by h: " + " ; ".join("h=%s:%s" % (g, dist(L1[(H1 >= 7) if g == ">=7" else (H1 == g)])) for g in [3, 4, ">=7"]))
+# ---- 2B direction ----
+cosv = DOT1 / np.sqrt(L2S[:-1] * L2S[1:])
+log("[2B] v_n . v_n+1 (exact integers): mean %s = %.3f ; negative %d, zero %d, positive %d ; mean cos %.4f" % (Fr(int(DOT1.sum()), len(DOT1)), DOT1.mean(), int((DOT1 < 0).sum()), int((DOT1 == 0).sum()), int((DOT1 > 0).sum()), cosv.mean()))
+for k in CFG["lags_vector"]:
+    dk = (V8[:-k] * V8[k:]).sum(1); log("[2B] lag %2d: mean v_n.v_n+k = %8.3f ; mean cos = %.4f" % (k, dk.mean(), (dk / np.sqrt(L2S[:-k] * L2S[k:])).mean()))
+rest = (V8 * (CENTf[None, :] - M[:-1])).sum(1) / np.sqrt(L2S * ((CENTf[None, :] - M[:-1]) ** 2).sum(1))
+log("[2B] cos(v_n, centroid(P_128) - m_n): mean %.4f ; fraction > 0 (step towards the centroid): %.4f" % (rest.mean(), (rest > 0).mean()))
+# ---- 2B D1 ----
+KMAX = CFG["D1"]["max_lag_k"]
+IA = np.concatenate([np.arange(N - k) for k in range(1, KMAX + 1)]); JA = np.concatenate([np.arange(k, N) for k in range(1, KMAX + 1)])
+KA = np.concatenate([np.full(N - k, k) for k in range(1, KMAX + 1)]); DTA = t[JA] - t[IA]
+dtv, dtc = np.unique(DTA, return_counts=True); KEEP = np.isin(DTA, dtv[dtc >= CFG["D1"]["min_pairs_per_dt"]])
+DA = np.abs(M[JA] - M[IA]).sum(1)
+log("[2B] D1(dn=k): " + ", ".join("%d:%.3f" % (k, DA[KA == k].mean()) for k in range(1, KMAX + 1)))
+log("[2B] D1(dt), dt with >= %d pairs: " % CFG["D1"]["min_pairs_per_dt"] + ", ".join("%d:%.3f" % (d, DA[DTA == d].mean()) for d in dtv[dtc >= CFG["D1"]["min_pairs_per_dt"]]))
+# ---- 2B skeleton ----
+log("[2B] skeleton step distance (nearest vertices, L1 on y; 465-edge graph): %s ; by h: %s" % (dist(SK), {g: round(float(SK[H1 == g].mean()), 3) for g in HV}))
+# ---- 2C cells ----
+log("\n--- 2C insertion cells j_n, contraction, fibres ---")
+for g in HV + ["all"]:
+    s = (H1 == g) if g != "all" else np.ones(N - 1, dtype=bool); T = np.zeros((7, 7), dtype=int)
+    for a, b in zip(J[:-1][s], J[1:][s]): T[a, b] += 1
+    used = [a for a in range(7) if T[a].any() or T[:, a].any()]
+    log("[2C] T(h=%s), n=%d, j in %s: %s" % (g, s.sum(), used, [[int(T[a, b]) for b in used] for a in used]))
+for g in PHIV: log("[2C] j distribution at phi=%d: %s" % (g, dist(J[phi == g])))
+present = {(a, b) for a, b in zip(J[:-1], J[1:])}
+for g in HV:
+    s = H1 == g
+    if s.sum() >= 100: log("[2C] support: h=%d (n=%d): transitions (j,j') occurring overall but never at this h: %s" % (g, s.sum(), sorted(present - {(a, b) for a, b in zip(J[:-1][s], J[1:][s])})))
+log("[2C] rho_n exact (full list in transitions table): rho <= 1 at all steps: %s ; isometries (Delta_n = 0): %d ; strict contractions (Delta_n > 0): %d" % (all(r <= 1 for r in RHO), int((DELTA == 0).sum()), int((DELTA > 0).sum())))
+log("[2C] Delta_n distribution: %s" % dist(DELTA))
+for g in HV: log("[2C] h=%2d: n=%4d isometries %4d ; mean rho %.4f ; Delta %s" % (g, (H1 == g).sum(), int(((H1 == g) & (DELTA == 0)).sum()), float(np.mean([float(r) for r, hh in zip(RHO, H1) if hh == g])), dist(DELTA[H1 == g])))
+for a in range(7):
+    for b in range(7):
+        s = (J[:-1] == a) & (J[1:] == b)
+        if s.any(): log("[2C] (j_n,j_n+1)=(%d,%d): n=%4d isometries %4d ; mean rho %.4f" % (a, b, s.sum(), int((s & (DELTA == 0)).sum()), float(np.mean([float(RHO[i]) for i in np.nonzero(s)[0]]))))
+FT = np.zeros((6, 6), dtype=int)
+for a, b in zip(F[:-1], F[1:]): FT[a, b] += 1
+log("[2C] f_n -> f_n+1 counts (rows f_n=1..5, cols f_n+1=1..5): %s" % FT[1:, 1:].tolist())
+for g in PHIV: log("[2C] f distribution at phi=%d: %s" % (g, dist(F[phi == g])))
+a1 = (F[:-1] == 1) & INX[:-1]; a2 = (F[:-1] == 1) & ~INX[:-1]
+log("[2C] f_n+1 after (f_n=1, C_n in x_n) [n=%d]: %s ; after (f_n=1, C_n not in x_n) [n=%d]: %s" % (a1.sum(), dist(F[1:][a1]), a2.sum(), dist(F[1:][a2])))
+# ---- functional-rule tests ----
+log("\n--- functional-rule tests: does (R_{n-k+1..n}, phi_n, h_{n+1}) determine R_{n+1}? ---")
+REP = {"facet_set": PAT, "class3": CLS, "j": J, "f": F, "dim_min_face": DIM, "n_facets": NF}
+for r in CFG["functional_rule"]["representations"]: require(r in REP, "unknown representation " + r)
+def conflicts(R, k, with_time):
+    ctx = collections.defaultdict(set); cnt = collections.Counter()
+    for n in range(k - 1, len(R) - 1):
+        key = tuple(R[n - k + 1:n + 1].tolist()) + ((int(phi[n]), int(H1[n])) if with_time else ())
+        ctx[key].add(int(R[n + 1])); cnt[key] += 1
+    rep = [c for c in cnt if cnt[c] >= 2]
+    return len(cnt), len(rep), sum(1 for c in rep if len(ctx[c]) > 1)
+FR = {}
+for r in CFG["functional_rule"]["representations"]:
+    for k in CFG["functional_rule"]["memories_k"]:
+        for wt in (False, True):
+            nc, nr, nf_ = conflicts(REP[r], k, wt); FR[(r, k, wt)] = (nc, nr, nf_)
+            log("[FR] R=%-12s k=%d %-14s contexts %5d ; repeated %5d ; repeated with >1 successor %5d -> functional rule %s"
+                % (r, k, "with (phi,h)" if wt else "without time", nc, nr, nf_, "FALSIFIED" if nf_ else ("not falsified (%d repeated contexts)" % nr)))
+log("[FR] raw states m_n: all %d states distinct, so every history is unique and a functional rule on raw m cannot be falsified by repetition ; "
+    "the nearest-neighbour test below is the configured non-degenerate replacement" % N)
+Dy = np.abs(Y[:, None, :] - Y[None, :, :]).sum(2)
+MEDD = float(np.median(Dy[np.triu_indices(N, 1)]))
+def nn_succ(D, k):
+    n_idx = np.arange(k - 1, N - 1); Hk = sum(D[np.ix_(n_idx - i, n_idx - i)] for i in range(k)).astype(float)
+    Hk[np.abs(n_idx[:, None] - n_idx[None, :]) <= k] = np.inf
+    nn = Hk.argmin(1); sd = D[n_idx + 1, n_idx[nn] + 1]
+    return float(sd.mean()), float((sd > MEDD).mean())
+NNO = {}
+for k in CFG["functional_rule"]["memories_k"]:
+    NNO[k] = nn_succ(Dy, k)
+    log("[FR] nearest-neighbour determinism, k=%d: mean successor distance of nearest-history pairs %.3f (median pairwise distance %.1f) ; fraction of false neighbours (successor distance > median) %.4f" % (k, NNO[k][0], MEDD, NNO[k][1]))
+# ---- 2D RQA (deterministic values) ----
+iu = np.triu_indices(N, 1); EPS = [int(np.quantile(Dy[iu], q)) for q in CFG["rqa"]["eps_quantiles"]]
+def rqa(D, eps):
+    R = D <= eps; rec = 0; lines = collections.Counter()
+    for d in range(1, len(D)):
+        dg = np.diagonal(R, d).astype(np.int8); rec += int(dg.sum())
+        if dg.any():
+            e = np.diff(np.concatenate([[0], dg, [0]])); st_ = np.nonzero(e == 1)[0]; en = np.nonzero(e == -1)[0]
+            for Ln in (en - st_): lines[int(Ln)] += 1
+    inl = sum(Ln * c for Ln, c in lines.items() if Ln >= CFG["rqa"]["l_min"]); pl = np.array([c for Ln, c in lines.items() if Ln >= CFG["rqa"]["l_min"]], dtype=float)
+    return rec / (len(D) * (len(D) - 1) / 2), (inl / rec if rec else 0.0), (float(-(pl / pl.sum() * np.log2(pl / pl.sum())).sum()) if pl.size else 0.0)
+RQO = {eps: rqa(Dy, eps) for eps in EPS}
+for eps in EPS: log("[2D] RQA eps=%d (L1 on y, quantile): RR %.6f, DET %.6f, ENTR %.6f ; RR is invariant under any reordering (fixed point set), DET and ENTR are order-dependent" % ((eps,) + RQO[eps]))
+
+# =================================== PART II: Sigma_N ===================================
 def ids(a):
-    a = np.asarray(a)
-    return np.unique(a, axis=0, return_inverse=True)[1].ravel() if a.ndim > 1 else np.unique(a, return_inverse=True)[1]
+    a = np.asarray(a); return np.unique(a, axis=0, return_inverse=True)[1].ravel() if a.ndim > 1 else np.unique(a, return_inverse=True)[1]
 def mi(a, b):
     ia, ib = ids(a), ids(b); na, nb = ia.max() + 1, ib.max() + 1
     c = np.bincount(ia * nb + ib, minlength=na * nb).reshape(na, nb).astype(float); p = c / c.sum()
     pa = p.sum(1, keepdims=True); pb = p.sum(0, keepdims=True); nz = p > 0
     return float((p[nz] * np.log2(p[nz] / (pa @ pb)[nz])).sum())
 def cmi(a, b, cnd):
-    ic = ids(cnd); tot = 0.0; a = np.asarray(a); b = np.asarray(b)
-    if ic.max() + 1 == len(ic): return 0.0                    # every conditioning value occurs once: each term is MI of one point = 0
+    ic = ids(cnd); a = np.asarray(a); b = np.asarray(b); tot = 0.0
     for v in range(ic.max() + 1):
         s = ic == v; tot += s.mean() * mi(a[s], b[s])
     return tot
-def ent(a): ia = ids(a); p = np.bincount(ia) / len(ia); return float(-(p * np.log2(p)).sum())
 def between(vals, groups):
     vals = np.asarray(vals, dtype=float); ig = ids(groups); mu = vals.mean(); tot = 0.0
     for v in range(ig.max() + 1):
@@ -136,219 +332,131 @@ def between(vals, groups):
 def ks(a, b):
     a = np.sort(a); b = np.sort(b); z = np.concatenate([a, b])
     return float(np.abs(np.searchsorted(a, z, side="right") / len(a) - np.searchsorted(b, z, side="right") / len(b)).max())
-HV = sorted(set(H1.tolist()))
-pairs_k = [(np.arange(N - k), np.arange(k, N), k) for k in range(1, 31)]
-I_ALL = np.concatenate([p[0] for p in pairs_k]); J_ALL = np.concatenate([p[1] for p in pairs_k]); K_ALL = np.concatenate([np.full(len(p[0]), p[2]) for p in pairs_k])
-DT_ALL = t[J_ALL] - t[I_ALL]; dtv, dtc = np.unique(DT_ALL, return_counts=True); DT_KEEP = np.isin(DT_ALL, dtv[dtc >= 30])
-log("PARAMETER 2B D1: pairs (n, n+k) for k = 1..30 ; D1(dt) over dt values carried by >= 30 pairs (%d values, %d..%d days)" % ((dtc >= 30).sum(), dtv[dtc >= 30].min(), dtv[dtc >= 30].max()))
-hp_mask = Hprev >= 0
-ACT = np.nonzero(INC.sum(0) > 0)[0]
-
-# =============================== all quantities, for one state order p ===============================
-def quantities(p, full=False):
+def dcenter(D):
+    return D - D.mean(0, keepdims=True) - D.mean(1, keepdims=True) + D.mean()
+def dcor(Ac, Bc):
+    v = (Ac * Bc).mean(); va = (Ac * Ac).mean(); vb = (Bc * Bc).mean()
+    return float(np.sqrt(max(v, 0) / np.sqrt(va * vb))) if va > 0 and vb > 0 else 0.0
+DM = np.abs(M[:, None, :] - M[None, :, :]).sum(2).astype(float)
+TH = phi[:-1] * 100 + H1; DTH = (TH[:, None] != TH[None, :]).astype(float); DTHc = dcenter(DTH)
+REPALL = dict(REP); [REPALL.__setitem__("m%d" % i, M[:, i]) for i in range(8)]
+for r in CFG["representations_for_information_quantities"]: require(r in REPALL, "unknown representation " + r)
+G7 = np.where(H1 >= 7, 7, H1)
+def quantities(p):
     m = M[p]; y = Y[p]; x = X[p]; c = Cv[p]; jj = J[p]; ff = F[p]; nf = NF[p]; dm = DIM[p]; pat = PAT[p]; cls = CLS[p]; inx = INX[p]; inc = INC[p]
-    Q_ = {}; v = np.diff(m, axis=0)
-    L1 = np.abs(v).sum(1); L2s = (v * v).sum(1); Li = np.abs(v).max(1)
-    # ---- 2A facet incidence vs phi_n and vs h_n ----
-    Q_["2A I(phi_n; |F(m_n)|)"] = mi(phi, nf); Q_["2A I(phi_n; dim minimal face)"] = mi(phi, dm); Q_["2A I(phi_n; F(m_n) as a set)"] = mi(phi, pat)
-    Q_["2A I(h_n; |F(m_n)|)"] = mi(Hprev[hp_mask], nf[hp_mask]); Q_["2A I(h_n; dim minimal face)"] = mi(Hprev[hp_mask], dm[hp_mask]); Q_["2A I(h_n; F(m_n) as a set)"] = mi(Hprev[hp_mask], pat[hp_mask])
-    for f in ACT:
-        Q_["2A I(phi_n; [facet %d tight])" % f] = mi(phi, inc[:, f]); Q_["2A I(h_n; [facet %d tight])" % f] = mi(Hprev[hp_mask], inc[hp_mask, f])
-    # ---- 2A conditional sub-clouds E_phi: barycentre and dispersion ----
-    mu = m.mean(0); Q_["2A between-phi barycentre SS"] = float(sum((phi == g).sum() * ((m[phi == g].mean(0) - mu) ** 2).sum() for g in np.unique(phi)))
-    dev = np.array([((m[n] - m[phi == phi[n]].mean(0)) ** 2).sum() for n in range(N)]) if full else None
-    sq = ((m - np.array([m[phi == g].mean(0) for g in range(7) if (phi == g).any()])[ids(phi)]) ** 2).sum(1)
-    Q_["2A between-phi dispersion SS"] = between(sq, phi)
-    # ---- 2A interior / boundary / inner boundary sequences ----
-    Q_["2A I(class_n; class_n+1)"] = mi(cls[:-1], cls[1:])
-    Q_["2A transitions interior<->boundary"] = float((np.diff((nf > 0).astype(int)) != 0).sum())
-    Q_["2A transitions inner-boundary on/off"] = float((np.diff(inx.astype(int)) != 0).sum())
-    # ---- 2B step norms by h_{n+1} ----
-    for nm, arr in (("L1", L1), ("L2", np.sqrt(L2s)), ("Linf", Li)):
-        Q_["2B between-h(each value) mean ||v||_%s" % nm] = between(arr, H1)
+    q = {}; v = np.diff(m, axis=0); l1 = np.abs(v).sum(1); l2 = np.sqrt((v * v).sum(1)); li = np.abs(v).max(1)
+    # conditions 1 and 2 on raw states (non-degenerate: distance correlation)
+    Dp = DM[np.ix_(p, p)]
+    q["C1 dCor(m_n, m_n+1) [raw states]"] = dcor(dcenter(Dp[:-1, :-1]), dcenter(Dp[1:, 1:]))
+    q["C2 dCor((phi_n,h_n+1), m_n+1) [raw states]"] = dcor(DTHc, dcenter(Dp[1:, 1:]))
+    for r in CFG["representations_for_information_quantities"]:
+        R = REPALL[r][p]
+        q["C1 I(R_n; R_n+1) R=%s" % r] = mi(R[:-1], R[1:]); q["C2 I((phi_n,h_n+1); R_n+1) R=%s" % r] = mi(TH, R[1:])
+        q["TE (phi_n,h_n+1)->R_n+1 | R_n, R=%s" % r] = cmi(R[1:], TH, R[:-1])
+    # condition 3
+    da = np.abs(m[JA] - m[IA]).sum(1)
+    q["C3 D1(dt) between-dt SS"] = between(da[KEEP], DTA[KEEP]); q["C3 D1(dt) slope"] = float(np.polyfit(DTA[KEEP], da[KEEP], 1)[0]); q["2B D1(dn) between-k SS"] = between(da, KA)
+    # 2A
+    q["2A I(phi_n; facet set)"] = mi(phi, pat); q["2A I(phi_n; dim)"] = mi(phi, dm); q["2A I(phi_n; class)"] = mi(phi, cls)
+    q["2A I(h_n+1; facet set_n)"] = mi(H1, pat[:-1]); q["2A I(h_n+1; dim_n)"] = mi(H1, dm[:-1]); q["2A I(h_n; facet set_n)"] = mi(H1, pat[1:]); q["2A I(h_n; dim_n)"] = mi(H1, dm[1:])
+    q["2A I(class_n; class_n+1)"] = mi(cls[:-1], cls[1:])
+    q["2A between-phi barycentre SS"] = float(sum((phi == g).sum() * ((m[phi == g].mean(0) - m.mean(0)) ** 2).sum() for g in PHIV))
+    cnt_phi = np.array([(inc[phi == g].sum(0) > 0) for g in PHIV if (phi == g).sum() >= 100])
+    q["2A support asymmetry: facets absent in a large phi group but present overall"] = float(((cnt_phi == 0) & (inc.sum(0) > 0)[None, :]).sum())
+    # 2B
+    for nm, arr in (("L1", l1), ("L2", l2), ("Linf", li)):
+        q["2B between-h ||v||_%s" % nm] = between(arr, H1)
         for g1, g2 in ((3, 4), (3, 7), (4, 7)):
             s1 = H1 == g1; s2 = (H1 >= 7) if g2 == 7 else (H1 == g2)
-            lab = "%d vs %s" % (g1, ">=7" if g2 == 7 else str(g2))
-            Q_["2B KS ||v||_%s, h=%s" % (nm, lab)] = ks(arr[s1], arr[s2])
-            Q_["2B mean diff ||v||_%s, h=%s" % (nm, lab)] = float(arr[s1].mean() - arr[s2].mean())
-    # ---- 2B lag-k geometry ----
-    nv = np.sqrt((v * v).sum(1)); nv[nv == 0] = 1
-    for k in range(1, 11):
-        Q_["2B lag-%d mean <v_n, v_n+k>" % k] = float((v[:-k] * v[k:]).sum(1).mean())
-        Q_["2B lag-%d mean cos(v_n, v_n+k)" % k] = float(((v[:-k] * v[k:]).sum(1) / (nv[:-k] * nv[k:])).mean())
-    d_all = np.abs(m[J_ALL] - m[I_ALL]).sum(1)
-    Q_["2B D1(dn=k) between-k SS"] = between(d_all, K_ALL)
-    Q_["2B D1(dt) between-dt SS"] = between(d_all[DT_KEEP], DT_ALL[DT_KEEP])
-    Q_["2B D1(dt) slope (least squares)"] = float(np.polyfit(DT_ALL[DT_KEEP], d_all[DT_KEEP], 1)[0])
-    # ---- 2B skeleton distance ----
-    sk = np.where(VSET[p][1:], DMIN[p][:-1], 99).min(1)
-    Q_["2B mean skeleton step distance (simplex option)"] = float(sk.mean()); Q_["2B I(h_n+1; skeleton step distance) (simplex option)"] = mi(H1, sk)
-    skn = np.where(VNEAR[p][1:], DMIN_N[p][:-1], 99).min(1)
-    Q_["2B mean skeleton step distance (nearest-vertex option)"] = float(skn.mean()); Q_["2B I(h_n+1; skeleton step distance) (nearest-vertex option)"] = mi(H1, skn)
-    # ---- 2C insertion cells j ----
-    Q_["2C I(j_n; j_n+1)"] = mi(jj[:-1], jj[1:]); Q_["2C I(phi_n; j_n)"] = mi(phi, jj)
-    Q_["2C I(j_n; j_n+1 | h_n+1)"] = cmi(jj[:-1], jj[1:], H1); Q_["2C I(h_n+1; j_n+1 | j_n)"] = cmi(H1, jj[1:], jj[:-1])
-    # ---- 2C contraction ratio ----
-    rho = np.abs(np.diff(y, axis=0)).sum(1) / (np.abs(np.diff(x, axis=0)).sum(1) + np.abs(np.diff(c)))
-    Q_["2C between-h mean rho"] = between(rho, H1); Q_["2C between-(j_n,j_n+1) mean rho"] = between(rho, jj[:-1] * 7 + jj[1:])
-    # ---- 2C fibre sizes ----
-    Q_["2C I(f_n; f_n+1)"] = mi(ff[:-1], ff[1:]); Q_["2C I(phi_n; f_n)"] = mi(phi, ff)
+            q["2B KS ||v||_%s h=%d vs %s" % (nm, g1, ">=7" if g2 == 7 else g2)] = ks(arr[s1], arr[s2])
+    dot = (v[:-1] * v[1:]).sum(1)
+    q["2B mean v_n.v_n+1"] = float(dot.mean()); q["2B mean cos(v_n,v_n+1)"] = float((dot / (l2[:-1] * l2[1:])).mean())
+    for k in CFG["lags_vector"][1:]:
+        q["2B mean v_n.v_n+%d" % k] = float((v[:-k] * v[k:]).sum(1).mean())
+    q["2B mean cos(v_n, centroid - m_n)"] = float(((v * (CENTf[None, :] - m[:-1])).sum(1) / (l2 * np.sqrt(((CENTf[None, :] - m[:-1]) ** 2).sum(1)))).mean())
+    sk = np.where(VNEAR[p][1:], DMIN[p][:-1], 99).min(1)
+    q["2B mean skeleton step distance"] = float(sk.mean()); q["2B between-h skeleton distance"] = between(sk, H1)
+    # 2C
+    q["2C I(j_n; j_n+1)"] = mi(jj[:-1], jj[1:]); q["2C I(phi_n; j_n)"] = mi(phi, jj); q["2C I(j_n+1; h_n+1 | j_n)"] = cmi(jj[1:], H1, jj[:-1])
+    pres = {(a, b) for a, b in zip(jj[:-1], jj[1:])}
+    q["2C support asymmetry: (j,j') absent at a large h but present overall"] = float(sum(len(pres - {(a, b) for a, b in zip(jj[:-1][H1 == g], jj[1:][H1 == g])}) for g in HV if (H1 == g).sum() >= 100))
+    num = np.abs(np.diff(y, axis=0)).sum(1); den = np.abs(np.diff(x, axis=0)).sum(1) + np.abs(np.diff(c)); rho = num / den
+    q["2C isometry count (Delta_n = 0)"] = float((den == num).sum()); q["2C between-h rho"] = between(rho, H1); q["2C between-(j,j') rho"] = between(rho, jj[:-1] * 7 + jj[1:])
+    q["2C I(h_n+1; isometry)"] = mi(H1, den == num)
+    q["2C I(f_n; f_n+1)"] = mi(ff[:-1], ff[1:]); q["2C I(phi_n; f_n)"] = mi(phi, ff)
     a1 = (ff[:-1] == 1) & inx[:-1]; a2 = (ff[:-1] == 1) & ~inx[:-1]
-    Q_["2C mean f_n+1 after (f_n=1, C in x) minus after (f_n=1, C not in x)"] = float(ff[1:][a1].mean() - ff[1:][a2].mean())
-    Q_["2C KS f_n+1 after (f_n=1, C in x) vs (f_n=1, C not in x)"] = ks(ff[1:][a1], ff[1:][a2])
-    # ---- 2D information: literal S_n = m_n ----
-    Q_["2D I(S_n; S_n+1)  [S = m, as specified]"] = mi(m[:-1], m[1:])
-    Q_["2D I((phi_n, h_n+1); S_n+1)  [as specified]"] = mi(phi[:-1] * 100 + H1, m[1:])
-    Q_["2D TE (phi_n,h_n+1) -> S_n+1 = I(S_n+1; (phi_n,h_n+1) | S_n)  [as specified]"] = cmi(m[1:], phi[:-1] * 100 + H1, m[:-1])
-    # ---- 2D SUPPLEMENTARY projections of S (labelled; they do not replace the specified quantities) ----
-    for i in range(8):
-        Q_["2D SUPPLEMENTARY I(m_n,%d; m_n+1,%d)" % (i, i)] = mi(m[:-1, i], m[1:, i])
-        Q_["2D SUPPLEMENTARY I((phi_n,h_n+1); m_n+1,%d)" % i] = mi(phi[:-1] * 100 + H1, m[1:, i])
-    for nm, arr in (("j", jj), ("f", ff), ("class", cls), ("|F|", nf)):
-        Q_["2D SUPPLEMENTARY I(%s_n; %s_n+1)" % (nm, nm)] = mi(arr[:-1], arr[1:])
-        Q_["2D SUPPLEMENTARY I((phi_n,h_n+1); %s_n+1)" % nm] = mi(phi[:-1] * 100 + H1, arr[1:])
-        Q_["2D SUPPLEMENTARY TE (phi,h)->%s" % nm] = cmi(arr[1:], phi[:-1] * 100 + H1, arr[:-1])
-    if full: Q_["_aux"] = dict(L1=L1, L2s=L2s, Li=Li, rho=rho, sk=sk, skn=skn, d_all=d_all)
-    return Q_
-
-IDX = np.arange(N); obs = quantities(IDX, full=True); aux = obs.pop("_aux")
-names = list(obs)
-
-# =============================== exact descriptive outputs ===============================
-log("\n=== 2A facet incidence ===")
-log("[2A] |F(m_n)| distribution %s ; dimension of the minimal face %s ; distinct facet sets F(m_n): %d"
-    % (dict(sorted(collections.Counter(NF.tolist()).items())), dict(sorted(collections.Counter(DIM.tolist()).items())), len(pat_ids)))
-log("[2A] |F| by phi:"); [log("     phi=%d: %s" % (g, dict(sorted(collections.Counter(NF[phi == g].tolist()).items())))) for g in range(7) if (phi == g).any()]
-log("[2A] dim minimal face by phi:"); [log("     phi=%d: %s" % (g, dict(sorted(collections.Counter(DIM[phi == g].tolist()).items())))) for g in range(7) if (phi == g).any()]
-log("[2A] |F| by h_n:"); [log("     h_n=%d: %s" % (g, dict(sorted(collections.Counter(NF[Hprev == g].tolist()).items())))) for g in HV]
-log("\n=== 2A sub-clouds E_phi (exact) ===")
-for g in range(7):
-    s = np.nonzero(phi == g)[0]
-    if not len(s): continue
-    rows_g = [tuple(int(v) for v in M[n]) for n in s]
-    bc = [Fr(sum(r[k] for r in rows_g), len(rows_g)) for k in range(8)]
-    cov = [[Fr(sum((r[a] - bc[a]) * (r[b] - bc[b]) for r in rows_g), len(rows_g)) for b in range(8)] for a in range(8)]
-    log("[2A] phi=%d n=%4d barycentre = (%s) ; inertia (covariance) diagonal = (%s) ; trace = %s = %.4f"
-        % (g, len(s), ", ".join(str(x) for x in bc), ", ".join("%.3f" % float(cov[a][a]) for a in range(8)), sum(cov[a][a] for a in range(8)), float(sum(cov[a][a] for a in range(8)))))
-exe = shutil.which("normaliz")
-for g in range(7):
-    pts = sorted({tuple(int(v) for v in M[n][:7]) for n in range(N) if phi[n] == g})
-    if not pts: continue
-    if not exe: log("[2A] conv(E_phi) phi=%d: SKIPPED (normaliz not installed)" % g); continue
-    if len(pts) == 1: log("[2A] conv(E_phi) phi=%d: a single point" % g); continue
-    with tempfile.TemporaryDirectory() as td:
-        f_ = os.path.join(td, "e.in")
-        open(f_, "w").write("amb_space 7\nvertices %d\n%s\nVolume\nSupportHyperplanes\n" % (len(pts), "\n".join(" ".join(map(str, p_)) + " 1" for p_ in pts)))
-        try:
-            subprocess.run([exe, "-x=4", f_], capture_output=True, text=True, timeout=300); o = open(os.path.join(td, "e.out")).read()
-        except subprocess.TimeoutExpired:
-            log("[2A] conv(E_phi) phi=%d n=%d: NOT COMPUTED (Normaliz exceeded 300 s)" % (g, len(pts))); continue
-    gi = lambda pat_: (re.search(pat_, o).group(1) if re.search(pat_, o) else "?")
-    da = gi(r"affine dimension of the polyhedron = (\d+)"); vo = gi(r"volume \(lattice normalized\) = (\d+)")
-    log("[2A] conv(E_phi) phi=%d n=%4d: affine dimension %s ; vertices %s ; facets %s ; normalized volume %s%s" % (
-        g, len(pts), da, gi(r"(\d+) vertices of polyhedron"), gi(r"(\d+) support hyperplanes"), vo, (" = %.6f of P_128" % (int(vo) / 33693524850)) if (da == "7" and vo != "?") else ""))
-log("\n=== 2A interior / boundary / inner boundary along n ===")
-tm = np.zeros((3, 3), dtype=int)
-for a, b in zip(CLS[:-1], CLS[1:]): tm[a, b] += 1
-log("[2A] classes: interior %d, boundary (C not in x) %d, inner boundary (C in x) %d" % tuple(np.bincount(CLS, minlength=3)))
-log("[2A] transition counts class_n -> class_n+1 (rows/cols: interior, boundary, inner boundary): %s" % tm.tolist())
-log("\n=== 2B step norms by h_{n+1} (exact integers; L2 shown as sqrt of the exact integer L2^2) ===")
-for g in HV:
-    s = H1 == g
-    for nm, arr in (("L1", aux["L1"]), ("L2^2", aux["L2s"]), ("Linf", aux["Li"])):
-        a_ = np.sort(arr[s]); qn = lambda q: int(a_[min(len(a_) - 1, int(q * (len(a_) - 1)))])
-        log("[2B] h=%2d n=%4d %-5s mean %s = %.3f ; min %d q25 %d median %d q75 %d max %d" % (g, s.sum(), nm, Fr(int(a_.sum()), len(a_)), a_.mean(), a_[0], qn(.25), qn(.5), qn(.75), a_[-1]))
-log("[2B] D1(dn = k), k = 1..30: %s" % ", ".join("%d:%.2f" % (k, aux["d_all"][K_ALL == k].mean()) for k in range(1, 31)))
-log("[2B] D1(dt) for dt with >= 30 pairs: %s" % ", ".join("%d:%.2f" % (d, aux["d_all"][DT_ALL == d].mean()) for d in dtv[dtc >= 30]))
-log("[2B] skeleton step distances, simplex option: %s ; nearest-vertex option: %s" % (dict(sorted(collections.Counter(aux["sk"].tolist()).items())), dict(sorted(collections.Counter(aux["skn"].tolist()).items()))))
-log("\n=== 2C insertion cells: T_ab(h) = counts of (j_n -> j_n+1) given h_n+1 ===")
-for g in HV + ["all"]:
-    s = (H1 == g) if g != "all" else np.ones(N - 1, dtype=bool); T = np.zeros((7, 7), dtype=int)
-    for a, b in zip(J[:-1][s], J[1:][s]): T[a, b] += 1
-    used = [a for a in range(7) if T[a].any() or T[:, a].any()]
-    log("[2C] h=%s (n=%d): rows j_n, cols j_n+1 over j in %s: %s" % (g, s.sum(), used, [[int(T[a, b]) for b in used] for a in used]))
-rho_ex = [Fr(int(a), int(b)) for a, b in zip(np.abs(np.diff(Y, axis=0)).sum(1), np.abs(np.diff(X, axis=0)).sum(1) + np.abs(np.diff(Cv)))]
-log("[2C] contraction ratio rho_n (exact): <= 1 at all %d steps: %s ; = 1 at %d steps" % (len(rho_ex), all(r <= 1 for r in rho_ex), sum(r == 1 for r in rho_ex)))
-for g in HV: log("[2C] rho by h=%2d: n=%4d mean %.4f" % (g, (H1 == g).sum(), aux["rho"][H1 == g].mean()))
-for a in range(7):
-    for b in range(7):
-        s = (J[:-1] == a) & (J[1:] == b)
-        if s.any(): log("[2C] rho by (j_n,j_n+1)=(%d,%d): n=%4d mean %.4f" % (a, b, s.sum(), aux["rho"][s].mean()))
-a1 = (F[:-1] == 1) & INX[:-1]; a2 = (F[:-1] == 1) & ~INX[:-1]
-log("[2C] f_n+1 after (f_n=1, C in x): %s ; after (f_n=1, C not in x): %s" % (dict(sorted(collections.Counter(F[1:][a1].tolist()).items())), dict(sorted(collections.Counter(F[1:][a2].tolist()).items()))))
-log("\n=== 2D the specified information quantities with S_n = m_n ===")
-Hm = ent(M[1:]); Hph = ent(phi[:-1] * 100 + H1)
-log("NON-IDENTIFIABLE 2D: all %d states are distinct, so for EVERY order in Sigma_N the plug-in values are fixed: "
-    "I(S_n;S_n+1) = H(S_n+1) = log2(%d) = %.4f, I((phi,h);S_n+1) = H(phi_n,h_n+1) = %.4f, TE = 0 (each S_n value occurs once). "
-    "These three numbers cannot distinguish the observed order from any permutation; they are reported, and the supplementary projections are listed separately." % (N, N - 1, Hm, Hph))
-
-# =============================== Sigma_N ===============================
-import multiprocessing as mp
+    q["2C KS f_n+1 after f_n=1 (C in x vs not)"] = ks(ff[1:][a1], ff[1:][a2])
+    # functional rule (conflict fraction among repeated contexts, with time)
+    for r in CFG["functional_rule"]["representations"]:
+        R = REP[r][p]; ctx = collections.defaultdict(set); cnt = collections.Counter()
+        for n in range(N - 1):
+            key = (int(R[n]), int(phi[n]), int(H1[n])); ctx[key].add(int(R[n + 1])); cnt[key] += 1
+        rep = [k_ for k_ in cnt if cnt[k_] >= 2]
+        q["FR conflict fraction k=1 with (phi,h), R=%s" % r] = (sum(1 for k_ in rep if len(ctx[k_]) > 1) / len(rep)) if rep else 0.0
+    Dyp = Dy[np.ix_(p, p)]
+    for k in CFG["functional_rule"]["memories_k"]:
+        mean_sd, fnn = nn_succ(Dyp, k); q["FR nearest-neighbour mean successor distance k=%d" % k] = mean_sd; q["FR false-neighbour fraction k=%d" % k] = fnn
+    return q
+IDX = np.arange(N); obs = quantities(IDX); names = list(obs)
 def _chunk(args):
-    seed_seq, nper = args; rg = np.random.default_rng(seed_seq); out = []
+    ss, nper = args; rg = np.random.default_rng(ss); out = []
     for _ in range(nper):
         qq = quantities(rg.permutation(N)); out.append([qq[k] for k in names])
     return out
-NW = 4; per = [B // NW + (1 if i < B % NW else 0) for i in range(NW)]
-log("\nrunning %d permutations of the state index (dates fixed) in %d deterministic streams (SeedSequence(%d).spawn(%d)) ..." % (B, NW, SEED, NW))
+def _rqa_chunk(args):
+    ss, nper = args; rg = np.random.default_rng(ss); out = []
+    for _ in range(nper):
+        p = rg.permutation(N); Dp = Dy[np.ix_(p, p)]; out.append([v for eps in EPS for v in rqa(Dp, eps)[1:]])
+    return out
+log("\n" + "=" * 30 + " PART II - Sigma_N (secondary) " + "=" * 30)
+seqs = np.random.SeedSequence(SEED).spawn(2 * NW)
+per = [B // NW + (1 if i < B % NW else 0) for i in range(NW)]; perR = [B_RQA // NW + (1 if i < B_RQA % NW else 0) for i in range(NW)]
+log("permutation streams: SeedSequence(%d).spawn(%d) ; %d workers ; B = %d ; B_RQA = %d" % (SEED, 2 * NW, NW, B, B_RQA))
 with mp.get_context("fork").Pool(NW) as pool:
-    chunks = pool.map(_chunk, list(zip(np.random.SeedSequence(SEED).spawn(NW), per)))
-arr = np.array([row for ch in chunks for row in ch])
-PERM = {k: arr[:, i] for i, k in enumerate(names)}
-log("     done (%.0fs)" % (time.time() - T0))
-# RQA
-Dy = np.abs(Y[:, None, :] - Y[None, :, :]).sum(2); iu = np.triu_indices(N, 1)
-EPS = [int(np.quantile(Dy[iu], q)) for q in (0.01, 0.05)]
-log("PARAMETER 2D recurrence: the specification gives no epsilon ; distance L1 on y (= 7 x Wasserstein-1 between the merged multisets), epsilon = 1%% and 5%% quantiles of all pairwise distances = %s, l_min = 2" % EPS)
-def rqa(D, eps):
-    R = D <= eps; n = len(D); rec = 0; lines = collections.Counter()
-    for d in range(1, n):
-        dg = np.diagonal(R, d).astype(np.int8); rec += int(dg.sum())
-        if dg.any():
-            e = np.diff(np.concatenate([[0], dg, [0]])); st_ = np.nonzero(e == 1)[0]; en = np.nonzero(e == -1)[0]
-            for L in (en - st_): lines[int(L)] += 1
-    inl = sum(L * c for L, c in lines.items() if L >= 2); pl = np.array([c for L, c in lines.items() if L >= 2], dtype=float)
-    return rec / (n * (n - 1) / 2), (inl / rec if rec else 0.0), (float(-(pl / pl.sum() * np.log2(pl / pl.sum())).sum()) if pl.size else 0.0)
-for eps in EPS:
-    o = rqa(Dy, eps); pr = np.array([rqa(Dy[np.ix_(p_, p_)], eps) for p_ in (RNG.permutation(N) for _ in range(B_RQA))])
-    for i, nm in enumerate(("RR", "DET", "ENTR")):
-        k = "2D %s (eps=%d)" % (nm, eps); obs[k] = o[i]; PERM[k] = pr[:, i]; names.append(k)
-log("NOTE 2D: RR is invariant under every permutation of the state index (it counts recurrent pairs of the same point set), so it is DEGENERATE against Sigma_N by construction ; DET and ENTR depend on the order")
-log("     RQA done (%.0fs)" % (time.time() - T0))
+    ch = pool.map(_chunk, list(zip(seqs[:NW], per)))
+    chR = pool.map(_rqa_chunk, list(zip(seqs[NW:], perR)))
+ARR = np.array([r for c_ in ch for r in c_]); PERM = {k: ARR[:, i] for i, k in enumerate(names)}
+ARRR = np.array([r for c_ in chR for r in c_])
+for i, (eps, nm) in enumerate([(e, n_) for e in EPS for n_ in ("DET", "ENTR")]):
+    k = "2D RQA %s (eps=%d)" % (nm, eps); obs[k] = RQO[eps][1 if nm == "DET" else 2]; PERM[k] = ARRR[:, i]; names.append(k)
+log("     permutations done (%.0fs)" % (time.time() - T0))
+degen = [k for k in names if PERM[k].max() - PERM[k].min() < 1e-12]
+require(not degen, "degenerate quantities over Sigma_N (forbidden by the specification): %s" % degen)
+log("[II] no quantity is constant over Sigma_N (degeneracy check passed for all %d quantities)" % len(names))
+res = {}; e_lo, e_hi = CFG["decision"]["envelope"]
+for k in names:
+    pd = PERM[k]; o = obs[k]; lo, hi = np.quantile(pd, [e_lo, e_hi])
+    pl_ = (1 + (pd <= o + 1e-12).sum()) / (len(pd) + 1); pu_ = (1 + (pd >= o - 1e-12).sum()) / (len(pd) + 1)
+    res[k] = dict(o=o, lo=lo, hi=hi, p=min(1.0, 2 * min(pl_, pu_)), inside=bool(lo - 1e-12 <= o <= hi + 1e-12))
+order = sorted(names, key=lambda k: res[k]["p"]); prev = 1.0
+for r_, k in reversed(list(enumerate(order, 1))): prev = min(prev, res[k]["p"] * len(order) / r_); res[k]["q"] = prev
+log("%-74s %11s %25s %8s %8s %s" % ("quantity", "observed", "Sigma_N central 95%", "p(2s)", "q_BH", "flag"))
+for k in names:
+    r = res[k]; log("%-74s %11.5g [%11.5g,%11.5g] %8.4f %8.4f %s" % (k[:74], r["o"], r["lo"], r["hi"], r["p"], r["q"], ("OUTSIDE" if not r["inside"] else "") + ("  q<%.2f" % CFG["decision"]["fdr_q"] if r["q"] < CFG["decision"]["fdr_q"] else "")))
 
-# =============================== Section 3: decision ===============================
-res = {}
-for k in names:
-    pd = PERM[k]; o = obs[k]; lo, hi = np.quantile(pd, [0.025, 0.975]); nb = len(pd)
-    pl_ = (1 + (pd <= o + 1e-12).sum()) / (nb + 1); pu_ = (1 + (pd >= o - 1e-12).sum()) / (nb + 1)
-    res[k] = dict(o=o, lo=lo, hi=hi, p=min(1.0, 2 * min(pl_, pu_)), inside=bool(lo - 1e-12 <= o <= hi + 1e-12), degenerate=bool(pd.max() - pd.min() < 1e-12))
-keys = sorted(res, key=lambda k: res[k]["p"]); mt = len(keys); prev = 1.0
-for r_, k in reversed(list(enumerate(keys, 1))):
-    prev = min(prev, res[k]["p"] * mt / r_); res[k]["q"] = prev
-log("\n%-78s %11s %23s %8s %8s %s" % ("quantity (section of the specification)", "observed", "Sigma_N central 95%", "p(2s)", "q_BH", "flag"))
-for k in names:
-    r = res[k]
-    flag = "DEGENERATE" if r["degenerate"] else ("OUTSIDE" if not r["inside"] else "") + ("  q<0.05" if r["q"] < 0.05 else "")
-    log("%-78s %11.5g [%10.5g,%10.5g] %8.4f %8.4f %s" % (k[:78], r["o"], r["lo"], r["hi"], r["p"], r["q"], flag))
-c1, c2 = res["2D I(S_n; S_n+1)  [S = m, as specified]"], res["2D I((phi_n, h_n+1); S_n+1)  [as specified]"]
-c3a, c3b = res["2B D1(dt) between-dt SS"], res["2B D1(dt) slope (least squares)"]
-log("\n=== Section 3: decision criterion ===")
-log("condition 1  I(S_n;S_n+1) within Sigma_N bounds: %s%s" % (c1["inside"], " (NON-IDENTIFIABLE: identical for every permutation)" if c1["degenerate"] else ""))
-log("condition 2  I((phi_n,h_n+1);S_n+1) within Sigma_N bounds: %s%s" % (c2["inside"], " (NON-IDENTIFIABLE: identical for every permutation)" if c2["degenerate"] else ""))
-log("condition 3  D1(dt) constant: between-dt SS within bounds: %s (p=%.4f) ; slope within bounds: %s (p=%.4f)" % (c3a["inside"], c3a["p"], c3b["inside"], c3b["p"]))
-sig = [k for k in names if res[k]["q"] < 0.05 and not res[k]["degenerate"]]
-out_ = [k for k in names if not res[k]["inside"] and not res[k]["degenerate"]]
-def operator_type(k):
-    if "phi" in k and "h" not in k.replace("phi", ""): return "phi-dependence -> periodic modulation on subsets of P_128"
-    if ("h_n" in k or "h=" in k or "between-h" in k or "dt" in k or "(phi_n,h" in k or "(phi,h)" in k): return "h/time-gap dependence -> interval-dependent dynamics in V_0" if "phi" not in k else "(phi,h) dependence -> non-autonomous coupling"
-    return "(m_n, j_n) -> (m_n+1, j_n+1) dependence -> transition/memory law within the PL cells"
-log("quantities outside the central 95%% interval of Sigma_N: %d of %d (about %.1f expected by chance alone)" % (len(out_), len(names) - sum(res[k]["degenerate"] for k in names), 0.05 * (len(names) - sum(res[k]["degenerate"] for k in names))))
-log("quantities significant after Benjamini-Hochberg (q < 0.05): %d" % len(sig))
-for k in sig: log("   %s  ->  %s" % (k, operator_type(k)))
-if not sig and c3a["inside"] and c3b["inside"]:
-    log("DECISION: conditions 1-2 are non-identifiable on these data (all states distinct) ; condition 3 holds ; no quantity deviates after multiple-testing correction "
-        "-> within the resolution of these quantities, the data are consistent with case A (t_n an order index not coupled to the geometry of P_128 or to Phi). "
-        "This is a statement about these measured quantities and B permutations, not a proof that no coupling exists.")
+# =================================== PART III: decision ===================================
+log("\n" + "=" * 30 + " PART III - decision (section 4) " + "=" * 30)
+fq = CFG["decision"]["fdr_q"]; sig = [k for k in names if res[k]["q"] < fq]
+outside = [k for k in names if not res[k]["inside"]]
+log("quantities outside the central 95%% of Sigma_N: %d of %d (%.1f expected by chance) ; significant after BH (q < %.2f): %d" % (len(outside), len(names), 0.05 * len(names), fq, len(sig)))
+def ctype(k):
+    if "(phi_n,h_n+1)" in k or "(phi,h)" in k: return "joint (phi_n, h_n+1) dependence"
+    if "phi" in k: return "phi-dependence -> periodic modulation on subsets of P_128"
+    if "h_n" in k or "h=" in k or "between-h" in k or "dt" in k: return "h-dependence -> interval-dependent dynamics in V_0"
+    return "(m_n, j_n) -> (m_n+1, j_n+1) dependence -> constraint/transition law in the PL cells"
+for k in sig: log("   SIGNIFICANT  %-70s -> %s" % (k, ctype(k)))
+if not FINAL:
+    log("DECISION: NOT PRINTED - trial run (B = %d, B_RQA = %d). Only a final run with B >= %d and B_RQA >= %d may state a decision." % (B, B_RQA, PC["min_B_final"], PC["min_B_RQA_final"]))
 else:
-    log("DECISION: deviating quantities listed above define the coupling (section 3, second bullet).")
-log("total time %.0fs ; seed %d ; B = %d ; B_RQA = %d" % (time.time() - T0, SEED, B, B_RQA))
+    c_ok = all(any(k.startswith(pfx) for k in names) for pfx in ("C1 ", "C2 ", "C3 "))
+    require(c_ok, "a decision condition was not measured")
+    cond_sig = [k for k in sig if k[:3] in ("C1 ", "C2 ", "C3 ")]
+    if not sig:
+        log("DECISION: every specified quantity was measured on a non-degenerate representation with B = %d (RQA %d); none deviates from Sigma_N after BH. "
+            "Conditions 1-3 hold within the concentration bounds -> the measured quantities support case A (t_n is an order index not coupled to P_128 or Phi). "
+            "This is a statement about these quantities, not a proof that no coupling of any kind exists." % (B, B_RQA))
+    else:
+        log("DECISION: case A is NOT supported. Deviating quantities (q < %.2f) and the coupling type they define:" % fq)
+        for k in sig: log("   %s -> %s" % (k, ctype(k)))
+        log("   decision conditions among them: %s" % (cond_sig if cond_sig else "none (conditions 1-3 hold; deviations are in other specified quantities)"))
+log("total time %.0fs" % (time.time() - T0))
