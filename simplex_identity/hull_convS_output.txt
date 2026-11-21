@@ -1,7 +1,7 @@
 environment: Python 3.13.18 ; numpy 2.5.3 ; scipy 1.18.1 ; pycddlib (cddlib with GMP rationals)
 [S1] PASS lattice points of 36*Delta_7: 32224114 = C(43,7), all with sum 36
 [S2] PASS |S| = 10898616 = C(37,7) - C(30,7) + 7*C(36,5) (definition: Corollary 2.1)
-[C1] PASS candidates after exact midpoint pruning (d = e_a - e_b, 28 directions): 79   (time 152s)
+[C1] PASS candidates after exact midpoint pruning (d = e_a - e_b, 28 directions): 79   (time 194s)
 [H0] PASS cdd: no equations in the H-representation (conv(S) is full-dimensional in coordinates m0..m6)
 [H1] PASS cdd (exact) facet count: 128
 [H2] PASS every point of S (all 10898616) satisfies every facet inequality (exact int64)
@@ -232,4 +232,5 @@ environment: Python 3.13.18 ; numpy 2.5.3 ; scipy 1.18.1 ; pycddlib (cddlib with
        F7:  -29*m5 + -1*m6 + -1*m7 <= -30                                vertices: 28
        F7:  -29*m5 + -30*m6 + -1*m7 <= -59                               vertices: 28
        F7:  -30*m6 + -1*m7 <= -30                                        vertices: 38
-total time 238s
+total time 303s
+[X1] certificate written: certificates/convS_certificate.json (79 vertices, 128 inequalities, 465 edges, 2915 simplices) sha256 6138ff19a4cb80291fac9398f105ed1ca8a610616e2118522b652cca7c1e2f7d

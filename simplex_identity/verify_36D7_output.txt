@@ -5,12 +5,12 @@ environment: Python 3.13.18 ; numpy 2.5.3 ; data R1/data/jspreadsheet.xlsx sha25
 [A4] PASS D1 (multiset) = D2 (gap inequalities) = D3 (linear system P) on all 32224114 points
 [A5] PASS |S| = 10898616 = C(37,7) - C(30,7) + 7*C(36,5)
 [A6] PASS fibre sizes {'dup': 2638944, 'r=1': 4156425, 'r=2': 2992626, 'r=3': 959175, 'r=4': 142100, 'r=5': 9135, 'r=6': 210, 'r=7': 1} sum to 16273488 = 7*C(37,6)
-    time 168s
+    time 184s
 [B1] PASS pairs (x, C) enumerated: 16273488
 [B2] PASS image of (x,C) -> y (equivalently -> m) equals S exactly (set equality, 10898616 points)
 [B3] PASS (x,C) -> (m,j) is injective: 16273488 distinct images of 16273488 pairs
 [B4] PASS j = #{x_i < C} = y.index(C) and y = (x_1..x_j, C, x_{j+1}..x_6) for every pair (piecewise formula)
-    time 212s
+    time 232s
     permutations surviving the 3000-point sample (necessary condition only): [(0, 1, 2, 3, 4, 5, 6, 7), (0, 1, 2, 3, 4, 6, 5, 7)]
 [C0] PASS vectorised membership agrees on all 10898616 points of S
     (0, 1, 2, 3, 4, 5, 6, 7) maps S into S: True ; points of S mapped outside S: 0
@@ -19,12 +19,12 @@ environment: Python 3.13.18 ; numpy 2.5.3 ; data R1/data/jspreadsheet.xlsx sha25
 [D1] PASS S = P ∩ Z^8 checked in A4; P convex => conv(S) ∩ Z^8 ⊆ P ∩ Z^8 = S (Theorem 4)
 [D2] PASS max of m_7 over S = 31 < 36, so the vertex 36e_7 of T = 36Delta_7 ∩ {m_0<=6} is not in conv(S)
 [D3] PASS |T ∩ Z^8| = C(43,7) - C(36,7) = 23876434
-[E1] PASS rows in file: 4558 ; rows with max(x) <= 37 and C <= 7 (the population studied): 2505
-[E2] PASS x strictly increasing in every selected row
-[E3] PASS all 2,505 records lie in S
-[E4] PASS distinct m among records: 2505
-[E5] PASS records with C in x (m on a facet m_k=0, 1<=k<=6): 405
-[E6] PASS records with at least one zero coordinate in m: 1211
-[E7] PASS L1(y,y') <= L1(x,x') + |C-C'| on all 3136260 record pairs (Theorem 7 instance)
+[E1] PASS rows in file: 4558, all dates distinct
+[E2] PASS regimes: S11 = 1749 records (2011-03-05 .. end, all inside N=37, K=7) ; pre = 756 records before 2011-03-05 with max(x)<=37, C<=7 ; total 2505 (the earlier text pooled them as one set of 2,505; that pooling is withdrawn)
+[E3-pre] PASS [pre] 756 records: x strictly increasing, every m lies in S ; distinct m: 756 ; C in x (m on a facet m_k=0): 111 ; m with a zero coordinate: 331 ; j distribution {0: 453, 1: 234, 2: 60, 3: 8, 4: 1}
+[E3-S11] PASS [S11] 1749 records: x strictly increasing, every m lies in S ; distinct m: 1749 ; C in x (m on a facet m_k=0): 294 ; m with a zero coordinate: 880 ; j distribution {0: 1073, 1: 526, 2: 126, 3: 24}
+[E4-pre] PASS [pre] Theorem 7 instance L1(y,y') <= L1(x,x') + |C-C'|: 285390 pairs, 0 violations (a deterministic property; not a statistic)
+[E4-S11] PASS [S11] Theorem 7 instance L1(y,y') <= L1(x,x') + |C-C'|: 1528626 pairs, 0 violations (a deterministic property; not a statistic)
+[E4-pre x S11] PASS [pre x S11] Theorem 7 instance L1(y,y') <= L1(x,x') + |C-C'|: 1322244 pairs, 0 violations (a deterministic property; not a statistic)
 [E8] PASS witness: m(C=2)-m(C=1) = [1, -1, 0, 0, 0, 0, 0, 0] != m(C=3)-m(C=2) = [0, 1, -1, 0, 0, 0, 0, 0]
-total time 249s
+total time 274s
