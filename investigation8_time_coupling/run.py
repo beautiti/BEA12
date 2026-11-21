@@ -217,6 +217,7 @@ def assemble(obs_o, obs_c, rows):
 
 
 obs, null, curve_extra, CURVE_MS = assemble(o0, c0, res_null)
+assert np.all(np.isfinite(obs)) and np.all(np.isfinite(null)), "non-finite statistic in the main analysis"
 obs_r, null_r, curve_extra_r, _ = assemble(o0, c0, res_rot)
 
 # =================================================================== 4. PHI_HULL
@@ -427,9 +428,12 @@ def run_variant(name):
     oo, cc = stats(O, np.arange(n))
     rows = [stats(O, r.permutation(n)) for _ in range(Bs)]
     out = {}
+    undefined = sorted(k for k in o0 if not np.isfinite(oo[k]))   # e.g. no h>=7 interval in the subset
+    out["_undefined_statistics"] = undefined
     for fam in ["PHI", "H", "TRANS"]:
-        ks = [k for k in o0 if FAM[k] == fam]
+        ks = [k for k in o0 if FAM[k] == fam and k not in undefined]
         ov = np.array([oo[k] for k in ks]); nm_ = np.array([[rw[0][k] for k in ks] for rw in rows])
+        assert np.all(np.isfinite(nm_)), "non-finite null value"
         o_, n_ = orient(ov, nm_, [TAIL[k] for k in ks]); po_, adj_, _ = wy_minp(o_, n_)
         out[fam] = dict(min_p_WY=float(adj_.min()), deviates=bool(adj_.min() <= alpha_f),
                         smallest=[(ks[i], float(po_[i]), float(adj_[i])) for i in np.argsort(po_)[:3]])
