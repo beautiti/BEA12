@@ -4,5 +4,15 @@ parsed: 79 vertices, 128 inequalities
 [I2] PASS every inequality is tight on listed vertices spanning an affine 6-space (it is a facet of conv(V))
 [I3] PASS at every listed point the tight normals (+ the sum constraint) have rank 8: each is a vertex
 [I4] PASS integer points of 36*Delta_7 satisfying all 128 inequalities = S exactly (10898616 points)
-[I5] PASS every edge of P128 at every listed vertex ends at a listed vertex (930 edge walks = 2 x 465 edges): P128 = conv(V)
+[I5a] PASS rays canonical (primitive integer vectors); duplicates produced by DD: 0 ; total rays: 930
+[I5b] PASS every one of the 930 rays is feasible and extreme (rank of tight constraints = 6), checked one by one
+[I5c] PASS DD ray sets equal brute-force ray sets at all 29 vertices with <= 19 tight inequalities
+[I5d] PASS edge relation symmetric, every step t > 0 ; directed edges 930 -> undirected edges 465
+[I5e] PASS cddlib (from the 128 inequalities only): 79 vertices = listed ; 465 undirected edges = edge walks
+[I5] PASS every edge of P128 at every listed vertex ends at a listed vertex: P128 = conv(V) (Balinski connectivity)
 independent check complete: the published 79 vertices and 128 facets describe conv(S) exactly, and conv(S) ∩ Z^8 = S
+
+real	4m5.398s
+user	3m57.148s
+sys	0m6.701s
+exit status: 0

@@ -54,54 +54,116 @@ inside = np.concatenate([((Q[s:s + 1000000] @ A) <= b).all(1) for s in range(0, 
 ok("I4", len(Q) == 32224114 and int(Smask.sum()) == 10898616 and bool((inside == Smask).all()),
    "integer points of 36*Delta_7 satisfying all 128 inequalities = S exactly (%d points)" % int(inside.sum()))
 # (5) completeness: P128 = conv(V).
-# At each listed vertex v, the edges of P128 at v are exactly the extreme rays of the tangent cone
-#   T_v = { d : sum(d) = 0, c.d <= 0 for every inequality c tight at v }.
-# They are computed here by an own exact double-description routine (Fractions; no cddlib). Each edge is walked
-# exactly (ratio test). If every edge from every listed vertex ends at a listed vertex, the listed vertices form a
-# union of connected components of the graph of P128; the graph of a polytope is connected (Balinski), so they are
-# all of its vertices, i.e. P128 = conv(V).
-def extreme_rays(cons):                       # cons: list of 7-vectors a meaning a.d <= 0 in R^7, pointed cone
+# Argument: at a vertex v of a polytope, the edges at v correspond one-to-one to the extreme rays of the tangent cone
+#   T_v = { d in R^8 : sum(d) = 0, c.d <= 0 for every inequality c tight at v }.
+# If every edge at every listed vertex ends at a listed vertex, the listed vertices are closed under adjacency;
+# the graph of a polytope is connected (Balinski 1961), so there is no other vertex: P128 = conv(V).
+# The extreme rays are computed by an own exact double description routine (DD). Because the argument needs ALL rays,
+# the DD output is certified, not trusted:
+#   (5a) every ray is canonical (primitive integer vector), no duplicates
+#   (5b) every ray is feasible (c.d <= 0 for all tight c) and extreme (tight constraints have rank 6 in the 7-space)
+#   (5c) brute-force cross-check of the complete ray set at every vertex with <= 19 tight inequalities:
+#        enumerate all 6-subsets of tight constraints, take the 1-dim solution line, keep feasible directions
+#   (5d) the edge relation is symmetric (v->w found iff w->v found) and every walk has step t > 0
+#   (5e) if pycddlib is installed: the edge set equals the vertex adjacency of P128 computed by cddlib from the 128
+#        inequalities alone (independent implementation); otherwise this is reported as SKIPPED, not as PASS
+def irank(rows):                                   # exact rank of an integer matrix, fraction-free (Bareiss)
+    M = [list(r) for r in rows]; rk = 0; prev = 1
+    if not M: return 0
+    ncol = len(M[0])
+    for col in range(ncol):
+        p = next((i for i in range(rk, len(M)) if M[i][col] != 0), None)
+        if p is None: continue
+        M[rk], M[p] = M[p], M[rk]
+        for i in range(rk + 1, len(M)):
+            M[i] = [(M[rk][col] * M[i][j] - M[i][col] * M[rk][j]) // prev for j in range(ncol)]
+        prev = M[rk][col]; rk += 1
+    return rk
+def prim(v):
+    den = math.lcm(*[Fr(x).denominator for x in v]); w = [int(Fr(x) * den) for x in v]; g = math.gcd(*w)
+    return tuple(x // g for x in w)
+def nullline(rows):                                # rows: 6 integer 7-vectors of rank 6 -> primitive generator of kernel
+    return prim([(-1) ** k * Fr(det7minor(rows, k)) for k in range(7)])
+def det7minor(rows, k):                            # determinant of the 6x6 matrix obtained by deleting column k
+    M = [[Fr(x) for j, x in enumerate(r) if j != k] for r in rows]; d = Fr(1)
+    for c in range(6):
+        p = next((i for i in range(c, 6) if M[i][c] != 0), None)
+        if p is None: return 0
+        if p != c: M[c], M[p] = M[p], M[c]; d = -d
+        d *= M[c][c]
+        for i in range(c + 1, 6):
+            f = M[i][c] / M[c][c]; M[i] = [x - f * y for x, y in zip(M[i], M[c])]
+    return d
+def extreme_rays(cons):                            # own DD; cons: integer 7-vectors a, meaning a.d <= 0
     base = []
-    for a in cons:                            # pick 7 independent constraints
-        if rank(base + [a]) > len(base): base.append(a)
+    for a in cons:
+        if irank(base + [a]) > len(base): base.append(a)
         if len(base) == 7: break
-    assert len(base) == 7
-    # initial rays: columns of -inverse(base)
+    if len(base) != 7: ok("I5", False, "tangent cone is not pointed (fewer than 7 independent tight constraints)")
     n = 7; Aug = [[Fr(x) for x in base[i]] + [Fr(int(i == j)) for j in range(n)] for i in range(n)]
     for c in range(n):
         p = next(i for i in range(c, n) if Aug[i][c] != 0); Aug[c], Aug[p] = Aug[p], Aug[c]
         Aug[c] = [x / Aug[c][c] for x in Aug[c]]
         for i in range(n):
             if i != c and Aug[i][c] != 0: Aug[i] = [x - Aug[i][c] * y for x, y in zip(Aug[i], Aug[c])]
-    inv = [row[n:] for row in Aug]
-    rays = [[-inv[i][j] for i in range(n)] for j in range(n)]
+    rays = [prim([-Aug[i][n + j] for i in range(n)]) for j in range(n)]
     done = list(base)
     for a in cons:
         if a in base: continue
-        val = [sum(Fr(x) * y for x, y in zip(a, r)) for r in rays]
-        pos = [i for i, v in enumerate(val) if v > 0]; neg = [i for i, v in enumerate(val) if v < 0]
+        val = [sum(x * y for x, y in zip(a, r)) for r in rays]
         keep = [rays[i] for i, v in enumerate(val) if v <= 0]
-        for i in pos:
-            zi = [c for c in done if sum(Fr(x) * y for x, y in zip(c, rays[i])) == 0]
-            for j in neg:
-                common = [c for c in zi if sum(Fr(x) * y for x, y in zip(c, rays[j])) == 0]
-                if len(common) < n - 2 or rank(common) != n - 2: continue           # adjacency test
-                keep.append([val[i] * y - val[j] * x for x, y in zip(rays[i], rays[j])])  # val[i]*r_j - val[j]*r_i
+        for i in [i for i, v in enumerate(val) if v > 0]:
+            zi = [c for c in done if sum(x * y for x, y in zip(c, rays[i])) == 0]
+            for j in [j for j, v in enumerate(val) if v < 0]:
+                common = [c for c in zi if sum(x * y for x, y in zip(c, rays[j])) == 0]
+                if len(common) >= n - 2 and irank(common) == n - 2:
+                    keep.append(prim([val[i] * y - val[j] * x for x, y in zip(rays[i], rays[j])]))
         done.append(a); rays = keep
     return rays
-Vset = set(V); edges = 0
+Vset = set(V); edge_set = set(); n_dup = 0; n_bf = 0; n_rays = 0
 for v in V:
-    cons = [[Fr(c[k] - c[7]) for k in range(7)] for c, r in F if dot(c, v) == r]   # c.d with d7 = -sum(d0..d6)
-    uniq = []
-    for c in cons:
-        if c not in uniq: uniq.append(c)
-    for ray in extreme_rays(uniq):
-        d = list(ray) + [-sum(ray)]
-        ts = [Fr(r - dot(c, v)) / dot(c, d) for c, r in F if dot(c, d) > 0]
-        ok("I5", bool(ts), "edge direction is bounded") if not ts else None
-        t = min(ts); w = tuple(v[k] + t * d[k] for k in range(8))
+    cons = sorted({tuple(c[k] - c[7] for k in range(7)) for c, r in F if dot(c, v) == r})   # d7 = -(d0+..+d6)
+    rays = extreme_rays([list(c) for c in cons])
+    n_dup += len(rays) - len(set(rays)); rays = sorted(set(rays)); n_rays += len(rays)
+    for d7 in rays:                                                            # (5b)
+        tight = [c for c in cons if sum(x * y for x, y in zip(c, d7)) == 0]
+        if any(sum(x * y for x, y in zip(c, d7)) > 0 for c in cons) or irank(tight) != 6:
+            ok("I5b", False, "ray %s at vertex %s is not a feasible extreme ray" % (d7, v))
+    if len(cons) <= 19:                                                        # (5c)
+        bf = set()
+        for sub in itertools.combinations(cons, 6):
+            if irank(list(sub)) != 6: continue
+            g = nullline(list(sub))
+            for s in (1, -1):
+                d7 = tuple(s * x for x in g)
+                if all(sum(x * y for x, y in zip(c, d7)) <= 0 for c in cons): bf.add(d7)
+        if bf != set(rays): ok("I5c", False, "brute force rays %d != DD rays %d at vertex %s" % (len(bf), len(rays), v))
+        n_bf += 1
+    for d7 in rays:                                                            # walk the edge
+        d = list(d7) + [-sum(d7)]
+        ts = [Fr(r - dot(c, v), dot(c, d)) for c, r in F if dot(c, d) > 0]
+        if not ts: ok("I5d", False, "unbounded edge direction %s at %s" % (d, v))
+        tmin = min(ts)
+        if tmin <= 0: ok("I5d", False, "non-positive step t = %s at %s" % (tmin, v))
+        w = tuple(v[k] + tmin * d[k] for k in range(8))
         if not (all(x.denominator == 1 for x in w) and tuple(int(x) for x in w) in Vset):
             ok("I5", False, "edge from %s ends at %s, not a listed vertex" % (v, [str(x) for x in w]))
-        edges += 1
-ok("I5", True, "every edge of P128 at every listed vertex ends at a listed vertex (%d edge walks = 2 x %d edges): P128 = conv(V)" % (edges, edges // 2))
+        edge_set.add((v, tuple(int(x) for x in w)))
+ok("I5a", n_dup == 0, "rays canonical (primitive integer vectors); duplicates produced by DD: %d ; total rays: %d" % (n_dup, n_rays))
+ok("I5b", True, "every one of the %d rays is feasible and extreme (rank of tight constraints = 6), checked one by one" % n_rays)
+ok("I5c", n_bf > 0, "DD ray sets equal brute-force ray sets at all %d vertices with <= 19 tight inequalities" % n_bf)
+sym = all((w, v) in edge_set for v, w in edge_set)
+ok("I5d", sym and len(edge_set) == n_rays, "edge relation symmetric, every step t > 0 ; directed edges %d -> undirected edges %d" % (len(edge_set), len(edge_set) // 2))
+try:
+    import cdd, cdd.gmp
+    Hm = cdd.gmp.matrix_from_array([[r] + [-x for x in c[:7]] for c, r in [((cc[0] - cc[7], cc[1] - cc[7], cc[2] - cc[7], cc[3] - cc[7], cc[4] - cc[7], cc[5] - cc[7], cc[6] - cc[7]), rr - 36 * cc[7]) for cc, rr in F]],
+                                   rep_type=cdd.RepType.INEQUALITY)
+    poly = cdd.gmp.polyhedron_from_matrix(Hm); G = cdd.gmp.copy_generators(poly); adj = cdd.gmp.copy_adjacency(poly)
+    gv = [tuple(int(Fr(x)) for x in row[1:]) for row in G.array]; gv8 = [p + (36 - sum(p),) for p in gv]
+    cdd_edges = {(gv8[i], gv8[j]) for i in range(len(gv8)) for j in adj[i]}
+    ok("I5e", set(gv8) == Vset and cdd_edges == edge_set, "cddlib (from the 128 inequalities only): %d vertices = listed ; %d undirected edges = edge walks" % (len(gv8), len(cdd_edges) // 2))
+except ImportError:
+    print("[I5e] SKIPPED pycddlib not installed (this cross-check was not performed)")
+all_ok = n_dup == 0 and n_bf > 0 and sym and len(edge_set) == n_rays
+ok("I5", all_ok, "every edge of P128 at every listed vertex ends at a listed vertex: P128 = conv(V) (Balinski connectivity)")
 print("independent check complete: the published 79 vertices and 128 facets describe conv(S) exactly, and conv(S) ∩ Z^8 = S")
