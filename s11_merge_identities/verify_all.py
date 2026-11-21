@@ -74,12 +74,9 @@ print("records with r_i > 0, i=1..6:", active)
 print("exact ranks over Q: rank[Z] =", rank_Q(Z), "; rank[Z,r] =", rank_Q([a + b for a, b in zip(Z, R)]),
       "; rank[Z,m] =", rank_Q([a + b for a, b in zip(Z, Mm)]), "; rank[Z,r,m] =", rank_Q([a + b + c for a, b, c in zip(Z, R, Mm)]))
 obs = collections.Counter(j_of(x, c) for x, c in SYS)
-p = {t: Fr(sum(Cb(c - 1, t) * Cb(38 - c, 6 - t) for c in range(1, 8)), 7 * Cb(37, 6)) for t in range(7)}
-print("H0 probabilities sum to 1:", sum(p.values()) == 1)
-o = [obs[0], obs[1], obs[2], sum(obs[t] for t in range(3, 7))]; e = [n * p[0], n * p[1], n * p[2], n * sum(p[t] for t in range(3, 7))]
-chi = sum((a - float(b)) ** 2 / float(b) for a, b in zip(o, e))
-pv = math.erfc(math.sqrt(chi / 2)) + math.sqrt(2 * chi / math.pi) * math.exp(-chi / 2)   # chi2 survival, df = 3
-print("j observed (0,1,2,>=3):", o, "; expected:", [round(float(v), 2) for v in e])
-print("Pearson chi2 = %.4f, df = 3, p = %.4f" % (chi, pv))
-dbl = sum(c in x for x, c in SYS); pp = 6 / 37
-print("C in x: observed %d, expected %.2f, z = %.3f" % (dbl, n * pp, (dbl - n * pp) / math.sqrt(n * pp * (1 - pp))))
+print("j counts in SYS:", dict(sorted(obs.items())), "; C in x:", sum(c in x for x, c in SYS))
+fs = collections.Counter(1 if c in x else sum(v <= 7 for v in x + [c]) for x, c in SYS)
+print("fiber sizes of SYS points:", dict(sorted(fs.items())))
+print("== layers of D by j (Prop 1.11) ==")
+L = [sum(Cb(c - 1, t) * Cb(38 - c, 6 - t) for c in range(1, 8)) for t in range(7)]
+print("|D_t| =", L, "; sum =", sum(L), "= |D|:", sum(L) == nD)
