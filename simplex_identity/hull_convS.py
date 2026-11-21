@@ -213,3 +213,26 @@ for v in cdd_verts: log("       m = %s   y = %s" % (m8(v), y_of(v)))
 log("[F4] facet list (exact, coordinates m0..m7 with sum 36) with family and number of vertices on the facet:")
 for f, s, c in sorted(lines): log("       %-4s %-60s vertices: %d" % (f[:3], s, c))
 log("total time %.0fs" % (time.time() - T0))
+
+# ===== 11. export the exact certificate (integers only) for the standalone verifier =====
+import json, hashlib, os
+vlist = [list(m8(v)) for v in cdd_verts]                                  # 79 vertices in Z^8 (sum 36), sorted
+vindex = {tuple(v[:7]): i for i, v in enumerate(vlist)}
+def full_ineq(n, h):                                                       # n.(m0..m6) <= h  ->  8-coordinate form, m7 coefficient 0
+    return {"a": list(n) + [0], "b": h}
+cert = {
+    "object": "conv(S), S = state set in 36*Delta_7 (Corollary 2.1); coordinates m0..m7 with m0+...+m7 = 36",
+    "vertices": vlist,
+    "inequalities_a_dot_m_le_b": [full_ineq(n, h) for n, h in facets],
+    "edges": sorted([sorted(vindex[cand[i]] for i in F) for F in by_dim[1]]),
+    "triangulation_simplices": sorted(sorted(vindex[cand[i]] for i in s) for s in tri),
+    "claimed": {"n_vertices": len(vlist), "n_facets": len(facets), "n_edges": len(by_dim[1]), "f_vector": fvec,
+                "normalized_volume": int(vol_pull), "lattice_points": len(S)},
+}
+os.makedirs("simplex_identity/certificates", exist_ok=True)
+blob = json.dumps(cert, sort_keys=True, separators=(",", ":")).encode()
+open("simplex_identity/certificates/convS_certificate.json", "wb").write(blob)
+digest = hashlib.sha256(blob).hexdigest()
+open("simplex_identity/certificates/convS_certificate.json.sha256", "w").write(digest + "  convS_certificate.json\n")
+log("[X1] certificate written: certificates/convS_certificate.json (%d vertices, %d inequalities, %d edges, %d simplices) sha256 %s"
+    % (len(vlist), len(facets), len(by_dim[1]), len(tri), digest))

@@ -115,24 +115,38 @@ out("D2", mx7 == 31, "max of m_7 over S = %d < 36, so the vertex 36e_7 of T = 36
 nT = C(43, 7) - C(36, 7)
 out("D3", True, "|T ∩ Z^8| = C(43,7) - C(36,7) = %d" % nT)
 
-# ---------- E. the 2,505 records ----------
-import openpyxl
+# ---------- E. the records, reported SEPARATELY per regime (no pooling of regimes) ----------
+# Population (the space): the 32,224,114 lattice points of 36*Delta_7. Records are observations, not the population.
+# Regimes follow A0_alphabet.py on branch claude/festive-brown-05zgwx: S11 = the contiguous date block from 2011-03-05
+# to the end of the file; "pre" = the records before it that also satisfy max(x) <= 37 and C <= 7.
+import openpyxl, datetime
+def as_date(v):
+    if isinstance(v, datetime.datetime): return v.date()
+    return datetime.datetime.strptime(str(v).strip(), "%d/%m/%Y").date()
 rows = [r for r in list(openpyxl.load_workbook("R1/data/jspreadsheet.xlsx", read_only=True).active.iter_rows(values_only=True))[1:] if r[2] is not None]
-SYS = [([int(r[q]) for q in range(2, 8)], int(r[8])) for r in rows if max(int(r[q]) for q in range(2, 8)) <= N and int(r[8]) <= K]
-out("E1", len(rows) == 4558 and len(SYS) == 2505, "rows in file: %d ; rows with max(x) <= 37 and C <= 7 (the population studied): %d" % (len(rows), len(SYS)))
-out("E2", all(all(x[q] < x[q + 1] for q in range(5)) for x, _ in SYS), "x strictly increasing in every selected row")
-Ms = [m_of(tuple(sorted(x + [c]))) for x, c in SYS]
-out("E3", all(in_S_m(m) for m in Ms), "all 2,505 records lie in S")
-out("E4", len(set(Ms)) == 2505, "distinct m among records: %d" % len(set(Ms)))
-out("E5", sum(c in x for x, c in SYS) == 405, "records with C in x (m on a facet m_k=0, 1<=k<=6): %d" % sum(c in x for x, c in SYS))
-out("E6", sum(0 in m for m in Ms) == 1211, "records with at least one zero coordinate in m: %d" % sum(0 in m for m in Ms))
-viol = 0
-for a, b in itertools.combinations(range(len(SYS)), 2):
-    (x, c), (u, d) = SYS[a], SYS[b]
-    din = sum(abs(p - q) for p, q in zip(x, u)) + abs(c - d)
-    dout = sum(abs(p - q) for p, q in zip(sorted(x + [c]), sorted(u + [d])))
-    viol += dout > din
-out("E7", viol == 0, "L1(y,y') <= L1(x,x') + |C-C'| on all %d record pairs (Theorem 7 instance)" % C(2505, 2))
+recs = sorted((as_date(r[1]), [int(r[q]) for q in range(2, 8)], int(r[8])) for r in rows)
+out("E1", len(recs) == 4558 and len({d for d, _, _ in recs}) == 4558, "rows in file: %d, all dates distinct" % len(recs))
+i0 = next(i for i, r in enumerate(recs) if r[0] == datetime.date(2011, 3, 5))
+S11 = [(x, c) for d, x, c in recs[i0:]]
+PRE = [(x, c) for d, x, c in recs[:i0] if max(x) <= N and c <= K]
+out("E2", len(S11) == 1749 and all(max(x) <= N and c <= K for x, c in S11) and len(PRE) == 756 and len(PRE) + len(S11) == 2505,
+    "regimes: S11 = %d records (2011-03-05 .. end, all inside N=37, K=7) ; pre = %d records before 2011-03-05 with max(x)<=37, C<=7 ; total %d (the earlier text pooled them as one set of 2,505; that pooling is withdrawn)"
+    % (len(S11), len(PRE), len(PRE) + len(S11)))
+for name, R in (("pre", PRE), ("S11", S11)):
+    Ms = [m_of(tuple(sorted(x + [c]))) for x, c in R]
+    js = collections.Counter(sum(v < c for v in x) for x, c in R)
+    out("E3-" + name, all(all(x[q] < x[q + 1] for q in range(5)) for x, _ in R) and all(in_S_m(m) for m in Ms),
+        "[%s] %d records: x strictly increasing, every m lies in S ; distinct m: %d ; C in x (m on a facet m_k=0): %d ; m with a zero coordinate: %d ; j distribution %s"
+        % (name, len(R), len(set(Ms)), sum(c in x for x, c in R), sum(0 in m for m in Ms), dict(sorted(js.items()))))
+def lip(R1, R2=None):
+    pairs = itertools.combinations(R1, 2) if R2 is None else itertools.product(R1, R2)
+    v = n = 0
+    for (x, c), (u, d) in pairs:
+        n += 1
+        v += sum(abs(p - q) for p, q in zip(sorted(x + [c]), sorted(u + [d]))) > sum(abs(p - q) for p, q in zip(x, u)) + abs(c - d)
+    return v, n
+for name, (v, n) in (("pre", lip(PRE)), ("S11", lip(S11)), ("pre x S11", lip(PRE, S11))):
+    out("E4-" + name, v == 0, "[%s] Theorem 7 instance L1(y,y') <= L1(x,x') + |C-C'|: %d pairs, %d violations (a deterministic property; not a statistic)" % (name, n, v))
 # non-affinity witness (Theorem 5): three equally spaced collinear inputs, outputs not equally spaced
 x = [2, 27, 28, 32, 35, 36]; mm = [m_of(tuple(sorted(x + [c]))) for c in (1, 2, 3)]
 d1 = [b - a for a, b in zip(mm[0], mm[1])]; d2 = [b - a for a, b in zip(mm[1], mm[2])]
