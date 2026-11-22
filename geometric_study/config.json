@@ -116,5 +116,20 @@
     "not_used": "L1 on y (not in the specification)"
   },
   "structure_assumption": "The geometry of Q and P_128 (facets, norms, Delta, rho) presupposes that the values 1..37 carry the integer-lattice structure (differences are meaningful). Order-only quantities: j, f, [C in x] (invariant under every strictly increasing relabelling); all other quantities require the lattice structure.",
-  "time_blind": "Quantities invariant under every reordering of the states (functions of the set {m_n} only) are blind to time and are excluded from the coupling decision: I(S_n;S_n+1) = log2(1748), RR, and all overall distributions (|F|, dim, class, j, f over the whole series)."
+  "time_blind": "Quantities invariant under every reordering of the states (functions of the set {m_n} only) are blind to time and are excluded from the coupling decision: I(S_n;S_n+1) = log2(1748), RR, and all overall distributions (|F|, dim, class, j, f over the whole series).",
+  "section_4_v6": {
+    "counting_set": "only the partitions induced by the time coordinates: states - the 21 pairs and the 63 non-trivial bipartitions of the classes E_phi ; transitions - the pairs of classes (phi_n, phi_n+1, floor(h/7)), each class against the rest, and w>=1 against w=0 ; Cover C(M,8) and Wendel W(M,7) are reported as the exact scale",
+    "threshold": "a separation or cone constraint enters the decision only if it is defined on a time-induced class, beyond the dimension threshold (M >= 8 vectors for a cone, M >= 9 points for a separation), holds in 100% of the cases and in every sub-segment, is stated with integer coefficients on the lattice (A_7 / P_128), and does not follow from a time-blind invariant or from L1-L4 ; universal face claim of dimension k: n >= k + 2 ; exclusive occupation (face, cell j, fibre f): >= 8 points of the class",
+    "consistency": "universal constraints (face, half-space, cone) must hold for every member of the class over the whole series, hence in every sub-segment ; non-hereditary set properties (hull intersection and containment, exclusive occupation) are checked on the whole series and in every contiguous sub-segment that belongs to a chronological partition into sub-segments meeting the threshold (M >= 9 points, M >= 8 vectors)",
+    "Sigma_N": "outside the decision (in v2 the decision relied on Sigma_N)",
+    "min_points_separation": 9,
+    "min_vectors_cone": 8,
+    "L1_L4": {
+      "L1": "v_n in V_0 ∩ Z^8 = A_7 (sum of coordinates 0)",
+      "L2": "||y_n+1 - y_n||_1 <= ||x_n+1 - x_n||_1 + |C_n+1 - C_n| (Theorem 7)",
+      "L3": "if j_n = j_n+1 then ||y_n+1 - y_n||_1 = ||x_n+1 - x_n||_1 + |C_n+1 - C_n| (Theorem 5.1)",
+      "L4": "if C_n+1 in x_n+1 then f_n+1 = 1, otherwise f_n+1 >= j_n+1 + 1 (Theorem 3.8)",
+      "candidates": "m' in S with a representation (x', C') in pi^-1(m') satisfying L1-L4 together with (x_n, C_n)"
+    }
+  }
 }

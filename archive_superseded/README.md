@@ -7,3 +7,5 @@
 * `simplex_identity_reproduce.yml`: workflow ישן שמעולם לא רץ. הוא מפנה לנתיבים הישנים.
 
 המחקר בתוקף: `geometric_study/`. יש בו 4 קודים ו־4 פלטים, וכל פלט נכתב על ידי הקוד שלו.
+
+* `geometric_study_v5/`: גרסה v5 של שכבת הזמן (`4_time_layer`), שהכריעה לפי תנאי Radon ו־4 בלוקים. היא הוחלפה ב־`geometric_study/4_time_layer_v6.py`. הפלט שלה נוצר עם `config.json` מלפני הוספת `section_4_v6`.
