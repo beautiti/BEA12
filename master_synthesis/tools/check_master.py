@@ -26,6 +26,15 @@ SRC = {
     "I8": ("origin/claude/mathematical-spaces-dynamics-22ca8g", "investigation8_time_coupling/outputs/results.json"),
     "DEG": ("origin/claude/dazzling-edison-5c0ijv", "simplx/deg23/REPORT_deg23.md"),
     "SI": ("origin/claude/upbeat-brown-osjnq5", "system_identity/REPORT.md"),
+    "SYM": ("origin/claude/branch2-scientific-protocol-6m3gms", "s11_questions/facts_symmetry_operators_output.txt"),
+    "TOP": ("origin/claude/determined-hamilton-qg6l05", "research_mapping/topology/TOPOLOGY_REPORT.md"),
+    "HULL": ("origin/claude/determined-hamilton-qg6l05", "research_mapping/verification/HULL_CONVS_REVIEW.md"),
+    "SPX": ("origin/claude/dazzling-edison-5c0ijv", "simplx/REPORT.md"),
+    "STC": ("origin/simplx", "simplx/structure_Ch/STRUCTURE_C_h.md"),
+    "TE": ("origin/claude/youthful-lamport-vkt3vv", "investigation8_time_element/REPORT.md"),
+    "PRE": ("origin/claude/epic-gauss-vc5clg", "prereg/PREREGISTRATION.md"),
+    "BMR": ("origin/claude/blissful-gauss-a9wsla", "branch_mapping_report/00_INDEX.md"),
+    "BRK": ("origin/claude/R1-blind", "breaks_dependence/REPORT.md"),
 }
 cache = {}
 def text(src):
@@ -55,6 +64,8 @@ for i, l in enumerate(doc, 1):
     tags = TAG.findall(l)
     for q in re.findall(r"«([^»]+)»", l): unsourced.append((i, q))
     body = re.sub(r"«[^»]+»", " ", l)
+    body = re.sub(r"§\s*[\d.\-–]+", " ", body)
+    body = re.sub(r"^\|\s*[A-Z]{0,3}\.?[\d.\-–]+\s*\|", "| |", body)
     body = TAG.sub(" ", body); body = HEX.sub(" ", body); body = norm(body); body = LABEL.sub(" ", body)
     nums = [n for n in NUM.findall(body) if ("." in n) or abs(float(n)) >= 10]
     if not nums: continue

@@ -140,3 +140,28 @@
 - [x] U1. מסמך המאסטר → `MASTER_SYNTHESIS.md`
 - [x] U2. בדיקה אוטומטית: כל מספר במסמך מופיע בקובץ מקור שמצוין לידו → `tools/check_master.py`: ‏254 מספרים, ‏0 כשלים; 8 ערכים מסומנים «…» כחסרי מקור (`outputs/check_master_output.txt`)
 - [x] U3. ‏commit ו־push לענף העבודה `claude/admiring-babbage-6frgmj`
+
+## V. מעבר שיטתי ענף אחר ענף (נוסף 2026-11-22, אחרי הערתך)
+- [x] V0. מבנה הענפים: עץ הענפים, ההורה של כל ענף, ה־commits הייחודיים, ושיוך כל קובץ לענף המוקדם ביותר שמכיל אותו (העמודה `owner` ביומן) → `04_BRANCH_BY_BRANCH.md`, טבלת הפתיחה
+- [x] V1. hopeful-darwin-6rj5pd → §1
+- [x] V2. brave-brown-zobtpd → §2
+- [x] V3. R1-blind → §3
+- [x] V4. nice-pasteur-w3a30u → §4
+- [x] V5. focused-ramanujan-rznyro → §5
+- [x] V6. fervent-knuth-gd0wpk (ענף אינטגרציה, 0 קבצים מקוריים) → §—
+- [x] V7. blissful-gauss-a9wsla → §6
+- [x] V8. branch2-scientific-protocol-6m3gms → §7
+- [x] V9. upbeat-davinci-lmgylr, ‏dazzling-edison-5c0ijv, ‏simplx → §8–10
+- [x] V10. epic-gauss-vc5clg → §11
+- [x] V11. youthful-lamport-vkt3vv → §12
+- [x] V12. upbeat-brown-osjnq5 → §13
+- [x] V13. merge-combinatorial-topological-identities-9u7csw → §14
+- [x] V14. determined-hamilton-qg6l05 → §15
+- [x] V15. festive-brown-05zgwx → §16
+- [x] V16. mathematical-spaces-dynamics-22ca8g → §17
+- [x] V17. simplex-merge-identity-iilny6 → §18
+- [x] V18. admiring-babbage-6frgmj (ענף העבודה) → §19
+- [x] V19. סינתזה בין הענפים: התפתחות, עקביות, סתירות והחלפות, ורכיבי האוטומט → §20
+- [x] V20. סטטוס סקירה לכל קובץ ביומן (העמודה `review`): ‏98 קבצים נקראו ישירות; ‏1,879 קבצים (סקריפטים, פלטים גולמיים, JSON, נתונים) מכוסים בדוחות שנקראו; ‏2,148 רשומות zip מכוסות. **לא כל קובץ נקרא שורה אחר שורה.** הכיסוי עובר דרך הדוחות של כל ענף
+- [x] V21. ממצאי המעבר השיטתי נוספו למסמך המאסטר (§11), והבודק עבר: 276 מספרים, 0 כשלים
+
