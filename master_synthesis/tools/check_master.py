@@ -35,6 +35,15 @@ SRC = {
     "PRE": ("origin/claude/epic-gauss-vc5clg", "prereg/PREREGISTRATION.md"),
     "BMR": ("origin/claude/blissful-gauss-a9wsla", "branch_mapping_report/00_INDEX.md"),
     "BRK": ("origin/claude/R1-blind", "breaks_dependence/REPORT.md"),
+    "R1E": ("origin/claude/R1-blind", "R1/outputs/02.9.txt"),
+    "T05": ("origin/claude/brave-brown-zobtpd", "analysis_scripts/blind_audit/agent_workspace/outputs/T05.txt"),
+    "VRC": ("origin/claude/branch2-scientific-protocol-6m3gms", "branch2_protocol_review/verify_report_claims_output.txt"),
+    "A1": ("origin/claude/festive-brown-05zgwx", "s11_alphabet/A1_joint_state_output.txt"),
+    "A6B": ("origin/claude/festive-brown-05zgwx", "s11_alphabet/A6b_degree3_relations_output.txt"),
+    "D10": ("origin/claude/dazzling-edison-5c0ijv", "simplx/decisions/outputs/d10_law_with_exceptions.txt"),
+    "R148": ("origin/claude/R1-blind", "R1/outputs/14.8.txt"),
+    "SPN": ("origin/claude/dazzling-edison-5c0ijv", "simplx/spec/outputs/spec_numbers.txt"),
+    "FID": ("origin/claude/branch2-scientific-protocol-6m3gms", "branch2_direction_report/facts_identifiability_output.txt"),
 }
 cache = {}
 def text(src):
