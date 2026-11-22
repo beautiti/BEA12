@@ -426,14 +426,14 @@ for c in CS:
 # ---------- 4.9 decision rule v6 (owner's answers): threshold, 100 %, every valid sub-segment, integer coefficients, not time-blind, not L1-L4 ----------
 S6 = CFG["section_4_v6"]
 log("\n================ 4.9 - decision rule v6 ================")
-for k_ in ("counting_set", "threshold", "consistency", "Sigma_N"): log("[4.9] %s: %s" % (k_, S6[k_]))
+for k_ in ("counting_set", "threshold", "consistency", "exclusion", "Sigma_N"): log("[4.9] %s: %s" % (k_, S6[k_]))
 NS, NT = S6["min_points_separation"], S6["min_vectors_cone"]
 FINAL = []
 # hereditary constraints: hold for every member over the whole series => in every sub-segment (the same certificate restricted)
 for fam, lab, nA, nB, r in SEP:
     M_ = nA + nB
-    if r and M_ >= NS: FINAL.append(("separation", fam, lab, M_, "a = %s, b = %d" % (r[0], r[1]), "lattice (m / v, integer hyperplane)"))
-    elif r: log("[4.9] separation %-44s M = %d < %d : below the threshold" % (lab, M_, NS))
+    if r and min(nA, nB) >= NS: FINAL.append(("separation", fam, lab, M_, "a = %s, b = %d" % (r[0], r[1]), "lattice (m / v, integer hyperplane)"))
+    elif r: log("[4.9] separation %-44s n = %d + %d : a side has fewer than %d points (threshold per side) : below the threshold" % (lab, nA, nB, NS))
 for c in CS:
     pr, ineq, eqs, outside = CONE[c]
     if pr and outside > 0 and len(VC[c]) >= NT: FINAL.append(("cone", "steps", tn(c), len(VC[c]), "%d inequalities, %d equations ; violated by %d other steps" % (len(ineq), len(eqs), outside), "lattice (v in V_0)"))
@@ -458,17 +458,18 @@ def valid_segments_minimal(count_ok, L):              # minimal (by inclusion) v
     return sorted((a, b) for b, a in best.items())
 def seg_ok_states(gs, thr):
     pre = {g: np.r_[0, np.cumsum(phi == g)] for g in gs}
-    return lambda a, b: sum(int(pre[g][b] - pre[g][a]) for g in gs) >= thr
+    return lambda a, b: all(int(pre[g][b] - pre[g][a]) >= thr for g in gs)          # threshold per side
 def seg_ok_steps(cs, thr):
     pre = {c: np.r_[0, np.cumsum([TC[i] == c for i in range(N - 1)])] for c in cs}
-    return lambda a, b: sum(int(pre[c][b] - pre[c][a]) for c in cs) >= thr
+    return lambda a, b: all(int(pre[c][b] - pre[c][a]) >= thr for c in cs)          # threshold per side
 NONH = []
 for (fam, k1, k2), (mt, c12, c21) in HULL.items():
     for nm_, holds, A_, B_ in (("conv(1) ⊆ conv(2)", c12, k1, k2), ("conv(2) ⊆ conv(1)", c21, k2, k1)):
         if not holds: continue
         Mtot = (len(SC[A_]) + len(SC[B_])) if fam == "states" else (len(VC[A_]) + len(VC[B_]))
         thr = NS if fam == "states" else NT
-        if Mtot < thr: log("[4.9] containment %s %s: M = %d below the threshold" % (fam, nm_, Mtot)); continue
+        nmin = min(len(SC[A_]), len(SC[B_])) if fam == "states" else min(len(VC[A_]), len(VC[B_]))
+        if nmin < thr: log("[4.9] containment %s %s %s: a side has %d < %d points (threshold per side) : below the threshold" % (fam, nm_, (k1, k2), nmin, thr)); continue
         okf = seg_ok_states([A_, B_], thr) if fam == "states" else seg_ok_steps([A_, B_], thr); L = N if fam == "states" else N - 1
         fails = 0; total = 0
         for a in range(L):
@@ -515,6 +516,33 @@ for label, items in (("carrier face", CAR), ("cell j", J.tolist()), ("fibre size
         st = "consistent" if brk is None else "not consistent (valid sub-segment [%d, %d) without exclusive occupation)" % brk
         log("[4.9]   item %-40s class %s points %d : %s" % (str(it)[:40], pn(g), k, st))
         if brk is None: FINAL.append(("exclusive occupation", "states", "%s %s in %s" % (label, str(it)[:40], pn(g)), k, "every valid sub-segment", "order (j, f)" if label != "carrier face" else "lattice (P_128 face)"))
+# exclusion (owner's decision: enters the decision): a time class never touches an item that the other classes touch ;
+# threshold per side: the excluded class has >= NS points and the item holds >= NS points of the other classes ;
+# hereditary in the sense of the rule (if the class never touches the item on the whole series, it never touches it in any sub-segment)
+EXCL = []
+def exclusions(label, items, classes, names, kind):
+    occ = collections.defaultdict(collections.Counter); size = collections.Counter(classes)
+    for it, cl in zip(items, classes): occ[it][cl] += 1
+    k_all = k_ok = 0
+    for it, cnt in occ.items():
+        for cl in size:
+            if cnt.get(cl, 0) == 0:
+                k_all += 1; others = sum(cnt.values())
+                if size[cl] >= NS and others >= NS:
+                    k_ok += 1; EXCL.append((label, it, cl, size[cl], others, kind, names))
+    log("[4.9] exclusion %-22s (class, item) pairs with the class absent from an occupied item: %6d ; meeting the threshold per side (class >= %d points, item >= %d points of other classes): %d" % (label, k_all, NS, NS, k_ok))
+exclusions("carrier face", CAR, phi.tolist(), pn, "lattice (P_128 face)")
+exclusions("cell j", J.tolist(), phi.tolist(), pn, "order (j)")
+exclusions("fibre size f", F.tolist(), phi.tolist(), pn, "order (f)")
+exclusions("source face m_n", CAR[:-1], TC, tn, "lattice (P_128 face)")
+exclusions("target face m_n+1", CAR[1:], TC, tn, "lattice (P_128 face)")
+exclusions("source cell j_n", J[:-1].tolist(), TC, tn, "order (j)")
+exclusions("target cell j_n+1", J[1:].tolist(), TC, tn, "order (j)")
+exclusions("source fibre f_n", F[:-1].tolist(), TC, tn, "order (f)")
+exclusions("target fibre f_n+1", F[1:].tolist(), TC, tn, "order (f)")
+for label, it, ecl, nc, others, kind, names in EXCL:
+    log("[4.9]   exclusion %-20s item %-34s class %-16s (n = %4d) never touches it ; other classes on it: %4d" % (label, str(it)[:34], names(ecl), nc, others))
+    FINAL.append(("exclusion", label, "%s never on %s" % (names(ecl), str(it)[:34]), nc, "other classes on the item: %d" % others, kind))
 # not time-blind and not L1-L4: each constraint is indexed by a time class and is violated outside it, while L1-L4 hold for all transitions (4.10)
 log("[4.9] every listed constraint is defined on a time-induced class and fails for at least one state/step outside that class ; L1-L4 hold for all 1748 transitions (4.10) ; hence none follows from L1-L4 or from a time-blind invariant")
 
@@ -582,6 +610,19 @@ for typ, fam, lab, n_, desc, kind in FINAL:
         cf = [int(z) for z in desc.split("facets [")[1].split("]")[0].split(", ")]
         S8 = np.hstack([SM, (36 - SM.sum(1))[:, None]]); ok_ = ((S8 @ A[cf].T) == bv[cf]).all(1)
         THETA.append(("face (%s)" % lab, lab, n_, int(ok_.sum()), int(ok_.sum()), kind))
+CFKEY = None
+for label, it, ecl, nc, others, kind, names in EXCL:
+    if label not in ("target face m_n+1", "target fibre f_n+1", "carrier face", "fibre size f"): continue
+    if label in ("target face m_n+1", "carrier face"):
+        if CFKEY is None:                                # carrier face (set of tight facets) of every point of S, packed to bits
+            S8 = np.hstack([SM, (36 - SM.sum(1))[:, None]]); CFKEY = np.empty((len(S8), 16), dtype=np.uint8)
+            for s0 in range(0, len(S8), 500000): CFKEY[s0:s0 + 500000] = np.packbits((S8[s0:s0 + 500000] @ A.T) == bv, axis=1)
+        tgt = np.zeros(128, dtype=bool); tgt[list(it)] = True; ok_ = ~(CFKEY == np.packbits(tgt)).all(1)
+    else:
+        ok_ = cnt != int(it)                             # cnt[k] = |pi^-1(uk[k])| = f of the k-th point of S
+    idx = [i for i in range(N - 1) if (TC[i] == ecl if label.startswith("target") else int(phi[i + 1]) == ecl)]
+    require(all(bool(ok_[np.searchsorted(uk, int(Y[i + 1].astype(np.int64) @ Wt))]) for i in idx), "actual m_n+1 excluded by an exclusion constraint")
+    THETA.append(("exclusion (%s %s)" % (label, str(it)[:30]), names(ecl), len(idx), int(ok_.sum()), int(ok_.sum()), kind))
 for th in THETA: log("[4.10] Theta reduction %-50s class %-16s transitions %4d : candidates for m_n+1 %d .. %d of %d (actual m_n+1 always among them)" % (th[0], th[1], th[2], th[3], th[4], len(uk)))
 
 # ---------- 4.11 formal decision ----------
@@ -598,7 +639,7 @@ wmax = {c[2] for c in classes_used}
 dist_cls = sorted(c for c in CS if c[2] >= 1)
 log("[4.11] time classes carrying the constraints: %s ; their w values: %s" % (sorted(tn(c) for c in classes_used), sorted(wmax)))
 log("[4.11] classes with w >= 1 (the only ones that distinguish h from (phi_n, phi_n+1)): %s" % {tn(c): TCC[c] for c in dist_cls})
-log("[4.11] j_n enters a listed constraint: %s" % any("cell j" in x[2] for x in FINAL))
+log("[4.11] j_n enters a listed constraint: %s" % any(("cell j" in x[1]) or ("cell j" in x[2]) for x in FINAL))
 log("[4.11] order-only constraints (j, f, C in x): %d ; lattice constraints (m, v, P_128, hulls): %d" % (sum(1 for x in FINAL if x[5].startswith("order")), sum(1 for x in FINAL if x[5].startswith("lattice"))))
 if not FINAL:
     log("[4.11] DECISION: CASE A - Theta does not reduce the candidates beyond L1-L4 ; no time-dependent geometric constraint meets the threshold and the consistency rule")

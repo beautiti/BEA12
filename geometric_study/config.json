@@ -119,9 +119,9 @@
   "time_blind": "Quantities invariant under every reordering of the states (functions of the set {m_n} only) are blind to time and are excluded from the coupling decision: I(S_n;S_n+1) = log2(1748), RR, and all overall distributions (|F|, dim, class, j, f over the whole series).",
   "section_4_v6": {
     "counting_set": "only the partitions induced by the time coordinates: states - the 21 pairs and the 63 non-trivial bipartitions of the classes E_phi ; transitions - the pairs of classes (phi_n, phi_n+1, floor(h/7)), each class against the rest, and w>=1 against w=0 ; Cover C(M,8) and Wendel W(M,7) are reported as the exact scale",
-    "threshold": "a separation or cone constraint enters the decision only if it is defined on a time-induced class, beyond the dimension threshold (M >= 8 vectors for a cone, M >= 9 points for a separation), holds in 100% of the cases and in every sub-segment, is stated with integer coefficients on the lattice (A_7 / P_128), and does not follow from a time-blind invariant or from L1-L4 ; universal face claim of dimension k: n >= k + 2 ; exclusive occupation (face, cell j, fibre f): >= 8 points of the class",
+    "threshold": "a separation or cone constraint enters the decision only if it is defined on a time-induced class, beyond the dimension threshold applied to EACH SIDE separately (owner's decision: M >= 9 points on each side of a separation or hull comparison, M >= 8 vectors for a cone), holds in 100% of the cases and in every sub-segment, is stated with integer coefficients on the lattice (A_7 / P_128), and does not follow from a time-blind invariant or from L1-L4 ; universal face claim of dimension k: n >= k + 2 ; exclusive occupation (face, cell j, fibre f): >= 8 points of the class",
     "consistency": "universal constraints (face, half-space, cone) must hold for every member of the class over the whole series, hence in every sub-segment ; non-hereditary set properties (hull intersection and containment, exclusive occupation) are checked on the whole series and in every contiguous sub-segment that belongs to a chronological partition into sub-segments meeting the threshold (M >= 9 points, M >= 8 vectors)",
-    "Sigma_N": "outside the decision (in v2 the decision relied on Sigma_N)",
+    "Sigma_N": "outside the decision and not part of layer IV (owner's decision) ; in v2 the decision relied on Sigma_N",
     "min_points_separation": 9,
     "min_vectors_cone": 8,
     "L1_L4": {
@@ -130,6 +130,7 @@
       "L3": "if j_n = j_n+1 then ||y_n+1 - y_n||_1 = ||x_n+1 - x_n||_1 + |C_n+1 - C_n| (Theorem 5.1)",
       "L4": "if C_n+1 in x_n+1 then f_n+1 = 1, otherwise f_n+1 >= j_n+1 + 1 (Theorem 3.8)",
       "candidates": "m' in S with a representation (x', C') in pi^-1(m') satisfying L1-L4 together with (x_n, C_n)"
-    }
+    },
+    "exclusion": "owner's decision: exclusion enters the decision - a time class that never touches an item (face, cell j, fibre f; for transition classes: source / target face, cell, fibre) occupied by the other classes ; threshold per side: the class has >= 9 points and the item holds >= 9 points of the other classes"
   }
 }
