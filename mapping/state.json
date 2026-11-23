@@ -1930,6 +1930,49 @@
    "t": "2026-11-23 21:35:06Z",
    "type": "note",
    "text": "סיום analysis_scripts/math_corrected (4/4). מעבר ל־analysis_scripts/raw."
+  },
+  {
+   "t": "2026-11-23 21:35:17Z",
+   "type": "open",
+   "n": 157,
+   "path": "analysis_scripts/raw/jspreadsheet.xlsx",
+   "sha256": "92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a",
+   "lines": null,
+   "bytes": 236785,
+   "mode": "השוואה בייט לבייט (cmp) ל־R1/data/jspreadsheet.xlsx (#9)",
+   "summary": "עותק זהה של קובץ הנתונים הגולמי (sha256 92ef2eb4…)."
+  },
+  {
+   "t": "2026-11-23 21:35:17Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/raw (1/1). מעבר ל־analysis_scripts/relations."
+  },
+  {
+   "t": "2026-11-23 21:36:14Z",
+   "type": "open",
+   "n": 158,
+   "path": "analysis_scripts/relations/relations_output.txt",
+   "sha256": "071723afc7585509f982ff6edaf23b29c0fafbf0af240bc26de0b790df90eb5f",
+   "lines": 176,
+   "bytes": 23733,
+   "mode": "קריאה מלאה, 176 שורות; זהה בייט לבייט לחישוב החוזר",
+   "summary": "פלט ניתוח הקשרים בין התאריך לערכים בתוך כל מקטע: Abc, Q..y ו־rank מול יום בשבוע, חודש, יום בחודש, מגמה וסריקת mod m; מרחק שכבות וחפיפה; טבלת מעבר הימים ב־S11 (אחרי שבת 94% שלישי; אחרי שלישי 75% שבת ו־20% חמישי); מרווחים; KS ופיזור z. 1,122 ערכי p, 50 מהם מתחת ל־0.05, ואף אחד אחרי בונפרוני."
+  },
+  {
+   "t": "2026-11-23 21:36:25Z",
+   "type": "open",
+   "n": 159,
+   "path": "analysis_scripts/relations/relations_space.py",
+   "sha256": "f56743bc97e14044854b3badc527c2e322e539f643e0ab00d96bb51d902ab14e",
+   "lines": 219,
+   "bytes": 16637,
+   "mode": "קריאה מלאה, 219 שורות; הורץ מחדש, והפלט זהה",
+   "summary": "ניתוח הקשר בין התאריך לבין Abc ו־Q..y ובתוך התאריך עצמו: 3 מרחבים × 4 סוגי קשר בתוך כל מקטע, עם צבירת כל ערכי ה־p לבונפרוני. ההרצה החוזרת זהה בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:36:25Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/relations (2/2). מעבר ל־analysis_scripts/signature."
   }
  ],
  "items": {
@@ -4154,6 +4197,44 @@
     "text": "10/10 בדיקות חוזרות בשיטה שנייה; זהה בייט לבייט לחישוב החוזר",
     "kind": "test"
    }
+  ],
+  "analysis_scripts/raw/jspreadsheet.xlsx": [
+   {
+    "text": "cmp: זהה בייט לבייט ל־R1/data/jspreadsheet.xlsx, שנקרא במלואו ב־#9",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/relations/relations_output.txt": [
+   {
+    "text": "שאלה 1 (תאריך↔Abc): (ד) K והפרדה לפי מקטע; (א) ANOVA לפי יום/חודש ומתאמים לכל מקטע; (ב) אנטרופיה מותנית ומידע הדדי מול הטיה; סריקת mod m=2..400 ב־S11; (ג) מרחק שכבות בין עוקבות",
+    "kind": "test"
+   },
+   {
+    "text": "שאלה 2 (תאריך↔Q..y): ממוצעים לפי מקטע; ANOVA לכל עמודה; η² של rank לפי מאפייני תאריך; סריקת mod m של rank ב־S11; חפיפה ומרחק לפי פיגור 1, 2, 3, 7 ולפי אותו תאריך בשנה",
+    "kind": "test"
+   },
+   {
+    "text": "שאלה 3 (התאריך עצמו ו־z): מרווחים וימים לפי מקטע; טבלת מעבר יום→יום ב־S11; |Δrank| וחפיפה לפי מרווח ימים; KS של Δz מול התפלגות משולשת; פיזור z לעשירונים",
+    "kind": "test"
+   },
+   {
+    "text": "סה״כ 1,122 ערכי p; 50 מתחת ל־0.05 (צפוי במקרה 56.1); 0 אחרי בונפרוני; זהה בייט לבייט לחישוב החוזר",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/relations/relations_space.py": [
+   {
+    "text": "3 מרחבים (D, תאריך×ערכים, נקודות z) × 4 סוגי קשר (סטטיסטי, פונקציונלי, גאומטרי, דרך הכללים), בתוך כל מקטע עם n ≥ 100",
+    "kind": "method"
+   },
+   {
+    "text": "מימוש עצמאי של χ², ANOVA ו־η², Pearson, אנטרופיה מותנית, KS, וחפיפה היפרגאומטרית צפויה; צבירת כל ערכי ה־p לתיקון בונפרוני",
+    "kind": "method"
+   },
+   {
+    "text": "חישוב חוזר (1.5 שניות): הפלט זהה בייט לבייט ל־relations_output.txt",
+    "kind": "test"
+   }
   ]
  },
  "done": [
@@ -4312,7 +4393,10 @@
   "analysis_scripts/math_corrected/comparison.txt",
   "analysis_scripts/math_corrected/corrected_spec.txt",
   "analysis_scripts/math_corrected/recompute_and_correct.py",
-  "analysis_scripts/math_corrected/self_check.txt"
+  "analysis_scripts/math_corrected/self_check.txt",
+  "analysis_scripts/raw/jspreadsheet.xlsx",
+  "analysis_scripts/relations/relations_output.txt",
+  "analysis_scripts/relations/relations_space.py"
  ],
  "opened": [
   ".gitignore",
@@ -4470,7 +4554,10 @@
   "analysis_scripts/math_corrected/comparison.txt",
   "analysis_scripts/math_corrected/corrected_spec.txt",
   "analysis_scripts/math_corrected/recompute_and_correct.py",
-  "analysis_scripts/math_corrected/self_check.txt"
+  "analysis_scripts/math_corrected/self_check.txt",
+  "analysis_scripts/raw/jspreadsheet.xlsx",
+  "analysis_scripts/relations/relations_output.txt",
+  "analysis_scripts/relations/relations_space.py"
  ],
  "findings": [
   {
@@ -7387,6 +7474,226 @@
    "status": "reproduced",
    "related": "self_check.txt; F0069",
    "t": "2026-11-23 21:34:53Z"
+  },
+  {
+   "id": "F0266",
+   "src": "analysis_scripts/relations/relations_output.txt:140",
+   "quote": "S11, אחרי שבת (756 מעברים): שלישי 712 (94%), רביעי 21 (3%), חמישי 12 (2%), שני 9 (1%), שבת 2 (0%)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שבת→שלישי: טבלת מעבר הימים ב־S11",
+   "status": "reproduced",
+   "related": "F0059 (REGISTRY_LOG:744); F0034",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0267",
+   "src": "analysis_scripts/relations/relations_output.txt:136",
+   "quote": "S11, אחרי שלישי (760 מעברים): שבת 573 (75%), חמישי 151 (20%), ראשון 34 (4%), שלישי 1, שישי 1",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי→שבת: טבלת מעבר הימים ב־S11",
+   "status": "reproduced",
+   "related": "F0059",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0268",
+   "src": "analysis_scripts/relations/relations_output.txt:138",
+   "quote": "S11, אחרי חמישי (164): שבת 151 (92%), שלישי 10 (6%), ראשון 3; אחרי ראשון (37): שלישי 36 (97%); אחרי רביעי (21) ואחרי שני (9): שבת 100%",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי ושבת: הימים החלופיים ב־S11",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0269",
+   "src": "analysis_scripts/relations/relations_output.txt:132",
+   "quote": "S11 מרווחים בימים: 2→346, 3→737, 4→594, 5→64, 7→2, 9, 11, 21, 33, 39 (פעם אחת כל אחד); ימים: שלישי 760, שבת 757, חמישי 164, ראשון 37, רביעי 21, שני 9, שישי 1",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי↔שבת: מרווחי 3 ו־4 ימים ב־S11",
+   "status": "reproduced",
+   "related": "F0042 (CSV); F0055",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0270",
+   "src": "analysis_scripts/relations/relations_output.txt:129",
+   "quote": "S8 (2000-07-08..2004-03-09): מרווחים {2:5, 3:188, 4:186, 5:3, 7:1}; ימים: שלישי 187, שבת 177, שישי 11, רביעי 5, ראשון 3, חמישי 1",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי↔שבת: מרווחים במקטע S8",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0271",
+   "src": "analysis_scripts/relations/relations_output.txt:122",
+   "quote": "S1–S7: מרווח שבועי (7 ימים) כמעט בלבד, וימים בעיקר שלישי; S1 {7:169}, S3 {7:518, 14:1, 21:1}",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי: הקצב השבועי לפני 2000",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0272",
+   "src": "analysis_scripts/relations/relations_output.txt:144",
+   "quote": "S11: |Δrank| לפי מרווח ימים (2/3/4/5): F=2.21, p=0.086, η²=0.0038; ממוצעים 718,143 / 730,419 / 794,191 / 802,230; חפיפה לפי מרווח F=0.49, p=0.687 (1.032 / 0.989 / 0.987 / 0.906)",
+   "domain": "none",
+   "kind": "test",
+   "topic": "שלישי→שבת (4 ימים) ושבת→שלישי (3 ימים): גודל הקפיצה ב־D",
+   "status": "reproduced",
+   "related": "F0060",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0273",
+   "src": "analysis_scripts/relations/relations_output.txt:83",
+   "quote": "S8 (המקטע הראשון עם שלישי ושבת): ANOVA של R לפי יום בשבוע p=0.03 ולפי חודש p=0.04; W p=0.06, E p=0.06, y p=0.06 (שבוע)",
+   "domain": "none",
+   "kind": "test",
+   "topic": "שלישי ושבת: ערכים לפי יום בשבוע ב־S8",
+   "status": "reproduced",
+   "related": "ערכי p לפני תיקון; 50 מתוך 1,122 מתחת ל־0.05 בכל הדוח",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0274",
+   "src": "analysis_scripts/relations/relations_output.txt:95",
+   "quote": "S8: η² של rank לפי יום בשבוע 0.0246 (p=0.051), מול 0.0105 צפוי במקרה",
+   "domain": "none",
+   "kind": "test",
+   "topic": "שלישי ושבת: rank לפי יום בשבוע ב־S8",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0275",
+   "src": "analysis_scripts/relations/relations_output.txt:98",
+   "quote": "S11: η² של rank לפי יום בשבוע 0.0038 (p=0.252, צפוי 0.0029); חודש 0.0084 (p=0.195); יום בחודש 0.0178 (p=0.413); יום בשנה 0.2119 (p=0.406)",
+   "domain": "none",
+   "kind": "test",
+   "topic": "שלישי ושבת: rank לפי יום בשבוע ב־S11",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0276",
+   "src": "analysis_scripts/relations/relations_output.txt:28",
+   "quote": "S11 (n=1749): Abc לפי יום בשבוע F=0.56, p=0.732, η²=0.0016; חודש p=0.945; יום בחודש r=+0.019 p=0.428; מגמה r=+0.022 p=0.365",
+   "domain": "none",
+   "kind": "test",
+   "topic": "שלישי ושבת: Abc לפי יום בשבוע ב־S11",
+   "status": "reproduced",
+   "related": "F0061",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0277",
+   "src": "analysis_scripts/relations/relations_output.txt:86",
+   "quote": "S11: ANOVA לפי יום בשבוע: Q p=0.07, R p=0.11, E p=0.24, W p=0.25, y p=0.47, T p=0.51; לפי חודש: T p=0.02, R p=0.05",
+   "domain": "none",
+   "kind": "test",
+   "topic": "שלישי ושבת: Q..y לפי יום בשבוע ב־S11",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0278",
+   "src": "analysis_scripts/relations/relations_output.txt:57",
+   "quote": "S11: מרחק שכבות |Abc_t − Abc_(t+1)| בממוצע 2.202 מול 2.286 צפוי לשני ערכים בלתי תלויים (z=−2.17, p=0.030); S7: 17.541 מול 16.327 (z=+1.99, p=0.047)",
+   "domain": "geometry",
+   "kind": "test",
+   "topic": "המערכת כולה: מרחק שכבות Abc בין שורות עוקבות",
+   "status": "reproduced",
+   "related": "לפני תיקון; GENERATOR_REPORT: טבלת מעבר Abc ב־R9 χ²=47.0, p=0.10",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0279",
+   "src": "analysis_scripts/relations/relations_output.txt:101",
+   "quote": "S11: rank מול (מספר היום mod m), m=2..400: הנמוכים m=40 p=0.0004, m=120 p=0.0037, m=140 p=0.0039, m=280 p=0.0044, m=360 p=0.0138; סף בונפרוני 0.000125 – 0 מובהקים",
+   "domain": "algebra",
+   "kind": "test",
+   "topic": "המערכת כולה: מחזוריות לוח שנה של rank ב־S11",
+   "status": "reproduced",
+   "related": "m=40, 120, 280 כפולות של 40; 140 ו־280 כפולות של 7 (שבוע)",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0280",
+   "src": "analysis_scripts/relations/relations_output.txt:44",
+   "quote": "S11: Abc מול (מספר היום mod m), m=2..400: הנמוכים m=52 p=0.0106, m=91 p=0.0119, m=72 p=0.0146, m=39 p=0.0167, m=13 p=0.0196; 0 מובהקים אחרי בונפרוני",
+   "domain": "algebra",
+   "kind": "test",
+   "topic": "המערכת כולה: מחזוריות לוח שנה של Abc ב־S11",
+   "status": "reproduced",
+   "related": "91 = 13·7, 52 = 4·13, 39 = 3·13",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0281",
+   "src": "analysis_scripts/relations/relations_output.txt:115",
+   "quote": "S11: חפיפה בין שורות בפיגור 1: 0.993 (z=+0.98, p=0.33); פיגור 2: 0.986; פיגור 3: 0.979; פיגור 7: 0.981 – מול 0.973 צפוי",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: חפיפה בין שורות לפי פיגור ב־S11",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0282",
+   "src": "analysis_scripts/relations/relations_output.txt:109",
+   "quote": "S5: חפיפה בפיגור 2 0.732 מול 0.857 צפוי (z=−2.34, p=0.02); S10: פיגור 1 1.082 מול 0.973 (z=+1.93, p=0.05)",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: חפיפה בין שורות לפי פיגור",
+   "status": "reproduced",
+   "related": "לפני תיקון",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0283",
+   "src": "analysis_scripts/relations/relations_output.txt:161",
+   "quote": "KS של Δz מול ההתפלגות המשולשת (הפרש שני ערכים בלתי תלויים ואחידים): S11 D=0.0183, p=0.599; S8 p=0.964; כל המקטעים p ≥ 0.229",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: התפלגות Δz",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0284",
+   "src": "analysis_scripts/relations/relations_output.txt:173",
+   "quote": "פיזור z לעשירוני המרחב ב־S11: [164, 196, 169, 146, 198, 176, 182, 161, 179, 178], χ²=12.80, p=0.172",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: פיזור z ב־S11",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0285",
+   "src": "analysis_scripts/relations/relations_output.txt:176",
+   "quote": "סה״כ 1,122 ערכי p; 50 מתחת ל־0.05 (צפוי במקרה 56.1); 0 מובהקים אחרי בונפרוני (4.46e-05)",
+   "domain": "none",
+   "kind": "test",
+   "topic": "שלישי ושבת: היקף בדיקות הקשר בין התאריך לערכים",
+   "status": "reproduced",
+   "related": "REGISTRY_LOG:747",
+   "t": "2026-11-23 21:36:14Z"
   }
  ],
  "archive_done": [

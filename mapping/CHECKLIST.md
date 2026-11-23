@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 156/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 478.
+קבצים: 159/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 486.
 
 
 ## (שורש)
@@ -645,9 +645,17 @@
   - [x] (בדיקה) חישוב חוזר (2.7 שניות): שלושת הפלטים זהים בייט לבייט
 - [x] #156 `analysis_scripts/math_corrected/self_check.txt`
   - [x] (בדיקה) 10/10 בדיקות חוזרות בשיטה שנייה; זהה בייט לבייט לחישוב החוזר
-- [ ] #157 `analysis_scripts/raw/jspreadsheet.xlsx`
-- [ ] #158 `analysis_scripts/relations/relations_output.txt`
-- [ ] #159 `analysis_scripts/relations/relations_space.py`
+- [x] #157 `analysis_scripts/raw/jspreadsheet.xlsx`
+  - [x] (בדיקה) cmp: זהה בייט לבייט ל־R1/data/jspreadsheet.xlsx, שנקרא במלואו ב־#9
+- [x] #158 `analysis_scripts/relations/relations_output.txt`
+  - [x] (בדיקה) שאלה 1 (תאריך↔Abc): (ד) K והפרדה לפי מקטע; (א) ANOVA לפי יום/חודש ומתאמים לכל מקטע; (ב) אנטרופיה מותנית ומידע הדדי מול הטיה; סריקת mod m=2..400 ב־S11; (ג) מרחק שכבות בין עוקבות
+  - [x] (בדיקה) שאלה 2 (תאריך↔Q..y): ממוצעים לפי מקטע; ANOVA לכל עמודה; η² של rank לפי מאפייני תאריך; סריקת mod m של rank ב־S11; חפיפה ומרחק לפי פיגור 1, 2, 3, 7 ולפי אותו תאריך בשנה
+  - [x] (בדיקה) שאלה 3 (התאריך עצמו ו־z): מרווחים וימים לפי מקטע; טבלת מעבר יום→יום ב־S11; |Δrank| וחפיפה לפי מרווח ימים; KS של Δz מול התפלגות משולשת; פיזור z לעשירונים
+  - [x] (בדיקה) סה״כ 1,122 ערכי p; 50 מתחת ל־0.05 (צפוי במקרה 56.1); 0 אחרי בונפרוני; זהה בייט לבייט לחישוב החוזר
+- [x] #159 `analysis_scripts/relations/relations_space.py`
+  - [x] (שיטה) 3 מרחבים (D, תאריך×ערכים, נקודות z) × 4 סוגי קשר (סטטיסטי, פונקציונלי, גאומטרי, דרך הכללים), בתוך כל מקטע עם n ≥ 100
+  - [x] (שיטה) מימוש עצמאי של χ², ANOVA ו־η², Pearson, אנטרופיה מותנית, KS, וחפיפה היפרגאומטרית צפויה; צבירת כל ערכי ה־p לתיקון בונפרוני
+  - [x] (בדיקה) חישוב חוזר (1.5 שניות): הפלט זהה בייט לבייט ל־relations_output.txt
 - [ ] #160 `analysis_scripts/signature/verify_signature.py`
 - [ ] #161 `analysis_scripts/signature/verify_signature_output.txt`
 - [ ] #162 `analysis_scripts/stage1_sec2/stage1_sec2_params.csv`
