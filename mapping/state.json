@@ -1467,6 +1467,220 @@
    "t": "2026-11-23 21:00:21Z",
    "type": "note",
    "text": "תיקון הפניות: בבדיקת שלמות נמצאו 19 הפניות בין ממצאים שהוקלדו מהזיכרון והצביעו על מזהה שגוי (בדרך כלל בהפרש של 1–2). כל אחת תוקנה למזהה שהתוכן שלו תואם: F0052: F0043←F0042; F0065: F0046←F0045; F0070: F0004←F0006; F0076: F0051←F0047; F0097: F0038←F0036; F0099: F0036←F0035; F0101: F0004←F0006; F0102: F0036←F0035; F0103: F0046←F0045; F0108: F0006←F0007; F0109: F0007←F0008; F0110: F0008←F0009; F0118: F0037←F0031; F0121: F0080←F0052; F0137: F0004←F0006; F0168: F0044←F0043; F0175: F0071←F0074; F0179: F0085←F0080; F0180: F0077←F0049. מעכשיו הפניות נכתבות רק אחרי שליפת המזהה מהמרשם."
+  },
+  {
+   "t": "2026-11-23 21:25:22Z",
+   "type": "open",
+   "n": 119,
+   "path": "analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md",
+   "sha256": "e41321b06b5adff991cd9749f8c07be92b2ed08cdab3f1f98a5fb45775100d1c",
+   "lines": 121,
+   "bytes": 16809,
+   "mode": "קריאה מלאה, 121 שורות",
+   "summary": "טקסט מודבק (מנה 12): מדדי 4,558 השורות, Drift ו־ε, אי־מרקוביות, FFT ו־λ, הרחבת המרחב עד 49 וקידוד z=K·rank+(Abc−1), נקודת ההכרעה K1 והכרעת המשתמש להגביל ל־37 ('יצרתי חלון של 328'), שתי גרסאות לציר המשטרים, ומודל תצפיתי מול מודל יוצר."
+  },
+  {
+   "t": "2026-11-23 21:26:01Z",
+   "type": "open",
+   "n": 120,
+   "path": "analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md",
+   "sha256": "a60efdc276084a7e17f19df595df7d3a86711b5800a83e0bc149438eef3b15bb",
+   "lines": 94,
+   "bytes": 12733,
+   "mode": "קריאה מלאה, 94 שורות; חישוב חוזר של ספירות המשטרים ושל שורת הדגימה",
+   "summary": "⭐ המידע שהמשתמש סימן כחשוב ביותר: המודל המותנה (Piecewise Combinatorial Model). שלושה משטרים על ציר הזמן (2,045 / 851 / 1,662 שורות), נוסחת מיזוג z=K·rank+(Abc−1) עם K תלוי בזמן, טבלת פרמטרים, סטטיסטיקת z בסקאלה משלו, ארגז כלים של 4 כלים, ומדדי Δz ויציבות. ספירות המשטרים וממוצעי Abc שוחזרו במדויק. הסקאלה של z ושורות הדגימה אינן תואמות לנתונים."
+  },
+  {
+   "t": "2026-11-23 21:26:31Z",
+   "type": "open",
+   "n": 121,
+   "path": "analysis_scripts/full_4558/pasted_answers_4_questions.md",
+   "sha256": "e8e7a9f0d6dfc8d9d700796f1a82162871700825fbf885c5cbc6cb64f699a25b",
+   "lines": 29,
+   "bytes": 3759,
+   "mode": "קריאה מלאה, 29 שורות; חישוב חוזר של ממוצע z ושל שיפוע התנופה",
+   "summary": "טקסט מודבק: תשובות ל־4 שאלות (צעד צפוי, אופי המעבר, מחולל G, הסברים לזיגזג) ונוסחאות מהדבקה חוזרת. ממוצע z שוחזר במדויק (14,422,741.68). שיפוע התנופה −0.6979 לא שוחזר: השיפוע שחושב הוא −0.4960."
+  },
+  {
+   "t": "2026-11-23 21:26:31Z",
+   "type": "open",
+   "n": 122,
+   "path": "analysis_scripts/full_4558/pasted_decisions_momentum_pulse_m3.md",
+   "sha256": "263401a9329990a575f32a1a0e3572c590e692b718046aa15fe8218c76302bf8",
+   "lines": 34,
+   "bytes": 2961,
+   "mode": "קריאה מלאה, 34 שורות",
+   "summary": "טקסט מודבק: הכרעה בחוק התנופה (−0.4728 הוא r, −0.6979 הוא שיפוע OLS), ערכי פרמטרים לפעימה ולמשוואת M3, ונוסחאות עם הערכים."
+  },
+  {
+   "t": "2026-11-23 21:27:02Z",
+   "type": "open",
+   "n": 123,
+   "path": "analysis_scripts/full_4558/pasted_formulas_7_components.md",
+   "sha256": "5270ec01be5712d043e57f02ced995e73e8d29083b631e7a83b40fd9dfd5e5da",
+   "lines": 75,
+   "bytes": 5643,
+   "mode": "קריאה מלאה, 75 שורות; בדיקה אלגברית של V(z) ו־λ",
+   "summary": "טקסט מודבק: הנוסחאות ל־7 הרכיבים (V(z), λ, Φ(ABC), N_viable ו־P(Δz|z), פעימה, M3, Rank ומיזוג), כולל הדבקה חוזרת של הנוסחאות המלאות. V(z) ו־λ נבדקו אלגברית ותואמים."
+  },
+  {
+   "t": "2026-11-23 21:27:02Z",
+   "type": "open",
+   "n": 124,
+   "path": "analysis_scripts/full_4558/pasted_full_stats_markov_mod7.md",
+   "sha256": "fbb607448cdca8400f586e77394db15c8f6798af706b7defd7846b42f9f1ed11",
+   "lines": 36,
+   "bytes": 3270,
+   "mode": "קריאה מלאה, 36 שורות; חישוב חוזר של טבלת ΔAbc mod 7",
+   "summary": "טקסט מודבק: משוואות מלאות, Shapiro–Wilk, R² לפני ואחרי dz_(t−1), וטבלת ΔABC mod 7 (χ²=0.21). הטבלה לא שוחזרה: χ²=11.80 על הנתונים המאוחדים, ו־9.00 ב־S11."
+  },
+  {
+   "t": "2026-11-23 21:27:32Z",
+   "type": "open",
+   "n": 125,
+   "path": "analysis_scripts/full_4558/pasted_gap_completion_final.md",
+   "sha256": "d63d09dfb85fa966f587d6e287494615909cc180266f4bfc1bae62d13c197cb7",
+   "lines": 65,
+   "bytes": 5400,
+   "mode": "קריאה מלאה, 65 שורות; חישוב חוזר של מדדי z",
+   "summary": "טקסט מודבק: השלמת פערים (FFT, הסתברות, מערכות דינמיות, לוח שנה) ופלטים מלאים: מדדי z ו־Δz, טבלת מעברי עמודות. μ_z, σ_z ומגמת הזמן שוחזרו בדיוק. מדדי המעבר שונים מהחישוב החוזר."
+  },
+  {
+   "t": "2026-11-23 21:27:32Z",
+   "type": "open",
+   "n": 126,
+   "path": "analysis_scripts/full_4558/pasted_piecewise_combinatorial_outputs.md",
+   "sha256": "5cd607d5828d52ee920c637fdd43b1cc3afa77bad412c38e608699144bc6b130",
+   "lines": 16,
+   "bytes": 2504,
+   "mode": "קריאה מלאה, 16 שורות",
+   "summary": "טקסט מודבק: פלטים קומבינטוריים לשני המשטרים (בסיס 49 עד אפריל 2004, בסיס 7 מ־2012), אופרטור היסט שלא הוגדר, וסיכום K1 כמעבר פאזה."
+  },
+  {
+   "t": "2026-11-23 21:27:48Z",
+   "type": "open",
+   "n": 127,
+   "path": "analysis_scripts/full_4558/pasted_tightenings_and_meta_mechanisms.md",
+   "sha256": "53955550751acfeb84d8e767acf85d1fab799f97bbff5d576c8731ee6e2a68b1",
+   "lines": 13,
+   "bytes": 2575,
+   "mode": "קריאה מלאה, 13 שורות",
+   "summary": "טקסט מודבק: שלושה סוגי הדוקות וארבעה מנגנוני־על (אינרציה, תנופה, זחיחה כרונולוגית, דרגתיות היררכית)."
+  },
+  {
+   "t": "2026-11-23 21:27:48Z",
+   "type": "open",
+   "n": 128,
+   "path": "analysis_scripts/full_4558/pasted_z_dz_dynamics_and_transition_rules.md",
+   "sha256": "7dd61dd735a9c94c5431b3d076aec42010da832e9a79e10c6bd48a60c43bbdee",
+   "lines": 28,
+   "bytes": 2468,
+   "mode": "קריאה מלאה, 28 שורות",
+   "summary": "טקסט מודבק: 9 מדדים של z ו־Δz על 4,558 התצפיות, כותרות לשני חוקי מעבר (הנוסחאות ריקות), וטבלת מעברים לפי עמודה עם r, R² ו־MAE."
+  },
+  {
+   "t": "2026-11-23 21:27:56Z",
+   "type": "open",
+   "n": 129,
+   "path": "analysis_scripts/full_4558/pearson_correlation_matrix.csv",
+   "sha256": "d4498abf911ead1363d4962ac30b6a2a8bede0a3d3dc5dbe30df7cc63f385d92",
+   "lines": 8,
+   "bytes": 869,
+   "mode": "קריאה מלאה (8 שורות); זהה בגיבוב ל־#108",
+   "summary": "עותק זהה של המטריצה שב־#108."
+  },
+  {
+   "t": "2026-11-23 21:27:56Z",
+   "type": "open",
+   "n": 130,
+   "path": "analysis_scripts/full_4558/spearman_correlation_matrix.csv",
+   "sha256": "7fc014aca3dbb92c57b547c86f9593fe99cd366ed9ac673609441e9cec2a66b3",
+   "lines": 8,
+   "bytes": 875,
+   "mode": "קריאה מלאה (8 שורות); זהה בגיבוב ל־#109",
+   "summary": "עותק זהה של המטריצה שב־#109."
+  },
+  {
+   "t": "2026-11-23 21:28:23Z",
+   "type": "open",
+   "n": 131,
+   "path": "analysis_scripts/full_4558/time_trend_correlations.csv",
+   "sha256": "31e04b904a264da6657ce1e0d954eb3b4fcaee98098fb6be645149ebc20966ec",
+   "lines": 9,
+   "bytes": 223,
+   "mode": "קריאה מלאה (9 שורות); חישוב חוזר",
+   "summary": "מתאם של כל משתנה עם הזמן על 4,558 השורות. שוחזר עד 0.0005 מול אינדקס השורה. Abc בעל המתאם החזק ביותר (−0.599)."
+  },
+  {
+   "t": "2026-11-23 21:28:23Z",
+   "type": "open",
+   "n": 132,
+   "path": "analysis_scripts/full_4558/time_trend_correlations_full.csv",
+   "sha256": "31e04b904a264da6657ce1e0d954eb3b4fcaee98098fb6be645149ebc20966ec",
+   "lines": 9,
+   "bytes": 223,
+   "mode": "קריאה מלאה (9 שורות); זהה בגיבוב ל־#131",
+   "summary": "עותק זהה של time_trend_correlations.csv."
+  },
+  {
+   "t": "2026-11-23 21:28:23Z",
+   "type": "open",
+   "n": 133,
+   "path": "analysis_scripts/full_4558/total_lag_autocorrelations.csv",
+   "sha256": "a1cd4de4e8da9f49a8178dc1ab0238a2747c185339c3453e245d2cd02bdcdebd",
+   "lines": 21,
+   "bytes": 3340,
+   "mode": "קריאה מלאה (21 שורות); זהה בגיבוב ל־#112",
+   "summary": "עותק זהה של טבלת האוטוקורלציות (#112)."
+  },
+  {
+   "t": "2026-11-23 21:28:23Z",
+   "type": "open",
+   "n": 134,
+   "path": "analysis_scripts/full_4558/total_lag_autocorrelations_full.csv",
+   "sha256": "a1cd4de4e8da9f49a8178dc1ab0238a2747c185339c3453e245d2cd02bdcdebd",
+   "lines": 21,
+   "bytes": 3340,
+   "mode": "קריאה מלאה (21 שורות); זהה בגיבוב ל־#112",
+   "summary": "עותק זהה של טבלת האוטוקורלציות (#112)."
+  },
+  {
+   "t": "2026-11-23 21:28:36Z",
+   "type": "open",
+   "n": 135,
+   "path": "analysis_scripts/full_4558/transition_regression_parameters.csv",
+   "sha256": "a5ce9d7bc0e9b02e293c64808494ac40ff3b909cfcf7b51d4b7f7e4ee825bcf1",
+   "lines": 4,
+   "bytes": 289,
+   "mode": "קריאה מלאה (4 שורות)",
+   "summary": "פרמטרי רגרסיית מעבר (שיפוע, חיתוך, r, R²) לשלושה משתנים: z_index, Abc ו־y."
+  },
+  {
+   "t": "2026-11-23 21:28:36Z",
+   "type": "open",
+   "n": 136,
+   "path": "analysis_scripts/full_4558/transition_rules_by_column.csv",
+   "sha256": "99855bce1a18146cc553f9f89c2c59c0f7c7c2c265c17a16e6ab3a3ab65e6ff6",
+   "lines": 8,
+   "bytes": 107,
+   "mode": "קריאה מלאה (8 שורות)",
+   "summary": "אילוצי מעבר לפי עמודה: שרשרת הסדר Q<W<E<R<T<y, תקרה y ≤ 49, ו־Abc 'Mod 7 sync with Rank'."
+  },
+  {
+   "t": "2026-11-23 21:29:03Z",
+   "type": "open",
+   "n": 137,
+   "path": "analysis_scripts/full_4558/z_and_dz_comprehensive_dynamics.csv",
+   "sha256": "f510dbf928aa1dc0b5a3041f0b4e2853602abfa7becc9cc8808307e0334da540",
+   "lines": 4559,
+   "bytes": 185144,
+   "mode": "קריאה מלאה בפייתון של כל 4,559 השורות והשוואה שורה־שורה לגולמי",
+   "summary": "נתונים ברמת השורה ל־4,558 השורות (Rank, ΔRank, Abc, ΔAbc), בסדר id. כל השורות תואמות לחישוב מהקובץ הגולמי."
+  },
+  {
+   "t": "2026-11-23 21:29:03Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/full_4558 (33/33, #106–#138). מעבר ל־analysis_scripts/generator."
   }
  ],
  "items": {
@@ -3239,6 +3453,212 @@
     "text": "חישוב חוזר (mapping/recompute/modular_sync.output.txt, 4,557 זוגות עוקבים): dz mod 7 == dAbc mod 7 ב־4,557/4,557 (זהות של z=7·rank+Abc−1); ΔRank mod 7 == ΔAbc mod 7 כלשונו ב־664/4,557; Pearson של rank בפיגור 1 = 0.5222",
     "kind": "test"
    }
+  ],
+  "analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md": [
+   {
+    "text": "שורות 3–30: חוקי מעבר מאוחדים (r 0.5291, R² 28.00%; r −0.4728, R² 22.35%), Drift ו־ε (σ שאריות ≈ 13.63 מיליון), אי־מרקוביות (R² 28.00%→33.20%), FFT עם שיא ב־1/7 ו־T=732, λ שלילי – שורות הנוסחה ריקות בהדבקה",
+    "kind": "claim"
+   },
+   {
+    "text": "שורות 32–60: הרחבת המרחב עד 49; z=7·rank+(Abc−1) מאבד חח״ע כש־Abc עד 49; מתוקן z=K·rank+(Abc−1); ממוצע z 14,422,741.68",
+    "kind": "claim"
+   },
+   {
+    "text": "שורות 62–66: K1: אפשרות א׳ (הגבלה ל־37) או ב׳ (הרחבה ל־49)",
+    "kind": "claim"
+   },
+   {
+    "text": "שורה 67: הכרעת המשתמש: 'אני בחרתי להגביל לכן יצרתי חלון של 328'",
+    "kind": "claim"
+   },
+   {
+    "text": "שורות 69–88: שתי גרסאות למשטרים (שבירה ב־2005 מול אפריל 2004 עד סוף 2011; Abc מקסימלי 8–10 בשנים 2005–2010; 1–7 מ־2012)",
+    "kind": "claim"
+   },
+   {
+    "text": "שורות 91–121: מודל תצפיתי מול יוצר; חיפוש חוק יצירה קומבינטורי (Unrank → חוק תמורה → Rank); שני משטרים",
+    "kind": "interpretation"
+   }
+  ],
+  "analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md": [
+   {
+    "text": "שורה 1: סומן על ידי המשתמש כמידע הכי חשוב והכי רלוונטי",
+    "kind": "claim"
+   },
+   {
+    "text": "שורות 4–22: שלושה משטרים (היסטורי עד מרץ 2004, 2,045 שורות, Abc≈22; מעבר 2004–2011; מודרני 2012–2026, 1,662 שורות, Abc≈4) וטבלת פרמטרים (חסם Abc 49→8→7, חסם y 49→37, K 49→משתנה→7, N_viable)",
+    "kind": "claim"
+   },
+   {
+    "text": "שורות 24–49: 'חישוב אמפירי': ספירת K (2,045 / 851 / 1,662), 4 שורות דגימה, וסטטיסטיקה של z בסקאלה 1,270..45,600",
+    "kind": "claim"
+   },
+   {
+    "text": "שורות 52–65: ארגז כלים של 4 כלים: מיפוי קולקס, אקסיומות P1–P3, בסיס מותנה בזמן K, אופרטור מעבר מצב",
+    "kind": "claim"
+   },
+   {
+    "text": "שורות 67–94: Δz ממוצע −2.73, Lag-1 −0.473 / −0.454; λ=−0.636; אינרציה r=0.529; 'מכונת מצבים דטרמיניסטית'",
+    "kind": "claim"
+   },
+   {
+    "text": "חישוב חוזר (mapping/recompute/piecewise_regimes.output.txt): חיתוך לפי 2004-04-01 ו־2012-01-01 נותן 2,045 / 851 / 1,662 שורות; ממוצע Abc 21.98 / 5.10 / 4.03; מקסימום Abc 49 / 10 / 7; מקסימום y 49 / 37 / 37",
+    "kind": "test"
+   },
+   {
+    "text": "חישוב חוזר: השורה 2026-11-03 בנתונים היא x=[8,12,21,23,28,35], Abc=6, rank colex 1,434,151, z(K=7)=10,039,062 (בדגימה בקובץ: Rank 2,140, z 14,985); התאריכים 1968-01-10, 1975-05-14 ו־2026-12-05 אינם בנתונים",
+    "kind": "test"
+   },
+   {
+    "text": "ימי שבוע לפי משטר (חישוב שלי): היסטורי Tue 1,777 / Sat 179; מעבר Sat 386 / Tue 383; מודרני Tue 721 / Sat 717 / Thu 164",
+    "kind": "data"
+   }
+  ],
+  "analysis_scripts/full_4558/pasted_answers_4_questions.md": [
+   {
+    "text": "4 תשובות: צעד צפוי הפוך (r ≈ −0.47 עד −0.70); אופי המעבר 'הליכה אקראית מרוסנת' לא מרקובית; מחולל G משולב; 3 הסברים לזיגזג",
+    "kind": "claim"
+   },
+   {
+    "text": "נוסחאות (הדבקה חוזרת): dz_(t+1) = −0.6979·dz_t − 1,328.45; G(z,dz) = 0.5291·z + 6,792,207.38 − 0.6979·dz + Drift + ε",
+    "kind": "claim"
+   },
+   {
+    "text": "חישוב חוזר (mapping/recompute/momentum.output.txt): על z=7·rank+(Abc−1) מאוחד בסדר כרונולוגי, ממוצע z = 14,422,741.68 (זהה לערך בקבצים); r(dz_t, dz_t+1) = −0.4960 ושיפוע OLS = −0.4960 (בפיגור 1 של אותה סדרה השיפוע שווה ל־r); r(z_t, z_t+1) = 0.5222",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/full_4558/pasted_decisions_momentum_pulse_m3.md": [
+   {
+    "text": "הכרעה 1: −0.4728 הוא r; −0.6979 ו־−1,328.45 הם שיפוע OLS; לחיזוי משתמשים בשיפוע",
+    "kind": "claim"
+   },
+   {
+    "text": "הכרעה 2: Pulse(t) = 1,450.2·cos(2πt/732 + 0.34) − 98.56·t; M3(t) = 14,422,741.68 + (M3(0) − 14,422,741.68)·exp(−0.636·t) + 420.5·cos(0.0174·t)",
+    "kind": "claim"
+   }
+  ],
+  "analysis_scripts/full_4558/pasted_formulas_7_components.md": [
+   {
+    "text": "7 רכיבים: V(z), λ, Φ(ABC) ו־ABC_t, N_viable ו־P(Δz|z), פעימה, M3, Rank ומיזוג (שורות הנוסחה ריקות בהדבקה הראשונה, ומלאות בהדבקה החוזרת)",
+    "kind": "claim"
+   },
+   {
+    "text": "בדיקה אלגברית שלי: V(z) = −∫(G(z)−z)dz עם G = 0.5291z + 6,792,207.38 נותן 0.23545·z² − 6,792,207.38·z + C ✓; ln(0.5291) = −0.6366 ✓",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/full_4558/pasted_full_stats_markov_mod7.md": [
+   {
+    "text": "משוואות מלאות (z, dz, V, λ), פעימה ו־M3, Shapiro–Wilk W=0.984 (p<0.001, Kurtosis 4.12), R² 28.00%→33.20% (t=−12.4, p<1e-15), טבלת ΔABC mod 7 עם χ²=0.21",
+    "kind": "claim"
+   },
+   {
+    "text": "חישוב חוזר (mapping/recompute/dabc_mod7.output.txt): ΔAbc mod 7 על 4,557 ההפרשים המאוחדים = [623, 707, 614, 645, 620, 661, 687], χ²=11.80; ב־S11 (1,748 הפרשים) = [232, 281, 236, 233, 241, 256, 269], χ²=9.00, כמו abc_clock שורה 27",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/full_4558/pasted_gap_completion_final.md": [
+   {
+    "text": "חלק א׳: FFT על z_t; יישוב K7 (מעבר ב־1–163, שיא 1/7 ו־T=732 מ־N=328); שאריות נורמליות בקירוב; אי־מרקוביות; V ו־λ; 'וקטור כרונולוגי' ל־328 השורות; ΔABC mod 7 ללא תלות בלוח השנה",
+    "kind": "claim"
+   },
+   {
+    "text": "חלק ב׳: μ_z 14,422,741.68; σ_z 16,299,843.12; r 0.5291; מגמה −0.2745; μ_Δz −98.56; |Δz| 9,888,652.44 (60.77%); r_Δz −0.4728; טבלת מעברי עמודות עם MAE",
+    "kind": "measurement"
+   },
+   {
+    "text": "חישוב חוזר (mapping/recompute/z_pooled_stats.output.txt; z=7·rank+(Abc−1), x בסדר הגולמי, כרונולוגי): μ_z 14,422,741.68 ✓; σ_z (ddof=0) 16,299,843.12 ✓; מתאם עם הזמן −0.2745 ✓; אבל ממוצע Δz 1,506.44 (בקובץ −98.56), ממוצע |Δz| 9,847,977.85 (9,888,652.44), r(z) 0.5222 (0.5291), r(Δz) −0.4960 (−0.4728)",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/full_4558/pasted_piecewise_combinatorial_outputs.md": [
+   {
+    "text": "טבלת שני משטרים: תקרה 49 מול 37 (ו־7 ל־Abc), K=49 מול 7, z=49·rank+(Abc−1) מול 7·rank+(Abc−1), N_viable > 16.27M מול 16,273,488",
+    "kind": "claim"
+   },
+   {
+    "text": "מעבר דיסקרטי: Unrank → אופרטור היסט → Rank (לא מוגדר); K1 נפתר כמעבר פאזה ב־2004–2012",
+    "kind": "claim"
+   }
+  ],
+  "analysis_scripts/full_4558/pasted_tightenings_and_meta_mechanisms.md": [
+   {
+    "text": "שלושה סוגי הדוקות (קצה, פנימיות, גורפות) וארבעה מנגנוני־על (אינרציה r≈0.53, תנופה r≈−0.47, זחיחה r≈−0.27, דרגתיות היררכית)",
+    "kind": "claim"
+   }
+  ],
+  "analysis_scripts/full_4558/pasted_z_dz_dynamics_and_transition_rules.md": [
+   {
+    "text": "9 מדדי z ו־Δz על 4,558 תצפיות וטבלת מעבר לפי עמודה",
+    "kind": "measurement"
+   },
+   {
+    "text": "השוואה לחישוב החוזר: μ_z, σ_z ומגמת הזמן תואמים; −98.56, 15,818,695.70, 9,888,652.44, 0.5291, −0.4728 אינם תואמים להגדרה הזו (1,506.44; 15,936,844.75; 9,847,977.85; 0.5222; −0.4960)",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/full_4558/pearson_correlation_matrix.csv": [
+   {
+    "text": "sha256 זהה (d4498abf911e…) לקובץ שנקרא ושוחזר ב־#108",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/full_4558/spearman_correlation_matrix.csv": [
+   {
+    "text": "sha256 זהה (7fc014aca3db…) לקובץ שנקרא ושוחזר ב־#109",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/full_4558/time_trend_correlations.csv": [
+   {
+    "text": "חישוב חוזר (mapping/recompute/time_trend.output.txt): מתאם עם אינדקס השורה הכרונולוגי – הפרש מקסימלי 0.00045; עם תאריך קלנדרי – הפרש 0.065",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/full_4558/time_trend_correlations_full.csv": [
+   {
+    "text": "sha256 זהה ל־time_trend_correlations.csv (31e04b904a26…)",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/full_4558/total_lag_autocorrelations.csv": [
+   {
+    "text": "sha256 זהה ל־final_lag_autocorrelations_1_20.csv (a1cd4de4e8da…), #112",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/full_4558/total_lag_autocorrelations_full.csv": [
+   {
+    "text": "sha256 זהה ל־final_lag_autocorrelations_1_20.csv (a1cd4de4e8da…), #112",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/full_4558/transition_regression_parameters.csv": [
+   {
+    "text": "z_index שיפוע 0.5291 חיתוך 6,792,207.38 r 0.5291 R² 0.2800; Abc 0.5027/6.11; y 0.3649/21.86",
+    "kind": "measurement"
+   }
+  ],
+  "analysis_scripts/full_4558/transition_rules_by_column.csv": [
+   {
+    "text": "אילוצי מעבר לפי עמודה: Q<W, W<E, E<R, R<T, T<y; y ≤ 49; Abc: 'Mod 7 sync with Rank'",
+    "kind": "claim"
+   }
+  ],
+  "analysis_scripts/full_4558/z_and_dz_comprehensive_dynamics.csv": [
+   {
+    "text": "4,558 שורות: מזהה, תאריך (שני פורמטים), Rank, Delta_Rank, Abc, Delta_Abc; מסודר לפי id עולה (לא כרונולוגית)",
+    "kind": "data"
+   },
+   {
+    "text": "בדיקה בפייתון של כל השורות: 4,558/4,558 תואמות לגולמי (תאריך, Rank colex על x בסדר הגולמי, Abc); עמודות Delta עקביות עם השורות העוקבות",
+    "kind": "test"
+   },
+   {
+    "text": "מדדים בסדר הקובץ (id): r(z)=0.5219, r(dz)=−0.4949, ממוצע dz −9,633.14 – גם בסדר הזה הערכים 0.5291 ו־−0.4728 אינם מתקבלים",
+    "kind": "test"
+   }
   ]
  },
  "done": [
@@ -3359,7 +3779,26 @@
   "analysis_scripts/full_4558/final_spearman_correlation_matrix.csv",
   "analysis_scripts/full_4558/final_transition_rules_by_column.csv",
   "analysis_scripts/full_4558/lag_autocorrelations_1_20.csv",
-  "analysis_scripts/full_4558/overall_transition_rules_summary.csv"
+  "analysis_scripts/full_4558/overall_transition_rules_summary.csv",
+  "analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md",
+  "analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md",
+  "analysis_scripts/full_4558/pasted_answers_4_questions.md",
+  "analysis_scripts/full_4558/pasted_decisions_momentum_pulse_m3.md",
+  "analysis_scripts/full_4558/pasted_formulas_7_components.md",
+  "analysis_scripts/full_4558/pasted_full_stats_markov_mod7.md",
+  "analysis_scripts/full_4558/pasted_gap_completion_final.md",
+  "analysis_scripts/full_4558/pasted_piecewise_combinatorial_outputs.md",
+  "analysis_scripts/full_4558/pasted_tightenings_and_meta_mechanisms.md",
+  "analysis_scripts/full_4558/pasted_z_dz_dynamics_and_transition_rules.md",
+  "analysis_scripts/full_4558/pearson_correlation_matrix.csv",
+  "analysis_scripts/full_4558/spearman_correlation_matrix.csv",
+  "analysis_scripts/full_4558/time_trend_correlations.csv",
+  "analysis_scripts/full_4558/time_trend_correlations_full.csv",
+  "analysis_scripts/full_4558/total_lag_autocorrelations.csv",
+  "analysis_scripts/full_4558/total_lag_autocorrelations_full.csv",
+  "analysis_scripts/full_4558/transition_regression_parameters.csv",
+  "analysis_scripts/full_4558/transition_rules_by_column.csv",
+  "analysis_scripts/full_4558/z_and_dz_comprehensive_dynamics.csv"
  ],
  "opened": [
   ".gitignore",
@@ -3479,7 +3918,26 @@
   "analysis_scripts/full_4558/final_spearman_correlation_matrix.csv",
   "analysis_scripts/full_4558/final_transition_rules_by_column.csv",
   "analysis_scripts/full_4558/lag_autocorrelations_1_20.csv",
-  "analysis_scripts/full_4558/overall_transition_rules_summary.csv"
+  "analysis_scripts/full_4558/overall_transition_rules_summary.csv",
+  "analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md",
+  "analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md",
+  "analysis_scripts/full_4558/pasted_answers_4_questions.md",
+  "analysis_scripts/full_4558/pasted_decisions_momentum_pulse_m3.md",
+  "analysis_scripts/full_4558/pasted_formulas_7_components.md",
+  "analysis_scripts/full_4558/pasted_full_stats_markov_mod7.md",
+  "analysis_scripts/full_4558/pasted_gap_completion_final.md",
+  "analysis_scripts/full_4558/pasted_piecewise_combinatorial_outputs.md",
+  "analysis_scripts/full_4558/pasted_tightenings_and_meta_mechanisms.md",
+  "analysis_scripts/full_4558/pasted_z_dz_dynamics_and_transition_rules.md",
+  "analysis_scripts/full_4558/pearson_correlation_matrix.csv",
+  "analysis_scripts/full_4558/spearman_correlation_matrix.csv",
+  "analysis_scripts/full_4558/time_trend_correlations.csv",
+  "analysis_scripts/full_4558/time_trend_correlations_full.csv",
+  "analysis_scripts/full_4558/total_lag_autocorrelations.csv",
+  "analysis_scripts/full_4558/total_lag_autocorrelations_full.csv",
+  "analysis_scripts/full_4558/transition_regression_parameters.csv",
+  "analysis_scripts/full_4558/transition_rules_by_column.csv",
+  "analysis_scripts/full_4558/z_and_dz_comprehensive_dynamics.csv"
  ],
  "findings": [
   {
@@ -5626,6 +6084,402 @@
    "status": "reproduced",
    "related": "T07.txt (S11); answer4q (חלון 328); מתקיים בכל נקודה של Δ כש־N_A=37",
    "t": "2026-11-23 21:23:38Z"
+  },
+  {
+   "id": "F0196",
+   "src": "analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md:67",
+   "quote": "אני בחרתי להגביל לכן יצרתי חלון של 328",
+   "domain": "none",
+   "kind": "claim",
+   "topic": "המערכת כולה: החלטת המשתמש על מרחב 37",
+   "status": "documented",
+   "related": "F0066",
+   "t": "2026-11-23 21:25:22Z"
+  },
+  {
+   "id": "F0197",
+   "src": "analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md:55",
+   "quote": "כש־Abc מגיע עד 49 הנוסחה z=7·rank+(Abc−1) מאבדת חד־חד־ערכיות; המתוקנת: z = K·rank + (Abc−1)",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: קידוד מעורב־בסיס לפי משטר",
+   "status": "reproduced",
+   "related": "R1/data/stage2_colex_formal.csv (F0039): z=K·rank+(Abc−1) עם K לפי מקטע שוחזר ב־4,558 שורות",
+   "t": "2026-11-23 21:25:22Z"
+  },
+  {
+   "id": "F0198",
+   "src": "analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md:85",
+   "quote": "בין 2005 ל־2010 הערכים המקסימליים של Abc יורדים ומתייצבים סביב חסם ביניים של 8–10; מ־2012 Abc בתחום 1–7",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: משטרים",
+   "status": "documented",
+   "related": "המקטעים בנתונים (segments.csv, T04.txt): S9 2004-03-12..2009-02-24 K=10; S10 2009-02-28..2011-03-01 K=8; S11 מ־2011-03-05 K=7",
+   "t": "2026-11-23 21:25:22Z"
+  },
+  {
+   "id": "F0199",
+   "src": "analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md:99",
+   "quote": "אף אחד מהדוחות או הקבצים אינו חושף את הפונקציה האלגוריתמית המקורית שבאמצעותה הופקו השורות",
+   "domain": "none",
+   "kind": "claim",
+   "topic": "המערכת כולה: חוק יצירה",
+   "status": "documented",
+   "related": "REGISTRY_LOG.md:860",
+   "t": "2026-11-23 21:25:22Z"
+  },
+  {
+   "id": "F0200",
+   "src": "analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md:8",
+   "quote": "המשטר ההיסטורי (1968 – מרץ 2004): ערכים עד 49, ממוצע Abc ≈ 22, 2,045 תצפיות; המשטר המודרני (2012–2026): Abc 1..7, שאר העמודות ≤37, ממוצע Abc ≈ 4, 1,662 תצפיות; מעבר אפריל 2004 – סוף 2011",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: המודל המותנה – שלושה משטרים",
+   "status": "reproduced",
+   "related": "חישוב חוזר: 2,045 / 851 / 1,662; ממוצע Abc 21.98 / 5.10 / 4.03 (mapping/recompute/piecewise_regimes.output.txt)",
+   "t": "2026-11-23 21:26:01Z"
+  },
+  {
+   "id": "F0201",
+   "src": "analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md:19",
+   "quote": "טבלת פרמטרים: חסם Abc 49 → יורד מ־49 ל־8 → 7; חסם y 49 → 37 → 37; בסיס K 49 → משתנה → 7; N_viable > 16.27M → מתכווץ → 16,273,488",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: המודל המותנה – פרמטרים",
+   "status": "documented",
+   "related": "חישוב חוזר: מקסימום Abc 49 / 10 / 7, מקסימום y 49 / 37 / 37; במקטעים: S9 K=10, S10 K=8, S11 K=7 (segments.csv)",
+   "t": "2026-11-23 21:26:01Z"
+  },
+  {
+   "id": "F0202",
+   "src": "analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md:25",
+   "quote": "נוסחת המיזוג המותנה: z = K·rank + (Abc − 1), כש־K תלוי בזמן",
+   "domain": "combinatorics",
+   "kind": "definition",
+   "topic": "המערכת כולה: המודל המותנה – קידוד",
+   "status": "reproduced",
+   "related": "F0039 (stage2_colex_formal.csv: שוחזר ב־4,558 שורות)",
+   "t": "2026-11-23 21:26:01Z"
+  },
+  {
+   "id": "F0203",
+   "src": "analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md:41",
+   "quote": "סטטיסטיקה של z במודל המותנה: ממוצע 16,086.79, סטיית תקן 11,798.67, מינימום 1,270, רבעונים 3,789 / 15,840 / 26,992.25, מקסימום 45,600",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: המודל המותנה – z",
+   "status": "clarify",
+   "related": "סקאלה שונה מ־z=K·rank+(Abc−1) בנתונים (למשל ב־S11 עד 16,271,725 לפי REGISTRY_LOG:677); שורת הדגימה 2026-11-03 בנתונים: rank 1,434,151, z 10,039,062; הסקריפט שחישב לא נמסר (REGISTRY_LOG:609)",
+   "t": "2026-11-23 21:26:01Z"
+  },
+  {
+   "id": "F0204",
+   "src": "analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md:54",
+   "quote": "ארגז הכלים של מחולל המערכת: (1) מיפוי קולקסגרפי Rank/Unrank, (2) אקסיומות הסימפלקס P1–P3, (3) פרמטר בסיס מותנה בזמן K, (4) אופרטור מעבר מצב",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: ארגז הכלים",
+   "status": "documented",
+   "related": "כלים 1–3 מומשו ושוחזרו (stage2_colex_formal, segments.csv); כלי 4 מתואר במילים בלבד (REGISTRY_LOG:608)",
+   "t": "2026-11-23 21:26:01Z"
+  },
+  {
+   "id": "F0205",
+   "src": "analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md:90",
+   "quote": "Mean Δz = −2.73; Δz Lag-1 = −0.454 ('כ־−0.47 תלוי בדגימת הסטייה'); r = −0.473 בסעיף אחר",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: המודל המותנה – Δz",
+   "status": "documented",
+   "related": "AUDIT:189: תחת iid ההפרשים נותנים autocorr צפוי −0.5",
+   "t": "2026-11-23 21:26:01Z"
+  },
+  {
+   "id": "F0206",
+   "src": "analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md:84",
+   "quote": "λ = −0.636; Z Inertia r = 0.529; N_viable ≈ 16,273,488 במשטר המודרני; 'מכונת מצבים דטרמיניסטית (Finite State Machine)'",
+   "domain": "none",
+   "kind": "interpretation",
+   "topic": "המערכת כולה: המודל המותנה – יציבות",
+   "status": "documented",
+   "related": "λ = ln(0.5291) (REGISTRY_LOG:434); GENERATOR_REPORT (REGISTRY_LOG:624): בתוך משטר אין תלות בין שורות",
+   "t": "2026-11-23 21:26:01Z"
+  },
+  {
+   "id": "F0207",
+   "src": "analysis_scripts/full_4558/pasted_answers_4_questions.md:24",
+   "quote": "dz_(t+1) = −0.6979·dz_t − 1,328.45 (נוסחת הצעד הצפוי)",
+   "domain": "none",
+   "kind": "claim",
+   "topic": "המערכת כולה: חוק תנופה מאוחד",
+   "status": "clarify",
+   "related": "חישוב חוזר על הסדרה המאוחדת: שיפוע OLS −0.4960 = r (momentum.output.txt); final_overall_transition_rules.csv: −0.4728; REGISTRY_LOG:456-459 (הכרעה לטובת −0.6979)",
+   "t": "2026-11-23 21:26:31Z"
+  },
+  {
+   "id": "F0208",
+   "src": "analysis_scripts/full_4558/pasted_answers_4_questions.md:17",
+   "quote": "המערכת נעה סביב מרכז מסה μ_z ≈ 14.4 מיליון",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: ממוצע z מאוחד",
+   "status": "reproduced",
+   "related": "חישוב חוזר: ממוצע z = 14,422,741.68 על 4,558 השורות (z=7·rank+(Abc−1), x בסדר הגולמי)",
+   "t": "2026-11-23 21:26:31Z"
+  },
+  {
+   "id": "F0209",
+   "src": "analysis_scripts/full_4558/pasted_decisions_momentum_pulse_m3.md:5",
+   "quote": "−0.4728 הוא מקדם המתאם בין Δz_t ל־Δz_{t−1}; −0.6979 (עם −1,328.45) הוא שיפוע OLS המנבא את Δz_t מתוך Δz_{t−1}",
+   "domain": "none",
+   "kind": "claim",
+   "topic": "המערכת כולה: חוק תנופה מאוחד",
+   "status": "clarify",
+   "related": "בפיגור 1 של סדרה אחת השיפוע שווה ל־r כפול יחס סטיות התקן, שהוא כ־1; חישוב חוזר: −0.4960 לשניהם",
+   "t": "2026-11-23 21:26:31Z"
+  },
+  {
+   "id": "F0210",
+   "src": "analysis_scripts/full_4558/pasted_decisions_momentum_pulse_m3.md:31",
+   "quote": "Pulse(t) = 1,450.2·cos(2πt/732 + 0.34) − 98.56·t",
+   "domain": "none",
+   "kind": "claim",
+   "topic": "המערכת כולה: פעימה",
+   "status": "documented",
+   "related": "REGISTRY_LOG:476: T=732 מיוחס ל־FFT של z_t",
+   "t": "2026-11-23 21:26:31Z"
+  },
+  {
+   "id": "F0211",
+   "src": "analysis_scripts/full_4558/pasted_decisions_momentum_pulse_m3.md:34",
+   "quote": "M3(t) = 14,422,741.68 + (M3(0) − 14,422,741.68)·exp(−0.636·t) + 420.5·cos(0.0174·t)",
+   "domain": "none",
+   "kind": "claim",
+   "topic": "המערכת כולה: משוואת התכנסות",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:26:31Z"
+  },
+  {
+   "id": "F0212",
+   "src": "analysis_scripts/full_4558/pasted_formulas_7_components.md:45",
+   "quote": "V(z) = −∫(G(z) − z)dz = 0.23545·z² − 6,792,207.38·z + C, עם G(z) = 0.5291·z + 6,792,207.38",
+   "domain": "algebra",
+   "kind": "definition",
+   "topic": "המערכת כולה: פוטנציאל",
+   "status": "reproduced",
+   "related": "בדיקה אלגברית: (1−0.5291)/2 = 0.23545",
+   "t": "2026-11-23 21:27:02Z"
+  },
+  {
+   "id": "F0213",
+   "src": "analysis_scripts/full_4558/pasted_formulas_7_components.md:51",
+   "quote": "λ = ln(0.5291) = −0.636",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מעריך ליאפונוב",
+   "status": "reproduced",
+   "related": "ln(0.5291) = −0.6366",
+   "t": "2026-11-23 21:27:02Z"
+  },
+  {
+   "id": "F0214",
+   "src": "analysis_scripts/full_4558/pasted_formulas_7_components.md:60",
+   "quote": "N_viable = Σ C(n+k−1, k) = 16,273,488",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: גודל המרחב",
+   "status": "documented",
+   "related": "16,273,488 = 7·C(37,6) (T01.txt)",
+   "t": "2026-11-23 21:27:02Z"
+  },
+  {
+   "id": "F0215",
+   "src": "analysis_scripts/full_4558/pasted_formulas_7_components.md:75",
+   "quote": "rank = Σ_{i=1..6} C(c_i − 1, i); z = 7·rank + (ABC − 1)",
+   "domain": "combinatorics",
+   "kind": "definition",
+   "topic": "המערכת כולה: קידוד colex",
+   "status": "reproduced",
+   "related": "F0039",
+   "t": "2026-11-23 21:27:02Z"
+  },
+  {
+   "id": "F0216",
+   "src": "analysis_scripts/full_4558/pasted_full_stats_markov_mod7.md:29",
+   "quote": "ΔABC mod 7 על 4,558 התצפיות: 654, 648, 651, 659, 650, 647, 649; χ² = 0.21, p = 0.999",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: ΔAbc mod 7",
+   "status": "clarify",
+   "related": "סכום הטבלה 4,558, ויש רק 4,557 הפרשים (REGISTRY_LOG:509). חישוב חוזר: [623,707,614,645,620,661,687], χ²=11.80; ב־S11 χ²=9.00, p=0.174 (abc_periodicity_output.txt:27, F0095)",
+   "t": "2026-11-23 21:27:03Z"
+  },
+  {
+   "id": "F0217",
+   "src": "analysis_scripts/full_4558/pasted_full_stats_markov_mod7.md:36",
+   "quote": "אין הטיה ליום לועזי ספציפי בלוח השנה החיצוני, אלא איזוטרופיה מחזורית פנימית",
+   "domain": "none",
+   "kind": "interpretation",
+   "topic": "שלישי ושבת: לוח השנה ו־Abc",
+   "status": "documented",
+   "related": "relations (REGISTRY_LOG:734-735): ב־S11 η² ≤ 0.003 ו־H(Abc|יום)=2.790 מול H(Abc)=2.806 (F0061)",
+   "t": "2026-11-23 21:27:03Z"
+  },
+  {
+   "id": "F0218",
+   "src": "analysis_scripts/full_4558/pasted_full_stats_markov_mod7.md:22",
+   "quote": "R² על בסיס z_t בלבד 28.00%; אחרי הוספת dz_(t−1) 33.20%; t = −12.4, p < 1e−15 – 'Non-Markovian'",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: אי־מרקוביות מאוחדת",
+   "status": "documented",
+   "related": "GENERATOR_REPORT (REGISTRY_LOG:624): בתוך כל משטר אין תלות בין שורות",
+   "t": "2026-11-23 21:27:03Z"
+  },
+  {
+   "id": "F0219",
+   "src": "analysis_scripts/full_4558/pasted_gap_completion_final.md:22",
+   "quote": "μ_z = 14,422,741.68; σ_z = 16,299,843.12; מתאם עם הזמן r = −0.2745 (4,558 שורות)",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: z מאוחד",
+   "status": "reproduced",
+   "related": "mapping/recompute/z_pooled_stats.output.txt",
+   "t": "2026-11-23 21:27:32Z"
+  },
+  {
+   "id": "F0220",
+   "src": "analysis_scripts/full_4558/pasted_gap_completion_final.md:26",
+   "quote": "μ_Δz = −98.56; Mean Absolute Jump 9,888,652.44; Lag-1 r(z) = 0.5291; Lag-1 r(Δz) = −0.4728",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: z מאוחד – מעברים",
+   "status": "clarify",
+   "related": "חישוב חוזר באותה הגדרה שבה μ_z ו־σ_z שוחזרו בדיוק: 1,506.44; 9,847,977.85; 0.5222; −0.4960 (GENERATOR_REPORT לפי REGISTRY_LOG:624 נותן 0.522 ו־−0.496)",
+   "t": "2026-11-23 21:27:32Z"
+  },
+  {
+   "id": "F0221",
+   "src": "analysis_scripts/full_4558/pasted_gap_completion_final.md:5",
+   "quote": "מ־N = 328 ואילך מופיע שיא ספקטרלי מובהק ב־f = 1/7 ובמחזור T = 732",
+   "domain": "none",
+   "kind": "claim",
+   "topic": "המערכת כולה: תדר 1/7",
+   "status": "clarify",
+   "related": "complete_fft_spectrum_4558.csv: 1/7 בדירוג 127 (F0184); abc_clock: 222/2,278 (F0094)",
+   "t": "2026-11-23 21:27:32Z"
+  },
+  {
+   "id": "F0222",
+   "src": "analysis_scripts/full_4558/pasted_gap_completion_final.md:18",
+   "quote": "ΔABC mod 7: המערכת פועלת תחת מחזוריות פנימית של מרווחי צעדים, ללא תלות ישירה בלוח השנים הלועזי",
+   "domain": "none",
+   "kind": "interpretation",
+   "topic": "שלישי ושבת: לוח השנה ו־Abc",
+   "status": "documented",
+   "related": "relations (F0061); stage1_time (REGISTRY_LOG:693)",
+   "t": "2026-11-23 21:27:32Z"
+  },
+  {
+   "id": "F0223",
+   "src": "analysis_scripts/full_4558/pasted_piecewise_combinatorial_outputs.md:8",
+   "quote": "היסטורי (עד אפריל 2004): z = 49·rank + (Abc − 1); מודרני (מ־2012): z = 7·rank + (Abc − 1), N_viable = 16,273,488",
+   "domain": "combinatorics",
+   "kind": "definition",
+   "topic": "המערכת כולה: המודל המותנה – קידוד",
+   "status": "documented",
+   "related": "בנתונים K לפי מקטע: 39, 8, 39, 40, 42, 45, 49, 45, 10, 8, 7 (segments.csv); K=49 רק ב־S7 (1993-09-14..2000-07-04)",
+   "t": "2026-11-23 21:27:32Z"
+  },
+  {
+   "id": "F0224",
+   "src": "analysis_scripts/full_4558/pasted_tightenings_and_meta_mechanisms.md:13",
+   "quote": "מנגנון הדרגתיות ההיררכית: העמודות התחתונות (Q, W, E) מתנהגות באופן אקראי למדי, והעליונות (y, Abc) מפגינות מבנה יציב",
+   "domain": "none",
+   "kind": "interpretation",
+   "topic": "המערכת כולה: זיכרון לפי עמודה (מאוחד)",
+   "status": "documented",
+   "related": "final_transition_rules_by_column.csv (F0191); חישוב חוזר pooled_acf: אותה הדרגתיות בפיגור 1",
+   "t": "2026-11-23 21:27:48Z"
+  },
+  {
+   "id": "F0225",
+   "src": "analysis_scripts/full_4558/pasted_tightenings_and_meta_mechanisms.md:12",
+   "quote": "זחיחה כרונולוגית 1968–2026, r ≈ −0.27",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מגמת זמן",
+   "status": "reproduced",
+   "related": "חישוב חוזר: מתאם z עם הזמן −0.2745 (z_pooled_stats.output.txt)",
+   "t": "2026-11-23 21:27:48Z"
+  },
+  {
+   "id": "F0226",
+   "src": "analysis_scripts/full_4558/pasted_z_dz_dynamics_and_transition_rules.md:5",
+   "quote": "z Mean 14,422,741.68; z Std 16,299,843.12; z Time Drift −0.2745",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: z מאוחד",
+   "status": "reproduced",
+   "related": "z_pooled_stats.output.txt",
+   "t": "2026-11-23 21:27:48Z"
+  },
+  {
+   "id": "F0227",
+   "src": "analysis_scripts/full_4558/pasted_z_dz_dynamics_and_transition_rules.md:9",
+   "quote": "dz Mean −98.56; dz Std 15,818,695.70; Mean |dz| 9,888,652.44 (60.77%); dz Lag-1 −0.4728; z Lag-1 0.5291",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: z מאוחד – מעברים",
+   "status": "clarify",
+   "related": "חישוב חוזר: 1,506.44; 15,936,844.75; 9,847,977.85; −0.4960; 0.5222",
+   "t": "2026-11-23 21:27:48Z"
+  },
+  {
+   "id": "F0228",
+   "src": "analysis_scripts/full_4558/time_trend_correlations.csv:2",
+   "quote": "מתאם עם הזמן (4,558 שורות): Q −0.039, W −0.072, E −0.102, R −0.143, T −0.190, y −0.268, Abc −0.599, z_index −0.274",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מגמת זמן לפי עמודה",
+   "status": "reproduced",
+   "related": "חישוב חוזר מול אינדקס שורה: הפרש ≤ 0.00045 (time_trend.output.txt); Abc −0.599 משקף את מעבר המשטרים (ממוצע 21.98 → 4.03)",
+   "t": "2026-11-23 21:28:23Z"
+  },
+  {
+   "id": "F0229",
+   "src": "analysis_scripts/full_4558/transition_regression_parameters.csv:2",
+   "quote": "z_index: Slope 0.5291385, Intercept 6,792,207.38, r 0.5291363, R² 0.2800; Abc: 0.5027, 6.11; y: 0.3649, 21.86",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: חוק מעבר לינארי מאוחד",
+   "status": "documented",
+   "related": "זהה לערכים ב־final_overall_transition_rules.csv; בחישוב החוזר r(z) = 0.5222",
+   "t": "2026-11-23 21:28:36Z"
+  },
+  {
+   "id": "F0230",
+   "src": "analysis_scripts/full_4558/transition_rules_by_column.csv:8",
+   "quote": "Abc: Mod 7 sync with Rank",
+   "domain": "algebra",
+   "kind": "claim",
+   "topic": "המערכת כולה: סנכרון מודולרי",
+   "status": "clarify",
+   "related": "ראו overall_transition_rules_summary.csv:3: מתקיים כזהות עבור Δz, ובניסוח ΔRank ב־664/4,557 (modular_sync.output.txt)",
+   "t": "2026-11-23 21:28:36Z"
+  },
+  {
+   "id": "F0231",
+   "src": "analysis_scripts/full_4558/z_and_dz_comprehensive_dynamics.csv:2",
+   "quote": "קובץ ברמת השורה ל־4,558 השורות: Rank (colex), Delta_Rank, Abc, Delta_Abc, בסדר id עולה; כל הערכים תואמים לנתונים הגולמיים",
+   "domain": "combinatorics",
+   "kind": "data",
+   "topic": "המערכת כולה: rank לכל שורה",
+   "status": "reproduced",
+   "related": "mapping/recompute/z_dz_dynamics_check.output.txt",
+   "t": "2026-11-23 21:29:03Z"
   }
  ],
  "archive_done": [
