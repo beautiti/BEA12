@@ -2070,6 +2070,98 @@
    "t": "2026-11-23 21:38:28Z",
    "type": "note",
    "text": "סיום analysis_scripts/stage1_time (3/3). מעבר ל־analysis_scripts/stage2."
+  },
+  {
+   "t": "2026-11-23 21:38:47Z",
+   "type": "open",
+   "n": 167,
+   "path": "analysis_scripts/stage2/stage2_colex.csv",
+   "sha256": "0968f02eb404d63d62ca0bcf6f916e09f0a599d1ec713e61f66352cef865fbfc",
+   "lines": 4559,
+   "bytes": 1222255,
+   "mode": "קריאה מלאה דרך השוואה בייט לבייט לפלט שהופק מחדש (cmp), 4,559 שורות",
+   "summary": "שלב 2 על פרמטרי הגדרת המשתמש: לכל שורה x ממוין, איברי rank, rank, C(N_A,6), z, פענוח צעד אחר צעד, אקסיומות וזהות לקלט."
+  },
+  {
+   "t": "2026-11-23 21:38:47Z",
+   "type": "open",
+   "n": 168,
+   "path": "analysis_scripts/stage2/stage2_colex.py",
+   "sha256": "b48e25b8eba9a595d9b7cd320337cd798d0f7bab3f7c90940ac3f51b58511fc2",
+   "lines": 90,
+   "bytes": 5606,
+   "mode": "קריאה מלאה, 90 שורות; הורץ מחדש, ושני הפלטים זהים",
+   "summary": "שלב 2: Ranking ו־Unranking על הפרמטרים של שלב 1 סעיף 2, עם כל צעדי הביניים ופירוט לשורה הראשונה בכל משטר. ההרצה החוזרת זהה."
+  },
+  {
+   "t": "2026-11-23 21:38:57Z",
+   "type": "open",
+   "n": 169,
+   "path": "analysis_scripts/stage2/stage2_traces.txt",
+   "sha256": "9e65b8cd389ba9794d16fcddf25ca98f9507ba3e089037dfd27f054cd385241b",
+   "lines": 250,
+   "bytes": 13969,
+   "mode": "קריאה מלאה, 250 שורות (10 פירוטים); זהה בייט לבייט לחישוב החוזר",
+   "summary": "פירוט מלא של כל צעדי החישוב לשורה הראשונה בכל משטר ולשורה האחרונה בקובץ, על פרמטרי הגדרת המשתמש. 10 מתוך 10: זהה לקלט."
+  },
+  {
+   "t": "2026-11-23 21:38:58Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/stage2 (3/3). מעבר ל־analysis_scripts/stage2_formal."
+  },
+  {
+   "t": "2026-11-23 21:39:05Z",
+   "type": "open",
+   "n": 170,
+   "path": "analysis_scripts/stage2_formal/stage2_colex_formal.csv",
+   "sha256": "fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e",
+   "lines": 4559,
+   "bytes": 1171447,
+   "mode": "השוואה בייט לבייט (cmp) ל־R1/data/stage2_colex_formal.csv (#10)",
+   "summary": "עותק זהה של קובץ המקטעים הפורמלי (11 מקטעים, 68 עמודות)."
+  },
+  {
+   "t": "2026-11-23 21:39:26Z",
+   "type": "open",
+   "n": 171,
+   "path": "analysis_scripts/stage2_formal/stage2_colex_formal.py",
+   "sha256": "9fc3a924da57b2c5ebe6b17c39f5de9d8c9ae9e187bbd92ad5752e24fb873bda",
+   "lines": 94,
+   "bytes": 6321,
+   "mode": "קריאה מלאה, 94 שורות; הורץ מחדש, ושלושת הפלטים זהים",
+   "summary": "שלב 2 על המקטעים של השבר המבני הפורמלי: Colex rank מבוסס 0, קידוד מעורב־בסיס, פענוח עם אילוצים ופירוט לשורה הראשונה בכל מקטע. ההרצה החוזרת משחזרת את שלושת הפלטים."
+  },
+  {
+   "t": "2026-11-23 21:04:20Z",
+   "type": "note",
+   "text": "בירור F0040: לפי stage2_colex_formal.py:58 הדגלים נבדקים על הפענוח, ולכן אינם מזהים קלט לא ממוין"
+  },
+  {
+   "t": "2026-11-23 21:39:37Z",
+   "type": "open",
+   "n": 172,
+   "path": "analysis_scripts/stage2_formal/stage2_formal_output.txt",
+   "sha256": "f2f3db6197ce14588024b2da1ad11f2369646f7ea054ff5439fdb728eb80f171",
+   "lines": 61,
+   "bytes": 4094,
+   "mode": "קריאה מלאה, 61 שורות; זהה בייט לבייט לחישוב החוזר",
+   "summary": "פלט שלב 2 הפורמלי: טבלת 11 מקטעים (כל השורות מפוענחות וזהות לקלט הממוין) ופירוט מלא לשורה הראשונה ולשורה האחרונה בקובץ."
+  },
+  {
+   "t": "2026-11-23 21:39:48Z",
+   "type": "open",
+   "n": 173,
+   "path": "analysis_scripts/stage2_formal/stage2_formal_traces.txt",
+   "sha256": "8bae5d44a99e2bf353627e9f196890a0e873a6aa5e639de9b5b36d51e4307f47",
+   "lines": 287,
+   "bytes": 17555,
+   "mode": "קריאה מלאה, 287 שורות (12 פירוטים); זהה בייט לבייט לחישוב החוזר",
+   "summary": "פירוט מלא של Colex ranking ו־unranking לשורה הראשונה בכל אחד מ־11 המקטעים ולשורה האחרונה. כל 12 הפירוטים תקינים."
+  },
+  {
+   "t": "2026-11-23 21:39:48Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/stage2_formal (4/4). מעבר ל־analysis_scripts/structural_breaks."
   }
  ],
  "items": {
@@ -4406,6 +4498,68 @@
     "text": "פוענח במלואו: weekday_first_last (7 ימים), gaps (R1–R9), tests (98 רשומות: 80 עם p ו־18 ספירות); זהה לחלוטין לפלט ההרצה החוזרת",
     "kind": "test"
    }
+  ],
+  "analysis_scripts/stage2/stage2_colex.csv": [
+   {
+    "text": "4,559 שורות: כל צעדי Ranking ו־Unranking על הפרמטרים של stage1_sec2 (R1–R6 K=N_A=49)",
+    "kind": "data"
+   },
+   {
+    "text": "זהה בייט לבייט לפלט ההרצה החוזרת של stage2_colex.py",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/stage2/stage2_colex.py": [
+   {
+    "text": "ranking ו־unranking על stage1_sec2_params.csv, עם בדיקת תקרת N_A ואקסיומות",
+    "kind": "method"
+   },
+   {
+    "text": "חישוב חוזר: stage2_colex.csv ו־stage2_traces.txt זהים בייט לבייט; rank < C(N_A,6), אקסיומות וזהות לקלט ממוין: 4,558/4,558; z מקסימלי ב־R1–R6 (K=49) 683,927,084, ב־R9 16,271,725",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/stage2/stage2_traces.txt": [
+   {
+    "text": "10 פירוטי חישוב (השורה הראשונה בכל משטר R1–R9 והשורה האחרונה): Ranking, תקרת N_A, z, Unranking צעד אחר צעד עם עדות C(x−1,i) ≤ שארית < C(x,i), אקסיומות; כולם 'זהה לקלט: True'",
+    "kind": "test"
+   },
+   {
+    "text": "זהה בייט לבייט לפלט ההרצה החוזרת",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/stage2_formal/stage2_colex_formal.csv": [
+   {
+    "text": "cmp: זהה בייט לבייט ל־R1/data/stage2_colex_formal.csv, שנקרא במלואו ושוחזר בכל עמודותיו ב־#10",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/stage2_formal/stage2_colex_formal.py": [
+   {
+    "text": "Colex rank מבוסס 0 (c_i = x_i − 1, rank = Σ C(c_i,i)) וקידוד מעורב־בסיס z = K·rank + d עם המקטעים מ־structural_breaks_results.json; הפניות Knuth TAOCP 4A §7.2.1.3 ו־Lehmer 1964",
+    "kind": "method"
+   },
+   {
+    "text": "חישוב חוזר: stage2_colex_formal.csv (זהה ל־R1/data), stage2_formal_traces.txt ו־stage2_formal_output.txt – שלושתם זהים בייט לבייט",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/stage2_formal/stage2_formal_output.txt": [
+   {
+    "text": "טבלת 11 מקטעים: אילוצים בפענוח וזהות לקלט 4,558/4,558; z מקסימלי מול גודל המרחב; פירוט מלא לשורה הראשונה (1968-09-03) ולאחרונה (2026-11-07)",
+    "kind": "test"
+   },
+   {
+    "text": "זהה בייט לבייט לחישוב החוזר",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/stage2_formal/stage2_formal_traces.txt": [
+   {
+    "text": "12 פירוטים (השורה הראשונה בכל מקטע S1–S11 והשורה האחרונה בקובץ), כולם 'זהה לקלט הממוין: True'; זהה בייט לבייט לחישוב החוזר",
+    "kind": "test"
+   }
   ]
  },
  "done": [
@@ -4574,7 +4728,14 @@
   "analysis_scripts/stage1_sec2/stage1_sec2_params.py",
   "analysis_scripts/stage1_time/stage1_time_analysis.py",
   "analysis_scripts/stage1_time/stage1_time_output.txt",
-  "analysis_scripts/stage1_time/stage1_time_results.json"
+  "analysis_scripts/stage1_time/stage1_time_results.json",
+  "analysis_scripts/stage2/stage2_colex.csv",
+  "analysis_scripts/stage2/stage2_colex.py",
+  "analysis_scripts/stage2/stage2_traces.txt",
+  "analysis_scripts/stage2_formal/stage2_colex_formal.csv",
+  "analysis_scripts/stage2_formal/stage2_colex_formal.py",
+  "analysis_scripts/stage2_formal/stage2_formal_output.txt",
+  "analysis_scripts/stage2_formal/stage2_formal_traces.txt"
  ],
  "opened": [
   ".gitignore",
@@ -4742,7 +4903,14 @@
   "analysis_scripts/stage1_sec2/stage1_sec2_params.py",
   "analysis_scripts/stage1_time/stage1_time_analysis.py",
   "analysis_scripts/stage1_time/stage1_time_output.txt",
-  "analysis_scripts/stage1_time/stage1_time_results.json"
+  "analysis_scripts/stage1_time/stage1_time_results.json",
+  "analysis_scripts/stage2/stage2_colex.csv",
+  "analysis_scripts/stage2/stage2_colex.py",
+  "analysis_scripts/stage2/stage2_traces.txt",
+  "analysis_scripts/stage2_formal/stage2_colex_formal.csv",
+  "analysis_scripts/stage2_formal/stage2_colex_formal.py",
+  "analysis_scripts/stage2_formal/stage2_formal_output.txt",
+  "analysis_scripts/stage2_formal/stage2_formal_traces.txt"
  ],
  "findings": [
   {
@@ -5182,7 +5350,7 @@
    "kind": "data",
    "topic": "המערכת כולה: איכות נתונים",
    "status": "reproduced",
-   "related": "AUDIT_REPORT_blind_audit.md:34",
+   "related": "AUDIT_REPORT_blind_audit.md:34 | בירור (stage2_colex_formal.py:58): order_ok ו־equals_sorted_input נבדקים על הווקטור המפוענח והממוין, לא על הקלט הגולמי",
    "t": "2026-11-23 21:04:20Z"
   },
   {
@@ -8033,6 +8201,39 @@
    "status": "reproduced",
    "related": "REGISTRY_LOG:693",
    "t": "2026-11-23 21:38:09Z"
+  },
+  {
+   "id": "F0300",
+   "src": "analysis_scripts/stage2/stage2_colex.py:85",
+   "quote": "חישוב חוזר עם פרמטרי המשתמש (R1–R6 K=N_A=49, R9 K=7 N_A=37): rank < C(N_A,6), אקסיומות בפענוח וזהות לקלט – 4,558/4,558; z מקסימלי ב־R5 683,927,084, ב־R9 16,271,725",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: קידוד לפי הגדרת המשתמש",
+   "status": "reproduced",
+   "related": "mapping/recompute/stage2/output.txt; REGISTRY_LOG:673-677",
+   "t": "2026-11-23 21:38:48Z"
+  },
+  {
+   "id": "F0301",
+   "src": "analysis_scripts/stage2_formal/stage2_colex_formal.py:58",
+   "quote": "order_ok מחושב על הווקטור המפוענח cb (תמיד ממוין), ו־equals_sorted_input משווה לקלט הממוין – ולכן שני הדגלים שווים 1 גם בשורה 8316, שהקלט שלה אינו עולה",
+   "domain": "none",
+   "kind": "method",
+   "topic": "המערכת כולה: איכות נתונים",
+   "status": "reproduced",
+   "related": "בירור ל־F0040 ול־AUDIT:34: הדגלים בודקים את הפענוח, לא את הקלט",
+   "t": "2026-11-23 21:39:26Z"
+  },
+  {
+   "id": "F0302",
+   "src": "analysis_scripts/stage2_formal/stage2_formal_output.txt:9",
+   "quote": "S8 (2000-07-08…2004-03-09): N_A 45, K 45, 384 שורות, 384/384 תקינות, z מקסימלי 364,157,169 מתוך 366,527,700; S11: 1,749/1,749, z מקסימלי 16,271,725 מתוך 16,273,488",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי ושבת: קידוד המקטעים S8 ו־S11",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:39:37Z"
   }
  ],
  "archive_done": [

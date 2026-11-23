@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 166/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 501.
+קבצים: 173/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 513.
 
 
 ## (שורש)
@@ -678,13 +678,25 @@
   - [x] (בדיקה) זהה בייט לבייט לחישוב החוזר
 - [x] #166 `analysis_scripts/stage1_time/stage1_time_results.json`
   - [x] (בדיקה) פוענח במלואו: weekday_first_last (7 ימים), gaps (R1–R9), tests (98 רשומות: 80 עם p ו־18 ספירות); זהה לחלוטין לפלט ההרצה החוזרת
-- [ ] #167 `analysis_scripts/stage2/stage2_colex.csv`
-- [ ] #168 `analysis_scripts/stage2/stage2_colex.py`
-- [ ] #169 `analysis_scripts/stage2/stage2_traces.txt`
-- [ ] #170 `analysis_scripts/stage2_formal/stage2_colex_formal.csv`
-- [ ] #171 `analysis_scripts/stage2_formal/stage2_colex_formal.py`
-- [ ] #172 `analysis_scripts/stage2_formal/stage2_formal_output.txt`
-- [ ] #173 `analysis_scripts/stage2_formal/stage2_formal_traces.txt`
+- [x] #167 `analysis_scripts/stage2/stage2_colex.csv`
+  - [x] (נתונים) 4,559 שורות: כל צעדי Ranking ו־Unranking על הפרמטרים של stage1_sec2 (R1–R6 K=N_A=49)
+  - [x] (בדיקה) זהה בייט לבייט לפלט ההרצה החוזרת של stage2_colex.py
+- [x] #168 `analysis_scripts/stage2/stage2_colex.py`
+  - [x] (שיטה) ranking ו־unranking על stage1_sec2_params.csv, עם בדיקת תקרת N_A ואקסיומות
+  - [x] (בדיקה) חישוב חוזר: stage2_colex.csv ו־stage2_traces.txt זהים בייט לבייט; rank < C(N_A,6), אקסיומות וזהות לקלט ממוין: 4,558/4,558; z מקסימלי ב־R1–R6 (K=49) 683,927,084, ב־R9 16,271,725
+- [x] #169 `analysis_scripts/stage2/stage2_traces.txt`
+  - [x] (בדיקה) 10 פירוטי חישוב (השורה הראשונה בכל משטר R1–R9 והשורה האחרונה): Ranking, תקרת N_A, z, Unranking צעד אחר צעד עם עדות C(x−1,i) ≤ שארית < C(x,i), אקסיומות; כולם 'זהה לקלט: True'
+  - [x] (בדיקה) זהה בייט לבייט לפלט ההרצה החוזרת
+- [x] #170 `analysis_scripts/stage2_formal/stage2_colex_formal.csv`
+  - [x] (בדיקה) cmp: זהה בייט לבייט ל־R1/data/stage2_colex_formal.csv, שנקרא במלואו ושוחזר בכל עמודותיו ב־#10
+- [x] #171 `analysis_scripts/stage2_formal/stage2_colex_formal.py`
+  - [x] (שיטה) Colex rank מבוסס 0 (c_i = x_i − 1, rank = Σ C(c_i,i)) וקידוד מעורב־בסיס z = K·rank + d עם המקטעים מ־structural_breaks_results.json; הפניות Knuth TAOCP 4A §7.2.1.3 ו־Lehmer 1964
+  - [x] (בדיקה) חישוב חוזר: stage2_colex_formal.csv (זהה ל־R1/data), stage2_formal_traces.txt ו־stage2_formal_output.txt – שלושתם זהים בייט לבייט
+- [x] #172 `analysis_scripts/stage2_formal/stage2_formal_output.txt`
+  - [x] (בדיקה) טבלת 11 מקטעים: אילוצים בפענוח וזהות לקלט 4,558/4,558; z מקסימלי מול גודל המרחב; פירוט מלא לשורה הראשונה (1968-09-03) ולאחרונה (2026-11-07)
+  - [x] (בדיקה) זהה בייט לבייט לחישוב החוזר
+- [x] #173 `analysis_scripts/stage2_formal/stage2_formal_traces.txt`
+  - [x] (בדיקה) 12 פירוטים (השורה הראשונה בכל מקטע S1–S11 והשורה האחרונה בקובץ), כולם 'זהה לקלט הממוין: True'; זהה בייט לבייט לחישוב החוזר
 - [ ] #174 `analysis_scripts/structural_breaks/structural_breaks.py`
 - [ ] #175 `analysis_scripts/structural_breaks/structural_breaks_output.txt`
 - [ ] #176 `analysis_scripts/structural_breaks/structural_breaks_results.json`
