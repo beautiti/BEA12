@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 97/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 333.
+קבצים: 100/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 341.
 
 
 ## (שורש)
@@ -441,9 +441,17 @@
   - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T18_rigidity.py + main(): ok
 - [x] #97 `analysis_scripts/blind_audit/agent_workspace/tests/T19_perturbation.py`
   - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T19_perturbation.py + main(): ok
-- [ ] #98 `analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt`
-- [ ] #99 `analysis_scripts/blind_audit/test_specification/AGENT_PROMPT.txt`
-- [ ] #100 `analysis_scripts/blind_audit/test_specification/TEST_SPEC.md`
+- [x] #98 `analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt`
+  - [x] (טענה) שורות 1–4: הוראת המשתמשת: לתקן כל שגיאה, לחשב מחדש מתחילתו ועד סופו, ולהשוות
+  - [x] (טענה) שורות 6–245: 15 סעיפים טכניים (01–15) עם ערכים
+  - [x] (טענה) שורות 248–401: נרטיב עברי בשבעה גושים (סינון, העברה, מעברים, סימטריה, אנטרופיה, רגישות, סריג)
+  - [x] (טענה) שורות 403–422: נספח נוסחאות
+  - [x] (בדיקה) הצלבה שלי מול פלטי T01–T19 (שוחזרו בייט לבייט): רוב הערכים תואמים. 15 ערכים או טענות אינם תואמים לפלט המכונה או זה לזה, ונרשמו בסטטוס 'דורש בירור', יחד עם עמדת AUDIT_REPORT
+- [x] #99 `analysis_scripts/blind_audit/test_specification/AGENT_PROMPT.txt`
+  - [x] (שיטה) הוראת הסוכן העיוור: workspace מבודד, ללא גישה לקבצים אחרים, git או רשת, ללא ערכים צפויים; סקריפט לכל T01..T19; run_all.sh; MANIFEST.sha256; ללא פרשנות
+- [x] #100 `analysis_scripts/blind_audit/test_specification/TEST_SPEC.md`
+  - [x] (שיטה) הגדרות משותפות: שיוך למקטע לפי תאריך; S11 בסדר כרונולוגי; W328 = id 3649..3976 בשני סדרים; Δ, D, rank, z, unranking, A_gap, b_gap, b_slack, E1–E7, Phi_Axiomatic; כל וריאנט של סטטיסטיקה עמומה מודפס
+  - [x] (בדיקה) T01–T19: הגדרת מה לחשב בכל מבחן, ללא ערכים צפויים
 - [ ] #101 `analysis_scripts/codec/verify_codec.py`
 - [ ] #102 `analysis_scripts/expected_logs/codec_file_order.txt`
 - [ ] #103 `analysis_scripts/expected_logs/filter_enum.txt`

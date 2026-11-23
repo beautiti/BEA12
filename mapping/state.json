@@ -1186,6 +1186,49 @@
    "bytes": 10100,
    "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T19_perturbation.py + קריאה ל־main(), שנקראו במלואם",
    "summary": "סקריפט המבחן T19 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T19.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:19:02Z",
+   "type": "open",
+   "n": 98,
+   "path": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt",
+   "sha256": "1c3be59bc6f09e671cda99fe4f884803b1e3a30e4402a1380a835cf9a46e8726",
+   "lines": 422,
+   "bytes": 40405,
+   "mode": "קריאה מלאה, 422 שורות, בשלושה חלקים; כל ערך הוצלב מול פלטי T01–T19 ששוחזרו",
+   "summary": "הממצאים שהוגשו, כלשונם: הוראת המשתמשת לחישוב מחדש, 15 סעיפים טכניים (מרחב, סינון, מנייה, מטריצות, E_supp, חסמים, העברה, שוליים, ביג׳קציה, מעברים, סימטריה, אנטרופיה, SVD, סריג ומוביוס, קשיחות), נרטיב עברי ונספח נוסחאות. רוב הערכים תואמים לפלטי המכונה. 15 ערכים או טענות שונים מפלט המכונה, או סותרים זה את זה בתוך הקובץ, נרשמו בסטטוס 'דורש בירור' עם שתי העמדות."
+  },
+  {
+   "t": "2026-11-23 21:19:02Z",
+   "type": "note",
+   "text": "תיקון הפניה בממצא F0166: F0123 ← F0161"
+  },
+  {
+   "t": "2026-11-23 21:19:23Z",
+   "type": "open",
+   "n": 99,
+   "path": "analysis_scripts/blind_audit/test_specification/AGENT_PROMPT.txt",
+   "sha256": "22e38a1caa797a91498b6fa80b775a09664285c01a10cb1392a5a43a3a690ed1",
+   "lines": 21,
+   "bytes": 1699,
+   "mode": "קריאה מלאה, 21 שורות",
+   "summary": "ההוראה לסוכן העיוור: עבודה רק בסביבה המבודדת (data/jspreadsheet.xlsx ו־data/segments.csv), בלי הקשר קודם ובלי ערכים צפויים. סקריפט לכל מבחן T01–T19, run_all.sh ו־MANIFEST.sha256. אסור לכתוב פרשנות."
+  },
+  {
+   "t": "2026-11-23 21:19:23Z",
+   "type": "open",
+   "n": 100,
+   "path": "analysis_scripts/blind_audit/test_specification/TEST_SPEC.md",
+   "sha256": "04f95591ff6604bfa3a6677bd7c71e007c06f5b25b390796a33c5632f67ada7b",
+   "lines": 49,
+   "bytes": 9089,
+   "mode": "קריאה מלאה, 49 שורות",
+   "summary": "מפרט 19 המבחנים העיוורים, ללא ערכים צפויים: קלטים, הגדרות משותפות (Δ, D, rank, z, unranking, A_gap, מסננים E1–E7, Phi), ומה לחשב בכל מבחן. כל וריאנט של סטטיסטיקה עמומה מודפס בנפרד. במבחן T17 מותרים 10^6 זוגות אקראיים."
+  },
+  {
+   "t": "2026-11-23 21:19:23Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/blind_audit (66 קבצים, #35–#100). מעבר ל־analysis_scripts/codec."
   }
  ],
  "items": {
@@ -2712,6 +2755,44 @@
     "text": "הרכב הקובץ = shebang + common.py + gen/T19_perturbation.py + main(): ok",
     "kind": "test"
    }
+  ],
+  "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt": [
+   {
+    "text": "שורות 1–4: הוראת המשתמשת: לתקן כל שגיאה, לחשב מחדש מתחילתו ועד סופו, ולהשוות",
+    "kind": "claim"
+   },
+   {
+    "text": "שורות 6–245: 15 סעיפים טכניים (01–15) עם ערכים",
+    "kind": "claim"
+   },
+   {
+    "text": "שורות 248–401: נרטיב עברי בשבעה גושים (סינון, העברה, מעברים, סימטריה, אנטרופיה, רגישות, סריג)",
+    "kind": "claim"
+   },
+   {
+    "text": "שורות 403–422: נספח נוסחאות",
+    "kind": "claim"
+   },
+   {
+    "text": "הצלבה שלי מול פלטי T01–T19 (שוחזרו בייט לבייט): רוב הערכים תואמים. 15 ערכים או טענות אינם תואמים לפלט המכונה או זה לזה, ונרשמו בסטטוס 'דורש בירור', יחד עם עמדת AUDIT_REPORT",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/test_specification/AGENT_PROMPT.txt": [
+   {
+    "text": "הוראת הסוכן העיוור: workspace מבודד, ללא גישה לקבצים אחרים, git או רשת, ללא ערכים צפויים; סקריפט לכל T01..T19; run_all.sh; MANIFEST.sha256; ללא פרשנות",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/test_specification/TEST_SPEC.md": [
+   {
+    "text": "הגדרות משותפות: שיוך למקטע לפי תאריך; S11 בסדר כרונולוגי; W328 = id 3649..3976 בשני סדרים; Δ, D, rank, z, unranking, A_gap, b_gap, b_slack, E1–E7, Phi_Axiomatic; כל וריאנט של סטטיסטיקה עמומה מודפס",
+    "kind": "method"
+   },
+   {
+    "text": "T01–T19: הגדרת מה לחשב בכל מבחן, ללא ערכים צפויים",
+    "kind": "test"
+   }
   ]
  },
  "done": [
@@ -2811,7 +2892,10 @@
   "analysis_scripts/blind_audit/agent_workspace/tests/T16_matrices.py",
   "analysis_scripts/blind_audit/agent_workspace/tests/T17_lattice.py",
   "analysis_scripts/blind_audit/agent_workspace/tests/T18_rigidity.py",
-  "analysis_scripts/blind_audit/agent_workspace/tests/T19_perturbation.py"
+  "analysis_scripts/blind_audit/agent_workspace/tests/T19_perturbation.py",
+  "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt",
+  "analysis_scripts/blind_audit/test_specification/AGENT_PROMPT.txt",
+  "analysis_scripts/blind_audit/test_specification/TEST_SPEC.md"
  ],
  "opened": [
   ".gitignore",
@@ -2910,7 +2994,10 @@
   "analysis_scripts/blind_audit/agent_workspace/tests/T16_matrices.py",
   "analysis_scripts/blind_audit/agent_workspace/tests/T17_lattice.py",
   "analysis_scripts/blind_audit/agent_workspace/tests/T18_rigidity.py",
-  "analysis_scripts/blind_audit/agent_workspace/tests/T19_perturbation.py"
+  "analysis_scripts/blind_audit/agent_workspace/tests/T19_perturbation.py",
+  "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt",
+  "analysis_scripts/blind_audit/test_specification/AGENT_PROMPT.txt",
+  "analysis_scripts/blind_audit/test_specification/TEST_SPEC.md"
  ],
  "findings": [
   {
@@ -4397,6 +4484,347 @@
    "status": "reproduced",
    "related": "F0025",
    "t": "2026-11-23 21:17:36Z"
+  },
+  {
+   "id": "F0136",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:10",
+   "quote": "|Delta| = 2,324,784; |K| = 7; |D| = 16,273,488; N_A לפי מקטע [39,36,39,40,42,45,49,45,34,37,37]; שורות 4558/1749/328",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מרחב המצבים",
+   "status": "reproduced",
+   "related": "T01.txt, T03.txt",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0137",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:14",
+   "quote": "Vol(Delta) = 31^6/6! = 887,503,681/720 = 108,211.77916666667",
+   "domain": "geometry",
+   "kind": "measurement",
+   "topic": "המערכת כולה: נפח הסימפלקס",
+   "status": "clarify",
+   "related": "המונה והמכנה תואמים ל־T02.txt; המנה ב־T02.txt היא 1,232,644.001388888889 (F0006, F0101)",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0138",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:43",
+   "quote": "Pass_E4 rejected 21,021; Pass_E5 1,470; Pass_E6 7,168; Pass_E2 16,506; Pass_E3 10,202; |Delta_eff| 2,318,040; |D_eff| 16,202,683; יחסים 0.0001074754 / 0.0001079451",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מסננים",
+   "status": "reproduced",
+   "related": "T06.txt",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0139",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:46",
+   "quote": "Pass_E7 = 16,242,324 / 16,273,488 (99.808504%)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מסננים",
+   "status": "clarify",
+   "related": "הספירה תואמת ל־T06.txt:14; האחוז ב־T06.txt הוא 99.808498%",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0140",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:78",
+   "quote": "Telescopic_Invariants: 1ᵀG = 36, 1ᵀS = 31, [0,1,1,1,1,1,0]·G = y−Q – 1749/1749",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: זהויות",
+   "status": "reproduced",
+   "related": "T07.txt",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0141",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:86",
+   "quote": "E_supp[k,v−1] = C(v−1,k)·C(37−v,5−k); סכומי שורות 2,324,784; סכומי עמודות 376,992 = C(36,5)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: תומך קואורדינטות",
+   "status": "reproduced",
+   "related": "T08.txt",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0142",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:104",
+   "quote": "Empirical_S11_Coordinate_Min = [1,2,3,4,7,11]; Max = [24,32,34,35,36,37]; סכום [39,187]",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: S11 חסמים",
+   "status": "reproduced",
+   "related": "T09.txt",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0143",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:106",
+   "quote": "Empirical_S11_Row_Sum: Mean = 114.15, Std = 26.84",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: S11",
+   "status": "clarify",
+   "related": "T09.txt:17: ממוצע 114.141223556318, σ 24.468 (ddof=0) / 24.475 (ddof=1)",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0144",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:108",
+   "quote": "States_in_Delta_violating_E4 (Q > 23) = comb(13,6) = 1,716 tuples (12,012 states)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: חסמים",
+   "status": "clarify",
+   "related": "T09.txt:18: 3,003 = C(14,6) (21,021 מצבים); גם שורה 43 באותו קובץ נותנת 21,021",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0145",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:116",
+   "quote": "מבחני העברה: H1 z_mean 8,044,098.24, H2 8,287,547.91; Even 8,123,561.51, Odd 8,208,272.26; שלישים 8,184,734.62 / 8,004,477.51 / 8,308,465.87; ΣG={36}, ΣS={31} בכולם",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: S11 העברה",
+   "status": "reproduced",
+   "related": "T10.txt",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0146",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:130",
+   "quote": "ממוצעים [5.48,10.92,16.31,21.66,27.15,32.62] מול k·38/7; ממוצעי מרווחים [4.4803,…,4.3762]; (Q,W) 262/666, מקסימום 55; (Q,W,E) 1,102/7,770, מקסימום 10",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: S11 שוליים",
+   "status": "reproduced",
+   "related": "T11.txt",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0147",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:149",
+   "quote": "Max_Error_z = Max_Error_rank = Max_Error_Abc = 0 (4558 rows); Unique_z_S11 = 1749/1749",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: ביג׳קציה",
+   "status": "reproduced",
+   "related": "T12.txt (שגיאת x מקסימלית 10 בשורה 1983-04-19, שאינה מוזכרת כאן)",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0148",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:160",
+   "quote": "S11: Mean(dz) = +5,139.65; Std(dz) = 6,499,365.24; Min −16,189,066; Max +15,706,594; ‖dx‖₁ 35.43/4/115; ‖dx‖∞ 11.18/2/27; Corr(z,dz) = −0.6942 (328: −0.6978); Corr(z−z̄,d²z) = −0.8061 (328: −0.8133); זוגיות +90,922.8 / −80,643.5",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מעברים בזמן",
+   "status": "reproduced",
+   "related": "T13.txt",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0149",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:164",
+   "quote": "Corr(dz_t, dz_{t+1}) = −0.4728",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מעברים בזמן",
+   "status": "clarify",
+   "related": "T13.txt:22: ב־S11 −0.484153; T13.txt:38: הערך −0.472778 שייך ל־W328",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0150",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:168",
+   "quote": "Nyquist_High_Freq_Energy: 79.47% (S11) | 76.41% (328-window)",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מעברים בזמן",
+   "status": "clarify",
+   "related": "T13.txt:25 ו־41: 79.4173% ו־76.4080% (ההגדרה לא צוינה בטקסט)",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0151",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:173",
+   "quote": "Automorphism_Group: Aut(Delta x K) ≅ Z_2 x Z_2 (generated by mu_x and mu_K)",
+   "domain": "algebra",
+   "kind": "claim",
+   "topic": "המערכת כולה: חבורת סימטריות",
+   "status": "clarify",
+   "related": "T14.txt:32: החבורה הנוצרת על ידי μ_x ו־μ_K היא Z2×Z2; AUDIT:131: חבורת הסימטריות של Δ מכילה S7 על ה־slacks (F0017)",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0152",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:182",
+   "quote": "mu_x(x) = −J_rev·x + 38·1_6; G(mu_x(x)) = J7·G(x); S(mu_x(x)) = J7·S(x); mu_K = 8 − Abc; Duality_Verification_S11 1749/1749",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: סימטריה",
+   "status": "reproduced",
+   "related": "T14.txt",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0153",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:185",
+   "quote": "Dual_Rank: rank(mu_x(x)) = 2,324,783 − rank(x)",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: דואליות דירוג",
+   "status": "clarify",
+   "related": "T14.txt:33: מתקיים ב־4 מתוך 2,324,784; AUDIT:132: rank_colex(μx)=2,324,783−rank_lex(x) על כל Δ (F0018)",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0154",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:193",
+   "quote": "H_Simplex = 21.14879715; H_Total = 23.95615207; 6·log2 37 = 31.25672133; 34.06407625; Gain 10.10792418 (Ratio 1.4219x)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: אורך תיאור",
+   "status": "clarify",
+   "related": "T15.txt: 21.14866525, 23.95602017, 31.25672019, 34.06407512, 10.10805495; היחס 1.42194 תואם",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0155",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:203",
+   "quote": "Rank(X_coord)=7; Det(X_coord[0:7,0:7]) = 41,688; Rank(M_inc)=37; Top-5 σ [41.32,17.67,17.53,17.40,17.08]; σ_min 13.6006; Rank(M_full)=43 עם קשר יחיד M_inc·1 − 6·M_abc·1 = 0",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מטריצות S11",
+   "status": "reproduced",
+   "related": "T16.txt",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0156",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:215",
+   "quote": "(Delta, ≤_comp) הוא סריג דיסטריבוטיבי חסום בגובה 6·(37−6) = 186; meet/join סגורים; 0̂=[1..6] rank 0; 1̂=[32..37] rank 2,324,783",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מבנה סריג",
+   "status": "reproduced",
+   "related": "T17.txt",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0157",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:222",
+   "quote": "mu(x,y) = (−1)^Σ(y_k−x_k) אם כל ההפרשים ב־{0,1}, אחרת 0",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: פונקציית מוביוס",
+   "status": "clarify",
+   "related": "T17.txt:8: 50 אי־התאמות מתוך 1,866 קטעים (F0023)",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0158",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:225",
+   "quote": "|[x,y]| = Π(y_k − x_k + 1) for non-overlapping intervals (x_{k+1} > y_k)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: גודל קטע",
+   "status": "reproduced",
+   "related": "T17.txt:20 (1,170/1,170)",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0159",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:235",
+   "quote": "D2 S11: mean +0.0074, min −28, max +29; שחזור מ־z, מ־rank, ומ־5 קואורדינטות + סכום; T_can(z)=(z+1) mod 16,273,488 מחזור יחיד; 0 z חוזרים ב־S11",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: קשיחות ומסלולים",
+   "status": "reproduced",
+   "related": "T18.txt",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0160",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:291",
+   "quote": "ההתפלגות השולית עולה במונוטוניות מ־Q לקראת y, ללא מרווחים ריקים (Holes) במרחב הכתובות",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: שוליים",
+   "status": "clarify",
+   "related": "T11.txt: ערכים שלא נצפו W{29,30,31}, T{8}, y{12,14} (F0012)",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0161",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:301",
+   "quote": "מתאם שלילי מובהק r = −0.6942 בין מיקום השורה לגודל הקפיצה הבאה, המעיד על אטרקטור מרחבי וכוח מחזיר מובנה",
+   "domain": "none",
+   "kind": "interpretation",
+   "topic": "המערכת כולה: מעברים בזמן",
+   "status": "documented",
+   "related": "הערך שוחזר (T13.txt:21); AUDIT:188 – תחת iid הערך הצפוי −0.7071 ו־p=0.124. שתי העמדות רשומות (F0026)",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0162",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:327",
+   "quote": "μ(x) = (N_A + 2) − x = 39 − x פועלת כאוטומורפיזם; [2,17,19,21,26,31] → [8,13,18,20,22,37] חוקית",
+   "domain": "algebra",
+   "kind": "claim",
+   "topic": "המערכת כולה: סימטריה",
+   "status": "clarify",
+   "related": "החישוב בדוגמה תואם ל־T14.txt:37; T14.txt:35: 39−x נשאר ב־[1,37] ב־1,441/1,749; שורה 360 באותו קובץ נותנת 38−x",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0163",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:353",
+   "quote": "כל שינוי מינימלי בקואורדינטה גורר קיזוז הפוך במרווח הסמוך (גדל ב־1 מול קטן ב־1)",
+   "domain": "geometry",
+   "kind": "claim",
+   "topic": "המערכת כולה: הפרעות מקומיות",
+   "status": "reproduced",
+   "related": "T19.txt:15 (17,605/17,605 מהנשארים ב־Δ)",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0164",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:357",
+   "quote": "det = 41,688 ≠ 0 … וכי וקטורי המצבים בלתי תלויים לינארית לחלוטין",
+   "domain": "algebra",
+   "kind": "interpretation",
+   "topic": "המערכת כולה: מטריצות S11",
+   "status": "documented",
+   "related": "הדטרמיננטה שוחזרה (T16.txt:11) עבור 7 השורות הראשונות; AUDIT:153 – החישוב מראה אי־תלות של 7 שורות",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0165",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:376",
+   "quote": "6 משתני הששייה בצירוף ABC (7 דרגות חופש, כפי שמעידה Rank = 7) הם מספר האילוצים המינימלי לנעילת כתובת z",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: קשיחות",
+   "status": "clarify",
+   "related": "שורה 237 באותו קובץ: 'Minimum scalar constraints to lock (x, Abc): 1 scalar (z)'; AUDIT:172",
+   "t": "2026-11-23 21:19:02Z"
+  },
+  {
+   "id": "F0166",
+   "src": "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:396",
+   "quote": "r = −0.6942 בין z_t ל־Δz, המאשר פעולה כמתנד הרמוני בדיד",
+   "domain": "none",
+   "kind": "interpretation",
+   "topic": "המערכת כולה: מעברים בזמן",
+   "status": "documented",
+   "related": "ראו F0161/שורה 301 ו־AUDIT:188",
+   "t": "2026-11-23 21:19:02Z"
   }
  ],
  "archive_done": [
