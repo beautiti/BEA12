@@ -431,6 +431,761 @@
    "t": "2026-11-23 21:11:47Z",
    "type": "note",
    "text": "סיום 22 הקבצים ברמה העליונה של analysis_scripts. מעבר לתת־תיקייה analysis_scripts/abc_clock (2 קבצים)."
+  },
+  {
+   "t": "2026-11-23 21:12:05Z",
+   "type": "note",
+   "text": "חישוב חוזר הושלם: verify_answers.py (41 שניות) – TOTAL 47 checks, 46 PASS, 1 FAIL; ה־FAIL היחיד הוא 4-SIEVE, שבו הנקודה ה־329 היא (1,2,5,7,8,9,1), כפי שמתועד ב־README ו־FAIL.md. פלט: mapping/recompute/verify_answers.output.txt."
+  },
+  {
+   "t": "2026-11-23 21:12:05Z",
+   "type": "open",
+   "n": 33,
+   "path": "analysis_scripts/abc_clock/abc_periodicity.py",
+   "sha256": "de4e1a1c2adbcd90916a2ebcedad3284ae6586809152f4edea543e58c5aa3e24",
+   "lines": 51,
+   "bytes": 3651,
+   "mode": "קריאה מלאה, 51 שורות; הורץ על R1/data/stage2_colex_formal.csv – הפלט זהה בייט לבייט ל־abc_periodicity_output.txt",
+   "summary": "מבחן פורמלי להשערה 'Abc הוא שעון פנימי': פריודוגרמה (Schuster) ומבחן g של Fisher לרכיב מחזורי בתוך כל מקטע; אותו מבחן על z המאוחד, כולל דירוג התדר 1/7; ו'צעד שעון': ΔAbc mod K מול אחידות (χ²)."
+  },
+  {
+   "t": "2026-11-23 21:12:20Z",
+   "type": "open",
+   "n": 34,
+   "path": "analysis_scripts/abc_clock/abc_periodicity_output.txt",
+   "sha256": "34ee0dd70d9b25885015567eda44be592d7028342b400a032a53e52cff8ee784",
+   "lines": 27,
+   "bytes": 3426,
+   "mode": "קריאה מלאה, 27 שורות; זהה בייט לבייט לחישוב החוזר",
+   "summary": "פלט מבחן השעון: Fisher g ל־Abc ב־10 מקטעים (הקטן ביותר: S4, p=0.012; S11 p=0.325); z המאוחד: התדר החזק ביותר הוא 1/4558 (המגמה), והתדר 1/7 במקום 222 מתוך 2,278; צעד שעון ΔAbc mod K ב־10 מקטעים (S11: צעד 1 ב־16.1% מול 14.3% באחידות, p=0.174)."
+  },
+  {
+   "t": "2026-11-23 21:12:20Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/abc_clock (2/2). מעבר ל־analysis_scripts/blind_audit (README, agent_workspace, submitted_findings, test_specification)."
+  },
+  {
+   "t": "2026-11-23 21:12:31Z",
+   "type": "open",
+   "n": 35,
+   "path": "analysis_scripts/blind_audit/README.md",
+   "sha256": "3573ed0b4aed860a4d59eb3bd5cf7c217e9394456009bf1c3683a0c30a96d576",
+   "lines": 18,
+   "bytes": 1210,
+   "mode": "קריאה מלאה, 18 שורות",
+   "summary": "מבנה חבילת הבדיקה העיוורת: agent_workspace (data, tests T01–T19, gen, run_all.sh, outputs, MANIFEST.sha256), test_specification (TEST_SPEC.md, AGENT_PROMPT.txt, ללא ערכים צפויים) ו־submitted_findings (נוסף אחרי שהסוכן סיים). הוראות לבדיקת שלמות ולהרצה חוזרת."
+  },
+  {
+   "t": "2026-11-23 21:12:31Z",
+   "type": "open",
+   "n": 36,
+   "path": "analysis_scripts/blind_audit/agent_workspace/MANIFEST.sha256",
+   "sha256": "cfcce46a098106f5bdd9e7a82d4b12b1242da557eac8e1198aa99bb9e8a56e34",
+   "lines": 41,
+   "bytes": 3496,
+   "mode": "קריאה מלאה, 41 שורות; הורץ sha256sum -c",
+   "summary": "טביעות sha256 של 41 קבצים: 2 קבצי נתונים, 19 סקריפטי בדיקה, run_all.sh ו־19 פלטים. בבדיקה חוזרת (sha256sum -c): 41/41 OK."
+  },
+  {
+   "t": "2026-11-23 21:12:41Z",
+   "type": "open",
+   "n": 37,
+   "path": "analysis_scripts/blind_audit/agent_workspace/run_all.sh",
+   "sha256": "69b1bcf5569427f2bf88cba0b34cdb7f6a12440ff81ec1817b73907d67328127",
+   "lines": 21,
+   "bytes": 2272,
+   "mode": "קריאה מלאה, 21 שורות; הרצה חוזרת של כל 19 המבחנים בעותק נקי ב־scratchpad, ברקע, עם השוואה בייט לבייט",
+   "summary": "פקודת הרצה אחת לכל מבחן T01–T19, על data/jspreadsheet.xlsx ו־data/segments.csv, עם python3 -I. הפלט נכתב ל־outputs/T##.txt."
+  },
+  {
+   "t": "2026-11-23 21:12:50Z",
+   "type": "note",
+   "text": "תיקון: ההרצה החוזרת של run_all.sh, שנרשמה ב־#37 כאילו התחילה, לא רצה בניסיון הראשון (בדיקת הבטיחות חסמה פקודת מחיקה). היא הורצה מחדש בתיקייה חדשה בלי מחיקה, והתוצאה תירשם בהערה נפרדת."
+  },
+  {
+   "t": "2026-11-23 21:13:00Z",
+   "type": "open",
+   "n": 38,
+   "path": "analysis_scripts/blind_audit/agent_workspace/data/jspreadsheet.xlsx",
+   "sha256": "92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a",
+   "lines": null,
+   "bytes": 236785,
+   "mode": "השוואה בייט לבייט (cmp) ל־R1/data/jspreadsheet.xlsx, שנקרא במלואו ב־#9",
+   "summary": "עותק זהה בייט לבייט (sha256 92ef2eb4…) של קובץ הנתונים הגולמי. התוכן נקרא ונרשם במלואו ב־#9 (mapping/reads/jspreadsheet.xlsx.json)."
+  },
+  {
+   "t": "2026-11-23 21:13:13Z",
+   "type": "open",
+   "n": 39,
+   "path": "analysis_scripts/blind_audit/agent_workspace/data/segments.csv",
+   "sha256": "d4b48eec9818774dce2233177b2361ae5c18f2005de51b9a80e2468a66e918a3",
+   "lines": 12,
+   "bytes": 456,
+   "mode": "קריאה מלאה, 12 שורות; השוואה בפייתון למקטעים ב־R1/data/stage2_colex_formal.csv (#10)",
+   "summary": "טבלת 11 המקטעים: תאריך התחלה וסיום, N_A, K ודגל הפרדה (True ב־S1 ובמקטעים S3–S8, False ב־S2 ובמקטעים S9–S11). כל התאריכים וערכי N_A ו־K תואמים למקטעים שנקראו מקובץ ה־CSV ב־#10."
+  },
+  {
+   "t": "2026-11-23 21:13:37Z",
+   "type": "note",
+   "text": "בדיקה בפייתון: כל אחד מ־19 הקבצים tests/T##.py שווה בדיוק ל־'#!/usr/bin/env python3' + gen/common.py + שורה ריקה + gen/T##.py + 'if __name__ == \"__main__\": main()'. לכן קריאה מלאה של gen/ מכסה את תוכן tests/."
+  },
+  {
+   "t": "2026-11-23 21:13:37Z",
+   "type": "open",
+   "n": 40,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T01_cardinality.py",
+   "sha256": "124634b8b857eab4713a18474dd26cf7af66aa52daafcd9850e16b2f2183c72d",
+   "lines": 27,
+   "bytes": 1148,
+   "mode": "קריאה מלאה",
+   "summary": "T01: עוצמות. |Δ| במנייה מלאה ובלולאות מקוננות, C(37,6), |K|=7, |D|=7·C(37,6). N_A ו־K נקראים מ־segments.csv (S11)."
+  },
+  {
+   "t": "2026-11-23 21:13:37Z",
+   "type": "open",
+   "n": 41,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T02_volume.py",
+   "sha256": "ad6cf183401e0db9abf93f432745bc382bd32ee55e7675f4505a3caece74a192",
+   "lines": 12,
+   "bytes": 445,
+   "mode": "קריאה מלאה",
+   "summary": "T02: נפח 31^6/6! כשבר מדויק ובדיוק עשרוני של 50 ספרות."
+  },
+  {
+   "t": "2026-11-23 21:13:37Z",
+   "type": "open",
+   "n": 42,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T03_rowcounts.py",
+   "sha256": "67a1cabd2fec929052ac7142a72c3e4f768e97eba9d56cd71f8b535b7879b7c3",
+   "lines": 15,
+   "bytes": 846,
+   "mode": "קריאה מלאה",
+   "summary": "T03: ספירת שורות לפי מקטע, שורות ללא מקטע, וחלון W328 (מזהים 3649..3976): מספר שורות, תאריכים ומקטעים."
+  },
+  {
+   "t": "2026-11-23 21:13:38Z",
+   "type": "open",
+   "n": 43,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T04_segment_bounds.py",
+   "sha256": "a1ce7246e391aee362db7cfd02d4bcb6410c93ec6f78402ee003471fd1a1ff5d",
+   "lines": 15,
+   "bytes": 799,
+   "mode": "קריאה מלאה",
+   "summary": "T04: חסמים בכל מקטע: מקסימום ומינימום של Q..y ושל Abc מול N_A ו־K הנתונים, ומספר השורות שחורגות."
+  },
+  {
+   "t": "2026-11-23 21:13:49Z",
+   "type": "open",
+   "n": 44,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T05_filters_s11.py",
+   "sha256": "5a016816cd8f73edc37202fa11a8e86486a305f4f265786bd4854a4226cf400b",
+   "lines": 73,
+   "bytes": 3717,
+   "mode": "קריאה מלאה",
+   "summary": "T05: מסננים על S11: Phi_Axiomatic; E1 (כפילויות, שתי גרסאות); E2; E3 בשלוש גרסאות (כלל שוויון לפני/אחרי, R≥Abc) ואי־ההתאמות ביניהן; E4; E5; E6 כ־(T−Q>4)∧(y−W>4); E7; צירופים; רשימת כל השורות שנכשלות."
+  },
+  {
+   "t": "2026-11-23 21:13:49Z",
+   "type": "open",
+   "n": 45,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T06_filters_D.py",
+   "sha256": "11da2a9c876ae7baa6dd683ec6f4b34af3d9aca3084e5c4d28455dc367b57ef3",
+   "lines": 47,
+   "bytes": 2395,
+   "mode": "קריאה מלאה",
+   "summary": "T06: מסננים על כל D במנייה מלאה: E2, E3 בשלוש גרסאות, E4–E7 על Δ ועל D, |Δ_eff|, |D_eff| לכל גרסה של E3, יחסי n_S11, אי־התאמות E3, וזהויות G ו־S על Δ."
+  },
+  {
+   "t": "2026-11-23 21:13:49Z",
+   "type": "open",
+   "n": 46,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T07_gap_matrix.py",
+   "sha256": "29b8658a6510c351db3036f796321a602df6811db64c05946aedd43784c0630a",
+   "lines": 17,
+   "bytes": 932,
+   "mode": "קריאה מלאה",
+   "summary": "T07: A_gap, דרגה, 1ᵀA_gap; G ו־S לכל שורה ב־S11 (מודפסות כולן); ספירת ΣG=36, ΣS=31, [0,1,1,1,1,1,0]·G=y−Q; ערכים שליליים."
+  },
+  {
+   "t": "2026-11-23 21:13:49Z",
+   "type": "open",
+   "n": 47,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T08_esupp.py",
+   "sha256": "8ee9b9b39426315da7fd2f839c458c7f23b094dbc071bfea0c885d13196467c3",
+   "lines": 31,
+   "bytes": 1395,
+   "mode": "קריאה מלאה",
+   "summary": "T08: E_supp 6×37 בנוסחה C(v−1,k)·C(37−v,5−k) ובמנייה; תאים שונים; סכומי שורות ועמודות; C(36,5); Ehrhart L(31)=C(37,6) מול ספירה ב־DP."
+  },
+  {
+   "t": "2026-11-23 21:14:02Z",
+   "type": "open",
+   "n": 48,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T09_bounds.py",
+   "sha256": "db3a9b648c3bbb0ec3a350769665c61f031471a17fbeeaaee30a46af1fca185a",
+   "lines": 26,
+   "bytes": 1410,
+   "mode": "קריאה מלאה",
+   "summary": "T09: חסמים: מינימום ומקסימום לכל קואורדינטה ולסכום על Δ; אותם ערכים ב־S11 כולל Abc; ממוצע וסטיית תקן של סכום השורה (ddof 0 ו־1); ספירת Q>23 מול C(13,6) ו־C(14,6); ספירת y<11 מול C(10,6); ספירת מצבים ×7."
+  },
+  {
+   "t": "2026-11-23 21:14:02Z",
+   "type": "open",
+   "n": 49,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T10_transfer.py",
+   "sha256": "94ce8bd4df5ff7c8f4c8e07ae33264526259a838849562aa354ce99d5e0904f5",
+   "lines": 24,
+   "bytes": 1375,
+   "mode": "קריאה מלאה",
+   "summary": "T10: מבחני העברה על S11: חצאים (שתי גרסאות), זוגיות (ספירה מ־0 ומ־1), שלישים. לכל חלק: קבוצות ΣG ו־ΣS, ממוצע z וסטיית תקן (ddof 0 ו־1), ממוצע סכום שורה וממוצע rank."
+  },
+  {
+   "t": "2026-11-23 21:14:02Z",
+   "type": "open",
+   "n": 50,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T11_marginals.py",
+   "sha256": "803c7d307df3a147cd83c45ee2b09de57916c6eae31c8514e77f14850229b221",
+   "lines": 23,
+   "bytes": 1347,
+   "mode": "קריאה מלאה",
+   "summary": "T11: שוליים ב־S11: ממוצע וסטיית תקן לכל עמודה, מול ממוצע תאורטי k·38/7, ערכים שלא נצפו בטווח; ממוצע וטווח של g1..g7; זוגות (Q,W) ושלשות (Q,W,E): מספר שונים ותדירות מקסימלית."
+  },
+  {
+   "t": "2026-11-23 21:14:02Z",
+   "type": "open",
+   "n": 51,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T12_bijection.py",
+   "sha256": "47de3f632e5002dd9ffa024b97f36279c53d9d773b6a4ea5145c9cd1c7acd3aa",
+   "lines": 40,
+   "bytes": 2044,
+   "mode": "קריאה מלאה",
+   "summary": "T12: ביג׳קציית rank/z על כל השורות בקובץ (עם K של כל מקטע): שורות לא עולות, שגיאות מקסימליות של z, rank, Abc ו־x (מול השורה כפי שהיא וממוינת), עד 20 דוגמאות; z שונים ב־S11; פענוח וקידוד חוזר של כל D של S11."
+  },
+  {
+   "t": "2026-11-23 21:14:02Z",
+   "type": "open",
+   "n": 52,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T13_transitions.py",
+   "sha256": "7dafc1bf3c27f4802a26e53f211e231800236d4b60007259bdb51396ff20682e",
+   "lines": 48,
+   "bytes": 2413,
+   "mode": "קריאה מלאה",
+   "summary": "T13: מעברים: dz, dx, d²z; ממוצע, סטיית תקן, מינימום ומקסימום; ‖dx‖₁ ו־‖dx‖∞; שמורת 1ᵀdG; Corr(z,dz), Corr(dz_t,dz_t+1), Corr(z−z̄,d²z); dz בצעד זוגי ואי־זוגי; חלק האנרגיה בתדר מעל 0.25 בשלוש הגדרות. נבדק ב־S11, ב־W328 בסדר כרונולוגי וב־W328 בסדר הפוך."
+  },
+  {
+   "t": "2026-11-23 21:14:12Z",
+   "type": "open",
+   "n": 53,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T14_symmetry.py",
+   "sha256": "520f46bca9e326ae0d0b06c7c384459ffa828b86fa5648a4f68f1b363f336064",
+   "lines": 83,
+   "bytes": 4088,
+   "mode": "קריאה מלאה",
+   "summary": "T14: סימטריה. J_rev, μ_x(x)=−J·x+38 על כל Δ (נשאר ב־Δ, אינבולוציה, G(μx)=J7·G(x), S(μx)=J7·S(x)), μ_K(a)=8−a, קומוטטיביות, החבורה הנוצרת מ־μ_x ו־μ_K וטבלת הכפל שלה, סדרי האיברים וטיפוס האיזומורפיזם, טענת הדרגה הדואלית rank(μx)=2,324,783−rank(x), תמונות μ_x של S11, 39−x ב־S11, ו־38−x ו־39−x על [2,17,19,21,26,31]."
+  },
+  {
+   "t": "2026-11-23 21:14:12Z",
+   "type": "open",
+   "n": 54,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T15_entropy.py",
+   "sha256": "44bf4e029d63c7d8cdd331d537793543e6335f8e0b5f52fb6c5499d708848d42",
+   "lines": 23,
+   "bytes": 1218,
+   "mode": "קריאה מלאה",
+   "summary": "T15: אנטרופיה וקידוד ב־Decimal בדיוק של 60 ספרות: log2 C(37,6), log2 7, log2|D|, 6·log2 37, סכומים, הפרשים ויחסים, ו־log2(6!)."
+  },
+  {
+   "t": "2026-11-23 21:14:13Z",
+   "type": "open",
+   "n": 55,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T16_matrices.py",
+   "sha256": "bf77e3d0762868f0c925d75284a0c482883048f3733a8653216c486016959df1",
+   "lines": 57,
+   "bytes": 2820,
+   "mode": "קריאה מלאה",
+   "summary": "T16: מטריצות על S11: דרגת X_coord (numpy ובשברים מדויקים), דטרמיננטה של 7 השורות הראשונות (Bareiss), M_inc 1749×37 (דרגה, סכומי שורות, כל 37 הערכים הסינגולריים), M_abc, דרגת M_full, והזהות M_inc·1 − 6·M_abc·1 = 0."
+  },
+  {
+   "t": "2026-11-23 21:14:23Z",
+   "type": "open",
+   "n": 56,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T17_lattice.py",
+   "sha256": "8413aad63555667dc28deda3f4b8631b3bdeb612b8bfdcf02ec073f34e1c2a15",
+   "lines": 63,
+   "bytes": 3322,
+   "mode": "קריאה מלאה",
+   "summary": "T17: סריג Δ בסדר רכיבי. סגירות meet ו־join על כל זוגות S11 ועל 10^6 זוגות אקראיים (np.random seed 12345, הדגימה היחידה בחבילה); r(x)=Σ(x_k−k) ומינימום ומקסימום; 0̂ ו־1̂ ודירוגם; פונקציית מוביוס ברקורסיה מדויקת על קטעים מ־7 בסיסים עם הפרשים 0..2, מול הנוסחה הנטענת; גודל קטע מול Π(y_k−x_k+1) בתנאי x_{k+1}>y_k."
+  },
+  {
+   "t": "2026-11-23 21:14:23Z",
+   "type": "open",
+   "n": 57,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T18_rigidity.py",
+   "sha256": "5abaea6a65f33791bf665def68c13d74168cb8b4643b432b0135211cd5275f02",
+   "lines": 48,
+   "bytes": 2694,
+   "mode": "קריאה מלאה",
+   "summary": "T18: D2 (הפרש שני 4×6) על S11; rank ו־z חח״ע על כל Δ ועל D; שחזור קואורדינטה מ־5 קואורדינטות וסכום; מסלולי T(z)=(z+1) mod |D|; ערכי z חוזרים ב־S11."
+  },
+  {
+   "t": "2026-11-23 21:14:24Z",
+   "type": "open",
+   "n": 58,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/T19_perturbation.py",
+   "sha256": "8e047b7cc27c3d7fb10b47f6c78b8e6625bb0604ce28c95b4d2f7197149da4cb",
+   "lines": 37,
+   "bytes": 2048,
+   "mode": "קריאה מלאה",
+   "summary": "T19: הפרעות ±1 בכל קואורדינטה בכל שורות S11: כמה נשארות ב־Δ, ΣG=36, ושינוי של בדיוק שני מרווחים סמוכים (+1/−1); המקרה [2,17,19,21,26,31] כש־E=17."
+  },
+  {
+   "t": "2026-11-23 21:14:39Z",
+   "type": "open",
+   "n": 59,
+   "path": "analysis_scripts/blind_audit/agent_workspace/gen/common.py",
+   "sha256": "ae5d6e5c35d7e6c6f296f7e85318d74746ab3d3995253ab3d30da952d0929f3b",
+   "lines": 194,
+   "bytes": 7989,
+   "mode": "קריאה מלאה, 194 שורות",
+   "summary": "קוד משותף שמוטמע בכל 19 המבחנים: ניתוח תאים (int ותאריך, כולל זיהוי רווחים ותאריכים מספריים), טעינת המקטעים והנתונים ושיוך כל שורה למקטע לפי תאריך, בדיקת כפילויות ובדיקה שהתאריך עולה ממש לפי סדר ה־id, rank_x, z_of, unrank, גרסאות וקטוריות, A_GAP, B_GAP, B_SLACK, G ו־S, מניית Δ, in_delta, ו־window_w328 (id 3649..3976)."
+  },
+  {
+   "t": "2026-11-23 21:15:06Z",
+   "type": "open",
+   "n": 60,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T01.txt",
+   "sha256": "2db19f0a3b53411c7bcd9d21765e696a17296d3f05f86eee880c35546ccda873",
+   "lines": 10,
+   "bytes": 374,
+   "mode": "קריאה מלאה, 10 שורות",
+   "summary": "פלט T01: |Δ| = 2,324,784 בשתי שיטות מנייה = C(37,6); |K| = 7; |D| = 16,273,488."
+  },
+  {
+   "t": "2026-11-23 21:15:06Z",
+   "type": "open",
+   "n": 61,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T02.txt",
+   "sha256": "dff3f6fbfd785b1813a1362886112a49cc1e9aee135ccdcd472e2b9a329c34de",
+   "lines": 5,
+   "bytes": 133,
+   "mode": "קריאה מלאה, 5 שורות",
+   "summary": "פלט T02: 31^6 = 887,503,681; 6! = 720; Vol = 887503681/720 = 1,232,644.001388888889."
+  },
+  {
+   "t": "2026-11-23 21:15:06Z",
+   "type": "open",
+   "n": 62,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T03.txt",
+   "sha256": "e2176096babdd4ca408db6654bddaafd27dbdee1313d81bc61fa5b1f9dd7a95e",
+   "lines": 30,
+   "bytes": 1983,
+   "mode": "קריאה מלאה, 30 שורות",
+   "summary": "פלט T03: דוח ניתוח (סוגי תאים 14, 5, 4539; שתי בעיות: לפי סדר id התאריך קופץ מ־id 3982 (2026-11-07) ל־id 6801 (1968-09-03), ו־33 קפיצות ב־id); ספירות לפי מקטע (סכום 4,558, אף שורה ללא מקטע); W328: 328 שורות, 2024-01-02..2026-10-17, כולן ב־S11."
+  },
+  {
+   "t": "2026-11-23 21:03:30Z",
+   "type": "note",
+   "text": "בירור הממצא F0035: בירור (T03.txt:9): הדוח מתכוון לסדר לפי id. גם הסדר בקובץ (כרונולוגי יורד) וגם סדר ה־id (קפיצה 3982→6801) נכונים, כל אחד לפי ההגדרה שלו"
+  },
+  {
+   "t": "2026-11-23 21:05:29Z",
+   "type": "note",
+   "text": "בירור הממצא F0045: בירור: לפי ה־id בקובץ הגולמי החלון הוא 2024-01-02..2026-10-17 (T03.txt:28, REGISTRY_LOG.md:517). הטווח 19.12.2023..06.10.2026 מופיע רק במסמך החיצוני"
+  },
+  {
+   "t": "2026-11-23 21:15:16Z",
+   "type": "note",
+   "text": "חישוב חוזר הושלם: run_all.sh של הסוכן העיוור הורץ בעותק נקי (scratchpad/blind_rerun2). התוצאה מופיעה בשורה הבאה ביומן."
+  },
+  {
+   "t": "2026-11-23 21:15:35Z",
+   "type": "note",
+   "text": "תוצאה: 19/19 פלטי T01–T19 זהים בייט לבייט לפלטים השמורים (זמן ריצה 2:11 דקות). כל פלט שנרשם להלן מסומן 'שוחזר'. תואם ל־AUDIT_REPORT שורה 238."
+  },
+  {
+   "t": "2026-11-23 21:15:44Z",
+   "type": "open",
+   "n": 63,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T04.txt",
+   "sha256": "a2d547a7b15c9d525906476bd310a5bbbe161d99a67edec5c2b43fa0bd67b8d2",
+   "lines": 23,
+   "bytes": 2804,
+   "mode": "קריאה מלאה, 23 שורות; שוחזר בייט לבייט",
+   "summary": "פלט T04: חסמים בכל מקטע. בכל 11 המקטעים המקסימום הנצפה של Q..y שווה ל־N_A, והמקסימום של Abc שווה ל־K. אין שורה שחורגת (0 בכל מקטע)."
+  },
+  {
+   "t": "2026-11-23 21:15:59Z",
+   "type": "open",
+   "n": 64,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T05.txt",
+   "sha256": "6a7a506a35b9b813ceb09abde0f43e28d05e70e6f2c481a9e0b6093daf83a03c",
+   "lines": 39,
+   "bytes": 2504,
+   "mode": "קריאה מלאה, 39 שורות; שוחזר בייט לבייט",
+   "summary": "פלט T05, מסננים על S11 (n=1749): Phi 1749/1749; E1 אין כפילויות; E2 1747; E3 לפי גרסה (pos-before 1749, pos-after 1747, R≥Abc 1749); E4 1748; E5 1749; E6 1748; E7 1746; הצירוף 1,743 בכל הגרסאות; 6 שורות נכשלות, עם תאריך, id, x ו־Abc."
+  },
+  {
+   "t": "2026-11-23 21:16:00Z",
+   "type": "open",
+   "n": 65,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T06.txt",
+   "sha256": "ca5bbfab835eb5bb97937d44ee5f20e6f127b5be16e96d514d1acdc7ff07d601",
+   "lines": 26,
+   "bytes": 1769,
+   "mode": "קריאה מלאה, 26 שורות; שוחזר בייט לבייט",
+   "summary": "פלט T06, מסננים על כל D: E2 נדחו 16,506; E3 pos-before ו־R≥Abc נדחו 10,202, pos-after נדחו 26,064; E4 3,003 שישיות (21,021 מצבים); E5 210 (1,470); E6 1,024 (7,168); E7 4,452 (31,164); |Δ_eff| = 2,318,040; |D_eff| = 16,202,683; 15,862 אי־התאמות E3 בגרסת pos-after; זהויות G ו־S ללא כשלים."
+  },
+  {
+   "t": "2026-11-23 21:16:18Z",
+   "type": "open",
+   "n": 66,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T07.txt",
+   "sha256": "2e89133cdf077472e9ea5e15a0fed86344ed7ef861c452e888d4c3e16bf171cb",
+   "lines": 1775,
+   "bytes": 179406,
+   "mode": "קריאה מלאה בפייתון של כל 1,775 השורות: 1,749 שורות רשומה הושוו אחת־אחת לנתונים (0 אי־התאמות), ו־26 שורות כותרת וסיכום נקראו ישירות; שוחזר בייט לבייט",
+   "summary": "פלט T07: מטריצת A_gap (דרגה 6, 1ᵀA=0), וקטורי המרווחים G והסלאק S לכל אחת מ־1,749 שורות S11, וסיכום: ΣG=36, ΣS=31 ו־y−Q בכל השורות, בלי ערכים שליליים."
+  },
+  {
+   "t": "2026-11-23 21:16:41Z",
+   "type": "open",
+   "n": 67,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T08.txt",
+   "sha256": "94550db6f507079a87c987c62bda576151c50274992c84e939122d7267baa269",
+   "lines": 24,
+   "bytes": 3979,
+   "mode": "קריאה מלאה; שוחזר בייט לבייט",
+   "summary": "פלט T08: E_supp (נוסחה ומנייה זהות, 222 תאים), סכומים, C(36,5), Ehrhart L(31)."
+  },
+  {
+   "t": "2026-11-23 21:16:41Z",
+   "type": "open",
+   "n": 68,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T09.txt",
+   "sha256": "8a5997eac967eb9612f8abd2592806d3b2e149654dfbac32a7eec121d468cbd6",
+   "lines": 21,
+   "bytes": 746,
+   "mode": "קריאה מלאה; שוחזר בייט לבייט",
+   "summary": "פלט T09: חסמי Δ וחסמי S11, סטטיסטיקת סכום השורה, ספירות Q>23 ו־y<11."
+  },
+  {
+   "t": "2026-11-23 21:16:41Z",
+   "type": "open",
+   "n": 69,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T10.txt",
+   "sha256": "792d66e50930b5a33fb00913cbe39aa5ca6755f108e722b835bb97f398708333",
+   "lines": 24,
+   "bytes": 3096,
+   "mode": "קריאה מלאה; שוחזר בייט לבייט",
+   "summary": "פלט T10: מבחני העברה ב־11 חלקים של S11."
+  },
+  {
+   "t": "2026-11-23 21:16:41Z",
+   "type": "open",
+   "n": 70,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T11.txt",
+   "sha256": "18455af991c03905bbafdfc7c04dfa9efdd8198668fb3821caaf877249c57a16",
+   "lines": 16,
+   "bytes": 1409,
+   "mode": "קריאה מלאה; שוחזר בייט לבייט",
+   "summary": "פלט T11: שוליים ב־S11 מול k·38/7, ערכים שלא נצפו, ממוצעי מרווחים, זוגות ושלשות."
+  },
+  {
+   "t": "2026-11-23 21:16:57Z",
+   "type": "open",
+   "n": 71,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T12.txt",
+   "sha256": "139927228ee0f4d0d2cf3062a966981270d830ada3589b09ed633703c94eb354",
+   "lines": 23,
+   "bytes": 1247,
+   "mode": "קריאה מלאה; שוחזר בייט לבייט",
+   "summary": "פלט T12: ביג׳קציית rank ו־z על כל 4,558 השורות ועל כל D של S11; שורה 1983-04-19 היא השגיאה היחידה."
+  },
+  {
+   "t": "2026-11-23 21:16:57Z",
+   "type": "open",
+   "n": 72,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T13.txt",
+   "sha256": "230ad0e1a93cc643a2c32bf7381b3b03e8b23b8ef14e3a87174e11afc5e339ec",
+   "lines": 60,
+   "bytes": 3176,
+   "mode": "קריאה מלאה; שוחזר בייט לבייט",
+   "summary": "פלט T13: מדדי מעבר ב־S11 בסדר כרונולוגי וב־W328 בשני הכיוונים."
+  },
+  {
+   "t": "2026-11-23 21:17:17Z",
+   "type": "open",
+   "n": 73,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T14.txt",
+   "sha256": "f624dbb6dc71d5fda08b9639b537bf55fee53c25ad1f45dfb90262e5926c92c1",
+   "lines": 37,
+   "bytes": 1376,
+   "mode": "קריאה מלאה; שוחזר בייט לבייט",
+   "summary": "פלט T14: סימטריה. μ_x, μ_K, חבורה מסדר 4 (Z2×Z2), טענת הדרגה הדואלית (4 מתוך 2,324,784), ו־38−x ו־39−x על S11."
+  },
+  {
+   "t": "2026-11-23 21:17:17Z",
+   "type": "open",
+   "n": 74,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T15.txt",
+   "sha256": "11d78b52972fcffe92c7551fde51dc7b5d609522dd6a46a9608b6e6c20822d1e",
+   "lines": 15,
+   "bytes": 795,
+   "mode": "קריאה מלאה; שוחזר בייט לבייט",
+   "summary": "פלט T15: ערכי log2 בדיוק של 60 ספרות."
+  },
+  {
+   "t": "2026-11-23 21:17:17Z",
+   "type": "open",
+   "n": 75,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T16.txt",
+   "sha256": "55ad2c3076e12c4d0146c21f27ce6f933c23e680a13ff245e38bece39e5b7318",
+   "lines": 57,
+   "bytes": 1891,
+   "mode": "קריאה מלאה; שוחזר בייט לבייט",
+   "summary": "פלט T16: דרגות, דטרמיננטה 41,688, 37 ערכים סינגולריים, M_abc ו־M_full."
+  },
+  {
+   "t": "2026-11-23 21:17:36Z",
+   "type": "open",
+   "n": 76,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T17.txt",
+   "sha256": "68f88f05b644e36cbb4e0f590ed88d230e2544e40d798fa47d1f04c06d428a39",
+   "lines": 21,
+   "bytes": 1543,
+   "mode": "קריאה מלאה; שוחזר בייט לבייט",
+   "summary": "פלט T17: סגירות הסריג, 0̂ ו־1̂, מוביוס (50 אי־התאמות לנוסחה), וגודל קטע."
+  },
+  {
+   "t": "2026-11-23 21:17:36Z",
+   "type": "open",
+   "n": 77,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T18.txt",
+   "sha256": "67d0b754fdeb58492747bc7657ed2fdcc47d37e6ea0fca72fdc3a7404814707e",
+   "lines": 19,
+   "bytes": 1212,
+   "mode": "קריאה מלאה; שוחזר בייט לבייט",
+   "summary": "פלט T18: D2, ביג׳קציות, שחזור קואורדינטה, מחזור T(z) יחיד, ואין z חוזרים."
+  },
+  {
+   "t": "2026-11-23 21:17:36Z",
+   "type": "open",
+   "n": 78,
+   "path": "analysis_scripts/blind_audit/agent_workspace/outputs/T19.txt",
+   "sha256": "be646bd7b9cbb7fab071edffc75d445714a5fdbda1cc183210ea3c2bed98d4fa",
+   "lines": 21,
+   "bytes": 1761,
+   "mode": "קריאה מלאה; שוחזר בייט לבייט",
+   "summary": "פלט T19: הפרעות ±1 על S11 והמקרה E=17."
+  },
+  {
+   "t": "2026-11-23 21:17:46Z",
+   "type": "open",
+   "n": 79,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T01_cardinality.py",
+   "sha256": "ed794eac7874cbe60d0339d169a95f91b04684dc2ca7da1e1b02eba68c27697a",
+   "lines": 226,
+   "bytes": 9200,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T01_cardinality.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T01 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T01.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:46Z",
+   "type": "open",
+   "n": 80,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T02_volume.py",
+   "sha256": "908732ce32f1bd9ad947d0191e96f8523da0b08a961e8dc18899b55d29df5745",
+   "lines": 211,
+   "bytes": 8497,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T02_volume.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T02 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T02.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:46Z",
+   "type": "open",
+   "n": 81,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T03_rowcounts.py",
+   "sha256": "eeec8fb1d1da7ed5448cfffd96deb4f3c42b6b5d6d8cf19cbe470b7be6fe8f96",
+   "lines": 214,
+   "bytes": 8898,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T03_rowcounts.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T03 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T03.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:47Z",
+   "type": "open",
+   "n": 82,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T04_segment_bounds.py",
+   "sha256": "7840df16365ccb2df876b76a0b062394e3362f2055bff8b6a3beacf35e50a61e",
+   "lines": 214,
+   "bytes": 8851,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T04_segment_bounds.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T04 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T04.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:47Z",
+   "type": "open",
+   "n": 83,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T05_filters_s11.py",
+   "sha256": "dbe83feabd8bed270b3cbdc6c6e2a8802063af5ba2d8cb2bee88bc4fab5939da",
+   "lines": 272,
+   "bytes": 11769,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T05_filters_s11.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T05 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T05.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:47Z",
+   "type": "open",
+   "n": 84,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T06_filters_D.py",
+   "sha256": "dc3b274fffbc7f1f385251cee308ceff08a5bb7f8477106dd521ddd1665ba04b",
+   "lines": 246,
+   "bytes": 10447,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T06_filters_D.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T06 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T06.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:47Z",
+   "type": "open",
+   "n": 85,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T07_gap_matrix.py",
+   "sha256": "df6785e122069fa805f2a04d5e8e16a5dbcb360fc2eeba5fd4a167b65ed09acf",
+   "lines": 216,
+   "bytes": 8984,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T07_gap_matrix.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T07 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T07.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:47Z",
+   "type": "open",
+   "n": 86,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T08_esupp.py",
+   "sha256": "27b7d9035ca497c44f127f8f56fe18b9d213a5006865ba912d7faaec9e3575f0",
+   "lines": 230,
+   "bytes": 9447,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T08_esupp.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T08 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T08.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:48Z",
+   "type": "open",
+   "n": 87,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T09_bounds.py",
+   "sha256": "cd85b8b5b84eb1ed5ec1b25759fb54f40cd0a774ec802df93af1ff3ac346d675",
+   "lines": 225,
+   "bytes": 9462,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T09_bounds.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T09 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T09.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:48Z",
+   "type": "open",
+   "n": 88,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T10_transfer.py",
+   "sha256": "65d77dc16bbf4a31e61aa84a4c3175419e52be2fe62c19ebe68f815186dbf595",
+   "lines": 223,
+   "bytes": 9427,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T10_transfer.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T10 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T10.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:48Z",
+   "type": "open",
+   "n": 89,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T11_marginals.py",
+   "sha256": "ad4690f1914c61ca0f55bc4891b0ae5824b52451550ef94932c4cc260a917990",
+   "lines": 222,
+   "bytes": 9399,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T11_marginals.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T11 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T11.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:48Z",
+   "type": "open",
+   "n": 90,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T12_bijection.py",
+   "sha256": "ad9c2d977520dc0569075ff7ea25b95b9e8772aa59e4fdc56babb7805150450a",
+   "lines": 239,
+   "bytes": 10096,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T12_bijection.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T12 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T12.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:48Z",
+   "type": "open",
+   "n": 91,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T13_transitions.py",
+   "sha256": "a85633fb99bc6e619dcad3eb03063fa159e9ed98971d8ee20f87f087ad5c01b9",
+   "lines": 247,
+   "bytes": 10465,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T13_transitions.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T13 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T13.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:48Z",
+   "type": "open",
+   "n": 92,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T14_symmetry.py",
+   "sha256": "6c41844bf219e98b8721685cf94d154dd01fdbb6b82af963fcc6bfc9dbeff153",
+   "lines": 282,
+   "bytes": 12140,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T14_symmetry.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T14 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T14.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:49Z",
+   "type": "open",
+   "n": 93,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T15_entropy.py",
+   "sha256": "b576b0068fd9198d191dfc04f27831e5994bf0e75fcda5f143f9bc7bbe5c6bb0",
+   "lines": 222,
+   "bytes": 9270,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T15_entropy.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T15 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T15.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:49Z",
+   "type": "open",
+   "n": 94,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T16_matrices.py",
+   "sha256": "c6c2c6cbf1b84beb6396becffad7daf05c5dc7fd87057967209692e79708dfa9",
+   "lines": 256,
+   "bytes": 10872,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T16_matrices.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T16 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T16.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:49Z",
+   "type": "open",
+   "n": 95,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T17_lattice.py",
+   "sha256": "f64deed0cfc37a95ccbbc4ef7c5d852ac095c97f529d37713cd6c479185b22c1",
+   "lines": 262,
+   "bytes": 11374,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T17_lattice.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T17 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T17.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:49Z",
+   "type": "open",
+   "n": 96,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T18_rigidity.py",
+   "sha256": "22cf4c5bc6f4f72703a514ab9825bb228c702a83496edc42c7e374ff67fc9cea",
+   "lines": 247,
+   "bytes": 10746,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T18_rigidity.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T18 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T18.txt) שוחזר בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:17:49Z",
+   "type": "open",
+   "n": 97,
+   "path": "analysis_scripts/blind_audit/agent_workspace/tests/T19_perturbation.py",
+   "sha256": "b9feabfa918e53a40a358dfafc1e9c04b02c76a444ada87d733c3f0afb895f54",
+   "lines": 236,
+   "bytes": 10100,
+   "mode": "קריאה מלאה: שווה בדיוק (בדיקת מחרוזת בפייתון: ok) ל־'#!/usr/bin/env python3' + gen/common.py (#59) + gen/T19_perturbation.py + קריאה ל־main(), שנקראו במלואם",
+   "summary": "סקריפט המבחן T19 כפי שהורץ. ההרכב אומת מחדש עכשיו (ok). הפלט שלו (outputs/T19.txt) שוחזר בייט לבייט."
   }
  ],
  "items": {
@@ -1419,6 +2174,544 @@
     "text": "4: מבחן קדימה: חיפוש f 0/326; חזרה על Δz 0/326; ממוצע Δz 0/325; רגרסיה 0/324, חציון |שגיאה| 3,962,228",
     "kind": "test"
    }
+  ],
+  "analysis_scripts/abc_clock/abc_periodicity.py": [
+   {
+    "text": "שורות 12–17: מבחן Fisher g עם p מדויק",
+    "kind": "method"
+   },
+   {
+    "text": "שורות 18–30: פונקציית gamma משלימה ל־χ²",
+    "kind": "method"
+   },
+   {
+    "text": "שורות 34–39: g לכל מקטע עם n≥100, ומשקל התדר 1/7",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 40–44: z מאוחד: התדר החזק, דירוג 1/7",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 45–51: צעד שעון ΔAbc mod K לכל מקטע",
+    "kind": "test"
+   },
+   {
+    "text": "חישוב חוזר: זהה בייט לבייט לפלט השמור",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/abc_clock/abc_periodicity_output.txt": [
+   {
+    "text": "שורות 2–11: Fisher g ל־Abc: S1 p=0.425, S3 0.445, S4 0.012, S5 0.514, S6 0.264, S7 0.348, S8 0.570, S9 0.057, S10 0.773, S11 0.325",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 14–15: z מאוחד g=0.3505, f החזק 0.00022 (מחזור 4558); f=1/7 במקום 222/2278, משקל 0.00042 מול 0.00044 ממוצע",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 18–27: צעד שעון: S1 p=0.092 … S9 0.901, S10 0.720, S11 0.174",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/README.md": [
+   {
+    "text": "מבנה החבילה; הוראות sha256sum -c ו־run_all.sh",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/MANIFEST.sha256": [
+   {
+    "text": "חישוב חוזר: sha256sum -c – 41/41 OK (תואם ל־AUDIT_REPORT שורה 29)",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/run_all.sh": [
+   {
+    "text": "19 פקודות; קלטים: jspreadsheet.xlsx, segments.csv",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/data/jspreadsheet.xlsx": [
+   {
+    "text": "cmp: זהה בייט לבייט ל־R1/data/jspreadsheet.xlsx (ראו #9)",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/data/segments.csv": [
+   {
+    "text": "11 מקטעים עם start/end, N_A, K, separation",
+    "kind": "data"
+   },
+   {
+    "text": "השוואה שלי: 11/11 מקטעים תואמים בתאריכים, N_A ו־K ל־stage2_colex_formal.csv",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T01_cardinality.py": [
+   {
+    "text": "T01: עוצמות. |Δ| במנייה מלאה ובלולאות מקוננות, C(37,6), |K|=7, |D|=7·C(37,6). N_A ו־K נקראים מ־segments.csv (S11).",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T02_volume.py": [
+   {
+    "text": "T02: נפח 31^6/6! כשבר מדויק ובדיוק עשרוני של 50 ספרות.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T03_rowcounts.py": [
+   {
+    "text": "T03: ספירת שורות לפי מקטע, שורות ללא מקטע, וחלון W328 (מזהים 3649..3976): מספר שורות, תאריכים ומקטעים.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T04_segment_bounds.py": [
+   {
+    "text": "T04: חסמים בכל מקטע: מקסימום ומינימום של Q..y ושל Abc מול N_A ו־K הנתונים, ומספר השורות שחורגות.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T05_filters_s11.py": [
+   {
+    "text": "T05: מסננים על S11: Phi_Axiomatic; E1 (כפילויות, שתי גרסאות); E2; E3 בשלוש גרסאות (כלל שוויון לפני/אחרי, R≥Abc) ואי־ההתאמות ביניהן; E4; E5; E6 כ־(T−Q>4)∧(y−W>4); E7; צירופים; רשימת כל השורות שנכשלות.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T06_filters_D.py": [
+   {
+    "text": "T06: מסננים על כל D במנייה מלאה: E2, E3 בשלוש גרסאות, E4–E7 על Δ ועל D, |Δ_eff|, |D_eff| לכל גרסה של E3, יחסי n_S11, אי־התאמות E3, וזהויות G ו־S על Δ.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T07_gap_matrix.py": [
+   {
+    "text": "T07: A_gap, דרגה, 1ᵀA_gap; G ו־S לכל שורה ב־S11 (מודפסות כולן); ספירת ΣG=36, ΣS=31, [0,1,1,1,1,1,0]·G=y−Q; ערכים שליליים.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T08_esupp.py": [
+   {
+    "text": "T08: E_supp 6×37 בנוסחה C(v−1,k)·C(37−v,5−k) ובמנייה; תאים שונים; סכומי שורות ועמודות; C(36,5); Ehrhart L(31)=C(37,6) מול ספירה ב־DP.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T09_bounds.py": [
+   {
+    "text": "T09: חסמים: מינימום ומקסימום לכל קואורדינטה ולסכום על Δ; אותם ערכים ב־S11 כולל Abc; ממוצע וסטיית תקן של סכום השורה (ddof 0 ו־1); ספירת Q>23 מול C(13,6) ו־C(14,6); ספירת y<11 מול C(10,6); ספירת מצבים ×7.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T10_transfer.py": [
+   {
+    "text": "T10: מבחני העברה על S11: חצאים (שתי גרסאות), זוגיות (ספירה מ־0 ומ־1), שלישים. לכל חלק: קבוצות ΣG ו־ΣS, ממוצע z וסטיית תקן (ddof 0 ו־1), ממוצע סכום שורה וממוצע rank.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T11_marginals.py": [
+   {
+    "text": "T11: שוליים ב־S11: ממוצע וסטיית תקן לכל עמודה, מול ממוצע תאורטי k·38/7, ערכים שלא נצפו בטווח; ממוצע וטווח של g1..g7; זוגות (Q,W) ושלשות (Q,W,E): מספר שונים ותדירות מקסימלית.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T12_bijection.py": [
+   {
+    "text": "T12: ביג׳קציית rank/z על כל השורות בקובץ (עם K של כל מקטע): שורות לא עולות, שגיאות מקסימליות של z, rank, Abc ו־x (מול השורה כפי שהיא וממוינת), עד 20 דוגמאות; z שונים ב־S11; פענוח וקידוד חוזר של כל D של S11.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T13_transitions.py": [
+   {
+    "text": "T13: מעברים: dz, dx, d²z; ממוצע, סטיית תקן, מינימום ומקסימום; ‖dx‖₁ ו־‖dx‖∞; שמורת 1ᵀdG; Corr(z,dz), Corr(dz_t,dz_t+1), Corr(z−z̄,d²z); dz בצעד זוגי ואי־זוגי; חלק האנרגיה בתדר מעל 0.25 בשלוש הגדרות. נבדק ב־S11, ב־W328 בסדר כרונולוגי וב־W328 בסדר הפוך.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T14_symmetry.py": [
+   {
+    "text": "T14: סימטריה. J_rev, μ_x(x)=−J·x+38 על כל Δ (נשאר ב־Δ, אינבולוציה, G(μx)=J7·G(x), S(μx)=J7·S(x)), μ_K(a)=8−a, קומוטטיביות, החבורה הנוצרת מ־μ_x ו־μ_K וטבלת הכפל שלה, סדרי האיברים וטיפוס האיזומורפיזם, טענת הדרגה הדואלית rank(μx)=2,324,783−rank(x), תמונות μ_x של S11, 39−x ב־S11, ו־38−x ו־39−x על [2,17,19,21,26,31].",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T15_entropy.py": [
+   {
+    "text": "T15: אנטרופיה וקידוד ב־Decimal בדיוק של 60 ספרות: log2 C(37,6), log2 7, log2|D|, 6·log2 37, סכומים, הפרשים ויחסים, ו־log2(6!).",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T16_matrices.py": [
+   {
+    "text": "T16: מטריצות על S11: דרגת X_coord (numpy ובשברים מדויקים), דטרמיננטה של 7 השורות הראשונות (Bareiss), M_inc 1749×37 (דרגה, סכומי שורות, כל 37 הערכים הסינגולריים), M_abc, דרגת M_full, והזהות M_inc·1 − 6·M_abc·1 = 0.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T17_lattice.py": [
+   {
+    "text": "T17: סריג Δ בסדר רכיבי. סגירות meet ו־join על כל זוגות S11 ועל 10^6 זוגות אקראיים (np.random seed 12345, הדגימה היחידה בחבילה); r(x)=Σ(x_k−k) ומינימום ומקסימום; 0̂ ו־1̂ ודירוגם; פונקציית מוביוס ברקורסיה מדויקת על קטעים מ־7 בסיסים עם הפרשים 0..2, מול הנוסחה הנטענת; גודל קטע מול Π(y_k−x_k+1) בתנאי x_{k+1}>y_k.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T18_rigidity.py": [
+   {
+    "text": "T18: D2 (הפרש שני 4×6) על S11; rank ו־z חח״ע על כל Δ ועל D; שחזור קואורדינטה מ־5 קואורדינטות וסכום; מסלולי T(z)=(z+1) mod |D|; ערכי z חוזרים ב־S11.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/T19_perturbation.py": [
+   {
+    "text": "T19: הפרעות ±1 בכל קואורדינטה בכל שורות S11: כמה נשארות ב־Δ, ΣG=36, ושינוי של בדיוק שני מרווחים סמוכים (+1/−1); המקרה [2,17,19,21,26,31] כש־E=17.",
+    "kind": "method"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/gen/common.py": [
+   {
+    "text": "שורות 11–46: המרת תאים, עם רישום בעיות (רווחים, float, תאריך מספרי)",
+    "kind": "method"
+   },
+   {
+    "text": "שורות 59–113: load_data: שיוך למקטע לפי תאריך; בדיקות id כפול, תאריך כפול, תאריך שאינו עולה ממש לפי id, קפיצות ב־id",
+    "kind": "method"
+   },
+   {
+    "text": "שורות 121–122: W328 = id 3649..3976",
+    "kind": "definition"
+   },
+   {
+    "text": "שורות 124–139: rank_x = Σ C(x_k−1,k); z = K·rank + (Abc−1); unrank חמדני",
+    "kind": "definition"
+   },
+   {
+    "text": "שורות 161–172: A_GAP 7×6, B_GAP=[−1,0,0,0,0,0,37], B_SLACK=[−1,−1,−1,−1,−1,−1,37]; G=A·x+b_gap, S=A·x+b_slack",
+    "kind": "definition"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T01.txt": [
+   {
+    "text": "|Δ| מנייה מלאה = מנייה מקוננת = C(37,6) = 2,324,784; |D| = 16,273,488",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T02.txt": [
+   {
+    "text": "Vol(31^6/6!) = 887503681/720 = 1232644.001388888889",
+    "kind": "measurement"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T03.txt": [
+   {
+    "text": "שורות 4–6: סוגי תאים: 14 מספריות, 5 מעורבות, 4,539 מחרוזות",
+    "kind": "data"
+   },
+   {
+    "text": "שורה 9: לפי סדר id, התאריך אינו עולה ממש: id 3982 (2026-11-07) → id 6801 (1968-09-03)",
+    "kind": "test"
+   },
+   {
+    "text": "שורה 10: 33 קפיצות ב־id",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 15–26: S1..S11: 170, 3, 521, 230, 230, 147, 354, 384, 549, 221, 1749 = 4,558",
+    "kind": "measurement"
+   },
+   {
+    "text": "שורות 27–30: W328: 328 שורות, 2024-01-02..2026-10-17, id 3649..3976, S11",
+    "kind": "measurement"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T04.txt": [
+   {
+    "text": "שורות 13–23: לכל מקטע max(Q..y)=N_A ו־max(Abc)=K, ו־0 חריגות",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T05.txt": [
+   {
+    "text": "שורות 13–24: Phi 1749/0; E1 0 כפילויות; E2 1747/2; E3 pos-before 1749/0, pos-after 1747/2, R≥Abc 1749/0; E4 1748/1; E5 1749/0; E6 1748/1; E7 1746/3",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 25–30: צירוף כל המסננים: 1,743 בכל 6 הגרסאות",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 33–38: 6 שורות נכשלות: 2011-08-30 (שלישי) E2; 2013-09-15 (ראשון) E7; 2015-04-04 (שבת) E6; 2015-07-28 (שלישי) E4,E7; 2021-04-12 (שני) E2; 2022-11-01 (שלישי) E7 – ימי השבוע חושבו על ידי מהתאריכים",
+    "kind": "data"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T06.txt": [
+   {
+    "text": "שורות 3–14: E2..E7 על D ועל Δ, עם אחוזים",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 15–23: |Δ_eff| 2,318,040; |D_eff| 16,202,683; n_S11/|D| = 0.0107475423%; n_S11/|D_eff| = 0.0107945085%",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 24–26: אי־התאמות E3: tie-before 0, tie-after 15,862; ΣG=36 ו־ΣS=31 ללא כשלים על Δ",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T07.txt": [
+   {
+    "text": "שורות 13–21: A_gap 7×6, rank 6, 1ᵀA_gap = 0",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 22–1771: 1,749 שורות של G ו־S לכל רשומה ב־S11; כולן נבדקו בפייתון מול הנתונים (0 אי־התאמות)",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 1772–1775: ΣG=36 1749/1749; ΣS=31 1749/1749; [0,1,1,1,1,1,0]·G=y−Q 1749/1749; אין ערכים שליליים",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T08.txt": [
+   {
+    "text": "E_supp בנוסחה ובמנייה: 0 תאים שונים; סכומי שורות 2,324,784; סכומי עמודות 376,992 = C(36,5); Ehrhart L(31) = DP = |Δ|",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T09.txt": [
+   {
+    "text": "חסמי Δ: Q 1..32 … y 6..37; סכום 21..207",
+    "kind": "test"
+   },
+   {
+    "text": "S11: Q 1..24, W 2..32, E 3..34, R 4..35, T 7..36, y 11..37, Abc 1..7; סכום 39..187, ממוצע 114.141223556318, σ 24.468344770655 / 24.475342724401",
+    "kind": "measurement"
+   },
+   {
+    "text": "Q>23 = 3,003 = C(14,6) (לא C(13,6)); y<11 = 210 = C(10,6); מצבים 21,021 ו־1,470",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T10.txt": [
+   {
+    "text": "11 חלקים (חצאים A ו־B, זוגיות מ־0 ומ־1, שלישים): ΣG=36 ו־ΣS=31 בכולם; ממוצעי z, סטיות תקן, ממוצע סכום שורה וממוצע rank לכל חלק",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T11.txt": [
+   {
+    "text": "ממוצעים מול k·38/7: Q 5.4803/5.4286; W 10.9234/10.8571; E 16.3076/16.2857; R 21.6552/21.7143; T 27.1509/27.1429; y 32.6238/32.5714",
+    "kind": "measurement"
+   },
+   {
+    "text": "ערכים שלא נצפו: W {29,30,31}, T {8}, y {12,14}",
+    "kind": "measurement"
+   },
+   {
+    "text": "g1..g7 ממוצעים 4.4803, 5.4431, 5.3842, 5.3476, 5.4957, 5.4728, 4.3762",
+    "kind": "measurement"
+   },
+   {
+    "text": "(Q,W): 262/666, מקסימום 55 ב־(1,3); (Q,W,E): 1,102/7,770, מקסימום 10 ב־(1,3,4)",
+    "kind": "measurement"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T12.txt": [
+   {
+    "text": "4,558 שורות; שורה אחת לא עולה; שגיאת z, rank ו־Abc מקסימלית 0; שגיאת x מקסימלית 10 (שורה 1983-04-19); S11: 1,749 z שונים; כל D של S11: 0 אי־התאמות בפענוח וקידוד",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T13.txt": [
+   {
+    "text": "S11 כרונולוגי: 1,748 צעדים; ממוצע dz 5,139.65; σ 6,499,365.24; טווח −16,189,066..15,706,594; ‖dx‖₁ 35.43, ‖dx‖∞ 11.18; 1ᵀdG=0 בכל הצעדים; Corr(z,dz) −0.694170; Corr(dz,dz+1) −0.484153; Corr(z−z̄,d²z) −0.806080; זוגי/אי־זוגי 90,922.84/−80,643.54; HF 0.794173",
+    "kind": "measurement"
+   },
+   {
+    "text": "W328 כרונולוגי: Corr(z,dz) −0.697612; Corr(dz,dz+1) −0.472778; Corr(z−z̄,d²z) −0.813289; HF 0.764080",
+    "kind": "measurement"
+   },
+   {
+    "text": "W328 בסדר הפוך: Corr(z,dz) −0.697822; שאר המדדים בהיפוך סימן או זהים",
+    "kind": "measurement"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T14.txt": [
+   {
+    "text": "μ_x על Δ: 0 כשלים (נשאר ב־Δ, אינבולוציה, G ו־S מתהפכים ב־J7); μ_K אינבולוציה; קומוטטיביות; חבורה מסדר 4 עם טבלת כפל; סדרי איברים 1,2,2,2 ⇒ Z2×Z2",
+    "kind": "test"
+   },
+   {
+    "text": "טענת הדרגה הדואלית rank(μx)=2,324,783−rank(x): מתקיימת ב־4 מתוך 2,324,784",
+    "kind": "test"
+   },
+   {
+    "text": "S11: 1,749/1,749 תמונות μ_x חוקיות; 39−x בתוך [1,37] ב־1,441; 38−x ו־39−x על [2,17,19,21,26,31]",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T15.txt": [
+   {
+    "text": "Decimal 60 ספרות: log2 C(37,6)=21.14866524829534673521; log2 7=2.80735492205760410744; log2|D|=23.95602017035295084265; 6·log2 37=31.25672019377369869115; סכום 34.06407511583130279859; הפרש 10.10805494547835195594; יחס 1.42194216207864493188; log2(6!)=9.49185309632967471078",
+    "kind": "measurement"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T16.txt": [
+   {
+    "text": "X_coord 1749×7 rank 7; det של 7 השורות הראשונות = 41,688 (Bareiss); M_inc rank 37; כל 37 הערכים הסינגולריים 41.3189..13.6006; M_abc rank 7; M_full rank 43; M_inc·1 − 6·M_abc·1 = 0",
+    "kind": "measurement"
+   },
+   {
+    "text": "ספירות Abc ב־S11 (סכומי עמודות M_abc): 1:242, 2:248, 3:257, 4:236, 5:262, 6:265, 7:239",
+    "kind": "measurement"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T17.txt": [
+   {
+    "text": "סגירות meet/join: 1,530,375 זוגות S11 ו־10^6 זוגות אקראיים – 0 כשלים",
+    "kind": "test"
+   },
+   {
+    "text": "r(x) בטווח 0..186; 0̂=[1..6] (rank 0), 1̂=[32..37] (rank 2,324,783), כל אחד יחיד",
+    "kind": "measurement"
+   },
+   {
+    "text": "מוביוס: 1,866 קטעים, 50 אי־התאמות לנוסחה הנטענת (דוגמאות בשורות 9–18)",
+    "kind": "test"
+   },
+   {
+    "text": "גודל קטע: בקבוצה x_{k+1}>y_k: 1,170 מתאימים, 0 לא; כשהתנאי לא מתקיים: 0 מתאימים, 696 לא",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T18.txt": [
+   {
+    "text": "D2·x על S11 (6,996 ערכים): ממוצע 0.0074, טווח −28..29",
+    "kind": "measurement"
+   },
+   {
+    "text": "rank חח״ע על Δ, z חח״ע ועל על D; שחזור כל קואורדינטה מ־5 האחרות והסכום (0 שגיאות); T(z)=(z+1) mod |D|: מחזור יחיד באורך 16,273,488; 0 z חוזרים ב־S11",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T19.txt": [
+   {
+    "text": "הפרעות ±1 ב־6 קואורדינטות: 20,988 וקטורים; 17,605 נשארים ב־Δ ו־3,383 יוצאים; בכל 17,605: ΣG=36 ובדיוק שני מרווחים סמוכים משתנים ב־+1/−1",
+    "kind": "test"
+   },
+   {
+    "text": "המקרה [2,17,19,21,26,31] כש־E=17: לא ב־Δ, S כולל −1",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T01_cardinality.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T01_cardinality.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T02_volume.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T02_volume.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T03_rowcounts.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T03_rowcounts.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T04_segment_bounds.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T04_segment_bounds.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T05_filters_s11.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T05_filters_s11.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T06_filters_D.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T06_filters_D.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T07_gap_matrix.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T07_gap_matrix.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T08_esupp.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T08_esupp.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T09_bounds.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T09_bounds.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T10_transfer.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T10_transfer.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T11_marginals.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T11_marginals.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T12_bijection.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T12_bijection.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T13_transitions.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T13_transitions.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T14_symmetry.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T14_symmetry.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T15_entropy.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T15_entropy.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T16_matrices.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T16_matrices.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T17_lattice.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T17_lattice.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T18_rigidity.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T18_rigidity.py + main(): ok",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/blind_audit/agent_workspace/tests/T19_perturbation.py": [
+   {
+    "text": "הרכב הקובץ = shebang + common.py + gen/T19_perturbation.py + main(): ok",
+    "kind": "test"
+   }
   ]
  },
  "done": [
@@ -1453,7 +2746,72 @@
   "analysis_scripts/structure_tests.py",
   "analysis_scripts/verify_answers.py",
   "analysis_scripts/verify_structure.py",
-  "analysis_scripts/why_329.py"
+  "analysis_scripts/why_329.py",
+  "analysis_scripts/abc_clock/abc_periodicity.py",
+  "analysis_scripts/abc_clock/abc_periodicity_output.txt",
+  "analysis_scripts/blind_audit/README.md",
+  "analysis_scripts/blind_audit/agent_workspace/MANIFEST.sha256",
+  "analysis_scripts/blind_audit/agent_workspace/run_all.sh",
+  "analysis_scripts/blind_audit/agent_workspace/data/jspreadsheet.xlsx",
+  "analysis_scripts/blind_audit/agent_workspace/data/segments.csv",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T01_cardinality.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T02_volume.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T03_rowcounts.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T04_segment_bounds.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T05_filters_s11.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T06_filters_D.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T07_gap_matrix.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T08_esupp.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T09_bounds.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T10_transfer.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T11_marginals.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T12_bijection.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T13_transitions.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T14_symmetry.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T15_entropy.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T16_matrices.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T17_lattice.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T18_rigidity.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T19_perturbation.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/common.py",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T01.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T02.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T03.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T04.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T05.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T06.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T07.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T08.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T09.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T10.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T11.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T12.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T13.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T14.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T15.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T16.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T17.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T18.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T19.txt",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T01_cardinality.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T02_volume.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T03_rowcounts.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T04_segment_bounds.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T05_filters_s11.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T06_filters_D.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T07_gap_matrix.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T08_esupp.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T09_bounds.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T10_transfer.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T11_marginals.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T12_bijection.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T13_transitions.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T14_symmetry.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T15_entropy.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T16_matrices.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T17_lattice.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T18_rigidity.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T19_perturbation.py"
  ],
  "opened": [
   ".gitignore",
@@ -1487,7 +2845,72 @@
   "analysis_scripts/structure_tests.py",
   "analysis_scripts/verify_answers.py",
   "analysis_scripts/verify_structure.py",
-  "analysis_scripts/why_329.py"
+  "analysis_scripts/why_329.py",
+  "analysis_scripts/abc_clock/abc_periodicity.py",
+  "analysis_scripts/abc_clock/abc_periodicity_output.txt",
+  "analysis_scripts/blind_audit/README.md",
+  "analysis_scripts/blind_audit/agent_workspace/MANIFEST.sha256",
+  "analysis_scripts/blind_audit/agent_workspace/run_all.sh",
+  "analysis_scripts/blind_audit/agent_workspace/data/jspreadsheet.xlsx",
+  "analysis_scripts/blind_audit/agent_workspace/data/segments.csv",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T01_cardinality.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T02_volume.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T03_rowcounts.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T04_segment_bounds.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T05_filters_s11.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T06_filters_D.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T07_gap_matrix.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T08_esupp.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T09_bounds.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T10_transfer.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T11_marginals.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T12_bijection.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T13_transitions.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T14_symmetry.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T15_entropy.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T16_matrices.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T17_lattice.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T18_rigidity.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/T19_perturbation.py",
+  "analysis_scripts/blind_audit/agent_workspace/gen/common.py",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T01.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T02.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T03.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T04.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T05.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T06.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T07.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T08.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T09.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T10.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T11.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T12.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T13.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T14.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T15.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T16.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T17.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T18.txt",
+  "analysis_scripts/blind_audit/agent_workspace/outputs/T19.txt",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T01_cardinality.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T02_volume.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T03_rowcounts.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T04_segment_bounds.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T05_filters_s11.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T06_filters_D.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T07_gap_matrix.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T08_esupp.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T09_bounds.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T10_transfer.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T11_marginals.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T12_bijection.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T13_transitions.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T14_symmetry.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T15_entropy.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T16_matrices.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T17_lattice.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T18_rigidity.py",
+  "analysis_scripts/blind_audit/agent_workspace/tests/T19_perturbation.py"
  ],
  "findings": [
   {
@@ -1871,8 +3294,8 @@
    "domain": "combinatorics",
    "kind": "measurement",
    "topic": "שלישי→שבת ושבת→שלישי: ספירת מעברים מאז 2000",
-   "status": "documented",
-   "related": "",
+   "status": "reproduced",
+   "related": " | בירור (T03.txt:9): הדוח מתכוון לסדר לפי id. גם הסדר בקובץ (כרונולוגי יורד) וגם סדר ה־id (קפיצה 3982→6801) נכונים, כל אחד לפי ההגדרה שלו",
    "t": "2026-11-23 21:03:30Z"
   },
   {
@@ -1982,7 +3405,7 @@
    "kind": "claim",
    "topic": "שלישי ושבת: חלון 328",
    "status": "documented",
-   "related": "R1/data/jspreadsheet.xlsx (ספירת ימי שבוע מלאה)",
+   "related": "R1/data/jspreadsheet.xlsx (ספירת ימי שבוע מלאה) | בירור: לפי ה־id בקובץ הגולמי החלון הוא 2024-01-02..2026-10-17 (T03.txt:28, REGISTRY_LOG.md:517). הטווח 19.12.2023..06.10.2026 מופיע רק במסמך החיצוני",
    "t": "2026-11-23 21:05:29Z"
   },
   {
@@ -2490,6 +3913,490 @@
    "status": "reproduced",
    "related": "mapping/recompute/why_329.output.txt",
    "t": "2026-11-23 21:11:47Z"
+  },
+  {
+   "id": "F0092",
+   "src": "analysis_scripts/abc_clock/abc_periodicity_output.txt:11",
+   "quote": "S11: n=1749, g=0.0088, התדר החזק ביותר f=0.1973 (מחזור 5.07 שורות), p=0.325",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: מחזוריות Abc ב־S11",
+   "status": "reproduced",
+   "related": "REGISTRY_LOG.md:751",
+   "t": "2026-11-23 21:12:20Z"
+  },
+  {
+   "id": "F0093",
+   "src": "analysis_scripts/abc_clock/abc_periodicity_output.txt:4",
+   "quote": "S4: n=230, g=0.0778, התדר החזק ביותר f=0.1130 (מחזור 8.85 שורות), p=0.012 – הערך הקטן ביותר בין המקטעים",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: מחזוריות Abc ב־S4",
+   "status": "reproduced",
+   "related": "REGISTRY_LOG.md:751 (סף אחרי תיקון ל־10 מקטעים 0.005)",
+   "t": "2026-11-23 21:12:20Z"
+  },
+  {
+   "id": "F0094",
+   "src": "analysis_scripts/abc_clock/abc_periodicity_output.txt:15",
+   "quote": "z המאוחד: התדר f=1/7 בדירוג 222 מתוך 2,278 תדרים, משקל 0.00042 (ממוצע לתדר 0.00044); התדר החזק ביותר f=0.00022 (מחזור 4,558)",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: התדר 1/7",
+   "status": "reproduced",
+   "related": "REGISTRY_LOG.md:752 (F0064); full_4558/overall_transition_rules_summary.csv",
+   "t": "2026-11-23 21:12:20Z"
+  },
+  {
+   "id": "F0095",
+   "src": "analysis_scripts/abc_clock/abc_periodicity_output.txt:27",
+   "quote": "S11 (K=7): הצעד השכיח ב־ΔAbc mod 7 הוא 1, ב־16.1% מהמעברים (באחידות 14.3%), χ²=9.0, df=6, p=0.174",
+   "domain": "algebra",
+   "kind": "test",
+   "topic": "המערכת כולה: צעד שעון ΔAbc mod 7 ב־S11",
+   "status": "reproduced",
+   "related": "REGISTRY_LOG.md:753",
+   "t": "2026-11-23 21:12:20Z"
+  },
+  {
+   "id": "F0096",
+   "src": "analysis_scripts/blind_audit/agent_workspace/MANIFEST.sha256:1",
+   "quote": "חישוב חוזר: sha256sum -c MANIFEST.sha256 – 41/41 OK; data/jspreadsheet.xlsx = 92ef2eb4… זהה ל־R1/data/jspreadsheet.xlsx",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: שלמות החבילה העיוורת",
+   "status": "reproduced",
+   "related": "AUDIT_REPORT_blind_audit.md:29",
+   "t": "2026-11-23 21:12:31Z"
+  },
+  {
+   "id": "F0097",
+   "src": "analysis_scripts/blind_audit/agent_workspace/data/segments.csv:9",
+   "quote": "S8, 2000-07-08..2004-03-09, N_A=45, K=45, separation=True; S9 מ־2004-03-12 N_A=34, K=10, separation=False",
+   "domain": "combinatorics",
+   "kind": "data",
+   "topic": "שלישי ושבת: המקטעים מאז הופעת השבת",
+   "status": "reproduced",
+   "related": "R1/data/stage2_colex_formal.csv (F0036)",
+   "t": "2026-11-23 21:13:13Z"
+  },
+  {
+   "id": "F0098",
+   "src": "analysis_scripts/blind_audit/agent_workspace/data/segments.csv:1",
+   "quote": "דגל הפרדה (Abc ∉ שישייה): True ב־S1, S3–S8; False ב־S2, S9, S10, S11",
+   "domain": "combinatorics",
+   "kind": "definition",
+   "topic": "המערכת כולה: משטרים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:13:13Z"
+  },
+  {
+   "id": "F0099",
+   "src": "analysis_scripts/blind_audit/agent_workspace/gen/common.py:99",
+   "quote": "בדיקה: 'date not strictly increasing with id' – כאן הסדר נבדק לפי id, לא לפי סדר השורות בקובץ",
+   "domain": "none",
+   "kind": "method",
+   "topic": "המערכת כולה: סדר הנתונים",
+   "status": "documented",
+   "related": "AUDIT_REPORT_blind_audit.md:35; R1/data/jspreadsheet.xlsx (F0035, דורש בירור) – ככל הנראה 'לא כרונולוגי' מתייחס לסדר id",
+   "t": "2026-11-23 21:14:39Z"
+  },
+  {
+   "id": "F0100",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T01.txt:3",
+   "quote": "|Delta| by full enumeration = 2324784 = |Delta| by nested-loop enumeration = C(37,6); |D| = 16273488",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: עוצמות",
+   "status": "documented",
+   "related": "AUDIT_REPORT_blind_audit.md:45 (F0001)",
+   "t": "2026-11-23 21:15:06Z"
+  },
+  {
+   "id": "F0101",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T02.txt:5",
+   "quote": "Vol = 31^6/6! = 887503681/720 = 1232644.001388888889",
+   "domain": "geometry",
+   "kind": "measurement",
+   "topic": "המערכת כולה: נפח הסימפלקס",
+   "status": "documented",
+   "related": "AUDIT_REPORT_blind_audit.md:47 (F0006), SYNTHESIS.md:22",
+   "t": "2026-11-23 21:15:06Z"
+  },
+  {
+   "id": "F0102",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T03.txt:9",
+   "quote": "date not strictly increasing with id: id 3982 date 2026-11-07 -> id 6801 date 1968-09-03 (מזהים 1035..3982 הם מאוחרים יותר, ומ־6801 הם המוקדמים)",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: סדר הנתונים",
+   "status": "documented",
+   "related": "בירור ל־F0035: הסדר 'אינו כרונולוגי' לפי id; סדר השורות בקובץ הוא כרונולוגי יורד",
+   "t": "2026-11-23 21:15:07Z"
+  },
+  {
+   "id": "F0103",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T03.txt:28",
+   "quote": "W328 (id 3649..3976): 328 שורות, first date 2024-01-02, last date 2026-10-17, segment S11",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: חלון 328",
+   "status": "documented",
+   "related": "REGISTRY_LOG.md:517 (F0065); GAPS.md:30 (F0045)",
+   "t": "2026-11-23 21:15:07Z"
+  },
+  {
+   "id": "F0104",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T04.txt:13",
+   "quote": "בכל 11 המקטעים: max(Q..y) הנצפה = N_A ו־max(Abc) הנצפה = K; אף שורה לא חורגת",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: משטרים",
+   "status": "reproduced",
+   "related": "segments.csv; R1/data/stage2_colex_formal.csv",
+   "t": "2026-11-23 21:15:44Z"
+  },
+  {
+   "id": "F0105",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T05.txt:25",
+   "quote": "Conjunction Phi & E1 & E2 & E3 & E4..E7 pass = 1743 (בכל הגרסאות של E1 ו־E3)",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: S11",
+   "status": "reproduced",
+   "related": "AUDIT_REPORT_blind_audit.md:90 (F0011); REGISTRY_LOG.md:835 (F0068)",
+   "t": "2026-11-23 21:15:59Z"
+  },
+  {
+   "id": "F0106",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T05.txt:33",
+   "quote": "6 השורות ב־S11 שנכשלות במסנן: 2011-08-30, 2013-09-15, 2015-04-04, 2015-07-28, 2021-04-12, 2022-11-01. ימי השבוע (חישוב שלי מהתאריך): שלישי, ראשון, שבת, שלישי, שני, שלישי",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: ימי השבוע של חריגי המסננים ב־S11",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:15:59Z"
+  },
+  {
+   "id": "F0107",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T06.txt:11",
+   "quote": "E6 over Delta: reject = 1,024 (×7 = 7,168 states); E7 over Delta: reject = 4,452 (×7 = 31,164)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מסננים",
+   "status": "reproduced",
+   "related": "AUDIT_REPORT_blind_audit.md:61-66",
+   "t": "2026-11-23 21:16:00Z"
+  },
+  {
+   "id": "F0108",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T06.txt:15",
+   "quote": "|Delta_eff| (E4&E5&E6&E7) = 2318040; |D_eff| (E2..E7) = 16202683 בכל שלוש הגרסאות של E3",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מרחב אפקטיבי",
+   "status": "reproduced",
+   "related": "F0007",
+   "t": "2026-11-23 21:16:00Z"
+  },
+  {
+   "id": "F0109",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T07.txt:1772",
+   "quote": "rows with sum(G)==36 = 1749; sum(S)==31 = 1749; [0,1,1,1,1,1,0].G == y-Q = 1749; rank(A_gap)=6; 1ᵀA_gap = 0",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: זהויות טלסקופיות ב־S11",
+   "status": "reproduced",
+   "related": "AUDIT_REPORT_blind_audit.md:75 (F0008)",
+   "t": "2026-11-23 21:16:18Z"
+  },
+  {
+   "id": "F0110",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T08.txt:3",
+   "quote": "E_supp[k][v] = C(v−1,k)·C(37−v,5−k), למשל k=0: 376992, 324632, …, 1, 0,0,0,0,0; סימטריה E_supp[k][v] = E_supp[5−k][38−v]; 0 תאים שונים מהמנייה",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: תומך קואורדינטות",
+   "status": "reproduced",
+   "related": "F0009",
+   "t": "2026-11-23 21:16:41Z"
+  },
+  {
+   "id": "F0111",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T08.txt:23",
+   "quote": "Ehrhart L(31) = C(37,6) = 2324784 = ספירת נקודות סריג ב־DP = |Δ|",
+   "domain": "geometry",
+   "kind": "measurement",
+   "topic": "המערכת כולה: פולינום Ehrhart של הסימפלקס",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:16:41Z"
+  },
+  {
+   "id": "F0112",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T09.txt:17",
+   "quote": "S11 row sum: min 39, max 187, mean 114.141223556318, std(ddof=0) 24.468344770655, std(ddof=1) 24.475342724401",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: S11",
+   "status": "reproduced",
+   "related": "F0010",
+   "t": "2026-11-23 21:16:41Z"
+  },
+  {
+   "id": "F0113",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T09.txt:18",
+   "quote": "Delta tuples with Q > 23 = 3003 = C(14,6) (C(13,6)=1716 אינו תואם); y < 11 = 210 = C(10,6)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: חסמים",
+   "status": "reproduced",
+   "related": "F0009 (AUDIT:88)",
+   "t": "2026-11-23 21:16:41Z"
+  },
+  {
+   "id": "F0114",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T10.txt:14",
+   "quote": "S11 מבחני העברה: ממוצע z בחצי הראשון 8,044,098.24 ובשני 8,287,547.91; זוגי 8,123,561.51, אי־זוגי 8,208,272.26; שלישים 8,184,734.62 / 8,004,477.51 / 8,308,465.87; ΣG=36, ΣS=31 בכל החלקים",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: S11 העברה",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:16:41Z"
+  },
+  {
+   "id": "F0115",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T11.txt:2",
+   "quote": "S11: ממוצעי Q..y = 5.4803, 10.9234, 16.3076, 21.6552, 27.1509, 32.6238, מול הערכים התאורטיים k·38/7 = 5.4286, 10.8571, 16.2857, 21.7143, 27.1429, 32.5714",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: S11 שוליים",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:16:41Z"
+  },
+  {
+   "id": "F0116",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T11.txt:3",
+   "quote": "ערכים שלא נצפו ב־S11 בטווח [min,max]: W {29,30,31}, T {8}, y {12,14}",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: S11 שוליים",
+   "status": "reproduced",
+   "related": "F0012",
+   "t": "2026-11-23 21:16:41Z"
+  },
+  {
+   "id": "F0117",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T11.txt:15",
+   "quote": "זוג (Q,W) שכיח ביותר: (1,3) – 55 פעמים; שלשה (Q,W,E) שכיחה ביותר: (1,3,4) – 10 פעמים",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: S11 צפיפות תאים",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:16:41Z"
+  },
+  {
+   "id": "F0118",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T12.txt:21",
+   "quote": "השורה היחידה עם שגיאה: S4, 1983-04-19, x=[6,12,13,31,34,33], Abc=14, K=40, z=46848533 → פענוח [1,17,23,24,26,34]",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: איכות נתונים",
+   "status": "reproduced",
+   "related": "F0003, F0031",
+   "t": "2026-11-23 21:16:57Z"
+  },
+  {
+   "id": "F0119",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T12.txt:23",
+   "quote": "כל D של S11 (16,273,488 מצבים): decode→encode mismatches = 0; decoded x outside Delta = 0; Abc outside 1..7 = 0",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: ביג׳קציה",
+   "status": "reproduced",
+   "related": "F0013",
+   "t": "2026-11-23 21:16:57Z"
+  },
+  {
+   "id": "F0120",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T13.txt:21",
+   "quote": "S11 כרונולוגי: Corr(z_t,dz_t) = −0.694169703054; Corr(dz_t,dz_t+1) = −0.484153282554; Corr(z_t−z̄,d²z_t) = −0.806080037095",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מעברים בזמן ב־S11",
+   "status": "reproduced",
+   "related": "F0014, F0015",
+   "t": "2026-11-23 21:16:57Z"
+  },
+  {
+   "id": "F0121",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T13.txt:37",
+   "quote": "W328 כרונולוגי: Corr(z_t,dz_t) = −0.697611698032; Corr(dz_t,dz_t+1) = −0.472777870570; בסדר הפוך Corr(z,dz) = −0.697821986321",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: חלון 328",
+   "status": "reproduced",
+   "related": "F0052 (facts4q: −0.6978 בסדר table7)",
+   "t": "2026-11-23 21:16:57Z"
+  },
+  {
+   "id": "F0122",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T13.txt:20",
+   "quote": "steps with 1^T(G_{t+1}−G_t) != 0 = 0 – שמורת המעבר: Σ dG = 0 בכל צעד (S11 ו־W328)",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: שמורת מעבר",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:16:57Z"
+  },
+  {
+   "id": "F0123",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T14.txt:23",
+   "quote": "החבורה הנוצרת על ידי μ_x(x)=38−x (הפוך) ו־μ_K(a)=8−a: סדר 4, כל איבר לא־טריוויאלי מסדר 2 ⇒ Z2×Z2 (חבורת קליין); 0 כשלי הרכבה",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: חבורת סימטריות",
+   "status": "reproduced",
+   "related": "F0017 (AUDIT:131: Z2×Z2 היא תת־חבורה; כל Aut מכיל S7)",
+   "t": "2026-11-23 21:17:17Z"
+  },
+  {
+   "id": "F0124",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T14.txt:33",
+   "quote": "dual-rank claim rank(mu_x(x)) == 2324783 - rank(x): holds for 4 of 2324784",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: דואליות דירוג",
+   "status": "reproduced",
+   "related": "F0018",
+   "t": "2026-11-23 21:17:17Z"
+  },
+  {
+   "id": "F0125",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T14.txt:35",
+   "quote": "S11 rows with 39-x in [1,37] for all coordinates = 1441",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: סימטריה",
+   "status": "reproduced",
+   "related": "F0019",
+   "t": "2026-11-23 21:17:17Z"
+  },
+  {
+   "id": "F0126",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T15.txt:3",
+   "quote": "log2 C(37,6)=21.14866524829534673521; log2|D|=23.95602017035295084265; 6·log2 37 + log2 7 = 34.06407511583130279859; הפרש 10.10805494547835195594",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: אורך תיאור",
+   "status": "reproduced",
+   "related": "F0020",
+   "t": "2026-11-23 21:17:17Z"
+  },
+  {
+   "id": "F0127",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T16.txt:11",
+   "quote": "det(7 השורות הראשונות של S11, כולל Abc) = 41688 (מדויק, Bareiss); rank(X_coord)=7; rank(M_inc)=37; rank(M_full)=43; σ_max=41.3189, σ_min=13.6006",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מטריצות S11",
+   "status": "reproduced",
+   "related": "F0021",
+   "t": "2026-11-23 21:17:17Z"
+  },
+  {
+   "id": "F0128",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T16.txt:55",
+   "quote": "ספירת Abc ב־S11: 1→242, 2→248, 3→257, 4→236, 5→262, 6→265, 7→239",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: התפלגות Abc ב־S11",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:17:17Z"
+  },
+  {
+   "id": "F0129",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T16.txt:57",
+   "quote": "M_inc·1_37 − 6·M_abc·1_7 = 0 בכל השורות – הקשר הלינארי היחיד ב־M_full (rank 43 מתוך 44 עמודות)",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מטריצות S11",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:17:17Z"
+  },
+  {
+   "id": "F0130",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T17.txt:4",
+   "quote": "Δ בסדר רכיבי הוא סריג: meet/join סגורים (0 כשלים ב־1,530,375 זוגות S11); r(x)=Σ(x_k−k) מ־0 עד 186; 0̂=[1,2,3,4,5,6], 1̂=[32,…,37]",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מבנה סריג",
+   "status": "reproduced",
+   "related": "F0022",
+   "t": "2026-11-23 21:17:36Z"
+  },
+  {
+   "id": "F0131",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T17.txt:9",
+   "quote": "מוביוס ברקורסיה מדויקת: x=(1,2,3,4,5,6), y=(1,2,3,4,6,7): μ=0 (הנוסחה הנטענת נותנת 1); 50 אי־התאמות מתוך 1,866 קטעים",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: פונקציית מוביוס",
+   "status": "reproduced",
+   "related": "F0023",
+   "t": "2026-11-23 21:17:36Z"
+  },
+  {
+   "id": "F0132",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T17.txt:20",
+   "quote": "|[x,y]| = Π(y_k−x_k+1): 1,170/1,170 כשמתקיים x_{k+1}>y_k לכל k; 0/696 כשהתנאי לא מתקיים",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: גודל קטע בסריג",
+   "status": "reproduced",
+   "related": "F0024",
+   "t": "2026-11-23 21:17:36Z"
+  },
+  {
+   "id": "F0133",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T18.txt:11",
+   "quote": "z injective on D: 16,273,488 ערכים שונים, מכסה 0..|D|−1; 0 ערכי z חוזרים ב־S11",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: ביג׳קציה",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:17:36Z"
+  },
+  {
+   "id": "F0134",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T18.txt:7",
+   "quote": "D2·x (הפרש שני) על S11: 6,996 ערכים, ממוצע 0.007432818754, מינימום −28, מקסימום 29",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: S11 הפרש שני",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:17:36Z"
+  },
+  {
+   "id": "F0135",
+   "src": "analysis_scripts/blind_audit/agent_workspace/outputs/T19.txt:14",
+   "quote": "הפרעות ±1 ב־S11: 20,988 וקטורים, 17,605 נשארים ב־Δ, 3,383 יוצאים; בכל 17,605 הנשארים משתנים בדיוק שני מרווחים סמוכים, אחד ב־+1 ואחד ב־−1",
+   "domain": "geometry",
+   "kind": "measurement",
+   "topic": "המערכת כולה: הפרעות מקומיות בסימפלקס",
+   "status": "reproduced",
+   "related": "F0025",
+   "t": "2026-11-23 21:17:36Z"
   }
  ],
  "archive_done": [

@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 32/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 231.
+קבצים: 97/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 333.
 
 
 ## (שורש)
@@ -274,71 +274,173 @@
   - [x] (בדיקה) 2: השמורות מתקיימות בכל 16,273,488 הנקודות של D
   - [x] (בדיקה) 3: 327 ערכי Δz על z_328 → 205 יעדים חוקיים שונים
   - [x] (בדיקה) 4: מבחן קדימה: חיפוש f 0/326; חזרה על Δz 0/326; ממוצע Δz 0/325; רגרסיה 0/324, חציון |שגיאה| 3,962,228
-- [ ] #33 `analysis_scripts/abc_clock/abc_periodicity.py`
-- [ ] #34 `analysis_scripts/abc_clock/abc_periodicity_output.txt`
-- [ ] #35 `analysis_scripts/blind_audit/README.md`
-- [ ] #36 `analysis_scripts/blind_audit/agent_workspace/MANIFEST.sha256`
-- [ ] #37 `analysis_scripts/blind_audit/agent_workspace/run_all.sh`
-- [ ] #38 `analysis_scripts/blind_audit/agent_workspace/data/jspreadsheet.xlsx`
-- [ ] #39 `analysis_scripts/blind_audit/agent_workspace/data/segments.csv`
-- [ ] #40 `analysis_scripts/blind_audit/agent_workspace/gen/T01_cardinality.py`
-- [ ] #41 `analysis_scripts/blind_audit/agent_workspace/gen/T02_volume.py`
-- [ ] #42 `analysis_scripts/blind_audit/agent_workspace/gen/T03_rowcounts.py`
-- [ ] #43 `analysis_scripts/blind_audit/agent_workspace/gen/T04_segment_bounds.py`
-- [ ] #44 `analysis_scripts/blind_audit/agent_workspace/gen/T05_filters_s11.py`
-- [ ] #45 `analysis_scripts/blind_audit/agent_workspace/gen/T06_filters_D.py`
-- [ ] #46 `analysis_scripts/blind_audit/agent_workspace/gen/T07_gap_matrix.py`
-- [ ] #47 `analysis_scripts/blind_audit/agent_workspace/gen/T08_esupp.py`
-- [ ] #48 `analysis_scripts/blind_audit/agent_workspace/gen/T09_bounds.py`
-- [ ] #49 `analysis_scripts/blind_audit/agent_workspace/gen/T10_transfer.py`
-- [ ] #50 `analysis_scripts/blind_audit/agent_workspace/gen/T11_marginals.py`
-- [ ] #51 `analysis_scripts/blind_audit/agent_workspace/gen/T12_bijection.py`
-- [ ] #52 `analysis_scripts/blind_audit/agent_workspace/gen/T13_transitions.py`
-- [ ] #53 `analysis_scripts/blind_audit/agent_workspace/gen/T14_symmetry.py`
-- [ ] #54 `analysis_scripts/blind_audit/agent_workspace/gen/T15_entropy.py`
-- [ ] #55 `analysis_scripts/blind_audit/agent_workspace/gen/T16_matrices.py`
-- [ ] #56 `analysis_scripts/blind_audit/agent_workspace/gen/T17_lattice.py`
-- [ ] #57 `analysis_scripts/blind_audit/agent_workspace/gen/T18_rigidity.py`
-- [ ] #58 `analysis_scripts/blind_audit/agent_workspace/gen/T19_perturbation.py`
-- [ ] #59 `analysis_scripts/blind_audit/agent_workspace/gen/common.py`
-- [ ] #60 `analysis_scripts/blind_audit/agent_workspace/outputs/T01.txt`
-- [ ] #61 `analysis_scripts/blind_audit/agent_workspace/outputs/T02.txt`
-- [ ] #62 `analysis_scripts/blind_audit/agent_workspace/outputs/T03.txt`
-- [ ] #63 `analysis_scripts/blind_audit/agent_workspace/outputs/T04.txt`
-- [ ] #64 `analysis_scripts/blind_audit/agent_workspace/outputs/T05.txt`
-- [ ] #65 `analysis_scripts/blind_audit/agent_workspace/outputs/T06.txt`
-- [ ] #66 `analysis_scripts/blind_audit/agent_workspace/outputs/T07.txt`
-- [ ] #67 `analysis_scripts/blind_audit/agent_workspace/outputs/T08.txt`
-- [ ] #68 `analysis_scripts/blind_audit/agent_workspace/outputs/T09.txt`
-- [ ] #69 `analysis_scripts/blind_audit/agent_workspace/outputs/T10.txt`
-- [ ] #70 `analysis_scripts/blind_audit/agent_workspace/outputs/T11.txt`
-- [ ] #71 `analysis_scripts/blind_audit/agent_workspace/outputs/T12.txt`
-- [ ] #72 `analysis_scripts/blind_audit/agent_workspace/outputs/T13.txt`
-- [ ] #73 `analysis_scripts/blind_audit/agent_workspace/outputs/T14.txt`
-- [ ] #74 `analysis_scripts/blind_audit/agent_workspace/outputs/T15.txt`
-- [ ] #75 `analysis_scripts/blind_audit/agent_workspace/outputs/T16.txt`
-- [ ] #76 `analysis_scripts/blind_audit/agent_workspace/outputs/T17.txt`
-- [ ] #77 `analysis_scripts/blind_audit/agent_workspace/outputs/T18.txt`
-- [ ] #78 `analysis_scripts/blind_audit/agent_workspace/outputs/T19.txt`
-- [ ] #79 `analysis_scripts/blind_audit/agent_workspace/tests/T01_cardinality.py`
-- [ ] #80 `analysis_scripts/blind_audit/agent_workspace/tests/T02_volume.py`
-- [ ] #81 `analysis_scripts/blind_audit/agent_workspace/tests/T03_rowcounts.py`
-- [ ] #82 `analysis_scripts/blind_audit/agent_workspace/tests/T04_segment_bounds.py`
-- [ ] #83 `analysis_scripts/blind_audit/agent_workspace/tests/T05_filters_s11.py`
-- [ ] #84 `analysis_scripts/blind_audit/agent_workspace/tests/T06_filters_D.py`
-- [ ] #85 `analysis_scripts/blind_audit/agent_workspace/tests/T07_gap_matrix.py`
-- [ ] #86 `analysis_scripts/blind_audit/agent_workspace/tests/T08_esupp.py`
-- [ ] #87 `analysis_scripts/blind_audit/agent_workspace/tests/T09_bounds.py`
-- [ ] #88 `analysis_scripts/blind_audit/agent_workspace/tests/T10_transfer.py`
-- [ ] #89 `analysis_scripts/blind_audit/agent_workspace/tests/T11_marginals.py`
-- [ ] #90 `analysis_scripts/blind_audit/agent_workspace/tests/T12_bijection.py`
-- [ ] #91 `analysis_scripts/blind_audit/agent_workspace/tests/T13_transitions.py`
-- [ ] #92 `analysis_scripts/blind_audit/agent_workspace/tests/T14_symmetry.py`
-- [ ] #93 `analysis_scripts/blind_audit/agent_workspace/tests/T15_entropy.py`
-- [ ] #94 `analysis_scripts/blind_audit/agent_workspace/tests/T16_matrices.py`
-- [ ] #95 `analysis_scripts/blind_audit/agent_workspace/tests/T17_lattice.py`
-- [ ] #96 `analysis_scripts/blind_audit/agent_workspace/tests/T18_rigidity.py`
-- [ ] #97 `analysis_scripts/blind_audit/agent_workspace/tests/T19_perturbation.py`
+- [x] #33 `analysis_scripts/abc_clock/abc_periodicity.py`
+  - [x] (שיטה) שורות 12–17: מבחן Fisher g עם p מדויק
+  - [x] (שיטה) שורות 18–30: פונקציית gamma משלימה ל־χ²
+  - [x] (בדיקה) שורות 34–39: g לכל מקטע עם n≥100, ומשקל התדר 1/7
+  - [x] (בדיקה) שורות 40–44: z מאוחד: התדר החזק, דירוג 1/7
+  - [x] (בדיקה) שורות 45–51: צעד שעון ΔAbc mod K לכל מקטע
+  - [x] (בדיקה) חישוב חוזר: זהה בייט לבייט לפלט השמור
+- [x] #34 `analysis_scripts/abc_clock/abc_periodicity_output.txt`
+  - [x] (בדיקה) שורות 2–11: Fisher g ל־Abc: S1 p=0.425, S3 0.445, S4 0.012, S5 0.514, S6 0.264, S7 0.348, S8 0.570, S9 0.057, S10 0.773, S11 0.325
+  - [x] (בדיקה) שורות 14–15: z מאוחד g=0.3505, f החזק 0.00022 (מחזור 4558); f=1/7 במקום 222/2278, משקל 0.00042 מול 0.00044 ממוצע
+  - [x] (בדיקה) שורות 18–27: צעד שעון: S1 p=0.092 … S9 0.901, S10 0.720, S11 0.174
+- [x] #35 `analysis_scripts/blind_audit/README.md`
+  - [x] (שיטה) מבנה החבילה; הוראות sha256sum -c ו־run_all.sh
+- [x] #36 `analysis_scripts/blind_audit/agent_workspace/MANIFEST.sha256`
+  - [x] (בדיקה) חישוב חוזר: sha256sum -c – 41/41 OK (תואם ל־AUDIT_REPORT שורה 29)
+- [x] #37 `analysis_scripts/blind_audit/agent_workspace/run_all.sh`
+  - [x] (שיטה) 19 פקודות; קלטים: jspreadsheet.xlsx, segments.csv
+- [x] #38 `analysis_scripts/blind_audit/agent_workspace/data/jspreadsheet.xlsx`
+  - [x] (בדיקה) cmp: זהה בייט לבייט ל־R1/data/jspreadsheet.xlsx (ראו #9)
+- [x] #39 `analysis_scripts/blind_audit/agent_workspace/data/segments.csv`
+  - [x] (נתונים) 11 מקטעים עם start/end, N_A, K, separation
+  - [x] (בדיקה) השוואה שלי: 11/11 מקטעים תואמים בתאריכים, N_A ו־K ל־stage2_colex_formal.csv
+- [x] #40 `analysis_scripts/blind_audit/agent_workspace/gen/T01_cardinality.py`
+  - [x] (שיטה) T01: עוצמות. |Δ| במנייה מלאה ובלולאות מקוננות, C(37,6), |K|=7, |D|=7·C(37,6). N_A ו־K נקראים מ־segments.csv (S11).
+- [x] #41 `analysis_scripts/blind_audit/agent_workspace/gen/T02_volume.py`
+  - [x] (שיטה) T02: נפח 31^6/6! כשבר מדויק ובדיוק עשרוני של 50 ספרות.
+- [x] #42 `analysis_scripts/blind_audit/agent_workspace/gen/T03_rowcounts.py`
+  - [x] (שיטה) T03: ספירת שורות לפי מקטע, שורות ללא מקטע, וחלון W328 (מזהים 3649..3976): מספר שורות, תאריכים ומקטעים.
+- [x] #43 `analysis_scripts/blind_audit/agent_workspace/gen/T04_segment_bounds.py`
+  - [x] (שיטה) T04: חסמים בכל מקטע: מקסימום ומינימום של Q..y ושל Abc מול N_A ו־K הנתונים, ומספר השורות שחורגות.
+- [x] #44 `analysis_scripts/blind_audit/agent_workspace/gen/T05_filters_s11.py`
+  - [x] (שיטה) T05: מסננים על S11: Phi_Axiomatic; E1 (כפילויות, שתי גרסאות); E2; E3 בשלוש גרסאות (כלל שוויון לפני/אחרי, R≥Abc) ואי־ההתאמות ביניהן; E4; E5; E6 כ־(T−Q>4)∧(y−W>4); E7; צירופים; רשימת כל השורות שנכשלות.
+- [x] #45 `analysis_scripts/blind_audit/agent_workspace/gen/T06_filters_D.py`
+  - [x] (שיטה) T06: מסננים על כל D במנייה מלאה: E2, E3 בשלוש גרסאות, E4–E7 על Δ ועל D, |Δ_eff|, |D_eff| לכל גרסה של E3, יחסי n_S11, אי־התאמות E3, וזהויות G ו־S על Δ.
+- [x] #46 `analysis_scripts/blind_audit/agent_workspace/gen/T07_gap_matrix.py`
+  - [x] (שיטה) T07: A_gap, דרגה, 1ᵀA_gap; G ו־S לכל שורה ב־S11 (מודפסות כולן); ספירת ΣG=36, ΣS=31, [0,1,1,1,1,1,0]·G=y−Q; ערכים שליליים.
+- [x] #47 `analysis_scripts/blind_audit/agent_workspace/gen/T08_esupp.py`
+  - [x] (שיטה) T08: E_supp 6×37 בנוסחה C(v−1,k)·C(37−v,5−k) ובמנייה; תאים שונים; סכומי שורות ועמודות; C(36,5); Ehrhart L(31)=C(37,6) מול ספירה ב־DP.
+- [x] #48 `analysis_scripts/blind_audit/agent_workspace/gen/T09_bounds.py`
+  - [x] (שיטה) T09: חסמים: מינימום ומקסימום לכל קואורדינטה ולסכום על Δ; אותם ערכים ב־S11 כולל Abc; ממוצע וסטיית תקן של סכום השורה (ddof 0 ו־1); ספירת Q>23 מול C(13,6) ו־C(14,6); ספירת y<11 מול C(10,6); ספירת מצבים ×7.
+- [x] #49 `analysis_scripts/blind_audit/agent_workspace/gen/T10_transfer.py`
+  - [x] (שיטה) T10: מבחני העברה על S11: חצאים (שתי גרסאות), זוגיות (ספירה מ־0 ומ־1), שלישים. לכל חלק: קבוצות ΣG ו־ΣS, ממוצע z וסטיית תקן (ddof 0 ו־1), ממוצע סכום שורה וממוצע rank.
+- [x] #50 `analysis_scripts/blind_audit/agent_workspace/gen/T11_marginals.py`
+  - [x] (שיטה) T11: שוליים ב־S11: ממוצע וסטיית תקן לכל עמודה, מול ממוצע תאורטי k·38/7, ערכים שלא נצפו בטווח; ממוצע וטווח של g1..g7; זוגות (Q,W) ושלשות (Q,W,E): מספר שונים ותדירות מקסימלית.
+- [x] #51 `analysis_scripts/blind_audit/agent_workspace/gen/T12_bijection.py`
+  - [x] (שיטה) T12: ביג׳קציית rank/z על כל השורות בקובץ (עם K של כל מקטע): שורות לא עולות, שגיאות מקסימליות של z, rank, Abc ו־x (מול השורה כפי שהיא וממוינת), עד 20 דוגמאות; z שונים ב־S11; פענוח וקידוד חוזר של כל D של S11.
+- [x] #52 `analysis_scripts/blind_audit/agent_workspace/gen/T13_transitions.py`
+  - [x] (שיטה) T13: מעברים: dz, dx, d²z; ממוצע, סטיית תקן, מינימום ומקסימום; ‖dx‖₁ ו־‖dx‖∞; שמורת 1ᵀdG; Corr(z,dz), Corr(dz_t,dz_t+1), Corr(z−z̄,d²z); dz בצעד זוגי ואי־זוגי; חלק האנרגיה בתדר מעל 0.25 בשלוש הגדרות. נבדק ב־S11, ב־W328 בסדר כרונולוגי וב־W328 בסדר הפוך.
+- [x] #53 `analysis_scripts/blind_audit/agent_workspace/gen/T14_symmetry.py`
+  - [x] (שיטה) T14: סימטריה. J_rev, μ_x(x)=−J·x+38 על כל Δ (נשאר ב־Δ, אינבולוציה, G(μx)=J7·G(x), S(μx)=J7·S(x)), μ_K(a)=8−a, קומוטטיביות, החבורה הנוצרת מ־μ_x ו־μ_K וטבלת הכפל שלה, סדרי האיברים וטיפוס האיזומורפיזם, טענת הדרגה הדואלית rank(μx)=2,324,783−rank(x), תמונות μ_x של S11, 39−x ב־S11, ו־38−x ו־39−x על [2,17,19,21,26,31].
+- [x] #54 `analysis_scripts/blind_audit/agent_workspace/gen/T15_entropy.py`
+  - [x] (שיטה) T15: אנטרופיה וקידוד ב־Decimal בדיוק של 60 ספרות: log2 C(37,6), log2 7, log2|D|, 6·log2 37, סכומים, הפרשים ויחסים, ו־log2(6!).
+- [x] #55 `analysis_scripts/blind_audit/agent_workspace/gen/T16_matrices.py`
+  - [x] (שיטה) T16: מטריצות על S11: דרגת X_coord (numpy ובשברים מדויקים), דטרמיננטה של 7 השורות הראשונות (Bareiss), M_inc 1749×37 (דרגה, סכומי שורות, כל 37 הערכים הסינגולריים), M_abc, דרגת M_full, והזהות M_inc·1 − 6·M_abc·1 = 0.
+- [x] #56 `analysis_scripts/blind_audit/agent_workspace/gen/T17_lattice.py`
+  - [x] (שיטה) T17: סריג Δ בסדר רכיבי. סגירות meet ו־join על כל זוגות S11 ועל 10^6 זוגות אקראיים (np.random seed 12345, הדגימה היחידה בחבילה); r(x)=Σ(x_k−k) ומינימום ומקסימום; 0̂ ו־1̂ ודירוגם; פונקציית מוביוס ברקורסיה מדויקת על קטעים מ־7 בסיסים עם הפרשים 0..2, מול הנוסחה הנטענת; גודל קטע מול Π(y_k−x_k+1) בתנאי x_{k+1}>y_k.
+- [x] #57 `analysis_scripts/blind_audit/agent_workspace/gen/T18_rigidity.py`
+  - [x] (שיטה) T18: D2 (הפרש שני 4×6) על S11; rank ו־z חח״ע על כל Δ ועל D; שחזור קואורדינטה מ־5 קואורדינטות וסכום; מסלולי T(z)=(z+1) mod |D|; ערכי z חוזרים ב־S11.
+- [x] #58 `analysis_scripts/blind_audit/agent_workspace/gen/T19_perturbation.py`
+  - [x] (שיטה) T19: הפרעות ±1 בכל קואורדינטה בכל שורות S11: כמה נשארות ב־Δ, ΣG=36, ושינוי של בדיוק שני מרווחים סמוכים (+1/−1); המקרה [2,17,19,21,26,31] כש־E=17.
+- [x] #59 `analysis_scripts/blind_audit/agent_workspace/gen/common.py`
+  - [x] (שיטה) שורות 11–46: המרת תאים, עם רישום בעיות (רווחים, float, תאריך מספרי)
+  - [x] (שיטה) שורות 59–113: load_data: שיוך למקטע לפי תאריך; בדיקות id כפול, תאריך כפול, תאריך שאינו עולה ממש לפי id, קפיצות ב־id
+  - [x] (הגדרה) שורות 121–122: W328 = id 3649..3976
+  - [x] (הגדרה) שורות 124–139: rank_x = Σ C(x_k−1,k); z = K·rank + (Abc−1); unrank חמדני
+  - [x] (הגדרה) שורות 161–172: A_GAP 7×6, B_GAP=[−1,0,0,0,0,0,37], B_SLACK=[−1,−1,−1,−1,−1,−1,37]; G=A·x+b_gap, S=A·x+b_slack
+- [x] #60 `analysis_scripts/blind_audit/agent_workspace/outputs/T01.txt`
+  - [x] (בדיקה) |Δ| מנייה מלאה = מנייה מקוננת = C(37,6) = 2,324,784; |D| = 16,273,488
+- [x] #61 `analysis_scripts/blind_audit/agent_workspace/outputs/T02.txt`
+  - [x] (מדידה) Vol(31^6/6!) = 887503681/720 = 1232644.001388888889
+- [x] #62 `analysis_scripts/blind_audit/agent_workspace/outputs/T03.txt`
+  - [x] (נתונים) שורות 4–6: סוגי תאים: 14 מספריות, 5 מעורבות, 4,539 מחרוזות
+  - [x] (בדיקה) שורה 9: לפי סדר id, התאריך אינו עולה ממש: id 3982 (2026-11-07) → id 6801 (1968-09-03)
+  - [x] (בדיקה) שורה 10: 33 קפיצות ב־id
+  - [x] (מדידה) שורות 15–26: S1..S11: 170, 3, 521, 230, 230, 147, 354, 384, 549, 221, 1749 = 4,558
+  - [x] (מדידה) שורות 27–30: W328: 328 שורות, 2024-01-02..2026-10-17, id 3649..3976, S11
+- [x] #63 `analysis_scripts/blind_audit/agent_workspace/outputs/T04.txt`
+  - [x] (בדיקה) שורות 13–23: לכל מקטע max(Q..y)=N_A ו־max(Abc)=K, ו־0 חריגות
+- [x] #64 `analysis_scripts/blind_audit/agent_workspace/outputs/T05.txt`
+  - [x] (בדיקה) שורות 13–24: Phi 1749/0; E1 0 כפילויות; E2 1747/2; E3 pos-before 1749/0, pos-after 1747/2, R≥Abc 1749/0; E4 1748/1; E5 1749/0; E6 1748/1; E7 1746/3
+  - [x] (בדיקה) שורות 25–30: צירוף כל המסננים: 1,743 בכל 6 הגרסאות
+  - [x] (נתונים) שורות 33–38: 6 שורות נכשלות: 2011-08-30 (שלישי) E2; 2013-09-15 (ראשון) E7; 2015-04-04 (שבת) E6; 2015-07-28 (שלישי) E4,E7; 2021-04-12 (שני) E2; 2022-11-01 (שלישי) E7 – ימי השבוע חושבו על ידי מהתאריכים
+- [x] #65 `analysis_scripts/blind_audit/agent_workspace/outputs/T06.txt`
+  - [x] (בדיקה) שורות 3–14: E2..E7 על D ועל Δ, עם אחוזים
+  - [x] (בדיקה) שורות 15–23: |Δ_eff| 2,318,040; |D_eff| 16,202,683; n_S11/|D| = 0.0107475423%; n_S11/|D_eff| = 0.0107945085%
+  - [x] (בדיקה) שורות 24–26: אי־התאמות E3: tie-before 0, tie-after 15,862; ΣG=36 ו־ΣS=31 ללא כשלים על Δ
+- [x] #66 `analysis_scripts/blind_audit/agent_workspace/outputs/T07.txt`
+  - [x] (בדיקה) שורות 13–21: A_gap 7×6, rank 6, 1ᵀA_gap = 0
+  - [x] (בדיקה) שורות 22–1771: 1,749 שורות של G ו־S לכל רשומה ב־S11; כולן נבדקו בפייתון מול הנתונים (0 אי־התאמות)
+  - [x] (בדיקה) שורות 1772–1775: ΣG=36 1749/1749; ΣS=31 1749/1749; [0,1,1,1,1,1,0]·G=y−Q 1749/1749; אין ערכים שליליים
+- [x] #67 `analysis_scripts/blind_audit/agent_workspace/outputs/T08.txt`
+  - [x] (בדיקה) E_supp בנוסחה ובמנייה: 0 תאים שונים; סכומי שורות 2,324,784; סכומי עמודות 376,992 = C(36,5); Ehrhart L(31) = DP = |Δ|
+- [x] #68 `analysis_scripts/blind_audit/agent_workspace/outputs/T09.txt`
+  - [x] (בדיקה) חסמי Δ: Q 1..32 … y 6..37; סכום 21..207
+  - [x] (מדידה) S11: Q 1..24, W 2..32, E 3..34, R 4..35, T 7..36, y 11..37, Abc 1..7; סכום 39..187, ממוצע 114.141223556318, σ 24.468344770655 / 24.475342724401
+  - [x] (בדיקה) Q>23 = 3,003 = C(14,6) (לא C(13,6)); y<11 = 210 = C(10,6); מצבים 21,021 ו־1,470
+- [x] #69 `analysis_scripts/blind_audit/agent_workspace/outputs/T10.txt`
+  - [x] (בדיקה) 11 חלקים (חצאים A ו־B, זוגיות מ־0 ומ־1, שלישים): ΣG=36 ו־ΣS=31 בכולם; ממוצעי z, סטיות תקן, ממוצע סכום שורה וממוצע rank לכל חלק
+- [x] #70 `analysis_scripts/blind_audit/agent_workspace/outputs/T11.txt`
+  - [x] (מדידה) ממוצעים מול k·38/7: Q 5.4803/5.4286; W 10.9234/10.8571; E 16.3076/16.2857; R 21.6552/21.7143; T 27.1509/27.1429; y 32.6238/32.5714
+  - [x] (מדידה) ערכים שלא נצפו: W {29,30,31}, T {8}, y {12,14}
+  - [x] (מדידה) g1..g7 ממוצעים 4.4803, 5.4431, 5.3842, 5.3476, 5.4957, 5.4728, 4.3762
+  - [x] (מדידה) (Q,W): 262/666, מקסימום 55 ב־(1,3); (Q,W,E): 1,102/7,770, מקסימום 10 ב־(1,3,4)
+- [x] #71 `analysis_scripts/blind_audit/agent_workspace/outputs/T12.txt`
+  - [x] (בדיקה) 4,558 שורות; שורה אחת לא עולה; שגיאת z, rank ו־Abc מקסימלית 0; שגיאת x מקסימלית 10 (שורה 1983-04-19); S11: 1,749 z שונים; כל D של S11: 0 אי־התאמות בפענוח וקידוד
+- [x] #72 `analysis_scripts/blind_audit/agent_workspace/outputs/T13.txt`
+  - [x] (מדידה) S11 כרונולוגי: 1,748 צעדים; ממוצע dz 5,139.65; σ 6,499,365.24; טווח −16,189,066..15,706,594; ‖dx‖₁ 35.43, ‖dx‖∞ 11.18; 1ᵀdG=0 בכל הצעדים; Corr(z,dz) −0.694170; Corr(dz,dz+1) −0.484153; Corr(z−z̄,d²z) −0.806080; זוגי/אי־זוגי 90,922.84/−80,643.54; HF 0.794173
+  - [x] (מדידה) W328 כרונולוגי: Corr(z,dz) −0.697612; Corr(dz,dz+1) −0.472778; Corr(z−z̄,d²z) −0.813289; HF 0.764080
+  - [x] (מדידה) W328 בסדר הפוך: Corr(z,dz) −0.697822; שאר המדדים בהיפוך סימן או זהים
+- [x] #73 `analysis_scripts/blind_audit/agent_workspace/outputs/T14.txt`
+  - [x] (בדיקה) μ_x על Δ: 0 כשלים (נשאר ב־Δ, אינבולוציה, G ו־S מתהפכים ב־J7); μ_K אינבולוציה; קומוטטיביות; חבורה מסדר 4 עם טבלת כפל; סדרי איברים 1,2,2,2 ⇒ Z2×Z2
+  - [x] (בדיקה) טענת הדרגה הדואלית rank(μx)=2,324,783−rank(x): מתקיימת ב־4 מתוך 2,324,784
+  - [x] (בדיקה) S11: 1,749/1,749 תמונות μ_x חוקיות; 39−x בתוך [1,37] ב־1,441; 38−x ו־39−x על [2,17,19,21,26,31]
+- [x] #74 `analysis_scripts/blind_audit/agent_workspace/outputs/T15.txt`
+  - [x] (מדידה) Decimal 60 ספרות: log2 C(37,6)=21.14866524829534673521; log2 7=2.80735492205760410744; log2|D|=23.95602017035295084265; 6·log2 37=31.25672019377369869115; סכום 34.06407511583130279859; הפרש 10.10805494547835195594; יחס 1.42194216207864493188; log2(6!)=9.49185309632967471078
+- [x] #75 `analysis_scripts/blind_audit/agent_workspace/outputs/T16.txt`
+  - [x] (מדידה) X_coord 1749×7 rank 7; det של 7 השורות הראשונות = 41,688 (Bareiss); M_inc rank 37; כל 37 הערכים הסינגולריים 41.3189..13.6006; M_abc rank 7; M_full rank 43; M_inc·1 − 6·M_abc·1 = 0
+  - [x] (מדידה) ספירות Abc ב־S11 (סכומי עמודות M_abc): 1:242, 2:248, 3:257, 4:236, 5:262, 6:265, 7:239
+- [x] #76 `analysis_scripts/blind_audit/agent_workspace/outputs/T17.txt`
+  - [x] (בדיקה) סגירות meet/join: 1,530,375 זוגות S11 ו־10^6 זוגות אקראיים – 0 כשלים
+  - [x] (מדידה) r(x) בטווח 0..186; 0̂=[1..6] (rank 0), 1̂=[32..37] (rank 2,324,783), כל אחד יחיד
+  - [x] (בדיקה) מוביוס: 1,866 קטעים, 50 אי־התאמות לנוסחה הנטענת (דוגמאות בשורות 9–18)
+  - [x] (בדיקה) גודל קטע: בקבוצה x_{k+1}>y_k: 1,170 מתאימים, 0 לא; כשהתנאי לא מתקיים: 0 מתאימים, 696 לא
+- [x] #77 `analysis_scripts/blind_audit/agent_workspace/outputs/T18.txt`
+  - [x] (מדידה) D2·x על S11 (6,996 ערכים): ממוצע 0.0074, טווח −28..29
+  - [x] (בדיקה) rank חח״ע על Δ, z חח״ע ועל על D; שחזור כל קואורדינטה מ־5 האחרות והסכום (0 שגיאות); T(z)=(z+1) mod |D|: מחזור יחיד באורך 16,273,488; 0 z חוזרים ב־S11
+- [x] #78 `analysis_scripts/blind_audit/agent_workspace/outputs/T19.txt`
+  - [x] (בדיקה) הפרעות ±1 ב־6 קואורדינטות: 20,988 וקטורים; 17,605 נשארים ב־Δ ו־3,383 יוצאים; בכל 17,605: ΣG=36 ובדיוק שני מרווחים סמוכים משתנים ב־+1/−1
+  - [x] (בדיקה) המקרה [2,17,19,21,26,31] כש־E=17: לא ב־Δ, S כולל −1
+- [x] #79 `analysis_scripts/blind_audit/agent_workspace/tests/T01_cardinality.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T01_cardinality.py + main(): ok
+- [x] #80 `analysis_scripts/blind_audit/agent_workspace/tests/T02_volume.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T02_volume.py + main(): ok
+- [x] #81 `analysis_scripts/blind_audit/agent_workspace/tests/T03_rowcounts.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T03_rowcounts.py + main(): ok
+- [x] #82 `analysis_scripts/blind_audit/agent_workspace/tests/T04_segment_bounds.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T04_segment_bounds.py + main(): ok
+- [x] #83 `analysis_scripts/blind_audit/agent_workspace/tests/T05_filters_s11.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T05_filters_s11.py + main(): ok
+- [x] #84 `analysis_scripts/blind_audit/agent_workspace/tests/T06_filters_D.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T06_filters_D.py + main(): ok
+- [x] #85 `analysis_scripts/blind_audit/agent_workspace/tests/T07_gap_matrix.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T07_gap_matrix.py + main(): ok
+- [x] #86 `analysis_scripts/blind_audit/agent_workspace/tests/T08_esupp.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T08_esupp.py + main(): ok
+- [x] #87 `analysis_scripts/blind_audit/agent_workspace/tests/T09_bounds.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T09_bounds.py + main(): ok
+- [x] #88 `analysis_scripts/blind_audit/agent_workspace/tests/T10_transfer.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T10_transfer.py + main(): ok
+- [x] #89 `analysis_scripts/blind_audit/agent_workspace/tests/T11_marginals.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T11_marginals.py + main(): ok
+- [x] #90 `analysis_scripts/blind_audit/agent_workspace/tests/T12_bijection.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T12_bijection.py + main(): ok
+- [x] #91 `analysis_scripts/blind_audit/agent_workspace/tests/T13_transitions.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T13_transitions.py + main(): ok
+- [x] #92 `analysis_scripts/blind_audit/agent_workspace/tests/T14_symmetry.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T14_symmetry.py + main(): ok
+- [x] #93 `analysis_scripts/blind_audit/agent_workspace/tests/T15_entropy.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T15_entropy.py + main(): ok
+- [x] #94 `analysis_scripts/blind_audit/agent_workspace/tests/T16_matrices.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T16_matrices.py + main(): ok
+- [x] #95 `analysis_scripts/blind_audit/agent_workspace/tests/T17_lattice.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T17_lattice.py + main(): ok
+- [x] #96 `analysis_scripts/blind_audit/agent_workspace/tests/T18_rigidity.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T18_rigidity.py + main(): ok
+- [x] #97 `analysis_scripts/blind_audit/agent_workspace/tests/T19_perturbation.py`
+  - [x] (בדיקה) הרכב הקובץ = shebang + common.py + gen/T19_perturbation.py + main(): ok
 - [ ] #98 `analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt`
 - [ ] #99 `analysis_scripts/blind_audit/test_specification/AGENT_PROMPT.txt`
 - [ ] #100 `analysis_scripts/blind_audit/test_specification/TEST_SPEC.md`
