@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 173/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 513.
+קבצים: 176/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 522.
 
 
 ## (שורש)
@@ -697,9 +697,18 @@
   - [x] (בדיקה) זהה בייט לבייט לחישוב החוזר
 - [x] #173 `analysis_scripts/stage2_formal/stage2_formal_traces.txt`
   - [x] (בדיקה) 12 פירוטים (השורה הראשונה בכל מקטע S1–S11 והשורה האחרונה בקובץ), כולם 'זהה לקלט הממוין: True'; זהה בייט לבייט לחישוב החוזר
-- [ ] #174 `analysis_scripts/structural_breaks/structural_breaks.py`
-- [ ] #175 `analysis_scripts/structural_breaks/structural_breaks_output.txt`
-- [ ] #176 `analysis_scripts/structural_breaks/structural_breaks_results.json`
+- [x] #174 `analysis_scripts/structural_breaks/structural_breaks.py`
+  - [x] (שיטה) Optimal Partitioning מדויק (Jackson et al. 2005) עם עונש BIC (Schwarz 1978; Yao 1988); LR לכל שבר מול χ² (Chow 1960; Hinkley 1970), p קירובי אופטימי (Andrews 1993); רצפת שונות 1/12 (Sheppard)
+  - [x] (שיטה) סדרות: (1) פרמטרי בסיס N_A, K והפרדה; (2) כל עמודה ו־Abc (ממוצע ושונות); (3א) מרווח ימים; (3ב) יום בשבוע (קטגוריאלי, 7 קטגוריות)
+  - [x] (בדיקה) חישוב חוזר (3 שניות): structural_breaks_output.txt ו־structural_breaks_results.json זהים לחלוטין
+- [x] #175 `analysis_scripts/structural_breaks/structural_breaks_output.txt`
+  - [x] (בדיקה) (1) פרמטרי בסיס: 10 שברים, LR 69.4–3,739.0, ו־11 מקטעים
+  - [x] (בדיקה) (2) עמודות: Q 3, W 3, E 3, R 3, T 5, y 6 ו־Abc 3 שברים, עם ממוצעים לפני ואחרי
+  - [x] (בדיקה) (3א) מרווח ימים: 24 שברים; (3ב) יום בשבוע: 4 שברים ו־5 מקטעים עם התפלגות
+  - [x] (בדיקה) זהה בייט לבייט לחישוב החוזר
+- [x] #176 `analysis_scripts/structural_breaks/structural_breaks_results.json`
+  - [x] (בדיקה) פוענח במלואו: 11 מפתחות (פרמטרי בסיס 10 שברים, base_segments 11, עמודות, gaps 24, יום בשבוע 4); זהה לחלוטין לפלט ההרצה החוזרת
+  - [x] (נתונים) base_segments משמש כקלט למקטעים S1–S11 ב־stage2_colex_formal.py
 - [ ] #177 `analysis_scripts/uploads/61d7427c-order_statistics_7.xlsx`
 - [ ] #178 `analysis_scripts/uploads/966b16f7-table_____________.csv`
 - [ ] #179 `analysis_scripts/uploads/combinations_QWERTYABC.csv`

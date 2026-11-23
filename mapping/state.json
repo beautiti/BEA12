@@ -2162,6 +2162,44 @@
    "t": "2026-11-23 21:39:48Z",
    "type": "note",
    "text": "סיום analysis_scripts/stage2_formal (4/4). מעבר ל־analysis_scripts/structural_breaks."
+  },
+  {
+   "t": "2026-11-23 21:40:13Z",
+   "type": "open",
+   "n": 174,
+   "path": "analysis_scripts/structural_breaks/structural_breaks.py",
+   "sha256": "862650c1750605a33163a36ee47357bbeaffcb2ffda2eeee14b65cd4ee53ee40",
+   "lines": 169,
+   "bytes": 10439,
+   "mode": "קריאה מלאה, 169 שורות; הורץ מחדש, ושני הפלטים זהים",
+   "summary": "זיהוי שברים מבניים עם מבחנים פורמליים: פרמטרי הבסיס, כל עמודה, מרווח הימים והתפלגות יום בשבוע. ההרצה החוזרת זהה."
+  },
+  {
+   "t": "2026-11-23 21:40:33Z",
+   "type": "open",
+   "n": 175,
+   "path": "analysis_scripts/structural_breaks/structural_breaks_output.txt",
+   "sha256": "bf2339075ef5af9c4cb7b8e4c5f57bccef2f661074c1cd59819d50f9dc8ec21c",
+   "lines": 102,
+   "bytes": 9378,
+   "mode": "קריאה מלאה, 102 שורות; זהה בייט לבייט לחישוב החוזר",
+   "summary": "פלט השברים המבניים: 10 שברים בפרמטרי הבסיס (11 מקטעים), שברים בכל עמודה, 24 שברים במרווח הימים ו־4 שברים ביום בשבוע. המעבר 2000-07-04 → 2000-07-08 (השבת הראשונה) הוא שבר בפרמטרי הבסיס, ביום בשבוע (LR 604.5) ובמרווח הימים (LR 1,140.2, מ־7 ל־3.5 ימים)."
+  },
+  {
+   "t": "2026-11-23 21:40:44Z",
+   "type": "open",
+   "n": 176,
+   "path": "analysis_scripts/structural_breaks/structural_breaks_results.json",
+   "sha256": "f33749fffbf1d983d34879ff75a01ef67557e8b6d00ded0e83177f57b84a677b",
+   "lines": 560,
+   "bytes": 11370,
+   "mode": "קריאה מלאה כ־JSON (559 שורות); השוואה מלאה לפלט שהופק מחדש",
+   "summary": "תוצאות השברים המבניים בפורמט מכונה, כולל base_segments (11 המקטעים שמשמשים כקלט לשלב 2 הפורמלי). זהה לפלט ההרצה החוזרת."
+  },
+  {
+   "t": "2026-11-23 21:40:44Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/structural_breaks (3/3). מעבר ל־analysis_scripts/uploads (6 קבצים)."
   }
  ],
  "items": {
@@ -4560,6 +4598,48 @@
     "text": "12 פירוטים (השורה הראשונה בכל מקטע S1–S11 והשורה האחרונה בקובץ), כולם 'זהה לקלט הממוין: True'; זהה בייט לבייט לחישוב החוזר",
     "kind": "test"
    }
+  ],
+  "analysis_scripts/structural_breaks/structural_breaks.py": [
+   {
+    "text": "Optimal Partitioning מדויק (Jackson et al. 2005) עם עונש BIC (Schwarz 1978; Yao 1988); LR לכל שבר מול χ² (Chow 1960; Hinkley 1970), p קירובי אופטימי (Andrews 1993); רצפת שונות 1/12 (Sheppard)",
+    "kind": "method"
+   },
+   {
+    "text": "סדרות: (1) פרמטרי בסיס N_A, K והפרדה; (2) כל עמודה ו־Abc (ממוצע ושונות); (3א) מרווח ימים; (3ב) יום בשבוע (קטגוריאלי, 7 קטגוריות)",
+    "kind": "method"
+   },
+   {
+    "text": "חישוב חוזר (3 שניות): structural_breaks_output.txt ו־structural_breaks_results.json זהים לחלוטין",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/structural_breaks/structural_breaks_output.txt": [
+   {
+    "text": "(1) פרמטרי בסיס: 10 שברים, LR 69.4–3,739.0, ו־11 מקטעים",
+    "kind": "test"
+   },
+   {
+    "text": "(2) עמודות: Q 3, W 3, E 3, R 3, T 5, y 6 ו־Abc 3 שברים, עם ממוצעים לפני ואחרי",
+    "kind": "test"
+   },
+   {
+    "text": "(3א) מרווח ימים: 24 שברים; (3ב) יום בשבוע: 4 שברים ו־5 מקטעים עם התפלגות",
+    "kind": "test"
+   },
+   {
+    "text": "זהה בייט לבייט לחישוב החוזר",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/structural_breaks/structural_breaks_results.json": [
+   {
+    "text": "פוענח במלואו: 11 מפתחות (פרמטרי בסיס 10 שברים, base_segments 11, עמודות, gaps 24, יום בשבוע 4); זהה לחלוטין לפלט ההרצה החוזרת",
+    "kind": "test"
+   },
+   {
+    "text": "base_segments משמש כקלט למקטעים S1–S11 ב־stage2_colex_formal.py",
+    "kind": "data"
+   }
   ]
  },
  "done": [
@@ -4735,7 +4815,10 @@
   "analysis_scripts/stage2_formal/stage2_colex_formal.csv",
   "analysis_scripts/stage2_formal/stage2_colex_formal.py",
   "analysis_scripts/stage2_formal/stage2_formal_output.txt",
-  "analysis_scripts/stage2_formal/stage2_formal_traces.txt"
+  "analysis_scripts/stage2_formal/stage2_formal_traces.txt",
+  "analysis_scripts/structural_breaks/structural_breaks.py",
+  "analysis_scripts/structural_breaks/structural_breaks_output.txt",
+  "analysis_scripts/structural_breaks/structural_breaks_results.json"
  ],
  "opened": [
   ".gitignore",
@@ -4910,7 +4993,10 @@
   "analysis_scripts/stage2_formal/stage2_colex_formal.csv",
   "analysis_scripts/stage2_formal/stage2_colex_formal.py",
   "analysis_scripts/stage2_formal/stage2_formal_output.txt",
-  "analysis_scripts/stage2_formal/stage2_formal_traces.txt"
+  "analysis_scripts/stage2_formal/stage2_formal_traces.txt",
+  "analysis_scripts/structural_breaks/structural_breaks.py",
+  "analysis_scripts/structural_breaks/structural_breaks_output.txt",
+  "analysis_scripts/structural_breaks/structural_breaks_results.json"
  ],
  "findings": [
   {
@@ -8234,6 +8320,83 @@
    "status": "reproduced",
    "related": "",
    "t": "2026-11-23 21:39:37Z"
+  },
+  {
+   "id": "F0303",
+   "src": "analysis_scripts/structural_breaks/structural_breaks_output.txt:95",
+   "quote": "שבר בהתפלגות יום בשבוע לפני שורה 1655: 2000-07-04 → 2000-07-08, LR = 604.5, p ≈ 2.44e-127 (הגדול מבין 4 השברים)",
+   "domain": "none",
+   "kind": "test",
+   "topic": "שלישי ושבת: שבר מבני בהופעת השבת",
+   "status": "reproduced",
+   "related": "F0057",
+   "t": "2026-11-23 21:40:33Z"
+  },
+  {
+   "id": "F0304",
+   "src": "analysis_scripts/structural_breaks/structural_breaks_output.txt:100",
+   "quote": "מקטעי יום בשבוע: 1968-09-03…1985-09-10 שלישי 100% (886 שורות); 1985-09-19…2000-07-04 שלישי 91%, חמישי 5%, רביעי 3% (769); 2000-07-08…2005-09-27 שלישי 49%, שבת 46%, שישי 3% (545); 2005-09-29…2017-06-13 שלישי 45%, שבת 45%, חמישי 5% (1,282); 2017-06-15…2026-11-07 שלישי 42%, שבת 42%, חמישי 13% (1,076)",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "שלישי ושבת: התפלגות ימי השבוע לפי תקופה",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:40:33Z"
+  },
+  {
+   "id": "F0305",
+   "src": "analysis_scripts/structural_breaks/structural_breaks_output.txt:81",
+   "quote": "שבר במרווח הימים סביב 2000-07-04 → 2000-07-08: LR = 1,140.2, p ≈ 2.58e-248, ממוצע מרווח 7.00 → 3.50 ימים",
+   "domain": "none",
+   "kind": "test",
+   "topic": "שלישי ושבת: מעבר מקצב שבועי לשלישי+שבת",
+   "status": "reproduced",
+   "related": "F0058",
+   "t": "2026-11-23 21:40:33Z"
+  },
+  {
+   "id": "F0306",
+   "src": "analysis_scripts/structural_breaks/structural_breaks_output.txt:87",
+   "quote": "שברים במרווחי הימים אחרי 2000: 2005-09-17 (3.50→3.24), 2010-09-21 (→3.50), 2011-09-27 (→3.16), 2012-12-22 (→3.50), 2017-03-18 (→3.08), 2020-03-17→2020-04-25 (→4.34, פער של 39 ימים), 2020-10-20 (→3.13), 2023-08-19 (→3.97), 2023-12-16 (→3.11), 2025-06-10 (→3.14)",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "שלישי↔שבת: שינויי קצב במרווחים",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:40:33Z"
+  },
+  {
+   "id": "F0307",
+   "src": "analysis_scripts/structural_breaks/structural_breaks_output.txt:10",
+   "quote": "שבר בפרמטרי הבסיס לפני שורה 1655: 2000-07-04 → 2000-07-08, LR = 490.1, p ≈ 3.80e-107 (N_A 49 → 45, K 49 → 45)",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "שלישי ושבת: אותו תאריך הוא גם שבר בפרמטרי הבסיס",
+   "status": "reproduced",
+   "related": "אותו מעבר שורה (1655) כמו השבר ביום בשבוע (שורה 95) ובמרווח (שורה 81)",
+   "t": "2026-11-23 21:40:33Z"
+  },
+  {
+   "id": "F0308",
+   "src": "analysis_scripts/structural_breaks/structural_breaks_output.txt:57",
+   "quote": "שבר בממוצע עמודה y לפני שורה 1655: 2000-07-04 → 2000-07-08, LR = 58.5, ממוצע 42.46 → 39.31; T: 2000-08-08 → 2000-08-12, 35.61 → 32.29",
+   "domain": "none",
+   "kind": "test",
+   "topic": "שלישי ושבת: שינוי ערכים עם הופעת השבת",
+   "status": "reproduced",
+   "related": "משקף את ירידת N_A מ־49 ל־45",
+   "t": "2026-11-23 21:40:33Z"
+  },
+  {
+   "id": "F0309",
+   "src": "analysis_scripts/structural_breaks/structural_breaks_output.txt:11",
+   "quote": "השבר החזק ביותר בפרמטרי הבסיס: 2004-03-09 → 2004-03-12, LR = 3,739.0 (N_A 45 → 34, K 45 → 10, ביטול כלל ההפרדה); Abc: 2004-03-05 → 2004-03-09, LR = 1,853.3, ממוצע 24.52 → 5.67",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: משטרים",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:40:33Z"
   }
  ],
  "archive_done": [
