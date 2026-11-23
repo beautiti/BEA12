@@ -240,6 +240,13 @@ def cmd_adone(a):
     render(st)
 
 
+def cmd_fid(a):
+    """Print finding ids whose src matches (substring) – use before writing a cross-reference."""
+    for f in get_state()['findings']:
+        if a.q in f['src'] or a.q in f['quote']:
+            print(f['id'], f['src'], '|', f['quote'][:70])
+
+
 def cmd_note(a):
     st = get_state()
     st['log'].append({'t': now(), 'type': 'note', 'text': a.text})
@@ -317,13 +324,14 @@ def main():
     s = sp.add_parser('finding'); s.add_argument('--src', required=True); s.add_argument('--quote', required=True)
     s.add_argument('--domain', required=True); s.add_argument('--kind', required=True); s.add_argument('--topic', required=True)
     s.add_argument('--status', default='documented'); s.add_argument('--related')
+    s = sp.add_parser('fid'); s.add_argument('q')
     s = sp.add_parser('adone'); s.add_argument('archive'); s.add_argument('member'); s.add_argument('--summary', required=True)
     s = sp.add_parser('batch'); s.add_argument('file')
     s = sp.add_parser('note'); s.add_argument('--text', required=True)
     sp.add_parser('render')
     a = ap.parse_args()
     {'inventory': cmd_inventory, 'next': cmd_next, 'show': cmd_show, 'open': cmd_open, 'item': cmd_item,
-     'done': cmd_done, 'batch': cmd_batch, 'adone': cmd_adone, 'finding': cmd_finding, 'note': cmd_note, 'render': lambda a: render(get_state())}[a.c](a)
+     'done': cmd_done, 'batch': cmd_batch, 'adone': cmd_adone, 'fid': cmd_fid, 'finding': cmd_finding, 'note': cmd_note, 'render': lambda a: render(get_state())}[a.c](a)
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 105/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 365.
+קבצים: 118/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 384.
 
 
 ## (שורש)
@@ -481,19 +481,38 @@
   - [x] (בדיקה) שורות 1–9: גיבובי sha256 של 4 קבצי נתונים ו־4 סקריפטים
   - [x] (בדיקה) שורות 11–95: 84 בדיקות (1-STRUCTURE, 2-CONSTRAINTS, 3-RULES); כל 85 השורות הלא ריקות זהות מילה במילה לציטוטים ב־PASS.md:136–220, שנקראו ב־#14
   - [x] (בדיקה) TOTAL 84/84; חישוב חוזר זהה בייט לבייט, כולל הגיבובים
-- [ ] #106 `analysis_scripts/full_4558/Full_Chronological_Lag_Autocorrelations_Lags_1_20.md`
-- [ ] #107 `analysis_scripts/full_4558/complete_fft_spectrum_4558.csv`
-- [ ] #108 `analysis_scripts/full_4558/cross_correlation_pearson_full.csv`
-- [ ] #109 `analysis_scripts/full_4558/cross_correlation_spearman_full.csv`
-- [ ] #110 `analysis_scripts/full_4558/descriptive_statistics.csv`
-- [ ] #111 `analysis_scripts/full_4558/final_descriptive_statistics.csv`
-- [ ] #112 `analysis_scripts/full_4558/final_lag_autocorrelations_1_20.csv`
-- [ ] #113 `analysis_scripts/full_4558/final_overall_transition_rules.csv`
-- [ ] #114 `analysis_scripts/full_4558/final_pearson_correlation_matrix.csv`
-- [ ] #115 `analysis_scripts/full_4558/final_spearman_correlation_matrix.csv`
-- [ ] #116 `analysis_scripts/full_4558/final_transition_rules_by_column.csv`
-- [ ] #117 `analysis_scripts/full_4558/lag_autocorrelations_1_20.csv`
-- [ ] #118 `analysis_scripts/full_4558/overall_transition_rules_summary.csv`
+- [x] #106 `analysis_scripts/full_4558/Full_Chronological_Lag_Autocorrelations_Lags_1_20.md`
+  - [x] (מדידה) שורות 11–32: טבלת אוטוקורלציה של 8 סדרות בפיגורים 1–20
+  - [x] (פרשנות) שורות 38–43: 'Bottom-to-Top Memory Gradient' ו־'Aggregate State Inertia (z)', דעיכה של z מ־0.529 ל־0.320
+  - [x] (בדיקה) חישוב חוזר שלי (mapping/tools/recompute_pooled_acf.py, Pearson corr(x_t, x_{t+k}) על 4,558 השורות בסדר כרונולוגי): פיגור 1 קרוב לטבלה (Abc 0.5069, z 0.5222); בפיגור 20 Abc 0.5129 ו־z 0.5135. הטבלה כאן נותנת 0.3510 ו־0.3200
+- [x] #107 `analysis_scripts/full_4558/complete_fft_spectrum_4558.csv`
+  - [x] (נתונים) 2,280 שורות, k=0..2279, עמודות k, Frequency, Period_Rows, Real, Imag, Magnitude, Phase_rad, Power; k=0 כמעט 0 (הסדרה מנורמלת לממוצע)
+  - [x] (מדידה) בפייתון: 4 הרכיבים החזקים ביותר הם k=1..4 (מחזורים 4558, 2279, 1519, 1139.5 שורות); התדר 1/7 (k=651) בדירוג 127 מתוך 2,279
+  - [x] (בדיקה) FFT חוזר שלי על z=7·rank+(Abc−1) כרונולוגי אחרי הורדת ממוצע: הפרש מקסימלי יחסי 6.5% במגניטודה, כלומר הסדרה כאן קרובה אך אינה זהה לזו שחישבתי. הסדרה המדויקת לא מצוינת בקובץ (REGISTRY_LOG:366)
+- [x] #108 `analysis_scripts/full_4558/cross_correlation_pearson_full.csv`
+  - [x] (בדיקה) חישוב חוזר (pandas, 4,558 שורות): מטריצת Pearson 7×7 זהה עד 3e-15
+- [x] #109 `analysis_scripts/full_4558/cross_correlation_spearman_full.csv`
+  - [x] (בדיקה) חישוב חוזר: Spearman 7×7 זהה עד 8e-17
+- [x] #110 `analysis_scripts/full_4558/descriptive_statistics.csv`
+  - [x] (בדיקה) חישוב חוזר: describe() זהה עד 2e-15
+- [x] #111 `analysis_scripts/full_4558/final_descriptive_statistics.csv`
+  - [x] (בדיקה) sha256 זהה ל־descriptive_statistics.csv (69be3cdb2c5a…)
+- [x] #112 `analysis_scripts/full_4558/final_lag_autocorrelations_1_20.csv`
+  - [x] (מדידה) 20 פיגורים × 8 סדרות (Q..y, Abc, z_index); Abc 0.503..0.538, z_index 0.485..0.543
+  - [x] (בדיקה) ניסיון שחזור (pandas autocorr, 4 סדרי שורות, z בבסיס 7 ו־49): ההפרש המקסימלי 0.03–0.05, כלומר לא שוחזר במדויק עם ההגדרות הזמינות. התבנית זהה: אין דעיכה בפיגורים 1–20, ו־Abc נשאר סביב 0.50–0.54
+- [x] #113 `analysis_scripts/full_4558/final_overall_transition_rules.csv`
+  - [x] (מדידה) שני חוקים: z_{t+1} = 0.5291·z_t + 6,792,207.38 (r 0.5291, R² 0.2800); dz_t = −0.4728·dz_{t−1} − 1,180.64 (r −0.4728, R² 0.2235)
+- [x] #114 `analysis_scripts/full_4558/final_pearson_correlation_matrix.csv`
+  - [x] (בדיקה) sha256 זהה ל־cross_correlation_pearson_full.csv (d4498abf911e…), שוחזר ב־#108
+- [x] #115 `analysis_scripts/full_4558/final_spearman_correlation_matrix.csv`
+  - [x] (בדיקה) sha256 זהה ל־cross_correlation_spearman_full.csv (7fc014aca3db…), שוחזר ב־#109
+- [x] #116 `analysis_scripts/full_4558/final_transition_rules_by_column.csv`
+  - [x] (מדידה) X_{t+1} = a·X_t + b לכל עמודה: שיפוע Q −0.0053, W 0.0276, E 0.0584, R 0.1223, T 0.2040, y 0.3649, Abc 0.5027; MAE 3.58..7.78
+- [x] #117 `analysis_scripts/full_4558/lag_autocorrelations_1_20.csv`
+  - [x] (בדיקה) sha256 זהה ל־final_lag_autocorrelations_1_20.csv (a1cd4de4e8da…), ראו #112
+- [x] #118 `analysis_scripts/full_4558/overall_transition_rules_summary.csv`
+  - [x] (טענה) 4 חוקים בסטטוס 'Active & Verified': Slack Invariant Σg=31; Modular Synchronization ΔRank mod 7 == ΔAbc mod 7; Mean Reversion Rank(t+1)≈0.522·Rank(t); Primary Resonance f=1/7
+  - [x] (בדיקה) חישוב חוזר (mapping/recompute/modular_sync.output.txt, 4,557 זוגות עוקבים): dz mod 7 == dAbc mod 7 ב־4,557/4,557 (זהות של z=7·rank+Abc−1); ΔRank mod 7 == ΔAbc mod 7 כלשונו ב־664/4,557; Pearson של rank בפיגור 1 = 0.5222
 - [ ] #119 `analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md`
 - [ ] #120 `analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md`
 - [ ] #121 `analysis_scripts/full_4558/pasted_answers_4_questions.md`
