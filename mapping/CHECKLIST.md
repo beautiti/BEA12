@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 148/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 459.
+קבצים: 156/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 478.
 
 
 ## (שורש)
@@ -618,14 +618,33 @@
 - [x] #148 `analysis_scripts/generator/jspreadsheet_mapped.csv`
   - [x] (נתונים) 4,559 שורות: date, id, xlsx_row, regime, N_A, K, Q..y, Abc, colex_rank, z – בסדר כרונולוגי
   - [x] (בדיקה) זהה בייט לבייט לפלט ההרצה החוזרת של analyze_generator.py (#141)
-- [ ] #149 `analysis_scripts/lattice_path/lattice_path.py`
-- [ ] #150 `analysis_scripts/lattice_path/lattice_path_output.txt`
-- [ ] #151 `analysis_scripts/math_compute/compute_all.py`
-- [ ] #152 `analysis_scripts/math_compute/compute_all_output.txt`
-- [ ] #153 `analysis_scripts/math_corrected/comparison.txt`
-- [ ] #154 `analysis_scripts/math_corrected/corrected_spec.txt`
-- [ ] #155 `analysis_scripts/math_corrected/recompute_and_correct.py`
-- [ ] #156 `analysis_scripts/math_corrected/self_check.txt`
+- [x] #149 `analysis_scripts/lattice_path/lattice_path.py`
+  - [x] (שיטה) השערה: x_{t+1} = F(x_t, x_{t−1}, …) על נקודות הסריג של הסימפלקס; צעדים עוקבים מושווים לכל הזוגות הלא־עוקבים באותו מקטע, בייחוס מלא בלי סימולציה
+  - [x] (בדיקה) M1–M7: מרחק L1, מספר קואורדינטות שהשתנו, תמורת וקטור המרווחים (S7, Poisson), תמורה קבועה σ, התפלגות Δx_i (χ²), pos(Abc) מול כיוון הצעד (נאיבי ומול ייחוס), Δz חוזר
+  - [x] (בדיקה) חישוב חוזר: הפלט זהה בייט לבייט ל־lattice_path_output.txt
+- [x] #150 `analysis_scripts/lattice_path/lattice_path_output.txt`
+  - [x] (בדיקה) 10 מקטעים (n ≥ 100) × 7 מדדים; זהה בייט לבייט לחישוב החוזר
+  - [x] (בדיקה) S11: M1 35.4314 מול 35.4083 (p=0.955); M2 p=0.335; M3 3 מול 1.37 (p=0.160); M4 תמורה אחת מסבירה צעד 1; M5 p בין 0.508 ל־0.989; M6 מול ייחוס p=0.944 (נאיבי p=0.056); M7 1,748 ערכי Δz שונים
+  - [x] (בדיקה) ערכי p קטנים מ־0.05 לפני תיקון: S3 M1 p=0.038, S3 M2 p=0.046, S3 M3 p=0.047, S6 M5 x1 p=0.034; ובמבחן M6 הנאיבי S3, S4, S7, S8, S9, S10 (p≤0.024), שמול ייחוס כל הזוגות p בין 0.085 ל־0.942
+- [x] #151 `analysis_scripts/math_compute/compute_all.py`
+  - [x] (שיטה) ביצוע כל החישובים בסעיפים 01–15 של הטקסט שהודבק: מנייה מלאה של Δ (2,324,784 × 7), S11 וחלון 328, והשוואה לכל ערך שנמסר
+  - [x] (בדיקה) 15 סעיפים, 99 פריטים (96 השוואות ו־3 ללא השוואה); מוביוס נבדק ברקורסיה מדויקת על 5 בסיסים עם הפרשים {0,1}
+  - [x] (בדיקה) חישוב חוזר (3 שניות): הפלט זהה בייט לבייט ל־compute_all_output.txt; 84 תואמות, 12 לא תואמות, 3 ללא השוואה
+- [x] #152 `analysis_scripts/math_compute/compute_all_output.txt`
+  - [x] (בדיקה) 131 שורות, 15 סעיפים: 84 ✓, 12 ✗, 3 — (ללא השוואה); זהה בייט לבייט לחישוב החוזר
+  - [x] (בדיקה) ✗: Vol (1,232,644.0014); סכום S11 σ 24.48; E4 C(14,6)=3,003; corr(z,Δz) W328 כרונולוגי −0.6976; corr(Δz,Δz+1) S11 −0.4842; אנרגיה HF S11 79.42%; דרגה דואלית 4/2,324,784; 4 ערכי אנטרופיה; מוביוס 55/141
+  - [x] (בדיקה) —: corr(Δz,Δz+1) W328 כרונולוגי −0.4728; אותו מדד HF על z: 46.29% / 44.13%; Aut(Δ×K): μ_x ו־μ_K יוצרים Z2×Z2, ושאין אוטומורפיזמים נוספים לא נבדק
+- [x] #153 `analysis_scripts/math_corrected/comparison.txt`
+  - [x] (בדיקה) 25 פריטים: מקור מול מתוקן (סעיפים 01, 06, 07, 10, 11, 12, 14, ותיקוני טקסט)
+- [x] #154 `analysis_scripts/math_corrected/corrected_spec.txt`
+  - [x] (טענה) המסמך המתוקן, סעיפים 01–15 ותיקוני טקסט, עם סימון [תוקן] או 'מאומת ללא שינוי' לכל סעיף
+  - [x] (בדיקה) חישוב חוזר: recompute_and_correct.py על R1/data/stage2_colex_formal.csv מפיק קובץ זהה בייט לבייט
+- [x] #155 `analysis_scripts/math_corrected/recompute_and_correct.py`
+  - [x] (שיטה) חישוב מחדש של 01–15 ובדיקה חוזרת של כל ערך מתוקן בשיטה שנייה; כתיבת corrected_spec, comparison ו־self_check
+  - [x] (בדיקה) מוביוס מתוקן מול רקורסיה מדויקת על 7 בסיסים עם הפרשים {0,1,2} (קטעים עד 400 איברים)
+  - [x] (בדיקה) חישוב חוזר (2.7 שניות): שלושת הפלטים זהים בייט לבייט
+- [x] #156 `analysis_scripts/math_corrected/self_check.txt`
+  - [x] (בדיקה) 10/10 בדיקות חוזרות בשיטה שנייה; זהה בייט לבייט לחישוב החוזר
 - [ ] #157 `analysis_scripts/raw/jspreadsheet.xlsx`
 - [ ] #158 `analysis_scripts/relations/relations_output.txt`
 - [ ] #159 `analysis_scripts/relations/relations_space.py`
