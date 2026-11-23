@@ -101,6 +101,69 @@
    "t": "2026-11-23 21:02:05Z",
    "type": "note",
    "text": "סיום קבצי השורש: 7/7. מעבר לתיקייה R1."
+  },
+  {
+   "t": "2026-11-23 21:02:11Z",
+   "type": "note",
+   "text": "כניסה לתיקייה R1: 3 קבצים (AGENT_INSTRUCTIONS.md, PROMPT_R1_research_extension.md?, data/stage2_colex_formal.csv)"
+  },
+  {
+   "t": "2026-11-23 21:02:14Z",
+   "type": "note",
+   "text": "תיקון להערה הקודמת: קבצי R1 בפועל הם AGENT_INSTRUCTIONS.md, data/jspreadsheet.xlsx, data/stage2_colex_formal.csv."
+  },
+  {
+   "t": "2026-11-23 21:02:30Z",
+   "type": "open",
+   "n": 8,
+   "path": "R1/AGENT_INSTRUCTIONS.md",
+   "sha256": "40b4f1d0c3b9fcf378a0ff8fa953fca9489c7da0eb9770d945fe08b1db8c7e6e",
+   "lines": 295,
+   "bytes": 18646,
+   "mode": "קריאה מלאה, 295 שורות",
+   "summary": "הנחיות לסוכן עיוור R1: עבודה רק בתוך R1, ללא ערכים צפויים, סקריפט לכל בדיקה, run_all.sh, MANIFEST.sha256, ללא פרשנות. רשימת 213 בדיקות: A (חתימה z), 01–15 (מרחב, סינון, מנייה, מטריצות, E_supp, חסמים, העברה, שוליים, ביג׳קציה, מעברים, סימטריה, אנטרופיה, SVD, סריג ומוביוס, קשיחות), B1–B7 (גושי טקסט) ו־F (נוסחאות). זהו מפרט בדיקות ללא תוצאות; התוצאות נמצאות בתיקיית blind_audit."
+  },
+  {
+   "t": "2026-11-23 21:03:30Z",
+   "type": "open",
+   "n": 9,
+   "path": "R1/data/jspreadsheet.xlsx",
+   "sha256": "92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a",
+   "lines": null,
+   "bytes": 236785,
+   "mode": "קריאה מלאה בפייתון של כל 4,559 השורות (openpyxl, mapping/tools/read_xlsx.py); סיכום מבני ב־mapping/reads/jspreadsheet.xlsx.json וכל הרשומות ב־.records.json",
+   "summary": "קובץ הנתונים הגולמי: גיליון אחד, כותרת (מספר מזהה, תאריך, Q,W,E,R,T,y, Abc), 4,558 רשומות, 1968-09-03 עד 2026-11-07. כל הרשומות פוענחו (0 בעיות). הקובץ מסודר בסדר כרונולוגי יורד (החדש ראשון), בלי תאריכים כפולים; ב־id יש 33 קפיצות. ימי שבוע: שלישי 2,881, שבת 1,282 (שבת מופיעה החל מ־2000-07-08), חמישי 251, אחרים 144. מעברים עוקבים: שבת→שלישי 1,215, שלישי→שבת 1,032. שורה אחת אינה עולה ממש (id 8316)."
+  },
+  {
+   "t": "2026-11-23 21:04:20Z",
+   "type": "open",
+   "n": 10,
+   "path": "R1/data/stage2_colex_formal.csv",
+   "sha256": "fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e",
+   "lines": 4559,
+   "bytes": 1171447,
+   "mode": "קריאה מלאה בפייתון: 4,559 שורות × 68 עמודות; כל העמודות הנגזרות חושבו מחדש (mapping/tools/read_colex_csv.py ובדיקת עמודות הפענוח u1..u6, dec_*)",
+   "summary": "קובץ המקטעים (המשטרים): לכל רשומה date, id, segment, N_A, K, x, Abc, ועמודות colex: c_i, C(c_i,i), rank, z=K·rank+(Abc−1), פענוח הדרגתי ודגלים. 11 מקטעים S1–S11 עם N_A ו־K קבועים בכל מקטע. סדר עולה לפי תאריך. כל השורות זהות לקובץ הגולמי (תאריך, id, x, Abc). כל העמודות הנגזרות שוחזרו בדיוק, חוץ מהדגל order_ok בשורה id 8316 (בקובץ 1, בחישוב 0). מקטע S8 מתחיל ב־2000-07-08, תאריך השבת הראשונה."
+  },
+  {
+   "t": "2026-11-23 21:04:20Z",
+   "type": "note",
+   "text": "תיקון מקור בממצא F0040: R1/data/stage2_colex_formal.csv:3800 ← R1/data/stage2_colex_formal.csv:761 (מספר שורה שגוי ברישום המקורי)"
+  },
+  {
+   "t": "2026-11-23 21:04:20Z",
+   "type": "note",
+   "text": "תיקון מקור בממצא F0041: R1/data/stage2_colex_formal.csv:2898 ← R1/data/stage2_colex_formal.csv:1657 (מספר שורה שגוי ברישום המקורי)"
+  },
+  {
+   "t": "2026-11-23 21:04:20Z",
+   "type": "note",
+   "text": "תיקון מקור בממצא F0042: R1/data/stage2_colex_formal.csv:2810 ← R1/data/stage2_colex_formal.csv:2811 (מספר שורה שגוי ברישום המקורי)"
+  },
+  {
+   "t": "2026-11-23 21:04:36Z",
+   "type": "note",
+   "text": "סיום תיקייה R1: 3/3 קבצים. מעבר לתיקייה analysis_scripts (176 קבצים)."
   }
  ],
  "items": {
@@ -287,6 +350,160 @@
     "text": "לוג שורות 89–136: ספירת אוטומטים שנמנו בשלב 2.7, למשל C1 בסיס 2 גודל 5: 160,675; בסיס 3 גודל 4: 2,128,064; בסיס 5 גודל 3: 6,903,873; בסיס 6 גודל 3: 190,505,196 (3,770 שניות)",
     "kind": "measurement"
    }
+  ],
+  "R1/AGENT_INSTRUCTIONS.md": [
+   {
+    "text": "שורות 3–26: כללי עיוורון וביצוע (סקריפט לכל בדיקה, פלט לא נערך ביד, MANIFEST.sha256, ללא פרשנות)",
+    "kind": "method"
+   },
+   {
+    "text": "שורה 32: מוקד S11; חלון 328 = מזהים 3649–3976",
+    "kind": "method"
+   },
+   {
+    "text": "A.1–A.9: חתימה z, ביג׳קציה, צימוד מודולרי, Phi_Total, זהויות טלסקופיות, מרחב חתימות חוקי",
+    "kind": "test"
+   },
+   {
+    "text": "01.1–01.11: Δ, K, D, נפח, N_A לפי מקטע, ספירות שורות",
+    "kind": "test"
+   },
+   {
+    "text": "02.1–02.9: פונקציית סינון E1–E7 ו־Phi_Total",
+    "kind": "test"
+   },
+   {
+    "text": "03.1–03.12: מנייה מדויקת על D, מעבר לכל מסנן, Δ_eff, D_eff, יחסי מדגם",
+    "kind": "test"
+   },
+   {
+    "text": "04.1–04.10: A_gap, דרגה, וקטור אפס שמאלי, b_gap, b_slack, G, S, זהויות טלסקופיות",
+    "kind": "test"
+   },
+   {
+    "text": "05.1–05.4: E_supp 6×37",
+    "kind": "test"
+   },
+   {
+    "text": "06.1–06.9: חסמי קואורדינטות וסכום, אי־גרירה E4/E5, דוגמאות נגד ב־S11",
+    "kind": "test"
+   },
+   {
+    "text": "07.1–07.7: מבחני העברה (חצאים, זוגיות, שלישים)",
+    "kind": "test"
+   },
+   {
+    "text": "08.1–08.6: שוליים, ממוצעים תאורטיים, צפיפות תאים מסדר 2 ו־3",
+    "kind": "test"
+   },
+   {
+    "text": "09.1–09.9: colex rank, z, unrank, שגיאות מקסימליות, ייחודיות z ב־S11",
+    "kind": "test"
+   },
+   {
+    "text": "10.1–10.19: dz, dx, dG, מדדי מעבר, מתאמים, אסימטריית זוגיות, אנרגיית Nyquist (S11 וחלון 328)",
+    "kind": "test"
+   },
+   {
+    "text": "11.1–11.8: Aut(Δ×K), J_rev, μ_x, דואליות מרווח/סלאק/דירוג, μ_K",
+    "kind": "test"
+   },
+   {
+    "text": "12.1–12.5: אנטרופיה וחסמי דחיסה",
+    "kind": "test"
+   },
+   {
+    "text": "13.1–13.8: דרגה, דטרמיננטה, ערכים סינגולריים, תלויות ב־M_full",
+    "kind": "test"
+   },
+   {
+    "text": "14.1–14.8: סוג הסריג, גובה, meet/join, 0̂, 1̂, מוביוס, ספירת קטעים",
+    "kind": "test"
+   },
+   {
+    "text": "15.1–15.7: D2, מספר אילוצים מינימלי לנעילה, מסלולי T_can, z חוזרים",
+    "kind": "test"
+   },
+   {
+    "text": "B1–B7: גושי טקסט (סינון, העברה, מעברים, סימטריה עם (N_A+2)−x ו־(N_A+1)−x, רגישות, סריג, מטרואיד, אינדוקס)",
+    "kind": "test"
+   },
+   {
+    "text": "F.1–F.13: גוש נוסחאות",
+    "kind": "test"
+   }
+  ],
+  "R1/data/jspreadsheet.xlsx": [
+   {
+    "text": "מבנה: 4,558 רשומות + כותרת; סוגי תאים: 14 מספריות, 5 מעורבות, 4,539 מחרוזות; עמודות 10–11 ריקות בכל השורות",
+    "kind": "data"
+   },
+   {
+    "text": "טווח: 1968-09-03 עד 2026-11-07; id 1035–9934; x בטווח 1–49; Abc בטווח 1–49 (כמה משטרים)",
+    "kind": "data"
+   },
+   {
+    "text": "סדר הקובץ: כרונולוגי יורד ממש (אין תאריך כפול); 33 קפיצות ב־id",
+    "kind": "data"
+   },
+   {
+    "text": "ספירת ימי שבוע: Tue 2,881; Sat 1,282; Thu 251; Wed 62; Sun 47; Fri 19; Mon 16",
+    "kind": "measurement"
+   },
+   {
+    "text": "שבת מופיעה לראשונה ב־2000-07-08 (id 1080); 1968–1999 כמעט כולן שלישי",
+    "kind": "measurement"
+   },
+   {
+    "text": "מעברים בין רשומות עוקבות (כרונולוגית): Tue→Tue 1,547; Sat→Tue 1,215; Tue→Sat 1,032; Tue→Thu 222; Thu→Sat 196; Sat→Sat 2",
+    "kind": "measurement"
+   },
+   {
+    "text": "מ־2000-07-08 ואילך (2,903 רשומות): Tue 1,294; Sat 1,282; Sat→Tue 1,215; Tue→Sat 1,031",
+    "kind": "measurement"
+   },
+   {
+    "text": "פערי ימים בין רשומות עוקבות: 2:449, 3:1,279, 4:1,092, 5:99, 6:21, 7:1,560, 8:20, 9:25, ומעט ערכים גדולים (11,12,13,14×5,21×2,33,39)",
+    "kind": "measurement"
+   },
+   {
+    "text": "שורה 3800 (id 8316, 1983-04-19): x=[6,12,13,31,34,33] אינו עולה ממש – זהה לממצא בדוח הבחינה",
+    "kind": "test"
+   }
+  ],
+  "R1/data/stage2_colex_formal.csv": [
+   {
+    "text": "68 עמודות: date,id,segment,N_A,K,Q..y,Abc,c1..c6,C(ci,i),rank,C(N_A,6),d,z,z_mod_K,Abc_back,z_div_K,u6..u1 (rem_before,c,C,rem_after),dec_Q..dec_Abc, ודגלים order_ok,c1>=0,x6<=N_A,d_in_0..K-1,rem_0,equals_sorted_input",
+    "kind": "data"
+   },
+   {
+    "text": "השוואה לגולמי: 4,558/4,558 שורות זהות (תאריך, id, x בסדר המקורי, Abc) – חישוב שלי",
+    "kind": "test"
+   },
+   {
+    "text": "חישוב חוזר של c_i, C(c_i,i), rank, C(N_A,6), d, z, z_mod_K, Abc_back, z_div_K: 0 אי־התאמות בכל 4,558 השורות",
+    "kind": "test"
+   },
+   {
+    "text": "חישוב חוזר של פענוח u6..u1 ו־dec_*: 0 אי־התאמות; דגלים c1>=0, x6<=N_A, d_in_0..K-1, rem_0 שווים 1 בכל השורות",
+    "kind": "test"
+   },
+   {
+    "text": "הדגל order_ok: בשורה id 8316 הקובץ רושם 1, החישוב נותן 0 (x אינו עולה ממש) – תואם את דוח הבחינה שורה 34",
+    "kind": "test"
+   },
+   {
+    "text": "מקטעים: S1 170 (N_A=39,K=39, 1968-09-03..1971-11-30); S2 3 (36,8); S3 521 (39,39); S4 230 (40,40); S5 230 (42,42); S6 147 (45,45); S7 354 (49,49, עד 2000-07-04); S8 384 (45,45, 2000-07-08..2004-03-09); S9 549 (34,10); S10 221 (37,8); S11 1,749 (37,7, 2011-03-05..2026-11-07)",
+    "kind": "measurement"
+   },
+   {
+    "text": "ימי שבוע לפי מקטע: S1–S7 כמעט כולם שלישי; S8 Sat 177/Tue 187; S9 Sat 246/Tue 246; S10 Sat 102/Tue 101; S11 Sat 757/Tue 760/Thu 164/Sun 37/Wed 21/Mon 9/Fri 1",
+    "kind": "measurement"
+   },
+   {
+    "text": "סדר הקובץ: עולה לפי תאריך",
+    "kind": "data"
+   }
   ]
  },
  "done": [
@@ -296,7 +513,10 @@
   "MANIFEST.txt",
   "MOR_complete_export_all_scripts_and_outputs.zip",
   "MOR_handoff_all_scripts_and_outputs.zip",
-  "investigation7_interim.zip"
+  "investigation7_interim.zip",
+  "R1/AGENT_INSTRUCTIONS.md",
+  "R1/data/jspreadsheet.xlsx",
+  "R1/data/stage2_colex_formal.csv"
  ],
  "opened": [
   ".gitignore",
@@ -305,7 +525,10 @@
   "MANIFEST.txt",
   "MOR_complete_export_all_scripts_and_outputs.zip",
   "MOR_handoff_all_scripts_and_outputs.zip",
-  "investigation7_interim.zip"
+  "investigation7_interim.zip",
+  "R1/AGENT_INSTRUCTIONS.md",
+  "R1/data/jspreadsheet.xlsx",
+  "R1/data/stage2_colex_formal.csv"
  ],
  "findings": [
   {
@@ -637,6 +860,138 @@
    "status": "documented",
    "related": "investigation7/outputs/S11_subset150",
    "t": "2026-11-23 21:00:30Z"
+  },
+  {
+   "id": "F0031",
+   "src": "R1/data/jspreadsheet.xlsx:1",
+   "quote": "4,558 רשומות; 1968-09-03 עד 2026-11-07; עמודות: מספר מזהה, תאריך, Q,W,E,R,T,y, Abc",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: הנתונים הגולמיים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0032",
+   "src": "R1/data/jspreadsheet.xlsx:1",
+   "quote": "ימי שבוע: שלישי 2,881, שבת 1,282, חמישי 251, רביעי 62, ראשון 47, שישי 19, שני 16 (קריאה מלאה, mapping/reads/jspreadsheet.xlsx.json)",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: נוכחות בנתונים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0033",
+   "src": "R1/data/jspreadsheet.xlsx:1",
+   "quote": "שבת מופיעה לראשונה ב־2000-07-08 (id 1080); עד אז כמעט כל הרשומות ביום שלישי",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: תחילת הזוג",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0034",
+   "src": "R1/data/jspreadsheet.xlsx:1",
+   "quote": "מעברים בין רשומות עוקבות בזמן: שבת→שלישי 1,215; שלישי→שבת 1,032; שלישי→שלישי 1,547; שבת→שבת 2",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי→שבת ושבת→שלישי: ספירת מעברים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0035",
+   "src": "R1/data/jspreadsheet.xlsx:1",
+   "quote": "מ־2000-07-08 ואילך: 2,903 רשומות; שלישי 1,294, שבת 1,282; שבת→שלישי 1,215; שלישי→שבת 1,031",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי→שבת ושבת→שלישי: ספירת מעברים מאז 2000",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0036",
+   "src": "R1/data/jspreadsheet.xlsx:2",
+   "quote": "סדר הקובץ כרונולוגי יורד ממש (2026-11-07 ראשון, 1968-09-03 אחרון), בלי תאריכים כפולים; ב־id יש 33 קפיצות",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: סדר הנתונים",
+   "status": "clarify",
+   "related": "AUDIT_REPORT_blind_audit.md:35 כותב 'סדר הקובץ אינו כרונולוגי' – ייתכן שהכוונה לסדר id או לקובץ ה־CSV; ייבדק כשנגיע ל־CSV",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0037",
+   "src": "R1/data/jspreadsheet.xlsx:3800",
+   "quote": "id 8316, 1983-04-19: [6,12,13,31,34,33] אינו עולה ממש",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: איכות נתונים",
+   "status": "reproduced",
+   "related": "AUDIT_REPORT_blind_audit.md:34",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0038",
+   "src": "R1/data/stage2_colex_formal.csv:1",
+   "quote": "11 מקטעים; בכל מקטע N_A ו־K קבועים: S1(39,39) S2(36,8) S3(39,39) S4(40,40) S5(42,42) S6(45,45) S7(49,49) S8(45,45) S9(34,10) S10(37,8) S11(37,7)",
+   "domain": "combinatorics",
+   "kind": "data",
+   "topic": "המערכת כולה: משטרים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:04:20Z"
+  },
+  {
+   "id": "F0039",
+   "src": "R1/data/stage2_colex_formal.csv:1",
+   "quote": "z = K·rank + (Abc−1), rank = Σ C(c_i,i) עם c_i = x_(i)−1 (colex); כל העמודות שוחזרו ב־4,558 שורות",
+   "domain": "combinatorics",
+   "kind": "definition",
+   "topic": "המערכת כולה: קידוד colex",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:04:20Z"
+  },
+  {
+   "id": "F0040",
+   "src": "R1/data/stage2_colex_formal.csv:761",
+   "quote": "id 8316: order_ok=1 ו־equals_sorted_input=1 בקובץ, אף ש־x=[6,12,13,31,34,33] אינו עולה ממש",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: איכות נתונים",
+   "status": "reproduced",
+   "related": "AUDIT_REPORT_blind_audit.md:34",
+   "t": "2026-11-23 21:04:20Z"
+  },
+  {
+   "id": "F0041",
+   "src": "R1/data/stage2_colex_formal.csv:1657",
+   "quote": "מקטע S8 מתחיל ב־2000-07-08, שהוא תאריך השבת הראשונה בנתונים; S7 מסתיים ב־2000-07-04 (שלישי)",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: גבול המשטר S7→S8",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:04:20Z"
+  },
+  {
+   "id": "F0042",
+   "src": "R1/data/stage2_colex_formal.csv:2811",
+   "quote": "S11 (N_A=37, K=7, 1,749 רשומות): שבת 757, שלישי 760, חמישי 164, ראשון 37, רביעי 21, שני 9, שישי 1",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: ב־S11",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:04:20Z"
   }
  ],
  "archive_done": [
