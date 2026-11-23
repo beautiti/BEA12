@@ -2276,6 +2276,55 @@
    "t": "2026-11-23 21:42:38Z",
    "type": "note",
    "text": "סיום analysis_scripts/uploads (6/6). מעבר ל־analysis_scripts/verify_claims (4 קבצים)."
+  },
+  {
+   "t": "2026-11-23 21:43:25Z",
+   "type": "open",
+   "n": 183,
+   "path": "analysis_scripts/verify_claims/verify_formulas.py",
+   "sha256": "fccfec669ef4d65f5065799aef828ff2242bcd789c81c1ae43f9392a054f8c02",
+   "lines": 46,
+   "bytes": 4570,
+   "mode": "קריאה מלאה, 46 שורות; הורץ מחדש, והפלט זהה",
+   "summary": "אימות כל הנוסחאות בנספח הנוסחאות (גודל מרחב, נפח, אנטרופיה, זהויות, colex rank, z, שחזור ABC, unrank, משלים, פולינום תמיכה, מסנן בוליאני, סריג, דטרמיננטה)."
+  },
+  {
+   "t": "2026-11-23 21:43:25Z",
+   "type": "open",
+   "n": 184,
+   "path": "analysis_scripts/verify_claims/verify_formulas_output.txt",
+   "sha256": "2fa7f5e943f7ddaa457dfb1f4e669dc3feb34da7682ff956f19795b4a9de8cd9",
+   "lines": 18,
+   "bytes": 1545,
+   "mode": "קריאה מלאה, 18 שורות; זהה בייט לבייט לחישוב החוזר",
+   "summary": "פלט אימות הנוסחאות: 13 מתוך 15 אומתו. לא אומתו: הנפח, והדטרמיננטה כשלא ידוע מאילו שורות נבנתה."
+  },
+  {
+   "t": "2026-11-23 21:43:25Z",
+   "type": "open",
+   "n": 185,
+   "path": "analysis_scripts/verify_claims/verify_s11_claims.py",
+   "sha256": "73f0dabf4dbef250221d806c24932f3b9ba7299e50bd4b42b71755dde53a4cf1",
+   "lines": 57,
+   "bytes": 5533,
+   "mode": "קריאה מלאה, 57 שורות; הורץ מחדש, והפלט זהה",
+   "summary": "אימות 35 טענות מספריות בטקסט על S11: מרחב, נפח, אנטרופיה, כיסוי, זהויות, טווחים, ממוצעים וסטיות תקן, חצאים וזוגיות, Δz, מתאם, ייחודיות, דרגה, משלים 38−x מול 39−x."
+  },
+  {
+   "t": "2026-11-23 21:43:25Z",
+   "type": "open",
+   "n": 186,
+   "path": "analysis_scripts/verify_claims/verify_s11_output.txt",
+   "sha256": "01fd8b14fd9ac4e19199d2047b496fdce2e5b57fd26bc3217f90f3a77a46935a",
+   "lines": 38,
+   "bytes": 2709,
+   "mode": "קריאה מלאה, 38 שורות; זהה בייט לבייט לחישוב החוזר",
+   "summary": "פלט אימות 35 הטענות על S11: 33 תואמות. לא תואמות: הנפח, ו־μ = 39 − x, שיוצא מהטווח ב־308 שורות."
+  },
+  {
+   "t": "2026-11-23 21:43:26Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/verify_claims (4/4) וסיום כל התיקייה analysis_scripts (176 קבצים, #11–#186). מעבר לתיקייה discrete_combinatorial_system (80 קבצים)."
   }
  ],
  "items": {
@@ -4784,6 +4833,38 @@
     "text": "קריאה בפייתון של הערכים השמורים: 173/173 בדיקות TRUE ו־'ALL CHECKS' = TRUE; Data זהה ל־table7; עמודות python ב־Sorted וב־Ranks שוות לחישוב חוזר מהנתונים; Measures, Chain ו־Partition: ערכי Excel = ערכי python",
     "kind": "test"
    }
+  ],
+  "analysis_scripts/verify_claims/verify_formulas.py": [
+   {
+    "text": "אימות 15 נוסחאות ופונקציות מסעיף 'נוסחאות' בטקסט, במנייה מלאה של המרחב ועל S11",
+    "kind": "method"
+   },
+   {
+    "text": "חישוב חוזר: הפלט זהה בייט לבייט",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/verify_claims/verify_formulas_output.txt": [
+   {
+    "text": "13/15 אומתו; ✗: נפח (1,232,644.00), ודטרמיננטה 41,688 (לא צוין מאילו שורות; השיחזור הצליח ב־compute_all עם 7 השורות הראשונות של S11); זהה בייט לבייט",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/verify_claims/verify_s11_claims.py": [
+   {
+    "text": "אימות 35 טענות מספריות על S11 מול הנתונים, כולל הקשר המתמטי (corr צפוי −1/√2, כפילויות צפויות 0.094)",
+    "kind": "method"
+   },
+   {
+    "text": "חישוב חוזר: הפלט זהה בייט לבייט",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/verify_claims/verify_s11_output.txt": [
+   {
+    "text": "33/35 תואמות; ✗: נפח, ו־μ = 39 − x (1,441/1,749); זהה בייט לבייט",
+    "kind": "test"
+   }
   ]
  },
  "done": [
@@ -4968,7 +5049,11 @@
   "analysis_scripts/uploads/combinations_QWERTYABC.csv",
   "analysis_scripts/uploads/combinations_QWERTYABC_sorted.csv",
   "analysis_scripts/uploads/d20451ca-table7_sorted.csv",
-  "analysis_scripts/uploads/edc8af2e-C1.xlsx"
+  "analysis_scripts/uploads/edc8af2e-C1.xlsx",
+  "analysis_scripts/verify_claims/verify_formulas.py",
+  "analysis_scripts/verify_claims/verify_formulas_output.txt",
+  "analysis_scripts/verify_claims/verify_s11_claims.py",
+  "analysis_scripts/verify_claims/verify_s11_output.txt"
  ],
  "opened": [
   ".gitignore",
@@ -5152,7 +5237,11 @@
   "analysis_scripts/uploads/combinations_QWERTYABC.csv",
   "analysis_scripts/uploads/combinations_QWERTYABC_sorted.csv",
   "analysis_scripts/uploads/d20451ca-table7_sorted.csv",
-  "analysis_scripts/uploads/edc8af2e-C1.xlsx"
+  "analysis_scripts/uploads/edc8af2e-C1.xlsx",
+  "analysis_scripts/verify_claims/verify_formulas.py",
+  "analysis_scripts/verify_claims/verify_formulas_output.txt",
+  "analysis_scripts/verify_claims/verify_s11_claims.py",
+  "analysis_scripts/verify_claims/verify_s11_output.txt"
  ],
  "findings": [
   {
@@ -8597,6 +8686,50 @@
    "status": "reproduced",
    "related": "structure_tests (excel_checks_true = 173/173)",
    "t": "2026-11-23 21:42:38Z"
+  },
+  {
+   "id": "F0314",
+   "src": "analysis_scripts/verify_claims/verify_formulas_output.txt:14",
+   "quote": "שני תנאי הסכום במסנן הבוליאני (ΣG=36, ΣS=31) מתקיימים בכל נקודה במרחב, ולכן אינם מסננים דבר מעבר לשני התנאים הראשונים",
+   "domain": "algebra",
+   "kind": "claim",
+   "topic": "המערכת כולה: זהויות",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:43:25Z"
+  },
+  {
+   "id": "F0315",
+   "src": "analysis_scripts/verify_claims/verify_formulas_output.txt:15",
+   "quote": "meet ו־join רכיביים של כל 1,528,626 זוגות שורות S11 נשארים ממוינים ובתוך 1..37",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: מבנה סריג",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:43:25Z"
+  },
+  {
+   "id": "F0316",
+   "src": "analysis_scripts/verify_claims/verify_s11_output.txt:27",
+   "quote": "מספר צפוי של כפילויות z בין 1,749 נקודות מתוך 16,273,488 (בעיית יום ההולדת): 0.094; בפועל 0",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: ייחודיות z ב־S11",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:43:26Z"
+  },
+  {
+   "id": "F0317",
+   "src": "analysis_scripts/verify_claims/verify_s11_output.txt:25",
+   "quote": "הצפוי מתמטית ל־corr(z_t, z_(t+1) − z_t) כש־z_t בלתי תלויים ובעלי אותה שונות: −1/√2 = −0.7071; בנתוני S11 −0.6942",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מעברים בזמן",
+   "status": "reproduced",
+   "related": "AUDIT:188 (F0026)",
+   "t": "2026-11-23 21:43:26Z"
   }
  ],
  "archive_done": [

@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 182/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 536.
+קבצים: 186/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 542.
 
 
 ## (שורש)
@@ -729,10 +729,16 @@
 - [x] #182 `analysis_scripts/uploads/edc8af2e-C1.xlsx`
   - [x] (נתונים) 7 גיליונות: Checks (173 בדיקות ונוסחת סיכום), Data (328×7), Sorted (SMALL מול python), Measures (13 מדדים), Chain (5 יחסים), Partition (לפי ABC), Ranks (r− ו־r+); 8,231 נוסחאות Excel
   - [x] (בדיקה) קריאה בפייתון של הערכים השמורים: 173/173 בדיקות TRUE ו־'ALL CHECKS' = TRUE; Data זהה ל־table7; עמודות python ב־Sorted וב־Ranks שוות לחישוב חוזר מהנתונים; Measures, Chain ו־Partition: ערכי Excel = ערכי python
-- [ ] #183 `analysis_scripts/verify_claims/verify_formulas.py`
-- [ ] #184 `analysis_scripts/verify_claims/verify_formulas_output.txt`
-- [ ] #185 `analysis_scripts/verify_claims/verify_s11_claims.py`
-- [ ] #186 `analysis_scripts/verify_claims/verify_s11_output.txt`
+- [x] #183 `analysis_scripts/verify_claims/verify_formulas.py`
+  - [x] (שיטה) אימות 15 נוסחאות ופונקציות מסעיף 'נוסחאות' בטקסט, במנייה מלאה של המרחב ועל S11
+  - [x] (בדיקה) חישוב חוזר: הפלט זהה בייט לבייט
+- [x] #184 `analysis_scripts/verify_claims/verify_formulas_output.txt`
+  - [x] (בדיקה) 13/15 אומתו; ✗: נפח (1,232,644.00), ודטרמיננטה 41,688 (לא צוין מאילו שורות; השיחזור הצליח ב־compute_all עם 7 השורות הראשונות של S11); זהה בייט לבייט
+- [x] #185 `analysis_scripts/verify_claims/verify_s11_claims.py`
+  - [x] (שיטה) אימות 35 טענות מספריות על S11 מול הנתונים, כולל הקשר המתמטי (corr צפוי −1/√2, כפילויות צפויות 0.094)
+  - [x] (בדיקה) חישוב חוזר: הפלט זהה בייט לבייט
+- [x] #186 `analysis_scripts/verify_claims/verify_s11_output.txt`
+  - [x] (בדיקה) 33/35 תואמות; ✗: נפח, ו־μ = 39 − x (1,441/1,749); זהה בייט לבייט
 
 ## discrete_combinatorial_system
 
