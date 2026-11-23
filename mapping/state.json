@@ -1680,7 +1680,143 @@
   {
    "t": "2026-11-23 21:29:03Z",
    "type": "note",
-   "text": "סיום analysis_scripts/full_4558 (33/33, #106–#138). מעבר ל־analysis_scripts/generator."
+   "text": "סיום analysis_scripts/full_4558 (32/32, #106–#137). מעבר ל־analysis_scripts/generator."
+  },
+  {
+   "t": "2026-11-23 21:29:50Z",
+   "type": "open",
+   "n": 138,
+   "path": "analysis_scripts/generator/GENERATOR_REPORT.md",
+   "sha256": "3f1b88866d521faaec94fd3ce12da2f485a50548ee36e199c3f4a6e566bedb97",
+   "lines": 210,
+   "bytes": 17577,
+   "mode": "קריאה מלאה, 210 שורות; בדיקה חשבונית של N_viable; הצלבה עם חישובים חוזרים",
+   "summary": "דוח המחולל, ארבעה רכיבים על הקובץ הגולמי: (1) מיפוי colex, הפיך ב־4,557/4,557; (2) אקסיומות P1–P4 ו־N_viable לכל משטר, עם 3 חריגות; (3) 9 משטרים בקפיצות, שמשחזרים את 2,045/851/1,662 בחיתוך לפי לוח השנה; (4) המתאמים המאוחדים משוחזרים ומוסברים בחיבור המשטרים. בתוך כל משטר לא נמצאה תלות בין שורות, ונכתבו מגבלות. הקובץ נערך אחרי הרישום ב־REGISTRY_LOG (גיבוב שונה)."
+  },
+  {
+   "t": "2026-11-23 21:30:05Z",
+   "type": "open",
+   "n": 139,
+   "path": "analysis_scripts/generator/STAGE2_COLEX_REPORT.md",
+   "sha256": "488bde9576dd0826a7a63cc74972bc8765fe0f51c3f956cacd2e1faf193ebd83",
+   "lines": 77,
+   "bytes": 4059,
+   "mode": "קריאה מלאה, 77 שורות",
+   "summary": "שלב 2, מיפוי colex לפי משטר: Ranking ו־Unranking עובדים בכל 4,558 השורות וב־9 המשטרים. טבלת המרחב בכל משטר, ודוגמת פענוח לשורה הראשונה בכל משטר. בשורה הראשונה של R6 (2000-07-08, השבת הראשונה) z תואם לקובץ ה־CSV."
+  },
+  {
+   "t": "2026-11-23 21:30:38Z",
+   "type": "open",
+   "n": 140,
+   "path": "analysis_scripts/generator/STAGE2_STEPS.md",
+   "sha256": "00879e99d86122903a96bc3b739b0d99a13824ab2e25d03ea976cc47457d2e0e",
+   "lines": 581,
+   "bytes": 20225,
+   "mode": "קריאה מלאה, 581 שורות: כל שורות הטבלה (132) נבדקו בפייתון מול חישוב עצמאי, ושאר השורות נקראו ישירות",
+   "summary": "שלב 2 בפירוט: 11 דוגמאות עם כל צעדי Ranking ו־Unranking (איברי rank, שילוב Abc בבסיס K, שארית, חלוקה, פענוח חמדני ואקסיומות). כל הצעדים תואמים לחישוב העצמאי."
+  },
+  {
+   "t": "2026-11-23 21:30:58Z",
+   "type": "open",
+   "n": 141,
+   "path": "analysis_scripts/generator/analyze_generator.py",
+   "sha256": "111d7df0402c31a477800684b67d448185bf38c73784d5f4d78f2974751c4644",
+   "lines": 174,
+   "bytes": 10030,
+   "mode": "קריאה מלאה, 174 שורות; הורץ מחדש, והפלטים זהים לשמורים",
+   "summary": "הסקריפט של דוח המחולל, בפייתון טהור ו־openpyxl ודטרמיניסטי: 9 משטרים, rank ו־z, כלים סטטיסטיים (χ², acf, Ljung–Box), אקסיומות ומדדים לכל משטר, השוואה בין הסדרה המאוחדת למשטר R9, וייצוא JSON ו־CSV. ההרצה החוזרת שחזרה את שני קבצי הפלט במדויק."
+  },
+  {
+   "t": "2026-11-23 21:31:16Z",
+   "type": "open",
+   "n": 142,
+   "path": "analysis_scripts/generator/colex_codec.py",
+   "sha256": "871181a82c6f72ba89d157dd0534ca3612ce6ee1f54982743226ee3447a4249c",
+   "lines": 76,
+   "bytes": 4247,
+   "mode": "קריאה מלאה, 76 שורות; הורץ מחדש, והפלטים זהים",
+   "summary": "קודק colex לפי משטר: rank ו־unrank, encode ו־decode לפי תאריך, והרצה על כל השורות עם סיכום ודוגמה מכל משטר. ההרצה החוזרת זהה לשמור."
+  },
+  {
+   "t": "2026-11-23 21:31:16Z",
+   "type": "open",
+   "n": 143,
+   "path": "analysis_scripts/generator/colex_roundtrip.csv",
+   "sha256": "030f6ef7c3a404cfe244ba0e5d8e832a9d9bfdebabefdcbb598ae955f201ab4e",
+   "lines": 4559,
+   "bytes": 391641,
+   "mode": "קריאה מלאה דרך השוואה בייט לבייט לפלט שהופק מחדש (cmp), 4,559 שורות",
+   "summary": "תוצאת הלוך־חזור לכל 4,558 השורות: הווקטור, rank, z, הווקטור המפוענח והסטטוס (exact, או sorted בשורה 1983-04-19)."
+  },
+  {
+   "t": "2026-11-23 21:31:26Z",
+   "type": "open",
+   "n": 144,
+   "path": "analysis_scripts/generator/colex_roundtrip_summary.json",
+   "sha256": "3673848f1e45301ff43061b5dfb0d8b0f1a3225966770be243b4cf864f3419be",
+   "lines": 335,
+   "bytes": 4248,
+   "mode": "קריאה מלאה כ־JSON (334 שורות), השוואה מלאה לפלט שהופק מחדש",
+   "summary": "סיכום הלוך־חזור לפי משטר: N_A, K, מספר שורות, מספר התאמות, rank מקסימלי, z מקסימלי וגודל המרחב, ודוגמה מכל משטר. זהה לפלט ההרצה החוזרת."
+  },
+  {
+   "t": "2026-11-23 21:31:49Z",
+   "type": "open",
+   "n": 145,
+   "path": "analysis_scripts/generator/colex_steps.csv",
+   "sha256": "3c7f4086dbc4c310a23a4416af45b46adb7a1bdd8b958fa69ea508ac726e3401",
+   "lines": 4559,
+   "bytes": 1153629,
+   "mode": "קריאה מלאה דרך השוואה בייט לבייט לפלט שהופק מחדש (cmp), 4,559 שורות",
+   "summary": "כל צעדי החישוב לכל אחת מ־4,558 השורות (63 עמודות). זהה לפלט שהופק מחדש: 4,557 exact ו־1 sorted."
+  },
+  {
+   "t": "2026-11-23 21:31:49Z",
+   "type": "open",
+   "n": 146,
+   "path": "analysis_scripts/generator/colex_steps.py",
+   "sha256": "16f1e34c173181a30f0de34bd19636bf412409483bb23591cfc9dab3e7019543",
+   "lines": 104,
+   "bytes": 7804,
+   "mode": "קריאה מלאה, 104 שורות; הורץ מחדש, והפלטים זהים",
+   "summary": "מפיק את colex_steps.csv (כל צעדי הביניים) ואת STAGE2_STEPS.md (11 דוגמאות). ההרצה החוזרת זהה בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:30:38Z",
+   "type": "note",
+   "text": "בירור הממצא F0246 (STAGE2_STEPS.md:579): לפי colex_steps.py:36, 'זהה לקלט' פירושו זהה לקלט הממוין. סטטוס: שוחזר"
+  },
+  {
+   "t": "2026-11-23 21:31:16Z",
+   "type": "note",
+   "text": "תיקון רישום: בגלל שגיאת מרכאות ב־JSON הזמני, פריטי colex_steps.csv (#145) נרשמו פעמיים, ו־colex_steps.py (#146) נרשם בלי פריטים. הכפילות הוסרה, ופריטי #146 וממצא F0249 נוספו. הספירה 4,557 exact ו־1 sorted אומתה בפייתון (grep נתן 0 בגלל פורמט סוף השורה)."
+  },
+  {
+   "t": "2026-11-23 21:32:37Z",
+   "type": "open",
+   "n": 147,
+   "path": "analysis_scripts/generator/generator_results.json",
+   "sha256": "1be2418ba39c1791574cd3965360ff3dfe1f7382e517f9277e47ba3db39afb11",
+   "lines": 696,
+   "bytes": 13434,
+   "mode": "קריאה מלאה כ־JSON (696 שורות); השוואה מלאה לפלט שהופק מחדש",
+   "summary": "כל המספרים של דוח המחולל: אקסיומות, מדדים לכל משטר, מאוחד, acf ב־R9, טבלת מעבר Abc, ΔAbc mod 7, מצבים חוזרים. זהה לפלט ההרצה החוזרת."
+  },
+  {
+   "t": "2026-11-23 21:32:37Z",
+   "type": "open",
+   "n": 148,
+   "path": "analysis_scripts/generator/jspreadsheet_mapped.csv",
+   "sha256": "9da70f66882dbea05165aa6e93b5177954a49a7389c8bbb879439e9aab694540",
+   "lines": 4559,
+   "bytes": 299535,
+   "mode": "קריאה מלאה דרך השוואה בייט לבייט לפלט שהופק מחדש (cmp), 4,559 שורות",
+   "summary": "הנתונים הגולמיים בסדר כרונולוגי, עם המשטר, N_A, K, colex rank ו־z = K·rank + (Abc−1) לכל שורה. זהה לפלט ההרצה החוזרת."
+  },
+  {
+   "t": "2026-11-23 21:32:37Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/generator (11/11, #138–#148). מעבר ל־analysis_scripts/lattice_path."
   }
  ],
  "items": {
@@ -3659,6 +3795,160 @@
     "text": "מדדים בסדר הקובץ (id): r(z)=0.5219, r(dz)=−0.4949, ממוצע dz −9,633.14 – גם בסדר הזה הערכים 0.5291 ו־−0.4728 אינם מתקבלים",
     "kind": "test"
    }
+  ],
+  "analysis_scripts/generator/GENERATOR_REPORT.md": [
+   {
+    "text": "סעיף 1: unrank(rank)=A ב־4,557/4,557; התאמה לקובץ 52 ב־4,557/4,558 (מזהה 8316 שונה); z חח״ע בתוך כל משטר; טבלת z לפי R1–R9",
+    "kind": "test"
+   },
+   {
+    "text": "סעיף 2: אקסיומות P1–P4 לכל משטר; N_viable לפי משטר (בדקתי בחישוב: 107,666,559; 130,504,920; 188,848,296; 317,657,340; 601,304,088; 13,449,040; 18,598,272; 16,273,488 ✓); 3 חריגות א׳ (8316), ב׳ (21.12.1971, Abc∈A), ג׳ (שורה כפולה 22.12.1981/29.12.1981); Abc∈A ב־R7–R9: 443 מול 416 צפויות",
+    "kind": "test"
+   },
+   {
+    "text": "סעיף 3: 9 משטרים R1–R9 עם תאריכי גבול, N_A, K ו־P4; R5 מסתיים 04.07.2000 ('מ־08.07.2000 שתי שורות בשבוע'); חיתוך לוח שנה 01.04.2004 / 01.01.2012 משחזר 2,045/851/1,662",
+    "kind": "measurement"
+   },
+   {
+    "text": "סעיף 4א: המתאמים המאוחדים משוחזרים (rank 0.522, Abc 0.507, y 0.368, Q 0.000, Abc~זמן −0.599, rank~זמן −0.2745, Δrank −0.496) ומוסברים בחיבור המשטרים ובכך שלהפרשים יש autocorr של −0.5",
+    "kind": "test"
+   },
+   {
+    "text": "סעיף 4ב: בתוך כל משטר acf1 של rank בין −0.128 ל־0.089, Ljung–Box p ≥ 0.18; ב־R9 acf בפיגורים 1–5 בתוך ±0.048; טבלת מעבר Abc 7×7 χ²=47.0 p=0.10; ΔAbc mod 7 ב־R9 χ²=9.0 p=0.17; אחידות מספרים ו־Abc; אין מצב חוזר ב־R9",
+    "kind": "test"
+   },
+   {
+    "text": "סעיף 4ג: האופרטור שהנתונים תומכים בו: בתוך משטר P(z_{t+1}|עבר) = 1/N_viable, כתיאור סטטיסטי בלבד שאינו קובע את התהליך; הבדיקות לא שוללות מנגנון שאינן רגישות אליו",
+    "kind": "claim"
+   },
+   {
+    "text": "סעיף 5: טבלת השוואה לטענות קודמות; סעיף 6: מגבלות (גבולות כמרווחים, R7→R8, ריבוי השוואות, תת־משטר אפשרי ב־R1)",
+    "kind": "claim"
+   }
+  ],
+  "analysis_scripts/generator/STAGE2_COLEX_REPORT.md": [
+   {
+    "text": "Ranking 4,558/4,558; Unranking 4,557 בדיוק ו־1 ממוינת; rank < C(N_A,6) 4,558/4,558; אקסיומות בפענוח 4,558/4,558",
+    "kind": "test"
+   },
+   {
+    "text": "טבלת מרחב לפי משטר: rank ו־z מקסימליים שנצפו מול C(N_A,6) ו־K·C(N_A,6) – בכל משטר השורות מגיעות כמעט עד קצה המרחב",
+    "kind": "measurement"
+   },
+   {
+    "text": "דוגמת פענוח לשורה הראשונה בכל משטר, R1–R9",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/generator/STAGE2_STEPS.md": [
+   {
+    "text": "שורות 1–18: מקרא עמודות colex_steps.csv (63 עמודות)",
+    "kind": "method"
+   },
+   {
+    "text": "11 דוגמאות מלאות (השורה הראשונה בכל משטר R1–R9, השורה האחרונה 2026-11-07, והשורה 1983-04-19): 132 שורות טבלה (איברי rank ושלבי פענוח חמדני) נבדקו בפייתון – 0 שגיאות; rank ו־z בכל דוגמה תואמים לחישוב חוזר",
+    "kind": "test"
+   },
+   {
+    "text": "בדוגמת 1983-04-19 הווקטור מוצג ממוין (6,12,13,31,33,34), ונכתב 'הלוך־חזור: זהה לקלט ✓', אף שבקובץ הגולמי הסדר הוא 34, 33",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/generator/analyze_generator.py": [
+   {
+    "text": "שורות 27–44: טבלת 9 משטרים REG (תאריכים, N_A, K, הפרדה)",
+    "kind": "method"
+   },
+   {
+    "text": "שורות 46–56: rank colex על השישייה הממוינת, z = K·rank + (Abc−1)",
+    "kind": "method"
+   },
+   {
+    "text": "שורות 58–83: χ², נורמלי, corr, acf, Ljung–Box (מימוש עצמאי)",
+    "kind": "method"
+   },
+   {
+    "text": "שורות 87–134: אקסיומות ובדיקות לכל משטר: אחידות מספרים ו־Abc, Abc∈A, N_viable, ממוצע rank, acf, חפיפה בין עוקבות, מצבים חוזרים",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 136–163: מאוחד מול R9: acf, טבלת מעבר Abc 7×7, ΔAbc mod 7, מצבים חוזרים, הלוך־חזור unrank",
+    "kind": "test"
+   },
+   {
+    "text": "חישוב חוזר (mapping/recompute/generator/): generator_results.json זהה לחלוטין, ו־jspreadsheet_mapped.csv זהה בייט לבייט",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/generator/colex_codec.py": [
+   {
+    "text": "rank, unrank (עם assert על הסימפלקס), encode(six,abc,date), decode(z,date), K ו־N_A לפי 9 המשטרים",
+    "kind": "method"
+   },
+   {
+    "text": "חישוב חוזר: colex_roundtrip.csv זהה בייט לבייט, colex_roundtrip_summary.json זהה; encode_ok 4,558, decode_exact 4,557, sorted_only 1, rank_inside_simplex 4,558",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/generator/colex_roundtrip.csv": [
+   {
+    "text": "4,559 שורות (כותרת + 4,558): date, id, regime, N_A, K, Q..y, Abc, rank, z, dec_*, roundtrip",
+    "kind": "data"
+   },
+   {
+    "text": "זהה בייט לבייט לפלט ההרצה החוזרת של colex_codec.py (#142), כלומר כל השורות מאומתות",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/generator/colex_roundtrip_summary.json": [
+   {
+    "text": "פוענח במלואו כ־JSON והושווה לפלט ההרצה החוזרת: זהה (rows 4,558; לכל משטר rows, exact, rank_max, C(N_A,6), z_max, z_space; דוגמה מכל משטר)",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/generator/colex_steps.csv": [
+   {
+    "text": "4,559 שורות × 63 עמודות: כל איברי הביניים של Ranking ו־Unranking, אקסיומות וסטטוס",
+    "kind": "data"
+   },
+   {
+    "text": "זהה בייט לבייט לפלט ההרצה החוזרת של colex_steps.py; 4,557 exact ו־1 sorted",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/generator/colex_steps.py": [
+   {
+    "text": "rank_steps, unrank_steps עם עדות C(x−1,k) ≤ שארית < C(x,k), trace, md_example; ההלוך־חזור (ok) נבדק מול הקלט הממוין",
+    "kind": "method"
+   },
+   {
+    "text": "חישוב חוזר: colex_steps.csv ו־STAGE2_STEPS.md זהים בייט לבייט; rows 4558, roundtrip ok 4558, axioms 4558, examples 11. ספירה בפייתון: 4,557 exact ו־1 sorted (1983-04-19)",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/generator/generator_results.json": [
+   {
+    "text": "פוענח במלואו: 13 מפתחות; זהה לחלוטין לפלט ההרצה החוזרת של analyze_generator.py (#141)",
+    "kind": "test"
+   },
+   {
+    "text": "לכל משטר R1–R9: n, N_viable, acf1 של rank, Abc ו־Δrank, p של אחידות מספרים ו־Abc, Abc∈A מול צפוי, z של חפיפה, Ljung–Box, מצבים כפולים",
+    "kind": "measurement"
+   },
+   {
+    "text": "אקסיומות: 4,557 בסדר חזק (חריגה: 1983-04-19, id 8316); הפרת הפרדה: 1971-12-21, id 7151; dup_rows_global 1; dup_sets_global 5",
+    "kind": "measurement"
+   }
+  ],
+  "analysis_scripts/generator/jspreadsheet_mapped.csv": [
+   {
+    "text": "4,559 שורות: date, id, xlsx_row, regime, N_A, K, Q..y, Abc, colex_rank, z – בסדר כרונולוגי",
+    "kind": "data"
+   },
+   {
+    "text": "זהה בייט לבייט לפלט ההרצה החוזרת של analyze_generator.py (#141)",
+    "kind": "test"
+   }
   ]
  },
  "done": [
@@ -3798,7 +4088,18 @@
   "analysis_scripts/full_4558/total_lag_autocorrelations_full.csv",
   "analysis_scripts/full_4558/transition_regression_parameters.csv",
   "analysis_scripts/full_4558/transition_rules_by_column.csv",
-  "analysis_scripts/full_4558/z_and_dz_comprehensive_dynamics.csv"
+  "analysis_scripts/full_4558/z_and_dz_comprehensive_dynamics.csv",
+  "analysis_scripts/generator/GENERATOR_REPORT.md",
+  "analysis_scripts/generator/STAGE2_COLEX_REPORT.md",
+  "analysis_scripts/generator/STAGE2_STEPS.md",
+  "analysis_scripts/generator/analyze_generator.py",
+  "analysis_scripts/generator/colex_codec.py",
+  "analysis_scripts/generator/colex_roundtrip.csv",
+  "analysis_scripts/generator/colex_roundtrip_summary.json",
+  "analysis_scripts/generator/colex_steps.csv",
+  "analysis_scripts/generator/colex_steps.py",
+  "analysis_scripts/generator/generator_results.json",
+  "analysis_scripts/generator/jspreadsheet_mapped.csv"
  ],
  "opened": [
   ".gitignore",
@@ -3937,7 +4238,18 @@
   "analysis_scripts/full_4558/total_lag_autocorrelations_full.csv",
   "analysis_scripts/full_4558/transition_regression_parameters.csv",
   "analysis_scripts/full_4558/transition_rules_by_column.csv",
-  "analysis_scripts/full_4558/z_and_dz_comprehensive_dynamics.csv"
+  "analysis_scripts/full_4558/z_and_dz_comprehensive_dynamics.csv",
+  "analysis_scripts/generator/GENERATOR_REPORT.md",
+  "analysis_scripts/generator/STAGE2_COLEX_REPORT.md",
+  "analysis_scripts/generator/STAGE2_STEPS.md",
+  "analysis_scripts/generator/analyze_generator.py",
+  "analysis_scripts/generator/colex_codec.py",
+  "analysis_scripts/generator/colex_roundtrip.csv",
+  "analysis_scripts/generator/colex_roundtrip_summary.json",
+  "analysis_scripts/generator/colex_steps.csv",
+  "analysis_scripts/generator/colex_steps.py",
+  "analysis_scripts/generator/generator_results.json",
+  "analysis_scripts/generator/jspreadsheet_mapped.csv"
  ],
  "findings": [
   {
@@ -6480,6 +6792,226 @@
    "status": "reproduced",
    "related": "mapping/recompute/z_dz_dynamics_check.output.txt",
    "t": "2026-11-23 21:29:03Z"
+  },
+  {
+   "id": "F0232",
+   "src": "analysis_scripts/generator/GENERATOR_REPORT.md:16",
+   "quote": "9 משטרים, לא 3: N_A 39→40→42→45→49→45→34→37→37, K 39→40→42→45→49→45→10→8→7; כל מעבר הוא קפיצה בתאריך אחד ולא ירידה הדרגתית",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: משטרים",
+   "status": "documented",
+   "related": "structural_breaks: 11 מקטעים (מפצל את R1 ל־S1, S2, S3); segments.csv",
+   "t": "2026-11-23 21:29:50Z"
+  },
+  {
+   "id": "F0233",
+   "src": "analysis_scripts/generator/GENERATOR_REPORT.md:68",
+   "quote": "N_viable לפי משטר: R1 C(39,6)·33 = 107,666,559; R2 130,504,920; R3 188,848,296; R4 317,657,340; R5 C(49,6)·43 = 601,304,088; R6 317,657,340; R7 C(34,6)·10 = 13,449,040; R8 18,598,272; R9 C(37,6)·7 = 16,273,488",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: גודל מרחב לפי משטר",
+   "status": "reproduced",
+   "related": "בדיקה חשבונית שלי: כל 9 הערכים תואמים (C(N_A,6)·(N_A−6) כשיש הפרדה, C(N_A,6)·K אחרת)",
+   "t": "2026-11-23 21:29:50Z"
+  },
+  {
+   "id": "F0234",
+   "src": "analysis_scripts/generator/GENERATOR_REPORT.md:108",
+   "quote": "R5 (14.09.1993–04.07.2000): הופעה אחרונה של 46–49 ב־04.07.2000. מ־08.07.2000 שתי שורות בשבוע; R6 מתחיל ב־08.07.2000",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: גבול המשטר R5→R6 והופעת השבת",
+   "status": "reproduced",
+   "related": "F0041 (CSV:1657), F0033",
+   "t": "2026-11-23 21:29:50Z"
+  },
+  {
+   "id": "F0235",
+   "src": "analysis_scripts/generator/GENERATOR_REPORT.md:115",
+   "quote": "שלושת המשטרים 2,045 / 851 / 1,662 משוחזרים בדיוק בחיתוך לפי לוח השנה (01.04.2004, 01.01.2012); שינויי הכללים בפועל ב־12.03.2004 וב־03.03.2011",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: המודל המותנה",
+   "status": "reproduced",
+   "related": "mapping/recompute/piecewise_regimes.output.txt",
+   "t": "2026-11-23 21:29:50Z"
+  },
+  {
+   "id": "F0236",
+   "src": "analysis_scripts/generator/GENERATOR_REPORT.md:143",
+   "quote": "autocorr של Δrank בפיגור 1 על הסדרה המאוחדת: −0.496; autocorr של rank 0.522; של Abc 0.507",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: זיכרון מאוחד",
+   "status": "reproduced",
+   "related": "חישוב חוזר: −0.4960, 0.5222, 0.5068–0.5069 (momentum.output.txt, pooled_acf.json)",
+   "t": "2026-11-23 21:29:50Z"
+  },
+  {
+   "id": "F0237",
+   "src": "analysis_scripts/generator/GENERATOR_REPORT.md:147",
+   "quote": "אם z_t בלתי תלויים, ל־Δz_t יש autocorr של בדיוק −0.5 בפיגור 1, כתוצאה מתמטית; לכן ה'מומנטום' −0.47 עד −0.50 הוא מה שצפוי בהיעדר זיכרון",
+   "domain": "algebra",
+   "kind": "claim",
+   "topic": "המערכת כולה: פרשנות התנופה",
+   "status": "documented",
+   "related": "AUDIT_REPORT_blind_audit.md:189 (F0026)",
+   "t": "2026-11-23 21:29:50Z"
+  },
+  {
+   "id": "F0238",
+   "src": "analysis_scripts/generator/GENERATOR_REPORT.md:161",
+   "quote": "R9 (S11, 1,749 שורות): acf1 rank 0.036, Abc 0.055, Δrank −0.484; Ljung–Box (20) rank p=0.50, Abc p=0.52; חפיפה בין עוקבות 0.993 מול 0.973 צפוי",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: תלות בין שורות בתוך משטר",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:29:50Z"
+  },
+  {
+   "id": "F0239",
+   "src": "analysis_scripts/generator/GENERATOR_REPORT.md:167",
+   "quote": "ΔAbc mod 7 בתוך R9: 232 / 281 / 236 / 233 / 241 / 256 / 269 (1,748), χ² = 9.0, p = 0.17",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: ΔAbc mod 7 ב־S11",
+   "status": "reproduced",
+   "related": "חישוב חוזר: אותן ספירות (dabc_mod7.output.txt); F0095",
+   "t": "2026-11-23 21:29:50Z"
+  },
+  {
+   "id": "F0240",
+   "src": "analysis_scripts/generator/GENERATOR_REPORT.md:182",
+   "quote": "בתוך כל משטר המבחנים לא מצאו תלות בין שורות עוקבות ולא סטייה מאחידות. זה תיאור סטטיסטי של התוצאות בלבד, שאינו מזהה את התהליך. הבדיקות לא שוללות מנגנון דטרמיניסטי או לא־ליניארי שאינן רגישות אליו",
+   "domain": "none",
+   "kind": "interpretation",
+   "topic": "המערכת כולה: היקף בדיקות התלות",
+   "status": "documented",
+   "related": "F0027",
+   "t": "2026-11-23 21:29:50Z"
+  },
+  {
+   "id": "F0241",
+   "src": "analysis_scripts/generator/GENERATOR_REPORT.md:93",
+   "quote": "Abc ∈ A ב־R8: 54 מול 36.8 צפויות (z = 3.1, p = 0.002 בבדיקה בודדת; אחרי תיקון לכ־45 בדיקות p ≈ 0.09)",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: יחס Abc לשישייה ב־R8",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:29:50Z"
+  },
+  {
+   "id": "F0242",
+   "src": "analysis_scripts/generator/STAGE2_COLEX_REPORT.md:66",
+   "quote": "R6, 2000-07-08 (השבת הראשונה): (6, 13, 31, 32, 33, 37) · Abc 10, z = 98,314,389, rank = 2,184,764 (K = 45)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי ושבת: השורה הראשונה ביום שבת",
+   "status": "reproduced",
+   "related": "R1/data/stage2_colex_formal.csv:1657 (אותה שורה: K=45, z זהה)",
+   "t": "2026-11-23 21:30:05Z"
+  },
+  {
+   "id": "F0243",
+   "src": "analysis_scripts/generator/STAGE2_COLEX_REPORT.md:53",
+   "quote": "R9: rank מקסימלי שנצפה 2,324,532 מתוך C(37,6) = 2,324,784; z מקסימלי 16,271,725 מתוך 16,273,488",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: כיסוי המרחב ב־S11",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:30:05Z"
+  },
+  {
+   "id": "F0244",
+   "src": "analysis_scripts/generator/STAGE2_COLEX_REPORT.md:68",
+   "quote": "R8 מתחיל ב־2009-02-07 (1, 4, 5, 6, 19, 30 · 8)",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: גבולות משטרים",
+   "status": "clarify",
+   "related": "structural_breaks / segments.csv: S10 (N_A=37, K=8) מתחיל ב־2009-02-28; GENERATOR_REPORT:207 – מרווח אי־ודאות של 24 שורות בין R7 ל־R8",
+   "t": "2026-11-23 21:30:05Z"
+  },
+  {
+   "id": "F0245",
+   "src": "analysis_scripts/generator/STAGE2_STEPS.md:20",
+   "quote": "11 דוגמאות פענוח מלאות של rank ו־z, כולל השורה האחרונה 2026-11-07 (שבת): (2,27,28,32,35,36)·3 → rank 1,936,132, z 13,552,926",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: קידוד colex – דוגמאות",
+   "status": "reproduced",
+   "related": "mapping/recompute/stage2_steps_check.output.txt (132/132 שורות)",
+   "t": "2026-11-23 21:30:38Z"
+  },
+  {
+   "id": "F0246",
+   "src": "analysis_scripts/generator/STAGE2_STEPS.md:579",
+   "quote": "1983-04-19: הלוך־חזור: זהה לקלט ✓",
+   "domain": "none",
+   "kind": "claim",
+   "topic": "המערכת כולה: איכות נתונים",
+   "status": "reproduced",
+   "related": "זהה לקלט הממוין; הקלט הגולמי [6,12,13,31,34,33] (F0037); STAGE2_COLEX_REPORT:15 כותב 'מוחזרת ממוינת' | בירור (colex_steps.py:36): ההשוואה מתבצעת מול הקלט הממוין, ובעמודת roundtrip ב־colex_steps.csv השורה מסומנת sorted",
+   "t": "2026-11-23 21:30:38Z"
+  },
+  {
+   "id": "F0247",
+   "src": "analysis_scripts/generator/analyze_generator.py:165",
+   "quote": "חישוב חוזר: הרצת analyze_generator.py על R1/data/jspreadsheet.xlsx משחזרת בדיוק את generator_results.json ואת jspreadsheet_mapped.csv; מאוחד: acf1 rank 0.52222, Abc 0.50679, y 0.36849, Q 0.00001, Δrank −0.49603; מתאם עם הזמן Abc −0.59911, rank −0.27450",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: מחולל – שחזור",
+   "status": "reproduced",
+   "related": "mapping/recompute/generator/analyze_generator.output.txt",
+   "t": "2026-11-23 21:30:58Z"
+  },
+  {
+   "id": "F0248",
+   "src": "analysis_scripts/generator/colex_codec.py:56",
+   "quote": "חישוב חוזר: encode 4,558/4,558; decode מדויק 4,557, ממוין בלבד 1 (1983-04-19); rank בתוך הסימפלקס 4,558/4,558",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: קידוד colex לפי משטר",
+   "status": "reproduced",
+   "related": "mapping/recompute/generator/colex_codec.output.txt",
+   "t": "2026-11-23 21:31:16Z"
+  },
+  {
+   "id": "F0249",
+   "src": "analysis_scripts/generator/colex_steps.py:36",
+   "quote": "ok = (vec == tuple(sorted(six)) and abc_back == abc) – ההלוך־חזור נבדק מול הקלט הממוין; השורה 1983-04-19 מסומנת sorted בעמודת roundtrip",
+   "domain": "none",
+   "kind": "method",
+   "topic": "המערכת כולה: איכות נתונים",
+   "status": "reproduced",
+   "related": "בירור לממצא STAGE2_STEPS.md:579",
+   "t": "2026-11-23 21:31:16Z"
+  },
+  {
+   "id": "F0250",
+   "src": "analysis_scripts/generator/generator_results.json:1",
+   "quote": "הפרת ההפרדה היחידה (Abc ∈ A ב־R1–R6): 1971-12-21, id 7151, A=(6,18,21,24,28,36), Abc=6",
+   "domain": "combinatorics",
+   "kind": "data",
+   "topic": "המערכת כולה: הפרדת Abc מהשישייה",
+   "status": "reproduced",
+   "related": "בשבר המבני הפורמלי התאריך הזה נמצא במקטע S2 (1971-12-07..1971-12-21, N_A=36, K=8, separation=False, segments.csv), כלומר במקטע שבו אין כלל הפרדה",
+   "t": "2026-11-23 21:32:37Z"
+  },
+  {
+   "id": "F0251",
+   "src": "analysis_scripts/generator/generator_results.json:1",
+   "quote": "בתוך כל משטר: acf1 של rank בין −0.128 (R2) ל־0.089 (R1); acf1 של Δrank בין −0.546 ל־−0.448; Ljung–Box p בין 0.176 ל־0.994; R9: טבלת מעבר Abc χ²=47.04, p=0.103; 0 מצבים חוזרים ב־R9",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: תלות בין שורות בתוך משטר",
+   "status": "reproduced",
+   "related": "mapping/recompute/generator/generator_results.json",
+   "t": "2026-11-23 21:32:37Z"
   }
  ],
  "archive_done": [

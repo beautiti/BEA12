@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 137/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 426.
+קבצים: 148/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 459.
 
 
 ## (שורש)
@@ -574,17 +574,50 @@
   - [x] (נתונים) 4,558 שורות: מזהה, תאריך (שני פורמטים), Rank, Delta_Rank, Abc, Delta_Abc; מסודר לפי id עולה (לא כרונולוגית)
   - [x] (בדיקה) בדיקה בפייתון של כל השורות: 4,558/4,558 תואמות לגולמי (תאריך, Rank colex על x בסדר הגולמי, Abc); עמודות Delta עקביות עם השורות העוקבות
   - [x] (בדיקה) מדדים בסדר הקובץ (id): r(z)=0.5219, r(dz)=−0.4949, ממוצע dz −9,633.14 – גם בסדר הזה הערכים 0.5291 ו־−0.4728 אינם מתקבלים
-- [ ] #138 `analysis_scripts/generator/GENERATOR_REPORT.md`
-- [ ] #139 `analysis_scripts/generator/STAGE2_COLEX_REPORT.md`
-- [ ] #140 `analysis_scripts/generator/STAGE2_STEPS.md`
-- [ ] #141 `analysis_scripts/generator/analyze_generator.py`
-- [ ] #142 `analysis_scripts/generator/colex_codec.py`
-- [ ] #143 `analysis_scripts/generator/colex_roundtrip.csv`
-- [ ] #144 `analysis_scripts/generator/colex_roundtrip_summary.json`
-- [ ] #145 `analysis_scripts/generator/colex_steps.csv`
-- [ ] #146 `analysis_scripts/generator/colex_steps.py`
-- [ ] #147 `analysis_scripts/generator/generator_results.json`
-- [ ] #148 `analysis_scripts/generator/jspreadsheet_mapped.csv`
+- [x] #138 `analysis_scripts/generator/GENERATOR_REPORT.md`
+  - [x] (בדיקה) סעיף 1: unrank(rank)=A ב־4,557/4,557; התאמה לקובץ 52 ב־4,557/4,558 (מזהה 8316 שונה); z חח״ע בתוך כל משטר; טבלת z לפי R1–R9
+  - [x] (בדיקה) סעיף 2: אקסיומות P1–P4 לכל משטר; N_viable לפי משטר (בדקתי בחישוב: 107,666,559; 130,504,920; 188,848,296; 317,657,340; 601,304,088; 13,449,040; 18,598,272; 16,273,488 ✓); 3 חריגות א׳ (8316), ב׳ (21.12.1971, Abc∈A), ג׳ (שורה כפולה 22.12.1981/29.12.1981); Abc∈A ב־R7–R9: 443 מול 416 צפויות
+  - [x] (מדידה) סעיף 3: 9 משטרים R1–R9 עם תאריכי גבול, N_A, K ו־P4; R5 מסתיים 04.07.2000 ('מ־08.07.2000 שתי שורות בשבוע'); חיתוך לוח שנה 01.04.2004 / 01.01.2012 משחזר 2,045/851/1,662
+  - [x] (בדיקה) סעיף 4א: המתאמים המאוחדים משוחזרים (rank 0.522, Abc 0.507, y 0.368, Q 0.000, Abc~זמן −0.599, rank~זמן −0.2745, Δrank −0.496) ומוסברים בחיבור המשטרים ובכך שלהפרשים יש autocorr של −0.5
+  - [x] (בדיקה) סעיף 4ב: בתוך כל משטר acf1 של rank בין −0.128 ל־0.089, Ljung–Box p ≥ 0.18; ב־R9 acf בפיגורים 1–5 בתוך ±0.048; טבלת מעבר Abc 7×7 χ²=47.0 p=0.10; ΔAbc mod 7 ב־R9 χ²=9.0 p=0.17; אחידות מספרים ו־Abc; אין מצב חוזר ב־R9
+  - [x] (טענה) סעיף 4ג: האופרטור שהנתונים תומכים בו: בתוך משטר P(z_{t+1}|עבר) = 1/N_viable, כתיאור סטטיסטי בלבד שאינו קובע את התהליך; הבדיקות לא שוללות מנגנון שאינן רגישות אליו
+  - [x] (טענה) סעיף 5: טבלת השוואה לטענות קודמות; סעיף 6: מגבלות (גבולות כמרווחים, R7→R8, ריבוי השוואות, תת־משטר אפשרי ב־R1)
+- [x] #139 `analysis_scripts/generator/STAGE2_COLEX_REPORT.md`
+  - [x] (בדיקה) Ranking 4,558/4,558; Unranking 4,557 בדיוק ו־1 ממוינת; rank < C(N_A,6) 4,558/4,558; אקסיומות בפענוח 4,558/4,558
+  - [x] (מדידה) טבלת מרחב לפי משטר: rank ו־z מקסימליים שנצפו מול C(N_A,6) ו־K·C(N_A,6) – בכל משטר השורות מגיעות כמעט עד קצה המרחב
+  - [x] (בדיקה) דוגמת פענוח לשורה הראשונה בכל משטר, R1–R9
+- [x] #140 `analysis_scripts/generator/STAGE2_STEPS.md`
+  - [x] (שיטה) שורות 1–18: מקרא עמודות colex_steps.csv (63 עמודות)
+  - [x] (בדיקה) 11 דוגמאות מלאות (השורה הראשונה בכל משטר R1–R9, השורה האחרונה 2026-11-07, והשורה 1983-04-19): 132 שורות טבלה (איברי rank ושלבי פענוח חמדני) נבדקו בפייתון – 0 שגיאות; rank ו־z בכל דוגמה תואמים לחישוב חוזר
+  - [x] (בדיקה) בדוגמת 1983-04-19 הווקטור מוצג ממוין (6,12,13,31,33,34), ונכתב 'הלוך־חזור: זהה לקלט ✓', אף שבקובץ הגולמי הסדר הוא 34, 33
+- [x] #141 `analysis_scripts/generator/analyze_generator.py`
+  - [x] (שיטה) שורות 27–44: טבלת 9 משטרים REG (תאריכים, N_A, K, הפרדה)
+  - [x] (שיטה) שורות 46–56: rank colex על השישייה הממוינת, z = K·rank + (Abc−1)
+  - [x] (שיטה) שורות 58–83: χ², נורמלי, corr, acf, Ljung–Box (מימוש עצמאי)
+  - [x] (בדיקה) שורות 87–134: אקסיומות ובדיקות לכל משטר: אחידות מספרים ו־Abc, Abc∈A, N_viable, ממוצע rank, acf, חפיפה בין עוקבות, מצבים חוזרים
+  - [x] (בדיקה) שורות 136–163: מאוחד מול R9: acf, טבלת מעבר Abc 7×7, ΔAbc mod 7, מצבים חוזרים, הלוך־חזור unrank
+  - [x] (בדיקה) חישוב חוזר (mapping/recompute/generator/): generator_results.json זהה לחלוטין, ו־jspreadsheet_mapped.csv זהה בייט לבייט
+- [x] #142 `analysis_scripts/generator/colex_codec.py`
+  - [x] (שיטה) rank, unrank (עם assert על הסימפלקס), encode(six,abc,date), decode(z,date), K ו־N_A לפי 9 המשטרים
+  - [x] (בדיקה) חישוב חוזר: colex_roundtrip.csv זהה בייט לבייט, colex_roundtrip_summary.json זהה; encode_ok 4,558, decode_exact 4,557, sorted_only 1, rank_inside_simplex 4,558
+- [x] #143 `analysis_scripts/generator/colex_roundtrip.csv`
+  - [x] (נתונים) 4,559 שורות (כותרת + 4,558): date, id, regime, N_A, K, Q..y, Abc, rank, z, dec_*, roundtrip
+  - [x] (בדיקה) זהה בייט לבייט לפלט ההרצה החוזרת של colex_codec.py (#142), כלומר כל השורות מאומתות
+- [x] #144 `analysis_scripts/generator/colex_roundtrip_summary.json`
+  - [x] (בדיקה) פוענח במלואו כ־JSON והושווה לפלט ההרצה החוזרת: זהה (rows 4,558; לכל משטר rows, exact, rank_max, C(N_A,6), z_max, z_space; דוגמה מכל משטר)
+- [x] #145 `analysis_scripts/generator/colex_steps.csv`
+  - [x] (נתונים) 4,559 שורות × 63 עמודות: כל איברי הביניים של Ranking ו־Unranking, אקסיומות וסטטוס
+  - [x] (בדיקה) זהה בייט לבייט לפלט ההרצה החוזרת של colex_steps.py; 4,557 exact ו־1 sorted
+- [x] #146 `analysis_scripts/generator/colex_steps.py`
+  - [x] (שיטה) rank_steps, unrank_steps עם עדות C(x−1,k) ≤ שארית < C(x,k), trace, md_example; ההלוך־חזור (ok) נבדק מול הקלט הממוין
+  - [x] (בדיקה) חישוב חוזר: colex_steps.csv ו־STAGE2_STEPS.md זהים בייט לבייט; rows 4558, roundtrip ok 4558, axioms 4558, examples 11. ספירה בפייתון: 4,557 exact ו־1 sorted (1983-04-19)
+- [x] #147 `analysis_scripts/generator/generator_results.json`
+  - [x] (בדיקה) פוענח במלואו: 13 מפתחות; זהה לחלוטין לפלט ההרצה החוזרת של analyze_generator.py (#141)
+  - [x] (מדידה) לכל משטר R1–R9: n, N_viable, acf1 של rank, Abc ו־Δrank, p של אחידות מספרים ו־Abc, Abc∈A מול צפוי, z של חפיפה, Ljung–Box, מצבים כפולים
+  - [x] (מדידה) אקסיומות: 4,557 בסדר חזק (חריגה: 1983-04-19, id 8316); הפרת הפרדה: 1971-12-21, id 7151; dup_rows_global 1; dup_sets_global 5
+- [x] #148 `analysis_scripts/generator/jspreadsheet_mapped.csv`
+  - [x] (נתונים) 4,559 שורות: date, id, xlsx_row, regime, N_A, K, Q..y, Abc, colex_rank, z – בסדר כרונולוגי
+  - [x] (בדיקה) זהה בייט לבייט לפלט ההרצה החוזרת של analyze_generator.py (#141)
 - [ ] #149 `analysis_scripts/lattice_path/lattice_path.py`
 - [ ] #150 `analysis_scripts/lattice_path/lattice_path_output.txt`
 - [ ] #151 `analysis_scripts/math_compute/compute_all.py`

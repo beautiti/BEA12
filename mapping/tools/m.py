@@ -214,6 +214,8 @@ def cmd_batch(a):
     st = get_state()
     if b['path'] not in st['opened']:
         sys.exit('file not opened')
+    if b['path'] != st['opened'][-1]:
+        sys.exit(f"batch path {b['path']} is not the file opened last ({st['opened'][-1]})")
     for k, t in b.get('items', []):
         assert k in KINDS, k
         st['items'].setdefault(b['path'], []).append({'text': t, 'kind': k})
