@@ -1973,6 +1973,103 @@
    "t": "2026-11-23 21:36:25Z",
    "type": "note",
    "text": "סיום analysis_scripts/relations (2/2). מעבר ל־analysis_scripts/signature."
+  },
+  {
+   "t": "2026-11-23 21:36:51Z",
+   "type": "open",
+   "n": 160,
+   "path": "analysis_scripts/signature/verify_signature.py",
+   "sha256": "368c21468bdbe7ec18c0153ed672d80287f9abc55eb16c7b0e0504526774ac65",
+   "lines": 57,
+   "bytes": 5359,
+   "mode": "קריאה מלאה, 57 שורות; הורץ מחדש, והפלט זהה",
+   "summary": "אימות החתימה הפורמלית z על כל 16,273,488 המצבים: rank ו־z חח״ע ועל, הפיכות מלאה, זהויות G ו־S, ו־E2–E7 על D (16,202,683). בדיקת Φ_Total על S11 עם רשימת המפרים."
+  },
+  {
+   "t": "2026-11-23 21:36:51Z",
+   "type": "open",
+   "n": 161,
+   "path": "analysis_scripts/signature/verify_signature_output.txt",
+   "sha256": "c77d90614365449dd64a1ce150ff7778a5a24d256cd03ed4cf10b659f2f5c563",
+   "lines": 24,
+   "bytes": 1872,
+   "mode": "קריאה מלאה, 24 שורות; זהה בייט לבייט לחישוב החוזר",
+   "summary": "פלט אימות החתימה: התחום, rank, z והפיכות מאומתים על כל D. ΣG ו־ΣS הם זהויות. E2–E7 על D נותנים 16,202,683. ב־S11 מתקיימים ב־1,743/1,749 שורות, 6 מפרות."
+  },
+  {
+   "t": "2026-11-23 21:36:51Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/signature (2/2). מעבר ל־analysis_scripts/stage1_sec2."
+  },
+  {
+   "t": "2026-11-23 21:37:17Z",
+   "type": "open",
+   "n": 162,
+   "path": "analysis_scripts/stage1_sec2/stage1_sec2_params.csv",
+   "sha256": "914348b47655787e33bf305df1b32a67c0238fcca6f6549cd5703c68d05dc33c",
+   "lines": 4559,
+   "bytes": 386572,
+   "mode": "קריאה מלאה דרך השוואה בייט לבייט לפלט שהופק מחדש (cmp), 4,559 שורות",
+   "summary": "פרמטרי K ו־N_A וכלל ההפרדה לכל שורה, לפי הגדרת המשתמש (R1–R6: 49/49 עם הפרדה; R9: 7/37; R7 ו־R8 לא הוגדרו), עם שלוש עמודות בדיקה."
+  },
+  {
+   "t": "2026-11-23 21:37:17Z",
+   "type": "open",
+   "n": 163,
+   "path": "analysis_scripts/stage1_sec2/stage1_sec2_params.py",
+   "sha256": "3826fec8ffb91224f785f9a066fd20e492697345b9d1793fe8fc2b065f067d43",
+   "lines": 70,
+   "bytes": 4127,
+   "mode": "קריאה מלאה, 71 שורות; הורץ מחדש, והפלט זהה",
+   "summary": "שלב 1, סעיף 2: מקצה לכל שורה K, N_A וכלל הפרדה לפי הגדרת המשתמש ובודק שלושה כללים. ההרצה החוזרת זהה בייט לבייט."
+  },
+  {
+   "t": "2026-11-23 21:37:17Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/stage1_sec2 (2/2). מעבר ל־analysis_scripts/stage1_time."
+  },
+  {
+   "t": "2026-11-23 21:37:39Z",
+   "type": "open",
+   "n": 164,
+   "path": "analysis_scripts/stage1_time/stage1_time_analysis.py",
+   "sha256": "972501b0aa8e71597bcdb98ee191b602af21f4761fd034b1c422079730d75930",
+   "lines": 150,
+   "bytes": 10294,
+   "mode": "קריאה מלאה, 150 שורות; הורץ מחדש, ושני הפלטים זהים",
+   "summary": "שלב 1, ציר הזמן: שינויי ימי המועדים בשבוע, מרווחי ימים לפי משטר, ו־80 מבחנים של קשר בין התאריך לבין Q..y ו־Abc בתוך כל משטר. ההרצה החוזרת זהה."
+  },
+  {
+   "t": "2026-11-23 21:38:09Z",
+   "type": "open",
+   "n": 165,
+   "path": "analysis_scripts/stage1_time/stage1_time_output.txt",
+   "sha256": "7a5a918aa4d7693150822dea9eba4438ba4f57f43a9cbad93707355d98dbc765",
+   "lines": 277,
+   "bytes": 18476,
+   "mode": "קריאה מלאה, 277 שורות; זהה בייט לבייט לחישוב החוזר",
+   "summary": "פלט ציר הזמן: ימי השבוע לפי שנה, שבת מופיעה מ־2000-07-08, הרכב הימים לאורך השנים ורצפי לוח זמנים, מרווחים לפי משטר (מ־R6 בעיקר 3 ו־4 ימים), ו־80 מבחנים של תאריך מול ערכים: 3 עם p<0.05, ביניהם R6 (שלישי מול שבת) בעמודה E עם p=0.043. אף אחד לא מובהק אחרי בונפרוני."
+  },
+  {
+   "t": "2026-11-23 21:38:09Z",
+   "type": "note",
+   "text": "תיקון הפניה בממצא F0294: F0265 ← F0273 (אומת בשליפה מהמרשם)"
+  },
+  {
+   "t": "2026-11-23 21:38:27Z",
+   "type": "open",
+   "n": 166,
+   "path": "analysis_scripts/stage1_time/stage1_time_results.json",
+   "sha256": "fcd1dec0761702715b8de8fe2fbce85993972c1db72f1bdfcd76b533371566ad",
+   "lines": 704,
+   "bytes": 14256,
+   "mode": "קריאה מלאה כ־JSON (703 שורות); השוואה מלאה לפלט שהופק מחדש",
+   "summary": "תוצאות ציר הזמן בפורמט מכונה: הופעה ראשונה ואחרונה של כל יום, מרווחים לפי משטר, ו־98 רשומות מבחן. זהה לפלט ההרצה החוזרת."
+  },
+  {
+   "t": "2026-11-23 21:38:28Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/stage1_time (3/3). מעבר ל־analysis_scripts/stage2."
   }
  ],
  "items": {
@@ -4235,6 +4332,80 @@
     "text": "חישוב חוזר (1.5 שניות): הפלט זהה בייט לבייט ל־relations_output.txt",
     "kind": "test"
    }
+  ],
+  "analysis_scripts/signature/verify_signature.py": [
+   {
+    "text": "אימות החתימה z: D = Δ⁶₃₇ × {1..7} → [0, 16,273,487] במנייה מלאה, ו־Φ_Total על המרחב ועל S11",
+    "kind": "method"
+   },
+   {
+    "text": "חישוב חוזר: הפלט זהה בייט לבייט ל־verify_signature_output.txt",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/signature/verify_signature_output.txt": [
+   {
+    "text": "24 שורות: 14 ✓, 5 ✗, 1 —; זהה בייט לבייט לחישוב החוזר",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/stage1_sec2/stage1_sec2_params.csv": [
+   {
+    "text": "4,559 שורות: date, id, xlsx_row, regime, K, N_A, separation_rule, param_source, Q..y, Abc, ושלוש עמודות בדיקה",
+    "kind": "data"
+   },
+   {
+    "text": "זהה בייט לבייט לפלט ההרצה החוזרת של stage1_sec2_params.py",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/stage1_sec2/stage1_sec2_params.py": [
+   {
+    "text": "PARAMS: R1–R6 K=N_A=49 עם הפרדה ('הגדרת המשתמש'); R7 10/34 ו־R8 8/37 ('לא הוגדר בבקשה'); R9 7/37",
+    "kind": "method"
+   },
+   {
+    "text": "חישוב חוקר: CSV זהה; 6 ערכים ≤ N_A 4,558/4,558; Abc ≤ K 4,558/4,558; הפרדה ב־R1–R6 2,038/2,039 (חריגה: 1971-12-21, id 7151, Abc=6)",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/stage1_time/stage1_time_analysis.py": [
+   {
+    "text": "(א) ימי המועדים לפי שנה, הופעה ראשונה ואחרונה של כל יום, רצפי לוח זמנים בחלון נע של 56 יום; (ב) מרווחי ימים לפי משטר; (ג) 80 מבחני קשר בין התאריך לערכים בתוך כל משטר",
+    "kind": "method"
+   },
+   {
+    "text": "מבחנים ב־(ג): יום בשבוע × Abc (χ² או ANOVA), יום בשבוע → ממוצע לכל עמודה, חודש → Abc וסכום, מגמה, יום בחודש, Abc = מספר היום בשבוע, ΔAbc mod 7 = מרווח ימים mod 7",
+    "kind": "test"
+   },
+   {
+    "text": "חישוב חוזר: stage1_time_output.txt ו־stage1_time_results.json זהים לחלוטין (הסקריפט נערך אחרי הרישום, לפי REGISTRY_LOG:908, והפלטים השמורים תואמים לגרסה הנוכחית)",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/stage1_time/stage1_time_output.txt": [
+   {
+    "text": "(א) ימי השבוע לפי שנה, 1968–2026; שינויים בהרכב הימים הקבועים; הופעה ראשונה ואחרונה של כל יום; 76 רצפי לוח זמנים (חלון 56 יום)",
+    "kind": "data"
+   },
+   {
+    "text": "(ב) מרווחי ימים לפי משטר R1–R9",
+    "kind": "measurement"
+   },
+   {
+    "text": "(ג) 80 מבחנים עם p, מתוכם 3 מתחת ל־0.05 (צפוי במקרה 4.0), ו־0 אחרי בונפרוני; בנוסף ספירות Abc = מספר היום בשבוע ו־ΔAbc mod 7 = מרווח ימים mod 7",
+    "kind": "test"
+   },
+   {
+    "text": "זהה בייט לבייט לחישוב החוזר",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/stage1_time/stage1_time_results.json": [
+   {
+    "text": "פוענח במלואו: weekday_first_last (7 ימים), gaps (R1–R9), tests (98 רשומות: 80 עם p ו־18 ספירות); זהה לחלוטין לפלט ההרצה החוזרת",
+    "kind": "test"
+   }
   ]
  },
  "done": [
@@ -4396,7 +4567,14 @@
   "analysis_scripts/math_corrected/self_check.txt",
   "analysis_scripts/raw/jspreadsheet.xlsx",
   "analysis_scripts/relations/relations_output.txt",
-  "analysis_scripts/relations/relations_space.py"
+  "analysis_scripts/relations/relations_space.py",
+  "analysis_scripts/signature/verify_signature.py",
+  "analysis_scripts/signature/verify_signature_output.txt",
+  "analysis_scripts/stage1_sec2/stage1_sec2_params.csv",
+  "analysis_scripts/stage1_sec2/stage1_sec2_params.py",
+  "analysis_scripts/stage1_time/stage1_time_analysis.py",
+  "analysis_scripts/stage1_time/stage1_time_output.txt",
+  "analysis_scripts/stage1_time/stage1_time_results.json"
  ],
  "opened": [
   ".gitignore",
@@ -4557,7 +4735,14 @@
   "analysis_scripts/math_corrected/self_check.txt",
   "analysis_scripts/raw/jspreadsheet.xlsx",
   "analysis_scripts/relations/relations_output.txt",
-  "analysis_scripts/relations/relations_space.py"
+  "analysis_scripts/relations/relations_space.py",
+  "analysis_scripts/signature/verify_signature.py",
+  "analysis_scripts/signature/verify_signature_output.txt",
+  "analysis_scripts/stage1_sec2/stage1_sec2_params.csv",
+  "analysis_scripts/stage1_sec2/stage1_sec2_params.py",
+  "analysis_scripts/stage1_time/stage1_time_analysis.py",
+  "analysis_scripts/stage1_time/stage1_time_output.txt",
+  "analysis_scripts/stage1_time/stage1_time_results.json"
  ],
  "findings": [
   {
@@ -7694,6 +7879,160 @@
    "status": "reproduced",
    "related": "REGISTRY_LOG:747",
    "t": "2026-11-23 21:36:14Z"
+  },
+  {
+   "id": "F0286",
+   "src": "analysis_scripts/signature/verify_signature_output.txt:6",
+   "quote": "z חד־חד־ערכי ועל: z ממוין = 0, 1, …, 16,273,487; ABC = (z mod 7) + 1 ו־rank = ⌊z/7⌋ על כל 16,273,488; x משוחזר זהה על כל D",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: החתימה z כביג׳קציה",
+   "status": "reproduced",
+   "related": "T18.txt:11",
+   "t": "2026-11-23 21:36:51Z"
+  },
+  {
+   "id": "F0287",
+   "src": "analysis_scripts/signature/verify_signature_output.txt:22",
+   "quote": "Φ_Total (E1–E7) ב־S11: 1743/1749; מפרים: E2 2011-08-30, 2021-04-12; E4 2015-07-28; E6 2015-04-04; E7 2013-09-15, 2015-07-28, 2022-11-01",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: S11",
+   "status": "reproduced",
+   "related": "T05.txt (F0105)",
+   "t": "2026-11-23 21:36:51Z"
+  },
+  {
+   "id": "F0288",
+   "src": "analysis_scripts/stage1_sec2/stage1_sec2_params.py:13",
+   "quote": "לפי הגדרת המשתמש: R1–R6 עם K = 49, N_A = 49 וכלל הפרדה Abc ∉ {Q..y}; R9 עם K = 7, N_A = 37, בלי כלל הפרדה",
+   "domain": "combinatorics",
+   "kind": "definition",
+   "topic": "המערכת כולה: פרמטרים לפי הגדרת המשתמש",
+   "status": "reproduced",
+   "related": "חישוב חוזר: הפרדה מתקיימת ב־2,038/2,039 שורות R1–R6; חריגה יחידה 1971-12-21 (מקטע S2)",
+   "t": "2026-11-23 21:37:17Z"
+  },
+  {
+   "id": "F0289",
+   "src": "analysis_scripts/stage1_time/stage1_time_output.txt:96",
+   "quote": "שבת: 1,282 שורות, ראשונה 2000-07-08, אחרונה 2026-11-07; שלישי: 2,881 שורות, ראשונה 1968-09-03, אחרונה 2026-11-03",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: הופעה ראשונה ואחרונה",
+   "status": "reproduced",
+   "related": "F0032, F0033",
+   "t": "2026-11-23 21:38:09Z"
+  },
+  {
+   "id": "F0290",
+   "src": "analysis_scripts/stage1_time/stage1_time_output.txt:94",
+   "quote": "חמישי: 251 שורות, ראשונה 1985-09-19; רביעי 62 (מ־1985-10-30); ראשון 47 (מ־2000-10-01); שישי 19 (1985-08-02 עד 2012-07-27); שני 16 (1986-04-21 עד 2025-04-28)",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: הימים האחרים",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:38:09Z"
+  },
+  {
+   "id": "F0291",
+   "src": "analysis_scripts/stage1_time/stage1_time_output.txt:75",
+   "quote": "הרכב הימים הקבועים (≥3 שורות בשנה): מ־1968 שלישי; מ־2000 שלישי + שבת; מ־2005 ואילך שלישי + שבת, ולסירוגין חמישי, רביעי או ראשון",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: לוח הזמנים לאורך השנים",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:38:09Z"
+  },
+  {
+   "id": "F0292",
+   "src": "analysis_scripts/stage1_time/stage1_time_output.txt:108",
+   "quote": "רצף לוח זמנים: 2000-07-22 → 2004-01-22 שלישי + שבת (366 שורות); 2014-06-14 → 2017-05-10 שלישי + שבת (306 שורות); בלוקים עונתיים של שלישי + חמישי + שבת (בעיקר יוני–אוגוסט ודצמבר–פברואר)",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: רצפי לוח זמנים",
+   "status": "reproduced",
+   "related": "F0054",
+   "t": "2026-11-23 21:38:09Z"
+  },
+  {
+   "id": "F0293",
+   "src": "analysis_scripts/stage1_time/stage1_time_output.txt:172",
+   "quote": "מרווחי ימים: R1–R5 בעיקר 7 ימים; R6 (מ־2000-07-08): 3 ימים 188, 4 ימים 186; R7: 2:71, 3:247, 4:216; R8: 2:25, 3:105, 4:93; R9: 2:346, 3:737, 4:594, 5:64",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שבת→שלישי (3 ימים) ושלישי→שבת (4 ימים): מרווחים לפי משטר",
+   "status": "reproduced",
+   "related": "F0055",
+   "t": "2026-11-23 21:38:09Z"
+  },
+  {
+   "id": "F0294",
+   "src": "analysis_scripts/stage1_time/stage1_time_output.txt:223",
+   "quote": "R6 (2000-07-08..2004-03-09, שלישי מול שבת): יום בשבוע → ממוצע E: F=4.12 (1,362), p=0.043; R: F=3.61, p=0.058; Q: F=2.95, p=0.087; Abc p=0.396",
+   "domain": "none",
+   "kind": "test",
+   "topic": "שלישי מול שבת: ממוצעי עמודות ב־R6",
+   "status": "reproduced",
+   "related": "לפני תיקון (80 מבחנים, צפוי במקרה 4.0); relations_output.txt:83 (F0273, S8 R p=0.03)",
+   "t": "2026-11-23 21:38:09Z"
+  },
+  {
+   "id": "F0295",
+   "src": "analysis_scripts/stage1_time/stage1_time_output.txt:274",
+   "quote": "R9 (S11): Abc שווה למספר היום בשבוע (א׳=1…ש׳=7) ב־269 שורות, מול 249.9 צפוי; R6: 12 מול 7.8; R7: 62 מול 54.3; R8: 31 מול 28.4",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי ושבת: Abc מול מספר היום בשבוע",
+   "status": "reproduced",
+   "related": "ב־S11 שלישי = 3 ושבת = 7",
+   "t": "2026-11-23 21:38:09Z"
+  },
+  {
+   "id": "F0296",
+   "src": "analysis_scripts/stage1_time/stage1_time_output.txt:275",
+   "quote": "R9: ΔAbc mod 7 = מרווח הימים mod 7 ב־249/1,748, מול 249.7 צפוי; R6: 43/383 מול 54.7",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "שלישי↔שבת: ΔAbc mod 7 מול מרווח הימים mod 7",
+   "status": "reproduced",
+   "related": "הבדיקה שהוצעה ב־GAPS.md:88 (F0047)",
+   "t": "2026-11-23 21:38:09Z"
+  },
+  {
+   "id": "F0297",
+   "src": "analysis_scripts/stage1_time/stage1_time_output.txt:262",
+   "quote": "R9: יום בשבוע × Abc χ²=31.7, df=24, p=0.136; יום בשבוע → ממוצע Q..y p בין 0.155 ל־0.554",
+   "domain": "none",
+   "kind": "test",
+   "topic": "שלישי ושבת: Abc ו־Q..y לפי יום בשבוע ב־S11",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:38:09Z"
+  },
+  {
+   "id": "F0298",
+   "src": "analysis_scripts/stage1_time/stage1_time_output.txt:178",
+   "quote": "R1: חודש → ממוצע Abc F=2.51 (11,682), p=0.004; R7: יום בחודש ↔ Abc r=−0.087, p=0.043",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: לוח שנה ו־Abc",
+   "status": "reproduced",
+   "related": "לפני תיקון; סף בונפרוני 0.00063",
+   "t": "2026-11-23 21:38:09Z"
+  },
+  {
+   "id": "F0299",
+   "src": "analysis_scripts/stage1_time/stage1_time_output.txt:277",
+   "quote": "סה״כ 80 מבחנים: 3 מובהקים ב־0.05 (צפוי במקרה 4.0); 0 אחרי בונפרוני (0.00063)",
+   "domain": "none",
+   "kind": "test",
+   "topic": "שלישי ושבת: היקף בדיקות התאריך מול הערכים",
+   "status": "reproduced",
+   "related": "REGISTRY_LOG:693",
+   "t": "2026-11-23 21:38:09Z"
   }
  ],
  "archive_done": [

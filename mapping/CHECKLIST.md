@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 159/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 486.
+קבצים: 166/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 501.
 
 
 ## (שורש)
@@ -656,13 +656,28 @@
   - [x] (שיטה) 3 מרחבים (D, תאריך×ערכים, נקודות z) × 4 סוגי קשר (סטטיסטי, פונקציונלי, גאומטרי, דרך הכללים), בתוך כל מקטע עם n ≥ 100
   - [x] (שיטה) מימוש עצמאי של χ², ANOVA ו־η², Pearson, אנטרופיה מותנית, KS, וחפיפה היפרגאומטרית צפויה; צבירת כל ערכי ה־p לתיקון בונפרוני
   - [x] (בדיקה) חישוב חוזר (1.5 שניות): הפלט זהה בייט לבייט ל־relations_output.txt
-- [ ] #160 `analysis_scripts/signature/verify_signature.py`
-- [ ] #161 `analysis_scripts/signature/verify_signature_output.txt`
-- [ ] #162 `analysis_scripts/stage1_sec2/stage1_sec2_params.csv`
-- [ ] #163 `analysis_scripts/stage1_sec2/stage1_sec2_params.py`
-- [ ] #164 `analysis_scripts/stage1_time/stage1_time_analysis.py`
-- [ ] #165 `analysis_scripts/stage1_time/stage1_time_output.txt`
-- [ ] #166 `analysis_scripts/stage1_time/stage1_time_results.json`
+- [x] #160 `analysis_scripts/signature/verify_signature.py`
+  - [x] (שיטה) אימות החתימה z: D = Δ⁶₃₇ × {1..7} → [0, 16,273,487] במנייה מלאה, ו־Φ_Total על המרחב ועל S11
+  - [x] (בדיקה) חישוב חוזר: הפלט זהה בייט לבייט ל־verify_signature_output.txt
+- [x] #161 `analysis_scripts/signature/verify_signature_output.txt`
+  - [x] (בדיקה) 24 שורות: 14 ✓, 5 ✗, 1 —; זהה בייט לבייט לחישוב החוזר
+- [x] #162 `analysis_scripts/stage1_sec2/stage1_sec2_params.csv`
+  - [x] (נתונים) 4,559 שורות: date, id, xlsx_row, regime, K, N_A, separation_rule, param_source, Q..y, Abc, ושלוש עמודות בדיקה
+  - [x] (בדיקה) זהה בייט לבייט לפלט ההרצה החוזרת של stage1_sec2_params.py
+- [x] #163 `analysis_scripts/stage1_sec2/stage1_sec2_params.py`
+  - [x] (שיטה) PARAMS: R1–R6 K=N_A=49 עם הפרדה ('הגדרת המשתמש'); R7 10/34 ו־R8 8/37 ('לא הוגדר בבקשה'); R9 7/37
+  - [x] (בדיקה) חישוב חוקר: CSV זהה; 6 ערכים ≤ N_A 4,558/4,558; Abc ≤ K 4,558/4,558; הפרדה ב־R1–R6 2,038/2,039 (חריגה: 1971-12-21, id 7151, Abc=6)
+- [x] #164 `analysis_scripts/stage1_time/stage1_time_analysis.py`
+  - [x] (שיטה) (א) ימי המועדים לפי שנה, הופעה ראשונה ואחרונה של כל יום, רצפי לוח זמנים בחלון נע של 56 יום; (ב) מרווחי ימים לפי משטר; (ג) 80 מבחני קשר בין התאריך לערכים בתוך כל משטר
+  - [x] (בדיקה) מבחנים ב־(ג): יום בשבוע × Abc (χ² או ANOVA), יום בשבוע → ממוצע לכל עמודה, חודש → Abc וסכום, מגמה, יום בחודש, Abc = מספר היום בשבוע, ΔAbc mod 7 = מרווח ימים mod 7
+  - [x] (בדיקה) חישוב חוזר: stage1_time_output.txt ו־stage1_time_results.json זהים לחלוטין (הסקריפט נערך אחרי הרישום, לפי REGISTRY_LOG:908, והפלטים השמורים תואמים לגרסה הנוכחית)
+- [x] #165 `analysis_scripts/stage1_time/stage1_time_output.txt`
+  - [x] (נתונים) (א) ימי השבוע לפי שנה, 1968–2026; שינויים בהרכב הימים הקבועים; הופעה ראשונה ואחרונה של כל יום; 76 רצפי לוח זמנים (חלון 56 יום)
+  - [x] (מדידה) (ב) מרווחי ימים לפי משטר R1–R9
+  - [x] (בדיקה) (ג) 80 מבחנים עם p, מתוכם 3 מתחת ל־0.05 (צפוי במקרה 4.0), ו־0 אחרי בונפרוני; בנוסף ספירות Abc = מספר היום בשבוע ו־ΔAbc mod 7 = מרווח ימים mod 7
+  - [x] (בדיקה) זהה בייט לבייט לחישוב החוזר
+- [x] #166 `analysis_scripts/stage1_time/stage1_time_results.json`
+  - [x] (בדיקה) פוענח במלואו: weekday_first_last (7 ימים), gaps (R1–R9), tests (98 רשומות: 80 עם p ו־18 ספירות); זהה לחלוטין לפלט ההרצה החוזרת
 - [ ] #167 `analysis_scripts/stage2/stage2_colex.csv`
 - [ ] #168 `analysis_scripts/stage2/stage2_colex.py`
 - [ ] #169 `analysis_scripts/stage2/stage2_traces.txt`
