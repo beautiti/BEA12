@@ -2200,6 +2200,82 @@
    "t": "2026-11-23 21:40:44Z",
    "type": "note",
    "text": "סיום analysis_scripts/structural_breaks (3/3). מעבר ל־analysis_scripts/uploads (6 קבצים)."
+  },
+  {
+   "t": "2026-11-23 21:41:24Z",
+   "type": "open",
+   "n": 177,
+   "path": "analysis_scripts/uploads/61d7427c-order_statistics_7.xlsx",
+   "sha256": "2228feeeefe869561cc7b49d9cf89a29468a57d4ffff09651bb582a46d45526f",
+   "lines": null,
+   "bytes": 32716,
+   "mode": "קריאה מלאה בפייתון (openpyxl) של כל 8 הגיליונות; כל גיליון הושווה לחישוב מ־table7_sorted.csv",
+   "summary": "קובץ Excel שהמשתמש העלה: טבלת 328 השורות עם סטטיסטי הסדר S1–S7 ומיקום ABC, ו־7 גיליונות סיכום (חסמים, סטטיסטי סדר, מקור כל מיקום, קבוצות לפי מיקום ABC, מיקום × ערך, קורלציות ושכיחויות). כל הגיליונות תואמים לחישוב מהנתונים."
+  },
+  {
+   "t": "2026-11-23 21:41:34Z",
+   "type": "open",
+   "n": 178,
+   "path": "analysis_scripts/uploads/966b16f7-table_____________.csv",
+   "sha256": "5721fc901273162afb3bef48bba0d597e48e0bb28f1caf23ff80e42b2f98ab1a",
+   "lines": 329,
+   "bytes": 7640,
+   "mode": "קריאה מלאה בפייתון, 329 שורות; השוואה לטבלה הראשית",
+   "summary": "אותן 328 השורות בסדר עמודות אחר (row, ABC, T, Q, E, Y, R, W). זהה ערך־ערך ל־table7_sorted.csv."
+  },
+  {
+   "t": "2026-11-23 21:41:49Z",
+   "type": "open",
+   "n": 179,
+   "path": "analysis_scripts/uploads/combinations_QWERTYABC.csv",
+   "sha256": "c426f661e2af6cb12f87449f77d64253f71c73360192f45ca35ff89f881a415d",
+   "lines": 329,
+   "bytes": 6432,
+   "mode": "קריאה מלאה בפייתון, 329 שורות",
+   "summary": "328 השורות (Q..Y, ABC) בסדר הקובץ, הקלט של הקודק. זהה לטבלה הראשית."
+  },
+  {
+   "t": "2026-11-23 21:41:49Z",
+   "type": "open",
+   "n": 180,
+   "path": "analysis_scripts/uploads/combinations_QWERTYABC_sorted.csv",
+   "sha256": "44d3430e3fbc109ae3847aa70bedb0a8cd2f569f89cd248f30357ce5d28889f9",
+   "lines": 329,
+   "bytes": 6432,
+   "mode": "קריאה מלאה בפייתון, 329 שורות",
+   "summary": "אותן 328 שורות בסדר לקסיקוגרפי ממוין. זהות למיון של הטבלה הראשית."
+  },
+  {
+   "t": "2026-11-23 21:42:03Z",
+   "type": "open",
+   "n": 181,
+   "path": "analysis_scripts/uploads/d20451ca-table7_sorted.csv",
+   "sha256": "0e4f1c1232bfd44bbfc160b67988047dbf29ff0ae2f000a2754578d9d8d9997f",
+   "lines": 329,
+   "bytes": 15419,
+   "mode": "קריאה מלאה בפייתון, 329 שורות × 18 עמודות; כל העמודות הנגזרות חושבו מחדש והשורות הותאמו לגולמי",
+   "summary": "הטבלה הראשית של 328 השורות, שהמשתמש העלה: Q..Y ו־ABC, סטטיסטי הסדר S1..S7 של השורה הממוזגת, מיקום ABC, שוויון ABC לערך בשישייה, ומספר ערכים שונים. כל העמודות תואמות. השורות הן בלוק רציף (id 3976..3649) מהקובץ הגולמי."
+  },
+  {
+   "t": "2026-11-23 21:05:29Z",
+   "type": "note",
+   "text": "עדכון F0045 לשוחזר: 83% שלישי ושבת בחלון 328 אומת (82.9%)"
+  },
+  {
+   "t": "2026-11-23 21:42:38Z",
+   "type": "open",
+   "n": 182,
+   "path": "analysis_scripts/uploads/edc8af2e-C1.xlsx",
+   "sha256": "025bbb3b26c67555f29f958da260fbec981d7ec755f133e68769b87445f9f595",
+   "lines": null,
+   "bytes": 131124,
+   "mode": "קריאה מלאה בפייתון (openpyxl) של כל 7 הגיליונות, גם כנוסחאות וגם כערכים שמורים; עמודות python אומתו מול חישוב חוזר",
+   "summary": "קובץ Excel שהמשתמש העלה: 328 השורות ו־173 בדיקות שמשוות נוסחאות Excel לחישוב python (סטטיסטי סדר, מדדים, שרשרת סדר, חלוקה לפי ABC, דירוגים). כל 173 TRUE."
+  },
+  {
+   "t": "2026-11-23 21:42:38Z",
+   "type": "note",
+   "text": "סיום analysis_scripts/uploads (6/6). מעבר ל־analysis_scripts/verify_claims (4 קבצים)."
   }
  ],
  "items": {
@@ -4640,6 +4716,74 @@
     "text": "base_segments משמש כקלט למקטעים S1–S11 ב־stage2_colex_formal.py",
     "kind": "data"
    }
+  ],
+  "analysis_scripts/uploads/61d7427c-order_statistics_7.xlsx": [
+   {
+    "text": "8 גיליונות: טבלה מאוחדת וממוינת (329×18), חסמים לכל עמודה, סטטיסטי סדר S1–S7, מקור כל מיקום, קבוצות לפי מיקום ABC, מיקום ABC × ערך ABC, קורלציות S1–S7, שכיחות לכל מיקום; ללא נוסחאות",
+    "kind": "data"
+   },
+   {
+    "text": "בדיקה בפייתון (mapping/recompute/order_statistics_7.check.txt): גיליון 1 זהה תא־תא ל־table7_sorted.csv; חסמים ו־S1–S7 0 הפרשים; מקור כל מיקום 0; מיקום×ערך 0; שכיחות 0; קורלציות עד 0.0005 (עיגול ל־3 ספרות)",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/uploads/966b16f7-table_____________.csv": [
+   {
+    "text": "329 שורות, עמודות row, ABC, T, Q, E, Y, R, W (סדר עמודות שונה)",
+    "kind": "data"
+   },
+   {
+    "text": "בדיקה בפייתון: אחרי סידור העמודות, זהה ערך־ערך (כולל row) ל־table7_sorted.csv ב־328/328 שורות",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/uploads/combinations_QWERTYABC.csv": [
+   {
+    "text": "329 שורות: Q..Y, ABC בסדר הקובץ",
+    "kind": "data"
+   },
+   {
+    "text": "בדיקה בפייתון: זהה ל־Q..ABC של table7_sorted.csv בסדר הקובץ, 328/328; זה הקלט של verify_codec.py (#101), שהורץ מחדש",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/uploads/combinations_QWERTYABC_sorted.csv": [
+   {
+    "text": "329 שורות: אותן שורות ממוינות לקסיקוגרפית",
+    "kind": "data"
+   },
+   {
+    "text": "בדיקה בפייתון: זהה ל־sorted(table7) ולאותה קבוצה של שורות; הקלט של הרצת הקודק בסדר ממוין (35/35)",
+    "kind": "test"
+   }
+  ],
+  "analysis_scripts/uploads/d20451ca-table7_sorted.csv": [
+   {
+    "text": "329 שורות × 18 עמודות: row, Q..Y, ABC, S1..S7 (מיון ממוזג), ABC_pos, ABC_tie, distinct_in_row",
+    "kind": "data"
+   },
+   {
+    "text": "בדיקה בפייתון: כל העמודות הנגזרות (S1..S7, ABC_pos, ABC_tie, distinct_in_row) תואמות ב־328/328",
+    "kind": "test"
+   },
+   {
+    "text": "בדיקה בפייתון: שורה k זהה לרשומה הגולמית id = 3977 − k, ב־328/328 (בלוק רציף בסדר הפוך, REGISTRY_LOG:517)",
+    "kind": "test"
+   },
+   {
+    "text": "ימי השבוע של 328 השורות (חישוב שלי מהתאריכים הגולמיים): שבת 137, שלישי 135, חמישי 46, ראשון 7, רביעי 2, שני 1",
+    "kind": "measurement"
+   }
+  ],
+  "analysis_scripts/uploads/edc8af2e-C1.xlsx": [
+   {
+    "text": "7 גיליונות: Checks (173 בדיקות ונוסחת סיכום), Data (328×7), Sorted (SMALL מול python), Measures (13 מדדים), Chain (5 יחסים), Partition (לפי ABC), Ranks (r− ו־r+); 8,231 נוסחאות Excel",
+    "kind": "data"
+   },
+   {
+    "text": "קריאה בפייתון של הערכים השמורים: 173/173 בדיקות TRUE ו־'ALL CHECKS' = TRUE; Data זהה ל־table7; עמודות python ב־Sorted וב־Ranks שוות לחישוב חוזר מהנתונים; Measures, Chain ו־Partition: ערכי Excel = ערכי python",
+    "kind": "test"
+   }
   ]
  },
  "done": [
@@ -4818,7 +4962,13 @@
   "analysis_scripts/stage2_formal/stage2_formal_traces.txt",
   "analysis_scripts/structural_breaks/structural_breaks.py",
   "analysis_scripts/structural_breaks/structural_breaks_output.txt",
-  "analysis_scripts/structural_breaks/structural_breaks_results.json"
+  "analysis_scripts/structural_breaks/structural_breaks_results.json",
+  "analysis_scripts/uploads/61d7427c-order_statistics_7.xlsx",
+  "analysis_scripts/uploads/966b16f7-table_____________.csv",
+  "analysis_scripts/uploads/combinations_QWERTYABC.csv",
+  "analysis_scripts/uploads/combinations_QWERTYABC_sorted.csv",
+  "analysis_scripts/uploads/d20451ca-table7_sorted.csv",
+  "analysis_scripts/uploads/edc8af2e-C1.xlsx"
  ],
  "opened": [
   ".gitignore",
@@ -4996,7 +5146,13 @@
   "analysis_scripts/stage2_formal/stage2_formal_traces.txt",
   "analysis_scripts/structural_breaks/structural_breaks.py",
   "analysis_scripts/structural_breaks/structural_breaks_output.txt",
-  "analysis_scripts/structural_breaks/structural_breaks_results.json"
+  "analysis_scripts/structural_breaks/structural_breaks_results.json",
+  "analysis_scripts/uploads/61d7427c-order_statistics_7.xlsx",
+  "analysis_scripts/uploads/966b16f7-table_____________.csv",
+  "analysis_scripts/uploads/combinations_QWERTYABC.csv",
+  "analysis_scripts/uploads/combinations_QWERTYABC_sorted.csv",
+  "analysis_scripts/uploads/d20451ca-table7_sorted.csv",
+  "analysis_scripts/uploads/edc8af2e-C1.xlsx"
  ],
  "findings": [
   {
@@ -5490,8 +5646,8 @@
    "domain": "none",
    "kind": "claim",
    "topic": "שלישי ושבת: חלון 328",
-   "status": "documented",
-   "related": "R1/data/jspreadsheet.xlsx (ספירת ימי שבוע מלאה)",
+   "status": "reproduced",
+   "related": "R1/data/jspreadsheet.xlsx (ספירת ימי שבוע מלאה) | שוחזר: בחלון 328 שלישי 135 + שבת 137 = 272/328 = 82.9% (table7_sorted.csv:2)",
    "t": "2026-11-23 21:05:29Z"
   },
   {
@@ -8397,6 +8553,50 @@
    "status": "reproduced",
    "related": "",
    "t": "2026-11-23 21:40:33Z"
+  },
+  {
+   "id": "F0310",
+   "src": "analysis_scripts/uploads/61d7427c-order_statistics_7.xlsx:1",
+   "quote": "קבוצות לפי מיקום ABC בשורה הממוזגת (חלון 328): pos 1 – 194 שורות; pos 2 – 103; pos 3 – 30; pos 4 – 1 (ABC=7, השישייה 1,3,5,21,25,30)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מיקום ABC בשורה הממוזגת",
+   "status": "reproduced",
+   "related": "F0087 (verify_structure)",
+   "t": "2026-11-23 21:41:24Z"
+  },
+  {
+   "id": "F0311",
+   "src": "analysis_scripts/uploads/d20451ca-table7_sorted.csv:2",
+   "quote": "חלון 328 השורות (id 3649–3976, 2024-01-02..2026-10-17), לפי ימי שבוע: שבת 137, שלישי 135, חמישי 46, ראשון 7, רביעי 2, שני 1. שלישי ושבת יחד 272/328 = 82.9%",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: הרכב חלון 328",
+   "status": "reproduced",
+   "related": "GAPS.md:32 (F0045, '83%'); חישוב שלי מ־mapping/reads/jspreadsheet.xlsx.records.json",
+   "t": "2026-11-23 21:42:03Z"
+  },
+  {
+   "id": "F0312",
+   "src": "analysis_scripts/uploads/d20451ca-table7_sorted.csv:2",
+   "quote": "שורה k בטבלה = הרשומה הגולמית id 3977−k (328/328): שורה 1 = id 3976 (2026-10-17), שורה 328 = id 3649 (2024-01-02)",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: חלון 328",
+   "status": "reproduced",
+   "related": "REGISTRY_LOG.md:517 (F0065)",
+   "t": "2026-11-23 21:42:03Z"
+  },
+  {
+   "id": "F0313",
+   "src": "analysis_scripts/uploads/edc8af2e-C1.xlsx:1",
+   "quote": "173/173 בדיקות נוסחה ב־Excel (SMALL, COUNTIF, SUMPRODUCT, MAXIFS/MINIFS) שוות לחישוב ב־python על 328 השורות; Q<W<E<R<T<Y בכל 328 השורות, פערים מינימליים 1 ומקסימליים 21, 22, 23, 25, 21",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: חלון 328 – אימות במימוש שני (Excel)",
+   "status": "reproduced",
+   "related": "structure_tests (excel_checks_true = 173/173)",
+   "t": "2026-11-23 21:42:38Z"
   }
  ],
  "archive_done": [

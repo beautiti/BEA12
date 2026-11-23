@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 176/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 522.
+קבצים: 182/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 536.
 
 
 ## (שורש)
@@ -709,12 +709,26 @@
 - [x] #176 `analysis_scripts/structural_breaks/structural_breaks_results.json`
   - [x] (בדיקה) פוענח במלואו: 11 מפתחות (פרמטרי בסיס 10 שברים, base_segments 11, עמודות, gaps 24, יום בשבוע 4); זהה לחלוטין לפלט ההרצה החוזרת
   - [x] (נתונים) base_segments משמש כקלט למקטעים S1–S11 ב־stage2_colex_formal.py
-- [ ] #177 `analysis_scripts/uploads/61d7427c-order_statistics_7.xlsx`
-- [ ] #178 `analysis_scripts/uploads/966b16f7-table_____________.csv`
-- [ ] #179 `analysis_scripts/uploads/combinations_QWERTYABC.csv`
-- [ ] #180 `analysis_scripts/uploads/combinations_QWERTYABC_sorted.csv`
-- [ ] #181 `analysis_scripts/uploads/d20451ca-table7_sorted.csv`
-- [ ] #182 `analysis_scripts/uploads/edc8af2e-C1.xlsx`
+- [x] #177 `analysis_scripts/uploads/61d7427c-order_statistics_7.xlsx`
+  - [x] (נתונים) 8 גיליונות: טבלה מאוחדת וממוינת (329×18), חסמים לכל עמודה, סטטיסטי סדר S1–S7, מקור כל מיקום, קבוצות לפי מיקום ABC, מיקום ABC × ערך ABC, קורלציות S1–S7, שכיחות לכל מיקום; ללא נוסחאות
+  - [x] (בדיקה) בדיקה בפייתון (mapping/recompute/order_statistics_7.check.txt): גיליון 1 זהה תא־תא ל־table7_sorted.csv; חסמים ו־S1–S7 0 הפרשים; מקור כל מיקום 0; מיקום×ערך 0; שכיחות 0; קורלציות עד 0.0005 (עיגול ל־3 ספרות)
+- [x] #178 `analysis_scripts/uploads/966b16f7-table_____________.csv`
+  - [x] (נתונים) 329 שורות, עמודות row, ABC, T, Q, E, Y, R, W (סדר עמודות שונה)
+  - [x] (בדיקה) בדיקה בפייתון: אחרי סידור העמודות, זהה ערך־ערך (כולל row) ל־table7_sorted.csv ב־328/328 שורות
+- [x] #179 `analysis_scripts/uploads/combinations_QWERTYABC.csv`
+  - [x] (נתונים) 329 שורות: Q..Y, ABC בסדר הקובץ
+  - [x] (בדיקה) בדיקה בפייתון: זהה ל־Q..ABC של table7_sorted.csv בסדר הקובץ, 328/328; זה הקלט של verify_codec.py (#101), שהורץ מחדש
+- [x] #180 `analysis_scripts/uploads/combinations_QWERTYABC_sorted.csv`
+  - [x] (נתונים) 329 שורות: אותן שורות ממוינות לקסיקוגרפית
+  - [x] (בדיקה) בדיקה בפייתון: זהה ל־sorted(table7) ולאותה קבוצה של שורות; הקלט של הרצת הקודק בסדר ממוין (35/35)
+- [x] #181 `analysis_scripts/uploads/d20451ca-table7_sorted.csv`
+  - [x] (נתונים) 329 שורות × 18 עמודות: row, Q..Y, ABC, S1..S7 (מיון ממוזג), ABC_pos, ABC_tie, distinct_in_row
+  - [x] (בדיקה) בדיקה בפייתון: כל העמודות הנגזרות (S1..S7, ABC_pos, ABC_tie, distinct_in_row) תואמות ב־328/328
+  - [x] (בדיקה) בדיקה בפייתון: שורה k זהה לרשומה הגולמית id = 3977 − k, ב־328/328 (בלוק רציף בסדר הפוך, REGISTRY_LOG:517)
+  - [x] (מדידה) ימי השבוע של 328 השורות (חישוב שלי מהתאריכים הגולמיים): שבת 137, שלישי 135, חמישי 46, ראשון 7, רביעי 2, שני 1
+- [x] #182 `analysis_scripts/uploads/edc8af2e-C1.xlsx`
+  - [x] (נתונים) 7 גיליונות: Checks (173 בדיקות ונוסחת סיכום), Data (328×7), Sorted (SMALL מול python), Measures (13 מדדים), Chain (5 יחסים), Partition (לפי ABC), Ranks (r− ו־r+); 8,231 נוסחאות Excel
+  - [x] (בדיקה) קריאה בפייתון של הערכים השמורים: 173/173 בדיקות TRUE ו־'ALL CHECKS' = TRUE; Data זהה ל־table7; עמודות python ב־Sorted וב־Ranks שוות לחישוב חוזר מהנתונים; Measures, Chain ו־Partition: ערכי Excel = ערכי python
 - [ ] #183 `analysis_scripts/verify_claims/verify_formulas.py`
 - [ ] #184 `analysis_scripts/verify_claims/verify_formulas_output.txt`
 - [ ] #185 `analysis_scripts/verify_claims/verify_s11_claims.py`
