@@ -218,6 +218,10 @@ def cmd_batch(a):
         sys.exit(f"batch path {b['path']} is not the file opened last ({st['opened'][-1]})")
     for k, t in b.get('items', []):
         assert k in KINDS, k
+    for x in b.get('findings', []):
+        assert x['src'].rsplit(':', 1)[0] in st['opened'], x['src']
+        assert x['domain'] in DOMAINS and x['kind'] in KINDS and x.get('status', 'documented') in STATUSES, x
+    for k, t in b.get('items', []):
         st['items'].setdefault(b['path'], []).append({'text': t, 'kind': k})
     for x in b.get('findings', []):
         assert x['src'].rsplit(':', 1)[0] in st['opened'], x['src']
@@ -247,6 +251,27 @@ def cmd_fid(a):
     for f in get_state()['findings']:
         if a.q in f['src'] or a.q in f['quote']:
             print(f['id'], f['src'], '|', f['quote'][:70])
+
+
+def cmd_dup(a):
+    """Log a file that is byte-identical (sha256) to a file already opened and done."""
+    st = get_state(); rows = {r['path']: r for r in inv()}
+    me = rows[a.path]
+    src = next((p for p in st['done'] if rows[p]['sha256'] == me['sha256'] and p != a.path), None)
+    if src is None:
+        sys.exit('no identical file already read')
+    import filecmp
+    if not filecmp.cmp(os.path.join(ROOT, src), os.path.join(ROOT, a.path), shallow=False):
+        sys.exit('byte comparison failed')
+    n = rows[src]['n']
+    a.mode = f'השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#{n}'
+    a.summary = f'עותק זהה בייט לבייט של `{src}` (#{n}). התוכן, הבדיקות והממצאים נרשמו שם.'
+    cmd_open(a)
+    st = get_state()
+    st['items'].setdefault(a.path, []).append({'text': f'זהה בייט לבייט ל־{src} (#{n})', 'kind': 'test'})
+    if a.path not in st['done']:
+        st['done'].append(a.path)
+    save(STATE, st); render(st)
 
 
 def cmd_note(a):
@@ -326,6 +351,7 @@ def main():
     s = sp.add_parser('finding'); s.add_argument('--src', required=True); s.add_argument('--quote', required=True)
     s.add_argument('--domain', required=True); s.add_argument('--kind', required=True); s.add_argument('--topic', required=True)
     s.add_argument('--status', default='documented'); s.add_argument('--related')
+    s = sp.add_parser('dup'); s.add_argument('path')
     s = sp.add_parser('fid'); s.add_argument('q')
     s = sp.add_parser('adone'); s.add_argument('archive'); s.add_argument('member'); s.add_argument('--summary', required=True)
     s = sp.add_parser('batch'); s.add_argument('file')
@@ -333,7 +359,7 @@ def main():
     sp.add_parser('render')
     a = ap.parse_args()
     {'inventory': cmd_inventory, 'next': cmd_next, 'show': cmd_show, 'open': cmd_open, 'item': cmd_item,
-     'done': cmd_done, 'batch': cmd_batch, 'adone': cmd_adone, 'fid': cmd_fid, 'finding': cmd_finding, 'note': cmd_note, 'render': lambda a: render(get_state())}[a.c](a)
+     'done': cmd_done, 'batch': cmd_batch, 'adone': cmd_adone, 'fid': cmd_fid, 'dup': cmd_dup, 'finding': cmd_finding, 'note': cmd_note, 'render': lambda a: render(get_state())}[a.c](a)
 
 
 if __name__ == '__main__':

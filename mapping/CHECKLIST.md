@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 186/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 542.
+קבצים: 233/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 1429.
 
 
 ## (שורש)
@@ -742,53 +742,940 @@
 
 ## discrete_combinatorial_system
 
-- [ ] #187 `discrete_combinatorial_system/CONVERSIONS.md`
-- [ ] #188 `discrete_combinatorial_system/DOMAINS_MAP.md`
-- [ ] #189 `discrete_combinatorial_system/FINDINGS_TABLE.md`
-- [ ] #190 `discrete_combinatorial_system/FRAMEWORK.md`
-- [ ] #191 `discrete_combinatorial_system/README.md`
-- [ ] #192 `discrete_combinatorial_system/REGISTRY_LOG.md`
-- [ ] #193 `discrete_combinatorial_system/SEGMENTS.md`
-- [ ] #194 `discrete_combinatorial_system/SYNTHESIS.md`
-- [ ] #195 `discrete_combinatorial_system/sources/stage2_colex_formal/stage2_colex_formal.csv`
-- [ ] #196 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/README.md`
-- [ ] #197 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/SHA256SUMS`
-- [ ] #198 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/answer4q.py`
-- [ ] #199 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/chi_D.py`
-- [ ] #200 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/constraints.py`
-- [ ] #201 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/facts4q.py`
-- [ ] #202 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/filter_enum.py`
-- [ ] #203 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/math_axioms.py`
-- [ ] #204 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/math_structure.py`
-- [ ] #205 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/recheck_table.py`
-- [ ] #206 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/run_all.sh`
-- [ ] #207 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/structure_log.py`
-- [ ] #208 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/structure_tests.py`
-- [ ] #209 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/verify_answers.py`
-- [ ] #210 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/verify_structure.py`
-- [ ] #211 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/why_329.py`
-- [ ] #212 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/codec/verify_codec.py`
-- [ ] #213 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt`
-- [ ] #214 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/chi_D.txt`
-- [ ] #215 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_file_order.txt`
-- [ ] #216 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt`
-- [ ] #217 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt`
-- [ ] #218 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt`
-- [ ] #219 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/filter_enum.txt`
-- [ ] #220 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_axioms.txt`
-- [ ] #221 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt`
-- [ ] #222 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt`
-- [ ] #223 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/structure_log.txt`
-- [ ] #224 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/structure_tests.txt`
-- [ ] #225 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt`
-- [ ] #226 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt`
-- [ ] #227 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt`
-- [ ] #228 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/61d7427c-order_statistics_7.xlsx`
-- [ ] #229 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/966b16f7-table_____________.csv`
-- [ ] #230 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/combinations_QWERTYABC.csv`
-- [ ] #231 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/combinations_QWERTYABC_sorted.csv`
-- [ ] #232 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/d20451ca-table7_sorted.csv`
-- [ ] #233 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/edc8af2e-C1.xlsx`
+- [x] #187 `discrete_combinatorial_system/CONVERSIONS.md`
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:11 C1: בקבצים ""אקסיומות המבנה P1–P3"" (math_axioms, ‏build_math_report) ← לפי הקורפוס: **אילוצים שמגדירים את מרחב המצבים D** (תנאי השתייכות לקבוצה סופית) | בסיס: לפי ההגדרה, D = {x : P1∧P2∧P3}. "אקסיומה" במובן "הגדרה" מקובל לשונית בלבד | ממצאים: M5, ‏M6
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:12 C2: בקבצים ""אקסיומה 2, 3, 4"" (math_axioms) ← לפי הקורפוס: **משפטים (למות) שנגזרים מ־P1–P3** | בסיס: הם מוכחים בקבצים עצמם (טלסקופ, מקל ההוקי, אינוולוציה). מה שניתן להוכחה אינו אקסיומה | ממצאים: M36, ‏M38, ‏M11, ‏M18
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:13 C3: בקבצים ""חוקי המבנה" H1–H7, ‏D, ‏G" (build_report2) ← לפי הקורפוס: **H1–H6 ו־D1–D11: תכונות נגזרות של D (THM-D). ‏G1–G3: משפטים על כל תת־קבוצה (THM-S). ‏H7: תכונה של הנתונים שאינה נגזרת (OBS)** | בסיס: ‏P1–P3 הם תנאים על כל נקודה בנפרד, ולכן לא אוסרים חזרה. ‏constraints עצמו מסווג את E1 (=H7) כ־"observed, not derivable" | ממצאים: O2, ‏F7
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:14 C4: בקבצים ""השבירה הלוגית" של D5" (math_axioms) ← לפי הקורפוס: **הטענה הכוללת c ≤ Y שקרית על D, עם דוגמה נגדית יחידה ((1..6),7). היא נכונה על D ∖ {נקודה}** | בסיס: במנייה מלאה | ממצאים: M29
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:15 C5: בקבצים ""שולט סטוכסטי" (A1, ‏G2)" (build_report) ← לפי הקורפוס: **שליטה סטוכסטית מסדר ראשון בין ההתפלגויות האמפיריות.** משפט שנכון לכל תת־קבוצה של D | בסיס: ‏Q < W בכל נקודה ⇒ {W ≤ t} ⊆ {Q ≤ t} | ממצאים: O18
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:16 C6: בקבצים ""משפט A"" (constraints, ‏build_constraints) ← לפי הקורפוס: **מונוטוניות של סטטיסטיקות סדר אמפיריות:** X < Y נקודתית ⇒ X₍ᵣ₎ < Y₍ᵣ₎ | בסיס: ההוכחה בקבצים תקפה | ממצאים: O17
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:17 C7: בקבצים ""A3 — מבנה תלות" (בדוח: "אין חוק מתמטי שמחייב אותם")" (build_report, ‏build_report2) ← לפי הקורפוס: **נכון: A3 אינו נגזר מ־D.** זו תכונה של 328 הנקודות. **המקור שלה לא זוהה** | בסיס: **בנייה:** קבוצה חוקית ב־D עם corr(Q,W) = −0.996, וקבוצה עם corr(Q,Y) > corr(Q,W) | ממצאים: O21
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:18 C8: בקבצים ""A4: ABC מנותק" / "A4 לא עומד במבחן הרעש"" (build_report2) ← לפי הקורפוס: **(1) במבנה:** D = Δ × [7] הוא מכפלה, ואין אילוץ שקושר את c ל־A (מלבד D5–D9). **(2) בנתונים:** \ | בסיס: r\ | ממצאים: בנייה ומבנה המכפלה
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:19 C9: בקבצים ""הגדרת מבנה" בחמישה תנאים ושלושה "קריטריונים אפיסטמיים"" (build_report2) ← לפי הקורפוס: **אין לה מקבילה מקובלת.** בקורפוס תכונה מתוארת כאחד מאלה: (א) נגזרת מההגדרות (משפט), (ב) נכונה בהגדרה (טאוטולוגיה), (ג) עובדה על התצפיות שאינה נגזרת, (ד) תוצאה של מבחן ישיר להשערה מפורשת (הפרכה) | בסיס: תרגום התנאים: שורד הפרעה = יציבות תחת ג'קנייף · לא תלוי בחוקר = שחזוריות חישובית · מצמצם אי־ודאות = אנטרופיה · בולט על ר | ממצאים: —
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:20 C10: בקבצים ""שורד 342 הפרעות" כראיה לחוק" (constraints, ‏build_report2) ← לפי הקורפוס: **טענה "לכל שורה" תורשתית לכל תת־קבוצה**, ולכן הבדיקה לא מוסיפה מידע. לגבי מדדים מצרפיים (A3, ‏A4) היא מודדת **יציבות של מדד תיאורי** (ג'קנייף) | בסיס: הוכחה: ∀x∈S φ(x) ⇒ ∀x∈S′⊆S φ(x) | ממצאים: O22, ‏O24, ‏O39
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:21 C11: בקבצים ""אי־תלות בייצוג" כראיה" (structure_tests) ← לפי הקורפוס: **נכון בהכרח:** התאמה חח"ע ועל שומרת כל טענה שמנוסחת דרכה. מדדי דרגות שמורים תחת טרנספורמציה מונוטונית | בסיס: — | ממצאים: O40
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:22 C12: בקבצים ""קולמוגורוב: תיאור קצר". הקודק "קטן מכל מדחס"" (codec, ‏build_report2) ← לפי הקורפוס: **(1) "תיאור קצר" נכון לגבי המרחב:** ‏D מתואר בשלושה משפטים (M9). ‏**(2) הקודק הוא קוד מנייתי באורך קבוע על D:** הגודל מחושב בקוד רק מ־n ומ־\ | בסיס: D\ | ממצאים: הוכחה מהקוד, ובדיקה על 4 קבוצות שונות
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:23 C13: בקבצים ""אנטרופיה נמוכה מהחסם = צמצום אי־ודאות"" (structure_log, ‏build_report2) ← לפי הקורפוס: **חסם גיבס H ≤ log₂k נכון לכל התפלגות (THM-D). הפער של הנתונים מהחסם אינו נגזר מ־D** (בנייה: קבוצה חוקית עם H(Q) = 5 בדיוק). זו תכונה תיאורית של התדירויות שנצפו | בסיס: בנייה | ממצאים: M43, ‏O30
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:24 C14: בקבצים ""שמורות" / "חוקי שימור" שמגדירים את המסלול" (answer4q, ‏AX4) ← לפי הקורפוס: **מגבלות תוחמות (bounding constraints), לא מנווטות.** הן קבועות על כל מרחב המצבים, ולכן קובעות את התחום של המסלול ולא את הצעד הבא. בקורפוס, שמורה (first integral) היא פונקציה שקבועה לאורך מסלולים ואינה קבועה על כל המרחב | בסיס: מנייה מלאה | ממצאים: M48, ‏T16
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:25 C15: בקבצים ""f משחזרת 327/327" / "אופרטור מעבר"" (answer4q) ← לפי הקורפוס: **טבלת חיפוש של הסדרה (הגרף שלה).** נכונה בהגדרה. **לא זוהתה פונקציית מעבר**: ארבעה כללים נדחו בחיזוי קדימה | בסיס: — | ממצאים: T1, ‏T2, ‏T14
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:26 C16: בקבצים "‏corr(Δz_i, Δz_{i+1}) = −0.47 ו־corr(z_i, Δz_i) = −0.70 כמאפיינים של הדינמיקה" (facts4q, ‏why_329) ← לפי הקורפוס: **ערכים שנקבעים אלגברית מ־ρ₁(z) ומ־ρ₂(z)** באמצעות זהויות אופרטור ההפרש: (2ρ₁−1−ρ₂)/(2(1−ρ₁)) = −0.4727 ו־−√((1−ρ₁)/2) = −0.6978. **אינם ממצאים נפרדים** | בסיס: זהות אלגברית, אומתה בחישוב | ממצאים: T5–T8
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:27 C17: בקבצים ""שורות 329–342" / "matrix_350"" (verify_answers, ‏matrix_350_*) ← לפי הקורפוס: **העוקבים של z₃₂₈ במנייה של D בסדר colex.** אינם תחזית | בסיס: הסקריפטים עצמם כותבים "not a forecast" | ממצאים: T18–T21
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:28 C18: בקבצים ""סימפלקס"" (math_axioms) ← לפי הקורפוס: **נקודות השריג של סימפלקס סדר בממד 6** (Σ₃₁) | בסיס: — | ממצאים: M12–M15
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:29 C19: בקבצים ""שבירת סימטריה"" (math_axioms L3) ← לפי הקורפוס: **(1) במבנה:** ‏[c∈A] אינו שמור תחת אף תמורה שאינה הזהות ב־S₇ (THM-D). ‏**(2) בנתונים:** המייצב של קבוצת הנתונים ב־S₇ טריוויאלי (DESC). זה מונח של תורת החבורות, ולא "שבירה" במובן הפיזיקלי | בסיס: — | ממצאים: M40–M42, ‏O34
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:30 C20: בקבצים ""המבנה דטרמיניסטי"" (build_axioms_report) ← לפי הקורפוס: **המערכת מוגדרת דטרמיניסטית (מסגרת הפרויקט). χ_D כריעה. פונקציית הניווט F טרם זוהתה.** ידוע עליה (FRAMEWORK §4): היא אינה פונקציה של הזהויות, אינה מנייה מסוננת, אינה אחד מארבעת הכללים שנבדקו, ואין לה מחזור ב־Δz עד אורך 163. אם היא מסדר ראשון, אורך הטרום־מחזור  | בסיס: משפט שובך היונים לגבי העתקות על קבוצות סופיות, ובדיקות ישירות | ממצאים: M7, ‏T4, ‏T13, ‏T14
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:31 C21: בקבצים ""פירוק יחיד"" (math_axioms L4) ← לפי הקורפוס: **ייצוגים קנוניים (התאמות חח"ע ועל)** | בסיס: — | ממצאים: M10, ‏M17, ‏M20–M25
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:32 C22: בקבצים ""תאים ריקים / אסורים"" (verify_structure) ← לפי הקורפוס: **אפסים מבניים** (30, אסורים על ידי D) מול **אפסי דגימה** (34, מותרים ולא נצפו) | בסיס: — | ממצאים: M35, ‏O29
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:33 C23: בקבצים ""עצמאות מהחוקר"" (build_report2) ← לפי הקורפוס: **שחזוריות חישובית** (מימוש כפול ו־Excel) | בסיס: — | ממצאים: Q1–Q4
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:34 C24: בקבצים "החלונות שנצפו (F1, ‏`--observed`) כ"אילוצים"" (filter_enum, ‏chi_D) ← לפי הקורפוס: **ערכי קיצון של הנתונים אינם אילוצי מבנה.** ‏chi_D מסמן זאת נכון ("תצפיות, לא חוקי מבנה") | בסיס: ‏D מכיל נקודות שמפרות כל אחד מהם (O8–O13) | ממצאים: O8–O13, ‏T13
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:35 C25: בקבצים "‏E1–E7 "נצפו ואינם נגזרים"" (constraints) ← לפי הקורפוס: **נכון, ומאומת בבנייה ובמנייה:** לכל תכונה נמנו הנקודות של D שמפרות אותה: E2 ‏16,506, ‏E3 ‏10,202, ‏E4 ‏21,021, ‏E5 ‏1,470, ‏E6 ‏7,168, ‏E7 ‏31,164. ‏**המקור שלהן לא זוהה** | בסיס: מנייה מלאה | ממצאים: O2, ‏O8–O13
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:36 C26: בקבצים "ניתוחי "השורה הבאה" על table7 (f, ‏Δz, חיזוי קדימה, ‏CONTINUE, שורה 329)" (answer4q, ‏facts4q, ‏why_329, ‏verify_answers) ← לפי הקורפוס: **table7 בסדר כרונולוגי הפוך.** ממצאים כיווניים מתארים את המסלול אחורה בזמן. ממצאים שלא משתנים בהיפוך (ρ_k, נקודות מפנה, מחזוריות, זהויות) תקפים. הבדיקות בכיוון הנכון ב־SEGMENTS N5–N9 | בסיס: שורות 4551 → 4224 בקובץ המלא | ממצאים: SEGMENTS N1, ‏N2
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:37 C27: בקבצים ""המערכת נשמרת ב־100% בכל המקטעים" (P1 ו־P3 לכל מקטע)" (stage2_colex_formal) ← לפי הקורפוס: **בכל מקטע N_A = max(y) ו־K = max(Abc).** אם הפרמטרים נגזרו מהנתונים, החברות ב־D_s נכונה בבנייה (TAUT). אם הם גדלי אלפבית שידועים מבחוץ, זו תצפית (OBS). **המקור צריך להיקבע** | בסיס: [SEG] | ממצאים: SEGMENTS G5
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:38 C28: בקבצים "‏"Abc" כמשתנה קטגוריאלי נפרד בכל המקטעים" (stage2_colex_formal) ← לפי הקורפוס: **במקטעים שבהם K = N_A, ‏Abc ∉ A בכל 2,036 השורות.** המצב שם הוא תת־קבוצה של 7 מ־[N] עם איבר מסומן, ‏\ | בסיס: ·\ | ממצאים: מנייה וזהות
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:3 מסגרת: מערכת דיסקרטית־קומבינטורית, סופית ודטרמיניסטית; המגבלות תוחמות ואינן מנווטות
+  - [x] (טענה) discrete_combinatorial_system/CONVERSIONS.md:44 לא נטען שהנתונים נוצרו בתהליך אקראי או אחיד; NIST SP 800-22: עמידה במבחנים אינה הוכחה
+- [x] #188 `discrete_combinatorial_system/DOMAINS_MAP.md`
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:13 תחום 1 **קומבינטוריקה** (מנייתית ואלגברית): ‏\ | ממצאים: Δ\ | לא מופיע: , ‏\
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:14 תחום 2 **אלגברה ליניארית, מודרנית ואבסטרקטית**: ‏Hx ≤ b. דרגת המטריצה 328×7. ערכים עצמיים (PCA). פעולת S₇, אינוולוציה μ. זהויות (טלסקופ, 703, 228). זהויות של אופרטור ההפרש | ממצאים: M16, ‏M11, ‏M18, ‏M19, ‏M40, ‏O25, ‏T6, ‏T7 | לא מופיע: אין מבנה של חוג או שדה ואין מטריצת מעבר
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:15 תחום 3 **גאומטריה דיסקרטית ומרחבית**: סימפלקס סדר 6־ממדי, 7 קודקודים, ארהרט, נפח, אי־שוויונות הדוקים, נקודות פנימיות, חלונות מקום וזוג | ממצאים: M12–M16, ‏M27, ‏O35 | לא מופיע: "מרחקי צעדים" מופיעים כגרף השכנות (M37) וכמרחק ג'ונסון (M46)
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:16 תחום 4 **קריפטוגרפיה ותורת הקידוד**: **קידוד:** ‏colex ו־lex, בסיס מעורב z, וקטור אינדיקטור (קוד במשקל קבוע, מרחק מינימלי 2), קודק מנייתי באורך קבוע (985 בתים לכל 328 נקודות של D), השוואה לגדלי gzip, ‏bz2 ו־xz. **חסמי אנטרופיה:** הרטלי וגיבס. **פריסה ופענוח:** unrank, הלוך־חזור מלא | ממצאים: M8, ‏M17, ‏M20–M25, ‏M43, ‏O28, ‏O31, ‏O32 | לא מופיע: **אין צופן, מפתח, פונקציית גיבוב קריפטוגרפית או מחולל בקבצים.** ‏sha256 משמש רק לבקרת שלמות. סיבוכיות קולמוגורוב מוזכרת ואינה ניתנת לחישוב (C12)
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:17 תחום 5 **תורת המספרים**: בסיס מעורב, מודולו 7, זהויות בינומיות, חסמים 21..207, טלסקופ | ממצאים: M22–M24, ‏M11, ‏M34, ‏T10 | לא מופיע: אין ראשוניות. בעיות חלוקה מופיעות כחלוקות בתיבה (M45)
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:18 תחום 6 **סטטיסטיקות סדר וסטטיסטיקה לא־פרמטרית**: פונקציית המנייה של x_k ב־Δ. משפט A. שליטה סטוכסטית אמפירית. ‏Kendall τ_b, ‏Spearman ρ, פירוק קנדל לזוגות. כמותונים. טבלה T2 | ממצאים: M26, ‏O6, ‏O7, ‏O17–O22, ‏O26, ‏O38 | לא מופיע: שימוש בלי הנחות הסתברותיות, בהתאם להגדרת התחום
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:19 תחום 7 **מערכות דינמיות דיסקרטיות**: ‏z_1..z_328 הוא מסלול במרחב מצבים סופי. אופרטור ההפרש Δz וזהויותיו. "f" כגרף של המסלול. מחזוריות נבדקה ונדחתה. פונקציות קבועות על המרחב | ממצאים: T1–T12, ‏T16, ‏M48 | לא מופיע: **לא זוהתה העתקה שמייצרת את המסלול.** אין אגני משיכה. אין מסלול מחזורי בטווח שנבדק
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:20 תחום 8 **תורת האוטומטים וזיהוי מערכות**: השערת "מונה / מנייה מסוננת" נבדקה ונדחתה. ‏4 כללי מעבר נבדקו בחיזוי קדימה ונדחו | ממצאים: T13, ‏T14, ‏C15 | לא מופיע: **לא שוחזר אוטומט או אלגוריתם מחולל** (תוצאה שלילית מתועדת)
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:21 תחום 9 **תורת המידה ומרחבים דיסקרטיים**: ‏χ_D, מידת מנייה, מבנה המכפלה Δ × [7], סינון של Ω₀ | ממצאים: M7, ‏M3, ‏M47 | לא מופיע: אין מידה רציפה, חוץ מהנפח M15 להשוואה. **אין מידת הסתברות מונחת**
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:22 תחום 10 **תורת החבורות וסימטריות**: ‏S₇ על הרפיונות, ‏ℤ₂ = ⟨μ⟩, מייצבים, שבירת הסימטריה על ידי c, מייצב טריוויאלי של קבוצת הנתונים | ממצאים: M18, ‏M40–M42, ‏O33, ‏O34 | לא מופיע: —
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:23 תחום 11 **טופולוגיה דיסקרטית ותורת הגרפים**: גרף השכנות (דרגות 4–12), גרף ג'ונסון J(37,6) והמרחקים בנתונים, עץ ההשלמות, מבנה הפאות | ממצאים: M37, ‏M38, ‏M46, ‏O27, ‏O35 | לא מופיע: על קבוצה סופית הטופולוגיה הטבעית דיסקרטית. התוכן הטופולוגי הוא קומבינטורי (פאות, קשירות)
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:29 תחום 12 **תורת האינפורמציה**: הרטלי log₂\ | ממצאים: D\ | לא מופיע: , צמצום הביטים לכל אילוץ, חסם גיבס, אנטרופיה אמפירית
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:30 תחום 13 **תורת החישוביות**: אי־חישוביות של קולמוגורוב, כריעות של χ_D | ממצאים: M7, ‏C12
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:31 תחום 14 **תורת הסדר והסריגים**: שרשראות, colex ו־lex, סדר סטוכסטי, סריג החלוקות בתיבה | ממצאים: M20, ‏M21, ‏M36, ‏M45, ‏O18
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:32 תחום 15 **תורת החלוקות ו־q־אנלוגים**: ‏Δ ≅ חלוקות 6×31. ‏N(s) = [37 מעל 6]_q | ממצאים: M45, ‏M34
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:33 תחום 16 **קומבינטוריקה אלגברית**: סכמת ג'ונסון | ממצאים: M46, ‏O27
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:34 תחום 17 **גאומטריה פולי־הדרלית ותורת ארהרט**: יצוג H, קודקודים, ‏L(t) | ממצאים: M12–M16
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:35 תחום 18 **ניתוח סדרות (תיאורי)**: מתאם עצמי מדגמי, אופרטור ההפרש וזהויותיו, נקודות מפנה, ריצות | ממצאים: T3, ‏T5–T11
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:36 תחום 19 **ניתוח רגישות / ג'קנייף**: 342 תת־קבוצות ויציבות של מדדים | ממצאים: O22, ‏O24, ‏O39
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:37 תחום 20 **ניתוח טבלאות שכיחות**: אפסים מבניים מול אפסי דגימה | ממצאים: M35, ‏O29
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:38 תחום 21 **הערכת חיזוי מחוץ למדגם**: 4 כללים, 0 פגיעות | ממצאים: T14
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:39 תחום 22 **לוגיקה מתמטית**: אי־תלות האקסיומות, דוגמה נגדית יחידה, טאוטולוגיות, תורשתיות של טענות כוללות, **הוכחה בבנייה של אי־גזירות** | ממצאים: M5, ‏M6, ‏M29, ‏C10, ‏O21, ‏O23, ‏O30
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:40 תחום 23 **אימות ושחזור תוכנה**: מימוש כפול, Excel, ‏SHA256, ‏15/15, ‏29/29 | ממצאים: Q1–Q4
+  - [x] (טענה) discrete_combinatorial_system/DOMAINS_MAP.md:41 תחום 24 **אפיסטמולוגיה**: סיווג DEF, ‏THM, ‏TAUT, ‏ALG, ‏OBS, ‏DESC, ‏REF, ‏ENUM. ההבחנה בין "לא נגזר" לבין "מוסבר". ההבחנה בין שחזוריות לבין הסבר | ממצאים: כל ההמרות
+- [x] #189 `discrete_combinatorial_system/FINDINGS_TABLE.md`
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:31 M1: ‏Δ = {x ∈ ℤ⁶ : 1 ≤ x₁ < … < x₆ ≤ 37}, כלומר התת־קבוצות בגודל 6 של [37] | ראיה: math_structure 0-ENUM | תוצאה: — |  | סטטוס בקובץ: **DEF**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:32 M2: ‏\ | ראיה: = C(37,6) = 2,324,784 | תוצאה: קומבינטוריקה מנייתית |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:33 M3: ‏D = Δ × [7], ‏\ | ראיה: = 16,273,488. איחוד זר של 7 שכבות Δ×{c} | תוצאה: קומבינטוריקה, תורת הקבוצות |  | סטטוס בקובץ: **DEF + THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:34 M4: ‏Ω₀ = [37]⁷, ‏\ | ראיה: = 94,931,877,133. ‏\ | תוצאה: D\ |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:35 M5: ‏P1 (1 ≤ x_k ≤ 37), ‏P2 (x₁<…<x₆), ‏P3 (1 ≤ c ≤ 7). ‏**D = {x ∈ Ω₀ : P1∧P2∧P3}** | ראיה: build_math_report משפט 1.1 | תוצאה: — |  | סטטוס בקובץ: **DEF**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:36 M6: ‏P1, ‏P2 ו־P3 בלתי תלויות (הוכחה בשמורות: תמורה, הזזה, התעלמות מ־c) | ראיה: build_math_report משפט 1.2 | תוצאה: הוכחה |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:37 M7: פונקציית האינדיקטור χ_D: Ω₀ → {0,1}. מקבלת בדיוק 16,273,488 נקודות. דוחה את (5,9,9,21,22,28,1) | ראיה: verify_answers 1-CHI_D, ‏chi_D | תוצאה: — |  | סטטוס בקובץ: **DEF + THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:38 M8: ‏log₂\ | ראיה: − log₂\ | תוצאה: D\ |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:39 M9: האילוצים הנגזרים D1–D11 ו־G1–G3 לא מצמצמים את המרחב: 0 ביט נוסף | ראיה: constraints | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:40 M10: העתקת המרווחים g: Δ → G = {g ∈ ℤ⁷: g₀,g₆ ≥ 0, ‏g₁..g₅ ≥ 1, ‏Σg = 36} היא התאמה חח"ע ועל (כוכבים ומחיצות) | ראיה: math_structure 0-ENUM | תוצאה: נמנה |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:41 M11: ‏D2: ‏Σg = 36 בכל נקודה (טלסקופ) | ראיה: math_structure, ‏AX4 | תוצאה: 328/328 |  | סטטוס בקובץ: **THM-D** (בנתונים: **TAUT**)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:42 M12: העתקת הרפיון g′: Δ → Σ₃₁ = {g′ ∈ ℤ⁷: g′ ≥ 0, ‏Σg′ = 31} היא התאמה חח"ע ועל. **Δ היא קבוצת נקודות השריג של סימפלקס סדר בממד 6** | ראיה: math_axioms G-SHAPE | תוצאה: נמנה |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:43 M13: 7 קודקודים: (32..37), (1,33..37), …, (1..6) | ראיה: math_axioms G-SHAPE, ‏L1 | תוצאה: בנתונים: 0 קודקודים |  | סטטוס בקובץ: **THM-D** (+DESC)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:44 M14: פולינום ארהרט L(t) = C(t+6,6), ‏L(31) = 2,324,784 | ראיה: math_axioms | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:45 M15: נפח אוקלידי בממד 6 של הפוליטופ הממשי: 31⁶/6! = 1,232,644.0014 | ראיה: math_axioms | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:46 M16: יצוג H: ‏Hx ≤ b, עם 7 אי־שוויונות. הרפיון של שורה j הוא g′_j. סכום הרפיונות 31 | ראיה: math_axioms L1 | תוצאה: 328/328 |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:47 M17: ‏A ↔ b ∈ {0,1}³⁷ עם Σb = 6 (התאמה חח"ע ועל) | ראיה: math_structure, ‏structure_tests R9 | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:48 M18: ‏μ(x) = 38 − x היא אינוולוציה על Δ. היא הופכת את וקטור המרווחים ושולחת סכום s ל־228−s | ראיה: math_structure, ‏AX4 | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:49 M19: ‏\ | ראיה: + \ | תוצאה: Aᶜ\ |  | סטטוס בקובץ: **THM-D** (בנתונים: **TAUT**)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:50 M20: **מערכת המספרים הקומבינטורית (colex):** ‏rank(A) = Σ C(x_k−1, k) היא התאמה חח"ע ועל Δ → [0, 2,324,783] | ראיה: math_axioms L4, ‏verify_answers 0-ENGINE, ‏codec 10–13 | תוצאה: נמנה. שני מימושים |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:51 M21: דירוג lex הוא גם התאמה חח"ע ועל | ראיה: codec 20–23 | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:52 M22: ‏**z = 7·rank(A) + (c−1)** היא התאמה חח"ע ועל D → [0, \ | ראיה: −1] (בסיס מעורב) | תוצאה: תורת המספרים, תורת הקידוד |  | סטטוס בקובץ: **DEF + THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:53 M23: ‏z mod 7 = c − 1 | ראיה: answer4q Q3 | תוצאה: 328/328 |  | סטטוס בקובץ: **TAUT**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:54 M24: ‏Δz mod 7 ≡ ΔABC mod 7 | ראיה: facts4q F2 | תוצאה: 327/327 |  | סטטוס בקובץ: **TAUT** (נובע מ־M23)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:55 M25: ‏S = sort(A∪{c}) יחד עם pos(c) קובעות את (A,c) באופן יחיד | ראיה: math_axioms L4 | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:56 M26: ‏D1.k: התומך של העמודה ה־k הוא [k, 31+k]. מספר הנקודות של Δ שבהן x_k = v הוא **N(v) = C(v−1,k−1)·C(37−v,6−k)** | ראיה: math_structure D1.* | תוצאה: נמנה |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:57 M27: ‏D3: ‏j−i ≤ X_j − X_i ≤ 31+j−i. ‏528 תאים מותרים לכל זוג | ראיה: math_structure D3.* | תוצאה: 15/15 |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:58 M28: ‏D4: ששת הערכים שונים | ראיה: math_structure, ‏AX1 | תוצאה: 328/328 |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:59 M29: ‏D5: ‏c ≤ Y לכל D **פרט לנקודה אחת**: ((1..6), 7) | ראיה: math_structure D5, ‏L3 | תוצאה: הנקודה לא נמצאת בנתונים |  | סטטוס בקובץ: **THM-D** (+DESC)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:60 M30: ‏D6: ‏c שווה לכל היותר לאיבר אחד של A | ראיה: math_structure D6 | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:61 M31: ‏D10: ‏\ | ראיה: ∈ {6,7}. ‏7·C(36,5) = 2,638,944 נקודות עם c ∈ A, ו־13,634,544 עם 7 ערכים שונים | תוצאה: קומבינטוריקה |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:62 M32: ‏D7: ‏pos(c) ≤ c בכל 16,273,488 הנקודות | ראיה: math_structure D7 | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:63 M33: ‏D8: ‏Q > 7 ⇒ c < Q · ‏D9: ‏min(Q,c) ≤ 7 | ראיה: math_structure | תוצאה: 328/328 |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:64 M34: ‏D11: ‏Σx ∈ [21, 207], ‏N(s) = N(228−s) | ראיה: math_structure D11 | תוצאה: נמנה |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:65 M35: טבלת עמודה × ערך: 222 תאים, 192 מותרים, **30 אסורים (אפסים מבניים)**. ‏(X_k, c): ‏224 מותרים | ראיה: math_structure 1-COUNT | תוצאה: 0 תאים אסורים תפוסים |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:66 M36: ‏AX2: ‏x_{k−1}+1 ≤ x_k ≤ x_{k+1}−1. ‏7 אי־שוויונות סמוכים גוררים את כל 15 הזוגיים ואת חלונות המקום | ראיה: math_axioms AX2 | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:67 M37: גרף השכנות (צעד יחידה בקואורדינטה אחת שנשאר ב־Δ): הדרגה בין 4 ל־12 | ראיה: math_axioms AX2 | תוצאה: בנתונים: {4:1, 6:13, 7:8, 8:45, 9:43, 10:100, 11:46, 12:72} |  | סטטוס בקובץ: **THM-D** + **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:68 M38: ‏AX3: מספר ההשלמות של רישא הוא C(37−x_k, 6−k) ("מקל ההוקי"). אין מבוי סתום | ראיה: math_axioms AX3 | תוצאה: 328/328 |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:69 M39: השרשרת מגיעה ל־1 לפני הצעד השישי ⇔ x_t = 31+t | ראיה: math_axioms AX3 | תוצאה: שורות 104, 127, 151, 177, 216 |  | סטטוס בקובץ: **THM-D** + **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:70 M40: ‏S₇ פועלת על 7 הרפיונות. היא חבורת הסימטריה של Σ₃₁, עם 5,040 איברים. ‏μ היא תמורת ההיפוך | ראיה: math_axioms L3 | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:71 M41: היחס [c ∈ A] נשמר תחת 0 מתוך 5,039 תמורות שאינן הזהות. ‏c שובר את כל הסימטריה | ראיה: math_axioms L3 | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:72 M42: ‏pos(c) ≤ c אינו שמור תחת שיקוף (pos ≥ 8−c נכשל) | ראיה: math_axioms L3 | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:73 M43: חסם גיבס: ‏H ≤ log₂k לכל התפלגות על k ערכים. כלומר 5 ביט לכל Q..Y, ו־2.807 ל־c | ראיה: structure_tests kol, ‏structural_checks | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:74 M44: ‏log₂C(37,6) = 21.149 ביט. בהינתן Q: ממוצע log₂C(37−Q,5) = 17.310 | ראיה: structure_tests kol | תוצאה: — |  | סטטוס בקובץ: **THM-D** (+DESC)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:75 M45: ‏**זיהוי:** ‏λ_k = x_k − k היא התאמה חח"ע ועל מ־Δ לחלוקות בתיבה 6×31. ‏N(s) = מקדמי הבינום הגאוסי [37 מעל 6]_q, סימטרי ואונימודלי, שכיח s = 114 | ראיה: structural_checks [ENUM] | תוצאה: 187/187 |  | סטטוס בקובץ: **THM-D** (מסביר את D11)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:76 M46: ‏**זיהוי:** ‏(Δ, d = 6 − \ | ראיה: ) הוא גרף ג'ונסון J(37,6). הערכיות k_d = C(6,d)·C(31,d) = [1, 186, 6975, 89900, 471975, 1019466, 736281] | תוצאה: קומבינטוריקה אלגברית (סכמות אסוציאציה) |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:77 M47: **מבנה מכפלה:** כל זוג (A,c) עם A∈Δ ו־c∈[7] נמצא ב־D. אין אילוץ שקושר את c ל־A, מלבד הנגזרים D5–D9 | ראיה: structural_checks | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:78 M48: ‏"Σg=36", ‏"Σg′=31", ‏"703", ‏"z mod 7 = c−1" קבועות על כל D, ולכן לא מבחינות בין מצבים | ראיה: structural_checks | תוצאה: — |  | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:84 O1: כל 328 השורות נמצאות ב־D (χ_D = 1) | ראיה: chi_D, ‏structure_log | תוצאה: 328/328 | חברות ב־D. נבדק נקודה אחר נקודה | סטטוס בקובץ: **OBS** (שייכות)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:85 O2: ‏E1: אין שורות כפולות (328 נקודות שונות, 328 קבוצות־6 שונות) | ראיה: structure_log | תוצאה: 0 כפילויות | ‏P1–P3 הן תנאים על כל נקודה בנפרד ולא אוסרות חזרה של נקודה | סטטוס בקובץ: **OBS**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:86 O3: כל 37 הערכים מופיעים בבלוק A, וכל 7 ערכי c מופיעים | ראיה: structure_log | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:87 O4: תדירות כל ערך 1..37 בבלוק A: בין 39 ל־72, סך 1,968 = 328×6 | ראיה: verify_structure | תוצאה: — | הסכום 1,968 נכון בהגדרה. התדירויות עצמן תיאוריות | סטטוס בקובץ: **DESC** (+TAUT לסכום)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:88 O5: התפלגות c: [38, 53, 39, 45, 60, 50, 43] | ראיה: verify_structure | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:89 O6: שוליים: ממוצעים Q..Y = 5.75, 11.07, 16.79, 21.91, 27.13, 32.59, ‏c = 4.09. חציונים 4, 10, 17, 22, 28, 34, ‏c = 4 | ראיה: verify_structure, ‏doc T2 | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:90 O7: טבלה T2 (תמלול תמונה 1): ‏min, 5%, Q1, חציון, ממוצע, Q3, 95%, max, ס"ת, IQR, הטיה, גבנוניות ושכיח לכל עמודה (למשל Y: הטיה −1.59, גבנוניות 3.31) | ראיה: doc/build_doc | תוצאה: אומת 7/7 מול הנתונים | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:91 O8: התחומים שנצפו: Q 1–23, ‏W 2–28, ‏E 3–33, ‏R 6–35, ‏T 7–36, ‏Y 11–37 (E4: Q ≤ 23. ‏E5: Y ≥ 11) | ראיה: L2-WINDOWS, ‏constraints | תוצאה: — | ‏D מכיל 21,021 נקודות עם Q ≥ 24 ו־1,470 עם Y ≤ 10. הנתונים לא מכילים אף אחת | סטטוס בקובץ: **OBS**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:92 O9: החסם התחתון מושג ב־Q, ‏W, ‏E. העליון מושג ב־R, ‏T, ‏Y | ראיה: build_constraints 7.3 | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:93 O10: ‏E7: סכום שורה 41..182 | ראיה: constraints | תוצאה: — | ‏D מכיל 31,164 נקודות עם סכום מחוץ לטווח הזה | סטטוס בקובץ: **OBS**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:94 O11: ‏E2: ‏c ∉ {R,T,Y} | ראיה: constraints | תוצאה: — | ‏D מכיל 16,506 נקודות מפרות | סטטוס בקובץ: **OBS**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:95 O12: ‏E3: ‏pos(c) ≤ 4. ההתפלגות: {1:194, 2:103, 3:30, 4:1} | ראיה: verify_structure | תוצאה: — | ‏D מכיל 10,202 נקודות עם pos ≥ 5 | סטטוס בקובץ: **OBS** + **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:96 O13: ‏E6: אין 5 ערכים עוקבים | ראיה: constraints | תוצאה: — | ‏D מכיל 7,168 נקודות מפרות | סטטוס בקובץ: **OBS**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:97 O14: ‏c ∈ A ב־57 שורות (6 ערכים שונים), ו־271 שורות עם 7 | ראיה: structure_log | תוצאה: — | שני המקרים מותרים ב־D (M31) | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:98 O15: שורות הדוקות לפי זוג (D3): QW ‏53, ‏WE ‏44, ‏ER ‏65, ‏RT ‏65, ‏TY ‏55, ‏QE ‏7, ‏WR ‏4, ‏ET ‏10, ‏RY ‏10, ‏QR ‏1 (שורה 62), ‏WT ‏1 (שורה 255), ‏EY ‏2. ‏QT, ‏QY, ‏WY: 0 | ראיה: constraints, ‏recheck_table | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:99 O16: שורות הדוקות לאילוצים נוספים: P1 ‏107, ‏P2 ‏205, ‏P3 ‏81, ‏D1.1 ‏67, ‏D1.3 ‏1 (שורה 291), ‏D1.6 ‏50, ‏D5 ‏1 (שורה 72, ‏min(Y−c) = 6), ‏D7 ‏53, ‏D8 ‏92, ‏D9 ‏11 | ראיה: constraints | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:100 O17: ‏G1 (משפט A): ‏Q₍ᵣ₎ < W₍ᵣ₎ < … < Y₍ᵣ₎ לכל r. הפער המינימלי: 1, 1, 2, 1, 1 | ראיה: math_structure, ‏recheck | תוצאה: 328/328 × 5 | נכון לכל תת־קבוצה של D | סטטוס בקובץ: **THM-S** (+DESC לפערים)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:101 O18: ‏G2: ‏#(Q≤t) ≥ … ≥ #(Y≤t) לכל t (שליטה סטוכסטית מסדר ראשון בין ההתפלגויות האמפיריות) | ראיה: math_structure | תוצאה: 37/37 × 5 | נכון לכל תת־קבוצה של D | סטטוס בקובץ: **THM-S**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:102 O19: ‏G3: הפרשי הממוצעים 5.3232, 5.7165, 5.1159, 5.2287, 5.4604 (כולם ≥ 1). סכום כל 7 המרווחים הממוצעים = 36 | ראיה: math_structure | תוצאה: — | ‏≥ 1 וסכום 36 נכונים לכל תת־קבוצה. הערכים עצמם תיאוריים | סטטוס בקובץ: **THM-S** + **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:103 O20: ממוצעי 7 המרווחים: 4.75, 5.323, 5.716, 5.116, 5.229, 5.46, 4.405 | ראיה: structure_tests rep | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:104 O21: ‏A3: כל 15 המתאמים בין Q..Y חיוביים ודועכים עם המרחק (פירסון, ספירמן, קנדל). סמוכים: 0.721, 0.732, 0.769, 0.718, 0.692. ‏Q–Y: ‏0.174 | ראיה: structure_tests, ‏structure_log | תוצאה: 15/15 | **בנייה:** קבוצה חוקית ב־D עם corr(Q,W) = −0.996, וקבוצה עם corr(Q,Y) > corr(Q,W). לכן לא חיוביות ולא דעיכה נגזרות מהמבנה | סטטוס בקובץ: **OBS**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:105 O22: ‏A3 נשמר בכל 342 תת־הקבוצות (LOO, בלוקים, חצאים). יחס ערך לרוחב הטווח תחת מחיקת בלוקים: 3.68–36.25 | ראיה: structure_tests | תוצאה: — | יציבות של מדד תיאורי תחת מחיקות. לא מוסיף טענה על מקור התכונה | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:106 O23: ‏A4: ‏\ | ראיה: ≤ 0.0535 (r = 0.042, 0.044, −0.054, 0.001, 0.010, −0.003) | תוצאה: סטטיסטיקה תיאורית | structure_log | סטטוס בקובץ: **OBS**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:107 O24: ‏A4: הסימן מתהפך תחת מחיקה ב־4/6 זוגות. יחס ערך לרוחב 0.01–1.07 | ראיה: structure_log, ‏build_report2 | תוצאה: — | ‏**הסימן של המתאם אינו נקבע יציב על ידי הנתונים** (הוא תלוי בשורות בודדות) | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:108 O25: ערכים עצמיים של מטריצת המתאם: [3.628, 1.196, 1.002, 0.511, 0.293, 0.204, 0.166]. בלוק A בלבד: [3.628, 1.19, 0.515, 0.294, 0.205, 0.169]. דרגה 7 | ראיה: verify_structure | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:109 O26: פירוק קנדל לזוגות שורות: QW 37,025 מתואמים, 9,369 הפוכים, 7,234 שוויונות. QY: 24,585 / 19,255 / 9,788 | ראיה: structure_tests dec | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:110 O27: מרחקי ג'ונסון בין זוגות השורות (53,628): ‏d = 1: 2 · ‏2: 150 · ‏3: 2,162 · ‏4: 10,935 · ‏5: 23,575 · ‏6: 16,804 | ראיה: verify_structure, ‏structural_checks | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:111 O28: קוד במשקל קבוע: אורך 37, משקל 6, גודל 328, מרחק המינג מינימלי 2 | ראיה: structural_checks | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:112 O29: תפוסה: 158/192 תאי עמודה×ערך. **34 תאים מותרים ריקים (אפסי דגימה)**. ‏143–223 מתוך 528 תאים לזוג. ‏97–145 מתוך 224 לזוגות עם c | ראיה: verify_structure | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:113 O30: אנטרופיה אמפירית: Q 3.776, ‏W 4.442, ‏E 4.608, ‏R 4.517, ‏T 4.342, ‏Y 3.669, ‏c 2.790. מרווחים: 3.59–3.78 | ראיה: structure_tests kol | תוצאה: כולם מתחת לחסם גיבס | **בנייה:** קבוצה חוקית עם H(Q) = 5 בדיוק. לכן הפער מהחסם אינו נגזר מהמבנה | סטטוס בקובץ: **OBS** (הפער) + **DESC** (הערכים)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:114 O31: הקודק: 985 בתים, שחזור מדויק של 328/328. ‏gzip, ‏bz2, ‏xz: ‏1,322–1,608. קידוד מילולי 1,396.6. הקובץ הקנוני 2,296 | ראיה: codec 30–57 | תוצאה: — | **הוכח:** הגודל מחושב בקוד רק מ־n ומ־\ | סטטוס בקובץ: **THM-D** (על הקוד)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:115 O32: הגודל לא תלוי בסדר השורות | ראיה: codec 54, ‏structural_checks | תוצאה: — | נובע מ־O31 | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:116 O33: ‏μ(data) ∩ data = ∅. אין שורה ש־μ משאירה במקומה | ראיה: AX4, ‏L3 | תוצאה: 0/328 | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:117 O34: המייצב של קבוצת הנתונים ב־S₇ הוא {id}. חפיפה מקסימלית תחת σ ≠ id: ‏41/328 | ראיה: L3-BREAK | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:118 O35: אי־שוויונות הדוקים בשורה: {0:72, 1:141, 2:91, 3:20, 4:4}. ‏72 נקודות פנימיות | ראיה: L1 | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:119 O36: ‏z במדגם: טווח 3,102..16,268,107, ממוצע 8,163,313. ‏328 ערכים שונים | ראיה: facts4q | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:120 O37: שורה 328 היא במקום 48 מתוך 328 בסדר z | ראיה: facts4q F3 | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:121 O38: ערכים מיומן compute.py: ‏Q max 23 בשורה 119, ‏W max 28 בשורה 119, ‏E max 33 בשורה 127, ‏R max 35 בשורות 127 ו־151, ‏T max 36 בשורות 104, 127, 151, 177, 216. ‏x₍₃₃₎ ו־x₍₂₉₆₎. טווחי הפרשים סמוכים | ראיה: build_constraints 7.7 | תוצאה: 11 ערכים אומתו | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:122 O39: ‏342 תת־קבוצות: P1–P3, ‏D ו־G נשמרים ב־342/342. הדיקות: QT, ‏QY, ‏WY, ‏D11 ב־0/342. ‏D1.3, ‏D3.QR, ‏D3.WT, ‏D5 ב־338/342 | ראיה: constraints | תוצאה: — | טענה "לכל שורה" תורשתית לכל תת־קבוצה | סטטוס בקובץ: **TAUT** + **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:123 O40: אי־תלות בייצוג R1–R9 | ראיה: structure_tests rep | תוצאה: — | התאמה חח"ע ועל שומרת כל טענה. מדדי דרגות שמורים תחת טרנספורמציה מונוטונית | סטטוס בקובץ: **TAUT**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:124 O42: צעדי השעון הפנימי: ΔABC mod 7 בין שורות סמוכות: {0:45, 1:63, 2:45, 3:39, 4:42, 5:43, 6:50} | ראיה: structural_checks (ספירה) | תוצאה: 327 | כל 7 הצעדים מופיעים, ולכן c אינו מונה מחזורי בצעד קבוע | סטטוס בקובץ: **DESC** (+REF של "צעד קבוע")
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:125 O41: פירוק לשורות: הפרש הממוצעים = ממוצע ההפרשים בשורות. הפרש ה־CDF = מספר השורות שבהן X_k ≤ t < X_{k+1}. פירסון = ממוצע z_a·z_b | ראיה: structure_tests dec | תוצאה: — | זהויות אלגבריות | סטטוס בקובץ: **TAUT**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:133 T1: ‏f = {z_i ↦ z_{i+1}} משחזרת 327/327 מעברים | ראיה: answer4q Q1 | תוצאה: — | טבלת חיפוש שבנויה מהנתונים עצמם | סטטוס בקובץ: **TAUT**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:134 T2: ‏f חח"ע, ללא נקודות שבת. ‏z₃₂₈ אינו בתחום (גודל התחום 327) | ראיה: facts4q, ‏why_329 | תוצאה: — | נובע מכך שכל z שונה (O2) | סטטוס בקובץ: **TAUT**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:135 T3: ‏327 ערכי Δz שונים. ‏156 עליות, ‏171 ירידות. טווח −15,374,400..14,650,725 | ראיה: answer4q Q2 | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:136 T4: אין מחזוריות: אין p ∈ [1,163] עם Δz_i = Δz_{i+p} | ראיה: answer4q Q2 | תוצאה: [] | ההשערה "המסלול מחזורי בתוך הטווח" נבדקה ונדחתה | סטטוס בקובץ: **REF**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:137 T5: ‏corr(z_i, z_{i+1}) = 0.0264. ‏ρ₂(z) = −0.0269 | ראיה: facts4q F1, ‏structural_checks | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:138 T6: ‏corr(Δz_i, Δz_{i+1}) = −0.4728 | ראיה: facts4q F2 | תוצאה: — | **זהות:** ‏(2ρ₁ − 1 − ρ₂)/(2(1−ρ₁)) = −0.4727 | סטטוס בקובץ: **ALG** (נקבע מ־T5)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:139 T7: ‏corr(z_i, Δz_i) = −0.6978 | ראיה: facts4q F2, ‏why_329 | תוצאה: — | **זהות:** ‏−√((1−ρ₁)/2) = −0.6978 | סטטוס בקובץ: **ALG** (נקבע מ־T5)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:140 T8: מתחת ל־N/2 עולים 118/157, מעל יורדים 132/170 | ראיה: facts4q | תוצאה: — | אותה תופעה אלגברית כמו T7: ‏Δz_t = z_{t+1} − z_t כולל את z_t בסימן שלילי | סטטוס בקובץ: **ALG** + **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:141 T9: ‏214 ריצות סימן, ‏213 נקודות מפנה | ראיה: facts4q | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:142 T10: ‏Σ Δz = z₃₂₈ − z₁ = −12,149,745. ‏Δz: ממוצע −37,155, חציון −351,164, ממוצע ערך מוחלט 5,146,092 | ראיה: facts4q | תוצאה: — | הסכום נכון בהגדרה | סטטוס בקובץ: **TAUT** + **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:143 T11: מונוטוניות לפי z, ‏Q, ‏Y, ‏ABC, סכום ו־lex: 156–190 מתוך 327 | ראיה: answer4q Q4 | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:144 T12: מספר השורה עולה 327/327 ואין לו קואורדינטות | ראיה: answer4q, ‏why_329 | תוצאה: — | — | סטטוס בקובץ: **TAUT**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:145 T13: **השערת "מנייה מסוננת":** הנתונים הם מנייה של D (אחרי סינון F0 או F1) בסדר קבוע. תנאי הכרחי: כל מעבר עולה | ראיה: filter_enum | תוצאה: 156–166/327 בשישה סדרים | התנאי ההכרחי נכשל ב־161–171 מעברים | סטטוס בקובץ: **REF**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:146 T14: **חיזוי קדימה:** 4 כללים (lookup של f, חזרה על Δz, ממוצע Δz, ‏Δz ליניארי ב־z), כל אחד נבנה רק מהשורות שלפני | ראיה: why_329 | תוצאה: 0/326, ‏0/326, ‏0/325, ‏0/324. שגיאה חציונית 3.96M | ארבעת הכללים נדחו | סטטוס בקובץ: **REF**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:147 T15: הפעלת כל Δz שנצפו על z₃₂₈ נותנת 205 יעדים חוקיים | ראיה: why_329 | תוצאה: — | — | סטטוס בקובץ: **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:148 T16: "שמורות" (Σg=36, ‏Σg′=31, ‏703, ‏228, ‏z mod 7) ב־328/328 וב־327/327 מעברים | ראיה: answer4q Q3, ‏why_329 | תוצאה: — | קבועות על כל D (M48). אינן שמורות של מסלול | סטטוס בקובץ: **THM-D**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:149 T17: שרשרת מקוננת לשורה 328: [2,324,784, 201,376, 20,475, 2,300, 120, 15, 1] | ראיה: answer4q Q3 | תוצאה: — | — | סטטוס בקובץ: **THM-D** + **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:150 T18: ‏CONTINUE: ‏z₃₂₈ = 2,249,807. ‏z+1..z+14 נותנים (5,9,12,21,22,28,2..7), ואחר כך (6,…) ו־(7,…) | ראיה: verify_answers 2-, ‏3-, ‏6- | תוצאה: שני מימושים | העוקבים בסדר colex על D. אינם תחזית | סטטוס בקובץ: **ENUM**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:151 T19: ‏COUNTER: מקומות 329..342 ברשימה שעוברת את השער הם z = 329..342 → (2,4,5,6,7,9,c), (3,4,5,6,7,9,c). השער דוחה רק את (1..6, 7) | ראיה: verify_answers 5- | תוצאה: — | — | סטטוס בקובץ: **ENUM**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:152 T20: ‏matrix_350: שלוש גרסאות. ‏(a) z = 328..349 · ‏(b), (c) z₃₂₈+1..+22 | ראיה: B-2 עד B-4 | תוצאה: הורצו | (a) מבלבלת בין מספר שורה לבין z | סטטוס בקובץ: **ENUM** (b, c). ‏(a): שגיאה מושגית
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:153 T21: ‏filter_enum: ‏#329 ב־F0 הוא (1,2,3,4,6,21,7), וב־F1 הוא (1,2,3,6,10,33,4). מקום שורה 1 ב־F0: 3,860,885, וכן הלאה | ראיה: filter_enum | תוצאה: — | — | סטטוס בקובץ: **ENUM** + **DESC**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:154 T22: ‏build_matrix לא מייצר שורה בלי נתון אמיתי | ראיה: B-1 | תוצאה: — | — | סטטוס בקובץ: **QA**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:160 F1: ‏4-SIEVE: הנקודה #329 שנטענה, (1,2,3,4,7,10,1), שגויה. בסדר z היא (1,2,5,7,8,9,1) | ראיה: verify_answers | תוצאה:  | הטענה חושבה בסדר lex, והבדיקה רצה בסדר z. הבדיקה צודקת | סטטוס בקובץ: **FAIL** (מוצדק)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:161 F2: נפה עם Σslack == 36 מעבירה 0 נקודות | ראיה: verify_answers | תוצאה:  | ‏Σslack = 31 תמיד. בלבול בין סכום הרפיונות (31) לסכום המרווחים (36) | סטטוס בקובץ: **THM-D** (חושף טעות מושגית)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:162 F3: ‏codec בדיקה 52: גדלי המדחסים הצפויים נקבעו על הסדר הממוין | ראיה: codec_file_order | תוצאה:  | מדחסים כלליים רגישים לסדר הבתים. הקודק לא רגיש (O32) | סטטוס בקובץ: **FAIL** (ערך צפוי שגוי)
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:163 F4: ‏H5 (ABC ≤ Y) הוצג כחוק, אבל נכשל בנקודה אחת של D | ראיה: build_doc | תוצאה:  | תוקן ל־D5 עם חריג יחיד | סטטוס בקובץ: תוקן
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:164 F5: 10.108 מול 12.510 ביט | ראיה: build_final | תוצאה:  | נקודות מוצא שונות. ההפרש 2.402 הוא P3 | סטטוס בקובץ: יושב
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:165 F6: ה־docstring של matrix_350_from328.py שגוי | ראיה: B-4 | תוצאה:  | תיעוד | סטטוס בקובץ: **QA**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:166 F7: ‏build_report2 מונה את H7 (אין כפילויות) בין "החוקים", בעוד constraints מסווג אותו כ־"observed, not derivable" | ראיה: build_report2 מול constraints | תוצאה:  | סתירה פנימית. הוכרע: H7 = **OBS** (O2) | סטטוס בקובץ: הוכרע
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:167 Q1: שני מימושים: 67 השוואות זהות | ראיה: verify_structure | תוצאה:  | — | סטטוס בקובץ: **QA**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:168 Q2: ‏Excel: ‏173/173 TRUE · ‏build_xlsx: ‏85 שורות בדיקה | ראיה: structure_tests, ‏B-12 | תוצאה:  | — | סטטוס בקובץ: **QA**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:169 Q3: שני קובצי CSV ושני xlsx זהים ערך מול ערך | ראיה: verify_structure | תוצאה:  | — | סטטוס בקובץ: **QA**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:170 Q4: ‏SHA256SUMS תקין. שחזור: 15/15 לוגים זהים. ‏structural_checks: ‏29/29 | ראיה: REPRODUCTION.md | תוצאה:  | — | סטטוס בקובץ: **QA**
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:7 > **אין בטבלה הזו שום מודל הסתברותי, התפלגות מונחת, ערך p או "תוחלת".** כל סטטוס נקבע באחת מארבע דרכים: מנייה מלאה של קבוצה סופית, הוכחה דדוקטיבית, בנייה מפורשת (דוגמה נגדית בתוך D) או זהות אלגברית. בדיקות מבניות חדשות: [`verification/structural_checks.py`](verification/structural_checks.py) (29/29 PASS).
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:129 > ⚠ **כיוון הזמן:** ‏table7 הוא שורות 4551 → 4224 בקובץ המלא, **בסדר כרונולוגי הפוך** (SEGMENTS N1). לכן הממצאים הכיווניים כאן (T1, ‏T2, ‏T3 סימנים, ‏T8, ‏T11, ‏T14, ‏T18–T21) מתארים את המסלול **אחורה בזמן**. ממצאים שלא משתנים בהיפוך: T4, ‏T5–T7, ‏T9, ‏T10 (חלקית), ‏T16, ‏T17. הבדיקות בכיוון הנכון, על כל 11 המקטעים: [`SEGMENTS.md`](SEGMENTS.md) ‏N5–N9.
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:176 ‏21 ממצאים (G1–G12, ‏N1–N9) מתועדים ב־[`SEGMENTS.md`](SEGMENTS.md), כל אחד עם סטטוס ובסיס.
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:192 | **סך שורות** | **123 כאן, ועוד 21 ב־SEGMENTS = 144** |
+  - [x] (טענה) discrete_combinatorial_system/FINDINGS_TABLE.md:194 **מה לא נקבע:** פונקציית הניווט F של המסלול לא זוהתה (FRAMEWORK סעיף 4). לגבי עשר תכונות ה־OBS, הוכח רק שהן **לא נגזרות** מהמבנה. **המקור שלהן לא זוהה.** אף אחד מהמנגנונים שנבדקו (מחזוריות, מנייה, 4 כללי מעבר) לא מסביר אותן.
+- [x] #190 `discrete_combinatorial_system/FRAMEWORK.md`
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:3 > מקור ההגדרה: המשתמשת (2026-11-12). המסגרת הזו מחייבת עד הודעה חדשה, וכל שאר המסמכים כפופים לה.
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:4 > מזהי ממצאים: M = מרחב, O = נתונים, T = מסלול ([`FINDINGS_TABLE.md`](FINDINGS_TABLE.md)). המזהים S1–S11 שמורים למקטעים המבניים.
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:8 **המערכת היא מערכת דיסקרטית־קומבינטורית, סופית ודטרמיניסטית.**
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:10 - **מה היא לא:** היא אינה תהליך סטטיסטי, אקראי או רציף. בפרויקט אין מודל הסתברותי, מודל אפס או "רעש".
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:11 - **מצב:** כל מצב הוא איבר בדיד של אלפבית סופי ומוגדר היטב. אקסיומות, חוקי סדר ויחסים אלגבריים קובעים אילו איברים הם מצבים.
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:12 - **מרחב המצבים של המקטע הנוכחי:** ‏D = Δ × [7], ‏\|D\| = C(37,6) × 7 = 16,273,488. הוכח במנייה מלאה (M2, ‏M3).
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:16 | דיסקרטית | מרחב מצבים בן מנייה, בלי מבנה רציף | ‏D ⊂ ℤ⁷ | הוכח |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:17 | קומבינטורית | המצבים הם אובייקטים קומבינטוריים: קבוצות, צירופים, חלוקות | תת־קבוצות בגודל 6 של [37], יחד עם תווית מ־[7] | הוכח |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:18 | סופית | \|D\| < ∞ | ‏16,273,488 | הוכח (מנייה) |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:19 | דטרמיניסטית | המצב הבא נקבע על ידי פונקציה של המצב (או ההיסטוריה), בלי רכיב הסתברותי | הנחת יסוד של המסגרת. פונקציית המעבר עדיין לא זוהתה (סעיף 4) | **מסגרת** |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:27 - **וקטור אורדינלי:** A = (Q,W,E,R,T,Y), עם ‏1 ≤ Q < W < E < R < T < Y ≤ 37. כלומר A ∈ Δ, נקודת שריג בסימפלקס 6 (M12).
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:28 - **משתנה מחזורי ("שעון פנימי"):** ‏ABC = c, עם ‏1 ≤ c ≤ 7.
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:30 **יחס המיזוג** מחבר את שני הרכיבים לפירוק יחיד וממוין:
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:32 > ‏**(A, c) ⟷ (S, pos(c))**, כאשר S = sort(A ∪ {c}) ו־pos(c) = 1 + \|{k : x_k < c}\|
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:36 | פירוק יחיד | ‏(S, pos(c)) קובעים את (A, c) באופן יחיד | **THM-D**: מתקיים בכל 16,273,488 המצבים | M25 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:37 | מיזוג עם התלכדות | ‏c ∈ A ⇒ ‏\|S\| = 6. אחרת \|S\| = 7 | **THM-D** (D10) | M31 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:38 | התלכדות יחידה | ‏c שווה לכל היותר לאיבר אחד של A | **THM-D** (D6) | M30 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:39 | חסם מיקום | ‏pos(c) ≤ c | **THM-D** (D7). אינו סימטרי תחת שיקוף | M32, ‏M42 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:40 | חסם עליון | ‏c ≤ Y, כלומר S₇ = Y, פרט לנקודה ((1..6),7) | **THM-D** (D5) | M29 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:41 | בנתונים | 328/328. ‏57 מיזוגים עם התלכדות, 271 בלי. התפלגות pos: {1:194, 2:103, 3:30, 4:1} | מתקיים בהכרח (THM-D), ובנוסף תיאור | O12, ‏O14 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:42 | תכונות מיזוג שאינן נגזרות | ‏c ∉ {R,T,Y}. ‏pos(c) ≤ 4 | **OBS**: ‏D מכיל 16,506 ו־10,202 מצבים שמפרים אותן | O11, ‏O12 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:44 ארבעת מבחני המבנה של יחס המיזוג הם: יחס בין חלקים, אי־גרירות מהייצוג, קיום הזדמנויות הפרה במרחב, והעברה בין תת־קבוצות זרות. ההרחבה של היחס לכל המקטעים ההיסטוריים **אינה מופיעה בשני ה־zip**. אמפה אותם כשיתקבל קובץ המקור.
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:48 ‏P1–P3 מגדירים את פונקציית החוקיות χ_D ∈ {0,1} (M5–M7). מהם נגזרות D1–D11: הזהות הטלסקופית Σg = 36, חסמי מיקום [k, 31+k], טווח סכום [21, 207] וכן הלאה (M10–M35). כולם THM-D.
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:52 ‏11 מקטעים רציפים, 1968-09-03 עד 2026-11-07, ‏4,558 שורות. ‏N_A ∈ {34, 36, 37, 39, 40, 42, 45, 49}, ‏K ∈ {7, 8, 10, 39, 40, 42, 45, 49}. ‏D_s = C([N_A],6) × [K].
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:53 - **יחס המיזוג בכל המקטעים:** ‏D6 ו־D7 מתקיימים ב־11/11 (THM-D). ‏D5 הוא משפט רק כש־K ≤ min(y). במקטעים שבהם K = N_A הוא נכשל (G6, ‏G7).
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:54 - **במקטעים שבהם K = N_A (S1, ‏S3–S8):** ‏Abc ∉ A בכל 2,036 השורות. המצב הוא תת־קבוצה של 7 איברים עם איבר מסומן, ‏\|·\| = 7·C(N,7) (G8, ‏G9).
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:55 - **בכל מקטע N_A = max(y) ו־K = max(Abc)** (G5). ראו C27 לגבי מקור הפרמטרים.
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:59 ‏z = 7·rank_colex(A) + (c−1) הוא אינדוקס חח"ע ועל של D על [0, \|D\|−1] (M20, ‏M22). סדר z שונה מהסדר הלקסיקוגרפי (M21).
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:63 > **המסלול γ: t ↦ xₜ = (Aₜ, cₜ) ∈ D מתנהל בסריג הסימפלקס 6 (× 7 שכבות) כישות דטרמיניסטית עצמאית. המגבלות משמשות כתחום תוחם (Bounding Constraints) בלבד, ולא כגורם מנווט.**
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:67 | **מגבלות תוחמות** (P1–P3, ‏D1–D11) | קובעות **איפה** המסלול יכול להיות: xₜ ∈ D לכל t | 328/328 נקודות ב־D | M5–M35, ‏O1 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:68 | **הזהויות** ("שמורות": Σg = 36, ‏Σg′ = 31, ‏703, ‏z mod 7) | **מוכחות כתוחמות ולא כמנווטות:** הן קבועות על כל D, ולכן לא בוחרות בין מצבים | הוכחה במנייה מלאה | M48, ‏T16 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:69 | **פונקציית הניווט** F | קובעת **לאן** המסלול זז: xₜ₊₁ = F(xₜ), או F(xₜ, …, xₜ₋ₖ) | **טרם זוהתה** (סעיף 4) | — |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:71 כלומר: ההבחנה שלך בין תחימה לניווט היא משפט במערכת. המגבלות שנבדקו נמצאות כולן בצד התוחם.
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:79 | F-1 | F אינה פונקציה של הזהויות, כי הן קבועות על D | מנייה מלאה | M48 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:80 | F-2 | אם F מסדר ראשון (xₜ₊₁ = F(xₜ)), היא חייבת להסכים עם 327 הזוגות שנצפו. הטבלה f חח"ע, בלי נקודות שבת, ו־z₃₂₈ לא בתחום שלה | טאוטולוגיה של הנתונים | T1, ‏T2 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:81 | F-3 | **משפט על מערכות דינמיות סופיות:** כל מסלול של העתקה F: D → D הוא מחזורי בסופו של דבר, עם אורך טרום־מחזור ועוד מחזור שאינו עולה על \|D\| = 16,273,488 | משפט שובך היונים | — |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:82 | F-4 | 328 המצבים שנצפו שונים זה מזה. לכן, אם F מסדר ראשון ואוטונומית, אורך הטרום־מחזור ועוד המחזור הוא לפחות 328 | נובע מ־F-3 ומ־O2 | O2 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:83 | F-5 | אין מחזור ב־Δz עד אורך 163 | נבדק ישירות | T4 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:84 | F-6 | F אינה מנייה מסוננת של D באף אחד משישה סדרים (lex, ‏colex, ‏z ועוד) | נבדק ישירות | T13 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:85 | F-7 | F אינה אף אחד מארבעת הכללים: lookup, חזרה על Δz, ממוצע Δz, ‏Δz ליניארי ב־z (0 פגיעות קדימה) | נבדק ישירות | T14 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:86 | F-8 | ‏cₜ אינו מונה מחזורי בצעד קבוע: ‏ΔABC mod 7 מקבל את כל 7 הערכים (0:45, 1:63, 2:45, 3:39, 4:42, 5:43, 6:50) | ספירה | O42 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:87 | F-10 | **הווקטור האורדינלי לבד לא מנווט את עצמו בסדר ראשון:** אותו A חזר במקטע S9 ובמקטע S10, ואחריו באו המשכים שונים | לוגיקה | SEGMENTS N6 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:88 | F-11 | **המצב המלא בסדר ראשון:** כפילות רצופה ב־1981 גוררת F(x) = x, אבל המצב הבא שונה. סתירה, בתנאי שהרישום נכון | לוגיקה | SEGMENTS N5 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:89 | F-12 | בכיוון הזמן הנכון, בכל המקטעים: ‏z±1, חזרה על Δz, ממוצע Δz ו־lookup נותנים 0 התאמות. אין מחזור ב־Δz | בדיקה ישירה | SEGMENTS N7, ‏N8 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:90 | F-13 | **table7 בסדר זמן הפוך.** בדיקות כיווניות שבוצעו עליו (F-2, ‏F-7, ‏T1, ‏T14, ‏T18) רצו אחורה בזמן, ו־F-12 מחליף אותן בכיוון הנכון | SEGMENTS N1, ‏N2 | — |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:91 | F-9 | ‏ρ(Δzₜ, Δzₜ₊₁) ו־ρ(zₜ, Δzₜ) נקבעים אלגברית מ־ρ₁(z) ומ־ρ₂(z). הם לא מוסיפים מידע על F | זהות אלגברית | T6, ‏T7 |
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:93 **נשאר פתוח:** ‏F מסדר k > 1, ‏F שתלויה בזמן, או ‏F על המצב המלא (אם הכפילות ב־1981 היא שגיאת רישום).
+  - [x] (טענה) discrete_combinatorial_system/FRAMEWORK.md:97 ‏(1) לנסח מראש מחלקה מפורשת של פונקציות: למשל פונקציה מסדר k על (Aₜ, cₜ), אופרטור בסריג הסימפלקס או מעבר בשכבות. ‏(2) לבנות את F רק מרישא של המסלול. ‏(3) לבדוק אותה קדימה, על השורות שלא שימשו לבנייה, עם התאמה מדויקת. התאמה מדויקת היא הסף של מערכת דטרמיניסטית. ‏(4) לבדוק אותה על המקטעים האחרים, כשיתקבלו.
+- [x] #191 `discrete_combinatorial_system/README.md`
+  - [x] (שיטה) discrete_combinatorial_system/README.md:7 1. **פתיחה וחילוץ:** שני קובצי ה־zip חולצו כל אחד לתיקייה נפרדת ב־`sources/`. הם אומתו מול SHA256 והושוו זה לזה ולריפו, קובץ מול קובץ.
+  - [x] (שיטה) discrete_combinatorial_system/README.md:8 2. **יומן רישום:** כל קובץ נפתח ונקרא. לכל אחד רשמתי מה הוא מכיל בפועל, אילו בדיקות, מדדים ומבחנים הוא מבצע, ולאיזה סוג ידע הוא שייך. ההבדל המהותי בין שני הארכיונים מתועד ← [`REGISTRY_LOG.md`](REGISTRY_LOG.md)
+  - [x] (שיטה) discrete_combinatorial_system/README.md:9 3. **שחזור:** כל הבדיקות הורצו מחדש, ו־15/15 לוגים יצאו זהים ← [`verification/REPRODUCTION.md`](verification/REPRODUCTION.md)
+  - [x] (שיטה) discrete_combinatorial_system/README.md:10 4. **טבלת ממצאים מלאה שאפשר לאמת** (122 שורות): כל חוק, אילוץ, מנגנון, תמורה, שייכות, פונקציה ונוסחה. **שום ממצא לא הושמט.** גם "צורת תיאור" ו"נכון בהגדרה" מופיעים, עם סטטוס מפורש ← [`FINDINGS_TABLE.md`](FINDINGS_TABLE.md)
+  - [x] (שיטה) discrete_combinatorial_system/README.md:11 5. **סיווג בלי שום מודל הסתברותי.** כל סטטוס נקבע באחת מארבע דרכים בלבד: מנייה מלאה של קבוצה סופית, הוכחה דדוקטיבית, בנייה מפורשת (דוגמה נגדית בתוך D) או זהות אלגברית ← [`verification/structural_checks.py`](verification/structural_checks.py) (29/29)
+  - [x] (שיטה) discrete_combinatorial_system/README.md:12 6. **המרה:** כשממצא נכון קיבל פרשנות שהקורפוס לא מאשר, הממצא נשמר והניסוח הומר, על בסיס הוכחה או בנייה ← [`CONVERSIONS.md`](CONVERSIONS.md)
+  - [x] (שיטה) discrete_combinatorial_system/README.md:13 7. **מפת תחומים:** 11 התחומים מהרשימה ועוד 13 שזוהו. לכל תחום כתוב מה שייך אליו ומה לא מופיע ← [`DOMAINS_MAP.md`](DOMAINS_MAP.md)
+  - [x] (שיטה) discrete_combinatorial_system/README.md:14 8. **תמונה מאחדת** ← [`SYNTHESIS.md`](SYNTHESIS.md)
+  - [x] (טענה) discrete_combinatorial_system/README.md:18 בפרויקט לא מונחת שום התפלגות, אקראיות או "הגרלה". לפי הקורפוס, טענה כזו על סדרה סופית לא ניתנת להוכחה: אקראיות של מחרוזת סופית תלויה במורכבות קולמוגורוב, שאינה ניתנת לחישוב, ומבחנים סטטיסטיים יכולים רק לדחות. לכן היא לא מופיעה. כל טענה עתידית שתוביל לכיוון הזה תחייב הוכחה מתמטית, לפי המונחים והספים שהמדע קבע.
+  - [x] (טענה) discrete_combinatorial_system/README.md:44 המערכת היא מערכת דיסקרטית־קומבינטורית, סופית ודטרמיניסטית, עם 16,273,488 מצבים. שלושה כללים בלתי תלויים מגדירים את כולה, וכל המבנה שלה הוכח במנייה מלאה. הלב של המבנה הוא יחס המיזוג. המגבלות והזהויות הוכחו כתוחמות את המסלול ולא כמנווטות אותו. הבעיה הפתוחה היא זיהוי פונקציית הניווט F, ו־FRAMEWORK §4 מפרט מה כבר ידוע עליה.
+  - [x] (בדיקה) discrete_combinatorial_system/README.md:10 מול discrete_combinatorial_system/README.md:28 מול FINDINGS_TABLE.md:192 — מספר שורות הטבלה: 122 / 123 / 123
+  - [x] (בדיקה) discrete_combinatorial_system/README.md:29 "25 המרות" מול CONVERSIONS.md שמכיל C1–C28 (28 שורות, נספר בקריאה #187)
+- [x] #192 `discrete_combinatorial_system/REGISTRY_LOG.md`
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:15 | שם הקובץ שהועלה | `ca40ba10-scripts_14.zip` | `d8c1b395-scripts_all.zip` |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:16 | sha256 | `23d32e7b46fd9fcc…34e445c7` | `0eb4b88f9ef34544…c8599224` |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:17 | חותמת זמן בארכיון | 2026-11-06 13:06–13:12 | 2026-11-06 12:34 |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:18 | מספר קבצים | 42 (כולל תיקיות) | 33 (כולל תיקיות) |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:19 | חולץ אל | `sources/zip_A_scripts_14/scripts_14/` | `sources/zip_B_scripts_all/scripts/` |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:25 | **מה הוא** | **חבילת אימות סגורה** שאפשר לשחזר: קוד, קלט, פלט צפוי וטביעות אצבע | **צינור הפקה**: כולל את קוד האימות ועוד קוד שבונה דוחות (HTML, PDF, Excel) וממשיך את הסריקה מעבר לשורה 328 |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:26 | קוד אימות | 14 סקריפטים | אותם 14 סקריפטים, **זהים בבתים** (sha256 שווה) |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:27 | קוד שקיים רק בו | `run_all.sh`, `SHA256SUMS` | 13 סקריפטים: 7 `build_*` להפקת דוחות, ‏`doc/build_doc.py`, ‏`xl/build_xlsx.py`, ושלושה `matrix_350_*` ‏+ `build_matrix.py` |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:28 | קלט | 6 קבצים ב־`uploads/`: שני CSV של הטבלה, שני xlsx ושני CSV של צירופים | קובץ אחד, `data/table7_sorted.csv`, זהה בבתים ל־`uploads/d20451ca-table7_sorted.csv` ב־A |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:29 | פלט צפוי | 15 לוגים ב־`expected_logs/` | אין |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:30 | README | מתעד את סדר ההרצה ואת שני ה־FAIL | מתעד מה כל סקריפט עושה (13 שורות). **שונה** מה־README של A |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:31 | שלמות | כל מה שצריך כדי להריץ נמצא בארכיון | חסרים קובצי קלט שהסקריפטים מצפים להם (סעיף 3.4) |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:32 | תפקיד אפיסטמי | **ראיה**: כל טענה יכולה להיבדק מחדש | **הצגה**: עיבוד של הראיות לטקסט, ובנוסף המשך סריקה של המרחב |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:34 **השוואה לריפו:** כל קובצי A (חוץ מ־`SHA256SUMS` ו־11 לוגים) כבר נמצאים ב־`analysis_scripts/` וזהים בבתים. 11 הלוגים הם: `answer4q`, ‏`chi_D`, ‏`codec_sorted`, ‏`constraints`, ‏`facts4q`, ‏`math_structure`, ‏`recheck_table`, ‏`structure_tests`, ‏`verify_answers`, ‏`verify_structure`, ‏`why_329`. ‏13 הסקריפטים של B לא היו בריפו עד עכשיו.
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:40 הרצתי את `run_all.sh` של A על עותק נקי, עם Python 3, ‏pandas, ‏numpy ו־openpyxl. **כל 15 הלוגים יצאו זהים לפלט הצפוי בבתים.** השוואתי אחרי סינון שורות `outdir` ו־sha256 של קובצי ה־py, שמשתנות לפי מיקום ההרצה. פירוט: [`verification/REPRODUCTION.md`](verification/REPRODUCTION.md).
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:42 | סקריפט | תוצאה |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:44 | structure_log | 84/84 PASS |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:45 | recheck_table | 45/45 PASS |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:46 | math_structure | 88/88 PASS |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:47 | math_axioms | 74/74 PASS |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:48 | verify_answers | 46/47 PASS, ‏1 FAIL ידוע (4-SIEVE) |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:49 | codec (סדר הקובץ) | 34/35, ‏1 FAIL ידוע (בדיקה 52) |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:50 | codec (ממוין) | 35/35 |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:51 | chi_D | 328 מתוך 328 מותרות |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:52 | constraints, verify_structure, structure_tests, answer4q, facts4q, why_329, filter_enum | rc=0, פלט זהה |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:54 את סקריפטי B שאפשר להריץ (`matrix_350_*`, ‏`build_matrix`, ‏`xl/build_xlsx`) הרצתי גם כן. הפלט שלהם מתועד בסעיף 3.
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:64 | A-I1 | `d20451ca-table7_sorted.csv` | 328 שורות × 7 עמודות שלמות: Q,W,E,R,T,Y,ABC. זה **קובץ הנתונים הראשי** | `0e4f1c1232bfd44b` |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:65 | A-I2 | `966b16f7-table_____________.csv` | אותם ערכים בסדר עמודות אחר (אומת: זהה ערך מול ערך) | `5721fc901273162a` |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:66 | A-I3 | `edc8af2e-C1.xlsx` | גיליון Data זהה, ועוד נוסחאות Excel (173/173 בדיקות TRUE) | `025bbb3b26c67555` |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:67 | A-I4 | `61d7427c-order_statistics_7.xlsx` | גיליון סטטיסטיקות סדר. הגיליון הראשון זהה לנתונים | `2228feeeefe86956` |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:68 | A-I5 | `combinations_QWERTYABC.csv` | 7 העמודות בסדר הקובץ, קלט לקודק | `c426f661e2af6cb1` |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:69 | A-I6 | `combinations_QWERTYABC_sorted.csv` | אותן 328 שורות ממוינות, קלט לקודק | `44d3430e3fbc109a` |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:75 | A-1 | `constraints.py` | מחשב את P1–P3, ‏D1–D11, ‏G1–G3 ו־E1–E7. לכל אילוץ: כמה שורות מקיימות אותו, כמה הפרות, כמה שורות הדוקות (שוויון) ומספרי השורות, ובכמה מ־342 תת־הקבוצות האילוץ נשמר ונשאר הדוק. מחשב גם את שלבי צמצום המרחב בביטים | מנייה על הנתונים, וניתוח רגישות (מחיקות) | S, O |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:76 | A-2 | `verify_structure.py` | משווה את קובצי הקלט זה לזה. מחשב שוליים (min/max/ממוצע/חציון), שרשרת CDF, שרשרת דרגות, טבלת עמודה×ערך (222 תאים), טבלאות זוגות (15×528), ‏ABC מול עמודות, מתאמים, ערכים עצמיים, דרגת מטריצה, וחפיפה בין זוגות שורות. כל ערך מחושב בשני מימושים (67 השוואות) | סטטיסטיקה תיאורית, ובקרת מימוש כפול | O |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:77 | A-3 | `structure_tests.py` | 342 תת־קבוצות: ‏LOO ‏328, בלוקים 10, חציונים 4. ‏9 ייצוגים R1–R9 (CSV שני, Excel, ‏S1–S7, ספירמן, קנדל, שיקוף, מרווחים, וקטור 0/1). פירוק של מדדים מצרפיים לשורות ולזוגות. אות מול רעש. ביטים ואנטרופיה | ג'קנייף, אי־תלות בייצוג, אנטרופיה אמפירית | O, S |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:78 | A-4 | `structure_log.py` | Python טהור. מאמת מחדש את הטענות של A-1 עד A-3 ומדפיס PASS/FAIL ו־sha256 | מימוש עצמאי | S, O |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:79 | A-5 | `recheck_table.py` | מחשב מחדש את טבלאות D ו־G (45 טענות) מתוך הנתונים הגולמיים | בדיקה חוזרת | S, O |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:80 | A-6 | `math_structure.py` | **מנייה מלאה של Δ** (2,324,784) **ושל D** (16,273,488). מאמת את ההתאמות החד־חד־ערכיות (מרווחים, וקטור 0/1, שיקוף), את התומך ואת ההתפלגות המדויקת של כל עמודה, את חלונות הזוגות, את D5–D11 על כל המרחב ואת הביטים. ‏88 בדיקות | הוכחה במנייה מלאה | S |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:81 | A-7 | `math_axioms.py` | הצורה (סימפלקס, ארהרט, נפח, 7 קודקודים), ‏AX1–AX4, ‏L1–L4: יצוג H, חלונות, שבירת סימטריה S₇, מערכת המספרים הקומבינטורית. ‏74 בדיקות | גאומטריה פולי־הדרלית, תורת החבורות, מנייה | S |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:82 | A-8 | `chi_D.py` | פונקציית האינדיקטור χ_D(x). בודקת שורה, קובץ, או מונה את כל המרחב. אפשרויות: ‏`--strict` (מוסיף D5), ‏`--observed` (חלונות שנצפו) | פונקציה מציינת | S |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:83 | A-9 | `answer4q.py` | מגדיר z = 7·rank + (ABC−1) ואת f: z_i ↦ z_{i+1}. בודק אם יש מחזוריות ב־Δz (p=1..163), חמש "שמורות", שרשרת מקוננת, ומונוטוניות לפי 6 מפתחות | ניתוח סדרה | T, S |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:84 | A-10 | `facts4q.py` | ייחודיות של z, האם f חח"ע, נקודות שבת, טווח z, ‏corr(z_i,z_{i+1}), ‏corr(Δz_i,Δz_{i+1}), ‏corr(z_i,Δz_i), אסימטריה סביב N/2, ריצות של סימן, ‏Δz mod 7 | אוטוקורלציה, מבחני ריצות | T |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:85 | A-11 | `why_329.py` | האם z_328 בתחום של f. ‏205 יעדים חוקיים מ־Δz שנצפו. **מבחן חיזוי קדימה** (4 כללים, כל אחד נבנה רק מהשורות שלפני) | חיזוי מחוץ למדגם | T |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:86 | A-12 | `verify_answers.py` | שני מימושים בלתי תלויים: נוסחה מול כוח גס. χ_D, המשך z+1 (שורות 329–342), מונה ונפה, מיון. ‏47 בדיקות, ‏1 FAIL | בקרת מימוש כפול | S, T |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:87 | A-13 | `filter_enum.py` | בודק את ההשערה "הנתונים הם מנייה מסוננת של המרחב" בשני מסננים (F0, ‏F1) ובשישה סדרים | הפרכת השערה | T |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:88 | A-14 | `codec/verify_codec.py` | מקודד את 328 השורות לקובץ בינארי (colex וגם lex), מפענח מהדיסק, משווה, ומודד גודל מול gzip, ‏bz2 ו־xz. ‏35 בדיקות | קידוד ללא אובדן, אורך תיאור | S, O |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:89 | A-15 | `run_all.sh` | מריץ את 14 הסקריפטים ב־15 הרצות (הקודק פעמיים) | הרצה | — |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:90 | A-16 | `README.md` | סדר הרצה, טבלת תוצאות, ותיעוד שני ה־FAIL | תיעוד | — |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:91 | A-17 | `SHA256SUMS` | טביעות אצבע לכל הקבצים (אומת: כל השורות OK) | שלמות | — |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:99 | L-1 | `constraints.txt` | 33 שורות אילוץ, כולן עם 0 הפרות ונשמרות ב־342/342. **הדוקות:** ‏D3.QW ‏53, ‏D3.WE ‏44, ‏D3.ER ‏65, ‏D3.RT ‏65, ‏D3.TY ‏55, ‏D1.3 ‏1 (שורה 291), ‏D3.QR ‏1 (שורה 62), ‏D5 ‏1 (שורה 72), ‏D11 ‏0. ‏G1–G3 ו־E1–E7 מלאים. שלבי ביטים: ‏36.466 → 34.064 → 33.448 → 23.956 |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:100 | L-2 | `verify_structure.txt` | שוליים לכל עמודה, ‏158/192 תאים מותרים תפוסים, ‏34 תאים ריקים, ‏abc_counts ‏[38,53,39,45,60,50,43], ‏abc_pos {1:194, 2:103, 3:30, 4:1}, ‏57 שורות עם 6 ערכים שונים ו־271 עם 7, ערכים עצמיים, ‏overlap ‏{0:16804, 1:23575, 2:10935, 3:2162, 4:150, 5:2}, ‏67 השוואות בין שני המימושים |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:101 | L-3 | `structure_tests.txt` | full, ‏LOO ובלוקים לכל H ו־A. ‏rep: ‏173/173 בדיקות Excel. פירסון, ספירמן וקנדל: 15/15 חיוביים ודועכים. ‏kol: ‏34.064 → 23.956 ביט, ‏H_marg, ‏H_gaps, השלמות בהינתן Q |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:102 | L-4 | `structure_log.txt` | 84/84 PASS |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:103 | L-5 | `recheck_table.txt` | 45/45 PASS |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:104 | L-6 | `math_structure.txt` | 88/88 PASS (מנייה מלאה) |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:105 | L-7 | `math_axioms.txt` | 74/74 PASS |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:106 | L-8 | `chi_D.txt` | 328 מתוך 328 מותרות |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:107 | L-9 | `answer4q.txt` | f משחזרת 327/327 מעברים. ‏327 ערכי Δz שונים. אין מחזור. ‏5 שמורות מתקיימות 328/328. מונוטוניות: 156–190 מתוך 327 |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:108 | L-10 | `facts4q.txt` | ‏z בטווח 3102..16268107. ‏corr(z_i,z_{i+1}) = 0.0264. ‏corr(Δz) = −0.4728. ‏corr(z,Δz) = −0.6978. ‏214 ריצות. ‏Δz mod 7 ≡ ΔABC mod 7 ב־327/327 |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:109 | L-11 | `why_329.txt` | חיזוי קדימה: 0/326, ‏0/326, ‏0/325, ‏0/324. שגיאה חציונית 3,962,228 |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:110 | L-12 | `verify_answers.txt` | 46/47. ‏FAIL ב־4-SIEVE |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:111 | L-13 | `filter_enum.txt` | F0 מעביר 16,273,488 נקודות, ‏F1 מעביר 16,178,162. עלייה במעבר רק ב־166/327 (נדרש 327/327). שישה סדרים: 156–166/327 |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:112 | L-14 | `codec_file_order.txt` | 34/35. ‏FAIL בבדיקה 52 (גדלי הדחיסה הצפויים נקבעו על הסדר הממוין) |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:113 | L-15 | `codec_sorted.txt` | 35/35. ‏985 בתים = ⌈7857.57/8⌉ ועוד כותרת של 2 בתים |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:120 `answer4q.py`, ‏`chi_D.py`, ‏`codec/verify_codec.py`, ‏`constraints.py`, ‏`facts4q.py`, ‏`filter_enum.py`, ‏`math_axioms.py`, ‏`math_structure.py`, ‏`recheck_table.py`, ‏`structure_log.py`, ‏`structure_tests.py`, ‏`verify_answers.py`, ‏`verify_structure.py`, ‏`why_329.py`. ובנוסף `data/table7_sorted.csv`, שזהה ל־A-I1.
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:126 | B-1 | `build_matrix.py` | `bb24ccd496bd6033` | מקודד, מפענח ובודק **רק שורות אמיתיות שהוא מקבל**: מרווחים, הלוך־חזור, וקטור 0/1 של 37 ביט, ‏ABC ב־3 ביט, ‏z ב־24 ביט. **לא מייצר אף שורה** | 328 שורות. "rows 329..350 not written: no real data" | הגרסה התקינה מבחינה אפיסטמית |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:127 | B-2 | `matrix_350_scan.py` | `e9a9990885b9816e` | שורות 329–350 הן הנקודות של D עם **z = 328..349**, כלומר מתחילת המרחב | שורה 329 = (1,4,5,6,7,9,7) | ⚠ **מבלבל בין מספר שורה לבין z.** אין קשר בין "שורה 329" לבין z=328 |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:128 | B-3 | `matrix_350_scan_v2.py` | `2424d79d3318801e` | שורות 329–350 הן z = 2,249,808..2,249,829, כלומר הערך z_328 קבוע בקוד ועוד 1 | שורה 329 = (5,9,12,21,22,28,2) | העוקב בסדר colex. הערך קבוע בקוד |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:129 | B-4 | `matrix_350_from328.py` | `644cadb16603c958` | זהה ל־B-3, אבל מחשב את z_last מהנתונים | זהה ל־B-3 | ה־docstring נושא בטעות את השם `matrix_350_scan.py` ואת התיאור של B-2 |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:131 **לשלושת קובצי `matrix_350_*` יש שלוש סמנטיקות שונות לאותו שם**, ושתיים מהן סותרות זו את זו. כל אחד מהם מציין במפורש "points of the SPACE, not observed rows and not a forecast". בטבלת הממצאים זה מסווג כ**מנייה של המרחב**, לא כתחזית (ממצאים T12 ו־T13).
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:137 | B-5 | `build_report.py` | `4c443495d4b3b56b` | facts.json | HTML "דוח מבנה מאומת" | פרקים 0–6: אימות, המבנה D, חוקים לעמודה בודדת (תחום, עמודה×ערך, שרשרת CDF, "שולט סטוכסטי"), חוקים לזוגות, "מבנה תלות בפועל" (פירסון, ספירמן, ערכים עצמיים) עם הערה "אין חוק מתמטי שמחייב אותם", חפיפות, וטבלת 10 איסורים |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:138 | B-6 | `build_report2.py` | `800e536d9dc264c8` | tests.json, facts.json | HTML | **"הגדרת מבנה"** בחמישה תנאים ושלושה "קריטריונים אפיסטמיים". ‏H1–H7, ‏A1–A4. הפרעה, אות מול רעש, אי־תלות בייצוג R1–R9, "עקרון הפירוק ליחיד", קולמוגורוב ואנטרופיה, וטבלת חוקים מול קריטריונים. **מסקנה בדוח: A4 לא עומד במבחן הרעש** |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:139 | B-7 | `build_constraints.py` | `43a1304ef6f3aa42` | constraints.json, facts.json, HTML, ‏uploads | מוסיף פרק 7 ל־HTML | עץ גזירה P1, P2, P3 → D, G. טבלת הוכחה, אימות, הדיקות והישרדות. ‏D1: איזה חסם מושג. ‏**הוכחת משפט A**. ביטים. ‏E1–E7. ‏**השוואה ליומן compute.py של המשתמשת (340 בדיקות)**: 11 ערכים, למשל ‏Q max=23 בשורה 119 וחציונים 4,10,17,22,28,34 |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:140 | B-8 | `build_axioms_report.py` | `9c47e93f896af960` | axioms_log, axioms.json, ‏math_axioms.py, יומן המשתמשת | HTML "מיפוי מתמטי: צורה גאומטרית רב־ממדית, חסומה, בעלת סימטריה שבורה" | AX1–AX4, ‏L1–L4, טבלת "דטרמיניסטי / פירוק יחיד / מתקיים בכל תת־קבוצה". **חלק 4: מיפוי 340 בדיקות היומן של המשתמשת ל־9 קטגוריות**. הקטגוריה "תת־סדרות מונוטוניות ורצפים" מסומנת "סדר השורות. לא חלק מ־D" |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:141 | B-9 | `build_math_report.py` | `47c31304d5bca484` | math_log, ‏math_structure.py | HTML "דוח מיפוי מתמטי" | הגדרות (Ω₀, Δ, D, pos, S). **משפט 1.2: אי־תלות האקסיומות**. עוצמות. ייצוגים שקולים. חלוקה D₌/D≠. משפטים D1–D11 ו־G1–G3 עם הוכחות. ביטים. תאים מותרים. אסור/מותר |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:142 | B-10 | `build_final.py` | `4b1fd223a1ffef90` | structure_report_v3.html, facts.json, ‏verification_log, ‏machine_output_analysis | HTML "דוח מיפוי מאומת" | מסדר מחדש את הדוחות לשלושה חלקים (המבנה, עובדות ואילוצים, חוקים). **מיישב את 10.108 ביט מול 12.510 ביט**: נקודות מוצא שונות, והפרש של 2.402 = P3 |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:143 | B-11 | `doc/build_doc.py` | `30d689039d7106c7` | תמונות img1–3, charts.png, הנתונים | "מסמך מאוחד" | **מתמלל 3 תמונות** לטבלה T2: ‏n, min, 5%, Q1, חציון, ממוצע, Q3, 95%, max, ס"ת, IQR, הטיה, גבנוניות ושכיח לכל עמודה. **מאמת את התמלול מול הנתונים** (7/7 עמודות). כולל את הטקסט שהודבק ו**תיקון ל־H5**: ‏ABC≤Y נכשל בנקודה אחת של המרחב |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:144 | B-12 | `xl/build_xlsx.py` | `3a7a623cdf82e6af` | הנתונים | `constraints_D_G.xlsx` | גיליונות README, ‏D_rows, ‏D_summary, ‏G1_ranks, ‏G2_cdf, ‏G3_rows, ‏Checks. כל ערך מחושב ב־Python ומחושב שוב בנוסחת Excel. ‏**הורץ: 30 אילוצי D, ‏85 שורות בדיקה** |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:145 | B-13 | `README.md` | `fb4a19792b5c5a8d` | — | — | 13 שורות שמתארות את התפקיד של כל סקריפט |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:151 | build_report, build_report2, build_constraints, build_final | `facts.json`, ‏`tests.json`, ‏`constraints.json` | **ניתנים להפקה**: A-1 עד A-3 מייצרים אותם (הופקו בהרצה החוזרת) |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:152 | build_final | `structure_report_v3.html`, ‏`verification_log.txt`, ‏`machine_output_analysis.txt` | חסרים. ‏verification_log הוא כנראה structure_log.txt |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:153 | build_axioms_report | `axioms_log.txt`, ‏`axioms.json`, ‏`7282986c-________3.txt` (יומן compute.py, ‏340 בדיקות) | axioms.json ניתן להפקה. **יומן ה־340 של המשתמשת חסר** |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:154 | build_math_report | `math_log.txt` | שווה ל־math_structure.txt |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:155 | doc/build_doc | `img1.jpg`, ‏`img2.png`, ‏`img3.png`, ‏`charts.png` | חסרים. ערכי הטבלה T2 מוטמעים בקוד ואומתו מול הנתונים |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:163 | **הוכחה במנייה מלאה של המרחב** (טענה כוללת על D) | A-6, ‏A-7, חלקים מ־A-12 ו־A-14 | ודאית. טענות על קבוצה סופית נבדקו על כל איבריה |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:164 | **הוכחה דדוקטיבית** (נגזרת מ־P1–P3) | B-7, ‏B-8, ‏B-9: טקסט ההוכחות | ודאית, בתנאי שההוכחה תקפה. כאן ההוכחות מאומתות גם במנייה |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:165 | **מנייה על הנתונים** (אילו מהתכונות מתקיימות ב־328 הנקודות) | A-1, ‏A-2, ‏A-4, ‏A-5, ‏A-8 | עובדה על המדגם הספציפי |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:166 | **סטטיסטיקה תיאורית על הנתונים** | A-2, ‏A-3, ‏A-10, ‏B-11 | מדדים של 328 השורות. האם כל תכונה נגזרת מ־D או לא, הוכרע בבנייה ובמנייה בלבד: [`verification/structural_checks.py`](verification/structural_checks.py) |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:167 | **בדיקת השערות על מנגנון הסדר** | A-11, ‏A-13 | הפרכה, כלומר מבחן נגטיבי |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:168 | **מנייה של המרחב (לא תחזית)** | A-12 (CONTINUE, ‏COUNTER), ‏B-2 עד B-4 | איברים עוקבים בסדר מוסכם על D |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:169 | **הצגה ועיבוד** | B-5 עד B-12 | אינם מוסיפים ראיה. הם מסדרים ראיות קיימות |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:170 | **בקרת שלמות ושחזור** | A-15, ‏A-17, מימושים כפולים, ‏Excel 173/173, ‏B-12 | בקרת איכות של התהליך |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:178 | שם שהועלה | `00581aee-stage2_colex_formal.csv` |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:179 | נשמר ב | `sources/stage2_colex_formal/stage2_colex_formal.csv` |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:180 | sha256 | `fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e` |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:181 | מבנה | 4,558 שורות × 68 עמודות: תאריך, מזהה, מקטע S1–S11, ‏N_A, ‏K, המצב, ‏c_k = x_k − 1, ‏C(c_k,k), ‏rank, ‏C(N_A,6), ‏z, שלבי unrank (u6..u1), פענוח, ו־6 בדיקות עצמיות |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:182 | מה הוא מוסיף | את 11 המקטעים, את כל ההיסטוריה (1968–2026) ואת הסדר הכרונולוגי |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:183 | אימות | חישוב מחדש עצמאי: 4,558/4,558. שורה גולמית אחת לא ממוינת. כפילות רצופה אחת. **table7 = שורות 4551 → 4224 בסדר הפוך** |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:184 | מיפוי | [`SEGMENTS.md`](SEGMENTS.md), בדיקות: [`verification/segments_checks.py`](verification/segments_checks.py) |
+  - [x] (טענה) discrete_combinatorial_system/REGISTRY_LOG.md:185 | השוואה לריפו | שונה מ־`analysis_scripts/stage2/stage2_colex.csv` (R1–R9, ‏K = N_A = 49 ב־R1). כאן יש 11 מקטעים עם N_A ו־K לפי המקטע |
+- [x] #193 `discrete_combinatorial_system/SEGMENTS.md`
+  - [x] (מדידה) discrete_combinatorial_system/SEGMENTS.md:22 | S1 | 170 | 1968-09-03 | 1971-11-30 | 39 | 39 | 127,242,297 | **0/170** | 1–7 |
+  - [x] (מדידה) discrete_combinatorial_system/SEGMENTS.md:23 | S2 | 3 | 1971-12-07 | 1971-12-21 | 36 | 8 | 15,582,336 | 1/3 | 1–2 |
+  - [x] (מדידה) discrete_combinatorial_system/SEGMENTS.md:24 | S3 | 521 | 1972-01-04 | 1982-01-12 | 39 | 39 | 127,242,297 | **0/521** | 1–7 |
+  - [x] (מדידה) discrete_combinatorial_system/SEGMENTS.md:25 | S4 | 230 | 1982-01-19 | 1986-06-10 | 40 | 40 | 153,535,200 | **0/230** | 1–7 |
+  - [x] (מדידה) discrete_combinatorial_system/SEGMENTS.md:26 | S5 | 230 | 1986-06-17 | 1990-11-06 | 42 | 42 | 220,323,012 | **0/230** | 1–7 |
+  - [x] (מדידה) discrete_combinatorial_system/SEGMENTS.md:27 | S6 | 147 | 1990-11-13 | 1993-09-07 | 45 | 45 | 366,527,700 | **0/147** | 1–7 |
+  - [x] (מדידה) discrete_combinatorial_system/SEGMENTS.md:28 | S7 | 354 | 1993-09-14 | 2000-07-04 | 49 | 49 | 685,206,984 | **0/354** | 1–7 |
+  - [x] (מדידה) discrete_combinatorial_system/SEGMENTS.md:29 | S8 | 384 | 2000-07-08 | 2004-03-09 | 45 | 45 | 366,527,700 | **0/384** | 1–7 |
+  - [x] (מדידה) discrete_combinatorial_system/SEGMENTS.md:30 | S9 | 549 | 2004-03-12 | 2009-02-24 | 34 | 10 | 13,449,040 | 95/549 | 1–5 |
+  - [x] (מדידה) discrete_combinatorial_system/SEGMENTS.md:31 | S10 | 221 | 2009-02-28 | 2011-03-01 | 37 | 8 | 18,598,272 | 54/221 | 1–4 |
+  - [x] (מדידה) discrete_combinatorial_system/SEGMENTS.md:32 | S11 | 1,749 | 2011-03-05 | 2026-11-07 | 37 | 7 | **16,273,488** | 294/1,749 | 1–4 |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:34 התאריכים עולים ממש. כל מקטע הוא בלוק רציף אחד.
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:40 | G1 | החישוב מחדש העצמאי של rank, ‏z, החסמים וה־unrank תואם ב־4,558/4,558 שורות (אחרי מיון של כל שורה) | [RECOMP] | **QA** |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:41 | G2 | **שורה אחת שאינה ממוינת כפי שנרשמה:** ‏1983-04-19 (6,12,13,31,**34,33**). הקובץ מיין אותה בשקט (`equals_sorted_input = 1`) | [RECOMP] | **FAIL** (נתון גולמי) |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:42 | G3 | דירוג colex **לא תלוי ב־N_A**: אותה נוסחה בכל המקטעים. רק החסם rank < C(N_A,6) משתנה. לכן colex מאפשר אינדוקס אחיד לכל ההיסטוריה | Knuth 7.2.1.3 | **THM-D** |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:43 | G4 | ‏z = K·rank + (Abc−1) חח"ע **בתוך** כל מקטע. **בין מקטעים** שבהם K שונה, ‏z שייכים למרחבים שונים ואינם ברי השוואה. הזוג (S, z) הוא המפתח החח"ע | בסיס מעורב | **THM-D** |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:44 | G5 | **בכל מקטע N_A = max(y) ו־K = max(Abc) בנתונים**, ו־min(Q) = min(Abc) = 1 (חוץ מ־S2: ‏min Q = 2) | [SEG] | **DESC**. הסטטוס של "החברות ב־D_s" תלוי במקור הפרמטרים (C27) |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:45 | G6 | ‏D6 (התלכדות יחידה) ו־D7 (pos(c) ≤ c) מתקיימים בכל 11 המקטעים | משפטים על כל D_s | **THM-D** |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:46 | G7 | ‏D5 (c ≤ y) מתקיים ב־S2 ו־S9–S11, ונכשל ב־S1, ‏S3–S8 (בין 13% ל־17% מהשורות) | כש־K = N_A, ‏c מגיע עד N_A, ולכן D5 אינו משפט במקטעים האלה | **THM-D** (תלוי מקטע) |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:47 | G8 | **יחס המיזוג במקטעים שבהם K = N_A (S1, ‏S3–S8): ‏Abc ∉ A בכל 2,036 השורות.** ‏D_s מכיל 6·C(N_A,6) מצבים עם c ∈ A (למשל 83,902,896 ב־S7), ואף אחד מהם לא מופיע | [MERGE] | **OBS** |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:48 | G9 | **זהות:** ‏{(A,c) : A ∈ C([N],6), c ∈ [N]∖A} ⟷ תת־קבוצה של 7 איברים עם איבר מסומן אחד. ‏\|·\| = C(N,6)·(N−6) = 7·C(N,7). במקטעים S1, ‏S3–S8 כל המצבים שנצפו נמצאים בתת־המרחב הזה | קומבינטוריקה | **THM-D** + תיאור של G8 |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:49 | G10 | במקטעים S9–S11 (K ≤ 10): ‏c ∈ A מתרחש (95, 54, 294). ‏pos(c) ≤ 5, 4, 4 | [MERGE] | **DESC** |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:50 | G11 | ‏S2: מקטע של 3 שורות בלבד (N_A = 36, ‏K = 8) בין S1 ל־S3, שבהם N_A = K = 39 | [SEG] | **DESC** |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:51 | G12 | ‏S11 הוא המקטע של D, ‏\|D\| = 16,273,488. ‏table7 נמצא כולו בתוכו | [SEG] | **DESC** |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:57 | N1 | ‏**table7 = שורות 4551 → 4224 בקובץ, בסדר כרונולוגי הפוך.** שורה 1 = ‏2026-10-17, שורה 328 = ‏2024-01-02 | [ORDER] | **DESC** (מכריע) |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:58 | N2 | לכן כל ניתוח של "השורה הבאה" על table7 רץ **אחורה בזמן**: ‏f, הסימן של Δz, עליות וירידות, חיזוי קדימה, ‏CONTINUE ו"שורה 329". מה שלא משתנה בהיפוך: ‏ρ_k(z), נקודות מפנה, מחזוריות והזהויות האלגבריות | [ORDER] וזהויות סימטריות | **THM** (סימטריית היפוך) |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:59 | N3 | "שורה 329" בסדר של table7 היא ‏2023-12-30 (4,8,12,27,33,37)+5, עם z = 15,150,153. ‏CONTINUE טען (5,9,12,21,22,28,2), כלומר z₃₂₈+1. **לא תואם** | [ORDER] | **REF** (של "המשך colex" כשורה הבאה) |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:60 | N4 | 6 שורות אמיתיות אחרי שורה 1 של table7 בזמן: ‏2026-10-20 (3,6,24,25,29,30)+5 … ‏2026-11-07 (2,27,28,32,35,36)+3 | [ORDER] | **DESC** |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:61 | N5 | **ניווט מסדר ראשון על המצב המלא**, x_{t+1} = F_s(x_t): ‏1981-12-22 = ‏1981-12-29 = (4,7,19,28,31,32)+18, ואחריהם בא (4,7,12,15,27,29)+21. מסדר ראשון נובע F(x) = x ולכן x_{t+2} = x, וזה לא מה שקרה. **סתירה** | לוגיקה. **תקף לנתונים כפי שנרשמו** | **REF** (מותנה: אם הכפילות היא שגיאת רישום, הסתירה מתבטלת) |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:62 | N6 | **ניווט מסדר ראשון של הווקטור האורדינלי לבד**, A_{t+1} = G_s(A_t): ‏3 סתירות. ‏S9: ‏A = (5,14,15,23,25,34) ב־2005-11-15 וב־2008-12-02, עם המשכים שונים. ‏S10: ‏A = (13,14,26,32,33,36) ב־2010-09-21 וב־2010-10-16, עם המשכים שונים | לוגיקה. לא תלוי בכפילות | **REF** |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:63 | N7 | כללי ניווט בכיוון הכרונולוגי הנכון, בכל מקטע עם יותר מ־4 שורות: ‏z+1, ‏z−1, חזרה על Δz, ממוצע Δz, ‏lookup. **0 התאמות מדויקות בכל המקטעים** (למשל S11: ‏0/1746 לכל כלל) | [NAV], התאמה מדויקת | **REF** |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:64 | N8 | אין מחזוריות ב־Δz באף מקטע, עד חצי מאורך המקטע (S11: עד 873) | [NAV] | **REF** |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:65 | N9 | ‏min \|Δz\| בתוך מקטע: ‏S11 ‏2,009, ‏S8 ‏10,509, ‏S9 ‏9,113 וכן הלאה. ‏S3: 0 (הכפילות) | [NAV] | **DESC** |
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:69 - **מה הופרך:** פונקציה מסדר ראשון של הווקטור האורדינלי לבד (N6). פונקציה מסדר ראשון על המצב המלא, עבור הנתונים כפי שנרשמו (N5). כללי ההפרש והעוקב, בכיוון הזמן הנכון (N7).
+  - [x] (טענה) discrete_combinatorial_system/SEGMENTS.md:70 - **מה נשאר פתוח במסגרת הדטרמיניסטית:** פונקציה שתלויה **בהיסטוריה** (סדר k > 1), **בזמן או בתאריך** (לא אוטונומית), או **במצב המלא כולל Abc** (אם הכפילות ב־1981 היא שגיאת רישום).
+- [x] #194 `discrete_combinatorial_system/SYNTHESIS.md`
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:3 > **מסגרת מחייבת:** מערכת דיסקרטית־קומבינטורית, סופית ודטרמיניסטית. המסלול מתנהל בסריג הסימפלקס 6 כישות דטרמיניסטית עצמאית, והמגבלות תוחמות אותו ואינן מנווטות אותו. ← [`FRAMEWORK.md`](FRAMEWORK.md)
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:5 > מחבר את כל 122 הממצאים ([`FINDINGS_TABLE.md`](FINDINGS_TABLE.md)), את 25 ההמרות ([`CONVERSIONS.md`](CONVERSIONS.md)) ואת 24 התחומים ([`DOMAINS_MAP.md`](DOMAINS_MAP.md)).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:6 > **כל טענה כאן היא הגדרה, משפט (מנייה או הוכחה), בנייה, זהות אלגברית, תיאור או הפרכה ישירה. אין כאן שום מודל הסתברותי.**
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:14 | מרחב קרטזי גולמי | ‏Ω₀ = [37]⁷ (94,931,877,133) | M4 |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:15 | כללי חוקיות | P1, ‏P2, ‏P3, שלושתם בלתי תלויים | M5, ‏M6 |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:16 | **מרחב המצבים** | ‏**D = Δ × [7]**, ‏\|D\| = 16,273,488 | M2, ‏M3, ‏M7 |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:17 | ייצוגים קנוניים | colex, ‏z, מרווחים, רפיונות, אינדיקטור, חלוקות | M10–M25, ‏M45 |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:18 | תצפיות | 328 נקודות שונות ב־D, בסדר קבוע | O1, ‏O2 |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:23 שכבה 0  הגדרה        Ω₀ ──(P1∧P2∧P3)──▶ D                                [DEF]
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:24 שכבה 1  מבנה D       סימפלקס סדר 6D × 7 ≅ חלוקות 6×31 × 7 ≅ [0,|D|−1]     [THM-D, מנייה מלאה]
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:25 D1–D11 · S₇ · ג'ונסון · q-בינום · מכפלה Δ×[7]
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:26 שכבה 2  328 נקודות   G1–G3 (בהכרח) · 10 תכונות OBS (לא נגזרות) · תיאור     [THM-S / OBS / DESC]
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:27 שכבה 3  מסלול        γ ⊂ סריג סימפלקס 6 × 7 · מגבלות = תוחמות · F טרם זוהתה  [DESC / ALG / REF]
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:31 - כל האילוצים D1–D11, החלונות וההתפלגויות על המרחב **נגזרים** מ־P1–P3, ואומתו **במנייה מלאה** (M2–M35).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:32 - האילוצים הנגזרים לא מסירים אף ביט נוסף. **D מתואר בשלושה משפטים** (M8, ‏M9).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:33 - ל־D יש כמה ייצוגים שקולים, וכל אחד מהם הוא אובייקט מוכר בספרות:
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:34 - **גאומטריה:** סימפלקס סדר (M12–M16)
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:35 - **קומבינטוריקה:** הרכבים, חלוקות בתיבה עם בינום גאוסי, מערכת המספרים הקומבינטורית (M10, ‏M45, ‏M20)
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:36 - **קידוד:** קוד במשקל קבוע, בסיס מעורב (M17, ‏M22)
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:37 - **אלגברה:** סכמת ג'ונסון, פעולת S₇, ‏ℤ₂ (M46, ‏M40, ‏M18)
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:38 - **מבנה מכפלה:** ‏c אינו קשור ל־A במבנה, מלבד D5–D9 (M47). **החריג היחיד** הוא ((1..6),7) ב־D5 (M29).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:41 1. **מה שחייב להתקיים בכל מדגם (THM-S):** ‏G1, ‏G2, ‏G3 (O17–O19).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:42 2. **עשר תכונות של הנתונים שהוכח שאינן נגזרות מ־D (OBS).** לכל אחת מהן נמצאה קבוצה חוקית ב־D שמפרה אותה, או נמנו נקודות של D שמפרות אותה:
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:46 | שייכות ל־D, אין כפילויות (O1, ‏O2) | ‏P1–P3 הם תנאים על כל נקודה בנפרד |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:47 | ‏Q ≤ 23, ‏Y ≥ 11 (O8) | ‏21,021 ו־1,470 נקודות מפרות ב־D |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:48 | סכום 41..182 (O10) | ‏31,164 |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:49 | ‏c ∉ {R,T,Y} (O11) | ‏16,506 |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:50 | ‏pos(c) ≤ 4 (O12) | ‏10,202 |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:51 | אין 5 עוקבים (O13) | ‏7,168 |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:52 | ‏A3: מתאמים חיוביים ודועכים (O21) | בנייה: corr(Q,W) = −0.996. בנייה: corr(Q,Y) > corr(Q,W) |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:53 | ‏A4: ‏\|r(c,·)\| ≤ 0.054 (O23) | בנייה: corr(c,Q) = 1 |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:54 | אנטרופיה מתחת לחסם (O30) | בנייה: H(Q) = 5 |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:56 **המקור של התכונות האלה לא זוהה.**
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:57 3. **כל השאר תיאור מספרי** (DESC): שוליים, ספירות של שורות הדוקות, מרחקי ג'ונסון, תפוסה, ערכים עצמיים, טבלה T2, יציבות תחת מחיקה.
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:58 4. **הקודק:** 985 בתים לכל 328 נקודות של D. זו תכונה של הקוד, ואינה ראיה לגבי הנתונים (O31, ‏C12).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:61 - **תיאור:** ‏ρ₁(z) = 0.026, ‏ρ₂(z) = −0.027 (T5). ‏214 ריצות (T9).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:62 - **זהויות:** ‏−0.47 ו־−0.70 נקבעים אלגברית מ־ρ₁ ומ־ρ₂ באמצעות אופרטור ההפרש. הם אינם ממצאים נפרדים (T6–T8, ‏C16).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:63 - **השערות שנבדקו ישירות ונדחו:**
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:64 - מחזוריות (T4)
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:65 - מנייה מסוננת של D בשישה סדרים (T13)
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:66 - ארבעה כללי מעבר בחיזוי קדימה, עם 0 פגיעות (T14)
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:67 - **"המשך" לשורות 329–350** הוא מנייה של D בסדר colex, ולא תחזית (T18–T21).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:68 - **"שמורות"** הן פונקציות קבועות על כל D (M48, ‏T16).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:72 - **11 מקטעים רציפים, 1968 עד 2026, ‏4,558 שורות.** בכל מקטע D_s = C([N_A],6) × [K]. החישוב מחדש של rank ו־z תואם ב־4,558/4,558 שורות. שורה גולמית אחת לא ממוינת (1983-04-19).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:73 - **יחס המיזוג:** ‏D6 ו־D7 מתקיימים ב־11/11 המקטעים. במקטעים שבהם K = N_A, ‏Abc ∉ A בכל 2,036 השורות. שם המצב הוא תת־קבוצה של 7 עם איבר מסומן, ‏7·C(N,7).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:74 - **פרמטרי המקטע:** בכל מקטע N_A = max(y) ו־K = max(Abc). המקור שלהם קובע אם החברות ב־D_s היא טאוטולוגיה או תצפית (C27).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:75 - **table7 בסדר זמן הפוך.** ניתוחי ה"מעבר" שבוצעו עליו רצו אחורה בזמן (N1, ‏N2).
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:76 - **ניווט בכיוון הזמן הנכון:**
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:77 - ‏G_s(A) מסדר ראשון הופרך במקטעים S9 ו־S10.
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:78 - ‏F_s(x) מסדר ראשון הופרך בכפילות של 1981, בתנאי שהרישום נכון.
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:79 - ‏z±1, חזרה על Δz, ממוצע Δz ו־lookup: 0 התאמות בכל המקטעים.
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:83 > **המערכת היא מערכת דיסקרטית־קומבינטורית, סופית ודטרמיניסטית. מרחב המצבים שלה, D (16,273,488 מצבים), מוגדר כולו על ידי שלושה כללי חוקיות בלתי תלויים, וכל המבנה שלו נגזר מהם ואומת במנייה מלאה. הלב של המבנה הוא יחס המיזוג, (A,c) ⟷ (S, pos(c)), שהוא פירוק יחיד שמתקיים בכל מצב. המסלול מתנהל בסריג הסימפלקס 6 (× 7 שכבות) כישות דטרמיניסטית עצמאית. המגבלות והזהויות הוכחו כתוחמות אותו ולא כמנווטות אותו. 328 המצבים שנצפו מקיי
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:89 | מה ודאי? | המבנה של D: משפטים במנייה מלאה של קבוצה סופית | חלק I |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:90 | מה ידוע על הנתונים? | שייכות ל־D, ‏G1–G3, עשר תכונות OBS, ותיאור מלא | חלק II |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:91 | מה ידוע על הסדר? | תיאור, זהויות, ושלוש השערות שנדחו | חלק III |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:92 | **מה פתוח?** | **פונקציית הניווט F**: מה שקובע את הצעד xₜ ↦ xₜ₊₁. ידוע מה היא **לא** (FRAMEWORK §4.1, ‏F-1 עד F-9) | FRAMEWORK |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:93 | מה הצעד הבא? | (1) לקבוע את מקור הפרמטרים N_A ו־K (C27). ‏(2) לברר את הכפילות של 1981 ואת השורה הלא ממוינת של 1983. ‏(3) לנסח מחלקת ניווט מסדר k > 1 או תלוית־זמן, ולבדוק אותה קדימה בכיוון הכרונולוגי עם התאמה מדויקת | FRAMEWORK §4.2, ‏SEGMENTS §5 |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:99 | קומבינטוריקה מנייתית ואלגברית | גודל המרחב, פונקציות המנייה, ג'ונסון, חלוקות, מניית הנקודות שמפרות |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:100 | גאומטריה דיסקרטית ופולי־הדרלית | סימפלקס, קודקודים, פאות, ארהרט |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:101 | אלגברה ליניארית ומופשטת | ‏Hx ≤ b, ‏PCA, ‏S₇, ‏ℤ₂, זהויות ההפרש |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:102 | תורת החבורות | סימטריה ושבירה שלה, מייצבים |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:103 | תורת המספרים | בסיס מעורב, מודולו 7, טלסקופ |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:104 | תורת הקידוד וקריפטוגרפיה | ייצוג z, קודק מנייתי, קוד במשקל קבוע, חסמי אנטרופיה (בלי צופן) |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:105 | תורת האינפורמציה והחישוביות | ביטים לכל אילוץ, גיבס, הגבול של קולמוגורוב |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:106 | תורת המידה | ‏χ_D, מידת מנייה, מכפלה |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:107 | תורת הסדר והחלוקות | colex, שרשראות, סריג, ‏q־בינום |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:108 | סטטיסטיקות סדר ולא־פרמטרית | משפט A, שליטה סטוכסטית, קנדל, ספירמן, כמותונים |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:109 | ניתוח סדרות ורגישות | מתאם עצמי, אופרטור ההפרש, ג'קנייף |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:110 | מערכות דינמיות, אוטומטים וזיהוי מערכות | המסלול, פונקציות קבועות, שלוש ההפרכות |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:111 | טופולוגיה דיסקרטית וגרפים | שכנות, ג'ונסון, עץ ההשלמות |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:112 | לוגיקה מתמטית | אי־תלות, דוגמה נגדית יחידה, הוכחת אי־גזירות בבנייה |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:113 | אימות ושחזור | 15/15, ‏29/29, מימוש כפול |
+  - [x] (טענה) discrete_combinatorial_system/SYNTHESIS.md:114 | אפיסטמולוגיה | הסיווג, ההבחנה בין "לא נגזר" לבין "מוסבר" |
+- [x] #195 `discrete_combinatorial_system/sources/stage2_colex_formal/stage2_colex_formal.csv`
+  - [x] (בדיקה) זהה בייט לבייט ל־R1/data/stage2_colex_formal.csv (#10)
+- [x] #196 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/README.md`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/README.md (#15)
+- [x] #197 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/SHA256SUMS`
+  - [x] (נתונים) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/SHA256SUMS:1-20 20 טביעות sha256: 14 סקריפטים ו־6 קובצי קלט ב־uploads/
+  - [x] (בדיקה) הרצה חוזרת: sha256sum -c SHA256SUMS → 20/20 OK
+- [x] #198 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/answer4q.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/answer4q.py (#18)
+- [x] #199 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/chi_D.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/chi_D.py (#20)
+- [x] #200 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/constraints.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/constraints.py (#21)
+- [x] #201 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/facts4q.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/facts4q.py (#22)
+- [x] #202 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/filter_enum.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/filter_enum.py (#23)
+- [x] #203 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/math_axioms.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/math_axioms.py (#24)
+- [x] #204 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/math_structure.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/math_structure.py (#25)
+- [x] #205 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/recheck_table.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/recheck_table.py (#26)
+- [x] #206 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/run_all.sh`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/run_all.sh (#27)
+- [x] #207 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/structure_log.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/structure_log.py (#28)
+- [x] #208 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/structure_tests.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/structure_tests.py (#29)
+- [x] #209 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/verify_answers.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/verify_answers.py (#30)
+- [x] #210 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/verify_structure.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/verify_structure.py (#31)
+- [x] #211 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/why_329.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/why_329.py (#32)
+- [x] #212 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/codec/verify_codec.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/codec/verify_codec.py (#101)
+- [x] #213 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt`
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:1 Q1 f reproduces transitions: 327 of 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:2 Q2 distinct dz: 327 of 327 | min -15374400 max 14650725 | up 156 down 171
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:3 Q2 periods p in 1..163 with dz_i==dz_(i+p): []
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:4 Q3 sum gaps=36 | rows 328 / 328 | transitions 327 / 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:5 Q3 sum slack=31 | rows 328 / 328 | transitions 327 / 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:6 Q3 sum A + sum A^c = 703 | rows 328 / 328 | transitions 327 / 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:7 Q3 sum A + sum mu(A) = 228 | rows 328 / 328 | transitions 327 / 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:8 Q3 z mod 7 = ABC-1 | rows 328 / 328 | transitions 327 / 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:9 Q3 nested chain ends in 1 for all rows: True | row 328: [2324784, 201376, 20475, 2300, 120, 15, 1]
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:10 Q4 row index i increasing: 327 of 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:11 Q4 order by z : non-decreasing in 156 of 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:12 Q4 order by Q : non-decreasing in 186 of 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:13 Q4 order by Y : non-decreasing in 178 of 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:14 Q4 order by ABC : non-decreasing in 190 of 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:15 Q4 order by sum : non-decreasing in 161 of 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/answer4q.txt:16 Q4 order by lex : non-decreasing in 166 of 327
+  - [x] (בדיקה) השוואה ל־mapping/recompute/answer4q.output.txt (הרצה חוזרת של analysis_scripts/answer4q.py): זהה בבייטים (cmp)
+- [x] #214 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/chi_D.txt`
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/chi_D.txt:1 מצב: חוקי מבנה
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/chi_D.txt:2 מותרות: 328 מתוך 328
+  - [x] (בדיקה) השוואה ל־mapping/recompute/chi_D.output.txt: שתי השורות זהות לשורות 1–2 שם; ההרצה החוזרת שלנו הוסיפה גם את המצבים --strict ו־--observed (328/328 בכל אחד)
+- [x] #215 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_file_order.txt`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/expected_logs/codec_file_order.txt (#102)
+- [x] #216 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt`
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:14 אם שלב 4 מדפיס PASS -- יש קובץ בגודל N בתים שמשחזר את 328 השורות במדויק.
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:44 ב.  איחוד עם ABC:   code = rank * 7 + (ABC - 1)        ->  0..16,273,487
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:46 ד.  כתיבה:          N נכתב כבתים, בתוספת כותרת של 2 בתים עם מספר השורות
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:50 תכולת המידע:  328 x log2(16,273,488)  =  7,857.57 ביט  =  982.20 בתים
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:51 הקובץ בפועל:  982.20 מעוגל כלפי מעלה לבתים שלמים, בתוספת הכותרת.
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:64 [  1] מספר שורות                                               got=328                    expect=328                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:65 [  2] כל שורה: 6 ערכים עולים בהחלט                             got=328                    expect=328                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:66 [  3] אלפבית אורדינלי = בדיוק 1..37 רציף                       got=(37, 1, 37, True)      expect=(37, 1, 37, True)      PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:67 [  4] אלפבית ABC = בדיוק 1..7                                  got=[1, 2, 3, 4, 5, 6, 7]  expect=[1, 2, 3, 4, 5, 6, 7]  PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:68 [  5] מספר האובייקטים האפשריים לשורה  C(37,6)*7                got=16273488               expect=16273488               PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:73 [ 10] colex: כל הדירוגים בטווח 0..C(37,6)-1                    got=True                   expect=True                   PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:74 [ 11] colex: 328 דירוגים נבדלים (חד-חד-ערכי)                   got=328                    expect=328                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:75 [ 12] colex: unrank(rank(S)) == S לכל 328 השורות               got=328                    expect=328                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:76 [ 13] colex: rank(unrank(r)) == r על 234 נקודות במרחב כולו     got=234                    expect=234                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:77 [ 20] lex: כל הדירוגים בטווח 0..C(37,6)-1                      got=True                   expect=True                   PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:78 [ 21] lex: 328 דירוגים נבדלים (חד-חד-ערכי)                     got=328                    expect=328                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:79 [ 22] lex: unrank(rank(S)) == S לכל 328 השורות                 got=328                    expect=328                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:80 [ 23] lex: rank(unrank(r)) == r על 234 נקודות במרחב כולו       got=234                    expect=234                    PASS
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:83 3.  קידוד -> קובץ -> פענוח -> השוואה למקור
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:85 [ 30] colex: הפענוח מחזיר 328 שורות                            got=328                    expect=328                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:86 [ 31] colex: **שחזור מדויק של כל 328 השורות**                  got=True                   expect=True                   PASS   (קובץ: codec_out/sorted/data_colex.bin (985 בתים))
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:87 [ 32] colex: שורות שלא שוחזרו                                  got=0                      expect=0                      PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:88 [ 30] lex: הפענוח מחזיר 328 שורות                              got=328                    expect=328                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:89 [ 31] lex: **שחזור מדויק של כל 328 השורות**                    got=True                   expect=True                   PASS   (קובץ: codec_out/sorted/data_lex.bin (985 בתים))
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:90 [ 32] lex: שורות שלא שוחזרו                                    got=0                      expect=0                      PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:91 [ 33] שתי השיטות נותנות קובץ באותו גודל                        got=985                    expect=985                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:96 [ 40] תכולת מידע, חלק אורדינלי (ביט) = 328*log2(C(37,6))       got=6936.7622              expect=6936.7622              PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:97 [ 41] תכולת מידע, ABC (ביט) = 328*log2(7)                      got=920.8124               expect=920.8124               PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:98 [ 42] תכולת מידע, סך הכול (ביט)                                got=7857.5746              expect=7857.5746              PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:99 [ 43] תכולת מידע בבתים                                         got=982.2                  expect=982.2                  PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:100 [ 44] מטען הקובץ בפועל (בתים) = עיגול כלפי מעלה                got=983                    expect=983                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:101 [ 45] הקובץ כולו, כולל כותרת 2 בתים                            got=985                    expect=985                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:102 [ 46] בזבוז מול תכולת המידע (בתים)                             got=2.8                    expect=2.8                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:107 [ 50] הקובץ הקנוני, בית לכל ערך (7 x 328)                      got=2296                   expect=2296                   PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:108 [ 51] אותו גודל גלמי בכל סדר שורות                             got=2296                   expect=2296                   PASS
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:110 gzip -9    ->   1466 בתים
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:111 bz2 -9     ->   1327 בתים
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:112 lzma/xz    ->   1452 בתים
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:113 [ 52] מדחסים על הסדר הנתון: gzip / bz2 / xz                    got=(1466, 1327, 1452)     expect=(1466, 1327, 1452)     PASS   (הסדר הממוין של קובץ הצירופים)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:115 gzip 1504 · bz2 1322 · xz 1608  --  סדר הבתים משנה את הדחיסה
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:116 [ 53] **הקודק קטן מכל מדחס כללי, בכל סדר**                     got=True                   expect=True                   PASS   (985 מול המינימום מכולם: 1322)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:117 [ 54] **גודל הקודק אינו תלוי בסדר השורות**                     got=985                    expect=985                    PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:118 [ 55] והוא משחזר גם את הסדר הממוין במדויק                      got=True                   expect=True                   PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:119 [ 56] קידוד מילולי (מתעלם מהמיון), בתים                        got=1396.6                 expect=1396.6                 PASS
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:120 [ 57] מה שהמיון חוסך מול מילולי (בתים)                         got=414.4                  expect=414.4                  PASS
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:123 סך הכול:  35 עברו,  0 נכשלו,  מתוך 35 בדיקות
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:125 מוכח בקובץ: codec_out/sorted/data_colex.bin בגודל 985 בתים
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/codec_sorted.txt:127 הקובץ הקנוני הוא 2296 בתים. המדחס הכללי הטוב ביותר (בכל סדר): 1322 בתים.
+  - [x] (בדיקה) השוואה ל־mapping/recompute/codec_sorted.output.txt: זהה פרט ל־4 שורות נתיב (combinations, outdir, ושם הקובץ בבדיקות 31 ובשורה 125)
+- [x] #217 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt`
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:1 P1 328 0 107 [1, 4, 7, 10, 11, 16] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:2 P2 328 0 205 [2, 3, 6, 9, 10, 11] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:3 P3 328 0 81 [1, 12, 19, 22, 24, 27] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:4 D1.1 328 0 67 [4, 7, 10, 16, 17, 20] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:5 D1.2 328 0 10 [16, 63, 89, 91, 128, 176] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:6 D1.3 328 0 1 [291] 342/342 338/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:7 D1.4 328 0 2 [127, 151] 342/342 340/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:8 D1.5 328 0 5 [104, 127, 151, 177, 216] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:9 D1.6 328 0 50 [1, 7, 11, 32, 33, 34] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:10 D2 328 0 328 [1, 2, 3, 4, 5, 6] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:11 D3.QW 328 0 53 [3, 6, 16, 19, 29, 30] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:12 D3.QE 328 0 7 [19, 29, 62, 137, 167, 240] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:13 D3.QR 328 0 1 [62] 342/342 338/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:14 D3.QT 328 0 0 [] 342/342 0/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:15 D3.QY 328 0 0 [] 342/342 0/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:16 D3.WE 328 0 44 [11, 19, 27, 29, 34, 40] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:17 D3.WR 328 0 4 [62, 79, 255, 284] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:18 D3.WT 328 0 1 [255] 342/342 338/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:19 D3.WY 328 0 0 [] 342/342 0/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:20 D3.ER 328 0 65 [2, 3, 15, 18, 35, 52] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:21 D3.ET 328 0 10 [61, 66, 136, 142, 237, 255] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:22 D3.EY 328 0 2 [66, 290] 342/342 341/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:23 D3.RT 328 0 65 [9, 10, 12, 20, 28, 29] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:24 D3.RY 328 0 10 [31, 66, 82, 118, 127, 134] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:25 D3.TY 328 0 55 [2, 3, 13, 17, 21, 26] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:26 D4 328 0 328 [1, 2, 3, 4, 5, 6] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:27 D5 328 0 1 [72] 342/342 338/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:28 D6 328 0 57 [1, 5, 6, 14, 17, 20] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:29 D7 328 0 53 [4, 12, 16, 19, 22, 33] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:30 D8 328 0 92 [2, 9, 11, 26, 28, 29] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:31 D9 328 0 11 [38, 75, 78, 137, 157, 191] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:32 D10 328 0 57 [1, 5, 6, 14, 17, 20] 342/342 342/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:33 D11 328 0 0 [] 342/342 0/342
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:34 {'code': 'G1.1', 'name': 'שרשרת דרגות Q–W', 'statement': 'Q₍ᵣ₎ < W₍ᵣ₎ לכל r', 'derivation': 'P2 (משפט A)', 'holds': '328/328 דרגות', 'min_diff': 1, 'bind_ranks': [1, 2, 3, 4, 5, 6], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:35 {'code': 'G1.2', 'name': 'שרשרת דרגות W–E', 'statement': 'W₍ᵣ₎ < E₍ᵣ₎ לכל r', 'derivation': 'P2 (משפט A)', 'holds': '328/328 דרגות', 'min_diff': 1, 'bind_ranks': [1], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:36 {'code': 'G1.3', 'name': 'שרשרת דרגות E–R', 'statement': 'E₍ᵣ₎ < R₍ᵣ₎ לכל r', 'derivation': 'P2 (משפט A)', 'holds': '328/328 דרגות', 'min_diff': 2, 'bind_ranks': [2, 328], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:37 {'code': 'G1.4', 'name': 'שרשרת דרגות R–T', 'statement': 'R₍ᵣ₎ < T₍ᵣ₎ לכל r', 'derivation': 'P2 (משפט A)', 'holds': '328/328 דרגות', 'min_diff': 1, 'bind_ranks': [1, 5, 327, 328], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:38 {'code': 'G1.5', 'name': 'שרשרת דרגות T–Y', 'statement': 'T₍ᵣ₎ < Y₍ᵣ₎ לכל r', 'derivation': 'P2 (משפט A)', 'holds': '328/328 דרגות', 'min_diff': 1, 'bind_ranks': [324, 325, 326, 327, 328], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:39 {'code': 'G2.1', 'name': 'שרשרת התפלגויות Q–W', 'statement': '#(Q≤t) ≥ #(W≤t) לכל t', 'derivation': 'P2', 'holds': '37/37 ערכי t', 'min_diff': 0, 'bind_ranks': [28, 29, 30, 31, 32, 33, 34, 35, 36, 37], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:40 {'code': 'G2.2', 'name': 'שרשרת התפלגויות W–E', 'statement': '#(W≤t) ≥ #(E≤t) לכל t', 'derivation': 'P2', 'holds': '37/37 ערכי t', 'min_diff': 0, 'bind_ranks': [1, 33, 34, 35, 36, 37], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:41 {'code': 'G2.3', 'name': 'שרשרת התפלגויות E–R', 'statement': '#(E≤t) ≥ #(R≤t) לכל t', 'derivation': 'P2', 'holds': '37/37 ערכי t', 'min_diff': 0, 'bind_ranks': [1, 2, 35, 36, 37], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:42 {'code': 'G2.4', 'name': 'שרשרת התפלגויות R–T', 'statement': '#(R≤t) ≥ #(T≤t) לכל t', 'derivation': 'P2', 'holds': '37/37 ערכי t', 'min_diff': 0, 'bind_ranks': [1, 2, 3, 4, 5, 36, 37], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:43 {'code': 'G2.5', 'name': 'שרשרת התפלגויות T–Y', 'statement': '#(T≤t) ≥ #(Y≤t) לכל t', 'derivation': 'P2', 'holds': '37/37 ערכי t', 'min_diff': 0, 'bind_ranks': [1, 2, 3, 4, 5, 6, 37], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:44 {'code': 'G3.1', 'name': 'פער ממוצעים Q–W', 'statement': 'mean(W) − mean(Q) ≥ 1', 'derivation': 'P2: ממוצע של הפרשים ≥1', 'holds': '5.3232 ≥ 1', 'min_diff': 5.3232, 'bind_ranks': [], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:45 {'code': 'G3.2', 'name': 'פער ממוצעים W–E', 'statement': 'mean(E) − mean(W) ≥ 1', 'derivation': 'P2: ממוצע של הפרשים ≥1', 'holds': '5.7165 ≥ 1', 'min_diff': 5.7165, 'bind_ranks': [], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:46 {'code': 'G3.3', 'name': 'פער ממוצעים E–R', 'statement': 'mean(R) − mean(E) ≥ 1', 'derivation': 'P2: ממוצע של הפרשים ≥1', 'holds': '5.1159 ≥ 1', 'min_diff': 5.1159, 'bind_ranks': [], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:47 {'code': 'G3.4', 'name': 'פער ממוצעים R–T', 'statement': 'mean(T) − mean(R) ≥ 1', 'derivation': 'P2: ממוצע של הפרשים ≥1', 'holds': '5.2287 ≥ 1', 'min_diff': 5.2287, 'bind_ranks': [], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:48 {'code': 'G3.5', 'name': 'פער ממוצעים T–Y', 'statement': 'mean(Y) − mean(T) ≥ 1', 'derivation': 'P2: ממוצע של הפרשים ≥1', 'holds': '5.4604 ≥ 1', 'min_diff': 5.4604, 'bind_ranks': [], 'survive': '342/342'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:49 {'code': 'E1', 'name': 'אין שורות כפולות', 'statement': 'xᵢ ≠ xⱼ', 'holds': '53,628/53,628 זוגות', 'violations': 0, 'survive': '342/342', 'note': 'המבנה מתיר כפילות'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:50 {'code': 'E2', 'name': 'ABC אינו שווה ל־R, T או Y', 'statement': 'ABC ∉ {R,T,Y}', 'holds': 328, 'violations': 0, 'survive': '342/342', 'note': 'מותר מבנית כש־R≤7 / T≤7 / Y≤7'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:51 {'code': 'E3', 'name': 'מקום ABC ≤ 4', 'statement': '1+#{X_k<ABC} ≤ 4', 'holds': 328, 'violations': 0, 'survive': '342/342', 'note': 'מבנית מותר עד 7'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:52 {'code': 'E4', 'name': 'Q ≤ 23', 'statement': 'Q ≤ 23', 'holds': 328, 'violations': 0, 'survive': '342/342', 'note': 'מבנית מותר עד 32'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:53 {'code': 'E5', 'name': 'Y ≥ 11', 'statement': 'Y ≥ 11', 'holds': 328, 'violations': 0, 'survive': '342/342', 'note': 'מבנית מותר מ־6'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:54 {'code': 'E6', 'name': 'רצף עוקבים ≤ 4', 'statement': 'אין 5 ערכים עוקבים', 'holds': 328, 'violations': 0, 'survive': '342/342', 'note': 'מבנית מותר עד 6 עוקבים'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:55 {'code': 'E7', 'name': 'סכום שורה 41..182', 'statement': '41 ≤ Σ ≤ 182', 'holds': 328, 'violations': 0, 'survive': '342/342', 'note': 'מבנית 21..207'}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:56 {'step': 'ללא אילוץ: 7 שדות בטווח 1..37', 'space': 94931877133, 'bits': 36.46617355940265, 'saved': 0}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:57 {'step': '+ P3: ABC בטווח 1..7', 'space': 17960084863, 'bits': 34.06407511583131, 'saved': 2.40209844357134}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:58 {'step': '+ D4: ששת הערכים שונים', 'space': 11716911360, 'bits': 33.44787326668263, 'saved': 0.6162018491486805}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:59 {'step': '+ P2: סדר חזק (מבטל 6! סידורים)', 'space': 16273488, 'bits': 23.956020170352954, 'saved': 9.491853096329674}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt:60 {'step': '+ D1, D2, D3, D5–D11 (נגזרים, אינם מצמצמים עוד)', 'space': 16273488, 'bits': 23.956020170352954, 'saved': 0.0}
+  - [x] (בדיקה) השוואה ל־mapping/recompute/constraints.output.txt: זהה בבייטים (cmp)
+- [x] #218 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt`
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:1 F1 distinct z among 328 rows: 328
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:2 F1 f injective (distinct images): True | fixed points f(z)=z: 0
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:3 F1 z range: min 3102 max 16268107 | mean 8163313 | N/2 8136744
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:4 F1 corr(z_i,z_(i+1)) = 0.0264
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:5 F2 sum dz = -12149745 = z328-z1 = -12149745
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:6 F2 mean dz -37155.2 | median -351164 | mean |dz| 5146092
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:7 F2 corr(dz_i,dz_(i+1)) = -0.4728
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:8 F2 corr(z_i,dz_i) = -0.6978
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:9 F2 z_i below N/2: 157 transitions, up 118 | z_i above N/2: 170 transitions, down 132
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:10 F2 sign runs: 214 | sign changes: 213
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:11 F2 dz mod 7 == dABC mod 7 in 327 of 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:12 F3 row 328 rank in z order: 48 of 328
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:13 F4 row index strictly increasing: 327 of 327 | within-row Q<W<E<R<T<Y: 328 of 328
+  - [x] (בדיקה) השוואה ל־mapping/recompute/facts4q.output.txt: זהה בבייטים (cmp)
+- [x] #219 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/filter_enum.txt`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/expected_logs/filter_enum.txt (#103)
+- [x] #220 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_axioms.txt`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/expected_logs/math_axioms.txt (#104)
+- [x] #221 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt`
+  - [x] (נתונים) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:1 Verification log - math_structure.py (pure Python; exhaustive enumeration of Delta + check on data)
+  - [x] (נתונים) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:2 sha256 d20451ca-table7_sorted.csv = 0e4f1c1232bfd44bbfc160b67988047dbf29ff0ae2f000a2754578d9d8d9997f
+  - [x] (נתונים) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:3 sha256 math_structure.py = 77862def90512eb56b951218e1237732a875c19d345d62bf799be2fe6ebf29c4
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:5 [PASS] 0-ENUM | |Delta| enumerated = 2,324,784 = C(37,6) = 2,324,784
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:6 [PASS] 0-ENUM | gap map Delta->G: all images satisfy g0,g6>=0, g1..g5>=1, sum=36; injective (2,324,784 distinct images)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:7 [PASS] 0-ENUM | |G| by stars-and-bars = C(31+6,6) = 2,324,784 = |Delta| => gap map is a bijection
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:8 [PASS] 0-ENUM | |{b in {0,1}^37 : sum b = 6}| = C(37,6) => incidence map is a bijection
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:9 [PASS] 0-ENUM | mirror x->38-x maps Delta into Delta (involution => bijection)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:10 [PASS] 0-ENUM | D1.1: support of Q over Delta = [1,32] = [1,32]; N(v)=C(v-1,0)C(37-v,5) for all v
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:11 [PASS] 0-ENUM | D1.2: support of W over Delta = [2,33] = [2,33]; N(v)=C(v-1,1)C(37-v,4) for all v
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:12 [PASS] 0-ENUM | D1.3: support of E over Delta = [3,34] = [3,34]; N(v)=C(v-1,2)C(37-v,3) for all v
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:13 [PASS] 0-ENUM | D1.4: support of R over Delta = [4,35] = [4,35]; N(v)=C(v-1,3)C(37-v,2) for all v
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:14 [PASS] 0-ENUM | D1.5: support of T over Delta = [5,36] = [5,36]; N(v)=C(v-1,4)C(37-v,1) for all v
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:15 [PASS] 0-ENUM | D1.6: support of Y over Delta = [6,37] = [6,37]; N(v)=C(v-1,5)C(37-v,0) for all v
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:16 [PASS] 0-ENUM | D3.QW: over Delta W-Q in [1,32] = [1,32]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:17 [PASS] 0-ENUM | D3.QE: over Delta E-Q in [2,33] = [2,33]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:18 [PASS] 0-ENUM | D3.QR: over Delta R-Q in [3,34] = [3,34]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:19 [PASS] 0-ENUM | D3.QT: over Delta T-Q in [4,35] = [4,35]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:20 [PASS] 0-ENUM | D3.QY: over Delta Y-Q in [5,36] = [5,36]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:21 [PASS] 0-ENUM | D3.WE: over Delta E-W in [1,32] = [1,32]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:22 [PASS] 0-ENUM | D3.WR: over Delta R-W in [2,33] = [2,33]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:23 [PASS] 0-ENUM | D3.WT: over Delta T-W in [3,34] = [3,34]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:24 [PASS] 0-ENUM | D3.WY: over Delta Y-W in [4,35] = [4,35]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:25 [PASS] 0-ENUM | D3.ER: over Delta R-E in [1,32] = [1,32]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:26 [PASS] 0-ENUM | D3.ET: over Delta T-E in [2,33] = [2,33]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:27 [PASS] 0-ENUM | D3.EY: over Delta Y-E in [3,34] = [3,34]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:28 [PASS] 0-ENUM | D3.RT: over Delta T-R in [1,32] = [1,32]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:29 [PASS] 0-ENUM | D3.RY: over Delta Y-R in [2,33] = [2,33]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:30 [PASS] 0-ENUM | D3.TY: over Delta Y-T in [1,32] = [1,32]; support cells = 528 = 32*33/2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:31 [PASS] 0-ENUM | D11: row sum over Delta ranges [21,207] = [21,207]; symmetric N(s)=N(228-s)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:32 [PASS] 0-ENUM | D10: #points of D with c in A, enumerated = 2,638,944 = 7*C(36,5) = 2,638,944; with 7 distinct = 13,634,544
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:33 [PASS] 0-ENUM | D5: #points of D with c > Y, enumerated = 1 (only A={1..6}, c=7)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:34 [PASS] 0-ENUM | D7: pos(c) <= c for all 16,273,488 points of D (enumerated)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:35 [PASS] 0-ENUM | D6: c equals at most one element of A for all 16,273,488 points of D (enumerated)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:37 [INFO] 1-COUNT | |Omega0| = 37^7 = 94,931,877,133; bits = 36.466174
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:38 [PASS] 1-COUNT | P3 removes log2(37/7) = 2.402098 bits
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:39 [PASS] 1-COUNT | D4 (distinct) removes log2(37^6/P(37,6)) = 0.616202 bits
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:40 [PASS] 1-COUNT | P2 (order) removes log2(6!) = 9.491853 bits
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:41 [PASS] 1-COUNT | total removed = 12.510153 bits/row; |D| = 16,273,488; |D|/|Omega0| = 1/5,833.53
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:42 [PASS] 1-COUNT | column x value table: allowed cells = 6*32 = 192, forbidden = 222-192 = 30
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:43 [PASS] 1-COUNT | (X_k, c) cells allowed = 32*7 = 224 for each k
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:45 [PASS] 2-DATA | P1: 1 <= Q..Y <= 37 for all 328 rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:46 [PASS] 2-DATA | P2: Q<W<E<R<T<Y for all 328 rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:47 [PASS] 2-DATA | P3: 1 <= ABC <= 7 for all 328 rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:48 [PASS] 2-DATA | data subset of D
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:49 [PASS] 2-DATA | D1.1: 1 <= Q <= 32 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:50 [PASS] 2-DATA | D1.2: 2 <= W <= 33 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:51 [PASS] 2-DATA | D1.3: 3 <= E <= 34 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:52 [PASS] 2-DATA | D1.4: 4 <= R <= 35 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:53 [PASS] 2-DATA | D1.5: 5 <= T <= 36 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:54 [PASS] 2-DATA | D1.6: 6 <= Y <= 37 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:55 [PASS] 2-DATA | D2: gap identity = 36 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:56 [PASS] 2-DATA | D3.QW: 1 <= W-Q <= 32 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:57 [PASS] 2-DATA | D3.QE: 2 <= E-Q <= 33 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:58 [PASS] 2-DATA | D3.QR: 3 <= R-Q <= 34 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:59 [PASS] 2-DATA | D3.QT: 4 <= T-Q <= 35 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:60 [PASS] 2-DATA | D3.QY: 5 <= Y-Q <= 36 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:61 [PASS] 2-DATA | D3.WE: 1 <= E-W <= 32 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:62 [PASS] 2-DATA | D3.WR: 2 <= R-W <= 33 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:63 [PASS] 2-DATA | D3.WT: 3 <= T-W <= 34 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:64 [PASS] 2-DATA | D3.WY: 4 <= Y-W <= 35 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:65 [PASS] 2-DATA | D3.ER: 1 <= R-E <= 32 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:66 [PASS] 2-DATA | D3.ET: 2 <= T-E <= 33 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:67 [PASS] 2-DATA | D3.EY: 3 <= Y-E <= 34 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:68 [PASS] 2-DATA | D3.RT: 1 <= T-R <= 32 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:69 [PASS] 2-DATA | D3.RY: 2 <= Y-R <= 33 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:70 [PASS] 2-DATA | D3.TY: 1 <= Y-T <= 32 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:71 [PASS] 2-DATA | D4: |A| = 6 distinct for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:72 [PASS] 2-DATA | D5: ABC <= Y for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:73 [PASS] 2-DATA | D6: |{k: X_k = ABC}| <= 1 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:74 [PASS] 2-DATA | D7: pos(ABC) <= ABC for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:75 [PASS] 2-DATA | D8: Q>7 => ABC<Q for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:76 [PASS] 2-DATA | D9: min(Q,ABC) <= 7 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:77 [PASS] 2-DATA | D10: #distinct(Q..Y,ABC) in {6,7} for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:78 [PASS] 2-DATA | D11: 21 <= Q+..+Y <= 207 for all rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:79 [PASS] 2-DATA | mirror: 38-x of every row is in Delta
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:80 [PASS] 2-DATA | gap map: every row maps into G and back (round trip)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:81 [PASS] 2-DATA | G1.1 Theorem A: Q_(r) < W_(r), r=1..328
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:82 [PASS] 2-DATA | G2.1: #(Q<=t) >= #(W<=t), t=1..37
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:83 [PASS] 2-DATA | G3.1: mean(W)-mean(Q) = 5.3232 >= 1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:84 [PASS] 2-DATA | G1.2 Theorem A: W_(r) < E_(r), r=1..328
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:85 [PASS] 2-DATA | G2.2: #(W<=t) >= #(E<=t), t=1..37
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:86 [PASS] 2-DATA | G3.2: mean(E)-mean(W) = 5.7165 >= 1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:87 [PASS] 2-DATA | G1.3 Theorem A: E_(r) < R_(r), r=1..328
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:88 [PASS] 2-DATA | G2.3: #(E<=t) >= #(R<=t), t=1..37
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:89 [PASS] 2-DATA | G3.3: mean(R)-mean(E) = 5.1159 >= 1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:90 [PASS] 2-DATA | G1.4 Theorem A: R_(r) < T_(r), r=1..328
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:91 [PASS] 2-DATA | G2.4: #(R<=t) >= #(T<=t), t=1..37
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:92 [PASS] 2-DATA | G3.4: mean(T)-mean(R) = 5.2287 >= 1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:93 [PASS] 2-DATA | G1.5 Theorem A: T_(r) < Y_(r), r=1..328
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:94 [PASS] 2-DATA | G2.5: #(T<=t) >= #(Y<=t), t=1..37
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:95 [PASS] 2-DATA | G3.5: mean(Y)-mean(T) = 5.4604 >= 1
+  - [x] (נתונים) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:97 TOTAL: 88 checks, 88 PASS, 0 FAIL.
+  - [x] (בדיקה) השוואה ל־mapping/recompute/math_structure.output.txt: זהה בבייטים (cmp)
+- [x] #222 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt`
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:1 sha256 input 0e4f1c1232bfd44bbfc160b67988047dbf29ff0ae2f000a2754578d9d8d9997f
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:2 rows 328
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:3 [PASS] D1.1    claim=(328, 0, 67, [4, 7, 10, 16, 17, 20], 342, 342)  recomputed=(328, 0, 67, [4, 7, 10, 16, 17, 20], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:4 [PASS] D1.2    claim=(328, 0, 10, [16, 63, 89, 91, 128, 176], 342, 342)  recomputed=(328, 0, 10, [16, 63, 89, 91, 128, 176], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:5 [PASS] D1.3    claim=(328, 0, 1, [291], 342, 338)  recomputed=(328, 0, 1, [291], 342, 338)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:6 [PASS] D1.4    claim=(328, 0, 2, [127, 151], 342, 340)  recomputed=(328, 0, 2, [127, 151], 342, 340)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:7 [PASS] D1.5    claim=(328, 0, 5, [104, 127, 151, 177, 216], 342, 342)  recomputed=(328, 0, 5, [104, 127, 151, 177, 216], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:8 [PASS] D1.6    claim=(328, 0, 50, [1, 7, 11, 32, 33, 34], 342, 342)  recomputed=(328, 0, 50, [1, 7, 11, 32, 33, 34], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:9 [PASS] D2      claim=(328, 0, 328, [1, 2, 3, 4, 5, 6], 342, 342)  recomputed=(328, 0, 328, [1, 2, 3, 4, 5, 6], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:10 [PASS] D3.QW   claim=(328, 0, 53, [3, 6, 16, 19, 29, 30], 342, 342)  recomputed=(328, 0, 53, [3, 6, 16, 19, 29, 30], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:11 [PASS] D3.QE   claim=(328, 0, 7, [19, 29, 62, 137, 167, 240], 342, 342)  recomputed=(328, 0, 7, [19, 29, 62, 137, 167, 240], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:12 [PASS] D3.QR   claim=(328, 0, 1, [62], 342, 338)  recomputed=(328, 0, 1, [62], 342, 338)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:13 [PASS] D3.QT   claim=(328, 0, 0, [], 342, 0)  recomputed=(328, 0, 0, [], 342, 0)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:14 [PASS] D3.QY   claim=(328, 0, 0, [], 342, 0)  recomputed=(328, 0, 0, [], 342, 0)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:15 [PASS] D3.WE   claim=(328, 0, 44, [11, 19, 27, 29, 34, 40], 342, 342)  recomputed=(328, 0, 44, [11, 19, 27, 29, 34, 40], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:16 [PASS] D3.WR   claim=(328, 0, 4, [62, 79, 255, 284], 342, 342)  recomputed=(328, 0, 4, [62, 79, 255, 284], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:17 [PASS] D3.WT   claim=(328, 0, 1, [255], 342, 338)  recomputed=(328, 0, 1, [255], 342, 338)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:18 [PASS] D3.WY   claim=(328, 0, 0, [], 342, 0)  recomputed=(328, 0, 0, [], 342, 0)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:19 [PASS] D3.ER   claim=(328, 0, 65, [2, 3, 15, 18, 35, 52], 342, 342)  recomputed=(328, 0, 65, [2, 3, 15, 18, 35, 52], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:20 [PASS] D3.ET   claim=(328, 0, 10, [61, 66, 136, 142, 237, 255], 342, 342)  recomputed=(328, 0, 10, [61, 66, 136, 142, 237, 255], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:21 [PASS] D3.EY   claim=(328, 0, 2, [66, 290], 342, 341)  recomputed=(328, 0, 2, [66, 290], 342, 341)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:22 [PASS] D3.RT   claim=(328, 0, 65, [9, 10, 12, 20, 28, 29], 342, 342)  recomputed=(328, 0, 65, [9, 10, 12, 20, 28, 29], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:23 [PASS] D3.RY   claim=(328, 0, 10, [31, 66, 82, 118, 127, 134], 342, 342)  recomputed=(328, 0, 10, [31, 66, 82, 118, 127, 134], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:24 [PASS] D3.TY   claim=(328, 0, 55, [2, 3, 13, 17, 21, 26], 342, 342)  recomputed=(328, 0, 55, [2, 3, 13, 17, 21, 26], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:25 [PASS] D4      claim=(328, 0, 328, [1, 2, 3, 4, 5, 6], 342, 342)  recomputed=(328, 0, 328, [1, 2, 3, 4, 5, 6], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:26 [PASS] D5      claim=(328, 0, 1, [72], 342, 338)  recomputed=(328, 0, 1, [72], 342, 338)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:27 D5 min(Y-ABC) = 6
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:28 [PASS] D6      claim=(328, 0, 57, [1, 5, 6, 14, 17, 20], 342, 342)  recomputed=(328, 0, 57, [1, 5, 6, 14, 17, 20], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:29 [PASS] D7      claim=(328, 0, 53, [4, 12, 16, 19, 22, 33], 342, 342)  recomputed=(328, 0, 53, [4, 12, 16, 19, 22, 33], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:30 [PASS] D8      claim=(328, 0, 92, [2, 9, 11, 26, 28, 29], 342, 342)  recomputed=(328, 0, 92, [2, 9, 11, 26, 28, 29], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:31 [PASS] D9      claim=(328, 0, 11, [38, 75, 78, 137, 157, 191], 342, 342)  recomputed=(328, 0, 11, [38, 75, 78, 137, 157, 191], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:32 [PASS] D10     claim=(328, 0, 57, [1, 5, 6, 14, 17, 20], 342, 342)  recomputed=(328, 0, 57, [1, 5, 6, 14, 17, 20], 342, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:33 [PASS] D11     claim=(328, 0, 0, [], 342, 0)  recomputed=(328, 0, 0, [], 342, 0)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:34 D11 observed row-sum range: 41 182
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:35 [PASS] G1.1    claim=(328, 1, [1, 2, 3, 4, 5, 6], 342)  recomputed=(328, 1, [1, 2, 3, 4, 5, 6], 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:36 [PASS] G2.1    claim=(37, 0, [28, 29, 30, 31, 32, 33, 34, 35, 36, 37], 342)  recomputed=(37, 0, [28, 29, 30, 31, 32, 33, 34, 35, 36, 37], 342)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:37 G2.1 every zero-gap t has both counts 0 or both 328: True
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:38 [PASS] G3.1    claim=(5.3232, 342)  recomputed=(5.3232, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:39 [PASS] G1.2    claim=(328, 1, [1], 342)  recomputed=(328, 1, [1], 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:40 [PASS] G2.2    claim=(37, 0, [1, 33, 34, 35, 36, 37], 342)  recomputed=(37, 0, [1, 33, 34, 35, 36, 37], 342)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:41 G2.2 every zero-gap t has both counts 0 or both 328: True
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:42 [PASS] G3.2    claim=(5.7165, 342)  recomputed=(5.7165, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:43 [PASS] G1.3    claim=(328, 2, [2, 328], 342)  recomputed=(328, 2, [2, 328], 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:44 [PASS] G2.3    claim=(37, 0, [1, 2, 35, 36, 37], 342)  recomputed=(37, 0, [1, 2, 35, 36, 37], 342)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:45 G2.3 every zero-gap t has both counts 0 or both 328: True
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:46 [PASS] G3.3    claim=(5.1159, 342)  recomputed=(5.1159, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:47 [PASS] G1.4    claim=(328, 1, [1, 5, 327, 328], 342)  recomputed=(328, 1, [1, 5, 327, 328], 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:48 [PASS] G2.4    claim=(37, 0, [1, 2, 3, 4, 5, 36, 37], 342)  recomputed=(37, 0, [1, 2, 3, 4, 5, 36, 37], 342)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:49 G2.4 every zero-gap t has both counts 0 or both 328: True
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:50 [PASS] G3.4    claim=(5.2287, 342)  recomputed=(5.2287, 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:51 [PASS] G1.5    claim=(328, 1, [324, 325, 326, 327, 328], 342)  recomputed=(328, 1, [324, 325, 326, 327, 328], 342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:52 [PASS] G2.5    claim=(37, 0, [1, 2, 3, 4, 5, 6, 37], 342)  recomputed=(37, 0, [1, 2, 3, 4, 5, 6, 37], 342)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:53 G2.5 every zero-gap t has both counts 0 or both 328: True
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:54 [PASS] G3.5    claim=(5.4604, 342)  recomputed=(5.4604, 342)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/recheck_table.txt:55 TOTAL 45 PASS / 45
+  - [x] (בדיקה) השוואה ל־mapping/recompute/recheck_table.output.txt: זהה בבייטים (cmp)
+- [x] #223 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/structure_log.txt`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/expected_logs/structure_log.txt (#105)
+- [x] #224 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/structure_tests.txt`
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/structure_tests.txt:1 [full] {"chain": 328, "n": 328, "pos_domain": 328, "gap36": 328, "abc_dom": 328, "abc_gt_Y": 0, "abc_multi_tie": 0, "cdf_chain": true, "mean_chain": true, "min_mean_gap": 5.115853658536587, "qy_pos": 15, "decay": true, "adj_min": 0.6922718673530536, "adj_max": 0.7686856694821088, "far": 0.17367304788721077, "abc_absmax": 0.053482116031423325, "dup": 0}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/structure_tests.txt:1 [loo] {"chain": "True", "n": "True", "pos_domain": "True", "gap36": "True", "abc_dom": "True", "abc_gt_Y": [0, 0], "abc_multi_tie": [0, 0], "cdf_chain": "328/328", "mean_chain": "328/328", "min_mean_gap": [5.0612, 5.1284], "qy_pos": [15, 15], "decay": "328/328", "adj_min": [0.6809, 0.7033], "adj_max": [0.7647, 0.7803], "far": [0.1665, 0.188], "abc_absmax": [0.0467, 0.0647], "dup": [0, 0]}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/structure_tests.txt:1 [blocks] {"chain": "True", "n": "True", "pos_domain": "True", "gap36": "True", "abc_dom": "True", "abc_gt_Y": [0, 0], "abc_multi_tie": [0, 0], "cdf_chain": "10/10", "mean_chain": "10/10", "min_mean_gap": [5.0, 5.1559], "qy_pos": [15, 15], "decay": "10/10", "adj_min": [0.6765, 0.7209], "adj_max": [0.7589, 0.7807], "far": [0.1596, 0.2068], "abc_absmax": [0.0511, 0.0996], "dup": [0, 0]}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/structure_tests.txt:1 [hard_loo] {"chain": 328, "pos": 328, "gap": 328, "abc": 328, "gtY": 328, "tie": 328, "dup": 328, "total": 328}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/structure_tests.txt:1 [hard_blocks] {"chain": 10, "pos": 10, "gap": 10, "abc": 10, "gtY": 10, "tie": 10, "dup": 10, "total": 10}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/structure_tests.txt:1 [hard_halves] {"chain": 4, "pos": 4, "gap": 4, "abc": 4, "gtY": 4, "tie": 4, "dup": 4, "total": 4}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/structure_tests.txt:1 [rep] {"csv_permuted_identical": true, "excel_checks_true": "173/173", "S_matches_file": true, "S_nondecreasing": 328, "S7_eq_Y": 328, "pearson": {"pos": 15, "decay": true, "abc_absmax": 0.0535, "adj": [0.721, 0.732, 0.769, 0.718, 0.692]}, "spearman": {"pos": 15, "decay": true, "abc_absmax": 0.0699, "adj": [0.695, 0.721, 0.762, 0.694, 0.606]}, "kendall": {"pos": 15, "decay": true, "abc_absmax": 0.0489, "adj": [0.556, 0.578, 0.612, 0.556, 0.482]}, "mirror_chain": 328, "mirror_pos_domain": 328, "mirror_corr_equal_reversed": true, "gaps_sum36": 328, "gaps_inner_ge1": 328, "gaps_outer_ge0": 328, "gaps_means": [4.75, 5.323, 5.716, 5.116, 5.229, 5.46, 4.405], "incidence_rowsum6": 328, "incidence_colsum_total": 1968, "incidence_roundtrip": true, "gaps_roundtrip": true}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/structure_tests.txt:1 [kol] {"bits_raw_row": 34.06407511583131, "bits_constrained_row": 23.956020170352954, "bits_saved_row": 10.108054945478354, "bits_saved_total": 3315.4420221169003, "space_raw": 17960084863, "space_constrained": 16273488, "fraction_space_allowed": 0.0009060919324231815, "log2_6fact": 9.491853096329674, "H_marg": {"Q": 3.7756, "W": 4.4421, "E": 4.6081, "R": 4.5167, "T": 4.3421, "Y": 3.669, "ABC": 2.7899}, "H_bound": {"Q": 5.0, "W": 5.0, "E": 5.0, "R": 5.0, "T": 5.0, "Y": 5.0, "ABC": 2.807354922057604}, "H_any_column_bound_unsorted": 5.20945336562895, "H_gaps": [3.7756, 3.6379, 3.7431, 3.5902, 3.5979, 3.6603, 3.669], "completions_given_Q": {"1": 376992, "2": 324632, "3": 278256, "4": 237336, "5": 201376, "6": 169911, "7": 142506, "8": 118755, "9": 98280, "10": 80730, "11": 65780, "12": 53130, "13": 42504, "14": 33649, "15": 26334, "16": 20349, "17": 15504, "18": 11628, "19": 8568, "20": 6188, "21
+  - [x] (בדיקה) השוואה ל־mapping/recompute/structure_tests.output.txt: זהה בבייטים (cmp)
+- [x] #225 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt`
+  - [x] (נתונים) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:1 verify_answers.py
+  - [x] (נתונים) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:2 sha256 data 0e4f1c1232bfd44bbfc160b67988047dbf29ff0ae2f000a2754578d9d8d9997f
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:4 [PASS] 0-ENGINE | |Delta| enumerated = 2,324,784 = C(37,6)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:5 [PASS] 0-ENGINE | implementation A == implementation B for all 328 data rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:6 [PASS] 0-ENGINE | A and B agree on every 6-set of Delta (rank formula == brute-force position)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:8 [PASS] 1-CHI_D | chi_D accepts 328 of 328 data rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:9 [PASS] 1-CHI_D | chi_D accepts 16,273,488 points of the space = 7*C(37,6)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:10 [PASS] 1-CHI_D | chi_D rejects (5,9,9,21,22,28,1)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:12 [PASS] 2-CONTINUE | row 328 = (5, 9, 12, 21, 22, 28, 1), z_A = 2,249,807, z_B = 2,249,807, claimed 2,249,807
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:13 [PASS] 2-CONTINUE | row 329: z=2,249,808 -> A:(5, 9, 12, 21, 22, 28, 2) B:(5, 9, 12, 21, 22, 28, 2) claimed (5, 9, 12, 21, 22, 28, 2); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:14 [PASS] 2-CONTINUE | row 330: z=2,249,809 -> A:(5, 9, 12, 21, 22, 28, 3) B:(5, 9, 12, 21, 22, 28, 3) claimed (5, 9, 12, 21, 22, 28, 3); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:15 [PASS] 2-CONTINUE | row 331: z=2,249,810 -> A:(5, 9, 12, 21, 22, 28, 4) B:(5, 9, 12, 21, 22, 28, 4) claimed (5, 9, 12, 21, 22, 28, 4); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:16 [PASS] 2-CONTINUE | row 332: z=2,249,811 -> A:(5, 9, 12, 21, 22, 28, 5) B:(5, 9, 12, 21, 22, 28, 5) claimed (5, 9, 12, 21, 22, 28, 5); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:17 [PASS] 2-CONTINUE | row 333: z=2,249,812 -> A:(5, 9, 12, 21, 22, 28, 6) B:(5, 9, 12, 21, 22, 28, 6) claimed (5, 9, 12, 21, 22, 28, 6); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:18 [PASS] 2-CONTINUE | row 334: z=2,249,813 -> A:(5, 9, 12, 21, 22, 28, 7) B:(5, 9, 12, 21, 22, 28, 7) claimed (5, 9, 12, 21, 22, 28, 7); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:19 [PASS] 2-CONTINUE | row 335: z=2,249,814 -> A:(6, 9, 12, 21, 22, 28, 1) B:(6, 9, 12, 21, 22, 28, 1) claimed (6, 9, 12, 21, 22, 28, 1); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:20 [PASS] 2-CONTINUE | row 336: z=2,249,815 -> A:(6, 9, 12, 21, 22, 28, 2) B:(6, 9, 12, 21, 22, 28, 2) claimed (6, 9, 12, 21, 22, 28, 2); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:21 [PASS] 2-CONTINUE | row 337: z=2,249,816 -> A:(6, 9, 12, 21, 22, 28, 3) B:(6, 9, 12, 21, 22, 28, 3) claimed (6, 9, 12, 21, 22, 28, 3); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:22 [PASS] 2-CONTINUE | row 338: z=2,249,817 -> A:(6, 9, 12, 21, 22, 28, 4) B:(6, 9, 12, 21, 22, 28, 4) claimed (6, 9, 12, 21, 22, 28, 4); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:23 [PASS] 2-CONTINUE | row 339: z=2,249,818 -> A:(6, 9, 12, 21, 22, 28, 5) B:(6, 9, 12, 21, 22, 28, 5) claimed (6, 9, 12, 21, 22, 28, 5); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:24 [PASS] 2-CONTINUE | row 340: z=2,249,819 -> A:(6, 9, 12, 21, 22, 28, 6) B:(6, 9, 12, 21, 22, 28, 6) claimed (6, 9, 12, 21, 22, 28, 6); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:25 [PASS] 2-CONTINUE | row 341: z=2,249,820 -> A:(6, 9, 12, 21, 22, 28, 7) B:(6, 9, 12, 21, 22, 28, 7) claimed (6, 9, 12, 21, 22, 28, 7); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:26 [PASS] 2-CONTINUE | row 342: z=2,249,821 -> A:(7, 9, 12, 21, 22, 28, 1) B:(7, 9, 12, 21, 22, 28, 1) claimed (7, 9, 12, 21, 22, 28, 1); chi_D=1
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:27 [PASS] 3-LOOP | loop "z += 1; decode(z)" from z(328) reproduces the table of answer 2 (14 rows)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:28 [PASS] 6-SORT | within-row sort Q<W<E<R<T<Y holds in 328 of 328 rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:29 [PASS] 6-SORT | continuing in increasing z order from row 328 gives the table of answer 2
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:31 [PASS] 4-SIEVE | c in A holds in 57 of 328 rows (claimed 57)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:32 [PASS] 4-SIEVE | D6 (c equals at most one of Q..Y) holds in 328 of 328 rows
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:33 [PASS] 4-SIEVE | sum(slack(A)) over all rows = [31] (claimed always 31)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:34 [PASS] 4-SIEVE | sum(slack(A)) == 31 for every 6-set of Delta
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:35 [PASS] 4-SIEVE | sum(gaps(A)) == 36 for every 6-set of Delta
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:36 [PASS] 4-SIEVE | z increases in 156 of 327 transitions (claimed 156)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:37 [FAIL] 4-SIEVE | counter with sieve (c in A, c<=Y, sum gaps=36): passing #329 = (1, 2, 5, 7, 8, 9, 1) (claimed (1,2,3,4,7,10,1))
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:38 [PASS] 4-SIEVE | counter with sum(slack)==36: no point passes (0 of 16,273,488)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:40 [PASS] 5-COUNTER | passing #329: z=329 -> (2, 4, 5, 6, 7, 9, 1) (claimed (2, 4, 5, 6, 7, 9, 1), z=329)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:41 [PASS] 5-COUNTER | passing #330: z=330 -> (2, 4, 5, 6, 7, 9, 2) (claimed (2, 4, 5, 6, 7, 9, 2), z=330)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:42 [PASS] 5-COUNTER | passing #331: z=331 -> (2, 4, 5, 6, 7, 9, 3) (claimed (2, 4, 5, 6, 7, 9, 3), z=331)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:43 [PASS] 5-COUNTER | passing #332: z=332 -> (2, 4, 5, 6, 7, 9, 4) (claimed (2, 4, 5, 6, 7, 9, 4), z=332)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:44 [PASS] 5-COUNTER | passing #333: z=333 -> (2, 4, 5, 6, 7, 9, 5) (claimed (2, 4, 5, 6, 7, 9, 5), z=333)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:45 [PASS] 5-COUNTER | passing #334: z=334 -> (2, 4, 5, 6, 7, 9, 6) (claimed (2, 4, 5, 6, 7, 9, 6), z=334)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:46 [PASS] 5-COUNTER | passing #335: z=335 -> (2, 4, 5, 6, 7, 9, 7) (claimed (2, 4, 5, 6, 7, 9, 7), z=335)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:47 [PASS] 5-COUNTER | passing #336: z=336 -> (3, 4, 5, 6, 7, 9, 1) (claimed (3, 4, 5, 6, 7, 9, 1), z=336)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:48 [PASS] 5-COUNTER | passing #337: z=337 -> (3, 4, 5, 6, 7, 9, 2) (claimed (3, 4, 5, 6, 7, 9, 2), z=337)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:49 [PASS] 5-COUNTER | passing #338: z=338 -> (3, 4, 5, 6, 7, 9, 3) (claimed (3, 4, 5, 6, 7, 9, 3), z=338)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:50 [PASS] 5-COUNTER | passing #339: z=339 -> (3, 4, 5, 6, 7, 9, 4) (claimed (3, 4, 5, 6, 7, 9, 4), z=339)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:51 [PASS] 5-COUNTER | passing #340: z=340 -> (3, 4, 5, 6, 7, 9, 5) (claimed (3, 4, 5, 6, 7, 9, 5), z=340)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:52 [PASS] 5-COUNTER | passing #341: z=341 -> (3, 4, 5, 6, 7, 9, 6) (claimed (3, 4, 5, 6, 7, 9, 6), z=341)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:53 [PASS] 5-COUNTER | passing #342: z=342 -> (3, 4, 5, 6, 7, 9, 7) (claimed (3, 4, 5, 6, 7, 9, 7), z=342)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:54 [PASS] 5-COUNTER | the gate rejects exactly 1 point(s) of the space: [(1, 2, 3, 4, 5, 6, 7)]
+  - [x] (נתונים) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_answers.txt:56 TOTAL: 47 checks, 46 PASS, 1 FAIL.
+  - [x] (בדיקה) השוואה ל־mapping/recompute/verify_answers.output.txt: זהה בבייטים (cmp)
+- [x] #226 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt`
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [n] 328
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [p] 7
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [csv2_identical] true
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [C1_Data_identical] true
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [order_stats_xlsx_identical] true
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [missing] 0
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [distinct_rows] 328
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [distinct_6sets] 328
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [in_D] 328
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [size_D] 16273488
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [size_D6] 2324784
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [marginals] {"Q": {"min": 1, "max": 23, "distinct": 23, "sum": 1886, "mean": 5.75, "median": 4.0, "allowed": [1, 32], "allowed_size": 32}, "W": {"min": 2, "max": 28, "distinct": 26, "sum": 3632, "mean": 11.0732, "median": 10.0, "allowed": [2, 33], "allowed_size": 32}, "E": {"min": 3, "max": 33, "distinct": 30, "sum": 5507, "mean": 16.7896, "median": 17.0, "allowed": [3, 34], "allowed_size": 32}, "R": {"min": 6, "max": 35, "distinct": 29, "sum": 7185, "mean": 21.9055, "median": 22.0, "allowed": [4, 35], "allowed_size": 32}, "T": {"min": 7, "max": 36, "distinct": 29, "sum": 8900, "mean": 27.1341, "median": 28.0, "allowed": [5, 36], "allowed_size": 32}, "Y": {"min": 11, "max": 37, "distinct": 21, "sum": 10691, "mean": 32.5945, "median": 34.0, "allowed": [6, 37], "allowed_size": 32}, "ABC": {"min": 1, "max": 7, "distinct": 7, "sum": 1342, "mean": 4.0915, "median": 4.0, "allowed": [1, 7], "allowed_size":
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [cdf_chain] [{"pair": "Q>W", "all_t_ge": true, "strict_count": 27, "t_equal": [28, 29, 30, 31, 32, 33, 34, 35, 36]}, {"pair": "W>E", "all_t_ge": true, "strict_count": 31, "t_equal": [1, 33, 34, 35, 36]}, {"pair": "E>R", "all_t_ge": true, "strict_count": 32, "t_equal": [1, 2, 35, 36]}, {"pair": "R>T", "all_t_ge": true, "strict_count": 30, "t_equal": [1, 2, 3, 4, 5, 36]}, {"pair": "T>Y", "all_t_ge": true, "strict_count": 30, "t_equal": [1, 2, 3, 4, 5, 6]}]
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [rank_chain_strict] true
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [rank_chain_strict_B] true
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [mean_gap_identity] 36.0
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [colval_cells_total] 222
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [colval_struct_zero] 30
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [colval_struct_zero_nonzero] 0
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [colval_allowed] 192
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [colval_allowed_occupied] 158
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [colval_allowed_empty] [[4, 4], [5, 4], [5, 5], [6, 5], [6, 6], [7, 4], [7, 6], [8, 5], [8, 6], [9, 6], [10, 6], [12, 6], [14, 6], [15, 6], [16, 6], [19, 6], [20, 6], [24, 1], [25, 1], [26, 1], [27, 1], [27, 2], [28, 1], [29, 1], [29, 2], [30, 1], [30, 2], [31, 1], [31, 2], [31, 3], [32, 1], [32, 2], [33, 2], [34, 3]]
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [value_total_sum] 1968
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [abc_counts] [38, 53, 39, 45, 60, 50, 43]
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [pairs] [{"pair": "Q-W", "min_diff_allowed": 1, "max_diff_allowed": 32, "obs_min_diff": 1, "obs_max_diff": 21, "rows_at_min": 53, "cells_allowed": 528, "cells_occupied": 153, "cells_forbidden_occupied": 0}, {"pair": "Q-E", "min_diff_allowed": 2, "max_diff_allowed": 33, "obs_min_diff": 2, "obs_max_diff": 30, "rows_at_min": 7, "cells_allowed": 528, "cells_occupied": 191, "cells_forbidden_occupied": 0}, {"pair": "Q-R", "min_diff_allowed": 3, "max_diff_allowed": 34, "obs_min_diff": 3, "obs_max_diff": 32, "rows_at_min": 1, "cells_allowed": 528, "cells_occupied": 188, "cells_forbidden_occupied": 0}, {"pair": "Q-T", "min_diff_allowed": 4, "max_diff_allowed": 35, "obs_min_diff": 6, "obs_max_diff": 35, "rows_at_min": 0, "cells_allowed": 528, "cells_occupied": 192, "cells_forbidden_occupied": 0}, {"pair": "Q-Y", "min_diff_allowed": 5, "max_diff_allowed": 36, "obs_min_diff": 7, "obs_max_diff": 36, "rows_at
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [abc_vs_cols] [{"col": "Q", "abc_gt": 134, "abc_eq": 34, "abc_lt": 160, "cells_occupied": 102, "cells_allowed": 224}, {"col": "W", "abc_gt": 31, "abc_eq": 18, "abc_lt": 279, "cells_occupied": 141, "cells_allowed": 224}, {"col": "E", "abc_gt": 1, "abc_eq": 5, "abc_lt": 322, "cells_occupied": 145, "cells_allowed": 224}, {"col": "R", "abc_gt": 0, "abc_eq": 0, "abc_lt": 328, "cells_occupied": 144, "cells_allowed": 224}, {"col": "T", "abc_gt": 0, "abc_eq": 0, "abc_lt": 328, "cells_occupied": 128, "cells_allowed": 224}, {"col": "Y", "abc_gt": 0, "abc_eq": 0, "abc_lt": 328, "cells_occupied": 97, "cells_allowed": 224}]
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [abc_in_set] 57
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [QY_corr_positive] 15
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [QY_spear_positive] 15
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [QY_pearson_decay] true
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [QY_spearman_decay] true
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [abc_pearson_range] [-0.053, 0.044]
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [eig7] [3.628, 1.196, 1.002, 0.511, 0.293, 0.204, 0.166]
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [eig6] [3.628, 1.19, 0.515, 0.294, 0.205, 0.169]
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [rank_M] 7
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [rank_M_centered] 7
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [abc_pos] {"1": 194, "2": 103, "3": 30, "4": 1}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [abc_pos_le_abc] true
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [n_distinct_per_row] {"6": 57, "7": 271}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [overlap] {"0": 16804, "1": 23575, "2": 10935, "3": 2162, "4": 150, "5": 2}
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [n_pairs] 53628
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [all_agree] true
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/verify_structure.txt:1 [n_checks] 67
+  - [x] (בדיקה) השוואה ל־mapping/recompute/verify_structure.output.txt: זהה בבייטים (cmp)
+- [x] #227 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt`
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt:1 1 f: z_328 = 2249807 in domain of f: False | domain size 327
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt:2 2 invariants: points of D passing all of them = 16273488 (they hold for every 6-set: sum gaps 36, slack 31, 703, 228, z mod 7)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt:3 3 dz: applying each of the 327 observed dz to z_328 -> distinct valid targets: 205
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt:4 4 forward test (rule from rows 1..i, predict row i+1):
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt:5 f lookup available at z_i (z_i seen before): 0 of 326
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt:6 repeat previous dz: 0 of 326
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt:7 mean dz so far: 0 of 325
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt:8 linear dz = a + b*z_i (uses r=-0.698): 0 of 324 | median |error| = 3962228
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt:9 5 order: next row index = 329 (known); row index carries no coordinate values
+  - [x] (בדיקה) השוואה ל־mapping/recompute/why_329.output.txt: זהה בבייטים (cmp)
+- [x] #228 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/61d7427c-order_statistics_7.xlsx`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/uploads/61d7427c-order_statistics_7.xlsx (#177)
+- [x] #229 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/966b16f7-table_____________.csv`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/uploads/966b16f7-table_____________.csv (#178)
+- [x] #230 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/combinations_QWERTYABC.csv`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/uploads/combinations_QWERTYABC.csv (#179)
+- [x] #231 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/combinations_QWERTYABC_sorted.csv`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/uploads/combinations_QWERTYABC_sorted.csv (#180)
+- [x] #232 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/d20451ca-table7_sorted.csv`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/uploads/d20451ca-table7_sorted.csv (#181)
+- [x] #233 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/edc8af2e-C1.xlsx`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/uploads/edc8af2e-C1.xlsx (#182)
 - [ ] #234 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md`
 - [ ] #235 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/answer4q.py`
 - [ ] #236 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py`
