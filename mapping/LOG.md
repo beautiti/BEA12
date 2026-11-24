@@ -1,6 +1,6 @@
 # יומן רישום
 
-נפתחו 364 מתוך 761 קבצים. נקראו ונרשמו במלואם: 364.
+נפתחו 365 מתוך 761 קבצים. נקראו ונרשמו במלואם: 365.
 
 - `2026-11-23 20:59:15Z` **הערה:** תחילת מיפוי לפי mapping/SPEC.md. מלאי נוצר: mapping/inventory.json
 - `2026-11-23 20:59:19Z` **הערה:** כניסה לשורש המאגר: 8 קבצים בשורש (לפי סדר שמות).
@@ -795,3 +795,5 @@
   צינור חקירה 3: i3_data → metrics → order (2000) → selftest (500) → order2 (10000) → selftest2 (2000) → space (2000) → selftest3 (1400, 4) → render --mark → check → render. לא מריץ את i4_rules ו־i5_structures.
 - `2026-11-24 07:18:29Z` **#364** `investigation3/results/check4_output.txt` · 2 שורות · 38 בתים · sha256 `67d6f3eb82fa` · קריאה: קריאה מלאה שורה אחר שורה; השוואת cmp להרצה החוזרת  
   פלט מכונה של חקירה 3–5 (investigation3) (3 שורות). הערכים מוצגים ב־REPORT_investigation4_time_rules.md. ההרצה החוזרת זהה בבייטים.
+- `2026-11-24 07:28:27Z` **#365** `investigation3/results/check5_output.txt` · 2 שורות · 38 בתים · sha256 `9bc72e9ea6c0` · קריאה: קריאה מלאה שורה אחר שורה; השוואת cmp להרצה החוזרת  
+  פלט מכונה של חקירה 3–5 (investigation3) (3 שורות). הערכים מוצגים ב־REPORT_investigation5_structures.md. ההרצה החוזרת זהה בבייטים.

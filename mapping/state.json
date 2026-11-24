@@ -4328,6 +4328,17 @@
    "bytes": 38,
    "mode": "קריאה מלאה שורה אחר שורה; השוואת cmp להרצה החוזרת",
    "summary": "פלט מכונה של חקירה 3–5 (investigation3) (3 שורות). הערכים מוצגים ב־REPORT_investigation4_time_rules.md. ההרצה החוזרת זהה בבייטים."
+  },
+  {
+   "t": "2026-11-24 07:28:27Z",
+   "type": "open",
+   "n": 365,
+   "path": "investigation3/results/check5_output.txt",
+   "sha256": "9bc72e9ea6c0ec1004f0beca15cc91aa0bcf5675e5e7173f2684fc0687e92e01",
+   "lines": 2,
+   "bytes": 38,
+   "mode": "קריאה מלאה שורה אחר שורה; השוואת cmp להרצה החוזרת",
+   "summary": "פלט מכונה של חקירה 3–5 (investigation3) (3 שורות). הערכים מוצגים ב־REPORT_investigation5_structures.md. ההרצה החוזרת זהה בבייטים."
   }
  ],
  "items": {
@@ -36712,6 +36723,20 @@
     "text": "הרצה חוזרת (run_i3.sh או i4_rules/i5_structures) על עותק: זהה בבייטים (/tmp/claude-0/-home-user-Mor/fcc7ee0f-34e4-5fa9-aec3-7d6795cd284a/scratchpad/inv45/r/check4_output.txt)",
     "kind": "test"
    }
+  ],
+  "investigation3/results/check5_output.txt": [
+   {
+    "text": "investigation3/results/check5_output.txt:1 marked numbers checked: 172",
+    "kind": "measurement"
+   },
+   {
+    "text": "investigation3/results/check5_output.txt:2 errors: 0",
+    "kind": "measurement"
+   },
+   {
+    "text": "הרצה חוזרת (run_i3.sh או i4_rules/i5_structures) על עותק: זהה בבייטים (/tmp/claude-0/-home-user-Mor/fcc7ee0f-34e4-5fa9-aec3-7d6795cd284a/scratchpad/inv45/r/check5_output.txt)",
+    "kind": "test"
+   }
   ]
  },
  "done": [
@@ -37078,7 +37103,8 @@
   "investigation3/i5_render.py",
   "investigation3/i5_structures.py",
   "investigation3/run_i3.sh",
-  "investigation3/results/check4_output.txt"
+  "investigation3/results/check4_output.txt",
+  "investigation3/results/check5_output.txt"
  ],
  "opened": [
   ".gitignore",
@@ -37444,7 +37470,8 @@
   "investigation3/i5_render.py",
   "investigation3/i5_structures.py",
   "investigation3/run_i3.sh",
-  "investigation3/results/check4_output.txt"
+  "investigation3/results/check4_output.txt",
+  "investigation3/results/check5_output.txt"
  ],
  "findings": [
   {
@@ -49018,6 +49045,17 @@
    "status": "reproduced",
    "related": "mapping/recompute/investigation3/check4_output.txt",
    "t": "2026-11-24 07:18:29Z"
+  },
+  {
+   "id": "F1053",
+   "src": "investigation3/results/check5_output.txt:1",
+   "quote": "check5_output.txt: 3 שורות — פלט מכונה של חקירה 3–5 (investigation3)",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: שחזוריות",
+   "status": "reproduced",
+   "related": "mapping/recompute/investigation3/check5_output.txt",
+   "t": "2026-11-24 07:28:27Z"
   }
  ],
  "archive_done": [

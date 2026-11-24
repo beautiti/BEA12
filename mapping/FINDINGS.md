@@ -2,7 +2,7 @@
 
 סטטוסים אפשריים: מתועד בקובץ · שוחזר · דורש בירור (אין סטטוס "נפסל", ראו SPEC.md סעיף 6).
 
-סה״כ ממצאים: 1052
+סה״כ ממצאים: 1053
 
 | מזהה | מקור | שפה | סוג | נושא | סטטוס | ציטוט | קשור |
 |---|---|---|---|---|---|---|---|
@@ -1058,3 +1058,4 @@
 | F1050 | `investigation3/i5_structures.py:226` | גאומטריה | שיטה | כיוון הזמן מול הסדר בסריג (Dilworth) | מתועד בקובץ | share_of_lattice_comparabilities_that_respect_time_6dp | structures.json D_dilworth_mirsky; #392 |
 | F1051 | `investigation3/run_i3.sh:13` | קומבינטוריקה | שיטה | הצינור אינו כולל את חקירות 4 ו־5 | מתועד בקובץ | python3 -I "$I/i3_space.py" "$R" 2000 space.json | i4_rules.py, i5_structures.py מורצים בנפרד |
 | F1052 | `investigation3/results/check4_output.txt:1` | ללא שפה (מתודולוגיה/נתונים) | נתונים | המערכת כולה: שחזוריות | שוחזר | check4_output.txt: 3 שורות — פלט מכונה של חקירה 3–5 (investigation3) | mapping/recompute/investigation3/check4_output.txt |
+| F1053 | `investigation3/results/check5_output.txt:1` | ללא שפה (מתודולוגיה/נתונים) | נתונים | המערכת כולה: שחזוריות | שוחזר | check5_output.txt: 3 שורות — פלט מכונה של חקירה 3–5 (investigation3) | mapping/recompute/investigation3/check5_output.txt |

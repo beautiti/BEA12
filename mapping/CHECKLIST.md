@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 364/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 7914.
+קבצים: 365/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 7917.
 
 
 ## (שורש)
@@ -8301,7 +8301,10 @@
   - [x] (מדידה) investigation3/results/check4_output.txt:1 marked numbers checked: 305
   - [x] (מדידה) investigation3/results/check4_output.txt:2 errors: 0
   - [x] (בדיקה) הרצה חוזרת (run_i3.sh או i4_rules/i5_structures) על עותק: זהה בבייטים (/tmp/claude-0/-home-user-Mor/fcc7ee0f-34e4-5fa9-aec3-7d6795cd284a/scratchpad/inv45/r/check4_output.txt)
-- [ ] #365 `investigation3/results/check5_output.txt`
+- [x] #365 `investigation3/results/check5_output.txt`
+  - [x] (מדידה) investigation3/results/check5_output.txt:1 marked numbers checked: 172
+  - [x] (מדידה) investigation3/results/check5_output.txt:2 errors: 0
+  - [x] (בדיקה) הרצה חוזרת (run_i3.sh או i4_rules/i5_structures) על עותק: זהה בבייטים (/tmp/claude-0/-home-user-Mor/fcc7ee0f-34e4-5fa9-aec3-7d6795cd284a/scratchpad/inv45/r/check5_output.txt)
 - [ ] #366 `investigation3/results/check_output.txt`
 - [ ] #367 `investigation3/results/data.json`
 - [ ] #368 `investigation3/results/data_output.txt`
