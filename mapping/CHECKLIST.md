@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 337/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 6841.
+קבצים: 344/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 7345.
 
 
 ## (שורש)
@@ -7198,13 +7198,517 @@
 
 ## examiner_review
 
-- [ ] #338 `examiner_review/CRITICAL_REVIEW_investigation2.md`
-- [ ] #339 `examiner_review/KNOWLEDGE_MAP.md`
-- [ ] #340 `examiner_review/PROTOCOL_CHECKLIST.md`
-- [ ] #341 `examiner_review/TIME_IN_DISCRETE_SYSTEMS.md`
-- [ ] #342 `examiner_review/WORK_PROTOCOL_TIME.md`
-- [ ] #343 `examiner_review/verify_review.py`
-- [ ] #344 `examiner_review/verify_review_output.txt`
+- [x] #338 `examiner_review/CRITICAL_REVIEW_investigation2.md`
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:5 **מה נבדק:** הדוח `REPORT_investigation2.md`, וכל הסקריפטים שרשומים ביומן הרישום (`examiner_recomputation/REGISTRY.md`) תחת חקירה 2. הקבצים נקראו מהענף `origin/claude/nice-pasteur-w3a30u`:
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:9 | `inv2/i2_lib.py` | כל האלגוריתמים: פותרים מודולריים, GF(2), ‏Berlekamp–Massey, ‏LLL, דחיסה, אנטרופיה, דקדוק סימבולי |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:10 | `inv2/i2_selftest.py` | הבדיקות הסינתטיות M0.3–M0.8 |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:11 | `inv2/i2_data.py` | חילוץ הרצפים, והגדרת `z = 7·colex(x) + Abc − 1` |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:12 | `inv2/i2_modules.py` | מודולים 1–5, הטבלה המאוחדת, והכרעת M6.2 |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:13 | `inv2/render2.py` | יצירת הדוח |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:14 | `inv2/check2.py` | בודק הערכים, העקביות והכיסוי |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:15 | `inv2/mark.py` | סימון פריטים ביומן |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:16 | `inv2/make_inv2.sh` | סדר ההרצה |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:17 | `scripts/xcommon.py` | תלות משותפת: טעינה, הגדרת S11, ‏colex, ‏G ו־S |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:19 נקראו גם סעיף 21 בדוח המתוקן (`REPORT_corrected_research.md`), חלק ה ב־`CHECKLIST.md`, והקובץ `inputs/structural_breaks_REPORT.md`.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:21 **עיקרון העבודה בדוח הזה:**
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:22 - הדוח לא מניח דבר על מקור הנתונים, על המנגנון שיצר אותם, או על התפלגות כלשהי שלהם.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:23 - כל כמות חדשה כאן היא מאחד משלושה סוגים:
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:24 1. **ספירה** על מרחב כל הרצפים האפשריים. זו טענה על המרחב, ולא על האופן שבו הנתונים נוצרו.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:25 2. **עובדה אלגברית מדויקת.**
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:26 3. **תכונה ישירה של הקובץ.**
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:27 - כל הכמויות החדשות מחושבות בסקריפט `examiner_review/verify_review.py`. הפלט המלא נמצא ב־`examiner_review/verify_review_output.txt`.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:33 בתשובה הקודמת זיהיתי את הנתונים כהגרלה. לא הייתה לי לכך שום ראיה מעבר למבנה המספרי ולמרווחי התאריכים. זו הייתה הנחה סמויה, ולא אימתתי אותה. הטענות שנשענו עליה **נמחקות**:
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:37 | "הנתונים הם הגרלה, כנראה במכונה פיזית" | השערה בלי אימות |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:38 | "המיון מאבד את סדר השליפה" | הניח שיש סדר שליפה. **בדקתי:** בקובץ כל 1,749 שורות S11 נשמרו כבר בסדר עולה, וזו תכונה של הנתונים כפי שהם (R7). קיומו של "סדר מקורי" אחר הוא השערה שאין לה בסיס בקובץ |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:39 | "‏Abc נוצר במנגנון נפרד" | הנחה על המנגנון. מה שנשאר נכון הוא רק עובדה על הקידוד, ראו סעיף 5.2 |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:40 | "מחולל קריפטוגרפי מאושר יעבור את המבחנים" | הנחה על המנגנון |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:41 | מבחני χ² מול התפלגות היפרגיאומטרית (חפיפה בין רשומות עוקבות, שכיחויות) | נשענים על מודל ייחוס של בחירה אחידה. הם לא נכללים בדוח הזה |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:43 **מה נשאר בתוקף:** הטענות שאינן תלויות במקור הנתונים. כולן נבדקו מחדש ומוצגות להלן בניסוח של ספירה או של אלגברה: השגיאה הלוגית בסעיף 21.3, תלות המשפחות בקידוד, הבאג בדרגות GF(2), הרף של 24 ביט, ופירוש התוצאה של BM.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:49 החישובים בחקירה 2 נכונים ברובם המכריע. הבדיקות "נכשלו" מסיבות שנקבעו לפני שהקוד רץ. לפי סדר הסיבתיות:
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:53 | 1 | **ניסוח הטיעון (השורש)** | מסעיף 21.3, שהוא טאוטולוגיה, הוסקה מסקנה מהותית ("המערכת דטרמיניסטית"). ההסקה הזו קבעה את כל מבנה חקירה 2 | 3 |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:54 | 2 | **הנחות סמויות בשאלה** | המצב הוא z הנצפה בלבד, הזיכרון הוא שני צעדים לכל היותר, אין תלות בזמן, f אחת לכל התקופה, אין שגיאות רישום | 4 |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:55 | 3 | **כלים שלא מותאמים** | המשפחות לא נגזרו מהנתונים. הן תלויות בקידוד שרירותי. גם הרף של הדחיסה ופירוש האנטרופיה לא מתאימים | 5 |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:56 | 4 | **מערך הבדיקה** | קריטריון בינארי, בלי כיול, ותוצאה אינפורמטיבית אחת שלא פורשה | 6 |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:57 | 5 | **באגים ודיווח שגוי** | הדרגות ב־GF(2), תנאי המעבר ב־M6.2, בודק מעגלי | 7 |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:59 **בשאלה שהועלתה במפורש:** לא מצאתי בעבודת הסוכן אף הנחה, גלויה או סמויה, שקושרת את הנתונים להגרלה. מצאתי הנחות סמויות חריפות **מסוג אחר**, והן מפורטות בסעיפים 4 ו־8.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:67 - **סעיף 21.3, המשפט:** כל 1,749 הכתובות שונות, ולכן קיימת `f: D → D` עם `f(z_t) = z_(t+1)`.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:68 - **סעיף 21.3, "מה המשפט לא אומר":** "באותה דרך אפשר לבנות העתקה כזו לכל רצף בלי חזרות".
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:69 - **סעיף 21.3, "המשמעות":** "הרצף הוא מסלול של מערכת דינמית דטרמיניסטית על המרחב הסופי D".
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:70 - **סעיף 21.4:** "השאלה כבר לא 'האם המערכת דטרמיניסטית?'. ברמת המרחב וברמת הייצוג, התשובה היא כן".
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:74 - **סתירה פנימית.** אותו סעיף אומר שהבנייה אפשרית לכל רצף בלי חזרות, ומסיק ממנה תכונה של הרצף הזה. תכונה שמתקיימת לכל רצף בלי חזרות אינה מבחינה בין רצפים.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:75 - **ספירה (R1):** מתוך **כל** הרצפים האפשריים באורך 1,749 מעל D, השיעור של רצפים בלי חזרות הוא **0.9103**. כלומר, התנאי שעליו נשען המשפט מתקיים בכ־91% מכל הרצפים האפשריים. זו טענה על מרחב הרצפים, ולא על האופן שבו הרצף נוצר. היא מראה שהתנאי כמעט לא מצמצם את המרחב.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:76 - **בלבול בין שני מושגים:**
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:77 - **(א) ניתן לתיאור על ידי פונקציה.** זה מתקיים לכל רצף בלי חזרות, ונובע מההגדרה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:78 - **(ב) נוצר על ידי חוק.** זו טענה על התהליך, ונדרשת לה ראיה אמפירית.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:79 - סעיף 21.3 מוכיח את (א). סעיף 21.4 מציג אותו כאילו הוכח (ב).
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:80 - **ל־f אין תוכן חיזויי.** היא מוגדרת על 1,748 נקודות מתוך 16,273,488, ובכל שאר D היא שרירותית. הערך שחקירה 2 ביקשה לחשב, `f(z_1748)`, הוא בדיוק ערך שהמשפט לא קובע.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:81 - **"מצב" לא הוגדר.** "מערכת דינמית דטרמיניסטית על D" מניחה שהכתובת z היא המצב המלא של המערכת. אם יש למערכת רכיב שלא נצפה, אין סיבה שתתקיים פונקציה מ־z_t ל־z_(t+1), גם אם המערכת דטרמיניסטית. הכיוון ההפוך נכשל גם הוא: קיום פונקציה על הנצפים לא מעיד על דטרמיניזם (ראו למעלה).
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:82 - **סעיפים 21.1–21.2 הם תכונות של המרחב, ולא של הרצף.** ‏`Aut(D) = {id}` ו"מספור חד־ערכי" הם תכונות של אובייקט מתמטי שנבחר: הסדר החלקי, וסדר colex. הן היו נכונות בדיוק באותה מידה לכל רצף אחר מעל D, ולכן אינן ראיה לגבי הרצף. זו טעות קטגוריאלית.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:86 חקירה 2 ניסחה את מטרתה כ"מעבר מהוכחת קיום לבנייה מפורשת" (חלק ה.1 ביומן). הניסוח מניח שהשאלה "האם יש חוק" כבר הוכרעה. היא לא הוכרעה. ממנו נגזרו גם הקריטריון של שחזור מדויק וגם בחירת המשפחות, כלומר כל מה שבא אחריו.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:92 כל אחת מההנחות האלה מצמצמת את מרחב ההשערות, ואף אחת מהן לא נוסחה או נבדקה:
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:96 | H1 | **המצב הוא הכתובת הנצפית z** | כל המודולים, ‏`i2_modules.py` | אם יש רכיב מצב שלא נצפה, לא קיימת f על z בכלל. אז שום משפחה לא תעבור, גם אם קיים חוק |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:97 | H2 | **זיכרון של שני צעדים לכל היותר** | M4: סדר 1 ו־2. ‏M5: רק `S_t` כקלט | הנחה שרירותית. הדוח מודה בזה בסעיף 8 |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:98 | H3 | **אין תלות בזמן.** הצעד הוא אינדקס ולא זמן | `TR1`, ‏`TE1` מוגדרים לפי t | המרווחים בין רשומות עוקבות אינם קבועים: {2: 346, 3: 737, 4: 594, 5: 64, 7: 2, 9: 1, 11: 1, 21: 1, 33: 1, 39: 1} ימים (R7). העתקה אוטונומית f(z) מתעלמת מזה. הדוח מציין ש"פונקציות של התאריך" לא נבדקו, אבל לא מציין שזה פוסל מראש כל מעבר שתלוי בזמן |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:99 | H4 | **f אחת לכל 1,749 הצעדים (סטציונריות)** | חלוקה זמנית: חצי ראשון לבנייה, חצי שני לבדיקה | חקירה 1 עצמה תיעדה שברים מבניים ברצף המלא (S1–S11). בתוך S11 לא נבדקה יציבות לפני שהונח שאותה f חלה על שני החצאים. די בשינוי משטר אחד כדי שכל נוסחה תיכשל בבדיקה |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:100 | H5 | **אין שגיאות רישום** | הקריטריון: "משחזרת במדויק את **כל** צעדי הבדיקה" | בקובץ המלא יש שורה אחת שעמודותיה לא בסדר עולה (מזהה 8316, R7). יש גם מחרוזת תאריך שלא הוכרעה (סעיף 22 בדוח המתוקן). הקובץ, אם כן, יכול להכיל חריגות רישום. די בשגיאת העתקה אחת מתוך 875 כדי שגם נוסחה נכונה תיכשל |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:101 | H6 | **הקידוד z הוא הקואורדינטה הטבעית** | `i2_data.py`: ‏`z = 7·colex(x) + Abc − 1` | ראו סעיף 5.2 |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:102 | H7 | **מרחב המצבים הוא D, עם K = 7** | `xcommon.load`: ‏S11 מוגדר כ"אחרי ההופעה האחרונה של Abc > 7" | מרחב המצבים הוסק מהטווח שנצפה, ולא ניתן מראש. זה סביר, אבל זו הנחה, והיא קובעת את \|D\| ואת כל הפירוק לגורמים |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:110 - המשפחות שנבחרו:
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:111 - רקורסיות אפיניות מודולו \|D\|.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:112 - העתקות אפיניות מעל GF(2) על ביטי z.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:113 - הזזות וסיבובים.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:114 - LFSR לכל ביט.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:115 - יחסים לינאריים בשלשות ("מישורים מקבילים").
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:116 - **מאיפה הן באות:** אלה המשפחות הקלאסיות לניתוח מחוללים אריתמטיים וביטיים.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:117 - **מה חסר:** בשום מקום, לא ביומן ולא בדוח, לא נוסחה השערה על המנגנון שמצדיקה אותן. הבחירה עצמה מניחה שהמעבר, אם הוא קיים, הוא פעולה אריתמטית או ביטית פשוטה **על המספר z**. זו הנחה סמויה, ואין לה בסיס בנתונים.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:121 - ‏`z` היא העתקה חד־חד־ערכית אחת מתוך |D|! העתקות אפשריות מ־D אל `{0..|D|−1}`. הבחירה בה (סדר colex, ומשקל 7 לדרגה) היא מוסכמה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:122 - **הדגמה (R6):** אותן שלוש רשומות ראשונות:
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:124 | קידוד | ערכי z | הפרשים |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:126 | colex | `[4568814, 2078463, 248101]` | `[-2490351, -1830362, 1992929]` |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:127 | דרגה לקסיקוגרפית (אותו משקל ל־Abc) | `[4777071, 3722637, 5790330]` | `[-1054434, 2067693, 2236074]` |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:129 - **ההשלכה:** העתקה אפינית מודולו |D| בקידוד אחד אינה אפינית בקידוד אחר. אותו דבר נכון להעתקה אפינית על ביטים. לכן תוצאה שלילית כמו "אין רקורסיה אפינית ב־z" היא טענה על הצירוף (תהליך ∘ קידוד). היא לא טענה על התהליך.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:130 - הדוח אומר ש"כל מסקנה שלילית מוגבלת למשפחה שנבדקה". זה נכון, אבל לא מספיק: המשפחה עצמה מוגדרת ביחס לקואורדינטה שרירותית.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:131 - **לפעולות האלה אין משמעות קומבינטורית.** ‏`a·z + b mod |D|`, וכל פעולה על ביטי z, אינן מתאימות לשום פעולה טבעית על הצירוף x או על Abc. ‏z משלב שתי קואורדינטות בשלם אחד: `z mod 7 = Abc − 1`, ו־`z div 7 = colex(x)`. פעולה אריתמטית על z מערבבת אותן באופן שנקבע רק מהמוסכמה הזו.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:132 - **הפירוק `16·3·49·11·17·37` הוא תוצר של `7·C(37,6)`.** הניתוח לפי חזקות ראשוני ושארית סינית נכון מתמטית, אבל ההצדקה לבחור דווקא את הגורמים של |D| היא הקידוד, ולא הנתונים.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:133 - **ביטים בטווח שאינו חזקה של 2.** ‏|D| < 2²⁴, ולכן הביט העליון אינו מאוזן גם מבחינת ספירה על D: ‏`(|D| − 2²³)/|D| = 0.4845` מהכתובות ב־D הן עם ביט 0 דלוק (R5). הערך שנצפה הוא 0.4831. הדוח מציג את האנטרופיה של "ביט 0" בלי לציין שזה הביט העליון (בפונקציה `bits()` ביט 0 הוא הביט המשמעותי ביותר), ובלי לציין שחוסר האיזון שלו הוא תכונה של המרחב.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:137 - **הרף.** הרף שנבחר הוא `24n = 41,976` ביט. אבל הייצוג הקצר ביותר בכתיב קבוע של איבר כלשהו ב־Dⁿ דורש `n·log2|D| = 41,899.08` ביט (R2). זו ספירה של מספר האיברים, בלי שום התפלגות. ההפרש הוא כ־77 ביט:
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:138 - מקודד שמנצל את מלוא הטווח היה יורד מתחת ל"רף" על **כל** רצף מעל D, בלי שום מבנה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:139 - מנגד, דחסן כללי שעובד ברמת הבית, עם תקורת כותרת, על כ־5KB, לא מנצל אפילו את זה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:140 - **הנחה סמויה.** הקוד הקבוע של 24 ביט הוא בדיוק הקוד שמתאים למשקל שווה לכל המילים. לכן הצהרת הדוח "אין שימוש בהתפלגות אחידה" אינה מדויקת: מודל ייחוס אחיד הוכנס דרך הרף.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:141 - **התאמת הכלי.** ‏zlib, ‏bz2 ו־lzma מגלים חזרות של רצפי בתים. הם לא מגלים יחסים אריתמטיים בין שלמים של 24 ביט, ולכן לא מתאימים לשאלה. האימות הסינתטי M0.8 בדק רק חזרה טריוויאלית של שלושה ערכים, והוא לא מאמת יכולת לגלות את סוג המבנה שהחקירה חיפשה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:145 - `H(dz) = 10.7714894695…` שווה בדיוק ל־`log2(1748)`. זה נובע אך ורק מכך שכל 1,748 ההפרשים שונים. המספר הזה הוא ניסוח אחר של העובדה "אין חזרות", והוא לא מוסיף עליה מידע.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:146 - האנטרופיה לכל ביט היא פונקציה של שתי ספירות שכבר מוצגות בטבלה. חמישים ספרות של אותה פונקציה לא מוסיפות מידע.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:147 - **"מדויק" אינו "ריגורוזי".** אם מתייחסים לערך כתיאור של הספירות, הוא מדויק אבל לא מוסיף עליהן. אם מתייחסים אליו כאומדן של תכונה של התהליך, צריך מודל, והחקירה סירבה במפורש להשתמש במודל. בשני המקרים, 50 הספרות מייצרות רושם של דיוק שאין מאחוריו תוכן.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:155 - **מה הקריטריון בודק.** הקריטריון "משחזרת במדויק את כל 875 צעדי הבדיקה" עובר רק על ידי חוק שמקיים יחד את כל ההנחות H1–H5: מצב נצפה, זיכרון קצר, בלי זמן, סטציונרי, ובלי שגיאות. בפועל הקריטריון בודק את הצירוף של כל ההנחות האלה, ולא רק את "קיום הנוסחה".
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:156 - **אין תשובה מדורגת.** נוסחה שמשחזרת 874 מתוך 875 נחשבת כישלון. כך גם נוסחה שמשחזרת 0. אי אפשר להבחין בין "קרוב" לבין "רחוק".
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:160 - מספר האיברים בכל משפחה זניח לעומת מרחב הרצפים.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:161 - **דוגמה:** ברקורסיה אפינית מסדר 1 מודולו |D| יש `|D|² ≈ 2.65·10¹⁴` מועמדים. כל אחד מהם קובע רצף יחיד בהינתן z_0.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:162 - **מכאן:** שיעור הרצפים באורך 1,749 מעל D שמשפחה כזו יכולה לייצר הוא לכל היותר `|D|³ / |D|^1749`. כלומר, כמעט אפס.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:163 - **הכלל הכללי:** מספר התיאורים שאורכם פחות מ־m ביט קטן מ־2^m. לכן רק שבר של `2^(−c)` לכל היותר מכל הרצפים ניתן לתיאור שקצר ב־c ביט מהמינימום.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:164 - **מה זה אומר:**
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:165 - זו לא טענה על הנתונים. זו טענה על **גודל המשפחות**.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:166 - חיפוש במשפחות קומפקטיות הוא לגיטימי, אבל המשמעות של תוצאה שלילית היא רק "הרצף לא נמצא בפינה הזעירה הזו של המרחב".
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:167 - בלי השערה שמסבירה **למה** הרצף אמור להימצא דווקא בפינה הזו (ראו 5.1), התוצאה השלילית לא מלמדת כמעט דבר על הנתונים.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:171 - הדוח כותב רק ש־BM "מתאים לבנייה מעצם הבנייה".
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:172 - **ספירה (R4):** הממוצע של הסיבוכיות הלינארית על **כל** הרצפים הבינאריים באורך 874 הוא `437.222`. זו נוסחה סגורה, Rueppel. בפועל:
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:173 - הערכים לכל ביט: 436 עד 440.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:174 - הממוצע: `437.29`.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:175 - **המשמעות:** במונחים של סיבוכיות לינארית, כל אחד מ־24 רצפי הביטים נמצא בדיוק במקום של רצף "טיפוסי" במרחב הרצפים הבינאריים. זו טענה על מיקום הרצף בתוך מרחב הספירה. היא לא טענה על מקורו.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:176 - זו התוצאה הכמותית העשירה ביותר בחקירה, והדוח לא פירש אותה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:180 - תחזיות ה־LFSR בבדיקה נעו בין 402 ל־451 מתוך 875. הדוח מציג אותן בלי שום סקאלה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:181 - כל הצהרה מסוג "402 חריג" או "402 לא חריג" דורשת מסגרת ייחוס. החקירה סירבה לכל מסגרת כזו (5.3), ולכן לא יכלה לפרש את המספרים, וגם לא פירשה אותם.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:182 - **מה הייתה האפשרות:** מסגרת ייחוס ספירתית, כמו בסעיפים 6.2 ו־6.3, אפשרית בלי להניח דבר על מקור הנתונים.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:190 | B1 | `i2_lib.gf2_solve`: ‏`if b: return False, len(piv), None` | הפונקציה חוזרת ברגע שהיא מוצאת את הסתירה הראשונה. לכן `len(piv)` הוא הדרגה **באותו רגע**. הדוח מציג את המספר הזה כ"הדרגה של מערכת הבנייה לכל ביט" (סעיף 4, ‏M3.2; וסעיף 5, ‏M4.3). **הערכים שחושבו מחדש (R3):** דרגת מטריצת הבנייה היא 25 בסדר 1 (דווח: 22–25), ו־49 בסדר 2 (דווח: 47–49). הדרגה המורחבת היא 26 ו־50 לכל ביט | המסקנה, שהמערכת אינה עקבית, נכונה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:191 | B2 | `i2_modules.py`, ‏`passing_any` | התנאי "נוסחה עברה" כולל את `M2.4_integer_relation_exists_on_train`, תוצאה של חלק הבנייה בלבד. זה סותר את הקריטריון שנקבע | אין השפעה כאן, כי הערך שקר. זה פגם בלוגיקה |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:192 | B3 | `check2.py` | הבודק משכפל את אותה נוסחה של M6.2 ובודק עקביות מול עצמו. הוא מוודא שהדוח משקף את קובץ ה־JSON, ולא שההיסק נכון. "0 שגיאות" אינו אימות של המסקנות | אימות מעגלי |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:193 | B4 | `rational_affine1/2` | המקדמים נפתרים מ־2 או 3 משוואות. אחר כך מדווח שהנוסחה "מתקיימת ב־2 וב־3 זוגות בנייה". זו טאוטולוגיה. הדוח עצמו מכיר בכך | רעש בדוח |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:194 | B5 | `i2_selftest.py` | כל הבדיקות הסינתטיות שותלות תשובה **בתוך** המשפחה. הן מאמתות את המימוש. הן לא יכולות לאמת שהמשפחה מתאימה לנתונים | מוגבלות שלא צוינה |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:195 | B6 | M2.1–M2.2 מול M2.4 | החיפוש עם מקדמים עד 16 מיותר, כי M2.4 הוא פתרון מלא. אין נזק | — |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:196 | B7 | `bits()`, ‏M1.4 | סדר הביטים (ביט 0 הוא הביט העליון) לא מתועד בדוח | קריאה שגויה אפשרית של טבלת האנטרופיה |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:202 **התשובה: לא נמצאה הנחה כזו.**
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:204 - **חיפוש טקסטואלי.** חיפשתי בכל קבצי `examiner_recomputation/` את המונחים lottery, ‏lotto, ‏לוטו, הגרלה, draw, מכונה וכדור. לא נמצאה אף הופעה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:205 - **שימוש באקראיות.** ‏`random` מופיע רק בבדיקות הסינתטיות (`i2_selftest.py`, ליצירת רצפים עם תשובה שתולה), ובהערה על החלפת דגימה אקראית בהוכחה (F5.2 בחקירה 1).
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:206 - **קריאת הקוד.** אף אחד מהמודולים בחקירה 2 לא משתמש בהתפלגות, ואף אחד לא מנסח השערה על מנגנון. הדוח אף מצהיר: "אין שימוש בהתפלגות אחידה".
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:208 **הנחות סמויות חריפות מסוג אחר, שכן נמצאו:**
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:209 1. **ההנחה המרכזית:** שקיום f מוכיח דטרמיניזם (סעיף 3).
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:210 2. **ההנחות H1–H7 במבנה השאלה** (סעיף 4).
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:211 3. **מודל ייחוס אחיד שהוכנס בלי הכרזה** דרך הרף של 24 ביט (סעיף 5.3). זה סותר את ההצהרה "אין שימוש בהתפלגות אחידה".
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:212 4. **בחקירה 1:** גבולות המקטעים, ובכלל זה ההצגה של S11 כמשטר נפרד מ־S10, נשענים על חלוקה במודל עלות אחיד. הסוכן **סימן את זה בעצמו כמותנה** (סעיפים 17 ו־22 בדוח המתוקן, ו־`structural_breaks_REPORT.md`). זו הנחת מודל, אבל לא הנחה שקושרת להגרלה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:214 **הנחה הפוכה בבחירת המשפחות.** בחירת המשפחות (LCG, ‏LFSR, ‏GF(2)) מניחה במובלע שאם יש חוק, הוא פעולה אריתמטית או ביטית פשוטה על הקוד z, כמו במחולל תוכנה. זו הנחה סמויה על **סוג** המנגנון, וגם היא לא נוסחה ולא הוצדקה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:220 אלה המלצות מתודולוגיות, בלי שום הנחה על מקור הנתונים:
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:222 1. **לתקן את סעיף 21.**
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:223 - לנסח את 21.3 כפי שהוא: "כל רצף בלי חזרות ניתן לתיאור כטבלה". זה לא ממצא על הרצף.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:224 - למחוק את המשפט "המערכת דטרמיניסטית" מ־21.3 ומ־21.4.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:225 - להחזיר את השאלה למעמד פתוח: האם קיים חוק, ובאיזו מחלקה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:226 2. **לנסח במפורש השערה על המנגנון, לפני שבוחרים משפחות.** זה הידע שלך על מקור הנתונים, ורק את יכולה לספק אותו. המשפחות צריכות להיגזר ממנו: מה נחשב "מצב", האם הזמן משתנה רלוונטי, ומה סוג הפעולה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:227 3. **לבחור משפחות שמוגדרות על האובייקט עצמו ולא על הקידוד.** כלומר פעולות על הצירוף x ועל Abc. דוגמאות:
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:228 - תמורה של `{1..37}` שמופעלת איבר־איבר.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:229 - העתקות `a·x + b mod 37` על האיברים. 37 ראשוני, ולכן זה מבנה טבעי של שדה.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:230 - פעולות על הפערים S.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:231 - כך תוצאה שלילית לא תהיה תלויה בבחירה בין colex לסדר לקסיקוגרפי.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:232 4. **לבדוק יציבות (H4) לפני חלוקה לבנייה ובדיקה.** וגם להשתמש בבדיקה מתגלגלת (rolling origin), ולא בחיתוך יחיד באמצע.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:233 5. **לכלול את הזמן כקלט (H3),** לפחות את מספר הימים מהרשומה הקודמת.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:234 6. **להחליף את הקריטריון הבינארי בקריטריון מדורג:** מספר הצעדים ששוחזרו, עם סקאלה ספירתית לכיול, למשל כמה מועמדים במשפחה היו צפויים להגיע לאותו מספר על פי ספירה בלבד. כך "874 מתוך 875" לא יאבד.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:235 7. **לתקן את רף הדחיסה** ל־`n·log2|D|`. אם רוצים מבחן דחיסה, להשתמש במקודד שמתאים לשלמים ולא לבתים. ולהצהיר במפורש על מודל הייחוס, כי כל רף כזה הוא מודל ייחוס.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:236 8. **לתקן את B1–B3, ולתעד את B7.**
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:237 9. **לדווח לכל משפחה איזה שיעור ממרחב הרצפים היא מכסה** (סעיף 6.2). כך הקורא יוכל לשפוט כמה תוצאה שלילית מלמדת.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:244 python3 -I examiner_review/verify_review.py \
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:245 examiner_recomputation/inv2/results/seq.json \
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:246 analysis_scripts/blind_audit/agent_workspace/data/jspreadsheet.xlsx
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:249 הקובץ `seq.json` נמצא בענף `origin/claude/nice-pasteur-w3a30u`.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:251 **הפלט:** `examiner_review/verify_review_output.txt`. מפתחות הפלט R1–R7 מופיעים בגוף הדוח.
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:255 | R1 | שיעור הרצפים בלי חזרות מכלל הרצפים באורך 1,749 מעל D: 0.9103 | ספירה |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:256 | R2 | ‏`n·log2|D|` = 41,899.08, מול 24n = 41,976 | ספירה |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:257 | R3 | דרגות: 25 ו־49. דרגות מורחבות: 26 ו־50 לכל ביט | אלגברה מדויקת |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:258 | R4 | ממוצע L על כל הרצפים: 437.222. נצפה: 437.29 | ספירה ונוסחה סגורה |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:259 | R5 | ביט עליון: 0.4845 מתוך D, ‏0.4831 שנצפה | ספירה |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:260 | R6 | ‏z בקידוד colex מול z בקידוד לקסיקוגרפי | הדגמה |
+  - [x] (טענה) examiner_review/CRITICAL_REVIEW_investigation2.md:261 | R7 | עמודות לא בסדר עולה: מזהה 8316 בקובץ המלא, אף שורה ב־S11. מרווחי הימים בין רשומות | תכונות הקובץ |
+- [x] #339 `examiner_review/KNOWLEDGE_MAP.md`
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:25 | K1 | **הצירוף x** | קבוצה של 6 מספרים שונים מתוך 1..37, שמורה בסדר עולה | סעיף 01 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:26 | K2 | **Δ, כל הצירופים** | ‏`|Δ| = C(37,6) = 2,324,784` | סעיף 01 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:27 | K3 | **Abc** | ערך אחד מתוך 1..7 (ב־S11) | סעיף 00 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:28 | K4 | **D, כל המצבים** | ‏`D = Δ × {1..7}`, ‏`|D| = 16,273,488`. זו מכפלה: כל מצב הוא זוג (x, Abc) | סעיף 01 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:29 | K5 | **ייצוג בפערים S** | ‏`S = (x1−1, x2−x1−1, …, x6−x5−1, 37−x6)`. שבעה מספרים לא שליליים שסכומם תמיד 31. זה "הרכב" של 31 לשבעה חלקים. ההתאמה בין x ל־S חד־חד־ערכית | סעיפים 04 ו־15 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:30 | K6 | **ייצוג G** | ‏`G = S + (0,1,1,1,1,1,0)`, בכל רשומה | M5.4 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:31 | K7 | **מספור (כתובת) z** | ‏`z = 7·colex(x) + Abc − 1`, בין 0 ל־16,273,487. ההתאמה חד־חד־ערכית, והקידוד החוזר עבר על כל D עם 0 אי־התאמות. ‏`z mod 7 = Abc − 1`, ו־`z div 7 = colex(x)` | סעיף 09 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:32 | K8 | **סדר** | ‏(Δ, ≤) הוא סריג דיסטריבוטיבי, כאשר ≤ הוא סדר רכיב־רכיב | סעיף 14 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:33 | K9 | **פונקציית דרגה** | ‏`r(x) = Σ(x_k − k)`, בטווח [0, 186]. כל צעד כיסוי מוסיף 1 בדיוק | סעיף 14, טענה 14.2 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:34 | K10 | **כיסויים** | ‏11,686,752 זוגות כיסוי ב־Δ | סעיף 11 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:35 | K11 | **סימטריה** | ‏`Aut(Δ) = Aut(D) = {id}`, כלומר המבנה קשיח. ההיפוך μx הוא ההעתקה היחידה שהופכת את הסדר | סעיפים 11 ו־21.1 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:36 | K12 | **מוביוס, ואיברים שאי אפשר לפרק לחיבור** | חושבו. כל x הוא החסם העליון (join) של האיברים שאי אפשר לפרק מתחתיו | סעיף 14 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:37 | K13 | **תלות המספרים בקידוד** | הקידוד z הוא מוסכמה. קידוד לקסיקוגרפי נותן לאותן רשומות מספרים שונים לגמרי | R6 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:39 **מה חסר בשכבה 1:** החלטה אחת בלבד, **בחירת מטריקה** (U1). זו החלטת תכנון, לא תגלית.
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:45 | K14 | **המסלול שנצפה** | ‏1,749 מצבים, ‏t = 0..1748, מ־2011-03-05 עד 2026-11-07 | M0.1 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:46 | K15 | **אין חזרות** | כל 1,749 הכתובות שונות. גם כל 1,749 הצירופים שונים, גם בלי Abc | סעיף 15, ‏R1 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:47 | K16 | **הזמן בין רשומות** | לא קבוע. מספר הימים בין רשומות עוקבות, וכמה פעמים כל מרווח הופיע: {2: 346, 3: 737, 4: 594, 5: 64, 7: 2, 9: 1, 11: 1, 21: 1, 33: 1, 39: 1} | R7 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:48 | K17 | **הטבלה f** | ‏1,748 מעברים מהצורה "מצב ← המצב הבא". אין לה ערך עבור המצב האחרון | סעיף 21.3 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:49 | K18 | **תוצאה על מחזורים** | **אם** המצב הוא z **וגם** הכלל קבוע, אז המסלול ייכנס בסוף למחזור, ואורך המעבר והמחזור יחד הוא לפחות 1,749 | משפט על מערכות סופיות |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:50 | K19 | **מה נשלל** | נשללו רק בקידוד z, ובמשפחות האלה: רקורסיה אפינית מסדר 1 ו־2 (מודולו \|D\|, מודולו כל גורם, על השלמים, ומעל GF(2)); הזזות וסיבובים; LFSR לכל ביט; יחסים לינאריים בשלשות; דקדוק סימבולי בעומק 3 על S, ‏G ו־Abc; כל 5,040 התמורות של S, כולל תמורה שתלויה ב־Abc | M2–M5 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:51 | K20 | **רכיבי האוטומט שזוהו** | רק אלפבית הפלט (Γ = D) ורצף הפלט | — |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:57 | K21 | **דחיסה** | אף דחסן כללי לא ירד מתחת ל־24 ביט לרשומה. **הסתייגות:** זה רף שגוי. הרף הנכון הוא `n·log2|D| ≈ 41,899` ביט | M1, ‏R2 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:58 | K22 | **סיבוכיות לינארית** | בכל אחד מ־24 הביטים, ‏L בין 436 ל־440. זה הערך הטיפוסי לכל הרצפים באורך הזה (437.22). **הסתייגות:** תלוי בקידוד z | R4 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:59 | K23 | **מבחני תלות מול ערבוב** | **לא בוצעו** | — |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:67 | U1 | איזו מטריקה, או אילו מטריקות, מגדירות "קרוב" במרחב | 1 (החלטה) | — |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:68 | U2 | **האם סדר הזמן נושא מידע בכלל?** כלומר, האם הרשומה הנוכחית מספרת משהו על הרשומה הבאה, מעבר למה שקורה כשמערבבים את הסדר | 3 | U1 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:69 | U3 | **איפה המידע:** באיזה רכיב, ובאיזה כיוון. ארבעה כיוונים: x→x, ‏Abc→Abc, ‏x→Abc, ‏Abc→x | 3 | U2 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:70 | U4 | האם x ו־Abc משתנים יחד או בנפרד. נגזר מ־U3 | 2 | U3 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:71 | U5 | **אורך הזיכרון:** כמה רשומות אחורה משפיעות | 3→2 | U2 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:72 | U6 | **האם הזמן משפיע:** תאריך, מרווח, יום בשבוע. כלומר, האם יש "קלט" Σ | 3→2 | U2 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:73 | U7 | **יציבות:** האם אותו קשר מתקיים לאורך כל S11, או שיש בתוכו שינויי משטר | 3 | U2 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:74 | U8 | האם המעברים שומרים על הסדר בסריג. אם כן, f היא אנדומורפיזם | 3→2 | U1 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:75 | U9 | **המצב Q:** מה בדיוק קובע את הצעד הבא. מסקנה של U3 עד U7 | 2 | U3, U5, U6, U7 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:76 | U10 | האם יש רכיב נסתר, כלומר מצב שלא נצפה | 2 | U9 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:77 | U11 | **כלל המעבר f או δ:** נוסחה קומפקטית על המצב Q | 2 | U9 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:78 | U12 | כמה שגיאות רישום יש בנתונים, וכמה נסבול | 3 | — |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:79 | U13 | המבנה המחזורי: מתי המסלול נכנס למחזור ובאיזה אורך | 2 | U11 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:80 | U14 | **הצירוף הבא:** הערך של f במצב האחרון | 2 | U11 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:82 **השאלה "האם המערכת דטרמיניסטית"** אינה פריט נפרד ברשימה. היא שקולה לשאלה: האם U11 נפתרת עם תיאור קצר בהרבה מ־41,899 ביט.
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:92 | D0.1 | בחירה של 2–3 מטריקות: מספר איברים משותפים בין צירופים; ‏L1 על S; מרחק בסריג `d(x,y) = r(x) + r(y) − 2·r(x∧y)` | U1 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:93 | D0.2 | מודל ההשוואה: ערבוב סדר הרשומות, ‏10,000 ערבובים לכל מבחן. בנוסף, ערבוב בתוך בלוקים, כדי לשמר שינויים איטיים | — |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:94 | D0.3 | רשימה סגורה של המבחנים בשלב 1, ותיקון לריבוי מבחנים (Holm) | — |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:95 | D0.4 | מדיניות שגיאות רישום: כמה חריגות מותרות לנוסחה | U12 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:96 | D0.5 | שיטת הבדיקה: בדיקה מתגלגלת. החלוקה נקבעת מראש | — |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:104 | T1.1 | תלות x_t → x_(t+1): חפיפה בין רשומות עוקבות, ותלות בין רכיבי S | U2, U3 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:105 | T1.2 | תלות Abc_t → Abc_(t+1) | U2, U3 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:106 | T1.3 | תלות x_t → Abc_(t+1), ו־Abc_t → x_(t+1) | U3, U4 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:107 | T1.4 | "קרוב מוביל לקרוב", בכל מטריקה מ־D0.1 | U2 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:108 | T1.5 | שימור סדר: עבור `x_s ≤ x_t`, באיזה שיעור מתקיים `x_(s+1) ≤ x_(t+1)` | U8 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:111 - **אם אף מבחן לא שונה מהערבוב:** אין עדות לכך שהרשומה הנוכחית קובעת את הבאה באף ייצוג שנבדק. המסקנה המוצדקת היא שהמצב, אם יש כזה, אינו בתוך המאפיינים הנצפים עם זיכרון של צעד אחד. עוברים לבדוק זיכרון ארוך יותר והשפעת הזמן (שלב 2), ואם גם שם אין דבר, להשערת רכיב נסתר (U10).
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:112 - **אם יש מבחנים שונים מהערבוב:** הם מצביעים על הרכיבים והמטריקה שבהם צריך לחפש.
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:118 | T2.1 | זיכרון: מבחני שלב 1 עם פיגור של 2 עד 10 רשומות | U5 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:119 | T2.2 | זמן: האם מספר הימים מהרשומה הקודמת, או יום בשבוע, משנים את התלות | U6 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:120 | T2.3 | יציבות: מבחני שלב 1 על חלונות זמן נפרדים, וזיהוי נקודות שינוי בתוך S11 | U7 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:121 | T2.4 | הכרעה: האם לחקור את x ואת Abc יחד או בנפרד | U4 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:122 | T2.5 | **הגדרת המצב Q:** אילו רכיבים, כמה זיכרון, והאם הזמן נכלל | U9 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:128 | T3.1 | משפחות שמוגדרות על האובייקט עצמו ולא על z, ונגזרות משלב 2: תמורות של 1..37; העתקות `a·x + b mod 37` על האיברים; אנדומורפיזמים של הסריג (אם T1.5 חיובי); כללים על S; כללים ל־Abc | U11 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:129 | T3.2 | קריטריון אורך תיאור: נוסחה ועוד רשימת החריגים שלה, קצרות יותר מ־41,899 ביט | U11 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:130 | T3.3 | ספירת מועמדים: כמה מועמדים במשפחה היו מגיעים לאותה התאמה רק במקרה | U11 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:131 | T3.4 | בדיקה מתגלגלת על נתונים שלא שימשו לבנייה | U11 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:132 | T3.5 | אם אף משפחה לא עוברת: לבחון מודל עם מצב נסתר | U10 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:138 | T4.1 | **הצירוף הבא:** הערך של f במצב האחרון. אם f מדויקת, ערך אחד. אם f חלקית, דירוג של מועמדים לפי אורך התיאור | U14 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:139 | T4.2 | המבנה המחזורי של f | U13 |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:147 | **1. המרחב** | הכול: הגודל, הייצוגים, המספור, הסדר, הדרגה, הסימטריה | רק בחירת המטריקה |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:148 | **2. הדינמיקה** | המסלול שנצפה, הטבלה, מה נשלל בקידוד z | המצב, הזיכרון, השפעת הזמן, הכלל, הצירוף הבא |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:149 | **3. ההסקה** | שתי תוצאות חלקיות ותלויות קידוד: דחיסה, ו־BM | כל מבחני התלות. הם המפתח לכל השאר |
+  - [x] (טענה) examiner_review/KNOWLEDGE_MAP.md:151 **הסדר המחייב:** ‏שלב 0, ואז שלב 1, ‏2, ‏3 ו־4. אי אפשר לדלג. שלב 1 הוא הראשון שבו מחשבים משהו, והוא עונה על השאלה אם יש בכלל מה למצוא.
+- [x] #340 `examiner_review/PROTOCOL_CHECKLIST.md`
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:15 | המרה למספר יום והחזרה לתאריך | ✅ | ✅ | 0 שגיאות |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:16 | בניית חמשת השעונים | ✅ | ✅ | |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:17 | ימים כפולים | ✅ | ✅ | אין |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:18 | היטלי הרשומה | ⚠️ | ⚠️ | חסרים "המצב המלא" ו־z כהיטלים בשלב 2. בחקירה 4 הם נכללו. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:23 | `1.1` מילת הפערים וסיבוכיות תת־מילים | ✅ | ✅ | |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:24 | `1.2` מחזורים ו־Fine–Wilf | ⚠️ | ⚠️ | המחזור של המילה כולה חושב. מחזורים של מקטעים חושבו רק עד p=14, ולא לכל p. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:25 | `1.3` איזון | ✅ | ✅ | המילה לא מאוזנת. זה הוכח כבר באורכים עד חמישים, ולכן התשובה סופית. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:26 | `1.4` T mod m לכל m עד חצי הטווח | ✅ | ✅ | |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:27 | `1.5` קבוצת ההפרשים T−T | ✅ | ✅ | |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:28 | `1.6` משטרים | ✅ | ✅ | הערה: מודל החלוקה שונה פעמיים לפני הגרסה הסופית, אחרי שראיתי תוצאות. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:29 | `1.7` חריגות | ✅ | ✅ | |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:34 | `2.1` קבועה (נקודת הייחוס) | ✅ | ❌ | כל שלב 2 על כל הקובץ לא הושלם. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:35 | `2.2` מחזורית, ש1, ש2, ש3, כל p | ✅ | ❌ | |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:36 | `2.3` פולינום ממעלה נמוכה | ✅ | ❌ | כל הפולינומים עד מעלה שתיים נבדקו במלואם. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:37 | `2.4` CRT | ✅ | ❌ | |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:38 | `2.5` Toeplitz מדורג | ⚠️ | ❌ | רמה אחת בלבד. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:39 | `2.6` סיבוב, α עם מכנה עד גבול | ⚠️ | ❌ | נבדק מכנה קבוע אחד (5003), לא כל המכנים עד גבול. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:40 | `2.7` אוטומטית ו־Zeckendorf | ⚠️ | ❌ | רק חסם. בשעון הימים החסם לא מכריע. זו מגבלה חישובית (NP). |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:41 | `2.8` Mealy | ⚠️ | ❌ | עד שלושה מצבים בלבד. זו מגבלה חישובית. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:42 | `2.9` לוח שנה | ⚠️ | ❌ | נוספו שאריות של התאריך מודולו p, וגם סכום ספרות. שתיהן לא בפרוטוקול. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:43 | `2.10` משטרים עם מחלקה אחרת בכל מקטע | ⚠️ | ❌ | בכל מקטע נבדק רק קוד בלי זמן, בלי מחלקה. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:48 | `3.1` התאמה לכל h | ❌ | ❌ | נקודת הייחוס הייתה כל זוגות הנתונים, ולא ספירת המרחב. המדדים "מרחק בסריג" ו־"meet ו־join" חסרים. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:49 | `3.2` עקביות לפי h | ⚠️ | ❌ | החישוב שלם, אבל פלט המכונה (קובץ הטקסט) נמחק כשעצרתי את הריצה החוזרת. כל הקובץ רץ עם שינוי 2, שלא אושר. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:50 | `3.3` חוקים אפיניים מעל GF(p) לכל h | ⚠️ | — | החישוב שלם. פלט המכונה נמחק. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:51 | `3.3` פעולת חבורה לכל h | ⚠️ | — | נבדקו רק 82 הפרשים. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:52 | `3.3` פעולת סריג | ❌ | — | לא בוצעה. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:53 | `3.4` הרכבה | ⚠️ | — | החישוב שלם: המקרה ריק, כי לא נמצא חוק. פלט המכונה נמחק. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:54 | `3.5` מכפלה מעוותת | ⚠️ | ❌ | החישוב שלם. פלט המכונה נמחק. כל הקובץ רץ עם שינוי 2. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:55 | `3.6` מצב נסתר, זיכרון k בכל שעון | ⚠️ | ❌ | נבדק בשעון האירועים ובשעון לוח הזמנים. בשעון הימים נבדק רק צעד יחיד (דרך `3.2`). |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:56 | `3.7` מפת חזרות | ✅ | — | |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:61 | `4.1` דפוסים אורדינליים, ש1 ו־ש2 | ⚠️ | ⚠️ | הבדיקה שבפרוטוקול בוצעה. נוספו סדרות שבועיות (ש3), שלא בפרוטוקול. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:62 | `4.2` מילים אסורות וגרפי Rauzy | ❌ | ❌ | נקודת הייחוס שונתה מ־\|A\|^k (שינוי 3, לא אושר). |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:67 | `5.1` פעולת חבורה `AGL(1,37)`, μ, תלות במשבצת | ✅ | — | מוגדר רק על מרחב של `37` מספרים. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:68 | `5.2` אוטומט תאי, שכנות v±1, r=1..3 | ⚠️ | — | הבדיקה שבפרוטוקול בוצעה. נוספו שכנות מעגלית, קלט משבצת וכלל לפי תא, ואף אחד מהם לא בפרוטוקול. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:73 | `6.1` FCA: בסיס ההשלכות, תכונות מכל השעונים | ⚠️ | ❌ | רק הנחות של תכונה אחת או שתיים, ולא כל השעונים. כל הקובץ רץ עם שינוי 2. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:74 | `6.2` Dilworth ו־Mirsky, ומספר הרחבות ליניאריות | ❌ | ❌ | חושבו דברים אחרים: שרשראות על סדרות שבועיות, וחלק הסדרים לפי היפוכים. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:79 | `7.1` בתוך שבוע ובין שבועות | ❌ | ❌ | נקודת הייחוס הייתה כל זוגות הנתונים, ולא ספירת המרחב. שבועות סמוכים לא נבדקו בנפרד. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:80 | `7.2` תכנון פתיר ואריזה | ⚠️ | ⚠️ | הבדיקה שבפרוטוקול בוצעה. נוספה אריזה חמדנית. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:81 | `7.3` כיסוי וצל Kruskal–Katona | ✅ | ✅ | |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:86 | מחזורי ש1, מחזורי ש2, מחזורי ש3 | ✅ כל חמשת האחוזים |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:87 | פולינום | ❌ רק 100%. שאר האחוזים נכשלו בגלל באג. |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:88 | Toeplitz, סיבוב, אוטומטי, Mealy, לוח שנה, משטרים | ❌ נכשלו בגלל באג |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:89 | הפרש שבעה ימים, Abc לפי הפרש שלושה ימים | ✅ |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:90 | פעולת חבורה לפי h, מכפלה מעוותת, זיכרון שני צעדים | ❌ לא הושלמו (נעצרו) |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:91 | דפוסים אורדינליים, מילה אסורה, פעולת חבורה לפי סוג צעד, אוטומט תאי, FCA, חלונות סריג, בתוך שבוע | ✅ (אבל חלק מהבדיקות עצמן ישתנו, ולכן גם האימות שלהן) |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:92 | CRT, `3.1` מלבד Johnson, פעולת סריג, `7.2`, `7.3`, Rauzy | ❌ אין אימות בכלל |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:93 | אימות על כל הקובץ | ❌ לא בוצע |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:106 | ✅ הושלם סופית ותקין | שלב 0 ברובו, שלב 1 ברובו, `2.1`–`2.4` ב־S11, `3.7`, `5.1`, `7.3`, וחלק מהאימות |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:107 | ⚠️ בוצע עם סטייה, חלקי, או בלי פלט מכונה | רוב שלבים 2–6 ב־S11 |
+  - [x] (בדיקה) examiner_review/PROTOCOL_CHECKLIST.md:108 | ❌ לא בוצע או לא תקף | כל שלבים 2–3 על כל הקובץ, `3.1`, `3.3` פעולת סריג, `4.2`, `6.2`, `7.1`, רוב האימות, שלבים 9–10 |
+  - [x] (טענה) examiner_review/PROTOCOL_CHECKLIST.md:9 
+  - [x] (טענה) examiner_review/PROTOCOL_CHECKLIST.md:84 | כלל שנשתל | מצב |
+  - [x] (טענה) examiner_review/PROTOCOL_CHECKLIST.md:87 | פולינום | ❌ רק 100%. שאר האחוזים נכשלו בגלל באג. |
+- [x] #341 `examiner_review/TIME_IN_DISCRETE_SYSTEMS.md`
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:3 המסמך הזה מגדיר מושגים בלבד, ולא מדווח על תוצאות. אין בו מודל הסתברותי. המושגים לקוחים מקומבינטוריקה של מילים, מדינמיקה סימבולית, מקומבינטוריקה אדיטיבית, מאלגברה מעל שדות סופיים ומתורת הסריגים.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:11 | הזמן הוגדר כמספר הרשומה (1, 2, 3, ...) | מספר הרשומה הוא לא זמן אלא סדר בלבד. הוא מוחק את המרחקים האמיתיים בין הימים. |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:12 | "פער" נמדד ברשומות | פער של רשומה אחת הוא לפעמים 2 ימים, לפעמים 3, 4 או 5 ימים, ולפעמים יותר. |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:13 | התאריך שימש כתווית: יום בשבוע, חודש, שנה | התאריך הוא מספר שלם על ציר הימים. יום בשבוע הוא רק שארית אחת שלו, מודולו 7. |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:14 | נבדקו פערים של שבוע או של חודש אחורה | לא נבדק כל ציר הימים, כלומר כל הפרש ימים אפשרי בין כל שתי רשומות. |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:15 | נבדק רק אם הערך הוא פונקציה של תכונת תאריך אחת | לא נבדק אם הערך הוא פונקציה של **מספר היום עצמו** דרך האריתמטיקה של המספרים השלמים. |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:22 - **ההמרה.** כל תאריך הופך למספר שלם d: מספר הימים מנקודת התחלה קבועה. התקנים המקובלים הם Rata Die ו־Julian Day Number (Dershowitz ו־Reingold, *Calendrical Calculations*).
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:23 - **למה זה המייצג הנכון.** זה המייצג המדויק היחיד של הזמן שאינו תלוי בלוח השנה. כל השאר נגזר ממנו.
+  - [x] (הגדרה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:26 - **ההגדרה.** T = {d_1 < d_2 < … < d_n} ⊂ ℤ: קבוצת הימים שבהם יש רשומה.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:27 - **T עצמה היא נתון.** היא תת־קבוצה של המספרים השלמים, ויש לה מבנה משלה.
+  - [x] (הגדרה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:30 - **ההגדרה.** הנתונים הם פונקציה φ : T → D, כאשר d ↦ (x, Abc). כלומר, הנתונים הם **הגרף** של φ בתוך ℤ × D.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:31 - **מה זה אומר על הזמן.** הזמן לא מסודר בשורה 1..n. הוא קואורדינטה, כמו כל קואורדינטה אחרת.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:34 כולן פונקציות של d.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:38 | שארית מודולו m | d mod m, לכל m | חבורה ציקלית ℤ/mℤ |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:39 | יום בשבוע | d mod 7 | מקרה פרטי |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:40 | שבוע ומשבצת | (⌊d/7⌋, d mod 7) | בסיס מעורב (mixed radix) |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:41 | ספרות של d בבסיס k | d בכתיב בבסיס k | נדרש לבדיקת סדרות אוטומטיות |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:42 | לוח השנה: שנה, חודש, יום | לא אריתמטי ב־d, כי החודשים באורך משתנה | הלוח הגרגוריאני מחזורי במחזור של 146,097 ימים |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:44 **כלל:** תמיד מתחילים מ־d. אסור להחליף את d במספר הרשומה.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:52 | **א. מידע בתוך עמודת הזמן עצמה** | האם קבוצת הימים T מובנית? מחזורית? מתי היא משנה צורה? | על T בלבד, בלי הערכים |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:53 | **ב. מידע של הזמן על הערכים** | האם φ(d) תלויה ב־d, ואם כן, באיזה אופן? | על הגרף של φ |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:55 שני הסוגים נפרדים. ייתכן ש־T מובנית מאוד, למשל שלישי ושבת, ובכל זאת הערכים לא תלויים בה. וייתכן גם ההפך.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:63 | **מילת הפערים** (gap word): g_i = d_{i+1} − d_i | הזמן כמילה סופית מעל אלפבית של פערים | — |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:64 | **סיבוכיות תת־מילים** (factor complexity) p(k) | כמה תת־מילים שונות באורך k יש במילת הפערים | **Morse–Hedlund:** אם p(k) ≤ k עבור k כלשהו, המילה (האינסופית) מחזורית בסופו של דבר. **Sturmian:** p(k) = k+1, הסיבוכיות המינימלית בלי מחזוריות. **מקסימום:** min(|A|^k, n−k+1). |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:65 | **מחזוריות ו־Fine–Wilf** | האם למילה יש מחזור p | **Fine–Wilf (1965):** מילה עם מחזורים p ו־q שאורכה לפחות p+q−gcd(p,q) היא בעלת מחזור gcd(p,q) |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:66 | **מילים מאוזנות ו־Christoffel** | האם 3 ו־4 משתלבים "באופן שווה", כמו בסדרת Beatty | מילה מאוזנת אם ורק אם היא Sturmian או מחזורית מאוזנת |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:67 | **התפלגות השאריות** של T מודולו m | באילו מחלקות שארית T יושבת | מספר הימים בכל מחלקה בטווח: ספירה מדויקת |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:68 | **קבוצת ההפרשים** T − T | אילו הפרשי ימים h בכלל ניתנים לצפייה | לכל h: מספר הזוגות במרחק h, ספירה מדויקת |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:69 | **נקודות שינוי צורה** | איפה מילת הפערים משנה את המבנה שלה | אורך תיאור (MDL) של חלוקה למקטעים |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:76 כל שורה היא "סוג מידע" אחר שהזמן יכול לשאת.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:80 | **אין** | φ שרירותית | — | \|D\|^n פונקציות |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:81 | **מחזורי** | φ(d) תלויה רק ב־d mod p | פונקציה מחזורית על ℤ | \|D\|^p פונקציות. בודקים במדויק שאין סתירות: φ(d) = φ(d′) לכל d ≡ d′ (mod p) |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:82 | **מחזורי מדורג** | מחזורי בתוך מחלקות שארית, ברמות | סדרות Toeplitz | ספירה לפי מבנה הרמות |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:83 | **מעין־מחזורי** | φ(d) תלויה ב־{αd} (החלק השברי) | סדרות Sturmian ו־Beatty, סיבובים | p(k) = k+1 |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:84 | **אוטומטי** | φ(d) מחושבת על ידי אוטומט סופי שקורא את ספרות d בבסיס k | **סדרות k־אוטומטיות** (Allouche–Shallit, *Automatic Sequences*; משפט Cobham) | מבחן מדויק: ה־**k־kernel** סופי. ספירת אוטומטים לפי מספר המצבים |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:85 | **פולינומי או אלגברי** | φ(d) = P(d) מעל GF(q) | אינטרפולציית Lagrange, Reed–Solomon. **Berlekamp–Welch:** מוצא פולינום גם כשחלק מהנקודות שגויות | q^(k+1) פולינומים ממעלה k לכל היותר |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:86 | **רקורסיה בזמן** | φ(d+h) = F_h(φ(d)), כלומר מעבר שתלוי **בהפרש הימים** h | מערכת דינמית בזמן בדיד על ℤ. כשהמעבר היומי הוא F, מתקיים F_h = F^h | עקביות: לכל h, אם φ(d) = φ(d′) אז φ(d+h) = φ(d′+h) |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:87 | **ליניארי מעל שדה** | רקורסיה ליניארית ב־d, לא במספר הרשומה | Berlekamp–Massey על סדרה באינדקס של ימים (עם ימים חסרים) | מנייה של Rueppel ו־Niederreiter |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:88 | **סדר** | φ מונוטונית: זמן מוקדם יותר ← קטן יותר בסריג | Dilworth, Mirsky, מיפויים איזוטוניים | מספר המיפויים האיזוטוניים |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:89 | **משטרים** | φ שייכת למחלקה שונה בכל מקטע של T | חלוקה (segmentation), MDL | מחיר החלוקה בביטים |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:92 - **הקבוצה הנבדקת.** לכל הפרש ימים h ב־T − T, מ־1 ועד d_n − d_1, נבדקת קבוצת כל הזוגות (d, d+h) ששניהם ב־T.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:93 - **מה מחשבים על כל זוג.** את מבני המרחב: חיתוך (Johnson), מרחק בסריג, meet ו־join, μ.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:94 - **למה זה "כל עמודת הזמן".** זה כל ציר הימים, כל הפרש ימים אפשרי. במקורות זה נקרא **מבנה מאונדקס־הפרשים** (difference-indexed), או **פונקציית התאמה על קבוצת ההפרשים**.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:95 - **הייצוג החזותי.** בגרסה המלאה זו **מפת חזרות בקואורדינטות ימים** (recurrence plot indexed by day number; Marwan ואחרים, 2007). כל נקודה (d, d′) בה צבועה לפי המרחק בין φ(d) ל־φ(d′) במטריקה של המרחב.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:98 אותם משפטים מחקירה 5, אבל על d ולא על מספר הרשומה.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:102 | **van der Waerden ו־Szemerédi** | סדרות חשבוניות **של ימים** (d, d+h, d+2h, …) שבהן φ חד־צבעית או קבועה בהיטל |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:103 | **Erdős–Szekeres** | תת־סדרות מונוטוניות לפי d |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:104 | **Dilworth** | הסדר החלקי: d < d′ וגם φ(d) ≤ φ(d′) |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:105 | **כיסויים** | כיסוי לפי רישות של ימים |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:113 | **מנייה מדויקת של מחלקת פונקציות** | כמה פונקציות T → D יש במחלקה, לעומת \|D\|^n | אם מחלקה קטנה מכילה את φ, זה מידע. אורך התיאור הוא log2 של גודל המחלקה. |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:114 | **אורך תיאור (MDL, Kolmogorov)** | האם φ ניתנת לתיאור קצר יותר מהטבלה שלה, n · log2\|D\| | מחשבים את מחיר הכלל ועוד את החריגות, כולל המחיר של בחירת הכלל |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:115 | **משפטי קיצון** | Morse–Hedlund, Fine–Wilf, van der Waerden, Erdős–Szekeres, Dilworth, Schönheim | מה **כל** רצף באורך הזה חייב להכיל. מבנה מעבר לזה הוא מידע. |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:116 | **אינווריאנטים** | מה נשמר לאורך d | עובדה אלגברית: דרגה, גרעין |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:117 | **נורמת השארית** | כמה מהנורמה חוק מסביר, לעומת ספירת הממדים | עובדה גאומטרית: הטלה על תת־מרחב |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:118 | **מקדם מולטינומי** | מספר הסידורים של הערכים | ייחוס לשאלה "האם **הסדר** מוסיף על התוכן" בלבד |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:119 | **עקביות דטרמיניסטית** | φ(d) = φ(d′) ⇒ φ(d+h) = φ(d′+h) | הגדרת מערכת דטרמיניסטית. נבדקת רק במקומות שבהם יש חזרה |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:125 1. **הכנת הזמן:** המרת התאריכים למספר יום d (Rata Die). מכאן ואילך d הוא הזמן.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:126 2. **עמודת הזמן לבד (סוג א):** מילת הפערים, סיבוכיות תת־מילים, Fine–Wilf, מילים מאוזנות, שאריות, T − T ונקודות שינוי צורה.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:127 3. **הזמן מול הערכים (סוג ב), לפי מחלקות:**
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:128 - מחזורי, לכל p עד אורך הטווח;
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:129 - Toeplitz;
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:130 - Sturmian;
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:131 - k־אוטומטי, דרך ה־k־kernel;
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:132 - פולינומי מעל GF(q), דרך Berlekamp–Welch;
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:133 - רקורסיה F_h לפי הפרש ימים;
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:134 - סדר;
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:135 - משטרים.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:136 4. **כל ציר הימים:** פונקציות התאמה ומפת חזרות לכל h ב־T − T.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:137 5. **בכל שלב:** נקודת הייחוס היא מנייה מדויקת או משפט קיצון, ומחיר הבחירה בין הכללים נכלל בחישוב.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:138 6. **אימות:** בונים פונקציות ידועות מכל מחלקה על אותה T בדיוק, ובודקים שהשיטה מוצאת את המחלקה ואת הפונקציה.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:145 - **אין רשימה שלמה של בדיקות.** על פי Kolmogorov ו־Chaitin, אין אלגוריתם שמכריע אם לרצף סופי ארוך יש תיאור קצר.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:146 - **המשמעות.** את הטענה "הזמן לא נושא מידע" אי אפשר להוכיח באופן מוחלט. אפשר להוכיח רק "הזמן לא נושא מידע ביחס למחלקות שנבדקו".
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:147 - **המסקנה המעשית.** לכן חשוב לבחור את המחלקות לפי מבנה המערכת, ולומר במפורש מה לא נבדק.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:153 | **קומבינטוריקה של מילים** | סיבוכיות אבלית, מילות חזרה (Durand), פונקציית חזרה, מילים מורפיות או סובסטיטוטיביות (נקודת שבת של מורפיזם), חזרות וחזקות, אקספוננט קריטי, פירוק Lyndon, סיבוכיות Lempel–Ziv | מחלקות דטרמיניסטיות של רצפים שאינן מחזוריות |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:154 | **דינמיקה סימבולית** | תת־הזזות מסוג סופי (SFT), הזזות סופיות (sofic), גרפי Rauzy ו־de Bruijn, אנטרופיה טופולוגית של השפה | אילו "מילים אסורות" יש. מערכת דטרמיניסטית מייצרת שפה מוגבלת. |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:155 | **אוטומטים תאיים** | זיהוי כלל מקומי: b_{t+1}(v) כפונקציה של b_t(v−r..v+r) | וקטור השייכות ב־{0,1}^37 הוא קונפיגורציה, והזמן מפעיל עליו כלל |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:156 | **דפוסים אורדינליים** | דפוסים אסורים (Bandt–Pompe, Amigó) | **מערכות דטרמיניסטיות משאירות דפוסי סדר אסורים.** נקודת הייחוס היא k! דפוסים, ספירה מדויקת |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:157 | **גרפי נראות** | גרף נראות טבעי ואופקי (Lacasa) | הופך סדרה לגרף. ותכונות הגרף מדויקות. |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:158 | **רגיסטרים ואלגברה** | רגיסטר הזזה לא ליניארי (NLFSR), סיבוכיות מסדר מקסימלי (Jansen), סיבוכיות 2־אדית (FCSR, Klapper–Goresky), רקורסיות מעל חוגים ℤ/mℤ (Reeds–Sloane), בסיסי Gröbner לחוקים פולינומיים בכמה משתנים | חוקים לא ליניאריים ו"מעל חוגים", לא רק מעל שדות |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:159 | **פעולות חבורה** | האם x_{t+1} = g·x_t עבור g מחבורה קטנה (הזזות, AGL(1,37), תת־חבורות של S_37), מבנה מסלולים, Burnside ו־Pólya לספירה | המעבר כפעולה של סימטריה |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:160 | **תורת המספרים של d** | משפט השאריות הסיני, סדר כפלי, שאריות ריבועיות, ייצוגי Ostrowski ו־Zeckendorf (סדרות Fibonacci־אוטומטיות), אי־התאמה (discrepancy) של T מודולו m, התמרת פורייה המדויקת על ℤ/mℤ, Walsh–Hadamard | הזמן כמספר, עם כל המבנה האריתמטי שלו |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:161 | **סדרים חלקיים** | ממד סדר, **מספר ההרחבות הליניאריות** של הסדר "זמן וסריג" (כמה סדרי זמן מתיישבים איתו), פונקציית Möbius, ניתוח מושגים פורמלי (FCA: סריג מושגים, בסיס ההשלכות Duquenne–Guigues, עם הזמן כתכונה) | שיטות "סריג" ישירות לשאלה אילו תכונות של זמן גוררות אילו תכונות של רשומה |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:162 | **משפחות קבוצות** | Kruskal–Katona (צל מינימלי), Sperner ו־LYM, Erdős–Ko–Rado, Sauer–Shelah ו־VC, Hall | נקודות ייחוס מדויקות לרישות של רשומות לאורך הזמן |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:163 | **תורת התכנונים** | t־designs, אריזות, תכנונים פתירים (Kirkman), מספרי חיתוך של בלוקים | האם הזמן מתנהג כלוח זמנים מתוכנן: מחלקות פתירות, סבבים |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:164 | **רמזי מורחב** | Hales–Jewett, Szemerédi, Schur, Rado, מספרי Ramsey לצביעת זוגות זמנים לפי היחס ביניהם, Erdős–Rado הקנוני | מבנים שחייבים להופיע, ובדיקה אם יש יותר מהם |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:165 | **גרף המעברים** | הגרף על המרחב: מאיזה מצב לאיזה מצב, דרגות, רכיבים, מחזורים | הדינמיקה עצמה כאובייקט קומבינטורי |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:166 | **סיבוכיות דחיסה** | הדקדוק הקטן ביותר (grammar-based), עומק לוגי (Bennett) | מימושים מעשיים של אורך תיאור |
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:169 1. **מספר היום d ועמודת הזמן T.** חלקים 1–3.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:170 2. **מחלקות פונקציות של d.** חלק 4, ובנוסף תורת המספרים של d.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:171 3. **דפוסים אורדינליים אסורים ומילים אסורות.** אלה סימני ההיכר הקלאסיים של דטרמיניזם.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:172 4. **פעולות חבורה ואוטומטים תאיים על וקטור השייכות.**
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:173 5. **ניתוח מושגים פורמלי, ומספר ההרחבות הליניאריות.** שיטות הסריג הישירות.
+  - [x] (טענה) examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:174 6. **Kruskal–Katona ותכנונים פתירים.** ייחוס מדויק להתנהגות הרשומות לאורך הזמן.
+- [x] #342 `examiner_review/WORK_PROTOCOL_TIME.md`
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:3 הגרסה הזאת מחליפה את גרסה 1. היא כוללת שני דברים חדשים:
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:4 - **חמישה שעונים כהשערות מתחרות.** מספר היום הוא הבסיס, אבל לא בהכרח השעון של המערכת.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:5 - **ביקורת מול הספרות** (חלק ב): אילו בדיקות נחוצות חסרו, ואילו בדיקות שהוצעו אינן נחוצות.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:7 הפרוטוקול נכתב **לפני** הרצת הבדיקות. כל שינוי במהלך העבודה יירשם בסוף, עם הסיבה.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:15 1. **הבסיס הוא מספר היום d (Rata Die).** זו התאמה חד־חד־ערכית שלא מאבדת אף פרט מהתאריך, וכל ייצוג זמן אחר מחושב ממנה.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:16 2. **השעון של המערכת לא ידוע מראש.** חמישה שעונים נבדקים כהשערות מתחרות (טבלה א.1). כל מחלקת כללים רצה על כל שעון שהיא מוגדרת עליו.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:17 3. **עמודת הזמן כולה נבדקת:** כל הימים וכל הפרשי הימים האפשריים.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:18 4. **יום בלי רשומה הוא לא נתון חסר.** זה יום שבו לא היה אירוע. לא משלימים ערכים לימים כאלה.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:19 5. **נקודות הייחוס הן רק ארבע:** מנייה מדויקת, משפט קיצון, עובדה אלגברית, ואורך תיאור (MDL) עם מחיר בחירה. אין הסתברות, אין ערבוב ואין דגימה.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:20 6. **מחלקות הכללים קבועות מראש.** מחיר הבחירה הוא log2 של מספר הצירופים (מחלקה × פרמטר × שעון × היטל) שנוסו. הוא נכלל בכל הכרעה.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:21 7. **אי־תלות בבחירות שרירותיות:**
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:22 - **ראשית הזמן.** כל מחלקה על d סגורה להזזה d ↦ d + c.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:23 - **הקידוד.** כל כלל מנוסח במונחי מבנה המרחב: קבוצה, סריג, μ. אם כלל תלוי בקידוד, זה נאמר במפורש.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:24 8. **אימות לכל בדיקה.** על אותה קבוצת ימים T בדיוק בונים פונקציה ידועה מכל מחלקה, ובודקים שהשיטה מוצאת את **המחלקה, את הפרמטרים ואת השעון**.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:25 9. **אישוש של כלל שנמצא.** כלל שמתאר את הנתונים בקיצור נבדק גם על מקטע זמן שלא שימש למציאתו. כך מבחינים בין חוק לבין טבלה.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:26 10. **כל מספר בדוח מגיע מקובץ JSON שהקוד הפיק.** בודק אוטומטי מוודא שאין מספר בלי מקור. הפלטים לא נערכים.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:27 11. **המסקנה מנוסחת רק ביחס למחלקות ולשעונים שנבדקו.** כל דוח כולל סעיף "לא נבדק". לפי Kolmogorov ו־Chaitin, אין רשימה שלמה של בדיקות.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:28 12. **שני מערכי נתונים:**
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:29 - S11: 1,749 רשומות.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:30 - כל הקובץ: 4,558 רשומות.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:32 כל אחד נבדק בנפרד. בכל הקובץ גם השינוי במרחב (ערכי Abc מעל שבע לפני S11) הוא אירוע זמן שנבדק.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:38 | **ש1. ימים** | ℤ: סדר וחיבור | הכול | כלום |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:39 | **ש2. אירועים** | מספר הרשומה: סדר בלבד | הסדר | את משכי הזמן |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:40 | **ש3. לוח זמנים** | (שבוע, משבצת) | את המבנה השבועי | הזזות ביום בודד |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:41 | **ש4. מעגלי** | ℤ/mℤ, וגם d ↦ αd מודולו אחד | מחזוריות | את הסדר הארוך |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:42 | **ש5. לוח שנה** | בסיס מעורב לא סדיר (שנה, חודש, יום), והתאריך כמחרוזת ספרות | את מה שלוח השנה רואה | את האריתמטיקה של ℤ |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:44 **ההשוואה בין ש1 לש2** עונה על שאלה בפני עצמה: האם משך הזמן נושא מידע, או רק הסדר.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:51 | המרה ל־d ובדיקה הפוכה, d חזרה לתאריך | שגיאה אפס |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:52 | בניית חמשת השעונים לכל רשומה | כל שעון מחושב מ־d בלבד |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:53 | ימים כפולים (שתי רשומות באותו יום) | נספרים ומדווחים |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:54 | היטלי הרשומה: x_k, S_k, Abc, הדרגה, ביטי שייכות, z, המצב המלא | אותם היטלים כמו בחקירות 4 ו־5 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:59 | 1.1 מילת הפערים, וסיבוכיות תת־מילים p(k) | Morse–Hedlund. מילת Sturmian: k+1. המקסימום: min(\|A\|^k, n−k+1) |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:60 | 1.2 מחזורים של מילת הפערים | Fine–Wilf |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:61 | 1.3 איזון (Sturmian או Christoffel) | הגדרה מדויקת |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:62 | 1.4 T mod m לכל m עד חצי הטווח | ספירת הימים בכל מחלקה |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:63 | 1.5 קבוצת ההפרשים T − T: מספר הזוגות לכל h | מנייה מדויקת |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:64 | 1.6 משטרים: חלוקת T למקטעים עם מבנה שבועי אחר | אורך תיאור עם חלוקה, מול בלי חלוקה |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:65 | 1.7 חריגות: משבצות שזזו ופערים חריגים | רשימה מלאה |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:67 **מסקנה מותרת:** תיאור מדויק של השעון. לא נאמר דבר על הערכים.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:71 המחלקות מסודרות מהפשוטה למורכבת. ההכרעה על סוג המידע היא לפי המחלקה הפשוטה ביותר שמקצרת את התיאור.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:75 | 2.1 קבועה בהיטל (אין מידע בזמן) | — | ספירה | \|A\| |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:76 | 2.2 מחזורית: תלויה ב־t mod p | ש1, ש2, ש3 | ספירת סתירות במחלקות שארית, לכל p עד חצי הטווח | \|A\|^p |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:77 | 2.3 תת־מחלקות קצרות של המחזורית: אפינית או פולינום ממעלה נמוכה מעל GF(q) | ש1, ש2 | Berlekamp–Welch, וספירת התאמות לכל (a, b) | q^(k+1) |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:78 | 2.4 צירוף מחזורים (CRT) | ש1, ש2 | ספירת סתירות | \|A\|^(pq) |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:79 | 2.5 Toeplitz (מחזורי מדורג) | ש1, ש2 | בנייה מדורגת | לפי מבנה הרמות |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:80 | 2.6 סיבוב (Sturmian): תלויה ב־{αt} בקטעים | ש4 | α עם מכנה עד גבול שנקבע מראש | מספר החלוקות |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:81 | 2.7 k־אוטומטית, ו־Zeckendorf | ש1, ש2 | k־kernel | מספר האוטומטים לפי מספר המצבים |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:82 | 2.8 מכונה סופית עם קלט זמן: מכונת Mealy שקוראת את סמל השעון (משבצת, פער) ופולטת היטל | ש2 עם קלט מש1 או מש3 | זיהוי המכונה המינימלית העקבית (Myhill–Nerode) | מספר המכונות לפי מספר המצבים |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:83 | 2.9 לוח שנה: שנה, חודש, יום בחודש, יום בשנה, וספרות התאריך | ש5 | ספירת סתירות | מספר הקטגוריות |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:84 | 2.10 משטרים: מחלקה אחרת בכל מקטע | כולם | חלוקה לפי אורך תיאור | מחיר החלוקה |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:90 | 3.1 התאמה לכל הפרש h | לכל h ב־T − T, על כל הזוגות (d, d+h): חיתוך, מרחק בסריג, meet ו־join, μ, Abc | הערך המדויק של אותה מידה על כל זוגות המרחב |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:91 | 3.2 עקביות דטרמיניסטית לפי h | בכל היטל: φ(d) = φ(d′) ⇒ φ(d+h) = φ(d′+h)? | ספירת מקרים שמאשרים ומקרים שסותרים |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:92 | 3.3 מעבר אוטונומי לפי h | φ(d+h) = F_h(φ(d)): אפיני מעל GF(p), פעולת חבורה, פעולת סריג | עקביות של מערכת משוואות. ספירת התאמות לכל איבר חבורה |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:93 | 3.4 הרכבה | האם F_7 = F_4 ∘ F_3 על הזוגות הקיימים | בדיקה מדויקת |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:94 | 3.5 **מעבר לא אוטונומי (מכפלה מעוותת, skew product)** | φ(next) = F(φ(prev), c), כאשר c הוא קואורדינטת שעון: משבצת, פער, d mod m | עקביות. אורך תיאור מול 3.3 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:95 | 3.6 מצב נסתר | φ(next) = F(φ(prev), …, φ(prev−k)): זיכרון k בכל שעון | אורך תיאור, ועקביות רק במקומות שבהם יש חזרה |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:96 | 3.7 מפת חזרות בקואורדינטות ימים | מבנה האלכסונים | כלי אבחון בלבד. לא משמשת להכרעה |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:101 | 4.1 דפוסים אורדינליים אסורים (על z ועל הדרגה), בשעונים ש1 וש2 | k!. **משפט Amigó:** מפה דטרמיניסטית חייבת להשאיר דפוסים אסורים |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:102 | 4.2 מילים אסורות בהיטלים, וגרפי Rauzy | \|A\|^k |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:107 | 5.1 פעולת חבורה | x(next) = g·x(prev), עבור g ב־AGL(1,37) (כל 1,332 האיברים), בהזזות ובהיפוך μ. גם g שתלוי בקואורדינטת שעון (לא אוטונומי) |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:108 | 5.2 אוטומט תאי | b(next)(v) = כלל מקומי של b(prev)(v−r..v+r), ל־r = 1, 2, 3. השכנות היא יחס הכיסוי של הסריג (v ו־v±1) |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:113 | 6.1 ניתוח מושגים פורמלי (FCA) | האובייקטים הם הרשומות. התכונות הן תכונות הזמן (מכל השעונים) יחד עם תכונות הרשומה. מחשבים את בסיס ההשלכות (Duquenne–Guigues). **השאלה:** האם יש השלכה מתכונת זמן אל תכונת רשומה? |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:114 | 6.2 התאמת כיוון הזמן לסדר בסריג | Dilworth ו־Mirsky על הסדר "זמן קודם וגם קטן בסריג", ומספר ההרחבות הליניאריות בחלונות (מנייה מדויקת) |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:119 | 7.1 בתוך שבוע ובין שבועות (ש3) | חיתוכים בין רשומות באותו שבוע ובשבועות סמוכים | מנייה מדויקת של המרחב |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:120 | 7.2 תכנון פתיר ואריזה (ש3) | האם שבועות או משבצות מתנהגים כמחלקות פתירות או כאריזה | הגדרות התכנון |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:121 | 7.3 כיסוי וצל של רישות זמן | כיסוי של תת־קבוצות בגודל t, וצל (Kruskal–Katona) | Schönheim, Kruskal–Katona |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:124 - **מה נבנה.** לכל מחלקה, לכל שעון ולכל בדיקה בשלבים 2 עד 7: פונקציה ידועה על אותה T, שתולה בנתונים האמיתיים כך שהיא מתקיימת ב־100%, 75%, 50%, 25% ו־10% מהימים.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:125 - **הקריטריון.** השיטה מוצאת את המחלקה, את הפרמטרים ואת השעון.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:126 - **מה מדווח.** טווח הזיהוי.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:129 כלל שנמצא בשלבים 2 עד 7 נבדק על מקטע זמן שלא שימש למציאתו. השאלה: האם הוא ממשיך להתקיים? כלל שלא ממשיך להתקיים מדווח כטבלה, ולא כחוק.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:132 - נוצר אוטומטית מקובצי ה־JSON. הבודק חייב להראות 0 שגיאות.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:133 - לכל בדיקה: השאלה, השעון, נקודת הייחוס, התוצאה, האימות, האישוש, והמסקנה המותרת.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:134 - סעיף חובה: "לא נבדק".
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:139 | 1 | 0, 1 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:140 | 2 | 2, 3 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:141 | 3 | 4, 5 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:142 | 4 | 6, 7 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:143 | 5 | 8, 9, 10 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:145 האימות (שלב 8) של כל שלב רץ יחד עם השלב עצמו. שלב 8 בסבב 5 מרכז את התוצאות. בסוף כל סבב יוצאים דוח ביניים ופלטים.
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:155 | **חמישה שעונים כהשערות** | ייצוג הזמן הוא בעצמו השערה. בחירה של שעון אחד היא הנחה סמויה, הטעות שנעשתה פעמיים | א.1 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:156 | **מעבר לא אוטונומי (skew product)** | בדינמיקה, כשלזמן יש מבנה משלו (מחזור שבועי), המערכת הטבעית היא מכפלה מעוותת: בסיס = השעון, סיב = המרחב. בגרסה 1 נבדקו רק "פונקציה של הזמן" ו"פונקציה של העבר" בנפרד, אף פעם לא יחד | 3.5, 5.1 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:157 | **מכונה סופית עם קלט זמן (Mealy)** | תורת האוטומטים: רצף שמופק על ידי מכונה סופית שמוזנת בשעון. זה מחלקה דטרמיניסטית בסיסית, שזיהויה המדויק הוא Myhill–Nerode | 2.8 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:158 | **מצב נסתר וזיכרון לפי שעון** | המצב שקובע את ההמשך אולי אינו הרשומה עצמה (שחזור מצב בדינמיקה בדידה) | 3.6 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:159 | **מחלקות מקוננות והכרעה לפי הפשוטה ביותר** | MDL: סוג המידע נקבע לפי המחלקה הקטנה ביותר שמקצרת את התיאור. בלי זה, "סוג המידע" לא מוגדר | שלב 2 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:160 | **אי־תלות בראשית הזמן ובקידוד** | תוצאה שמשתנה בהזזת יום האפס או בשינוי הקידוד היא תוצאה של הקידוד, לא של המערכת. זו הביקורת על חקירה 2 | א.0, כלל 7 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:161 | **אישוש על מקטע שלא שימש למציאה** | ההבדל בין חוק לבין טבלת חיפוש. בלי זה חוזרים לטעות של חקירה 2 | שלב 9 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:162 | **אימות שגם מזהה את השעון** | אם השיטה מוצאת כלל אבל בשעון הלא נכון, הממצא שגוי | שלב 8 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:163 | **יום בלי רשומה אינו נתון חסר** | השלמת ערכים לימים כאלה הייתה ממציאה נתונים | א.0, כלל 4 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:164 | **מחיר בחירה שכולל את השעונים** | בחירת שעון היא בחירה, ולכן יש לה מחיר | א.0, כלל 6 |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:170 | **Schur על הפרשי ימים (8.2)** | משפט Schur עוסק בצביעות של {1..N} ובפתרונות של x+y=z. אין קשר מוצדק בינו לבין השאלה אם הזמן נושא מידע על הרשומות. **הוסרה.** |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:171 | **פונקציית Möbius של הסדר החלקי (6.3)** | היא מתארת את מבנה הסדר החלקי של הרשומות, ולא את הקשר בין זמן לבין רשומה. **הוסרה.** |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:172 | **Erdős–Ko–Rado (7.4)** | המשפט נותן גודל מקסימלי של משפחה חותכת. משפחות הרשומות לפי משבצת אינן חותכות, ולשאלה אין קשר לזמן. **הוסרה.** |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:173 | **van der Waerden ו־Szemerédi על ציר הימים (8.1)** | "סדרה חשבונית של ימים שבה ההיטל קבוע" היא מקרה פרטי של מחלקה מחזורית על תת־קבוצה. היא מכוסה על ידי 2.2 ו־2.5. בחקירה 5 היא גם נמצאה ברמה המחויבת. **הוסרה כבדיקה נפרדת.** |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:174 | **Lempel–Ziv (4.4)** | זו דרך נוספת לחשב אורך תיאור. היא לא בדיקה נפרדת. **אוחדה** עם אורך התיאור בכלל 5. |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:175 | **מפת חזרות (3.2)** | כלי חזותי, לא בדיקה. **נשארה כאבחון בלבד** (3.7), בלי להכריע לפיה. |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:176 | **פולינום מעל GF(q) כמחלקה נפרדת (2.6)** | כל פונקציה של d mod q היא פולינום ממעלה q−1 לכל היותר מעל GF(q). לכן "פולינום" כולל את "מחזורי במחזור q" ואינו מחלקה חדשה. **שונתה** לתת־מחלקה של פולינומים ממעלה **נמוכה**, שהיא באמת קצרה יותר (2.3). |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:177 | **אפינית מודולו 37 (2.7)** | מקרה פרטי של אותה תת־מחלקה. **אוחדה** עם 2.3. |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:178 | **לוח שנה כמחלקה (2.8)** | לוח השנה הוא שעון, לא מחלקה. **הועבר** לשעון ש5. |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:179 | **Kruskal–Katona כבדיקה נפרדת (7.1)** | הצל של רישות זמן קשור ישירות לכיסוי של רישות (חקירה 5). **אוחד** עם הכיסוי ב־7.3. |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:184 | סיבוכיות תת־מילים, Fine–Wilf, איזון | הכלים הסטנדרטיים לתיאור המבנה של מילה סופית: עמודת הזמן כמילה |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:185 | מחזורית, CRT, Toeplitz, Sturmian, אוטומטית | ההיררכיה הקלאסית של רצפים דטרמיניסטיים לא אקראיים (Allouche–Shallit; Lothaire) |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:186 | עקביות דטרמיניסטית לפי h | ההגדרה של מערכת דטרמיניסטית |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:187 | דפוסים אורדינליים אסורים | סימן היכר מוכח של מפות דטרמיניסטיות |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:188 | פעולות חבורה ואוטומט תאי | מעברים שמכבדים את מבנה המרחב (סימטריה, יחס הכיסוי) |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:189 | FCA ו־Dilworth | השיטות הישירות של תורת הסריגים לשאלה "מה גורר מה" ו"האם הזמן מתיישר עם הסדר" |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:190 | מבנה בתוך שבוע ותכנון פתיר | מתבקש מהשעון ש3: השבוע כיחידה |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:198 | 1 | **סדר המספרים ברשומה.** בכל הקובץ נמצאה שורה אחת שבה המספרים לא היו בסדר עולה, והיא מוינה. | רשומה היא קבוצה של שישה מספרים, ולסדר שלהם בקובץ אין משמעות. מספר השורות שמוינו מופיע בפלט של שלב 0. |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:199 | 2 | **בכל הקובץ, נקודת הייחוס נלקחת בתוך כל תקופת מרחב.** זה חל על שלבים 2, 3, `4.2`, `6.1` ו־`7.1`. תקופות המרחב נמצאו בשלב `1.6`. | בלי השינוי, החלפת המרחב (למשל Abc עד 49 בתקופות המוקדמות) נזקפה לזכות כללי זמן כמו זיכרון ולוח שנה. זה מידע טריוויאלי על התקופה, והוא נמדד בנפרד בבדיקה `2.10`. |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:200 | 3 | **מילים אסורות (`4.2`): נקודת הייחוס היא קוד מותנה בזיכרון,** ולא חלוקה אחידה על \|A\|^k מילים. | בהיטל בינארי דליל חסרות מילים רבות רק בגלל ההרכב, ולא בגלל הזמן. הקוד המותנה מנצל מילה אסורה בדיוק, ומשווה אותו לקוד בלי זמן של אותם ערכים. |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:201 | 4 | **מחלקה `2.7` (אוטומטית):** מחושב רק חסם תחתון על מספר המצבים. | זיהוי מדויק של אוטומט מינימלי הוא בעיה קשה מבחינה חישובית (NP). כשהחסם לא שולל, המחלקה מסומנת "לא הוכרע". |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:202 | 5 | **מכונת Mealy:** שני מצבים לכל היטל. שלושה מצבים רק בהיטלים בינאריים, עם קלט המשבצת. | מספר המכונות גדל מעריכית: עם שלושה מצבים וארבעה סמלי קלט יש יותר מחצי מיליון מכונות. |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:203 | 6 | **ניתוח מושגים פורמלי:** הנחות של תכונה אחת או שתיים בלבד. | הבסיס המלא אקספוננציאלי במספר התכונות. |
+  - [x] (שיטה) examiner_review/WORK_PROTOCOL_TIME.md:204 | 7 | **שלב 5 רק על מרחב של `37` מספרים** (S11). | `AGL(1,37)` ווקטור שייכות באורך שלושים ושבע מוגדרים רק שם. |
+- [x] #343 `examiner_review/verify_review.py`
+  - [x] (שיטה) examiner_review/verify_review.py:3 אין מודל הסתברותי: ספירה על מרחב הרצפים, עובדה אלגברית, או תכונה ישירה של הקובץ
+  - [x] (שיטה) examiner_review/verify_review.py:16 R1: Π(1 − k/N)
+  - [x] (שיטה) examiner_review/verify_review.py:30 R3: דרגה ב־GF(2) בלי עצירה בסתירה
+  - [x] (שיטה) examiner_review/verify_review.py:57 R4: נוסחת Rueppel ל־E[L] באורך m
+  - [x] (שיטה) examiner_review/verify_review.py:65 R6: דירוג lex
+  - [x] (שיטה) examiner_review/verify_review.py:83 R7: מרווחי ימים בין רשומות S11 עוקבות
+  - [x] (בדיקה) הרצה חוזרת (1.5 שניות): mapping/recompute/examiner_review/verify_review.output.txt (זהה בבייטים)
+- [x] #344 `examiner_review/verify_review_output.txt`
+  - [x] (מדידה) examiner_review/verify_review_output.txt:1 n_records = 1749
+  - [x] (מדידה) examiner_review/verify_review_output.txt:2 N_=_|D| = 16273488
+  - [x] (מדידה) examiner_review/verify_review_output.txt:3 distinct_z = 1749
+  - [x] (מדידה) examiner_review/verify_review_output.txt:4 R1_fraction_of_all_length_n_sequences_over_D_that_are_injective = 0.9103402176847163
+  - [x] (מדידה) examiner_review/verify_review_output.txt:5 R2_log2_|D| = 23.95602017035295
+  - [x] (מדידה) examiner_review/verify_review_output.txt:6 R2_n_log2_|D|_bits = 41899.07927794731
+  - [x] (מדידה) examiner_review/verify_review_output.txt:7 R2_baseline_24n_bits = 41976
+  - [x] (מדידה) examiner_review/verify_review_output.txt:8 R2_gap_bits = 76.92072205268778
+  - [x] (מדידה) examiner_review/verify_review_output.txt:9 R3_rank_order1_design_25cols = 25
+  - [x] (מדידה) examiner_review/verify_review_output.txt:10 R3_rank_order2_design_49cols = 49
+  - [x] (מדידה) examiner_review/verify_review_output.txt:11 R3_augmented_rank_order1_per_bit = [26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26]
+  - [x] (מדידה) examiner_review/verify_review_output.txt:12 R3_augmented_rank_order2_per_bit = [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50]
+  - [x] (מדידה) examiner_review/verify_review_output.txt:13 R4_average_L_over_all_binary_sequences_length_874 = 437.22222222222223
+  - [x] (מדידה) examiner_review/verify_review_output.txt:14 R4_observed_L_per_bit = [437, 437, 437, 436, 437, 437, 437, 438, 437, 440, 438, 437, 437, 438, 438, 439, 436, 437, 438, 437, 436, 437, 437, 437]
+  - [x] (מדידה) examiner_review/verify_review_output.txt:15 R4_observed_mean_L = 437.2916666666667
+  - [x] (מדידה) examiner_review/verify_review_output.txt:16 R5_share_of_D_with_bit0_set = 0.48452304754825765
+  - [x] (מדידה) examiner_review/verify_review_output.txt:17 R5_observed_share_bit0_set = 0.48313321898227557
+  - [x] (מדידה) examiner_review/verify_review_output.txt:18 R6_first3_z_colex = [4568814, 2078463, 248101]
+  - [x] (מדידה) examiner_review/verify_review_output.txt:19 R6_first3_z_lex = [4777071, 3722637, 5790330]
+  - [x] (מדידה) examiner_review/verify_review_output.txt:20 R6_first3_dz_colex = [-2490351, -1830362, 1992929]
+  - [x] (מדידה) examiner_review/verify_review_output.txt:21 R6_first3_dz_lex = [-1054434, 2067693, 2236074]
+  - [x] (מדידה) examiner_review/verify_review_output.txt:22 R7_file_rows = 4558
+  - [x] (מדידה) examiner_review/verify_review_output.txt:23 R7_rows_with_non_ascending_columns_whole_file = [8316]
+  - [x] (מדידה) examiner_review/verify_review_output.txt:24 R7_rows_with_non_ascending_columns_in_S11 = []
+  - [x] (מדידה) examiner_review/verify_review_output.txt:25 R7_day_gaps_between_consecutive_S11_records = {2: 346, 3: 737, 4: 594, 5: 64, 7: 2, 9: 1, 11: 1, 21: 1, 33: 1, 39: 1}
+  - [x] (בדיקה) הרצה חוזרת של verify_review.py: mapping/recompute/examiner_review/verify_review.output.txt (זהה בבייטים)
 
 ## investigation3
 
