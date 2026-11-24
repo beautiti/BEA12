@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 237/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 1474.
+קבצים: 266/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 1694.
 
 
 ## (שורש)
@@ -1725,35 +1725,255 @@
   - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:67 E1–E7 מתקיימים ב־328 וב־342 ההפרעות אך אינם נגזרים — עובדות שנמדדו
   - [x] (בדיקה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:76 7.7: 11 ערכים מיומן compute.py של המשתמשת מושווים לחישוב מחדש
   - [x] (בדיקה) חישוב חוזר של סעיף 7.7: mapping/recompute/zipB/build_constraints_77.py → ALL True (11/11)
-- [ ] #238 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py`
-- [ ] #239 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py`
-- [ ] #240 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py`
-- [ ] #241 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py`
-- [ ] #242 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py`
-- [ ] #243 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/chi_D.py`
-- [ ] #244 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/constraints.py`
-- [ ] #245 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/facts4q.py`
-- [ ] #246 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/filter_enum.py`
-- [ ] #247 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_axioms.py`
-- [ ] #248 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_structure.py`
-- [ ] #249 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py`
-- [ ] #250 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py`
-- [ ] #251 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py`
-- [ ] #252 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/recheck_table.py`
-- [ ] #253 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_log.py`
-- [ ] #254 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_tests.py`
-- [ ] #255 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_answers.py`
-- [ ] #256 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_structure.py`
-- [ ] #257 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/why_329.py`
-- [ ] #258 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/codec/verify_codec.py`
-- [ ] #259 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/data/table7_sorted.csv`
-- [ ] #260 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py`
-- [ ] #261 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py`
-- [ ] #262 `discrete_combinatorial_system/verification/REPRODUCTION.md`
-- [ ] #263 `discrete_combinatorial_system/verification/segments_checks.py`
-- [ ] #264 `discrete_combinatorial_system/verification/segments_checks_log.txt`
-- [ ] #265 `discrete_combinatorial_system/verification/structural_checks.py`
-- [ ] #266 `discrete_combinatorial_system/verification/structural_checks_log.txt`
+- [x] #238 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py`
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py:3 קלט: structure_report_v3.html, facts.json, verification_log.txt, machine_output_analysis.txt
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py:33 מסדר את פרקי הדוח לשלושה חלקים: המבנה (1.1–1.4), עובדות ואילוצים (2.1–2.5), חוקים (3.1), ושני נספחים
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py:17 המבנה: 328 נקודות שונות בתוך D = Δ × {1..7}; |Δ| = 2,324,784, |D| = 16,273,488; P1–P3 קובעים הכול
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py:47 10.108 ביט (מוצא 37⁶×7, אחרי P3) מול 12.510 ביט (מוצא 37⁷); ההפרש 2.402 = התרומה של P3
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py:54 structure_log.py מאמת מחדש את כל הטענות ב־Python טהור ומדפיס sha256 ו־PASS/FAIL
+  - [x] (בדיקה) לא הורץ: structure_report_v3.html, verification_log.txt ו־machine_output_analysis.txt חסרים (REGISTRY_LOG §3.4)
+- [x] #239 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py`
+  - [x] (הגדרה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:24 הגדרות: Ω₀, Δ, D, נקודה (A,c), 𝒟, pos(c), S
+  - [x] (הגדרה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:34 אקסיומות P1, P2, P3
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:36 משפט 1.1: נקודה של Ω₀ ב־D ⇔ P1∧P2∧P3
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:37 משפט 1.2: האקסיומות בלתי תלויות (תמורה, הזזה, התעלמות מ־c)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:42 עוצמות: Ω₀ 37⁷, Δ C(37,6), D 7·C(37,6), |D|/|Ω₀| = 1/5,833.53
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:50 ייצוגים שקולים: מרווחים, 0/1, שיקוף, S
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:57 D₌ (c∈A) = 7·C(36,5) = 2,638,944; D≠ = 13,634,544
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:67 D1–D11 עם הוכחות ונוסחת N(v)
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:86 G1–G3 עם הוכחות
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:94 ביטים: 36.466 → +P3 → +D4 → +P2; סך 12.510153
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:104 תאים: 222/192/30; זוג 1024/528/496; (X_k,c) 224/224/0
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:112 F = D; Ω₀∖D = V₁∪V₂∪V₃
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:137 𝒟 ⊂ D ומקיים את כל חוקי חלק 3; D5 הוא החוק היחיד שהמבנה מתיר להפר, בנקודה ({1..6},7) שלא מופיעה ב־𝒟
+  - [x] (בדיקה) הרצה חוזרת: mapping/recompute/zipB/math_report (math_log = math_structure.txt) → "ok unresolved PASS refs: 0"; העוצמות חושבו מחדש: 5833.53, 2,638,944, 13,634,544, 12.510153
+- [x] #240 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py`
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py:5 No row is ever generated: the script only encodes, decodes and verifies rows it is given
+  - [x] (הגדרה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py:10 slack, from_slack, rank colex
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py:15 valid: 1≤Q, Y≤37, סדר חזק, 1≤c≤7
+  - [x] (הגדרה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py:18 incidence 37 ביט, ABC 3 ביט, z = 7·rank + (c−1) ב־24 ביט
+  - [x] (בדיקה) הרצה חוזרת: mapping/recompute/zipB/build_matrix.output.txt → rows written 328; rows 329..350 not written; roundtrip_ok בכל 328; z שורה 328 = 2,249,807
+- [x] #241 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py`
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:2 קלט: facts.json (פלט verify_structure.py)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:17 פרק 0: אימות — זהות קובצי הקלט ו־67 השוואות מימוש כפול
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:27 פרק 1: 328 נקודות שונות בתוך D; בלוק א׳ שרשרת Q≺…≺Y, בלוק ב׳ ABC
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:42 פרק 2.1: תחום מקום k..31+k, ABC 1..7
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:45 פרק 2.2: עמודה×ערך — 30 אסורים (0 תפוסים), 192 מותרים, 158 תפוסים; רשימת הריקים; value_totals; abc_counts
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:55 פרק 2.3: חוק 1 "שולט סטוכסטי" ו־חוק 2 דרגות; אסור חציית CDF
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:59 טבלת cdf_chain וזהות הממוצעים = 36
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:66 פרק 3.1: X_j−X_i ∈ [j−i, 31+j−i]; טבלת 15 זוגות
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:71 פרק 3.2: 224 תאים ל־(X_k,ABC); ABC>Y אסור פרט ל־({1..6},7); ABC שווה לשתי עמודות אסור
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:79 פרק 4: "מבנה התלות בפועל ... אין חוק מתמטי שמחייב אותם" — פירסון, ספירמן, ערכים עצמיים, דרגה
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:94 פרק 5: חפיפות בין 53,628 זוגות; "המבנה לא מגדיר כלל על סדר השורות"
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:99 פרק 6: טבלת 10 איסורים, 0 הפרות בכל אחד
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:114 ערכים קבועים בקוד: 143–223 מתוך 528 לזוג; 97–145 מתוך 224 לזוגות ABC
+  - [x] (בדיקה) הרצה חוזרת: mapping/recompute/zipB/structure_report.html מתוך mapping/recompute/sp/facts.json → ok 15021; הערכים הקבועים בשורות 114–115 תואמים (143–223, 97–145)
+- [x] #242 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py`
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:3 קלט: tests.json (structure_tests), facts.json (verify_structure)
+  - [x] (הגדרה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:17 "הגדרת מבנה": שורד הפרעה, לא תלוי בחוקר, מצמצם אי־ודאות, בולט על רקע רעש, תחת אילוץ; 3 קריטריונים אפיסטמיים: אי־תלות בייצוג, פירוק ליחיד, קולמוגורוב
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:29 פרק 0: מימוש כל קריטריון (342 תת־קבוצות: 328 LOO, 10 בלוקים, 4 חצאים; שני מימושים + Excel; 8 ייצוגים; פירוק לשורות; ספירת ביטים; אנטרופיה מול log₂; יחס |ערך|/רוחב טווח)
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:42 פרק 1: H1–H7 (חוקים לכל שורה), A1–A4 (תכונות מערך)
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:61 פרק 2: H1–H7 בכל 342 תת־הקבוצות; A1–A4 טווחים תחת הפרעה
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:86 פרק 3: אות מול רעש — רוחב הרעש תחת 10 בלוקים, יציבות סימן על 338 הפרעות
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:99 פרק 4: ייצוגים R1–R9
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:116 פרק 5: פירוק ליחיד — H שורה אחר שורה, A2 להפרשים, A1 לשורות, A3/A4 לזוגות (קנדל) ושורות (פירסון)
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:134 פרק 6: "מורכבות קולמוגורוב עצמה אינה ניתנת לחישוב ... אורך תיאור מדויק בספירה ... חסם עליון"
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:157 פרק 7: טבלת חוקים מול 4 קריטריונים
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:170 חוקים שעומדים בכל הקריטריונים: H1–H7, A1, A2, A3
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:171 A4 לא עומד במבחן הרעש: הסימן מתהפך ב־4 מתוך 6 זוגות (Q, R, T, Y מול ABC)
+  - [x] (בדיקה) הרצה חוזרת: mapping/recompute/zipB/build_report2.output.txt → ok 3.680 36.251 0.0099 1.0721 (תואם O22: 3.68–36.25, O24: 0.01–1.07)
+- [x] #243 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/chi_D.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/chi_D.py (#20)
+- [x] #244 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/constraints.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/constraints.py (#21)
+- [x] #245 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/facts4q.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/facts4q.py (#22)
+- [x] #246 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/filter_enum.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/filter_enum.py (#23)
+- [x] #247 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_axioms.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/math_axioms.py (#24)
+- [x] #248 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_structure.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/math_structure.py (#25)
+- [x] #249 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py`
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py:1 docstring: Rows 1..328 real data; rows 329..350 points of D with z = 328..349 ... points of the SPACE, not observed rows and not a forecast
+  - [x] (הגדרה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py:9 slack, from_slack, rank colex, unrank, decode z → (A, c)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py:21 z_last מחושב מהשורה האחרונה בנתונים: 7*rank(a_last)+(c_last−1)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py:24 scan = z_last+1 .. z_last+22
+  - [x] (בדיקה) הרצה חוזרת: mapping/recompute/zipB/matrix_350_from328.output.txt + .csv → z_last = 2249807; שורה 329 = (5,9,12,21,22,28,2), z = 2,249,808; שורה 350 z = 2,249,829; הפלט זהה בבייטים לזה של matrix_350_scan_v2
+- [x] #250 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py`
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py:1 docstring: Rows 1..328 real data; rows 329..350 points of D with z = 328..349 ... points of the SPACE, not observed rows and not a forecast
+  - [x] (הגדרה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py:9 slack, from_slack, rank colex, unrank, decode z → (A, c)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py:21 scan = decode(z) for z in range(len(data), 350) → z = 328..349
+  - [x] (בדיקה) הרצה חוזרת: mapping/recompute/zipB/matrix_350_scan.output.txt + .csv → שורה 329 = (1,4,5,6,7,9,7), z = 328; שורה 350 z = 349
+- [x] #251 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py`
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py:1 docstring: Rows 1..328 real data; rows 329..350 points of D with z = 328..349 ... points of the SPACE, not observed rows and not a forecast
+  - [x] (הגדרה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py:9 slack, from_slack, rank colex, unrank, decode z → (A, c)
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py:21 scan = z 2249807+1 .. +22 (ערך קבוע בקוד)
+  - [x] (בדיקה) הרצה חוזרת: mapping/recompute/zipB/matrix_350_scan_v2.output.txt + .csv → שורה 329 = (5,9,12,21,22,28,2), z = 2,249,808; זהה בבייטים ל־matrix_350_from328
+- [x] #252 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/recheck_table.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/recheck_table.py (#26)
+- [x] #253 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_log.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/structure_log.py (#28)
+- [x] #254 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_tests.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/structure_tests.py (#29)
+- [x] #255 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_answers.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/verify_answers.py (#30)
+- [x] #256 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_structure.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/verify_structure.py (#31)
+- [x] #257 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/why_329.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/why_329.py (#32)
+- [x] #258 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/codec/verify_codec.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/codec/verify_codec.py (#101)
+- [x] #259 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/data/table7_sorted.csv`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/uploads/d20451ca-table7_sorted.csv (#181)
+- [x] #260 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py`
+  - [x] (נתונים) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:11 טבלה T2 (תמלול תמונה 1): n, min, 5%, Q1, חציון, ממוצע, Q3, 95%, max, ס"ת, IQR, הטיה, גבנוניות, שכיח לכל 7 עמודות; למשל Y: הטיה −1.59, גבנוניות 3.31, שכיח 37
+  - [x] (נתונים) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:19 B2: שורות בחסם התחתון [67,10,1,2,1,1,38], בעליון [1,1,1,2,5,50,43], ערכים שונים [23,26,30,29,29,21,7]
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:27 בדיקת התמלול מול הנתונים הגולמיים: n, min, max, חציון, ממוצע, ס"ת, שכיח, ערכים שונים, ספירת קצוות
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:50 סעיף 6: 37⁶×7 = 17,960,084,863; C(37,6)×7 = 16,273,488; 0.000906 (1 מתוך 1,104); 34.064/23.956/10.108 ביט; 3,315.4; 21.149; 17.310
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:60 אנטרופיות שוליות ומרחקן מהחסם: 1.224, 0.558, 0.392, 0.483, 0.658, 1.331, 0.017; אנטרופיות מרווחים
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:70 סעיף 7: טבלת חוקים מול קריטריונים (העתק מ־build_report2); A3: 3.84 ביטים כש־Q ידוע
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:83 A4 לא עומד במבחן הרעש: יחס 0.01–1.07 מול 3.7–36.3
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:84 תמונה 3 היא חלק מתמונה 2
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:89 טקסט מודבק: P1 107, P2 205, P3 81 שורות הדוקות, 342/342
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:94 D3: Q–W 53, Q–R שורה 62; Q–T, Q–Y, W–Y לא הדוקים; D1.3 רק בשורה 291
+  - [x] (מדידה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:97 12.51 ביט לשורה, 4,104 ביט למערך; P3 2.402, D4 0.616, P2 9.492
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:100 הבהרה: 10.108 מול 12.51 — נקודות מוצא שונות, ההפרש 2.402 = P3
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:104 E1–E7 מתקיימים ושורדים, אך אינם נגזרים — עובדות שנמדדו
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:117 תיקון ל־H5: ABC ≤ Y נכשל בנקודה אחת בדיוק ((1..6),7), שלא מופיעה בנתונים
+  - [x] (בדיקה) הרצה חוזרת של שורות 1–31 (בדיקת התמלול): mapping/recompute/zipB/build_doc_check.output.txt → 7 of 7 columns. שאר הסקריפט לא הורץ: התמונות img1–3 ו־charts.png חסרות. חושב מחדש: 21.149−17.310 = 3.839; 12.510153×328 = 4,103.3
+- [x] #261 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py`
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:1 Builds constraints_D_G.xlsx: full row lists for D1-D11 and G1-G3; values computed in Python AND re-computed by Excel formulas
+  - [x] (הגדרה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:23 הגדרת 30 אילוצי D (D1.1–D1.6, D2, 15×D3, D4–D11) עם פונקציית "מתקיים", "דוק" ונוסחת Excel מקבילה
+  - [x] (הגדרה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:35 D5: "דוק" = Y−ABC מינימלי (mnYc מחושב מהנתונים)
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:51 גיליונות README, D_rows, D_summary, G1_ranks, G2_cdf, G3_rows, Checks
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:125 תיקון בקוד: בדיקת Excel ב־G2 משווה את הפרש הנוסחאות להפרש Python ול־≥0
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:150 Checks: 85 בדיקות Python מול Excel
+  - [x] (בדיקה) הרצה חוזרת: mapping/recompute/zipB/build_xlsx.output.txt → D constraints: 30 | check rows: 85; D_summary: כל 30 האילוצים 328/0; ספירות ההדוקות זהות ל־constraints.txt (#217). נוסחאות Excel לא חושבו (אין מנוע Excel)
+- [x] #262 `discrete_combinatorial_system/verification/REPRODUCTION.md`
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:4 - **סביבה:** Python 3, ‏pandas, ‏numpy, ‏openpyxl. עותק נקי של `scripts_14/`. פקודה: `bash run_all.sh`.
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:5 - **השוואה:** כל לוג מול `expected_logs/`, אחרי סינון שורות `outdir` ו־`sha256 *.py`, שתלויות במיקום ההרצה.
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:6 - **תוצאה: 15/15 לוגים זהים.** שני ה־FAIL הידועים (4-SIEVE, ‏codec 52) שוחזרו בדיוק.
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:11 | `matrix_350_scan.py` | שורה 329 = (1,4,5,6,7,9,7), כלומר z = 328 |
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:12 | `matrix_350_scan_v2.py` / `matrix_350_from328.py` | שורה 329 = (5,9,12,21,22,28,2), כלומר z = 2,249,808 |
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:13 | `build_matrix.py` | 328 שורות. לא נכתבו 329–350, כי אין להן נתונים אמיתיים |
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:14 | `xl/build_xlsx.py` | 30 אילוצי D, ‏85 שורות בדיקה |
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:16 את סקריפטי `build_*` שמפיקים HTML לא הרצתי. חלק מהקלט שלהם חסר (REGISTRY_LOG סעיף 3.4).
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:19 **דטרמיניסטיות בלבד: אין מודל הסתברותי, אין מספרים אקראיים, אין ערכי p.** ארבעה סוגי בדיקה:
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:20 - **[ENUM]** מנייה מלאה: חלוקות בתיבה ובינום גאוסי, ג'ונסון, מניית הנקודות שמפרות את E2–E7, פונקציות קבועות.
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:21 - **[CONSTR]** בנייה של קבוצות חוקיות ב־D, שמוכיחה ש־A3 (שני חלקיו), ‏A4, האנטרופיה ו־E1 אינם נגזרים מהמבנה.
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:22 - **[CODE]** גודל הקודק הוא 985 בתים לכל 328 נקודות של D (נבדק על 4 קבוצות).
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:23 - **[ALG]** זהויות אופרטור ההפרש: ‏−0.4727 ו־−0.6978 נובעים מ־ρ₁ ומ־ρ₂.
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:25 **תוצאה: 29/29 PASS.** לוג: `structural_checks_log.txt`. הרצה:
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:27 python3 structural_checks.py ../sources/zip_A_scripts_14/scripts_14/uploads/d20451ca-table7_sorted.csv
+  - [x] (טענה) discrete_combinatorial_system/verification/REPRODUCTION.md:31 `null_model_tests.py` ותוצריו הוסרו. הקובץ השווה את הנתונים למודל של דגימה אחידה. ההנחה הזו לא הוכחה, והיא לא ניתנת להוכחה לפי הקורפוס, ולכן הוסרה וכל התוכן שנשען עליה הוסר איתה. ההיסטוריה שמורה ב־git.
+  - [x] (בדיקה) השוואה להרצות החוזרות שלנו: 11 הלוגים הייחודיים של A (#213–#227) תואמים; matrix_350 ×3, build_matrix ו־build_xlsx (#240, #249–#251, #261) נותנים בדיוק את הפלט שבשורות 11–14
+- [x] #263 `discrete_combinatorial_system/verification/segments_checks.py`
+  - [x] (שיטה) discrete_combinatorial_system/verification/segments_checks.py:4 סוגי בדיקה: RECOMP, SEG, MERGE, ORDER, DET, NAV; דטרמיניסטיות בלבד
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks.py:36 RECOMP: P2 בשורות הגולמיות כפי שנרשמו
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks.py:39 RECOMP: אחרי מיון, rank, z, חסמים — לכל 4,558 השורות
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks.py:45 SEG: תאריכים עולים ממש; כל מקטע בלוק רציף; פרמטרים לכל מקטע; N_A = max(y), K = max(Abc)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks.py:61 MERGE: D6, D7, c∈A, c≤y, התפלגות pos לכל מקטע; Abc∉A במקטעים K = N_A; זהות C(N,6)(N−6) = 7·C(N,7) עבור N = 7..59
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks.py:81 ORDER: table7 = שורות הקובץ בסדר הפוך; "שורה 329" בפועל מול CONTINUE
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks.py:97 DET: מצב חוזר עם עוקבים שונים (מצב מלא, ווקטור אורדינלי)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks.py:115 NAV: 5 כללים (z+1, z−1, חזרה על Δz, ממוצע Δz, lookup) בכיוון הכרונולוגי, התאמה מדויקת; מחזוריות Δz
+  - [x] (בדיקה) הרצה חוזרת: mapping/recompute/segments_checks.output.txt זהה בבייטים ל־segments_checks_log.txt (TOTAL: 24 checks, 20 PASS, 4 FAIL, 24 INFO)
+- [x] #264 `discrete_combinatorial_system/verification/segments_checks_log.txt`
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:1 segments_checks.py — deterministic only (no probability model)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:2 [FAIL] RECOMP | raw rows satisfy P2 (Q<W<E<R<T<y) as written | violations at rows [759]: 1983-04-19 (6, 12, 13, 31, 34, 33)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:3 [PASS] RECOMP | after sorting each row: rank = ΣC(x_k−1,k), z = K·rank + (Abc−1), rank < C(N_A,6), 1≤x≤N_A, 1≤Abc≤K | 4558/4558
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:4 [PASS] RECOMP | colex rank does not depend on N_A (same formula in every segment; only the bound rank < C(N_A,6) changes)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:5 [PASS] SEG | dates strictly increasing (chronological order of the file)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:6 [PASS] SEG | each segment is one contiguous block of dates | S1 → S2 → S3 → S4 → S5 → S6 → S7 → S8 → S9 → S10 → S11
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:7 [INFO] SEG | S1: 170 rows, 1968-09-03..1971-11-30, N_A=39, K=39 | |D_s| = C(39,6)·39 = 127,242,297 | max(y)=39, max(Abc)=39, min(Q)=1, min(Abc)=1
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:8 [INFO] SEG | S2: 3 rows, 1971-12-07..1971-12-21, N_A=36, K=8 | |D_s| = C(36,6)·8 = 15,582,336 | max(y)=36, max(Abc)=8, min(Q)=2, min(Abc)=1
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:9 [INFO] SEG | S3: 521 rows, 1972-01-04..1982-01-12, N_A=39, K=39 | |D_s| = C(39,6)·39 = 127,242,297 | max(y)=39, max(Abc)=39, min(Q)=1, min(Abc)=1
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:10 [INFO] SEG | S4: 230 rows, 1982-01-19..1986-06-10, N_A=40, K=40 | |D_s| = C(40,6)·40 = 153,535,200 | max(y)=40, max(Abc)=40, min(Q)=1, min(Abc)=1
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:11 [INFO] SEG | S5: 230 rows, 1986-06-17..1990-11-06, N_A=42, K=42 | |D_s| = C(42,6)·42 = 220,323,012 | max(y)=42, max(Abc)=42, min(Q)=1, min(Abc)=1
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:12 [INFO] SEG | S6: 147 rows, 1990-11-13..1993-09-07, N_A=45, K=45 | |D_s| = C(45,6)·45 = 366,527,700 | max(y)=45, max(Abc)=45, min(Q)=1, min(Abc)=1
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:13 [INFO] SEG | S7: 354 rows, 1993-09-14..2000-07-04, N_A=49, K=49 | |D_s| = C(49,6)·49 = 685,206,984 | max(y)=49, max(Abc)=49, min(Q)=1, min(Abc)=1
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:14 [INFO] SEG | S8: 384 rows, 2000-07-08..2004-03-09, N_A=45, K=45 | |D_s| = C(45,6)·45 = 366,527,700 | max(y)=45, max(Abc)=45, min(Q)=1, min(Abc)=1
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:15 [INFO] SEG | S9: 549 rows, 2004-03-12..2009-02-24, N_A=34, K=10 | |D_s| = C(34,6)·10 = 13,449,040 | max(y)=34, max(Abc)=10, min(Q)=1, min(Abc)=1
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:16 [INFO] SEG | S10: 221 rows, 2009-02-28..2011-03-01, N_A=37, K=8 | |D_s| = C(37,6)·8 = 18,598,272 | max(y)=37, max(Abc)=8, min(Q)=1, min(Abc)=1
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:17 [INFO] SEG | S11: 1749 rows, 2011-03-05..2026-11-07, N_A=37, K=7 | |D_s| = C(37,6)·7 = 16,273,488 | max(y)=37, max(Abc)=7, min(Q)=1, min(Abc)=1
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:18 [PASS] SEG | in every segment N_A = max(y) and K = max(Abc) in the data | if N_A, K were read off the data, membership in D_s is true by construction (TAUT); if they are external alphabet sizes, it is an observation
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:19 [INFO] MERGE | S1 (K=39, N_A=39) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/170 · c≤y in 153/170 · pos dist {1: 20, 2: 26, 3: 27, 4: 21, 5: 27, 6: 32, 7: 17}
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:20 [INFO] MERGE | S2 (K=8, N_A=36) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 1/3 · c≤y in 3/3 · pos dist {1: 2, 2: 1}
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:21 [INFO] MERGE | S3 (K=39, N_A=39) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/521 · c≤y in 449/521 · pos dist {1: 85, 2: 73, 3: 80, 4: 64, 5: 62, 6: 85, 7: 72}
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:22 [INFO] MERGE | S4 (K=40, N_A=40) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/230 · c≤y in 198/230 · pos dist {1: 28, 2: 30, 3: 30, 4: 33, 5: 42, 6: 35, 7: 32}
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:23 [INFO] MERGE | S5 (K=42, N_A=42) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/230 · c≤y in 201/230 · pos dist {1: 40, 2: 28, 3: 25, 4: 35, 5: 34, 6: 39, 7: 29}
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:24 [INFO] MERGE | S6 (K=45, N_A=45) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/147 · c≤y in 122/147 · pos dist {1: 22, 2: 16, 3: 17, 4: 26, 5: 16, 6: 25, 7: 25}
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:25 [INFO] MERGE | S7 (K=49, N_A=49) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/354 · c≤y in 296/354 · pos dist {1: 42, 2: 55, 3: 58, 4: 48, 5: 50, 6: 43, 7: 58}
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:26 [INFO] MERGE | S8 (K=45, N_A=45) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/384 · c≤y in 326/384 · pos dist {1: 51, 2: 42, 3: 53, 4: 68, 5: 58, 6: 54, 7: 58}
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:27 [INFO] MERGE | S9 (K=10, N_A=34) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 95/549 · c≤y in 549/549 · pos dist {1: 232, 2: 179, 3: 108, 4: 28, 5: 2}
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:28 [INFO] MERGE | S10 (K=8, N_A=37) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 54/221 · c≤y in 221/221 · pos dist {1: 134, 2: 69, 3: 17, 4: 1}
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:29 [INFO] MERGE | S11 (K=7, N_A=37) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 294/1749 · c≤y in 1749/1749 · pos dist {1: 1073, 2: 526, 3: 126, 4: 24}
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:30 [PASS] MERGE | D6 (c equals at most one element of A) and D7 (pos(c) ≤ c) hold in all 11 segments (theorems on every D_s)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:31 [PASS] MERGE | segments with K = N_A (S1, S3, S4, S5, S6, S7, S8): Abc ∉ A in every row | 2036/2036 rows | D_s contains 6·C(N_A,6) states with c∈A: S1: 19,575,738, S3: 19,575,738, S4: 23,030,280, S5: 31,474,716, S6: 48,870,360, S7: 83,902,896, S8: 48,870,360
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:32 [PASS] MERGE | identity: |{(A,c): A∈C([N],6), c∈[N]∖A}| = C(N,6)·(N−6) = 7·C(N,7) (a 7-subset with one distinguished element)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:33 [PASS] ORDER | table7 (328 rows) = file rows P[0]..P[0]−327 in REVERSE chronological order (table7 row 1 = newest) | table7 row 1 = file row 4551 (2026-10-17), row 328 = file row 4224 (2024-01-02)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:34 [PASS] ORDER | consequence: every "next row" analysis on table7 (f, Δz sign, forward tests, CONTINUE, row 329) ran backward in time
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:35 [INFO] ORDER | real rows after table7 row 1 in time (6 rows) | 2026-10-20 (3, 6, 24, 25, 29, 30)+5; 2026-10-24 (14, 24, 25, 27, 29, 33)+3; 2026-10-27 (2, 6, 7, 13, 22, 35)+5; 2026-10-31 (1, 3, 16, 21, 32, 36)+1; 2026-11-03 (8, 12, 21, 23, 28, 35)+6; 2026-11-07 (2, 27, 28, 32, 35, 36)+3
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:36 [FAIL] ORDER | "row 329" in table7 order = file row before 2024-01-02; CONTINUE claimed z₃₂₈+1 = (5,9,12,21,22,28,2) | actual: 2023-12-30 (4, 8, 12, 27, 33, 37)+5 (z=15,150,153)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:37 [FAIL] DET | first-order autonomous navigation on the full state, x_{t+1} = F_s(x_t) within a segment: no repeated state with different successors | conflict: 1981-12-22=1981-12-29 (4, 7, 19, 28, 31, 32)+18 → (4, 7, 19, 28, 31, 32)+18 vs (4, 7, 12, 15, 27, 29)+21
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:38 [INFO] DET | the conflict is the consecutive duplicate pair; it refutes F_s only for the data as recorded (a transcription duplicate would remove it) | 
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:39 [FAIL] DET | first-order navigation of the ordinal vector alone, A_{t+1} = G_s(A_t) within a segment: no repeated A with different successors | 3 conflicts: S3 1981-12-22 & 1981-12-29 A=(4, 7, 19, 28, 31, 32) → (4, 7, 19, 28, 31, 32) vs (4, 7, 12, 15, 27, 29); S9 2005-11-15 & 2008-12-02 A=(5, 14, 15, 23, 25, 34) → (1, 4, 15, 22, 24, 33) vs (4, 7, 18, 21, 28, 30); S10 2010-09-21 & 2010-10-16 A=(13, 14, 26, 32, 33, 36)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:40 [PASS] NAV | S1: exact-match hits of 5 navigation rules, chronological direction (167 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 439,417 | Δz periods ≤ 83: []
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:41 [PASS] NAV | S3: exact-match hits of 5 navigation rules, chronological direction (518 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 0 | Δz periods ≤ 259: []
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:42 [PASS] NAV | S4: exact-match hits of 5 navigation rules, chronological direction (227 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 806,029 | Δz periods ≤ 113: []
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:43 [PASS] NAV | S5: exact-match hits of 5 navigation rules, chronological direction (227 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 247,529 | Δz periods ≤ 113: []
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:44 [PASS] NAV | S6: exact-match hits of 5 navigation rules, chronological direction (144 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 2,868,667 | Δz periods ≤ 72: []
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:45 [PASS] NAV | S7: exact-match hits of 5 navigation rules, chronological direction (351 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 416,083 | Δz periods ≤ 175: []
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:46 [PASS] NAV | S8: exact-match hits of 5 navigation rules, chronological direction (381 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 10,509 | Δz periods ≤ 190: []
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:47 [PASS] NAV | S9: exact-match hits of 5 navigation rules, chronological direction (546 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 9,113 | Δz periods ≤ 273: []
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:48 [PASS] NAV | S10: exact-match hits of 5 navigation rules, chronological direction (218 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 65,241 | Δz periods ≤ 109: []
+  - [x] (בדיקה) discrete_combinatorial_system/verification/segments_checks_log.txt:49 [PASS] NAV | S11: exact-match hits of 5 navigation rules, chronological direction (1746 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 2,009 | Δz periods ≤ 873: []
+  - [x] (מדידה) discrete_combinatorial_system/verification/segments_checks_log.txt:50 TOTAL: 24 checks, 20 PASS, 4 FAIL, 24 INFO.
+  - [x] (בדיקה) השוואה ל־mapping/recompute/segments_checks.output.txt: זהה בבייטים (cmp)
+- [x] #265 `discrete_combinatorial_system/verification/structural_checks.py`
+  - [x] (שיטה) discrete_combinatorial_system/verification/structural_checks.py:6 ארבעה סוגים: ENUM, CONSTR, ALG, CODE; ללא מודל הסתברותי
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks.py:39 1a: λ_k = x_k − k → חלוקות בתיבה 6×31; N(s) = מקדמי [37 מעל 6]_q; סימטריה, אונימודליות, שכיח 114
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks.py:58 1b: ג׳ונסון J(37,6), ערכיות k_d; מרחקים בנתונים; קוד במשקל קבוע
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks.py:68 2a–2d: בניות נגדיות ל־A3, דעיכה, A4, אנטרופיה
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks.py:89 2e: מניית נקודות D שמפרות E2–E7
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks.py:108 3: גודל הקודק על 4 קבוצות
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks.py:123 4: זהויות אופרטור ההפרש
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks.py:137 5: זהויות קבועות על D
+  - [x] (מדידה) discrete_combinatorial_system/verification/structural_checks.py:145 ΔABC mod 7 בין שורות סמוכות
+  - [x] (בדיקה) הרצה חוזרת (26.6 שניות): mapping/recompute/structural_checks.output.txt זהה בבייטים ל־structural_checks_log.txt (29/29 PASS)
+- [x] #266 `discrete_combinatorial_system/verification/structural_checks_log.txt`
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:1 structural_checks.py — deterministic only (no probability model)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:2 [PASS] ENUM | λ_k = x_k − k maps Δ bijectively onto partitions in a 6×31 box (0≤λ1≤…≤λ6≤31) | 2,324,784 images
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:3 [PASS] ENUM | row-sum count N(s), s=21..207, equals the coefficients of the Gaussian binomial [37 choose 6]_q | 187 coefficients
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:4 [PASS] ENUM | N(s) is symmetric (N(s)=N(228−s)) and unimodal; mode s=114
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:5 [PASS] ENUM | Johnson graph J(37,6): valencies k_d = C(6,d)·C(31,d), sum = C(37,6) | [1, 186, 6975, 89900, 471975, 1019466, 736281]
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:6 [PASS] ENUM | observed Johnson distances d = 6 − |A∩B| over all C(328,2) pairs (descriptive) | {1: 2, 2: 150, 3: 2162, 4: 10935, 5: 23575, 6: 16804}
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:7 [PASS] ENUM | the 328 incidence vectors form a constant-weight code (length 37, weight 6); min Hamming distance = 2·(6 − max overlap) | max overlap 5 → d_min = 2
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:8 [PASS] CONSTR | A3 is not implied by D: a valid 3-point set in D has corr(Q,W) < 0 | corr = -0.996
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:9 [PASS] CONSTR | correlation decay is not implied by D: a valid set has corr(Q,Y) > corr(Q,W) | corr(Q,W)=-0.982, corr(Q,Y)=1.000
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:10 [PASS] CONSTR | A4 is not implied by D: the product structure Δ×[7] admits a valid set with corr(c,Q) = 1
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:11 [PASS] ENUM | product structure: every pair (A, c) with A∈Δ, c∈[7] is in D (no constraint links c to A except the derived D5–D9) | |D| = |Δ|·7 = 16,273,488
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:12 [PASS] CONSTR | H(Q) < log2 32 is not implied by D: a valid 32-point set has H(Q) = 5 exactly
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:13 [PASS] ENUM | Gibbs bound: for any multiset on k values H ≤ log2 k (Q..Y: log2 32 = 5; c: log2 7)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:14 [PASS] CONSTR | E1 not implied by D: D contains duplicate-free and duplicate-containing multisets alike (P1–P3 are per-point)
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:15 [PASS] ENUM | E2 c ∈ {R,T,Y}: number of points of D violating the observed property (structure allows them; data contain none) | 16,506 points
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:16 [PASS] ENUM | E3 pos(c) ≥ 5: number of points of D violating the observed property (structure allows them; data contain none) | 10,202 points
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:17 [PASS] ENUM | E4 Q ≥ 24: number of points of D violating the observed property (structure allows them; data contain none) | 21,021 points
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:18 [PASS] ENUM | E5 Y ≤ 10: number of points of D violating the observed property (structure allows them; data contain none) | 1,470 points
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:19 [PASS] ENUM | E6 ≥5 consecutive values: number of points of D violating the observed property (structure allows them; data contain none) | 7,168 points
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:20 [PASS] ENUM | E7 sum ∉ [41,182]: number of points of D violating the observed property (structure allows them; data contain none) | 31,164 points
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:21 [PASS] CODE | verify_codec file size = 2 + ⌈⌈328·log2|D|⌉/8⌉ = 985 bytes for ANY 328 points of D (the length is computed from len(rows) and |D| only, lines 127–129) | {'data (file order)': 985, 'data (sorted)': 985, 'first 328 points of D': 985, 'last 328 points of D': 985}
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:22 [PASS] CODE | consequence: the 985-byte result describes the code (fixed-length enumerative code on D), not the data; it is not evidence of compressibility or incompressibility of the 328 rows
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:23 [PASS] ALG | differencing identity: corr(Δz_t,Δz_{t+1}) = (2ρ1 − 1 − ρ2)/(2(1−ρ1)) — determined by the lag-1,2 autocorrelations of z itself | ρ1=0.0262, ρ2=-0.0269 → predicted -0.4727, observed -0.4728
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:24 [PASS] ALG | differencing identity: corr(z_t, Δz_t) = −√((1−ρ1)/2) | predicted -0.6978, observed -0.6978
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:25 [PASS] ALG | consequence: −0.47 and −0.70 carry no information beyond ρ1(z)=0.026 and ρ2(z); they are not independent findings
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:26 [PASS] ENUM | "Σgaps=36" holds on all of D ⇒ constant function on the state space; it separates no states and no orbits
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:27 [PASS] ENUM | "Σslack=31" holds on all of D ⇒ constant function on the state space; it separates no states and no orbits
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:28 [PASS] ENUM | "ΣA+ΣAᶜ=703" holds on all of D ⇒ constant function on the state space; it separates no states and no orbits
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:29 [PASS] ENUM | "z mod 7 = c−1" holds on all of D ⇒ constant function on the state space; it separates no states and no orbits
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:30 [PASS] ENUM | internal clock steps ΔABC mod 7 between consecutive rows (count): all 7 steps occur ⇒ c is not a constant-step cyclic counter | [(0, 45), (1, 63), (2, 45), (3, 39), (4, 42), (5, 43), (6, 50)]
+  - [x] (בדיקה) discrete_combinatorial_system/verification/structural_checks_log.txt:31 TOTAL: 29 checks, 29 PASS, 0 FAIL.
+  - [x] (בדיקה) השוואה ל־mapping/recompute/structural_checks.output.txt: זהה בבייטים (cmp)
 
 ## examiner_recomputation
 

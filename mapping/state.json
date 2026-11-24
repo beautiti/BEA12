@@ -2901,6 +2901,325 @@
    "t": "2026-11-24 06:49:21Z",
    "type": "note",
    "text": "תיקון אי־התאמות פנימיות לבקשת המשתמשת: README.md:10 (122→123 שורות), README.md:29 (25→28 המרות), SYNTHESIS.md:5 (122→123, 25→28), REGISTRY_LOG.md:131 (T12/T13→T18–T21). המספרים אומתו: FINDINGS_TABLE מכיל 123 שורות, CONVERSIONS מכיל 28. הממצאים במרשם נשארו, והסטטוס עודכן מ'דורש בירור' ל'מתועד בקובץ' עם הערת תיקון. הגיבוב של הקבצים השתנה; הגיבוב שביומן הוא של הגרסה שנקראה."
+  },
+  {
+   "t": "2026-11-24 06:49:40Z",
+   "type": "open",
+   "n": 238,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py",
+   "sha256": "4b1fd223a1ffef90faaf629ba2dd4aad1635ab145f50720f314def0947fc41b6",
+   "lines": 62,
+   "bytes": 5431,
+   "mode": "קריאה מלאה (cat -n, 62 שורות); לא הורץ — קלט חסר",
+   "summary": "מחולל הדוח הסופי 'דוח מיפוי מאומת': מסדר מחדש את הדוח לשלושה חלקים ונספחים, מוסיף הגדרת מבנה מפורשת ומיישב 10.108 מול 12.510 ביט (ההפרש 2.402 = P3)."
+  },
+  {
+   "t": "2026-11-24 06:50:02Z",
+   "type": "open",
+   "n": 239,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py",
+   "sha256": "47c31304d5bca484415c6399623aa6a5e345024f91f385286a0bbbf3837091bf",
+   "lines": 153,
+   "bytes": 15864,
+   "mode": "קריאה מלאה (cat -n, 153 שורות) והרצה חוזרת על עותק",
+   "summary": "מחולל 'דוח מיפוי מתמטי': הגדרות, אקסיומות ומשפט אי־התלות, עוצמות, ייצוגים שקולים, חלוקת D, משפטי D1–D11 ו־G1–G3 עם הוכחות, ביטים, תאים מותרים, חוקי אסור/מותר. הורץ מחדש: 0 הפניות PASS שלא נמצאו."
+  },
+  {
+   "t": "2026-11-24 06:50:19Z",
+   "type": "open",
+   "n": 240,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py",
+   "sha256": "bb24ccd496bd603305238a17bd5bf54522109bdf0ebb052e956781918ad32ae9",
+   "lines": 37,
+   "bytes": 2103,
+   "mode": "קריאה מלאה (cat -n, 37 שורות) והרצה חוזרת",
+   "summary": "מקודד/מפענח/מאמת שורות אמיתיות בלבד (רפיונות, הלוך־חזור, 37 ביט, ABC 3 ביט, z 24 ביט); לא מייצר שורות. הורץ מחדש: 328 שורות, הלוך־חזור תקין."
+  },
+  {
+   "t": "2026-11-24 06:50:47Z",
+   "type": "open",
+   "n": 241,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py",
+   "sha256": "4c443495d4b3b56bc37815b9bd50860bfd6c91abbf131810a15eaedbd8b5be65",
+   "lines": 130,
+   "bytes": 13685,
+   "mode": "קריאה מלאה (cat -n, 130 שורות) והרצה חוזרת",
+   "summary": "מחולל 'דוח מבנה מאומת' (HTML) מתוך facts.json: אימות, המבנה, חוקי עמודה בודדת וזוגות, מבנה תלות בפועל (לא חוק), חפיפות, טבלת 10 איסורים. הורץ מחדש בהצלחה."
+  },
+  {
+   "t": "2026-11-24 06:51:14Z",
+   "type": "open",
+   "n": 242,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py",
+   "sha256": "800e536d9dc264c8ee63846669615c0372a68f1adb5ce27a4f8df27065f61dd0",
+   "lines": 182,
+   "bytes": 20616,
+   "mode": "קריאה מלאה (cat -n, 182 שורות) והרצה חוזרת",
+   "summary": "מחולל הדוח השני: 'הגדרת מבנה' בחמישה תנאים ושלושה קריטריונים, H1–H7 ו־A1–A4, 342 הפרעות, אות מול רעש, ייצוגים R1–R9, פירוק ליחיד, קולמוגורוב ואנטרופיה, טבלת חוקים מול קריטריונים; מסקנה: A4 לא עומד במבחן הרעש. הורץ מחדש והערכים תואמים."
+  },
+  {
+   "t": "2026-11-24 06:51:14Z",
+   "type": "open",
+   "n": 243,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/chi_D.py",
+   "sha256": "ded3a726e51407046815d91ea48b4cca7608eedaf17a103fa67081883b8889cf",
+   "lines": 87,
+   "bytes": 4269,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#20",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/chi_D.py` (#20). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:51:14Z",
+   "type": "open",
+   "n": 244,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/constraints.py",
+   "sha256": "19920553d75b7147ba70b2a4668698c88981697071e2abfe388ee5aea268ea3c",
+   "lines": 131,
+   "bytes": 10250,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#21",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/constraints.py` (#21). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:51:14Z",
+   "type": "open",
+   "n": 245,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/facts4q.py",
+   "sha256": "a2de6dbb8a6fbc727188cbf697fc0051376a5f233a4f5c1b5d807182868a17aa",
+   "lines": 24,
+   "bytes": 1763,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#22",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/facts4q.py` (#22). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:51:14Z",
+   "type": "open",
+   "n": 246,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/filter_enum.py",
+   "sha256": "fa2c33b333d197b65907a88409397259e743857bd4b8f22ff17a787cacb887fb",
+   "lines": 65,
+   "bytes": 3596,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#23",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/filter_enum.py` (#23). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:51:15Z",
+   "type": "open",
+   "n": 247,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_axioms.py",
+   "sha256": "acc6b20672ced6a75fa4ae42973352d870782107ac186e4f735e573c431c7a81",
+   "lines": 189,
+   "bytes": 14548,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#24",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/math_axioms.py` (#24). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:51:15Z",
+   "type": "open",
+   "n": 248,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_structure.py",
+   "sha256": "77862def90512eb56b951218e1237732a875c19d345d62bf799be2fe6ebf29c4",
+   "lines": 113,
+   "bytes": 8326,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#25",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/math_structure.py` (#25). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:51:40Z",
+   "type": "open",
+   "n": 249,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py",
+   "sha256": "644cadb16603c958b889ba1f3927876bf71aa4ff19bdc5b16c4ee51e87af51ea",
+   "lines": 33,
+   "bytes": 2012,
+   "mode": "קריאה מלאה (cat -n, 33 שורות) והרצה חוזרת",
+   "summary": "סורק את 22 העוקבים של z_328 בסדר colex על D, כאשר z_last מחושב מהנתונים. השורות שנוצרות הן נקודות של המרחב ולא תחזית. ה־docstring מתאר בטעות את B-2. הורץ מחדש."
+  },
+  {
+   "t": "2026-11-24 06:51:47Z",
+   "type": "open",
+   "n": 250,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py",
+   "sha256": "e9a9990885b9816e1d402aba1b58ad9cef405e2706da20dc6ead7c6184155be8",
+   "lines": 30,
+   "bytes": 1756,
+   "mode": "קריאה מלאה (cat -n, 30 שורות) והרצה חוזרת",
+   "summary": "סורק את z = 328..349 מתחילת המרחב ומשייך אותם לשורות 329–350, ובכך מבלבל בין מספר שורה לבין z (REGISTRY_LOG B-2). הורץ מחדש: שורה 329 = (1,4,5,6,7,9,7)."
+  },
+  {
+   "t": "2026-11-24 06:51:54Z",
+   "type": "open",
+   "n": 251,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py",
+   "sha256": "2424d79d3318801e7e1ac965819e58d9f33dc444cdeb2b89e3cf7302ee934dd0",
+   "lines": 30,
+   "bytes": 1736,
+   "mode": "קריאה מלאה (cat -n, 30 שורות) והרצה חוזרת",
+   "summary": "סורק את 22 העוקבים של z_328 = 2,249,807, ערך קבוע בקוד. הורץ מחדש: הפלט זהה בבייטים לזה של matrix_350_from328."
+  },
+  {
+   "t": "2026-11-24 06:51:54Z",
+   "type": "open",
+   "n": 252,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/recheck_table.py",
+   "sha256": "34e301012e0fef2cf27df6de08e48f150d623ec971b3fd1aa3c9030142f85f7a",
+   "lines": 63,
+   "bytes": 5080,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#26",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/recheck_table.py` (#26). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:51:54Z",
+   "type": "open",
+   "n": 253,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_log.py",
+   "sha256": "bdc4fe60798090ce7c18d9872277b817ddce63f20ec3a2b427377bc393bcf1c5",
+   "lines": 116,
+   "bytes": 8887,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#28",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/structure_log.py` (#28). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:51:54Z",
+   "type": "open",
+   "n": 254,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_tests.py",
+   "sha256": "05ed3fa621fc31ab329d698a11b62533c6f4d897ac9be486948b57dc65c44d4b",
+   "lines": 176,
+   "bytes": 10199,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#29",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/structure_tests.py` (#29). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:51:55Z",
+   "type": "open",
+   "n": 255,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_answers.py",
+   "sha256": "8dafdf50d97532057feae490fcf987746b2a3a8ae9def932f039352865966f6d",
+   "lines": 109,
+   "bytes": 6070,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#30",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/verify_answers.py` (#30). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:51:55Z",
+   "type": "open",
+   "n": 256,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_structure.py",
+   "sha256": "3a771bfabb482d324d62453d0a235f5a01e57b4dd8d7f613bdc78f9d832a1534",
+   "lines": 193,
+   "bytes": 9755,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#31",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/verify_structure.py` (#31). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:51:55Z",
+   "type": "open",
+   "n": 257,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/why_329.py",
+   "sha256": "10c53eb109d64fe60da0e442bae68890827879fc4e8ed80f7687cd60b41ffd6f",
+   "lines": 27,
+   "bytes": 1790,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#32",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/why_329.py` (#32). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:51:55Z",
+   "type": "open",
+   "n": 258,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/codec/verify_codec.py",
+   "sha256": "452aaf5261d74b49f49de5c8fa7b3729ef3347ca45e3a5b3029ecbd30eb873a8",
+   "lines": 264,
+   "bytes": 13980,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#101",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/codec/verify_codec.py` (#101). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:51:55Z",
+   "type": "open",
+   "n": 259,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/data/table7_sorted.csv",
+   "sha256": "0e4f1c1232bfd44bbfc160b67988047dbf29ff0ae2f000a2754578d9d8d9997f",
+   "lines": 329,
+   "bytes": 15419,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#181",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/uploads/d20451ca-table7_sorted.csv` (#181). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-24 06:52:28Z",
+   "type": "open",
+   "n": 260,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py",
+   "sha256": "30d689039d7106c711dc3bc93efa80a07998faf67ddee04db9f7bd9e994924f9",
+   "lines": 133,
+   "bytes": 15917,
+   "mode": "קריאה מלאה (cat -n, 133 שורות); בדיקת התמלול (שורות 1–31) הורצה מחדש",
+   "summary": "מחולל 'מסמך מאוחד': תמלול תמונה 1 לטבלה T2 ואימותו מול הנתונים (7/7), סעיף 6 (ביטים ואנטרופיה), סעיף 7 (חוקים מול קריטריונים), הטקסט שהודבק (P1–P3, D, E1–E7, 12.51 ביט), תיקון ל־H5, ונספח תמונות (חסרות)."
+  },
+  {
+   "t": "2026-11-24 06:52:49Z",
+   "type": "open",
+   "n": 261,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py",
+   "sha256": "3a7a623cdf82e6afde382da7bf53d645cf99940f73684b5b0d82a624a04d6f6f",
+   "lines": 168,
+   "bytes": 11307,
+   "mode": "קריאה מלאה (cat -n, 168 שורות) והרצה חוזרת",
+   "summary": "בונה את constraints_D_G.xlsx: 30 אילוצי D לכל שורה (Python ונוסחאות Excel), דרגות G1, CDF G2, הפרשים G3, וגיליון Checks עם 85 בדיקות. הורץ מחדש: 30 / 85, והספירות זהות ל־constraints.txt."
+  },
+  {
+   "t": "2026-11-24 06:53:05Z",
+   "type": "open",
+   "n": 262,
+   "path": "discrete_combinatorial_system/verification/REPRODUCTION.md",
+   "sha256": "c72c5b364b7e17ffb3fc612e7178e2a9cb7fd6da3483c5a7de65190271abb350",
+   "lines": 31,
+   "bytes": 2497,
+   "mode": "קריאה מלאה (cat -n, 31 שורות)",
+   "summary": "תיעוד השחזור: 15/15 לוגים של A זהים, פלטי סקריפטי B, structural_checks.py (29/29, ארבעה סוגי בדיקה), והסרת null_model_tests.py."
+  },
+  {
+   "t": "2026-11-24 06:53:25Z",
+   "type": "open",
+   "n": 263,
+   "path": "discrete_combinatorial_system/verification/segments_checks.py",
+   "sha256": "138da9ca660439e592a0af755692397136cbf17d5898b9536d05db393d289e11",
+   "lines": 133,
+   "bytes": 9439,
+   "mode": "קריאה מלאה (cat -n, 133 שורות) והרצה חוזרת (0.4 שניות)",
+   "summary": "בדיקות דטרמיניסטיות על הקובץ המלא (4,558 שורות, 11 מקטעים): חישוב מחדש, פרמטרי מקטע, יחס המיזוג, מיקום table7 (סדר הפוך), מצבים חוזרים, וכללי ניווט בכיוון הנכון. ההרצה החוזרת זהה בבייטים ללוג."
+  },
+  {
+   "t": "2026-11-24 06:53:47Z",
+   "type": "open",
+   "n": 264,
+   "path": "discrete_combinatorial_system/verification/segments_checks_log.txt",
+   "sha256": "761b00da32feab82498433ddeeca9216ee79488c50066f1f2fd80fa5a82190e3",
+   "lines": 50,
+   "bytes": 9179,
+   "mode": "קריאה מלאה (cat -n, 50 שורות) והשוואת cmp להרצה החוזרת",
+   "summary": "לוג segments_checks: RECOMP (שורה גולמית אחת לא ממוינת, 4558/4558), פרמטרים של 11 מקטעים, יחס המיזוג לפי מקטע, table7 בסדר הפוך, 6 שורות אחרונות, 'שורה 329' בפועל, 3 סתירות לניווט מסדר ראשון, 0 התאמות ניווט בכל המקטעים. זהה בבייטים להרצה החוזרת."
+  },
+  {
+   "t": "2026-11-24 06:54:40Z",
+   "type": "open",
+   "n": 265,
+   "path": "discrete_combinatorial_system/verification/structural_checks.py",
+   "sha256": "64c8f226111f53a1f601fcb67cb03b9f37624f39b8600b6a16bb054a7b5f8382",
+   "lines": 150,
+   "bytes": 10642,
+   "mode": "קריאה מלאה (cat -n, 150 שורות) והרצה חוזרת",
+   "summary": "בדיקות מבניות דטרמיניסטיות: חלוקות בתיבה ובינום גאוסי, ג׳ונסון, בניות נגדיות (A3, דעיכה, A4, אנטרופיה, E1), מניית מפרי E2–E7, גודל הקודק, זהויות ההפרש, זהויות קבועות, ΔABC mod 7. הורץ מחדש: זהה ללוג."
+  },
+  {
+   "t": "2026-11-24 06:54:40Z",
+   "type": "open",
+   "n": 266,
+   "path": "discrete_combinatorial_system/verification/structural_checks_log.txt",
+   "sha256": "9a96a102bb1aef2a8c3bb4fb882cf728d0cd094fc4e940ada0ed593ad97802f9",
+   "lines": 31,
+   "bytes": 4237,
+   "mode": "קריאה מלאה (cat -n, 31 שורות) והשוואת cmp",
+   "summary": "לוג structural_checks: 29/29 PASS. זהה בבייטים להרצה החוזרת."
   }
  ],
  "items": {
@@ -9271,6 +9590,944 @@
     "text": "חישוב חוזר של סעיף 7.7: mapping/recompute/zipB/build_constraints_77.py → ALL True (11/11)",
     "kind": "test"
    }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py": [
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py:3 קלט: structure_report_v3.html, facts.json, verification_log.txt, machine_output_analysis.txt",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py:33 מסדר את פרקי הדוח לשלושה חלקים: המבנה (1.1–1.4), עובדות ואילוצים (2.1–2.5), חוקים (3.1), ושני נספחים",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py:17 המבנה: 328 נקודות שונות בתוך D = Δ × {1..7}; |Δ| = 2,324,784, |D| = 16,273,488; P1–P3 קובעים הכול",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py:47 10.108 ביט (מוצא 37⁶×7, אחרי P3) מול 12.510 ביט (מוצא 37⁷); ההפרש 2.402 = התרומה של P3",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py:54 structure_log.py מאמת מחדש את כל הטענות ב־Python טהור ומדפיס sha256 ו־PASS/FAIL",
+    "kind": "claim"
+   },
+   {
+    "text": "לא הורץ: structure_report_v3.html, verification_log.txt ו־machine_output_analysis.txt חסרים (REGISTRY_LOG §3.4)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py": [
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:24 הגדרות: Ω₀, Δ, D, נקודה (A,c), 𝒟, pos(c), S",
+    "kind": "definition"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:34 אקסיומות P1, P2, P3",
+    "kind": "definition"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:36 משפט 1.1: נקודה של Ω₀ ב־D ⇔ P1∧P2∧P3",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:37 משפט 1.2: האקסיומות בלתי תלויות (תמורה, הזזה, התעלמות מ־c)",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:42 עוצמות: Ω₀ 37⁷, Δ C(37,6), D 7·C(37,6), |D|/|Ω₀| = 1/5,833.53",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:50 ייצוגים שקולים: מרווחים, 0/1, שיקוף, S",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:57 D₌ (c∈A) = 7·C(36,5) = 2,638,944; D≠ = 13,634,544",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:67 D1–D11 עם הוכחות ונוסחת N(v)",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:86 G1–G3 עם הוכחות",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:94 ביטים: 36.466 → +P3 → +D4 → +P2; סך 12.510153",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:104 תאים: 222/192/30; זוג 1024/528/496; (X_k,c) 224/224/0",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:112 F = D; Ω₀∖D = V₁∪V₂∪V₃",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:137 𝒟 ⊂ D ומקיים את כל חוקי חלק 3; D5 הוא החוק היחיד שהמבנה מתיר להפר, בנקודה ({1..6},7) שלא מופיעה ב־𝒟",
+    "kind": "claim"
+   },
+   {
+    "text": "הרצה חוזרת: mapping/recompute/zipB/math_report (math_log = math_structure.txt) → \"ok unresolved PASS refs: 0\"; העוצמות חושבו מחדש: 5833.53, 2,638,944, 13,634,544, 12.510153",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py": [
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py:5 No row is ever generated: the script only encodes, decodes and verifies rows it is given",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py:10 slack, from_slack, rank colex",
+    "kind": "definition"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py:15 valid: 1≤Q, Y≤37, סדר חזק, 1≤c≤7",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py:18 incidence 37 ביט, ABC 3 ביט, z = 7·rank + (c−1) ב־24 ביט",
+    "kind": "definition"
+   },
+   {
+    "text": "הרצה חוזרת: mapping/recompute/zipB/build_matrix.output.txt → rows written 328; rows 329..350 not written; roundtrip_ok בכל 328; z שורה 328 = 2,249,807",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py": [
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:2 קלט: facts.json (פלט verify_structure.py)",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:17 פרק 0: אימות — זהות קובצי הקלט ו־67 השוואות מימוש כפול",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:27 פרק 1: 328 נקודות שונות בתוך D; בלוק א׳ שרשרת Q≺…≺Y, בלוק ב׳ ABC",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:42 פרק 2.1: תחום מקום k..31+k, ABC 1..7",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:45 פרק 2.2: עמודה×ערך — 30 אסורים (0 תפוסים), 192 מותרים, 158 תפוסים; רשימת הריקים; value_totals; abc_counts",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:55 פרק 2.3: חוק 1 \"שולט סטוכסטי\" ו־חוק 2 דרגות; אסור חציית CDF",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:59 טבלת cdf_chain וזהות הממוצעים = 36",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:66 פרק 3.1: X_j−X_i ∈ [j−i, 31+j−i]; טבלת 15 זוגות",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:71 פרק 3.2: 224 תאים ל־(X_k,ABC); ABC>Y אסור פרט ל־({1..6},7); ABC שווה לשתי עמודות אסור",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:79 פרק 4: \"מבנה התלות בפועל ... אין חוק מתמטי שמחייב אותם\" — פירסון, ספירמן, ערכים עצמיים, דרגה",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:94 פרק 5: חפיפות בין 53,628 זוגות; \"המבנה לא מגדיר כלל על סדר השורות\"",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:99 פרק 6: טבלת 10 איסורים, 0 הפרות בכל אחד",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:114 ערכים קבועים בקוד: 143–223 מתוך 528 לזוג; 97–145 מתוך 224 לזוגות ABC",
+    "kind": "measurement"
+   },
+   {
+    "text": "הרצה חוזרת: mapping/recompute/zipB/structure_report.html מתוך mapping/recompute/sp/facts.json → ok 15021; הערכים הקבועים בשורות 114–115 תואמים (143–223, 97–145)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py": [
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:3 קלט: tests.json (structure_tests), facts.json (verify_structure)",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:17 \"הגדרת מבנה\": שורד הפרעה, לא תלוי בחוקר, מצמצם אי־ודאות, בולט על רקע רעש, תחת אילוץ; 3 קריטריונים אפיסטמיים: אי־תלות בייצוג, פירוק ליחיד, קולמוגורוב",
+    "kind": "definition"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:29 פרק 0: מימוש כל קריטריון (342 תת־קבוצות: 328 LOO, 10 בלוקים, 4 חצאים; שני מימושים + Excel; 8 ייצוגים; פירוק לשורות; ספירת ביטים; אנטרופיה מול log₂; יחס |ערך|/רוחב טווח)",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:42 פרק 1: H1–H7 (חוקים לכל שורה), A1–A4 (תכונות מערך)",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:61 פרק 2: H1–H7 בכל 342 תת־הקבוצות; A1–A4 טווחים תחת הפרעה",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:86 פרק 3: אות מול רעש — רוחב הרעש תחת 10 בלוקים, יציבות סימן על 338 הפרעות",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:99 פרק 4: ייצוגים R1–R9",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:116 פרק 5: פירוק ליחיד — H שורה אחר שורה, A2 להפרשים, A1 לשורות, A3/A4 לזוגות (קנדל) ושורות (פירסון)",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:134 פרק 6: \"מורכבות קולמוגורוב עצמה אינה ניתנת לחישוב ... אורך תיאור מדויק בספירה ... חסם עליון\"",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:157 פרק 7: טבלת חוקים מול 4 קריטריונים",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:170 חוקים שעומדים בכל הקריטריונים: H1–H7, A1, A2, A3",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:171 A4 לא עומד במבחן הרעש: הסימן מתהפך ב־4 מתוך 6 זוגות (Q, R, T, Y מול ABC)",
+    "kind": "claim"
+   },
+   {
+    "text": "הרצה חוזרת: mapping/recompute/zipB/build_report2.output.txt → ok 3.680 36.251 0.0099 1.0721 (תואם O22: 3.68–36.25, O24: 0.01–1.07)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/chi_D.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/chi_D.py (#20)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/constraints.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/constraints.py (#21)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/facts4q.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/facts4q.py (#22)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/filter_enum.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/filter_enum.py (#23)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_axioms.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/math_axioms.py (#24)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_structure.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/math_structure.py (#25)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py": [
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py:1 docstring: Rows 1..328 real data; rows 329..350 points of D with z = 328..349 ... points of the SPACE, not observed rows and not a forecast",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py:9 slack, from_slack, rank colex, unrank, decode z → (A, c)",
+    "kind": "definition"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py:21 z_last מחושב מהשורה האחרונה בנתונים: 7*rank(a_last)+(c_last−1)",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py:24 scan = z_last+1 .. z_last+22",
+    "kind": "measurement"
+   },
+   {
+    "text": "הרצה חוזרת: mapping/recompute/zipB/matrix_350_from328.output.txt + .csv → z_last = 2249807; שורה 329 = (5,9,12,21,22,28,2), z = 2,249,808; שורה 350 z = 2,249,829; הפלט זהה בבייטים לזה של matrix_350_scan_v2",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py": [
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py:1 docstring: Rows 1..328 real data; rows 329..350 points of D with z = 328..349 ... points of the SPACE, not observed rows and not a forecast",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py:9 slack, from_slack, rank colex, unrank, decode z → (A, c)",
+    "kind": "definition"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py:21 scan = decode(z) for z in range(len(data), 350) → z = 328..349",
+    "kind": "measurement"
+   },
+   {
+    "text": "הרצה חוזרת: mapping/recompute/zipB/matrix_350_scan.output.txt + .csv → שורה 329 = (1,4,5,6,7,9,7), z = 328; שורה 350 z = 349",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py": [
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py:1 docstring: Rows 1..328 real data; rows 329..350 points of D with z = 328..349 ... points of the SPACE, not observed rows and not a forecast",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py:9 slack, from_slack, rank colex, unrank, decode z → (A, c)",
+    "kind": "definition"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py:21 scan = z 2249807+1 .. +22 (ערך קבוע בקוד)",
+    "kind": "measurement"
+   },
+   {
+    "text": "הרצה חוזרת: mapping/recompute/zipB/matrix_350_scan_v2.output.txt + .csv → שורה 329 = (5,9,12,21,22,28,2), z = 2,249,808; זהה בבייטים ל־matrix_350_from328",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/recheck_table.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/recheck_table.py (#26)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_log.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/structure_log.py (#28)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_tests.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/structure_tests.py (#29)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_answers.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/verify_answers.py (#30)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_structure.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/verify_structure.py (#31)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/why_329.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/why_329.py (#32)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/codec/verify_codec.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/codec/verify_codec.py (#101)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/data/table7_sorted.csv": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/uploads/d20451ca-table7_sorted.csv (#181)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py": [
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:11 טבלה T2 (תמלול תמונה 1): n, min, 5%, Q1, חציון, ממוצע, Q3, 95%, max, ס\"ת, IQR, הטיה, גבנוניות, שכיח לכל 7 עמודות; למשל Y: הטיה −1.59, גבנוניות 3.31, שכיח 37",
+    "kind": "data"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:19 B2: שורות בחסם התחתון [67,10,1,2,1,1,38], בעליון [1,1,1,2,5,50,43], ערכים שונים [23,26,30,29,29,21,7]",
+    "kind": "data"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:27 בדיקת התמלול מול הנתונים הגולמיים: n, min, max, חציון, ממוצע, ס\"ת, שכיח, ערכים שונים, ספירת קצוות",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:50 סעיף 6: 37⁶×7 = 17,960,084,863; C(37,6)×7 = 16,273,488; 0.000906 (1 מתוך 1,104); 34.064/23.956/10.108 ביט; 3,315.4; 21.149; 17.310",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:60 אנטרופיות שוליות ומרחקן מהחסם: 1.224, 0.558, 0.392, 0.483, 0.658, 1.331, 0.017; אנטרופיות מרווחים",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:70 סעיף 7: טבלת חוקים מול קריטריונים (העתק מ־build_report2); A3: 3.84 ביטים כש־Q ידוע",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:83 A4 לא עומד במבחן הרעש: יחס 0.01–1.07 מול 3.7–36.3",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:84 תמונה 3 היא חלק מתמונה 2",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:89 טקסט מודבק: P1 107, P2 205, P3 81 שורות הדוקות, 342/342",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:94 D3: Q–W 53, Q–R שורה 62; Q–T, Q–Y, W–Y לא הדוקים; D1.3 רק בשורה 291",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:97 12.51 ביט לשורה, 4,104 ביט למערך; P3 2.402, D4 0.616, P2 9.492",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:100 הבהרה: 10.108 מול 12.51 — נקודות מוצא שונות, ההפרש 2.402 = P3",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:104 E1–E7 מתקיימים ושורדים, אך אינם נגזרים — עובדות שנמדדו",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:117 תיקון ל־H5: ABC ≤ Y נכשל בנקודה אחת בדיוק ((1..6),7), שלא מופיעה בנתונים",
+    "kind": "claim"
+   },
+   {
+    "text": "הרצה חוזרת של שורות 1–31 (בדיקת התמלול): mapping/recompute/zipB/build_doc_check.output.txt → 7 of 7 columns. שאר הסקריפט לא הורץ: התמונות img1–3 ו־charts.png חסרות. חושב מחדש: 21.149−17.310 = 3.839; 12.510153×328 = 4,103.3",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py": [
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:1 Builds constraints_D_G.xlsx: full row lists for D1-D11 and G1-G3; values computed in Python AND re-computed by Excel formulas",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:23 הגדרת 30 אילוצי D (D1.1–D1.6, D2, 15×D3, D4–D11) עם פונקציית \"מתקיים\", \"דוק\" ונוסחת Excel מקבילה",
+    "kind": "definition"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:35 D5: \"דוק\" = Y−ABC מינימלי (mnYc מחושב מהנתונים)",
+    "kind": "definition"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:51 גיליונות README, D_rows, D_summary, G1_ranks, G2_cdf, G3_rows, Checks",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:125 תיקון בקוד: בדיקת Excel ב־G2 משווה את הפרש הנוסחאות להפרש Python ול־≥0",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:150 Checks: 85 בדיקות Python מול Excel",
+    "kind": "test"
+   },
+   {
+    "text": "הרצה חוזרת: mapping/recompute/zipB/build_xlsx.output.txt → D constraints: 30 | check rows: 85; D_summary: כל 30 האילוצים 328/0; ספירות ההדוקות זהות ל־constraints.txt (#217). נוסחאות Excel לא חושבו (אין מנוע Excel)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/verification/REPRODUCTION.md": [
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:4 - **סביבה:** Python 3, ‏pandas, ‏numpy, ‏openpyxl. עותק נקי של `scripts_14/`. פקודה: `bash run_all.sh`.",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:5 - **השוואה:** כל לוג מול `expected_logs/`, אחרי סינון שורות `outdir` ו־`sha256 *.py`, שתלויות במיקום ההרצה.",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:6 - **תוצאה: 15/15 לוגים זהים.** שני ה־FAIL הידועים (4-SIEVE, ‏codec 52) שוחזרו בדיוק.",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:11 | `matrix_350_scan.py` | שורה 329 = (1,4,5,6,7,9,7), כלומר z = 328 |",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:12 | `matrix_350_scan_v2.py` / `matrix_350_from328.py` | שורה 329 = (5,9,12,21,22,28,2), כלומר z = 2,249,808 |",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:13 | `build_matrix.py` | 328 שורות. לא נכתבו 329–350, כי אין להן נתונים אמיתיים |",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:14 | `xl/build_xlsx.py` | 30 אילוצי D, ‏85 שורות בדיקה |",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:16 את סקריפטי `build_*` שמפיקים HTML לא הרצתי. חלק מהקלט שלהם חסר (REGISTRY_LOG סעיף 3.4).",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:19 **דטרמיניסטיות בלבד: אין מודל הסתברותי, אין מספרים אקראיים, אין ערכי p.** ארבעה סוגי בדיקה:",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:20 - **[ENUM]** מנייה מלאה: חלוקות בתיבה ובינום גאוסי, ג'ונסון, מניית הנקודות שמפרות את E2–E7, פונקציות קבועות.",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:21 - **[CONSTR]** בנייה של קבוצות חוקיות ב־D, שמוכיחה ש־A3 (שני חלקיו), ‏A4, האנטרופיה ו־E1 אינם נגזרים מהמבנה.",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:22 - **[CODE]** גודל הקודק הוא 985 בתים לכל 328 נקודות של D (נבדק על 4 קבוצות).",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:23 - **[ALG]** זהויות אופרטור ההפרש: ‏−0.4727 ו־−0.6978 נובעים מ־ρ₁ ומ־ρ₂.",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:25 **תוצאה: 29/29 PASS.** לוג: `structural_checks_log.txt`. הרצה:",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:27 python3 structural_checks.py ../sources/zip_A_scripts_14/scripts_14/uploads/d20451ca-table7_sorted.csv",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/REPRODUCTION.md:31 `null_model_tests.py` ותוצריו הוסרו. הקובץ השווה את הנתונים למודל של דגימה אחידה. ההנחה הזו לא הוכחה, והיא לא ניתנת להוכחה לפי הקורפוס, ולכן הוסרה וכל התוכן שנשען עליה הוסר איתה. ההיסטוריה שמורה ב־git.",
+    "kind": "claim"
+   },
+   {
+    "text": "השוואה להרצות החוזרות שלנו: 11 הלוגים הייחודיים של A (#213–#227) תואמים; matrix_350 ×3, build_matrix ו־build_xlsx (#240, #249–#251, #261) נותנים בדיוק את הפלט שבשורות 11–14",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/verification/segments_checks.py": [
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks.py:4 סוגי בדיקה: RECOMP, SEG, MERGE, ORDER, DET, NAV; דטרמיניסטיות בלבד",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks.py:36 RECOMP: P2 בשורות הגולמיות כפי שנרשמו",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks.py:39 RECOMP: אחרי מיון, rank, z, חסמים — לכל 4,558 השורות",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks.py:45 SEG: תאריכים עולים ממש; כל מקטע בלוק רציף; פרמטרים לכל מקטע; N_A = max(y), K = max(Abc)",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks.py:61 MERGE: D6, D7, c∈A, c≤y, התפלגות pos לכל מקטע; Abc∉A במקטעים K = N_A; זהות C(N,6)(N−6) = 7·C(N,7) עבור N = 7..59",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks.py:81 ORDER: table7 = שורות הקובץ בסדר הפוך; \"שורה 329\" בפועל מול CONTINUE",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks.py:97 DET: מצב חוזר עם עוקבים שונים (מצב מלא, ווקטור אורדינלי)",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks.py:115 NAV: 5 כללים (z+1, z−1, חזרה על Δz, ממוצע Δz, lookup) בכיוון הכרונולוגי, התאמה מדויקת; מחזוריות Δz",
+    "kind": "test"
+   },
+   {
+    "text": "הרצה חוזרת: mapping/recompute/segments_checks.output.txt זהה בבייטים ל־segments_checks_log.txt (TOTAL: 24 checks, 20 PASS, 4 FAIL, 24 INFO)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/verification/segments_checks_log.txt": [
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:1 segments_checks.py — deterministic only (no probability model)",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:2 [FAIL] RECOMP | raw rows satisfy P2 (Q<W<E<R<T<y) as written | violations at rows [759]: 1983-04-19 (6, 12, 13, 31, 34, 33)",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:3 [PASS] RECOMP | after sorting each row: rank = ΣC(x_k−1,k), z = K·rank + (Abc−1), rank < C(N_A,6), 1≤x≤N_A, 1≤Abc≤K | 4558/4558",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:4 [PASS] RECOMP | colex rank does not depend on N_A (same formula in every segment; only the bound rank < C(N_A,6) changes)",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:5 [PASS] SEG | dates strictly increasing (chronological order of the file)",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:6 [PASS] SEG | each segment is one contiguous block of dates | S1 → S2 → S3 → S4 → S5 → S6 → S7 → S8 → S9 → S10 → S11",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:7 [INFO] SEG | S1: 170 rows, 1968-09-03..1971-11-30, N_A=39, K=39 | |D_s| = C(39,6)·39 = 127,242,297 | max(y)=39, max(Abc)=39, min(Q)=1, min(Abc)=1",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:8 [INFO] SEG | S2: 3 rows, 1971-12-07..1971-12-21, N_A=36, K=8 | |D_s| = C(36,6)·8 = 15,582,336 | max(y)=36, max(Abc)=8, min(Q)=2, min(Abc)=1",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:9 [INFO] SEG | S3: 521 rows, 1972-01-04..1982-01-12, N_A=39, K=39 | |D_s| = C(39,6)·39 = 127,242,297 | max(y)=39, max(Abc)=39, min(Q)=1, min(Abc)=1",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:10 [INFO] SEG | S4: 230 rows, 1982-01-19..1986-06-10, N_A=40, K=40 | |D_s| = C(40,6)·40 = 153,535,200 | max(y)=40, max(Abc)=40, min(Q)=1, min(Abc)=1",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:11 [INFO] SEG | S5: 230 rows, 1986-06-17..1990-11-06, N_A=42, K=42 | |D_s| = C(42,6)·42 = 220,323,012 | max(y)=42, max(Abc)=42, min(Q)=1, min(Abc)=1",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:12 [INFO] SEG | S6: 147 rows, 1990-11-13..1993-09-07, N_A=45, K=45 | |D_s| = C(45,6)·45 = 366,527,700 | max(y)=45, max(Abc)=45, min(Q)=1, min(Abc)=1",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:13 [INFO] SEG | S7: 354 rows, 1993-09-14..2000-07-04, N_A=49, K=49 | |D_s| = C(49,6)·49 = 685,206,984 | max(y)=49, max(Abc)=49, min(Q)=1, min(Abc)=1",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:14 [INFO] SEG | S8: 384 rows, 2000-07-08..2004-03-09, N_A=45, K=45 | |D_s| = C(45,6)·45 = 366,527,700 | max(y)=45, max(Abc)=45, min(Q)=1, min(Abc)=1",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:15 [INFO] SEG | S9: 549 rows, 2004-03-12..2009-02-24, N_A=34, K=10 | |D_s| = C(34,6)·10 = 13,449,040 | max(y)=34, max(Abc)=10, min(Q)=1, min(Abc)=1",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:16 [INFO] SEG | S10: 221 rows, 2009-02-28..2011-03-01, N_A=37, K=8 | |D_s| = C(37,6)·8 = 18,598,272 | max(y)=37, max(Abc)=8, min(Q)=1, min(Abc)=1",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:17 [INFO] SEG | S11: 1749 rows, 2011-03-05..2026-11-07, N_A=37, K=7 | |D_s| = C(37,6)·7 = 16,273,488 | max(y)=37, max(Abc)=7, min(Q)=1, min(Abc)=1",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:18 [PASS] SEG | in every segment N_A = max(y) and K = max(Abc) in the data | if N_A, K were read off the data, membership in D_s is true by construction (TAUT); if they are external alphabet sizes, it is an observation",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:19 [INFO] MERGE | S1 (K=39, N_A=39) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/170 · c≤y in 153/170 · pos dist {1: 20, 2: 26, 3: 27, 4: 21, 5: 27, 6: 32, 7: 17}",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:20 [INFO] MERGE | S2 (K=8, N_A=36) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 1/3 · c≤y in 3/3 · pos dist {1: 2, 2: 1}",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:21 [INFO] MERGE | S3 (K=39, N_A=39) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/521 · c≤y in 449/521 · pos dist {1: 85, 2: 73, 3: 80, 4: 64, 5: 62, 6: 85, 7: 72}",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:22 [INFO] MERGE | S4 (K=40, N_A=40) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/230 · c≤y in 198/230 · pos dist {1: 28, 2: 30, 3: 30, 4: 33, 5: 42, 6: 35, 7: 32}",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:23 [INFO] MERGE | S5 (K=42, N_A=42) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/230 · c≤y in 201/230 · pos dist {1: 40, 2: 28, 3: 25, 4: 35, 5: 34, 6: 39, 7: 29}",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:24 [INFO] MERGE | S6 (K=45, N_A=45) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/147 · c≤y in 122/147 · pos dist {1: 22, 2: 16, 3: 17, 4: 26, 5: 16, 6: 25, 7: 25}",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:25 [INFO] MERGE | S7 (K=49, N_A=49) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/354 · c≤y in 296/354 · pos dist {1: 42, 2: 55, 3: 58, 4: 48, 5: 50, 6: 43, 7: 58}",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:26 [INFO] MERGE | S8 (K=45, N_A=45) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/384 · c≤y in 326/384 · pos dist {1: 51, 2: 42, 3: 53, 4: 68, 5: 58, 6: 54, 7: 58}",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:27 [INFO] MERGE | S9 (K=10, N_A=34) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 95/549 · c≤y in 549/549 · pos dist {1: 232, 2: 179, 3: 108, 4: 28, 5: 2}",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:28 [INFO] MERGE | S10 (K=8, N_A=37) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 54/221 · c≤y in 221/221 · pos dist {1: 134, 2: 69, 3: 17, 4: 1}",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:29 [INFO] MERGE | S11 (K=7, N_A=37) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 294/1749 · c≤y in 1749/1749 · pos dist {1: 1073, 2: 526, 3: 126, 4: 24}",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:30 [PASS] MERGE | D6 (c equals at most one element of A) and D7 (pos(c) ≤ c) hold in all 11 segments (theorems on every D_s)",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:31 [PASS] MERGE | segments with K = N_A (S1, S3, S4, S5, S6, S7, S8): Abc ∉ A in every row | 2036/2036 rows | D_s contains 6·C(N_A,6) states with c∈A: S1: 19,575,738, S3: 19,575,738, S4: 23,030,280, S5: 31,474,716, S6: 48,870,360, S7: 83,902,896, S8: 48,870,360",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:32 [PASS] MERGE | identity: |{(A,c): A∈C([N],6), c∈[N]∖A}| = C(N,6)·(N−6) = 7·C(N,7) (a 7-subset with one distinguished element)",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:33 [PASS] ORDER | table7 (328 rows) = file rows P[0]..P[0]−327 in REVERSE chronological order (table7 row 1 = newest) | table7 row 1 = file row 4551 (2026-10-17), row 328 = file row 4224 (2024-01-02)",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:34 [PASS] ORDER | consequence: every \"next row\" analysis on table7 (f, Δz sign, forward tests, CONTINUE, row 329) ran backward in time",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:35 [INFO] ORDER | real rows after table7 row 1 in time (6 rows) | 2026-10-20 (3, 6, 24, 25, 29, 30)+5; 2026-10-24 (14, 24, 25, 27, 29, 33)+3; 2026-10-27 (2, 6, 7, 13, 22, 35)+5; 2026-10-31 (1, 3, 16, 21, 32, 36)+1; 2026-11-03 (8, 12, 21, 23, 28, 35)+6; 2026-11-07 (2, 27, 28, 32, 35, 36)+3",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:36 [FAIL] ORDER | \"row 329\" in table7 order = file row before 2024-01-02; CONTINUE claimed z₃₂₈+1 = (5,9,12,21,22,28,2) | actual: 2023-12-30 (4, 8, 12, 27, 33, 37)+5 (z=15,150,153)",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:37 [FAIL] DET | first-order autonomous navigation on the full state, x_{t+1} = F_s(x_t) within a segment: no repeated state with different successors | conflict: 1981-12-22=1981-12-29 (4, 7, 19, 28, 31, 32)+18 → (4, 7, 19, 28, 31, 32)+18 vs (4, 7, 12, 15, 27, 29)+21",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:38 [INFO] DET | the conflict is the consecutive duplicate pair; it refutes F_s only for the data as recorded (a transcription duplicate would remove it) | ",
+    "kind": "measurement"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:39 [FAIL] DET | first-order navigation of the ordinal vector alone, A_{t+1} = G_s(A_t) within a segment: no repeated A with different successors | 3 conflicts: S3 1981-12-22 & 1981-12-29 A=(4, 7, 19, 28, 31, 32) → (4, 7, 19, 28, 31, 32) vs (4, 7, 12, 15, 27, 29); S9 2005-11-15 & 2008-12-02 A=(5, 14, 15, 23, 25, 34) → (1, 4, 15, 22, 24, 33) vs (4, 7, 18, 21, 28, 30); S10 2010-09-21 & 2010-10-16 A=(13, 14, 26, 32, 33, 36)",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:40 [PASS] NAV | S1: exact-match hits of 5 navigation rules, chronological direction (167 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 439,417 | Δz periods ≤ 83: []",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:41 [PASS] NAV | S3: exact-match hits of 5 navigation rules, chronological direction (518 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 0 | Δz periods ≤ 259: []",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:42 [PASS] NAV | S4: exact-match hits of 5 navigation rules, chronological direction (227 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 806,029 | Δz periods ≤ 113: []",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:43 [PASS] NAV | S5: exact-match hits of 5 navigation rules, chronological direction (227 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 247,529 | Δz periods ≤ 113: []",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:44 [PASS] NAV | S6: exact-match hits of 5 navigation rules, chronological direction (144 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 2,868,667 | Δz periods ≤ 72: []",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:45 [PASS] NAV | S7: exact-match hits of 5 navigation rules, chronological direction (351 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 416,083 | Δz periods ≤ 175: []",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:46 [PASS] NAV | S8: exact-match hits of 5 navigation rules, chronological direction (381 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 10,509 | Δz periods ≤ 190: []",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:47 [PASS] NAV | S9: exact-match hits of 5 navigation rules, chronological direction (546 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 9,113 | Δz periods ≤ 273: []",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:48 [PASS] NAV | S10: exact-match hits of 5 navigation rules, chronological direction (218 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 65,241 | Δz periods ≤ 109: []",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:49 [PASS] NAV | S11: exact-match hits of 5 navigation rules, chronological direction (1746 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 2,009 | Δz periods ≤ 873: []",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/segments_checks_log.txt:50 TOTAL: 24 checks, 20 PASS, 4 FAIL, 24 INFO.",
+    "kind": "measurement"
+   },
+   {
+    "text": "השוואה ל־mapping/recompute/segments_checks.output.txt: זהה בבייטים (cmp)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/verification/structural_checks.py": [
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks.py:6 ארבעה סוגים: ENUM, CONSTR, ALG, CODE; ללא מודל הסתברותי",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks.py:39 1a: λ_k = x_k − k → חלוקות בתיבה 6×31; N(s) = מקדמי [37 מעל 6]_q; סימטריה, אונימודליות, שכיח 114",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks.py:58 1b: ג׳ונסון J(37,6), ערכיות k_d; מרחקים בנתונים; קוד במשקל קבוע",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks.py:68 2a–2d: בניות נגדיות ל־A3, דעיכה, A4, אנטרופיה",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks.py:89 2e: מניית נקודות D שמפרות E2–E7",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks.py:108 3: גודל הקודק על 4 קבוצות",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks.py:123 4: זהויות אופרטור ההפרש",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks.py:137 5: זהויות קבועות על D",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks.py:145 ΔABC mod 7 בין שורות סמוכות",
+    "kind": "measurement"
+   },
+   {
+    "text": "הרצה חוזרת (26.6 שניות): mapping/recompute/structural_checks.output.txt זהה בבייטים ל־structural_checks_log.txt (29/29 PASS)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/verification/structural_checks_log.txt": [
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:1 structural_checks.py — deterministic only (no probability model)",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:2 [PASS] ENUM | λ_k = x_k − k maps Δ bijectively onto partitions in a 6×31 box (0≤λ1≤…≤λ6≤31) | 2,324,784 images",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:3 [PASS] ENUM | row-sum count N(s), s=21..207, equals the coefficients of the Gaussian binomial [37 choose 6]_q | 187 coefficients",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:4 [PASS] ENUM | N(s) is symmetric (N(s)=N(228−s)) and unimodal; mode s=114",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:5 [PASS] ENUM | Johnson graph J(37,6): valencies k_d = C(6,d)·C(31,d), sum = C(37,6) | [1, 186, 6975, 89900, 471975, 1019466, 736281]",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:6 [PASS] ENUM | observed Johnson distances d = 6 − |A∩B| over all C(328,2) pairs (descriptive) | {1: 2, 2: 150, 3: 2162, 4: 10935, 5: 23575, 6: 16804}",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:7 [PASS] ENUM | the 328 incidence vectors form a constant-weight code (length 37, weight 6); min Hamming distance = 2·(6 − max overlap) | max overlap 5 → d_min = 2",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:8 [PASS] CONSTR | A3 is not implied by D: a valid 3-point set in D has corr(Q,W) < 0 | corr = -0.996",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:9 [PASS] CONSTR | correlation decay is not implied by D: a valid set has corr(Q,Y) > corr(Q,W) | corr(Q,W)=-0.982, corr(Q,Y)=1.000",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:10 [PASS] CONSTR | A4 is not implied by D: the product structure Δ×[7] admits a valid set with corr(c,Q) = 1",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:11 [PASS] ENUM | product structure: every pair (A, c) with A∈Δ, c∈[7] is in D (no constraint links c to A except the derived D5–D9) | |D| = |Δ|·7 = 16,273,488",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:12 [PASS] CONSTR | H(Q) < log2 32 is not implied by D: a valid 32-point set has H(Q) = 5 exactly",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:13 [PASS] ENUM | Gibbs bound: for any multiset on k values H ≤ log2 k (Q..Y: log2 32 = 5; c: log2 7)",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:14 [PASS] CONSTR | E1 not implied by D: D contains duplicate-free and duplicate-containing multisets alike (P1–P3 are per-point)",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:15 [PASS] ENUM | E2 c ∈ {R,T,Y}: number of points of D violating the observed property (structure allows them; data contain none) | 16,506 points",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:16 [PASS] ENUM | E3 pos(c) ≥ 5: number of points of D violating the observed property (structure allows them; data contain none) | 10,202 points",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:17 [PASS] ENUM | E4 Q ≥ 24: number of points of D violating the observed property (structure allows them; data contain none) | 21,021 points",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:18 [PASS] ENUM | E5 Y ≤ 10: number of points of D violating the observed property (structure allows them; data contain none) | 1,470 points",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:19 [PASS] ENUM | E6 ≥5 consecutive values: number of points of D violating the observed property (structure allows them; data contain none) | 7,168 points",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:20 [PASS] ENUM | E7 sum ∉ [41,182]: number of points of D violating the observed property (structure allows them; data contain none) | 31,164 points",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:21 [PASS] CODE | verify_codec file size = 2 + ⌈⌈328·log2|D|⌉/8⌉ = 985 bytes for ANY 328 points of D (the length is computed from len(rows) and |D| only, lines 127–129) | {'data (file order)': 985, 'data (sorted)': 985, 'first 328 points of D': 985, 'last 328 points of D': 985}",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:22 [PASS] CODE | consequence: the 985-byte result describes the code (fixed-length enumerative code on D), not the data; it is not evidence of compressibility or incompressibility of the 328 rows",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:23 [PASS] ALG | differencing identity: corr(Δz_t,Δz_{t+1}) = (2ρ1 − 1 − ρ2)/(2(1−ρ1)) — determined by the lag-1,2 autocorrelations of z itself | ρ1=0.0262, ρ2=-0.0269 → predicted -0.4727, observed -0.4728",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:24 [PASS] ALG | differencing identity: corr(z_t, Δz_t) = −√((1−ρ1)/2) | predicted -0.6978, observed -0.6978",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:25 [PASS] ALG | consequence: −0.47 and −0.70 carry no information beyond ρ1(z)=0.026 and ρ2(z); they are not independent findings",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:26 [PASS] ENUM | \"Σgaps=36\" holds on all of D ⇒ constant function on the state space; it separates no states and no orbits",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:27 [PASS] ENUM | \"Σslack=31\" holds on all of D ⇒ constant function on the state space; it separates no states and no orbits",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:28 [PASS] ENUM | \"ΣA+ΣAᶜ=703\" holds on all of D ⇒ constant function on the state space; it separates no states and no orbits",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:29 [PASS] ENUM | \"z mod 7 = c−1\" holds on all of D ⇒ constant function on the state space; it separates no states and no orbits",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:30 [PASS] ENUM | internal clock steps ΔABC mod 7 between consecutive rows (count): all 7 steps occur ⇒ c is not a constant-step cyclic counter | [(0, 45), (1, 63), (2, 45), (3, 39), (4, 42), (5, 43), (6, 50)]",
+    "kind": "test"
+   },
+   {
+    "text": "discrete_combinatorial_system/verification/structural_checks_log.txt:31 TOTAL: 29 checks, 29 PASS, 0 FAIL.",
+    "kind": "test"
+   },
+   {
+    "text": "השוואה ל־mapping/recompute/structural_checks.output.txt: זהה בבייטים (cmp)",
+    "kind": "test"
+   }
   ]
  },
  "done": [
@@ -9510,7 +10767,36 @@
   "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md",
   "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/answer4q.py",
   "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py",
-  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py"
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/chi_D.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/constraints.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/facts4q.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/filter_enum.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_axioms.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_structure.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/recheck_table.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_log.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_tests.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_answers.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_structure.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/why_329.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/codec/verify_codec.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/data/table7_sorted.csv",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py",
+  "discrete_combinatorial_system/verification/REPRODUCTION.md",
+  "discrete_combinatorial_system/verification/segments_checks.py",
+  "discrete_combinatorial_system/verification/segments_checks_log.txt",
+  "discrete_combinatorial_system/verification/structural_checks.py",
+  "discrete_combinatorial_system/verification/structural_checks_log.txt"
  ],
  "opened": [
   ".gitignore",
@@ -9749,7 +11035,36 @@
   "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md",
   "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/answer4q.py",
   "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py",
-  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py"
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/chi_D.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/constraints.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/facts4q.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/filter_enum.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_axioms.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_structure.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/recheck_table.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_log.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_tests.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_answers.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_structure.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/why_329.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/codec/verify_codec.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/data/table7_sorted.csv",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py",
+  "discrete_combinatorial_system/verification/REPRODUCTION.md",
+  "discrete_combinatorial_system/verification/segments_checks.py",
+  "discrete_combinatorial_system/verification/segments_checks_log.txt",
+  "discrete_combinatorial_system/verification/structural_checks.py",
+  "discrete_combinatorial_system/verification/structural_checks_log.txt"
  ],
  "findings": [
   {
@@ -16461,6 +17776,600 @@
    "status": "documented",
    "related": "CONVERSIONS C25",
    "t": "2026-11-24 06:41:38Z"
+  },
+  {
+   "id": "F0611",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py:47",
+   "quote": "בפרק 2.5 נחסכים 10.108 ביטים לכל שורה. נקודת המוצא שם היא 37⁶ × 7 ... בפרק 2.1 נחסכים 12.510 ביטים ... ההפרש בין שני המספרים, 2.402 ביטים, הוא בדיוק התרומה של P3.",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: עוצמות",
+   "status": "reproduced",
+   "related": "math_structure.txt:38–41 (2.402098 + 0.616202 + 9.491853 = 12.510153); structure_tests kol 10.108 (#221, #224)",
+   "t": "2026-11-24 06:49:40Z"
+  },
+  {
+   "id": "F0612",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:37",
+   "quote": "משפט 1.2 (האקסיומות בלתי תלויות): P2 לא נובעת מ־P1 ו־P3 (תמורה) ... P1 לא נובעת מ־P2 ו־P3 (הוספת קבוע) ... P3 לא נובעת מ־P1 ו־P2",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: מרחב המצבים",
+   "status": "documented",
+   "related": "FINDINGS_TABLE M6",
+   "t": "2026-11-24 06:50:02Z"
+  },
+  {
+   "id": "F0613",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:57",
+   "quote": "D₌: c ∈ A, 7·C(36,5); D≠: c ∉ A, 7·C(37,6) − 7·C(36,5)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מרחב המצבים",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/build_math_report.output.txt (2,638,944; 13,634,544)",
+   "t": "2026-11-24 06:50:02Z"
+  },
+  {
+   "id": "F0614",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:106",
+   "quote": "זוג עמודות (X_i, X_j): 32 × 32 = 1024, 528 מותרים, 496 אסורים",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מרחב המצבים",
+   "status": "documented",
+   "related": "math_structure.txt D3",
+   "t": "2026-11-24 06:50:02Z"
+  },
+  {
+   "id": "F0615",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:137",
+   "quote": "החוק D5 הוא החוק היחיד שהמבנה עצמו מתיר להפר, ורק בנקודה אחת: ({1..6}, 7). הנקודה הזו לא מופיעה ב־𝒟.",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: חלון 328",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/build_math_report.output.txt; math_structure.txt:33",
+   "t": "2026-11-24 06:50:02Z"
+  },
+  {
+   "id": "F0616",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py:37",
+   "quote": "rows {len(rows)+1}..350 not written: no real data supplied for them",
+   "domain": "none",
+   "kind": "method",
+   "topic": "המערכת כולה: הנקודה ה־329",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/build_matrix.output.txt; REGISTRY_LOG B-1; FINDINGS_TABLE T22",
+   "t": "2026-11-24 06:50:19Z"
+  },
+  {
+   "id": "F0617",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py:19",
+   "quote": "z = 7*rank(a) + (c-1) # unique code in [0, 16,273,487]; 24 bits = ceil(log2 16,273,488)",
+   "domain": "combinatorics",
+   "kind": "definition",
+   "topic": "המערכת כולה: קידוד colex",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/matrix_350.csv (z שורה 328 = 2,249,807, זהה ל־verify_answers)",
+   "t": "2026-11-24 06:50:19Z"
+  },
+  {
+   "id": "F0618",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:79",
+   "quote": "<h2>4. מבנה התלות בפועל</h2><p>הערכים בפרק הזה נמדדו בנתונים. אין חוק מתמטי שמחייב אותם.</p>",
+   "domain": "none",
+   "kind": "interpretation",
+   "topic": "המערכת כולה: חלון 328, A3",
+   "status": "documented",
+   "related": "CONVERSIONS C7; FINDINGS_TABLE O21",
+   "t": "2026-11-24 06:50:47Z"
+  },
+  {
+   "id": "F0619",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:114",
+   "quote": "בין 143 ל־223 תאים מתוך 528 תאים מותרים, בכל אחד מ־15 הזוגות בבלוק א'. בין 97 ל־145 תאים מתוך 224 תאים מותרים, בכל אחד מ־6 הזוגות של ABC.",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: תפוסת תאים בחלון 328",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/build_report.output.txt; mapping/recompute/sp/facts.json",
+   "t": "2026-11-24 06:50:47Z"
+  },
+  {
+   "id": "F0620",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py:51",
+   "quote": "מספר ההופעות של כל ערך מ־1 עד 37 (value_totals)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: חלון 328",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/build_report.output.txt; mapping/recompute/sp/facts.json: [67, 57, 50, 51, 47, 46, 58, 49, 48, 54, 59, 39, 46, 47, 42, 45, 46, 64, 50, 48, 72, 52, 53, 66, 61, 57, 67, 55, 52, 54, 45, 48, 47, 63, 67, 46, 50] (טווח 39–72, FINDINGS_TABLE O4)",
+   "t": "2026-11-24 06:50:47Z"
+  },
+  {
+   "id": "F0621",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:171",
+   "quote": "A4 לא עומד במבחן הרעש: הסימן של המתאם מתהפך תחת ההפרעות ב־4 מתוך 6 זוגות (Q, R, T ו־Y מול ABC), והיחס בין הערך לרעש הוא {min(ab):.2f} עד {max(ab):.2f}. לעומת זאת, בזוגות Q..Y היחס הוא {min(qy):.1f} עד {max(qy):.1f}.",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: חלון 328, A4 (ABC מול שישייה)",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/build_report2.output.txt: 0.01–1.07 מול 3.7–36.3; טווחי הבלוקים: Q [−0.0053,0.0996], R [−0.0365,0.0443], T [−0.0336,0.0392], Y [−0.0342,0.0318]; CONVERSIONS C8 (הנתונים לא קובעים את סימן המתאם)",
+   "t": "2026-11-24 06:51:14Z"
+  },
+  {
+   "id": "F0622",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:170",
+   "quote": "חוקים שעומדים בכל הקריטריונים: H1 עד H7, A1, A2 ו־A3. בכל חוק מספר ההפרות הוא 0, בכל אחת מ־342 ההפרעות, בכל הייצוגים, בכל שורה ושורה.",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: חלון 328",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/build_report2.output.txt; CONVERSIONS C3, C9, C10 (סיווג THM/OBS)",
+   "t": "2026-11-24 06:51:14Z"
+  },
+  {
+   "id": "F0623",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py:17",
+   "quote": "מבנה בנתונים הוא עובדה שמקיימת את כל התנאים האלה: שורד מבחן הפרעה; אינו תלוי בחוקר; מצמצם אי־ודאות ...; בולט על רקע הרעש; הנתונים נמצאים תחת אילוץ.",
+   "domain": "none",
+   "kind": "definition",
+   "topic": "המערכת כולה: הגדרת מבנה",
+   "status": "documented",
+   "related": "CONVERSIONS C9",
+   "t": "2026-11-24 06:51:14Z"
+  },
+  {
+   "id": "F0624",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py:24",
+   "quote": "scan = [decode(z) for z in range(z_last + 1, z_last + 1 + (350 - len(data)))] — שורה 329 = (5,9,12,21,22,28,2), z = 2,249,808",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: הנקודה ה־329",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/matrix_350_from328.csv; REGISTRY_LOG B-2..B-4; FINDINGS_TABLE T20 (מנייה, לא תחזית)",
+   "t": "2026-11-24 06:51:40Z"
+  },
+  {
+   "id": "F0625",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py:1",
+   "quote": "ה־docstring (שורות 1–5) נושא את השם matrix_350_scan.py ואת התיאור z = 328..349, בעוד הקוד מחשב z_last+1..z_last+22",
+   "domain": "none",
+   "kind": "claim",
+   "topic": "המערכת כולה: הנקודה ה־329",
+   "status": "documented",
+   "related": "mapping/recompute/zipB/matrix_350_from328.csv; REGISTRY_LOG B-2..B-4; FINDINGS_TABLE T20 (מנייה, לא תחזית)",
+   "t": "2026-11-24 06:51:40Z"
+  },
+  {
+   "id": "F0626",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py:21",
+   "quote": "scan = [decode(z) for z in range(len(data), 350)] # z = 328..349 — שורה 329 = (1,4,5,6,7,9,7)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: הנקודה ה־329",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/matrix_350_scan.csv; REGISTRY_LOG B-2..B-4; FINDINGS_TABLE T20 (מנייה, לא תחזית)",
+   "t": "2026-11-24 06:51:47Z"
+  },
+  {
+   "id": "F0627",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py:21",
+   "quote": "scan = [decode(z) for z in range(2249807 + 1, 2249807 + 1 + 22)] — z_328 קבוע בקוד",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: הנקודה ה־329",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/matrix_350_scan_v2.csv; REGISTRY_LOG B-2..B-4; FINDINGS_TABLE T20 (מנייה, לא תחזית)",
+   "t": "2026-11-24 06:51:54Z"
+  },
+  {
+   "id": "F0628",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:31",
+   "quote": "transcription of image 1 matches the raw data: {sum(chk)} of 7 columns",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: חלון 328",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/build_doc_check.output.txt (7 of 7); FINDINGS_TABLE O7",
+   "t": "2026-11-24 06:52:28Z"
+  },
+  {
+   "id": "F0629",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:17",
+   "quote": "['Y', 328, 11, 24.35, 31, 34, 32.59, 36, 37, 37, 4.34, 5, -1.59, 3.31, 37]",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: סטטיסטיקה תיאורית (חלון 328)",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/build_doc_check.output.txt (נבדקו n, min, max, חציון, ממוצע, ס\"ת, שכיח; הטיה, גבנוניות ואחוזונים לא נבדקו בסקריפט)",
+   "t": "2026-11-24 06:52:28Z"
+  },
+  {
+   "id": "F0630",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:80",
+   "quote": "A3 ... 3.84 ביטים כש־Q ידוע (דרך האילוץ)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: עוצמות",
+   "status": "reproduced",
+   "related": "21.148665 − 17.309852 = 3.839 (structure_tests kol, #224)",
+   "t": "2026-11-24 06:52:28Z"
+  },
+  {
+   "id": "F0631",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:97",
+   "quote": "שלושת אילוצי היסוד מסירים 12.51 ביטים מכל שורה, כלומר 4,104 ביטים מכל מערך הנתונים",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: עוצמות",
+   "status": "reproduced",
+   "related": "12.510153 × 328 = 4,103.33 (מעוגל 4,103); הקובץ כותב 4,104",
+   "t": "2026-11-24 06:52:28Z"
+  },
+  {
+   "id": "F0632",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py:117",
+   "quote": "תיקון ל־H5: המנייה המלאה של המרחב ... הראתה שהחוק ABC ≤ Y נכשל בנקודה אחת בדיוק: ((1,2,3,4,5,6), 7). הנקודה הזו לא מופיעה בנתונים",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: מרחב המצבים",
+   "status": "reproduced",
+   "related": "math_structure.txt:33 (#221); FINDINGS_TABLE F4, M29",
+   "t": "2026-11-24 06:52:28Z"
+  },
+  {
+   "id": "F0633",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:168",
+   "quote": "print('saved', OUT, '| D constraints:', len(D), '| check rows:', len(rows))",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: חלון 328 – אימות במימוש שני (Excel)",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/build_xlsx.output.txt (30 / 85); REGISTRY_LOG B-12; FINDINGS_TABLE Q2",
+   "t": "2026-11-24 06:52:49Z"
+  },
+  {
+   "id": "F0634",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py:90",
+   "quote": "D_summary: לכל אילוץ מספר השורות שמקיימות, הפרות, ורשימה מלאה של השורות הדוקות",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: הדוקות אילוצי מרווח",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/constraints_D_G.xlsx: D1.3 [291], D3.QR [62], D3.WT [255], D5 [72], D9 11 שורות, D11 0 — זהה ל־constraints.txt",
+   "t": "2026-11-24 06:52:49Z"
+  },
+  {
+   "id": "F0635",
+   "src": "discrete_combinatorial_system/verification/REPRODUCTION.md:6",
+   "quote": "תוצאה: 15/15 לוגים זהים. שני ה־FAIL הידועים (4-SIEVE, codec 52) שוחזרו בדיוק.",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: שחזוריות",
+   "status": "reproduced",
+   "related": "#213–#227 מול mapping/recompute",
+   "t": "2026-11-24 06:53:06Z"
+  },
+  {
+   "id": "F0636",
+   "src": "discrete_combinatorial_system/verification/REPRODUCTION.md:11",
+   "quote": "matrix_350_scan.py: שורה 329 = (1,4,5,6,7,9,7), z = 328; matrix_350_scan_v2 / from328: שורה 329 = (5,9,12,21,22,28,2), z = 2,249,808; build_matrix: 328 שורות; xl/build_xlsx: 30 אילוצי D, 85 שורות בדיקה",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: הנקודה ה־329",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/*.output.txt",
+   "t": "2026-11-24 06:53:06Z"
+  },
+  {
+   "id": "F0637",
+   "src": "discrete_combinatorial_system/verification/REPRODUCTION.md:16",
+   "quote": "את סקריפטי build_* שמפיקים HTML לא הרצתי. חלק מהקלט שלהם חסר",
+   "domain": "none",
+   "kind": "method",
+   "topic": "המערכת כולה: שחזוריות",
+   "status": "documented",
+   "related": "במיפוי הורצו build_math_report, build_report ו־build_report2 בהצלחה (#239, #241, #242)",
+   "t": "2026-11-24 06:53:06Z"
+  },
+  {
+   "id": "F0638",
+   "src": "discrete_combinatorial_system/verification/REPRODUCTION.md:31",
+   "quote": "null_model_tests.py ותוצריו הוסרו. הקובץ השווה את הנתונים למודל של דגימה אחידה ... ההיסטוריה שמורה ב־git.",
+   "domain": "none",
+   "kind": "claim",
+   "topic": "מצב חקירות",
+   "status": "documented",
+   "related": "קובץ שהוסר; אינו בין 761 הקבצים במלאי",
+   "t": "2026-11-24 06:53:06Z"
+  },
+  {
+   "id": "F0639",
+   "src": "discrete_combinatorial_system/verification/segments_checks.py:77",
+   "quote": "identity: |{(A,c): A∈C([N],6), c∈[N]∖A}| = C(N,6)·(N−6) = 7·C(N,7) (a 7-subset with one distinguished element)",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: מקטעים",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt; SEGMENTS G9",
+   "t": "2026-11-24 06:53:25Z"
+  },
+  {
+   "id": "F0640",
+   "src": "discrete_combinatorial_system/verification/segments_checks.py:10",
+   "quote": "[NAV] כללי ניווט בכיוון הכרונולוגי הנכון — התאמה מדויקת בלבד (הסף של מערכת דטרמיניסטית).",
+   "domain": "none",
+   "kind": "method",
+   "topic": "המערכת כולה: מקטעים וכיוון הזמן",
+   "status": "documented",
+   "related": "FRAMEWORK §4.2",
+   "t": "2026-11-24 06:53:25Z"
+  },
+  {
+   "id": "F0641",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:2",
+   "quote": "[FAIL] RECOMP | raw rows satisfy P2 as written | violations at rows [759]: 1983-04-19 (6, 12, 13, 31, 34, 33)",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: איכות נתונים",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0642",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:3",
+   "quote": "after sorting each row: rank, z, bounds | 4558/4558",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: קידוד colex לפי מקטע",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0643",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:7",
+   "quote": "SEG S1..S11: שורות, תאריכים, N_A, K, |D_s| (למשל S11: 1749 rows, 2011-03-05..2026-11-07, N_A=37, K=7, |D_s| = 16,273,488)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מקטעים",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0644",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:13",
+   "quote": "S7: 354 rows, 1993-09-14..2000-07-04, N_A=49, K=49 | S8: 384 rows, 2000-07-08..2004-03-09, N_A=45, K=45",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי ושבת: גבול המקטע S7→S8 (2000-07-08)",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0645",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:19",
+   "quote": "MERGE c≤y: S1 153/170, S3 449/521, S4 198/230, S5 201/230, S6 122/147, S7 296/354, S8 326/384; S2, S9–S11 100%",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: יחס המיזוג לפי מקטע",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0646",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:26",
+   "quote": "MERGE S8 (K=45, N_A=45): c∈A 0/384, c≤y 326/384, pos dist {1: 51, 2: 42, 3: 53, 4: 68, 5: 58, 6: 54, 7: 58}",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי ושבת: המקטע S8 (מאז הופעת השבת)",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0647",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:27",
+   "quote": "MERGE S9 pos {1:232, 2:179, 3:108, 4:28, 5:2}, c∈A 95/549; S10 pos {1:134, 2:69, 3:17, 4:1}, c∈A 54/221; S11 pos {1:1073, 2:526, 3:126, 4:24}, c∈A 294/1749",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי ושבת: המקטעים מאז הופעת השבת",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0648",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:31",
+   "quote": "segments with K = N_A (S1, S3–S8): Abc ∉ A in every row | 2036/2036 | D_s contains 6·C(N_A,6) states with c∈A: S7: 83,902,896 ...",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: יחס המיזוג לפי מקטע",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0649",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:33",
+   "quote": "table7 row 1 = file row 4551 (2026-10-17), row 328 = file row 4224 (2024-01-02) — REVERSE chronological order",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: סדר הנתונים",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0650",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:35",
+   "quote": "real rows after table7 row 1 in time (6 rows): 2026-10-20 (3,6,24,25,29,30)+5; 2026-10-24 (14,24,25,27,29,33)+3; 2026-10-27 (2,6,7,13,22,35)+5; 2026-10-31 (1,3,16,21,32,36)+1; 2026-11-03 (8,12,21,23,28,35)+6; 2026-11-07 (2,27,28,32,35,36)+3",
+   "domain": "combinatorics",
+   "kind": "data",
+   "topic": "שלישי ושבת: השורות האחרונות בקובץ",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0651",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:36",
+   "quote": "[FAIL] ORDER | \"row 329\" ... CONTINUE claimed (5,9,12,21,22,28,2) | actual: 2023-12-30 (4, 8, 12, 27, 33, 37)+5 (z=15,150,153)",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: הנקודה ה־329",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0652",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:37",
+   "quote": "[FAIL] DET | full state first-order | conflict: 1981-12-22=1981-12-29 (4,7,19,28,31,32)+18 → itself vs (4,7,12,15,27,29)+21",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: פונקציית הניווט",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0653",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:39",
+   "quote": "[FAIL] DET | ordinal vector first-order | 3 conflicts: S3 1981-12-22 & 1981-12-29; S9 2005-11-15 & 2008-12-02 A=(5,14,15,23,25,34); S10 2010-09-21 & 2010-10-16 A=(13,14,26,32,33,36)",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: פונקציית הניווט",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0654",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:49",
+   "quote": "NAV S11 (1746 predictions each): z+1 0, z−1 0, repeat Δz 0, mean Δz 0, lookup 0 | min |Δz| = 2,009 | Δz periods ≤ 873: []",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: פונקציית הניווט",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0655",
+   "src": "discrete_combinatorial_system/verification/segments_checks_log.txt:50",
+   "quote": "TOTAL: 24 checks, 20 PASS, 4 FAIL, 24 INFO.",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: שחזוריות",
+   "status": "reproduced",
+   "related": "mapping/recompute/segments_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:53:47Z"
+  },
+  {
+   "id": "F0656",
+   "src": "discrete_combinatorial_system/verification/structural_checks.py:68",
+   "quote": "cex = [((1, 30, 31, 32, 33, 34), 1), ((10, 25, 26, 27, 28, 29), 1), ((20, 21, 22, 23, 24, 25), 1)] — A3 is not implied by D",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: חלון 328, A3",
+   "status": "reproduced",
+   "related": "mapping/recompute/structural_checks.output.txt (corr = −0.996)",
+   "t": "2026-11-24 06:54:40Z"
+  },
+  {
+   "id": "F0657",
+   "src": "discrete_combinatorial_system/verification/structural_checks_log.txt:3",
+   "quote": "row-sum count N(s), s=21..207, equals the coefficients of the Gaussian binomial [37 choose 6]_q | 187 coefficients; symmetric, unimodal; mode s=114",
+   "domain": "combinatorics",
+   "kind": "claim",
+   "topic": "המערכת כולה: מבנה סריג",
+   "status": "reproduced",
+   "related": "mapping/recompute/structural_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:54:40Z"
+  },
+  {
+   "id": "F0658",
+   "src": "discrete_combinatorial_system/verification/structural_checks_log.txt:5",
+   "quote": "Johnson graph J(37,6): valencies [1, 186, 6975, 89900, 471975, 1019466, 736281]; observed distances {1: 2, 2: 150, 3: 2162, 4: 10935, 5: 23575, 6: 16804}",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: חלון 328, חפיפה בין שורות",
+   "status": "reproduced",
+   "related": "mapping/recompute/structural_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:54:40Z"
+  },
+  {
+   "id": "F0659",
+   "src": "discrete_combinatorial_system/verification/structural_checks_log.txt:8",
+   "quote": "A3 not implied: corr = −0.996; decay not implied: corr(Q,W)=−0.982, corr(Q,Y)=1.000; A4 not implied: corr(c,Q) = 1; H(Q) = 5 exactly",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: אילוצים אמפיריים",
+   "status": "reproduced",
+   "related": "mapping/recompute/structural_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:54:40Z"
+  },
+  {
+   "id": "F0660",
+   "src": "discrete_combinatorial_system/verification/structural_checks_log.txt:15",
+   "quote": "E2 16,506; E3 10,202; E4 21,021; E5 1,470; E6 7,168; E7 31,164 points of D violating the observed property",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: אילוצים אמפיריים",
+   "status": "reproduced",
+   "related": "mapping/recompute/structural_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:54:40Z"
+  },
+  {
+   "id": "F0661",
+   "src": "discrete_combinatorial_system/verification/structural_checks_log.txt:21",
+   "quote": "verify_codec file size = 985 bytes for ANY 328 points of D: {'data (file order)': 985, 'data (sorted)': 985, 'first 328 points of D': 985, 'last 328 points of D': 985}",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: אורך תיאור",
+   "status": "reproduced",
+   "related": "mapping/recompute/structural_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:54:40Z"
+  },
+  {
+   "id": "F0662",
+   "src": "discrete_combinatorial_system/verification/structural_checks_log.txt:23",
+   "quote": "ρ1=0.0262, ρ2=−0.0269 → predicted −0.4727, observed −0.4728; corr(z_t, Δz_t) predicted −0.6978, observed −0.6978",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: חלון 328 (table7, סדר כרונולוגי הפוך)",
+   "status": "reproduced",
+   "related": "mapping/recompute/structural_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:54:40Z"
+  },
+  {
+   "id": "F0663",
+   "src": "discrete_combinatorial_system/verification/structural_checks_log.txt:30",
+   "quote": "ΔABC mod 7: [(0, 45), (1, 63), (2, 45), (3, 39), (4, 42), (5, 43), (6, 50)] — all 7 steps occur",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: ΔAbc mod 7 (חלון 328)",
+   "status": "reproduced",
+   "related": "mapping/recompute/structural_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:54:40Z"
+  },
+  {
+   "id": "F0664",
+   "src": "discrete_combinatorial_system/verification/structural_checks_log.txt:31",
+   "quote": "TOTAL: 29 checks, 29 PASS, 0 FAIL.",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: שחזוריות",
+   "status": "reproduced",
+   "related": "mapping/recompute/structural_checks.output.txt (זהה)",
+   "t": "2026-11-24 06:54:40Z"
   }
  ],
  "archive_done": [

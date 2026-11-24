@@ -1,6 +1,6 @@
 # יומן רישום
 
-נפתחו 237 מתוך 761 קבצים. נקראו ונרשמו במלואם: 237.
+נפתחו 266 מתוך 761 קבצים. נקראו ונרשמו במלואם: 266.
 
 - `2026-11-23 20:59:15Z` **הערה:** תחילת מיפוי לפי mapping/SPEC.md. מלאי נוצר: mapping/inventory.json
 - `2026-11-23 20:59:19Z` **הערה:** כניסה לשורש המאגר: 8 קבצים בשורש (לפי סדר שמות).
@@ -535,3 +535,61 @@
 - `2026-11-24 06:41:38Z` **#237** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py` · 98 שורות · 8908 בתים · sha256 `43a1304ef6f3` · קריאה: קריאה מלאה (cat -n, 98 שורות); סעיף 7.7 חושב מחדש  
   מחולל פרק 7 של דוח ה־HTML: עץ גזירה P1–P3, טבלת אילוצים, חסמי D1, אילוצי G והוכחותיהם, ביטים, E1–E7, ובדיקה מול 11 ערכים מיומן compute.py (שוחזר 11/11).
 - `2026-11-24 06:49:21Z` **הערה:** תיקון אי־התאמות פנימיות לבקשת המשתמשת: README.md:10 (122→123 שורות), README.md:29 (25→28 המרות), SYNTHESIS.md:5 (122→123, 25→28), REGISTRY_LOG.md:131 (T12/T13→T18–T21). המספרים אומתו: FINDINGS_TABLE מכיל 123 שורות, CONVERSIONS מכיל 28. הממצאים במרשם נשארו, והסטטוס עודכן מ'דורש בירור' ל'מתועד בקובץ' עם הערת תיקון. הגיבוב של הקבצים השתנה; הגיבוב שביומן הוא של הגרסה שנקראה.
+- `2026-11-24 06:49:40Z` **#238** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py` · 62 שורות · 5431 בתים · sha256 `4b1fd223a1ff` · קריאה: קריאה מלאה (cat -n, 62 שורות); לא הורץ — קלט חסר  
+  מחולל הדוח הסופי 'דוח מיפוי מאומת': מסדר מחדש את הדוח לשלושה חלקים ונספחים, מוסיף הגדרת מבנה מפורשת ומיישב 10.108 מול 12.510 ביט (ההפרש 2.402 = P3).
+- `2026-11-24 06:50:02Z` **#239** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py` · 153 שורות · 15864 בתים · sha256 `47c31304d5bc` · קריאה: קריאה מלאה (cat -n, 153 שורות) והרצה חוזרת על עותק  
+  מחולל 'דוח מיפוי מתמטי': הגדרות, אקסיומות ומשפט אי־התלות, עוצמות, ייצוגים שקולים, חלוקת D, משפטי D1–D11 ו־G1–G3 עם הוכחות, ביטים, תאים מותרים, חוקי אסור/מותר. הורץ מחדש: 0 הפניות PASS שלא נמצאו.
+- `2026-11-24 06:50:19Z` **#240** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py` · 37 שורות · 2103 בתים · sha256 `bb24ccd496bd` · קריאה: קריאה מלאה (cat -n, 37 שורות) והרצה חוזרת  
+  מקודד/מפענח/מאמת שורות אמיתיות בלבד (רפיונות, הלוך־חזור, 37 ביט, ABC 3 ביט, z 24 ביט); לא מייצר שורות. הורץ מחדש: 328 שורות, הלוך־חזור תקין.
+- `2026-11-24 06:50:47Z` **#241** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report.py` · 130 שורות · 13685 בתים · sha256 `4c443495d4b3` · קריאה: קריאה מלאה (cat -n, 130 שורות) והרצה חוזרת  
+  מחולל 'דוח מבנה מאומת' (HTML) מתוך facts.json: אימות, המבנה, חוקי עמודה בודדת וזוגות, מבנה תלות בפועל (לא חוק), חפיפות, טבלת 10 איסורים. הורץ מחדש בהצלחה.
+- `2026-11-24 06:51:14Z` **#242** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_report2.py` · 182 שורות · 20616 בתים · sha256 `800e536d9dc2` · קריאה: קריאה מלאה (cat -n, 182 שורות) והרצה חוזרת  
+  מחולל הדוח השני: 'הגדרת מבנה' בחמישה תנאים ושלושה קריטריונים, H1–H7 ו־A1–A4, 342 הפרעות, אות מול רעש, ייצוגים R1–R9, פירוק ליחיד, קולמוגורוב ואנטרופיה, טבלת חוקים מול קריטריונים; מסקנה: A4 לא עומד במבחן הרעש. הורץ מחדש והערכים תואמים.
+- `2026-11-24 06:51:14Z` **#243** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/chi_D.py` · 87 שורות · 4269 בתים · sha256 `ded3a726e514` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#20  
+  עותק זהה בייט לבייט של `analysis_scripts/chi_D.py` (#20). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:51:14Z` **#244** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/constraints.py` · 131 שורות · 10250 בתים · sha256 `19920553d75b` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#21  
+  עותק זהה בייט לבייט של `analysis_scripts/constraints.py` (#21). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:51:14Z` **#245** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/facts4q.py` · 24 שורות · 1763 בתים · sha256 `a2de6dbb8a6f` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#22  
+  עותק זהה בייט לבייט של `analysis_scripts/facts4q.py` (#22). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:51:14Z` **#246** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/filter_enum.py` · 65 שורות · 3596 בתים · sha256 `fa2c33b333d1` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#23  
+  עותק זהה בייט לבייט של `analysis_scripts/filter_enum.py` (#23). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:51:15Z` **#247** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_axioms.py` · 189 שורות · 14548 בתים · sha256 `acc6b20672ce` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#24  
+  עותק זהה בייט לבייט של `analysis_scripts/math_axioms.py` (#24). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:51:15Z` **#248** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_structure.py` · 113 שורות · 8326 בתים · sha256 `77862def9051` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#25  
+  עותק זהה בייט לבייט של `analysis_scripts/math_structure.py` (#25). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:51:40Z` **#249** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_from328.py` · 33 שורות · 2012 בתים · sha256 `644cadb16603` · קריאה: קריאה מלאה (cat -n, 33 שורות) והרצה חוזרת  
+  סורק את 22 העוקבים של z_328 בסדר colex על D, כאשר z_last מחושב מהנתונים. השורות שנוצרות הן נקודות של המרחב ולא תחזית. ה־docstring מתאר בטעות את B-2. הורץ מחדש.
+- `2026-11-24 06:51:47Z` **#250** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan.py` · 30 שורות · 1756 בתים · sha256 `e9a9990885b9` · קריאה: קריאה מלאה (cat -n, 30 שורות) והרצה חוזרת  
+  סורק את z = 328..349 מתחילת המרחב ומשייך אותם לשורות 329–350, ובכך מבלבל בין מספר שורה לבין z (REGISTRY_LOG B-2). הורץ מחדש: שורה 329 = (1,4,5,6,7,9,7).
+- `2026-11-24 06:51:54Z` **#251** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/matrix_350_scan_v2.py` · 30 שורות · 1736 בתים · sha256 `2424d79d3318` · קריאה: קריאה מלאה (cat -n, 30 שורות) והרצה חוזרת  
+  סורק את 22 העוקבים של z_328 = 2,249,807, ערך קבוע בקוד. הורץ מחדש: הפלט זהה בבייטים לזה של matrix_350_from328.
+- `2026-11-24 06:51:54Z` **#252** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/recheck_table.py` · 63 שורות · 5080 בתים · sha256 `34e301012e0f` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#26  
+  עותק זהה בייט לבייט של `analysis_scripts/recheck_table.py` (#26). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:51:54Z` **#253** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_log.py` · 116 שורות · 8887 בתים · sha256 `bdc4fe607980` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#28  
+  עותק זהה בייט לבייט של `analysis_scripts/structure_log.py` (#28). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:51:54Z` **#254** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_tests.py` · 176 שורות · 10199 בתים · sha256 `05ed3fa621fc` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#29  
+  עותק זהה בייט לבייט של `analysis_scripts/structure_tests.py` (#29). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:51:55Z` **#255** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_answers.py` · 109 שורות · 6070 בתים · sha256 `8dafdf50d975` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#30  
+  עותק זהה בייט לבייט של `analysis_scripts/verify_answers.py` (#30). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:51:55Z` **#256** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_structure.py` · 193 שורות · 9755 בתים · sha256 `3a771bfabb48` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#31  
+  עותק זהה בייט לבייט של `analysis_scripts/verify_structure.py` (#31). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:51:55Z` **#257** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/why_329.py` · 27 שורות · 1790 בתים · sha256 `10c53eb109d6` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#32  
+  עותק זהה בייט לבייט של `analysis_scripts/why_329.py` (#32). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:51:55Z` **#258** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/codec/verify_codec.py` · 264 שורות · 13980 בתים · sha256 `452aaf5261d7` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#101  
+  עותק זהה בייט לבייט של `analysis_scripts/codec/verify_codec.py` (#101). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:51:55Z` **#259** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/data/table7_sorted.csv` · 329 שורות · 15419 בתים · sha256 `0e4f1c1232bf` · קריאה: השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#181  
+  עותק זהה בייט לבייט של `analysis_scripts/uploads/d20451ca-table7_sorted.csv` (#181). התוכן, הבדיקות והממצאים נרשמו שם.
+- `2026-11-24 06:52:28Z` **#260** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/doc/build_doc.py` · 133 שורות · 15917 בתים · sha256 `30d689039d71` · קריאה: קריאה מלאה (cat -n, 133 שורות); בדיקת התמלול (שורות 1–31) הורצה מחדש  
+  מחולל 'מסמך מאוחד': תמלול תמונה 1 לטבלה T2 ואימותו מול הנתונים (7/7), סעיף 6 (ביטים ואנטרופיה), סעיף 7 (חוקים מול קריטריונים), הטקסט שהודבק (P1–P3, D, E1–E7, 12.51 ביט), תיקון ל־H5, ונספח תמונות (חסרות).
+- `2026-11-24 06:52:49Z` **#261** `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/xl/build_xlsx.py` · 168 שורות · 11307 בתים · sha256 `3a7a623cdf82` · קריאה: קריאה מלאה (cat -n, 168 שורות) והרצה חוזרת  
+  בונה את constraints_D_G.xlsx: 30 אילוצי D לכל שורה (Python ונוסחאות Excel), דרגות G1, CDF G2, הפרשים G3, וגיליון Checks עם 85 בדיקות. הורץ מחדש: 30 / 85, והספירות זהות ל־constraints.txt.
+- `2026-11-24 06:53:05Z` **#262** `discrete_combinatorial_system/verification/REPRODUCTION.md` · 31 שורות · 2497 בתים · sha256 `c72c5b364b7e` · קריאה: קריאה מלאה (cat -n, 31 שורות)  
+  תיעוד השחזור: 15/15 לוגים של A זהים, פלטי סקריפטי B, structural_checks.py (29/29, ארבעה סוגי בדיקה), והסרת null_model_tests.py.
+- `2026-11-24 06:53:25Z` **#263** `discrete_combinatorial_system/verification/segments_checks.py` · 133 שורות · 9439 בתים · sha256 `138da9ca6604` · קריאה: קריאה מלאה (cat -n, 133 שורות) והרצה חוזרת (0.4 שניות)  
+  בדיקות דטרמיניסטיות על הקובץ המלא (4,558 שורות, 11 מקטעים): חישוב מחדש, פרמטרי מקטע, יחס המיזוג, מיקום table7 (סדר הפוך), מצבים חוזרים, וכללי ניווט בכיוון הנכון. ההרצה החוזרת זהה בבייטים ללוג.
+- `2026-11-24 06:53:47Z` **#264** `discrete_combinatorial_system/verification/segments_checks_log.txt` · 50 שורות · 9179 בתים · sha256 `761b00da32fe` · קריאה: קריאה מלאה (cat -n, 50 שורות) והשוואת cmp להרצה החוזרת  
+  לוג segments_checks: RECOMP (שורה גולמית אחת לא ממוינת, 4558/4558), פרמטרים של 11 מקטעים, יחס המיזוג לפי מקטע, table7 בסדר הפוך, 6 שורות אחרונות, 'שורה 329' בפועל, 3 סתירות לניווט מסדר ראשון, 0 התאמות ניווט בכל המקטעים. זהה בבייטים להרצה החוזרת.
+- `2026-11-24 06:54:40Z` **#265** `discrete_combinatorial_system/verification/structural_checks.py` · 150 שורות · 10642 בתים · sha256 `64c8f226111f` · קריאה: קריאה מלאה (cat -n, 150 שורות) והרצה חוזרת  
+  בדיקות מבניות דטרמיניסטיות: חלוקות בתיבה ובינום גאוסי, ג׳ונסון, בניות נגדיות (A3, דעיכה, A4, אנטרופיה, E1), מניית מפרי E2–E7, גודל הקודק, זהויות ההפרש, זהויות קבועות, ΔABC mod 7. הורץ מחדש: זהה ללוג.
+- `2026-11-24 06:54:40Z` **#266** `discrete_combinatorial_system/verification/structural_checks_log.txt` · 31 שורות · 4237 בתים · sha256 `9a96a102bb1a` · קריאה: קריאה מלאה (cat -n, 31 שורות) והשוואת cmp  
+  לוג structural_checks: 29/29 PASS. זהה בבייטים להרצה החוזרת.
