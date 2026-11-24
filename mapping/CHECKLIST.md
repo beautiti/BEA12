@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 344/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 7345.
+קבצים: 364/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 7914.
 
 
 ## (שורש)
@@ -7712,26 +7712,595 @@
 
 ## investigation3
 
-- [ ] #345 `investigation3/REPORT_investigation3_U1_U2.md`
-- [ ] #346 `investigation3/REPORT_investigation4_time_rules.md`
-- [ ] #347 `investigation3/REPORT_investigation5_structures.md`
-- [ ] #348 `investigation3/i3_check.py`
-- [ ] #349 `investigation3/i3_data.py`
-- [ ] #350 `investigation3/i3_lib.py`
-- [ ] #351 `investigation3/i3_metrics.py`
-- [ ] #352 `investigation3/i3_order.py`
-- [ ] #353 `investigation3/i3_order2.py`
-- [ ] #354 `investigation3/i3_render.py`
-- [ ] #355 `investigation3/i3_selftest.py`
-- [ ] #356 `investigation3/i3_selftest2.py`
-- [ ] #357 `investigation3/i3_selftest3.py`
-- [ ] #358 `investigation3/i3_space.py`
-- [ ] #359 `investigation3/i4_render.py`
-- [ ] #360 `investigation3/i4_rules.py`
-- [ ] #361 `investigation3/i5_render.py`
-- [ ] #362 `investigation3/i5_structures.py`
-- [ ] #363 `investigation3/run_i3.sh`
-- [ ] #364 `investigation3/results/check4_output.txt`
+- [x] #345 `investigation3/REPORT_investigation3_U1_U2.md`
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:3 **סדר הקריאה:** חלק ב עונה על U1. חלק ג הוא בדיקה ראשונה ומוגבלת של U2. חלק ה בודק את U2 על המספרים והערכים. חלק ו בודק את U2 בכל מבני המרחב, וההכרעה הסופית נמצאת שם.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:7 - **השאלות:** ‏U1: אילו מטריקות מגדירות "קרוב" במרחב. ‏U2: האם הרשומה הנוכחית מספרת משהו על הרשומה הבאה, מעבר למה שקורה כשסדר הרשומות מעורבב.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:8 - **עיקרון:** אין שום הנחה על מקור הנתונים, ואין שום התפלגות. מודל ההשוואה היחיד הוא ערבוב של סדר הרשומות הקיימות.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:9 - **מקור המספרים:** כל מספר בדוח נלקח מפלט המכונה (`results/*.json`) על ידי `i3_render.py`. הבודק `i3_check.py` משווה כל מספר לפלט, ונכשל אם יש מספר בלי מקור.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:13 - מספר הרשומות בקובץ: 4,558. מספר הרשומות ב־S11: 1,749, מ־2011-03-05 עד 2026-11-07.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:14 - רשומות ב־S11 שבהן הצירוף אינו בסדר עולה ממש: 0. כל הערכים בטווח: אמת. ערכי Abc: [1, 2, 3, 4, 5, 6, 7].
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:15 - צירופים שונים: 1,749. זוגות (צירוף, Abc) שונים: 1,749.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:16 - הרצף שחולץ זהה לרצף של חקירה 2 (`seq.json`), בכל השדות: אמת.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:22 כל המטריקות מוגדרות על האובייקט עצמו, הצירוף x או הערך Abc, ולא על הכתובת z. לכן הן לא תלויות בבחירת הקידוד.
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:26 | `d_J` | מספר האיברים שאינם משותפים: `6 − |x ∩ y|`, שהוא חצי מגודל ההפרש הסימטרי | כמה מספרים מחליפים כדי לעבור מצירוף לצירוף. לא תלוי בערכי המספרים, רק בזהותם (מטריקת Johnson) |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:27 | `d_L1x` | `Σ |x_k − y_k|` על הקואורדינטות הממוינות | המרחק בסריג (Δ, ≤): מספר צעדי הכיסוי הקצר ביותר בין שני צירופים |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:28 | `d_L1S` | `Σ |S_k − S'_k|` על שבעת הפערים | כמה שונה "הצורה" של הצירוף: הרווחים בין המספרים |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:29 | `d_eq` | `0` אם ערכי Abc שווים, ו־`1` אחרת | שוויון בלבד. לא מניח שום סדר או מבנה על ערכי Abc |
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:33 - **`d_J`:** הזהות `6 − |x ∩ y| = |x △ y| / 2` נבדקה על 3,059,001 זוגות רשומות. אי־התאמות: 0.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:34 - **`d_L1x` הוא המרחק בסריג, הוכחה:**
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:35 - המקסימום והמינימום רכיב־רכיב של שני צירופים ממוינים נשארים צירופים ממוינים. לכן הם ה־join וה־meet ב־(Δ, ≤).
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:36 - פונקציית הדרגה היא `r(x) = Σ(x_k − k)`, והסריג מודולרי. לכן מרחק הכיסוי הוא `r(x∨y) − r(x∧y) = Σ(max − min) = Σ|x_k − y_k|`.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:37 - **`d_L1x`, אימות על כל הסריג:** נבנה גרף הכיסוי של כל Δ: 2,324,784 צירופים, 11,686,752 זוגות כיסוי. דירוגי colex הם בדיוק טווח האינדקסים: אמת. חיפוש לרוחב (BFS) מארבעה מקורות, והשוואה ל־`d_L1x` בכל הצירופים:
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:41 | התחתון | [1, 2, 3, 4, 5, 6] | 2,324,784 | 186 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:42 | העליון | [32, 33, 34, 35, 36, 37] | 2,324,784 | 186 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:43 | הרשומה הראשונה ב־S11 | [2, 17, 19, 21, 26, 31] | 2,324,784 | 95 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:44 | הרשומה האחרונה ב־S11 | [2, 27, 28, 32, 35, 36] | 2,324,784 | 139 | 0 |
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:46 - **הנוסחה על זוגות S11:** זוגות שבהם ה־join או ה־meet יוצאים מ־Δ: 0. אי־התאמות ל־`r(x∨y) − r(x∧y)`: 0. אי־התאמות ל־`r(x) + r(y) − 2·r(x∧y)`: 0.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:47 - **אינווריאנטיות להיפוך μ** של חקירה 1, על כל זוגות S11. אי־התאמות: `d_J`: 0, ‏`d_L1x`: 0, ‏`d_L1S`: 0.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:48 - **למה לא מרחק בכתובת:** צעד כיסוי אחד, כלומר `d_L1x` שווה ל־`1`, משנה את דירוג colex בין 1 ל־324,632. הפרש בכתובת לא מודד קרבה.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:49 - **אקסיומות המטריקה על מטריצות S11:**
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:50 - `d_J`: אלכסון אפס: אמת. סימטרית: אמת. חיובית בין רשומות שונות: אמת.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:51 - `d_L1x`: אלכסון אפס: אמת. סימטרית: אמת. חיובית בין רשומות שונות: אמת.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:52 - `d_L1S`: אלכסון אפס: אמת. סימטרית: אמת. חיובית בין רשומות שונות: אמת.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:53 - `d_eq_Abc`: אלכסון אפס: אמת. סימטרית: אמת. חיובית בין רשומות שונות: not applicable (Abc values repeat).
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:59 | `d_J` | 1 | 6 | 3842360/764313 | 5.027207 |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:60 | `d_L1x` | 1 | 148 | 2460280/69483 | 35.408373 |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:61 | `d_L1S` | 2 | 62 | 8087724/254771 | 31.745073 |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:62 | `d_eq_Abc` | 0 | 1 | 1310599/1528626 | 0.857371 |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:68 | `d_J~d_L1x` | 0.209776 |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:69 | `d_J~d_L1S` | 0.153358 |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:70 | `d_J~d_eq_Abc` | -0.000543 |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:71 | `d_L1x~d_L1S` | 0.606417 |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:72 | `d_L1x~d_eq_Abc` | 0.000651 |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:73 | `d_L1S~d_eq_Abc` | 0.000631 |
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:77 - **אין מטריקה "נכונה" אחת.** כל אחת מהשלוש מגדירה מושג אחר של קרבה, והמתאמים ביניהן (ב.4) מראים שהן לא ניתנות להחלפה זו בזו.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:78 - **`d_L1x` מוצדקת יותר מהאחרות:** זה מרחק הגרף של מבנה הסדר שהוכח בחקירה 1, וזה אומת כאן על כל הסריג.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:79 - **`d_J` ו־`d_L1S` נשמרות** כי הן מודדות היבטים שאינם תלויים בסדר: זהות המספרים, וצורת הרווחים.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:80 - **Abc נמדד בנפרד, ב־`d_eq`.** כך לא מערבבים את שני הרכיבים, ולא מניחים מבנה על Abc.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:81 - **הכרעה, שנקבעה לפני חלק ג:** כל שלוש המטריקות של x, ו־`d_eq` ל־Abc, נכנסות למבחנים. הן נבדקות כמשפחה אחת, עם תיקון לריבוי מבחנים.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:87 - **מודל ההשוואה:** ערבוב אחיד של סדר הרשומות. כל רשומה (x, Abc) נשמרת שלמה. ‏2,000 ערבובים, זרע 20,261,113.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:88 - **מבחן דו־צדדי. תיקון Holm** על כל 14 המבחנים, ברמה 1/20. ערך p הקטן ביותר שאפשר לקבל: 1/2001. הוא קטן מהסף הראשון של Holm: אמת. לכן מספר הערבובים מספיק כדי שמבחן יוכל להידחות.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:89 - **למה המודל הזה מוצדק:** הוא משתמש רק ברשומות הקיימות. הוא הורס דבר אחד בלבד, את הקשר בין רשומה לרשומה שאחריה, וזה בדיוק מה שנבדק.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:90 - **מבחני A, קרבה בין רשומות עוקבות:** ממוצע המרחק בין רשומה לרשומה שאחריה, מול הממוצע תחת ערבוב.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:91 - **הוכחה שממוצע ההשוואה מדויק:** בסדר אקראי אחיד, כל זוג עוקב הוא זוג אקראי אחיד של רשומות שונות. לכן ממוצע ההשוואה הוא בדיוק הממוצע בטבלה ב.3.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:92 - **מבחני B, "קרוב מוביל לקרוב" (מתאם Mantel, פיגור `1`):** המתאם, על פני כל זוגות הזמנים (s, t), בין המרחק של הרשומות s ו־t לבין המרחק של הרשומות שבאות אחריהן. כולל כיוונים צולבים: x אל Abc, ו־Abc אל x.
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:98 | A1 | `d_J` | 5.007437 | 5.026507 | 0.020305 | 0.333833 | 1/140 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:99 | A2 | `d_L1x` | 35.431350 | 35.402229 | 0.314135 | 0.941029 | 1/40 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:100 | A3 | `d_L1S` | 31.684211 | 31.740886 | 0.181640 | 0.720640 | 1/60 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:101 | A4 | `d_eq_Abc` | 0.867277 | 0.857184 | 0.008438 | 0.256872 | 1/200 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:102 | B1 | `d_J` ← `d_J` | -0.000522 | -0.000014 | 0.000826 | 0.538231 | 1/120 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:103 | B2 | `d_L1x` ← `d_L1x` | -0.014192 | 0.000172 | 0.009647 | 0.139930 | 1/280 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:104 | B3 | `d_L1S` ← `d_L1S` | -0.008843 | 0.000069 | 0.007759 | 0.247876 | 1/220 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:105 | B4 | `d_eq_Abc` ← `d_eq_Abc` | 0.001015 | -0.000023 | 0.000806 | 0.193403 | 1/260 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:106 | B5 | `d_J` ← `d_eq_Abc` | 0.000821 | -0.000021 | 0.000816 | 0.303348 | 1/160 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:107 | B6 | `d_L1x` ← `d_eq_Abc` | 0.000007 | -0.000036 | 0.000715 | 0.949025 | 1/20 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:108 | B7 | `d_L1S` ← `d_eq_Abc` | -0.000458 | -0.000017 | 0.000749 | 0.573213 | 1/100 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:109 | B8 | `d_eq_Abc` ← `d_J` | -0.000853 | 0.000003 | 0.000829 | 0.299350 | 1/180 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:110 | B9 | `d_eq_Abc` ← `d_L1x` | -0.000868 | -0.000013 | 0.000731 | 0.228886 | 1/240 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:111 | B10 | `d_eq_Abc` ← `d_L1S` | -0.000412 | -0.000005 | 0.000745 | 0.590705 | 1/80 | שקר |
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:113 **הממוצע המדויק תחת ערבוב במבחני A:**
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:114 - A1: 3842360/764313, כלומר 5.027207.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:115 - A2: 2460280/69483, כלומר 35.408373.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:116 - A3: 8087724/254771, כלומר 31.745073.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:117 - A4: 1310599/1528626, כלומר 0.857371.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:119 - מבחנים שנדחו אחרי Holm: []. מבחנים עם p ≤ α לפני התיקון: [].
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:120 - החישוב בשברים מדויקים והחישוב בנקודה צפה מתאימים במבחני B: אמת.
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:126 | `P0_shuffled` | ערבוב: אין תלות, מעצם הבנייה | [] | 500 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:127 | `P1_nn_chain_L1x` | שרשרת שכן קרוב לפי `d_L1x`: תלות חזקה | [A1, A2, A3, B1, B2, B3] | 500 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:128 | `P2_partial_chain_every5` | שרשרת חלקית, צעד שכן קרוב בכל חמישה צעדים: תלות חלשה | [A1, A2, A3, B1, B2, B3] | 500 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:129 | `P3_grouped_by_Abc` | קיבוץ לפי Abc: תלות חזקה ב־Abc | [A4, B4] | 500 | אמת |
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:133 - **הממצא, בניסוח המדויק:** אין עדות ל**תלות מטרית בפיגור של צעד אחד**. כלומר, אף מבחן לא מצא שרשומות עוקבות קרובות או רחוקות יותר מהרגיל, או שזוגות קרובים מובילים לזוגות קרובים, בארבע המטריקות. אף מבחן לא נדחה אחרי תיקון Holm.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:134 - **מה המבחנים האלה לא רואים:** תלות שאינה משנה את יחסי המרחק. למשל, כלל מעבר דטרמיניסטי ששולח מצבים קרובים למצבים רחוקים ומפוזרים. כלל כזה היה עובר את כל ארבעה־עשר המבחנים בלי להתגלות. האימות בסעיף ג.3 בנה רק תלות מטרית, ולכן הוא מראה יכולת גילוי של תלות מטרית בלבד.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:135 - **למה הגבלה כזו בלתי נמנעת:** מול מרחב של 2,324,784 צירופים (ועוד Abc) ו־1,749 תצפיות, אף מבחן לא יכול לזהות "כל תלות". כל מבחן בוחר מחלקה של תלויות שהוא רגיש אליה. מה שנדרש הוא להצהיר על המחלקה, וזה מה שנעשה כאן.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:136 - **לכן U2 לא נסגר בחלק ג.** הוא נענה רק עבור מחלקת התלויות המטריות בפיגור של צעד אחד, על פני כל התקופה כמקשה אחת. חלק ה מרחיב את הבדיקה בלי ההגבלות האלה.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:137 - **מה נשאר פתוח:** זיכרון ארוך יותר (U5), השפעת הזמן (U6), יציבות לאורך התקופה (U7), שימור הסדר בסריג (U8), ורכיב נסתר (U10).
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:143 - **מודל ההשוואה:** הרשומות (x, Abc) מעורבבות על פני מקומות הזמן. התאריכים, ימי השבוע, המרווחים והמקומות נשארים צמודים למקום. ‏10,000 ערבובים, זרע 20,261,114.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:144 - **פיגורים:** [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:145 - **82 משפחות, ובהן 21,247 סטטיסטיים:**
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:146 - **PP:** הופעת מספר i ברשומה t מול הופעת מספר j ברשומה `t+k`, לכל זוג מספרים. זו תלות שאינה עוברת דרך מרחקים. למשל, כלל ששולח כל מספר למספר אחר.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:147 - **AA, PA, AP:** אותו דבר עבור Abc, ובין המספרים ל־Abc בשני הכיוונים.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:148 - **SS, XX:** ערכי הפערים, וערכי הצירוף הממוין, בין רשומה t לרשומה `t+k`.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:149 - **MD:** ממוצע המרחק בפיגור k, בארבע המטריקות של חלק ב.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:150 - **PW, AW:** מספרים ו־Abc מול יום בשבוע. ימי השבוע בנתונים, ומספר הרשומות בכל יום (`0` = שני): {'0': 9, '1': 760, '2': 21, '3': 164, '4': 1, '5': 757, '6': 37}.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:151 - **PG, AG:** מול המרווח בימים מהרשומה הקודמת. הקטגוריות: [2, 3, 4, >=5]. מספר הרשומות בכל קטגוריה: {'2': 346, '3': 737, '4': 594, '>=5': 71}.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:152 - **PB, AB, SB, XB:** מול 8 תקופות רצופות: שינויי משטר ויציבות.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:153 - **PT, AT, ST, XT:** מגמה לינארית לאורך הזמן.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:154 - **שני תיקונים לריבוי מבחנים:**
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:155 - **Westfall–Young maxT** על פני כל הסטטיסטיים יחד. התיקון שולט בטעות מכל סוג ושומר על עוצמה.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:156 - **מבחן כולל לכל משפחה** (סכום ריבועי z), עם Holm על פני המשפחות.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:157 - ערך p הקטן ביותר שאפשר לקבל: 1/10001. הוא קטן מהסף הראשון של Holm: אמת. סטטיסטיים שהוצאו כי אין להם שונות תחת ערבוב: 0.
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:163 | PP_lag1 | 1,369 | 0.706829 | 1/420 | שקר | 3.627 | 0.998500 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:164 | AA_lag1 | 49 | 0.101890 | 1/1400 | שקר | 2.662 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:165 | PA_lag1 | 259 | 0.168683 | 1/1200 | שקר | 3.043 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:166 | AP_lag1 | 259 | 0.848215 | 1/220 | שקר | 3.119 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:167 | SS_lag1 | 49 | 0.091891 | 1/1480 | שקר | 2.931 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:168 | XX_lag1 | 36 | 0.358964 | 1/800 | שקר | 2.723 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:169 | MD_lag1 | 4 | 0.619938 | 1/520 | שקר | 1.180 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:170 | PP_lag2 | 1,369 | 0.565443 | 1/580 | שקר | 3.748 | 0.982202 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:171 | AA_lag2 | 49 | 0.240876 | 1/1080 | שקר | 2.587 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:172 | PA_lag2 | 259 | 0.078292 | 1/1540 | שקר | 3.309 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:173 | AP_lag2 | 259 | 0.016398 | 1/1640 | שקר | 3.539 | 0.999800 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:174 | SS_lag2 | 49 | 0.903110 | 1/120 | שקר | 2.309 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:175 | XX_lag2 | 36 | 0.733227 | 1/360 | שקר | 1.566 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:176 | MD_lag2 | 4 | 0.877212 | 1/140 | שקר | 0.681 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:177 | PP_lag3 | 1,369 | 0.114989 | 1/1320 | שקר | 3.481 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:178 | AA_lag3 | 49 | 0.070193 | 1/1580 | שקר | 2.952 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:179 | PA_lag3 | 259 | 0.112889 | 1/1340 | שקר | 3.693 | 0.992001 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:180 | AP_lag3 | 259 | 0.519848 | 1/620 | שקר | 2.866 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:181 | SS_lag3 | 49 | 0.766123 | 1/300 | שקר | 2.415 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:182 | XX_lag3 | 36 | 0.611739 | 1/540 | שקר | 1.975 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:183 | MD_lag3 | 4 | 0.416658 | 1/740 | שקר | 1.447 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:184 | PP_lag4 | 1,369 | 0.258774 | 1/1060 | שקר | 3.148 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:185 | AA_lag4 | 49 | 0.090891 | 1/1500 | שקר | 3.581 | 0.999300 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:186 | PA_lag4 | 259 | 0.169283 | 1/1160 | שקר | 2.929 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:187 | AP_lag4 | 259 | 0.259974 | 1/1040 | שקר | 3.187 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:188 | SS_lag4 | 49 | 0.072793 | 1/1560 | שקר | 2.693 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:189 | XX_lag4 | 36 | 0.132787 | 1/1220 | שקר | 2.381 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:190 | MD_lag4 | 4 | 0.340266 | 1/880 | שקר | 1.935 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:191 | PP_lag5 | 1,369 | 0.851115 | 1/180 | שקר | 3.480 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:192 | AA_lag5 | 49 | 0.705429 | 1/440 | שקר | 1.813 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:193 | PA_lag5 | 259 | 0.970803 | 1/60 | שקר | 2.541 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:194 | AP_lag5 | 259 | 0.647135 | 1/480 | שקר | 2.933 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:195 | SS_lag5 | 49 | 0.131587 | 1/1260 | שקר | 3.080 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:196 | XX_lag5 | 36 | 0.122388 | 1/1300 | שקר | 2.203 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:197 | MD_lag5 | 4 | 0.169283 | 1/1180 | שקר | 1.875 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:198 | PP_lag6 | 1,369 | 0.287971 | 1/1020 | שקר | 4.545 | 0.161684 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:199 | AA_lag6 | 49 | 0.130287 | 1/1280 | שקר | 2.723 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:200 | PA_lag6 | 259 | 0.739226 | 1/340 | שקר | 2.574 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:201 | AP_lag6 | 259 | 0.132387 | 1/1240 | שקר | 2.802 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:202 | SS_lag6 | 49 | 0.326667 | 1/920 | שקר | 2.254 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:203 | XX_lag6 | 36 | 0.094591 | 1/1440 | שקר | 3.157 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:204 | MD_lag6 | 4 | 0.351965 | 1/840 | שקר | 1.648 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:205 | PP_lag7 | 1,369 | 0.510649 | 1/640 | שקר | 3.458 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:206 | AA_lag7 | 49 | 0.317368 | 1/960 | שקר | 2.727 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:207 | PA_lag7 | 259 | 0.363864 | 1/780 | שקר | 2.783 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:208 | AP_lag7 | 259 | 0.549945 | 1/600 | שקר | 3.623 | 0.998600 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:209 | SS_lag7 | 49 | 0.219778 | 1/1100 | שקר | 2.809 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:210 | XX_lag7 | 36 | 0.353065 | 1/820 | שקר | 1.965 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:211 | MD_lag7 | 4 | 0.453855 | 1/700 | שקר | 1.809 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:212 | PP_lag8 | 1,369 | 0.192681 | 1/1140 | שקר | 3.575 | 0.999500 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:213 | AA_lag8 | 49 | 0.819218 | 1/260 | שקר | 1.994 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:214 | PA_lag8 | 259 | 0.463954 | 1/680 | שקר | 3.085 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:215 | AP_lag8 | 259 | 0.634437 | 1/500 | שקר | 2.748 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:216 | SS_lag8 | 49 | 0.095390 | 1/1420 | שקר | 3.728 | 0.986901 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:217 | XX_lag8 | 36 | 0.329767 | 1/900 | שקר | 2.298 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:218 | MD_lag8 | 4 | 0.195780 | 1/1120 | שקר | 1.749 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:219 | PP_lag9 | 1,369 | 0.819718 | 1/240 | שקר | 3.308 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:220 | AA_lag9 | 49 | 0.990201 | 1/20 | שקר | 1.740 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:221 | PA_lag9 | 259 | 0.709829 | 1/400 | שקר | 2.728 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:222 | AP_lag9 | 259 | 0.426057 | 1/720 | שקר | 2.613 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:223 | SS_lag9 | 49 | 0.786821 | 1/280 | שקר | 3.047 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:224 | XX_lag9 | 36 | 0.317568 | 1/940 | שקר | 2.273 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:225 | MD_lag9 | 4 | 0.377562 | 1/760 | שקר | 1.178 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:226 | PP_lag10 | 1,369 | 0.733027 | 1/380 | שקר | 3.742 | 0.983102 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:227 | AA_lag10 | 49 | 0.582742 | 1/560 | שקר | 2.462 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:228 | PA_lag10 | 259 | 0.507949 | 1/660 | שקר | 2.733 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:229 | AP_lag10 | 259 | 0.093491 | 1/1460 | שקר | 4.038 | 0.738426 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:230 | SS_lag10 | 49 | 0.056294 | 1/1600 | שקר | 2.738 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:231 | XX_lag10 | 36 | 0.111289 | 1/1360 | שקר | 2.339 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:232 | MD_lag10 | 4 | 0.109489 | 1/1380 | שקר | 1.938 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:233 | PW | 259 | 0.849215 | 1/200 | שקר | 3.214 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:234 | AW | 49 | 0.297270 | 1/1000 | שקר | 2.690 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:235 | PG | 148 | 0.348765 | 1/860 | שקר | 2.816 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:236 | AG | 28 | 0.858314 | 1/160 | שקר | 2.241 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:237 | PB | 296 | 0.043696 | 1/1620 | שקר | 2.439 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:238 | AB | 56 | 0.739826 | 1/320 | שקר | 3.193 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:239 | SB | 56 | 0.084292 | 1/1520 | שקר | 3.489 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:240 | XB | 48 | 0.308469 | 1/980 | שקר | 3.254 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:241 | PT | 37 | 0.943606 | 1/100 | שקר | 1.879 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:242 | AT | 7 | 0.703930 | 1/460 | שקר | 1.614 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:243 | ST | 7 | 0.978602 | 1/40 | שקר | 0.675 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:244 | XT | 6 | 0.966903 | 1/80 | שקר | 0.624 | 1.000000 | שקר |
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:246 - **משפחות שנדחו אחרי Holm:** [].
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:247 - **משפחות עם סטטיסטי שנדחה ב־maxT:** []. מספר הסטטיסטיים שנדחו: 0. ערך p המתוקן הקטן ביותר בכל הבדיקה: 1617/10001.
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:253 | `V0_shuffled` | רשומות אמיתיות בסדר מעורבב: אין תלות | [] | [] | 2,000 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:254 | `V1_scatter_rule_every_step` | כלל דטרמיניסטי מפזר בכל צעד: `x_(t+1) = sort(σ(x_t))`, ‏`Abc_(t+1) = π(Abc_t)` | [AA_lag1, AA_lag10, AA_lag2, AA_lag3, AA_lag4, AA_lag5, AA_lag6, AA_lag7, AA_lag8, AA_lag9, AP_lag1, AP_lag10, AP_lag2, AP_lag3, AP_lag4, AP_lag5, AP_lag6, AP_lag7, AP_lag8, AP_lag9, MD_lag1, MD_lag10, MD_lag2, MD_lag3, MD_lag4, MD_lag5, MD_lag6, MD_lag7, MD_lag8, MD_lag9, PA_lag1, PA_lag10, PA_lag2, PA_l
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:255 | `V2_scatter_rule_every_5th_step` | אותו כלל, רק בצעד אחד מכל חמישה | [AA_lag1, MD_lag1, PP_lag1, SS_lag1] | [PP_lag1, AA_lag1] | 2,000 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:256 | `V3_scatter_rule_lag3_every_5th_step` | אותו כלל בפיגור `3`, בצעד אחד מכל חמישה | [AA_lag3, PP_lag3] | [PP_lag3, AA_lag3] | 2,000 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:257 | `V4_weekday_number1` | המספר `1` מוצב בכל מקום שלישי של יום השבוע הנפוץ | [PG, PW] | [PP_lag2, PP_lag4, PP_lag6, PP_lag7, PW, PG, PB, PT] | 2,000 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:258 | `V5_drift_sum_every_5th` | מגמה: הרשומות בכל מקום חמישי ממוינות לפי סכום x | [MD_lag10, MD_lag5, PT, SB, SS_lag10, SS_lag5, ST, XB, XT, XX_lag10, XX_lag5] | [XX_lag5, MD_lag5, XX_lag10, MD_lag10, SB, XB, XT] | 2,000 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:259 | `V6_nn_L1x_every_5th` | שכן קרוב לפי `d_L1x`, בצעד אחד מכל חמישה | [MD_lag1, PP_lag1, SS_lag1, XX_lag1] | [PP_lag1, SS_lag1, XX_lag1, MD_lag1] | 2,000 | אמת |
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:263 - **לא נמצא שסדר הזמן נושא מידע,** באף משפחה ובאף סטטיסטי. התוצאה כוללת פיגורים של עד עשרה צעדים, תלות שאינה מטרית (כל זוג מספרים, Abc, פערים וערכים), יום בשבוע, מרווח בימים, תקופות ומגמה.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:264 - **המבחנים מסוגלים לגלות תלות כזו.** האימות בסעיף ה.3 מראה אילו מהתלויות שנבנו בכוונה זוהו. ביניהן כלל דטרמיניסטי מפזר, שמבחני המרחק של חלק ג לא היו רואים.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:265 - **הגבול שנשאר, והוא נובע מגודל המרחב ולא מבחירה:** תלות שאינה משאירה עקבות באף אחד מ־21,247 הסטטיסטיים. למשל, כלל שתלוי בכל הצירוף בבת אחת באופן שאינו מתפרק לזוגות מספרים, או תלות בפיגור ארוך מעשרה צעדים. מול 1,749 תצפיות אי אפשר לשלול כל כלל אפשרי.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:271 - **67 משפחות, ובהן 72,532 סטטיסטיים,** לפי כל שורות המפה. 2,000 ערבובים, זרע 20,261,115.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:272 - **מודל ההשוואה:** הרשומות (x, Abc) מעורבבות על פני מקומות הזמן. התאריכים נשארים צמודים למקום.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:273 - **פערי זמן:** כל פער בנפרד, מהקטן ביותר עד הגדול ביותר, ובנוסף רצועות של פערים: [[1, 1], [2, 2], [3, 5], [6, 10], [11, 20], [21, 50], [51, 100], [101, 200], [201, 500], [501, 1748]].
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:274 - **שימור הסדר** נבדק בפיגורים [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 50, 100, 200, 500]. ספי החזרה לסביבה קרובה, שנקבעו מהנתונים: {'d_J': 2, 'd_L1x': 10, 'd_L1S': 12}.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:275 - **שני תיקונים לריבוי מבחנים:** ‏Westfall–Young maxT על פני כל הסטטיסטיים, ומבחן כולל לכל משפחה עם Holm על פני המשפחות.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:276 - ערך p הקטן ביותר שאפשר לקבל: 1/2001. הוא קטן מהסף הראשון של Holm: אמת. סטטיסטיים שהוצאו כי אין להם שונות תחת ערבוב: 1,825. אלה בעיקר פערים גדולים, שבהם הערך קבוע בכל סידור.
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:282 | א1 | המספרים הבודדים, בכל פערי הזמן | 2 | 1,758 | 0.187406 | 1.000000 | [] / [] | לא נבנה רצף נפרד: נבדק בחלק ה | ✔ |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:283 | א2 | זוגות ושלשות: שיתוף לפי פער זמן, כיסוי מצטבר, וזמני חזרה | 9 | 3,684 | 0.241879 | 1.000000 | [] / [] | אמת | ✔ |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:284 | ב | סכמת Johnson: ההתפלגות המלאה של מספר המשותפים, לפי כל פער זמן | 3 | 14,054 | 0.755622 | 0.469265 | [] / [] | אמת | ✔ |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:285 | ג1 | הדרגה בסריג: תלות בכל פער, וריוגרמה, תקופות, מגמה, התפלגות ולוח שנה | 8 | 3,560 | 0.058971 | 1.000000 | [] / [] | אמת | ✔ |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:286 | ג2 | השוואה בסדר: ברות השוואה, וכיוון עלייה או ירידה, לפי כל פער | 4 | 3,516 | 0.188406 | 1.000000 | [] / [] | אמת | ✔ |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:287 | ג3 | שימור הסדר בין זוגות, בכמה איטרציות של המעבר | 1 | 15 | 0.487756 | 1.000000 | [] / [] | אמת | ✔ |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:288 | ג4 | הדרגה של ה־meet ושל ה־join, לפי כל פער | 4 | 3,516 | 0.043478 | 1.000000 | [] / [] | אמת | ✔ |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:289 | ג5 | שיאים בסדר החלקי, וגודל חזית המקסימליים והמינימליים לאורך הזמן | 3 | 170 | 0.067966 | 1.000000 | [] / [] | אמת | ✔ |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:290 | ג6 | המרחק בסריג, לפי כל פער | 2 | 1,758 | 0.147426 | 1.000000 | [] / [] | לא נבנה רצף נפרד: נבדק בחלק ה | ✔ |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:291 | ד | הפערים S: מרחק, תלות של כל רכיב בכל פער, ערכי הצירוף, ולוח שנה | 6 | 17,623 | 0.035482 | 0.531234 | [] / [] | אמת | ✔ |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:292 | ה | קרבה להיפוך μ של רשומה קודמת, בשלוש המטריקות, בכל פער | 6 | 5,274 | 0.029985 | 1.000000 | [] / [] | אמת | ✔ |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:293 | ו | Abc: חזרה בכל פער, ותלות בין המספרים ל־Abc בשני הכיוונים | 5 | 7,002 | 0.376312 | 1.000000 | [] / [] | אמת | ✔ |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:294 | ז | חזרות: המרחק לשכן הקרוב מהעבר, מתי הוא היה, ושיעור החזרות לסביבה קרובה לפי פער | 8 | 5,328 | 0.007996 | 0.867066 | [] / [] | אמת | ✔ |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:295 | ח | מבנה מעגלי מודולו שלושים ושבע: חפיפה אחרי הזזה, הכפלה, או שתיהן, לפי כל פער | 6 | 5,274 | 0.127436 | 1.000000 | [] / [] | אמת | ✔ |
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:297 בעמודה "נמצא מידע בזמן": משמאל, משפחות שנדחו ב־Holm. מימין, משפחות שבהן נדחה סטטיסטי ב־maxT. רשימה ריקה פירושה שלא נמצא דבר.
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:303 | A1_numbers_all_gaps | א1 | 1,748 | 0.187406 | 1/1000 | שקר | 3.378 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:304 | A1_numbers_bands | א1 | 10 | 0.995502 | 1/20 | שקר | 0.838 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:305 | A2_pairs_shared_by_gap | א2 | 1,748 | 0.673663 | 1/380 | שקר | 3.418 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:306 | A2_pairs_shared_bands | א2 | 10 | 0.970515 | 1/40 | שקר | 0.901 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:307 | A2_triples_shared_by_gap | א2 | 1,748 | 0.241879 | 1/940 | שקר | 5.245 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:308 | A2_triples_shared_bands | א2 | 10 | 0.803098 | 1/280 | שקר | 1.472 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:309 | A2_return_time_num | א2 | 10 | 0.641679 | 1/440 | שקר | 1.437 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:310 | A2_coverage_pair | א2 | 69 | 0.869565 | 1/120 | שקר | 1.230 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:311 | A2_return_time_pair | א2 | 10 | 0.816592 | 1/260 | שקר | 1.452 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:312 | A2_coverage_trip | א2 | 69 | 0.679160 | 1/360 | שקר | 1.575 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:313 | A2_return_time_trip | א2 | 10 | 0.636182 | 1/460 | שקר | 1.534 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:314 | B_johnson_class_by_gap | ב | 12,236 | 0.860070 | 1/140 | שקר | 10.391 | 0.469265 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:315 | B_johnson_class_bands | ב | 70 | 0.755622 | 1/300 | שקר | 2.631 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:316 | B_intersection_by_gap | ב | 1,748 | 0.824588 | 1/240 | שקר | 3.418 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:317 | C1_rank_autocov_by_gap | ג1 | 1,748 | 0.458271 | 1/540 | שקר | 2.845 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:318 | C1_rank_autocov_bands | ג1 | 10 | 0.109945 | 1/1140 | שקר | 2.133 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:319 | C1_rank_variogram_by_gap | ג1 | 1,748 | 0.359820 | 1/720 | שקר | 3.460 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:320 | C1_rank_variogram_bands | ג1 | 10 | 0.166417 | 1/1040 | שקר | 3.035 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:321 | C1_rank_blocks | ג1 | 8 | 0.521239 | 1/480 | שקר | 1.507 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:322 | C1_rank_trend | ג1 | 1 | 0.731134 | 1/320 | שקר | 0.351 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:323 | C1_rank_quantile_blocks | ג1 | 24 | 0.337331 | 1/780 | שקר | 2.116 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:324 | C1_rank_calendar | ג1 | 11 | 0.058971 | 1/1240 | שקר | 2.389 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:325 | C2_comparable_by_gap | ג2 | 1,748 | 0.412294 | 1/600 | שקר | 3.807 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:326 | C2_comparable_bands | ג2 | 10 | 0.689655 | 1/340 | שקר | 1.725 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:327 | C2_net_up_by_gap | ג2 | 1,748 | 0.856072 | 1/180 | שקר | 2.825 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:328 | C2_net_up_bands | ג2 | 10 | 0.188406 | 1/980 | שקר | 2.954 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:329 | C3_order_preservation_k | ג3 | 15 | 0.487756 | 1/500 | שקר | 1.584 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:330 | C4_meet_rank_by_gap | ג4 | 1,748 | 0.442779 | 1/580 | שקר | 3.762 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:331 | C4_meet_rank_bands | ג4 | 10 | 0.043478 | 1/1260 | שקר | 2.392 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:332 | C4_join_rank_by_gap | ג4 | 1,748 | 0.367816 | 1/700 | שקר | 3.714 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:333 | C4_join_rank_bands | ג4 | 10 | 0.121439 | 1/1120 | שקר | 2.582 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:334 | C5_records_blocks | ג5 | 32 | 0.375312 | 1/680 | שקר | 2.266 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:335 | C5_front_max | ג5 | 69 | 0.185407 | 1/1020 | שקר | 2.292 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:336 | C5_front_min | ג5 | 69 | 0.067966 | 1/1180 | שקר | 3.676 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:337 | C6_lattice_distance_by_gap | ג6 | 1,748 | 0.333333 | 1/820 | שקר | 3.953 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:338 | C6_lattice_distance_bands | ג6 | 10 | 0.147426 | 1/1060 | שקר | 2.514 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:339 | D_S_distance_by_gap | ד | 1,748 | 0.059470 | 1/1220 | שקר | 3.474 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:340 | D_S_distance_bands | ד | 10 | 0.035482 | 1/1280 | שקר | 3.293 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:341 | D_S_autocov_by_gap | ד | 12,236 | 0.343328 | 1/760 | שקר | 9.965 | 0.531234 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:342 | D_S_cross_all_gaps | ד | 1,748 | 0.356822 | 1/740 | שקר | 3.804 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:343 | D_X_cross_all_gaps | ד | 1,748 | 0.256872 | 1/900 | שקר | 4.754 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:344 | D_S_calendar | ד | 133 | 0.268366 | 1/880 | שקר | 3.446 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:345 | E_MU_J_by_gap | ה | 1,748 | 0.207896 | 1/960 | שקר | 3.424 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:346 | E_MU_J_bands | ה | 10 | 0.134933 | 1/1080 | שקר | 2.511 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:347 | E_MU_L1x_by_gap | ה | 1,748 | 0.269365 | 1/860 | שקר | 3.362 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:348 | E_MU_L1x_bands | ה | 10 | 0.458771 | 1/520 | שקר | 1.835 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:349 | E_MU_L1S_by_gap | ה | 1,748 | 0.029985 | 1/1300 | שקר | 3.875 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:350 | E_MU_L1S_bands | ה | 10 | 0.062469 | 1/1200 | שקר | 2.231 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:351 | F_abc_equal_by_gap | ו | 1,748 | 0.903048 | 1/80 | שקר | 3.606 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:352 | F_abc_equal_bands | ו | 10 | 0.851574 | 1/200 | שקר | 1.256 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:353 | F_AA_all_gaps | ו | 1,748 | 0.839580 | 1/220 | שקר | 3.155 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:354 | F_PA_all_gaps | ו | 1,748 | 0.376312 | 1/660 | שקר | 3.466 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:355 | F_AP_all_gaps | ו | 1,748 | 0.653673 | 1/420 | שקר | 3.052 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:356 | G_nearest_earlier_distance_blocks | ז | 24 | 0.334833 | 1/800 | שקר | 2.841 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:357 | G_nearest_earlier_lag_bands | ז | 30 | 0.673163 | 1/400 | שקר | 1.757 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:358 | G_REC_J_by_gap | ז | 1,748 | 0.283858 | 1/840 | שקר | 8.070 | 0.867066 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:359 | G_REC_J_bands | ז | 10 | 0.941529 | 1/60 | שקר | 1.077 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:360 | G_REC_L1x_by_gap | ז | 1,748 | 0.007996 | 1/1340 | שקר | 3.874 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:361 | G_REC_L1x_bands | ז | 10 | 0.401799 | 1/620 | שקר | 1.870 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:362 | G_REC_L1S_by_gap | ז | 1,748 | 0.025487 | 1/1320 | שקר | 3.695 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:363 | G_REC_L1S_bands | ז | 10 | 0.109445 | 1/1160 | שקר | 2.369 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:364 | H_H_AGL_by_gap | ח | 1,748 | 0.127436 | 1/1100 | שקר | 4.441 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:365 | H_H_AGL_bands | ח | 10 | 0.455272 | 1/560 | שקר | 1.725 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:366 | H_H_TR_by_gap | ח | 1,748 | 0.242379 | 1/920 | שקר | 3.351 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:367 | H_H_TR_bands | ח | 10 | 0.869565 | 1/100 | שקר | 1.125 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:368 | H_H_DIL_by_gap | ח | 1,748 | 0.859070 | 1/160 | שקר | 3.780 | 1.000000 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:369 | H_H_DIL_bands | ח | 10 | 0.386307 | 1/640 | שקר | 1.402 | 1.000000 | שקר |
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:371 - **משפחות שנדחו אחרי Holm:** []. **משפחות עם דחייה ב־maxT:** []. **סטטיסטיים שנדחו ב־maxT:** 0.
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:377 | `S00_shuffled` | — | אין יעד: נדרש שלא יזוהה דבר. זוהה: שקר | [] | [] | 1,400 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:378 | `S_A2_pairs_gap50` | א2 | אמת | [A1, A2, B, C3, G, H] | [A2, B, G] | 1,400 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:379 | `S_B_johnson_gap7` | ב | אמת | [A1, A2, B, G, H] | [A2, B, G] | 1,400 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:380 | `S_C1_rank_drift` | ג1 | אמת | [A1, A2, B, C1, C2, C3, C4, C6, D, E, G] | [D] | 1,400 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:381 | `S_C2_above_previous` | ג2 | אמת | [A2, C1, C2, C3, C4, C6, D, E, G] | [D] | 1,400 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:382 | `S_C3_isotone_join_map` | ג3 | אמת | [A1, A2, B, C1, C2, C3, C4, C6, D, E, G, H] | [A1, A2, B, C2, D, G, H] | 1,400 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:383 | `S_C4_meet_previous` | ג4 | אמת | [A1, A2, B, C1, C2, C3, C4, C6, D, E, G] | [D] | 1,400 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:384 | `S_C5_rising_top_records` | ג5 | אמת | [A2, B, C1, C2, C3, C4, C5, C6, D, E, G] | [C5, D] | 1,400 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:385 | `S_D_gaps_gap100` | ד | אמת | [A2, B, C3, D, G] | [D, G] | 1,400 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:386 | `S_E_mu_previous` | ה | אמת | [A1, C1, C3, E] | [D, E] | 1,400 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:387 | `S_F_abc_from_x` | ו | אמת | [F] | [] | 1,400 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:388 | `S_G_return_to_random_earlier` | ז | אמת | [A2, G] | [] | 1,400 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation3_U1_U2.md:389 | `S_H_affine_mod37_varying` | ח | אמת | [H] | [H] | 1,400 | אמת |
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:391 **מה נשתל בכל רצף:** ברצפים שבהם נשתלה תלות, היא נשתלה בצעד אחד מכל חמישה. ‏א2: רשומה שחולקת כמה שיותר מספרים עם הרשומה שחמישים צעדים קודם. ‏ב: אותו דבר, עם הרשומה שבעה צעדים קודם. ‏ג1: הרשומות במקומות האלה ממוינות לפי הדרגה. ‏ג2: רשומה שנמצאת מעל הקודמת בסדר, בלי לבחור דווקא קרובה. ‏ג3: העתקה ששומרת סדר (join עם צירוף קבוע). ‏ג4: רשומה עם meet גבוה עם הקודמת. ‏ג5: רשומות מהעשירון העליון בדרגה, בסדר עולה, במקום אחד מ
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:395 - **לא נמצא שהזמן נושא מידע באף אחד ממבני המרחב:** לא במספרים, בזוגות ובשלשות, בסכמת Johnson, בדרגה בסריג, בהשוואה בסדר, בשימור הסדר, ב־meet וב־join, בשיאים ובחזיתות, במרחק בסריג, בפערים, בסימטריה μ, ב־Abc, בחזרות, או במבנה המעגלי. הבדיקה כיסתה כל פער זמן.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:396 - **יכולת הגילוי:** טבלה ו.4 מראה, לכל מבנה בנפרד, אם תלות שנשתלה בו זוהתה. ההכרעה על מבנה תקפה במלואה רק אם התלות השתולה בו זוהתה.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:400 - `run_i3.sh` מריץ הכול לפי הסדר: `i3_data.py`, ‏`i3_metrics.py`, ‏`i3_order.py`, ‏`i3_selftest.py`, ‏`i3_order2.py`, ‏`i3_selftest2.py`, ‏`i3_space.py`, ‏`i3_selftest3.py`, ‏`i3_render.py`, ‏`i3_check.py`.
+  - [x] (טענה) investigation3/REPORT_investigation3_U1_U2.md:401 - הפלטים הגולמיים נמצאים ב־`results/`, וכוללים את הפלט המלא של כל סקריפט.
+- [x] #346 `investigation3/REPORT_investigation4_time_rules.md`
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:3 בלי מודל הסתברותי, בלי ערבוב ובלי מבחני אפס. כל מספר בקובץ הזה נלקח מ־`results/rules.json`, שמופק על ידי `i4_rules.py`.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:7 - **רצף ההיטלים.** לכל היטל של הרשומה יש רצף לפי סדר הזמן. ההיטלים הם: רכיב של x, רכיב של S, Abc, הדרגה בסריג, ביט שייכות של מספר אחד, או גודל מעבר מהרשומה הקודמת.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:8 - **מספר הסידורים.** לערכים של הרצף יש מספר סופי של סידורים אפשריים: המולטינום. הסדר בפועל הוא אחד מהם. כדי לציין איזה מהם, צריך log2 של מספר הסידורים ביטים.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:9 - **מהו כלל.** כלל אומר שהערך בזמן t נקבע, כולו או חלקו, על ידי משהו שידוע מהזמן: הערכים הקודמים (זיכרון באורך עד ארבעה צעדים), או התאריך (יום בשבוע, חודש, יום בחודש, שנה, שבוע בשנה, תאריך בשנה, שארית של מספר הימים או של מספר הרשומה).
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:10 - **ההגדרה.** **הזמן נושא מידע בהיטל** אם יש כלל שמתאר את כל הרצף, כולל הערכים, בפחות ביטים מאשר ציון הסידור. זאת אחרי שמשלמים גם את הביטים על בחירת הכלל מתוך כל הכללים שנוסו.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:11 - **ספירה בלבד.** לפי אי־שוויון Kraft, רק חלק קטן מהסידורים אפשר לתאר כך בקיצור. לכן רווח חיובי הוא עובדת ספירה על הסדר בפועל, ולא טענה על מקריות.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:13 - נבדקו 56 היטלים.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:14 - לכל היטל נבדקו 30 כללים, כל אחד בשני קידודים.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:15 - סך הכול 3,360 כללים מקודדים. מחיר הבחירה ביניהם הוא 11.714 ביטים.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:19 - מתוך 1,749 רשומות יש 1,749 מצבים x שונים. מספר החזרות המדויקות הוא 0.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:20 - **המשמעות.** ברמת המצב המלא, כל כלל מהצורה "המצב הבא נקבע מהמצב הנוכחי" מתקיים באופן ריק. אין אף מקום שבו אותו מצב הופיע פעמיים, ולכן אין מקום שבו הכלל היה יכול להיכשל.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:21 - **מסקנה.** ברמה הזאת הנתונים לבדם לא יכולים לאשר כלל וגם לא להפריך כלל. כל "כלל" שנמצא שם הוא טבלת חיפוש, כלומר המלכודת של חקירה 2. לכן הבדיקה נעשית על היטלים, שבהם ערכים כן חוזרים.
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:27 | x1 | 6443.842 | date:index_mod_2 | 6751.328 | -319.200 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:28 | x2 | 7594.147 | date:index_mod_2 | 7882.175 | -299.743 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:29 | x3 | 7969.623 | date:days_mod_2 | 8243.251 | -285.342 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:30 | x4 | 7906.049 | date:days_mod_2 | 8176.237 | -281.902 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:31 | x5 | 7559.955 | date:index_mod_2 | 7846.826 | -298.585 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:32 | x6 | 6379.477 | date:index_mod_2 | 6686.503 | -318.740 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:33 | S1 | 6443.842 | date:index_mod_2 | 6751.328 | -319.200 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:34 | S2 | 6408.402 | date:days_mod_2 | 6705.354 | -308.666 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:35 | S3 | 6392.029 | date:days_mod_2 | 6696.904 | -316.589 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:36 | S4 | 6368.501 | date:index_mod_2 | 6677.288 | -320.502 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:37 | S5 | 6444.600 | date:index_mod_2 | 6748.091 | -315.206 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:38 | S6 | 6410.994 | date:index_mod_2 | 6721.242 | -321.962 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:39 | S7 | 6379.477 | date:index_mod_2 | 6686.503 | -318.740 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:40 | Abc | 4877.305 | date:days_mod_10 | 4912.246 | -46.655 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:41 | rank | 11130.988 | date:days_mod_2 | 12198.434 | -1079.160 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:42 | b1 | 1169.085 | date:days_mod_2 | 1181.297 | -23.927 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:43 | b2 | 1106.911 | date:days_mod_2 | 1114.403 | -19.206 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:44 | b3 | 1109.291 | date:days_mod_2 | 1121.555 | -23.978 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:45 | b4 | 1065.501 | date:index_mod_3 | 1075.870 | -22.083 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:46 | b5 | 1104.525 | date:index_mod_2 | 1110.791 | -17.980 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:47 | b6 | 1111.665 | date:days_mod_2 | 1123.129 | -23.177 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:48 | b7 | 1099.734 | memory_1 | 1107.946 | -19.926 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:49 | b8 | 1132.760 | date:days_mod_2 | 1147.627 | -26.581 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:50 | b9 | 1104.525 | memory_2 | 1117.394 | -24.583 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:51 | b10 | 1114.033 | date:index_mod_3 | 1126.115 | -23.796 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:52 | b11 | 1175.732 | date:days_mod_2 | 1187.938 | -23.921 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:53 | b12 | 1144.271 | date:days_mod_2 | 1156.506 | -23.949 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:54 | b13 | 1123.445 | memory_2 | 1136.315 | -24.585 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:55 | b14 | 1019.627 | date:days_mod_2 | 1031.961 | -24.048 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:56 | b15 | 1067.987 | date:days_mod_2 | 1080.284 | -24.012 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:57 | b16 | 1075.408 | date:days_mod_2 | 1087.699 | -24.006 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:58 | b17 | 1099.734 | date:days_mod_3 | 1105.532 | -17.512 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:59 | b18 | 1097.330 | date:days_mod_2 | 1109.604 | -23.988 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:60 | b19 | 1085.214 | memory_1 | 1095.813 | -22.314 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:61 | b20 | 1121.101 | date:days_mod_2 | 1133.355 | -23.968 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:62 | b21 | 1144.271 | memory_1 | 1154.949 | -22.391 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:63 | b22 | 1102.133 | date:days_mod_2 | 1114.403 | -23.984 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:64 | b23 | 1106.911 | date:days_mod_2 | 1119.177 | -23.980 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:65 | b24 | 1090.079 | date:days_mod_2 | 1102.358 | -23.994 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:66 | b25 | 1186.698 | date:days_mod_2 | 1198.894 | -23.911 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:67 | b26 | 1148.835 | memory_1 | 1159.518 | -22.397 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:68 | b27 | 1148.835 | date:days_mod_2 | 1161.065 | -23.945 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:69 | b28 | 1121.101 | date:days_mod_3 | 1134.095 | -24.709 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:70 | b29 | 1162.386 | date:days_mod_2 | 1174.605 | -23.933 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:71 | b30 | 1106.911 | date:days_mod_2 | 1119.177 | -23.980 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:72 | b31 | 1060.509 | memory_1 | 1071.074 | -22.279 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:73 | b32 | 1058.003 | date:days_mod_2 | 1070.308 | -24.019 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:74 | b33 | 1104.525 | date:days_mod_2 | 1116.793 | -23.982 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:75 | b34 | 1125.782 | date:days_mod_2 | 1138.033 | -23.964 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:76 | b35 | 1160.142 | date:days_mod_2 | 1172.363 | -23.935 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:77 | b36 | 1080.323 | date:days_mod_2 | 1092.611 | -24.002 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:78 | b37 | 1125.782 | date:days_mod_2 | 1138.033 | -23.964 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:79 | meet_prev_common | 2986.580 | date:days_mod_2 | 3069.357 | -94.492 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:80 | L1_prev | 10106.754 | date:days_mod_2 | 11268.446 | -1173.407 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:81 | x_full | 16324.217 | memory_1 | 36989.016 | -20676.513 | שקר |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:82 | x_abc_full | 16324.217 | memory_1 | 41899.079 | -25586.577 | שקר |
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:84 - היטלים שבהם הזמן נושא מידע: [].
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:85 - הרווח הגבוה ביותר הוא -17.512, בהיטל b17.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:89 - **מה נבנה.** לתוך הרצף האמיתי נשתל כלל קבוע (טבלה קבועה), כך שהוא מתקיים בחלק מוגדר מהצעדים.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:90 - **סוגי הכללים:** זיכרון של צעד אחד, יום בשבוע, ותאריך בשנה.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:91 - **מה נבדק.** האם השיטה מוצאת בדיוק את הכלל שנשתל, עם רווח חיובי.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:92 - **מה מופיע בטבלה.** האחוז הקטן ביותר של צעדים שמקיימים את הכלל שעדיין זוהה.
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:96 | Abc / memory_1 | 25 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:97 | Abc / date:weekday | 15 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:98 | Abc / date:month_day | 35 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:99 | x1 / memory_1 | 25 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:100 | x1 / date:weekday | 35 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:101 | x1 / date:month_day | 50 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:102 | S4 / memory_1 | 35 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:103 | S4 / date:weekday | 25 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:104 | S4 / date:month_day | 50 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:105 | b7 / memory_1 | 25 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:106 | b7 / date:weekday | 15 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:107 | b7 / date:month_day | 50 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:108 | rank / memory_1 | 50 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:109 | rank / date:weekday | 75 |
+  - [x] (מדידה) investigation3/REPORT_investigation4_time_rules.md:110 | rank / date:month_day | 50 |
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:114 - **התוצאה.** באף היטל אין כלל מהמחלקות שנבדקו שמתאר את סדר הזמן בקיצור. זה כולל כללים שמתקיימים רק בחלק מהצעדים, בטווח שטבלה ד מראה שהשיטה מזהה.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:115 - **מה לא נבדק:**
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:116 - כללים על המצב המלא שהם פעולה מבנית. דוגמאות: המצב הבא כפונקציה של הקודם דרך פעולת סריג, פעולה מודולו `37`, או μ, עם מעט פרמטרים.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:117 - כללים שמשלבים כמה היטלים.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:118 - כללים שתלויים גם בתאריך וגם בעבר, מעבר לצירוף שנבדק כאן.
+  - [x] (טענה) investigation3/REPORT_investigation4_time_rules.md:119 - **למה הם נבדקים אחרת.** אי אפשר לבדוק אותם דרך חזרות, כי המצב לא חוזר. בודקים אותם כמשפחות כללים עם מספר סופי של פרמטרים: לכל פרמטר מחשבים במדויק כמה רשומות הכלל מסביר, ואת מחיר התיאור.
+- [x] #347 `investigation3/REPORT_investigation5_structures.md`
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:3 בלי מודל הסתברותי, בלי ערבוב ובלי דגימה. כל נקודת ייחוס היא אחת משלוש: ספירה מדויקת, משפט קיצון שמחייב מבנה, או עובדה אלגברית מדויקת. כל מספר כאן נלקח מ־`results/structures.json`, שמופק על ידי `i5_structures.py`.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:5 מספר הרשומות: 1,749.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:11 כאן נבדק אם יש צירוף ליניארי של `37` ביטי השייכות שערכו זהה בכל הרשומות. אינווריאנט אחד ידוע מראש מהגדרת המרחב: סכום הביטים הוא שש.
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:15 | p2 | 37 | 1 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:16 | p3 | 37 | 1 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:17 | p5 | 37 | 1 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:18 | p7 | 37 | 1 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:19 | p37 | 37 | 1 |
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:23 **מה נמדד.** הסיבוכיות הליניארית של רצף היא אורך הנוסחה הרקורסיבית הליניארית הקצרה ביותר שמייצרת אותו בדיוק. אם יש לרצף חוק ליניארי, הסיבוכיות שלו נמוכה בהרבה מחצי האורך.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:25 **נקודת הייחוס.** מספר הרצפים באורך n מעל שדה בגודל q שיש להם סיבוכיות L ידוע במדויק:
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:26 - `(q-1)·q^(2L-1)` כאשר L לכל היותר חצי האורך;
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:27 - `(q-1)·q^(2(n-L))` כאשר L גדול מחצי האורך.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:29 - נבדקו 109 רצפים: ביטי השייכות, רכיבי x, רכיבי S, Abc, הדרגה ו־z, כולם בכמה שדות.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:30 - הסיבוכיות הקטנה ביותר שנמצאה היא 873.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:31 - הסטייה הגדולה ביותר מחצי האורך היא 4.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:32 - החלק הקטן ביותר, בביטים (log2), של הרצפים שיש להם סיבוכיות נמוכה לפחות כמו שנמצאה: -7.229.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:36 **הבדיקה.** לכל רכיב של המצב הבא נפתרה מערכת משוואות מעל השדה, בצעד אחד ובשני צעדים. במערכת יש הרבה יותר משוואות מנעלמים. לכן אם המערכת עקבית, זה חוק, ולא טבלת חיפוש.
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:40 | b_GF2_lags1 | 1,748 | 38 | 37 | 37 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:41 | x_GF37_lags1 | 1,748 | 7 | 7 | 6 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:42 | S_GF2_lags1 | 1,748 | 8 | 7 | 7 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:43 | S_GF3_lags1 | 1,748 | 8 | 7 | 7 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:44 | S_GF5_lags1 | 1,748 | 8 | 7 | 7 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:45 | S_GF7_lags1 | 1,748 | 8 | 7 | 7 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:46 | b_GF2_lags2 | 1,747 | 75 | 73 | 37 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:47 | x_GF37_lags2 | 1,747 | 13 | 13 | 6 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:48 | S_GF2_lags2 | 1,747 | 15 | 13 | 7 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:49 | S_GF3_lags2 | 1,747 | 15 | 13 | 7 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:50 | S_GF5_lags2 | 1,747 | 15 | 13 | 7 | 0 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:51 | S_GF7_lags2 | 1,747 | 15 | 13 | 7 | 0 |
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:53 סך הכול רכיבים עם חוק עקבי: 0.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:57 **הבדיקה.** התאמת ריבועים פחותים של חוק ליניארי, מהעבר אל ההווה. הבדיקה נעשתה גם בזמן הפוך.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:59 **נקודת הייחוס היא ספירת ממדים.** התאמה עם k פרמטרים בולעת חלק `k/(n-1)` מכל וקטור, בלי קשר לתוכן שלו. לכן יחס סביב אחד פירושו שהחוק לא הסביר יותר ממה שמספר הפרמטרים שלו מחייב.
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:63 | b_lags1 | 0.019931 | 0.020198 | 0.021179 | 0.941 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:64 | b_lags2 | 0.040575 | 0.040896 | 0.042383 | 0.957 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:65 | b_lags5 | 0.103062 | 0.103760 | 0.106139 | 0.971 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:66 | x_lags1 | 0.002741 | 0.004546 | 0.003434 | 0.798 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:67 | x_lags2 | 0.006899 | 0.006466 | 0.006873 | 1.004 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:68 | x_lags5 | 0.017550 | 0.022087 | 0.017212 | 1.020 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:69 | S_lags1 | 0.004637 | 0.004382 | 0.004007 | 1.157 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:70 | S_lags2 | 0.007155 | 0.006815 | 0.008018 | 0.892 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:71 | S_lags5 | 0.018899 | 0.018439 | 0.020080 | 0.941 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:72 | rank_lags1 | 0.000277 | 0.000277 | 0.000572 | 0.484 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:73 | rank_lags2 | 0.000287 | 0.000309 | 0.001145 | 0.250 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:74 | rank_lags5 | 0.004957 | 0.004967 | 0.002869 | 1.728 |
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:80 - התת־סדרה העולה הארוכה ביותר: 74.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:81 - התת־סדרה היורדת הארוכה ביותר: 79.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:82 - המכפלה שלהן היא 5,846. המשפט מחייב שהמכפלה תהיה לפחות n, וזה אכן מתקיים: אמת.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:83 - המשפט מחייב גם שהארוכה מבין השתיים תהיה לפחות 42.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:85 **מנייה מדויקת בחלונות של 40 רשומות.** בכל חלון, מספר הסדרים שיש להם אורך עולה ואורך יורד נתונים חושב במדויק: RSK ונוסחת אורכי הווים. סכום המנייה שווה בדיוק למספר כל הסדרים: אמת.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:86 - נבדקו 43 חלונות.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:87 - הקצה הקיצוני ביותר בכל החלונות הוא -7.15, בביטים (log2 של חלק הסדרים).
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:88 - מספר הקצוות שנבדקו, בביטים: 7.426.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:92 שני סדרים חלקיים הושוו. בראשון, רשומה קטנה מאחרת אם היא קודמת לה בזמן **וגם** קטנה ממנה בסריג. בשני, רשומה קטנה מאחרת אם היא קטנה ממנה בסריג בלבד.
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:96 | time_and_lattice | 260,162 | 12 | 475 | אמת |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:97 | lattice_only | 516,111 | 22 | 268 | אמת |
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:99 החלק מזוגות ברי ההשוואה בסריג שגם מכבדים את סדר הזמן: 0.504081.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:103 **נקודת הייחוס.** חסם Schönheim הוא המספר הקטן ביותר של קבוצות בגודל שש שיכולות לכסות את כל תת־הקבוצות בגודל t. הכיסוי בפועל לאורך הזמן הושווה לחסם הזה, וגם לכיסוי חמדני שנבנה מאותן רשומות.
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:107 | t2 | 666 | 50 | 316 | 74 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:108 | t3 | 7,770 | 401 | None | 964 |
+  - [x] (מדידה) investigation3/REPORT_investigation5_structures.md:109 | t4 | 66,045 | 4,662 | None | 1,749 |
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:113 **נקודת הייחוס.** מכל צביעה בשני צבעים של אינדקסי הזמן, באורך n, חייבת לצאת סדרה חשבונית חד־צבעית שאורכה לפחות שש. הסיבה: מספר van der Waerden `W(2,6)` (ערך ידוע מהספרות) אינו גדול מ־n.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:115 - האורך שהמשפט מחייב: 6.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:116 - ביטי השייכות, הסדרה החשבונית הארוכה ביותר של הופעות: מינימום 6, מקסימום 8.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:120 log2 של מספר הסדרים של המצבים המלאים: 16324.217. זו נקודת הייחוס של חקירה 4.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:124 - **אינווריאנטים.** אין אינווריאנט מעבר לזה שידוע מהגדרת המרחב: הממד הוא 1 בכל השדות שנבדקו.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:125 - **חוקים ליניאריים.** כל הרצפים נמצאים בסיבוכיות ליניארית של חצי האורך, בסטייה של 4 לכל היותר. לפי המנייה המדויקת, זו בדיוק הסיבוכיות שיש לרוב הרצפים, ולא הסיבוכיות של רצף שמציית לחוק רקורסיבי. מספר החוקים האפיניים העקביים: 0.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:126 - **נורמת השארית.** החוק הליניארי מהעבר בולע בערך את מה שספירת הממדים מחייבת. דוגמה: בביטי השייכות בצעד אחד הוא בולע 0.019931, מול ייחוס של 0.021179.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:127 - **Erdős–Szekeres.** התת־סדרות המונוטוניות הן ברמה שהמשפט מחייב. בחלונות, הקצה הקיצוני ביותר (-7.15 ביטים) קטן ממספר הקצוות שנבדקו (7.426 ביטים), ולכן אין בו מבנה.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:128 - **Dilworth: כיוון הזמן מול הסדר בסריג.** מבין הזוגות ברי ההשוואה בסריג, חלק 0.504081 הולך בכיוון הזמן. כל זוג בר השוואה הולך בכיוון הזמן או נגדו. חלק של חצי פירושו שלזמן אין כיוון בסריג. אילו הזמן היה מתקדם במעלה הסריג או במורדו, החלק היה קרוב לאחד או לאפס.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:129 - **כיסויים.** כל הזוגות כוסו לראשונה ברישא באורך 316. חסם Schönheim הוא 50, ומאותן רשומות אפשר לכסות ב־74. לכן סדר הזמן אינו סדר של כיסוי מתוכנן.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:130 - **van der Waerden.** הסדרות החשבוניות החד־צבעיות ארוכות לכל היותר 8, כשהמשפט מחייב 6. כלומר הן ברמה שהמשפט מחייב, ולא מעליה.
+  - [x] (טענה) investigation3/REPORT_investigation5_structures.md:132 **מסקנה.** לפי כל נקודות הייחוס האלה, סדר הזמן לא מכיל מבנה מעבר למה שהמתמטיקה מחייבת מכל רצף באורך הזה, בהיטלים ובמחלקות שנבדקו. עדיין לא נבדקו: כללים מבניים לא ליניאריים על המצב המלא, כמו פעולות סריג ו־μ עם פרמטרים, ומשפט de Bruijn–Erdős. אם התכוונת אליהם, אוסיף אותם.
+- [x] #348 `investigation3/i3_check.py`
+  - [x] (שיטה) investigation3/i3_check.py:7 קורא 10 קובצי JSON
+  - [x] (שיטה) investigation3/i3_check.py:24 CONST = {0,1,2,3,6,7,31,37} בתוך code spans
+  - [x] (בדיקה) הרצה חוזרת: run_i3.sh רץ על עותק טרי ב־scratchpad (inv3run); ההשוואה לפלטים נרשמת בקובצי results/ (#364 ואילך)
+- [x] #349 `investigation3/i3_data.py`
+  - [x] (שיטה) investigation3/i3_data.py:43 load_s11 ו־D1_*
+  - [x] (בדיקה) investigation3/i3_data.py:52 D1_crosscheck_inv2_seq_equal
+  - [x] (בדיקה) הרצה חוזרת: run_i3.sh רץ על עותק טרי ב־scratchpad (inv3run); ההשוואה לפלטים נרשמת בקובצי results/ (#364 ואילך)
+- [x] #350 `investigation3/i3_lib.py`
+  - [x] (הגדרה) investigation3/i3_lib.py:82 load_s11
+  - [x] (הגדרה) investigation3/i3_lib.py:98 d_J, d_L1x, d_L1S, d_eq
+  - [x] (שיטה) investigation3/i3_lib.py:103 matrices
+  - [x] (בדיקה) הרצה חוזרת: run_i3.sh רץ על עותק טרי ב־scratchpad (inv3run); ההשוואה לפלטים נרשמת בקובצי results/ (#364 ואילך)
+- [x] #351 `investigation3/i3_metrics.py`
+  - [x] (בדיקה) investigation3/i3_metrics.py:13 M1: 6 − |x∩y| = |x△y|/2 על n² זוגות
+  - [x] (בדיקה) investigation3/i3_metrics.py:22 M2: מניית Δ, גרף כיסוי, קפיצת colex בצעד כיסוי, BFS מ־4 מקורות מול L1
+  - [x] (בדיקה) investigation3/i3_metrics.py:56 נוסחת הסריג r(x∨y) − r(x∧y) ו־r(x)+r(y)−2r(x∧y)
+  - [x] (בדיקה) investigation3/i3_metrics.py:68 M3: אינווריאנטיות ל־μ
+  - [x] (מדידה) investigation3/i3_metrics.py:73 M4: התפלגויות על זוגות שונים, אקסיומות
+  - [x] (מדידה) investigation3/i3_metrics.py:85 M5: Pearson מדויק עם שורש שלם
+  - [x] (בדיקה) הרצה חוזרת: run_i3.sh על עותק; ההשוואה ל־metrics.json נרשמת ב־#369
+- [x] #352 `investigation3/i3_order.py`
+  - [x] (שיטה) investigation3/i3_order.py:11 SEED = 20261113; ALPHA = 5/100; B תמורות
+  - [x] (שיטה) investigation3/i3_order.py:25 ממוצע אפס מדויק ל־A: כל זוג עוקב הוא זוג אחיד של רשומות שונות
+  - [x] (שיטה) investigation3/i3_order.py:33 B: מתאם על כל זוגות הזמנים בין מרחקי הכניסה למרחקי היציאה
+  - [x] (שיטה) investigation3/i3_order.py:54 np.random.default_rng(SEED).permutation
+  - [x] (שיטה) investigation3/i3_order.py:74 Holm
+  - [x] (בדיקה) הרצה חוזרת: run_i3.sh על עותק; ההשוואה ל־order.json נרשמת ב־#371
+- [x] #353 `investigation3/i3_order2.py`
+  - [x] (שיטה) investigation3/i3_order2.py:19 SEED = 20261114; LAGS 1..10; NBLOCK 8
+  - [x] (שיטה) investigation3/i3_order2.py:30 יום בשבוע מ־date.weekday() (0 = שני); מרווח בימים מהרשומה הקודמת
+  - [x] (שיטה) investigation3/i3_order2.py:40 stats: מכפלות של מטריצות תכונה בפיגור k ומול תכונות המקום
+  - [x] (שיטה) investigation3/i3_order2.py:56 שני מעברים על אותן תמורות: ממוצע וס״ת, ואז maxT ו־z² לכל משפחה
+  - [x] (שיטה) investigation3/i3_order2.py:70 תיקון Westfall–Young ו־Holm
+  - [x] (בדיקה) הרצה חוזרת: run_i3.sh על עותק; ההשוואה ל־order2.json נרשמת ב־#372
+- [x] #354 `investigation3/i3_render.py`
+  - [x] (שיטה) investigation3/i3_render.py:7 קורא 8 קובצי JSON
+  - [x] (שיטה) investigation3/i3_render.py:17 V: ערך עם סימון ⟦file|path|shown⟧
+  - [x] (שיטה) investigation3/i3_render.py:133 ענף: אם O2_rejected_after_holm לא ריק — 'סדר הזמן נושא מידע', אחרת ההכרעה השלילית
+  - [x] (שיטה) investigation3/i3_render.py:190 אותו ענף לחלק ה (V2_families_rejected_holm / maxT)
+  - [x] (שיטה) investigation3/i3_render.py:251 אותו ענף לחלק ו (W3_*)
+  - [x] (בדיקה) הרצה חוזרת: run_i3.sh על עותק; ההשוואה לדוח ול־report_marked.md נרשמת ב־#377
+- [x] #355 `investigation3/i3_selftest.py`
+  - [x] (שיטה) investigation3/i3_selftest.py:14 chain(every): צעד שכן קרוב בכל every צעדים
+  - [x] (שיטה) investigation3/i3_selftest.py:24 זרע 7 לסדר המעורבב
+  - [x] (שיטה) investigation3/i3_selftest.py:28 ארבע הרצות במקביל של i3_order.py
+  - [x] (בדיקה) הרצה חוזרת: run_i3.sh על עותק; ההשוואה נרשמת ב־#384, #389 ו־#394–#405
+- [x] #356 `investigation3/i3_selftest2.py`
+  - [x] (שיטה) investigation3/i3_selftest2.py:56 זרע 11: σ תמורה של 1..37, π תמורה של 1..7
+  - [x] (שיטה) investigation3/i3_selftest2.py:73 V4: היום הנפוץ w0 = max לפי ספירה; כל מקום שלישי שלו מקבל רשומה עם המספר 1
+  - [x] (שיטה) investigation3/i3_selftest2.py:91 הרצה מקבילית בחוט אחד לכל תהליך
+  - [x] (בדיקה) הרצה חוזרת: run_i3.sh על עותק; ההשוואה נרשמת ב־#385–#386 ו־#406–#426
+- [x] #357 `investigation3/i3_selftest3.py`
+  - [x] (שיטה) investigation3/i3_selftest3.py:13 זרע 13 לסדר הבסיס
+  - [x] (שיטה) investigation3/i3_selftest3.py:14 greedy: בכל צעד יעד בוחר את הרשומה עם הציון הגבוה מבין שלא שומשו
+  - [x] (שיטה) investigation3/i3_selftest3.py:47 C3: join עם (5,10,15,20,25,30) כל חמישה צעדים
+  - [x] (שיטה) investigation3/i3_selftest3.py:51 H: x ↦ a·(v−1)+b mod 37, זרע 19
+  - [x] (שיטה) investigation3/i3_selftest3.py:62 תור הרצות עם WORKERS תהליכים
+  - [x] (בדיקה) הרצה חוזרת: run_i3.sh על עותק; ההשוואה נרשמת ב־#387–#388 ו־#427–#465
+- [x] #358 `investigation3/i3_space.py`
+  - [x] (שיטה) investigation3/i3_space.py:17 SEED = 20261115; ALPHA = 5/100
+  - [x] (שיטה) investigation3/i3_space.py:22 רצועות פער [1,1]…[501, n−1]; KS לשימור סדר 1..10, 20, 50, 100, 200, 500
+  - [x] (שיטה) investigation3/i3_space.py:41 H: חפיפה מרבית אחרי v ↦ a·v + b mod 37 (AGL, הזזות, הכפלות)
+  - [x] (שיטה) investigation3/i3_space.py:51 ספי חזרה: d_J ≤ 2, d_L1x ו־d_L1S לפי האחוזון ה־1
+  - [x] (שיטה) investigation3/i3_space.py:67 לוח שנה: יום בשבוע וקטגוריית פער 2,3,4,≥5
+  - [x] (שיטה) investigation3/i3_space.py:88 stats: 67 משפחות
+  - [x] (שיטה) investigation3/i3_space.py:165 תמורות, תקנון z, maxT, Holm, סיכום לפי שורה
+  - [x] (בדיקה) הרצה חוזרת: run_i3.sh על עותק; ההשוואה ל־space.json נרשמת ב־#390
+- [x] #359 `investigation3/i4_render.py`
+  - [x] (שיטה) investigation3/i4_render.py:6 קורא רק rules.json
+  - [x] (שיטה) investigation3/i4_render.py:15 סימון ⟦…⟧ לבודק
+  - [x] (טענה) investigation3/i4_render.py:37 T1: מספר מצבים x שונים ומספר חזרות מדויקות
+  - [x] (שיטה) investigation3/i4_render.py:43 טבלת היטלים: ביטי סידור, כלל טוב ביותר, רווח אחרי מחיר הבחירה
+  - [x] (שיטה) investigation3/i4_render.py:55 אימות: כללים שתולים — זיכרון 1, יום בשבוע, תאריך בשנה
+  - [x] (טענה) investigation3/i4_render.py:66 באף היטל אין כלל מהמחלקות שנבדקו שמתאר את סדר הזמן בקיצור (טקסט, המספרים מ־rules.json)
+  - [x] (טענה) investigation3/i4_render.py:68 מה לא נבדק: פעולות מבניות על המצב המלא, שילוב היטלים, תאריך+עבר
+  - [x] (בדיקה) הפלט REPORT_investigation4 נבדק מול rules.json ב־#390 ואילך
+- [x] #360 `investigation3/i4_rules.py`
+  - [x] (שיטה) investigation3/i4_rules.py:7 L_free = log2 C(n+|A|−1,|A|−1) + log2 multinomial
+  - [x] (שיטה) investigation3/i4_rules.py:16 הזמן נושא מידע ⇔ רווח > 0 אחרי log2 R
+  - [x] (שיטה) investigation3/i4_rules.py:43 L_rule: קוד מניה מותנה לכל הקשר
+  - [x] (שיטה) investigation3/i4_rules.py:55 L_exc: קוד כלל מדויק עם חריגים
+  - [x] (שיטה) investigation3/i4_rules.py:74 היטלים וגודלי אלפבית לפי המרחב
+  - [x] (שיטה) investigation3/i4_rules.py:88 הקשרי תאריך כולל weekday ו־days_mod_7
+  - [x] (שיטה) investigation3/i4_rules.py:102 memory_1+weekday
+  - [x] (שיטה) investigation3/i4_rules.py:117 gain = Lf − L_best − lg(R)
+  - [x] (שיטה) investigation3/i4_rules.py:149 שתילה: זרע 20261113, QS 1.0…0.05
+  - [x] (שיטה) investigation3/i4_rules.py:185 V1: אחוז הצעדים הקטן ביותר שזוהה
+  - [x] (בדיקה) הרצה חוזרת נפרדת (run_i3.sh לא מריץ אותו); נרשם ב־#391
+- [x] #361 `investigation3/i5_render.py`
+  - [x] (שיטה) investigation3/i5_render.py:6 קורא רק structures.json
+  - [x] (שיטה) investigation3/i5_render.py:26 א: אינווריאנטים, Berlekamp–Massey, חוק זמן אפיני
+  - [x] (שיטה) investigation3/i5_render.py:62 ב: נורמת שארית מול ספירת ממדים
+  - [x] (שיטה) investigation3/i5_render.py:74 ג: Erdős–Szekeres, Dilworth/Mirsky, Schönheim, van der Waerden
+  - [x] (טענה) investigation3/i5_render.py:127 Dilworth: חלק זוגות הסריג שמכבדים את סדר הזמן
+  - [x] (טענה) investigation3/i5_render.py:131 מסקנה: סדר הזמן לא מכיל מבנה מעבר למה שהמתמטיקה מחייבת, בהיטלים ובמחלקות שנבדקו
+  - [x] (בדיקה) ההשוואה ל־structures.json נרשמת ב־#392
+- [x] #362 `investigation3/i5_structures.py`
+  - [x] (שיטה) investigation3/i5_structures.py:63 שדות GF(2,3,5,7,37)
+  - [x] (שיטה) investigation3/i5_structures.py:71 Berlekamp–Massey
+  - [x] (שיטה) investigation3/i5_structures.py:83 מנייה מדויקת של סיבוכיות ליניארית
+  - [x] (שיטה) investigation3/i5_structures.py:109 חוק אפיני: דרגה מול דרגה מורחבת
+  - [x] (שיטה) investigation3/i5_structures.py:127 שארית ריבועים פחותים מול ספירת ממדים
+  - [x] (שיטה) investigation3/i5_structures.py:157 חלונות W=40; f_λ² ו־RSK; assert סכום = 40!
+  - [x] (שיטה) investigation3/i5_structures.py:190 סדר חלקי: זמן∧סריג מול סריג בלבד
+  - [x] (שיטה) investigation3/i5_structures.py:230 חסם Schönheim רקורסיבי
+  - [x] (שיטה) investigation3/i5_structures.py:253 סדרה חשבונית חד־צבעית ארוכה ביותר
+  - [x] (שיטה) investigation3/i5_structures.py:276 log2 מספר הסדרים של המצבים
+  - [x] (בדיקה) הרצה חוזרת נפרדת (לא ב־run_i3.sh); נרשם ב־#392
+- [x] #363 `investigation3/run_i3.sh`
+  - [x] (שיטה) investigation3/run_i3.sh:4 set -e
+  - [x] (שיטה) investigation3/run_i3.sh:7 i3_data עם XLSX ו־seq.json אופציונלי
+  - [x] (שיטה) investigation3/run_i3.sh:9 i3_order 2000 תמורות
+  - [x] (שיטה) investigation3/run_i3.sh:11 i3_order2 10000
+  - [x] (שיטה) investigation3/run_i3.sh:13 i3_space 2000
+  - [x] (שיטה) investigation3/run_i3.sh:16 i3_check על report_marked
+  - [x] (טענה) investigation3/run_i3.sh:17 REPORT_investigation3_U1_U2.md
+  - [x] (בדיקה) הורץ מחדש על עותק נקי עם seq.json של חקירה 2; ההשוואה ב־results/
+- [x] #364 `investigation3/results/check4_output.txt`
+  - [x] (מדידה) investigation3/results/check4_output.txt:1 marked numbers checked: 305
+  - [x] (מדידה) investigation3/results/check4_output.txt:2 errors: 0
+  - [x] (בדיקה) הרצה חוזרת (run_i3.sh או i4_rules/i5_structures) על עותק: זהה בבייטים (/tmp/claude-0/-home-user-Mor/fcc7ee0f-34e4-5fa9-aec3-7d6795cd284a/scratchpad/inv45/r/check4_output.txt)
 - [ ] #365 `investigation3/results/check5_output.txt`
 - [ ] #366 `investigation3/results/check_output.txt`
 - [ ] #367 `investigation3/results/data.json`
