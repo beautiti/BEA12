@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 233/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 1429.
+קבצים: 237/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 1474.
 
 
 ## (שורש)
@@ -1676,10 +1676,55 @@
   - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/uploads/d20451ca-table7_sorted.csv (#181)
 - [x] #233 `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/edc8af2e-C1.xlsx`
   - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/uploads/edc8af2e-C1.xlsx (#182)
-- [ ] #234 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md`
-- [ ] #235 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/answer4q.py`
-- [ ] #236 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py`
-- [ ] #237 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py`
+- [x] #234 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md`
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:8 | chi_D.py | פונקציית החוקיות χ_D (בדיקת שורה / קובץ / מנייה מלאה) |
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:9 | answer4q.py | f, Δz, שמורות, יחס סדר — ארבע השאלות |
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:10 | facts4q.py | עובדות נוספות על f, Δz, שמורות, סדר |
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:11 | why_329.py | בדיקת זיהוי שורה 329 ומבחן חיזוי קדימה |
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:12 | verify_answers.py | אימות כל התשובות בשני מימושים בלתי תלויים (A נוסחה, B כוח גס) |
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:13 | recheck_table.py | אימות חוזר של טבלאות D/G (45 בדיקות) |
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:14 | constraints.py | חישוב האילוצים D1–D11, G1–G3 → constraints.json |
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:15 | verify_structure.py / structure_tests.py / structure_log.py | אימות המבנה ומבחני 342 תת־קבוצות |
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:16 | math_structure.py / math_axioms.py | המבנה המתמטי והאקסיומות (לוגים) |
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:17 | filter_enum.py | מנייה מסוננת של המרחב |
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:18 | matrix_350_*.py / build_matrix.py | המשך מ־z של שורה 328 (329–350) |
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:19 | codec/verify_codec.py | בדיקת קידוד/פענוח (קלט ממוין) |
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:20 | build_*.py / doc/build_doc.py / xl/build_xlsx.py | בניית דוחות PDF ו־Excel |
+  - [x] (נתונים) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:3 קובץ נתונים: `data/table7_sorted.csv` (sha256 0e4f1c1232bfd44bbfc160b67988047dbf29ff0ae2f000a2754578d9d8d9997f)
+  - [x] (נתונים) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:4 הרצה כללית: `python3 <script>.py data/table7_sorted.csv`
+- [x] #235 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/answer4q.py`
+  - [x] (בדיקה) זהה בייט לבייט ל־analysis_scripts/answer4q.py (#18)
+- [x] #236 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py`
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:4 קלט: axioms_log.txt, math_axioms.py, axioms.json, ויומן המשתמשת 7282986c-________3.txt (340 בדיקות)
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:25 טבלת דרישות: אקסיומות 1–4 וחוקים 1–4 — דטרמיניסטי / פירוק יחיד / מתקיים על כל תת־קבוצה (כולם ✔, חוק 3 ברמת מערך הנתונים: לא)
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:26 אקסיומה 1 אומתה על כל 53,628 תת־הקבוצות בנות 2 שורות ועל כל 328 תת־הקבוצות בנות 327
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:31 חוק 2: הקצוות שנצפו אינם נשמרים בתת־קבוצה ולכן אינם חוק
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:32 חוק 3: השבירה שגורם ABC היא תכונה של D; השבירה ברמת מערך הנתונים (מייצב טריוויאלי) לא נשמרת בכל תת־קבוצה
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:40 משפט 1.1: g′ מעתיקה את Δ חח"ע ועל על Σ₃₁ — סימפלקס בממד 6, קמור, חסום, 7 קודקודים; D = 7 עותקים מקבילים
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:43 נפח 31⁶/6! מ־axioms.json; |Δ| = L(31) = C(37,6); |D| = 7·C(37,6)
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:49 אף שורה בנתונים אינה קודקוד
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:50 חבורת הסימטריה של הסימפלקס S₇ (5,040); השיקוף x↦38−x הוא איבר של S₇
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:58 השונות בין שורות (אין שתי שורות זהות) נצפתה, ואינה נובעת מהאקסיומה
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:62 אקסיומה 2: 7 אי־שוויונות צמודים גוררים את 15 הזוגיים ואת חלונות המקום (טלסקופ)
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:66 אקסיומה 3: מספר ההשלמות C(37−x_k, 6−k), מקוננות, מקל ההוקי; השרשרת מגיעה ל־1 מוקדם ⇔ x_t = 31+t
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:75 אקסיומה 4: Σg=36, Σg′=31, |A|+|Aᶜ|=37, ΣA+ΣAᶜ=703; μ(x)=38−x אינוולוציה, s↦228−s
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:85 חוק 1: Hx ≤ b עם 7 אי־שוויונות; טבלת H ו־b מפורשת (שורות 86–88)
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:92 חוק 2: חלון מקום [k,31+k] ברוחב 32; זוג [j−i,31+j−i]; סכום [21,207]; טווח שורה [5,36]; ABC [1,7]
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:102 חוק 3: כל אחת מ־5,039 התמורות שאינן הזהות משנה את [c∈A] בנקודה אחת לפחות של D; c ≤ Y נכשל רק ב־((1..6),7); pos(ABC) ≥ 8−ABC נכשל
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:108 חוק 4: rank colex חח"ע ועל, 7·rank+c−1, מרווחים, 0/1, (S,pos(c)); D איחוד זר של 7 שכבות
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:118 חלק 4: מיפוי 340 בדיקות יומן compute.py ל־9 קטגוריות בביטויים רגולריים; הקטגוריה "תת־סדרות מונוטוניות ורצפים" מסומנת "סדר השורות. לא חלק מ־D"
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:135 תת־הסדרות המונוטוניות והרצפים תלויים בסדר השורות; הם עובדות דטרמיניסטיות על הסדרה ולא חוקים של הצורה
+  - [x] (בדיקה) הרצה חוזרת לא בוצעה: חסרים axioms_log.txt, axioms.json ויומן המשתמשת (REGISTRY_LOG §3.4)
+- [x] #237 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py`
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:2 קלט: constraints.json, facts.json, HTML, פלט, uploads/
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:26 עץ גזירה: P1→D1,D2,D7,D11; P2→D1..D6,D10,D11,G1..G3; P3→D5,D7,D8,D9
+  - [x] (שיטה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:34 טבלת אילוצים: ניסוח, הוכחה, מתקיים/328, הפרות, הדוקות, הישרדות ב־342
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:48 החסם התחתון מושג ב־Q,W,E; העליון ב־R,T,Y
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:56 הוכחות G1 (משפט A), G2, G3
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:62 שלושה אילוצי יסוד מסירים את כל הביטים; הנגזרים 0 ביט נוסף
+  - [x] (טענה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:67 E1–E7 מתקיימים ב־328 וב־342 ההפרעות אך אינם נגזרים — עובדות שנמדדו
+  - [x] (בדיקה) discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:76 7.7: 11 ערכים מיומן compute.py של המשתמשת מושווים לחישוב מחדש
+  - [x] (בדיקה) חישוב חוזר של סעיף 7.7: mapping/recompute/zipB/build_constraints_77.py → ALL True (11/11)
 - [ ] #238 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_final.py`
 - [ ] #239 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py`
 - [ ] #240 `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_matrix.py`

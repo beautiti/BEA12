@@ -2,7 +2,7 @@
 
 סטטוסים אפשריים: מתועד בקובץ · שוחזר · דורש בירור (אין סטטוס "נפסל", ראו SPEC.md סעיף 6).
 
-סה״כ ממצאים: 603
+סה״כ ממצאים: 610
 
 | מזהה | מקור | שפה | סוג | נושא | סטטוס | ציטוט | קשור |
 |---|---|---|---|---|---|---|---|
@@ -609,3 +609,10 @@
 | F0601 | `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt:2` | קומבינטוריקה | מדידה | המערכת כולה: שמורות | שוחזר | invariants: points of D passing all of them = 16273488 | mapping/recompute/why_329.output.txt (זהה) |
 | F0602 | `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt:3` | קומבינטוריקה | מדידה | המערכת כולה: חלון 328, ניבוי השורה הבאה | שוחזר | applying each of the 327 observed dz to z_328 -> distinct valid targets: 205 | mapping/recompute/why_329.output.txt (זהה) |
 | F0603 | `discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/why_329.txt:5` | קומבינטוריקה | בדיקה | המערכת כולה: חלון 328, ניבוי השורה הבאה | שוחזר | forward test: f lookup 0 of 326; repeat previous dz 0 of 326; mean dz so far 0 of 325; linear dz = a + b*z_i 0 of 324 \| median \|error\| = 3962228 | mapping/recompute/why_329.output.txt (זהה); table7 בסדר כרונולוגי הפוך (SEGMENTS N1) |
+| F0604 | `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:3` | ללא שפה (מתודולוגיה/נתונים) | נתונים | המערכת כולה: חלון 328 | מתועד בקובץ | קובץ נתונים: data/table7_sorted.csv (sha256 0e4f1c1232bfd44bbfc160b67988047dbf29ff0ae2f000a2754578d9d8d9997f) | REGISTRY_LOG B-13; זהה ל־uploads/d20451ca-table7_sorted.csv |
+| F0605 | `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:32` | אלגברה | טענה | המערכת כולה: שבירת סימטריה | מתועד בקובץ | השבירה שגורם ABC היא תכונה של D, ולכן נכונה לכל תת־קבוצה. השבירה ברמת מערך הנתונים, כלומר שהקבוצה המיוצבת היא רק הזהות, היא תכונה של כל 328 השורות יחד. היא לא נשמרת בכל תת־קבוצה. | math_axioms L3; FINDINGS_TABLE M41, O34 |
+| F0606 | `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:40` | גאומטריה | טענה | המערכת כולה: גאומטריית הסימפלקס | מתועד בקובץ | g′(x) = (x₁−1, x₂−x₁−1, …, x₆−x₅−1, 37−x₆) ... מעתיקה את Δ, בהתאמה חד־חד־ערכית ועל, על נקודות השריג של הסימפלקס Σ₃₁ ... בממד 6 ... עם 7 קודקודים. D מורכב מ־7 עותקים מקבילים שלה | FINDINGS_TABLE M12–M15 |
+| F0607 | `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:135` | קומבינטוריקה | פרשנות | המערכת כולה: סדר הנתונים | מתועד בקובץ | תת־הסדרות המונוטוניות והרצפים תלויים בסדר השורות בקובץ. המבנה D לא מגדיר סדר על השורות, ולכן הבדיקות האלה הן עובדות דטרמיניסטיות על הסדרה הזו, ולא חוקים של הצורה. | REGISTRY_LOG B-8 |
+| F0608 | `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:5` | ללא שפה (מתודולוגיה/נתונים) | נתונים | מצב חקירות | דורש בירור | ulog = open(f'{UP}/7282986c-________3.txt') — יומן compute.py של המשתמשת (340 בדיקות) | REGISTRY_LOG.md:153: יומן ה־340 חסר בשני הארכיונים |
+| F0609 | `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:77` | קומבינטוריקה | מדידה | המערכת כולה: חלון 328 | שוחזר | Q max 23 בשורה 119; W 28 בשורה 119; E 33 בשורה 127; R 35 בשורות 127,151; T 36 בשורות 104,127,151,177,216; חציונים 4,10,17,22,28,34; x₍₃₃₎ 1,4,8,14,20,27; x₍₂₉₆₎ 13,21,25,29,34,37; טווחי הפרשים 1–21,1–22,1–23,1–25,1–21 | mapping/recompute/zipB/build_constraints_77.output.txt; FINDINGS_TABLE O38 |
+| F0610 | `discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:67` | קומבינטוריקה | פרשנות | המערכת כולה: אילוצים אמפיריים | מתועד בקובץ | E1 עד E7 הם עובדות שנמדדו בנתונים האלה, ולא חוקים שנגזרים מהמבנה. | CONVERSIONS C25 |

@@ -2852,6 +2852,50 @@
    "bytes": 131124,
    "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#182",
    "summary": "עותק זהה בייט לבייט של `analysis_scripts/uploads/edc8af2e-C1.xlsx` (#182). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-23 21:50:59Z",
+   "type": "open",
+   "n": 234,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md",
+   "sha256": "fb4a19792b5c5a8d5dad1004f42c6ed7ccf9a07f6d0594a89790978cf2c733aa",
+   "lines": 20,
+   "bytes": 1513,
+   "mode": "קריאה מלאה (cat -n, 20 שורות)",
+   "summary": "README של ארכיון B: קובץ הנתונים table7_sorted.csv ותפקיד כל סקריפט (13 שורות טבלה)."
+  },
+  {
+   "t": "2026-11-23 21:51:03Z",
+   "type": "open",
+   "n": 235,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/answer4q.py",
+   "sha256": "100dba2eefce7485100093049f86862278df2867c7a34b14444a2265b279c76e",
+   "lines": 26,
+   "bytes": 1838,
+   "mode": "השוואה בייט לבייט (sha256 ו־filecmp) לקובץ שנקרא במלואו ב־#18",
+   "summary": "עותק זהה בייט לבייט של `analysis_scripts/answer4q.py` (#18). התוכן, הבדיקות והממצאים נרשמו שם."
+  },
+  {
+   "t": "2026-11-23 21:51:27Z",
+   "type": "open",
+   "n": 236,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py",
+   "sha256": "9c47e93f896af960e140663546da6940d7df371fdd22855411fc25605cde6bed",
+   "lines": 148,
+   "bytes": 18108,
+   "mode": "קריאה מלאה שורה אחר שורה (cat -n, 148 שורות); לא הורץ — קובצי קלט חסרים",
+   "summary": "מחולל דוח HTML 'מיפוי מתמטי: צורה גאומטרית רב־ממדית, חסומה, בעלת סימטריה שבורה': טבלת דרישות, חלק 1 הסימפלקס, חלק 2 אקסיומות 1–4, חלק 3 חוקים 1–4 (Hx≤b, חלונות, שבירת סימטריה, פירוק יחיד), חלק 4 מיפוי 340 בדיקות יומן המשתמשת ל־9 קטגוריות, נספחים."
+  },
+  {
+   "t": "2026-11-24 06:41:38Z",
+   "type": "open",
+   "n": 237,
+   "path": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py",
+   "sha256": "43a1304ef6f3aa42b31ab037908d51a3ecc0908c52cd92b998e123ef229ec431",
+   "lines": 98,
+   "bytes": 8908,
+   "mode": "קריאה מלאה (cat -n, 98 שורות); סעיף 7.7 חושב מחדש",
+   "summary": "מחולל פרק 7 של דוח ה־HTML: עץ גזירה P1–P3, טבלת אילוצים, חסמי D1, אילוצי G והוכחותיהם, ביטים, E1–E7, ובדיקה מול 11 ערכים מיומן compute.py (שוחזר 11/11)."
   }
  ],
  "items": {
@@ -9034,6 +9078,194 @@
     "text": "זהה בייט לבייט ל־analysis_scripts/uploads/edc8af2e-C1.xlsx (#182)",
     "kind": "test"
    }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md": [
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:8 | chi_D.py | פונקציית החוקיות χ_D (בדיקת שורה / קובץ / מנייה מלאה) |",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:9 | answer4q.py | f, Δz, שמורות, יחס סדר — ארבע השאלות |",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:10 | facts4q.py | עובדות נוספות על f, Δz, שמורות, סדר |",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:11 | why_329.py | בדיקת זיהוי שורה 329 ומבחן חיזוי קדימה |",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:12 | verify_answers.py | אימות כל התשובות בשני מימושים בלתי תלויים (A נוסחה, B כוח גס) |",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:13 | recheck_table.py | אימות חוזר של טבלאות D/G (45 בדיקות) |",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:14 | constraints.py | חישוב האילוצים D1–D11, G1–G3 → constraints.json |",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:15 | verify_structure.py / structure_tests.py / structure_log.py | אימות המבנה ומבחני 342 תת־קבוצות |",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:16 | math_structure.py / math_axioms.py | המבנה המתמטי והאקסיומות (לוגים) |",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:17 | filter_enum.py | מנייה מסוננת של המרחב |",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:18 | matrix_350_*.py / build_matrix.py | המשך מ־z של שורה 328 (329–350) |",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:19 | codec/verify_codec.py | בדיקת קידוד/פענוח (קלט ממוין) |",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:20 | build_*.py / doc/build_doc.py / xl/build_xlsx.py | בניית דוחות PDF ו־Excel |",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:3 קובץ נתונים: `data/table7_sorted.csv` (sha256 0e4f1c1232bfd44bbfc160b67988047dbf29ff0ae2f000a2754578d9d8d9997f)",
+    "kind": "data"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:4 הרצה כללית: `python3 <script>.py data/table7_sorted.csv`",
+    "kind": "data"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/answer4q.py": [
+   {
+    "text": "זהה בייט לבייט ל־analysis_scripts/answer4q.py (#18)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py": [
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:4 קלט: axioms_log.txt, math_axioms.py, axioms.json, ויומן המשתמשת 7282986c-________3.txt (340 בדיקות)",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:25 טבלת דרישות: אקסיומות 1–4 וחוקים 1–4 — דטרמיניסטי / פירוק יחיד / מתקיים על כל תת־קבוצה (כולם ✔, חוק 3 ברמת מערך הנתונים: לא)",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:26 אקסיומה 1 אומתה על כל 53,628 תת־הקבוצות בנות 2 שורות ועל כל 328 תת־הקבוצות בנות 327",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:31 חוק 2: הקצוות שנצפו אינם נשמרים בתת־קבוצה ולכן אינם חוק",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:32 חוק 3: השבירה שגורם ABC היא תכונה של D; השבירה ברמת מערך הנתונים (מייצב טריוויאלי) לא נשמרת בכל תת־קבוצה",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:40 משפט 1.1: g′ מעתיקה את Δ חח\"ע ועל על Σ₃₁ — סימפלקס בממד 6, קמור, חסום, 7 קודקודים; D = 7 עותקים מקבילים",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:43 נפח 31⁶/6! מ־axioms.json; |Δ| = L(31) = C(37,6); |D| = 7·C(37,6)",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:49 אף שורה בנתונים אינה קודקוד",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:50 חבורת הסימטריה של הסימפלקס S₇ (5,040); השיקוף x↦38−x הוא איבר של S₇",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:58 השונות בין שורות (אין שתי שורות זהות) נצפתה, ואינה נובעת מהאקסיומה",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:62 אקסיומה 2: 7 אי־שוויונות צמודים גוררים את 15 הזוגיים ואת חלונות המקום (טלסקופ)",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:66 אקסיומה 3: מספר ההשלמות C(37−x_k, 6−k), מקוננות, מקל ההוקי; השרשרת מגיעה ל־1 מוקדם ⇔ x_t = 31+t",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:75 אקסיומה 4: Σg=36, Σg′=31, |A|+|Aᶜ|=37, ΣA+ΣAᶜ=703; μ(x)=38−x אינוולוציה, s↦228−s",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:85 חוק 1: Hx ≤ b עם 7 אי־שוויונות; טבלת H ו־b מפורשת (שורות 86–88)",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:92 חוק 2: חלון מקום [k,31+k] ברוחב 32; זוג [j−i,31+j−i]; סכום [21,207]; טווח שורה [5,36]; ABC [1,7]",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:102 חוק 3: כל אחת מ־5,039 התמורות שאינן הזהות משנה את [c∈A] בנקודה אחת לפחות של D; c ≤ Y נכשל רק ב־((1..6),7); pos(ABC) ≥ 8−ABC נכשל",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:108 חוק 4: rank colex חח\"ע ועל, 7·rank+c−1, מרווחים, 0/1, (S,pos(c)); D איחוד זר של 7 שכבות",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:118 חלק 4: מיפוי 340 בדיקות יומן compute.py ל־9 קטגוריות בביטויים רגולריים; הקטגוריה \"תת־סדרות מונוטוניות ורצפים\" מסומנת \"סדר השורות. לא חלק מ־D\"",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:135 תת־הסדרות המונוטוניות והרצפים תלויים בסדר השורות; הם עובדות דטרמיניסטיות על הסדרה ולא חוקים של הצורה",
+    "kind": "claim"
+   },
+   {
+    "text": "הרצה חוזרת לא בוצעה: חסרים axioms_log.txt, axioms.json ויומן המשתמשת (REGISTRY_LOG §3.4)",
+    "kind": "test"
+   }
+  ],
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py": [
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:2 קלט: constraints.json, facts.json, HTML, פלט, uploads/",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:26 עץ גזירה: P1→D1,D2,D7,D11; P2→D1..D6,D10,D11,G1..G3; P3→D5,D7,D8,D9",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:34 טבלת אילוצים: ניסוח, הוכחה, מתקיים/328, הפרות, הדוקות, הישרדות ב־342",
+    "kind": "method"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:48 החסם התחתון מושג ב־Q,W,E; העליון ב־R,T,Y",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:56 הוכחות G1 (משפט A), G2, G3",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:62 שלושה אילוצי יסוד מסירים את כל הביטים; הנגזרים 0 ביט נוסף",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:67 E1–E7 מתקיימים ב־328 וב־342 ההפרעות אך אינם נגזרים — עובדות שנמדדו",
+    "kind": "claim"
+   },
+   {
+    "text": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:76 7.7: 11 ערכים מיומן compute.py של המשתמשת מושווים לחישוב מחדש",
+    "kind": "test"
+   },
+   {
+    "text": "חישוב חוזר של סעיף 7.7: mapping/recompute/zipB/build_constraints_77.py → ALL True (11/11)",
+    "kind": "test"
+   }
   ]
  },
  "done": [
@@ -9269,7 +9501,11 @@
   "discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/combinations_QWERTYABC.csv",
   "discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/combinations_QWERTYABC_sorted.csv",
   "discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/d20451ca-table7_sorted.csv",
-  "discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/edc8af2e-C1.xlsx"
+  "discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/edc8af2e-C1.xlsx",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/answer4q.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py"
  ],
  "opened": [
   ".gitignore",
@@ -9504,7 +9740,11 @@
   "discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/combinations_QWERTYABC.csv",
   "discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/combinations_QWERTYABC_sorted.csv",
   "discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/d20451ca-table7_sorted.csv",
-  "discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/edc8af2e-C1.xlsx"
+  "discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/uploads/edc8af2e-C1.xlsx",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/answer4q.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py",
+  "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py"
  ],
  "findings": [
   {
@@ -16139,6 +16379,83 @@
    "status": "reproduced",
    "related": "mapping/recompute/why_329.output.txt (זהה); table7 בסדר כרונולוגי הפוך (SEGMENTS N1)",
    "t": "2026-11-23 21:50:44Z"
+  },
+  {
+   "id": "F0604",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/README.md:3",
+   "quote": "קובץ נתונים: data/table7_sorted.csv (sha256 0e4f1c1232bfd44bbfc160b67988047dbf29ff0ae2f000a2754578d9d8d9997f)",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: חלון 328",
+   "status": "documented",
+   "related": "REGISTRY_LOG B-13; זהה ל־uploads/d20451ca-table7_sorted.csv",
+   "t": "2026-11-23 21:50:59Z"
+  },
+  {
+   "id": "F0605",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:32",
+   "quote": "השבירה שגורם ABC היא תכונה של D, ולכן נכונה לכל תת־קבוצה. השבירה ברמת מערך הנתונים, כלומר שהקבוצה המיוצבת היא רק הזהות, היא תכונה של כל 328 השורות יחד. היא לא נשמרת בכל תת־קבוצה.",
+   "domain": "algebra",
+   "kind": "claim",
+   "topic": "המערכת כולה: שבירת סימטריה",
+   "status": "documented",
+   "related": "math_axioms L3; FINDINGS_TABLE M41, O34",
+   "t": "2026-11-23 21:51:27Z"
+  },
+  {
+   "id": "F0606",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:40",
+   "quote": "g′(x) = (x₁−1, x₂−x₁−1, …, x₆−x₅−1, 37−x₆) ... מעתיקה את Δ, בהתאמה חד־חד־ערכית ועל, על נקודות השריג של הסימפלקס Σ₃₁ ... בממד 6 ... עם 7 קודקודים. D מורכב מ־7 עותקים מקבילים שלה",
+   "domain": "geometry",
+   "kind": "claim",
+   "topic": "המערכת כולה: גאומטריית הסימפלקס",
+   "status": "documented",
+   "related": "FINDINGS_TABLE M12–M15",
+   "t": "2026-11-23 21:51:27Z"
+  },
+  {
+   "id": "F0607",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:135",
+   "quote": "תת־הסדרות המונוטוניות והרצפים תלויים בסדר השורות בקובץ. המבנה D לא מגדיר סדר על השורות, ולכן הבדיקות האלה הן עובדות דטרמיניסטיות על הסדרה הזו, ולא חוקים של הצורה.",
+   "domain": "combinatorics",
+   "kind": "interpretation",
+   "topic": "המערכת כולה: סדר הנתונים",
+   "status": "documented",
+   "related": "REGISTRY_LOG B-8",
+   "t": "2026-11-23 21:51:27Z"
+  },
+  {
+   "id": "F0608",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:5",
+   "quote": "ulog = open(f'{UP}/7282986c-________3.txt') — יומן compute.py של המשתמשת (340 בדיקות)",
+   "domain": "none",
+   "kind": "data",
+   "topic": "מצב חקירות",
+   "status": "clarify",
+   "related": "REGISTRY_LOG.md:153: יומן ה־340 חסר בשני הארכיונים",
+   "t": "2026-11-23 21:51:27Z"
+  },
+  {
+   "id": "F0609",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:77",
+   "quote": "Q max 23 בשורה 119; W 28 בשורה 119; E 33 בשורה 127; R 35 בשורות 127,151; T 36 בשורות 104,127,151,177,216; חציונים 4,10,17,22,28,34; x₍₃₃₎ 1,4,8,14,20,27; x₍₂₉₆₎ 13,21,25,29,34,37; טווחי הפרשים 1–21,1–22,1–23,1–25,1–21",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: חלון 328",
+   "status": "reproduced",
+   "related": "mapping/recompute/zipB/build_constraints_77.output.txt; FINDINGS_TABLE O38",
+   "t": "2026-11-24 06:41:38Z"
+  },
+  {
+   "id": "F0610",
+   "src": "discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_constraints.py:67",
+   "quote": "E1 עד E7 הם עובדות שנמדדו בנתונים האלה, ולא חוקים שנגזרים מהמבנה.",
+   "domain": "combinatorics",
+   "kind": "interpretation",
+   "topic": "המערכת כולה: אילוצים אמפיריים",
+   "status": "documented",
+   "related": "CONVERSIONS C25",
+   "t": "2026-11-24 06:41:38Z"
   }
  ],
  "archive_done": [
