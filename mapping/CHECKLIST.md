@@ -1,6 +1,6 @@
 # צ׳קליסט
 
-קבצים: 266/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 1694.
+קבצים: 299/761 הושלמו. פריטי בדיקה/מדידה/טענה שנרשמו: 3324.
 
 
 ## (שורש)
@@ -1977,39 +1977,1669 @@
 
 ## examiner_recomputation
 
-- [ ] #267 `examiner_recomputation/CHECKLIST.md`
-- [ ] #268 `examiner_recomputation/README.md`
-- [ ] #269 `examiner_recomputation/REGISTRY.md`
-- [ ] #270 `examiner_recomputation/REPORT_corrected_research.md`
-- [ ] #271 `examiner_recomputation/REPORT_investigation2.md`
-- [ ] #272 `examiner_recomputation/REPORT_investigation2_review.md`
-- [ ] #273 `examiner_recomputation/inputs/structural_breaks_REPORT.md`
-- [ ] #274 `examiner_recomputation/inv2/check2.py`
-- [ ] #275 `examiner_recomputation/inv2/i2_data.py`
-- [ ] #276 `examiner_recomputation/inv2/i2_lib.py`
-- [ ] #277 `examiner_recomputation/inv2/i2_modules.py`
-- [ ] #278 `examiner_recomputation/inv2/i2_selftest.py`
-- [ ] #279 `examiner_recomputation/inv2/make_inv2.sh`
-- [ ] #280 `examiner_recomputation/inv2/mark.py`
-- [ ] #281 `examiner_recomputation/inv2/render2.py`
-- [ ] #282 `examiner_recomputation/inv2/results/S_train.json`
-- [ ] #283 `examiner_recomputation/inv2/results/m0.json`
-- [ ] #284 `examiner_recomputation/inv2/results/m0_output.txt`
-- [ ] #285 `examiner_recomputation/inv2/results/modules.json`
-- [ ] #286 `examiner_recomputation/inv2/results/modules_output.txt`
-- [ ] #287 `examiner_recomputation/inv2/results/report2_marked.md`
-- [ ] #288 `examiner_recomputation/inv2/results/selftest.json`
-- [ ] #289 `examiner_recomputation/inv2/results/selftest_output.txt`
-- [ ] #290 `examiner_recomputation/inv2/results/seq.json`
-- [ ] #291 `examiner_recomputation/inv2/results/sources2.json`
-- [ ] #292 `examiner_recomputation/inv2/review/check_review.py`
-- [ ] #293 `examiner_recomputation/inv2/review/make_review.sh`
-- [ ] #294 `examiner_recomputation/inv2/review/r_fixes.py`
-- [ ] #295 `examiner_recomputation/inv2/review/render_review.py`
-- [ ] #296 `examiner_recomputation/inv2/review/results/fixes.json`
-- [ ] #297 `examiner_recomputation/inv2/review/results/fixes_output.txt`
-- [ ] #298 `examiner_recomputation/inv2/review/results/review_marked.md`
-- [ ] #299 `examiner_recomputation/inv2/review/results/sources_review.json`
+- [x] #267 `examiner_recomputation/CHECKLIST.md`
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:69 F0.1: מספר השורות ושמות העמודות | ✔ | ראיה: סעיף 00
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:70 F0.4: פורמט התאריך (בהנחת פורמט אחד), ספירת המחרוזות לפי שדות, והסדר מול המזהה | ✔ | ראיה: סעיף 00
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:71 F0.5: הגדרת S11 בלי מודל: הגבולות, מספר השורות, ההתאמה לקובץ `segments.csv` | ✔ | ראיה: סעיף 00
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:72 F0.6: ‏W328: מספר השורות, התאריכים, השורות של S11 שהחלון לא כולל | ✔ | ראיה: סעיפים 00 ו־10
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:73 F0.7: מספר השורות בכל מקטע S1–S11 (מותנה בחלוקה) | ✔ | ראיה: סעיף 17
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:79 F1.1: ‏\ | ✔ | ראיה: סעיף 01, טענה 1.1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:80 F1.2: ‏\ | ✔ | ראיה: סעיף 01, טענה 1.3
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:81 F1.3: ‏31⁶, ‏6!, השבר המדויק, העשרוני (50 ספרות מכסות את 12 הנדרשות) | ✔ | ראיה: סעיף 01, טענה 1.2
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:82 F1.4: ‏Δ היא קבוצת הנקודות השלמות של סימפלקס בממד 6: הקודקודים, הדטרמיננטה, והצירוף הקמור | ✔ | ראיה: טענה 1.2
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:83 F1.5: חסמי הקואורדינטות וחסמי הסכום על Δ | ✔ | ראיה: טענה 1.2
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:84 F1.6: ‏L(31) = C(37,6) מול \ | ✔ | ראיה: טענה 1.1, בתכנות דינמי
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:90 F2.1: ‏rank הוא התאמה חד־חד־ערכית ועל מ־Δ אל 0..C−1: הוכחה וספירה מלאה | ✔ | ראיה: טענה 9.1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:91 F2.2: פענוח וקידוד חוזר של כל D: מספר אי־ההתאמות | ✔ | ראיה: סעיף 09
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:92 F2.3: תוצאת הפענוח תמיד נמצאת ב־Δ, ו־Abc בטווח 1..7 | ✔ | ראיה: סעיף 09
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:93 F2.4: מספר ערכי z השונים ב־S11 | ✔ | ראיה: סעיף 09
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:94 F2.5: מספר השורות בקובץ שאינן עולות ממש | ✔ | ראיה: סעיף 09
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:95 F2.9: ‏z הוא התאמה חד־חד־ערכית ועל על D | ✔ | ראיה: סעיף 09
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:101 F3.2: ‏rank(A_gap) | ✔ | ראיה: סעיף 04
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:102 F3.3: ‏1ᵀ·A_gap | ✔ | ראיה: סעיף 04
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:103 F3.5: מספר השורות ב־S11 שבהן ΣG=36, ‏ΣS=31, וזהות `y−Q` | ✔ | ראיה: סעיף 04
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:104 F3.6: ‏ΣG=36 ו־ΣS=31 על כל Δ: מספר הכשלים | ✔ | ראיה: סעיף 04
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:105 F3.7: ‏E_supp בנוסחה ובספירה מלאה, המטריצה המלאה, מספר התאים השונים | ✔ | ראיה: סעיף 05
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:106 F3.8: סכומי שורות ועמודות של E_supp, ו־C(36,5) | ✔ | ראיה: סעיף 05
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:107 F3.9: ‏x ∈ Δ אם ורק אם G ≥ (0,1,1,1,1,1,0) | ✔ | ראיה: סעיף 04
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:113 F4.1: ‏Phi_Axiomatic על S11 | ✔ | ראיה: סעיף 02
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:114 F4.2: ‏E1: מספר הכפילויות | ✔ | ראיה: סעיף 02
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:115 F4.3: ‏E2 על S11 | ✔ | ראיה: סעיף 02
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:116 F4.4: ‏E3 בשתי מוסכמות המיקום ובצורה R≥Abc, על S11 | ✔ | ראיה: סעיף 02
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:117 F4.5: ‏E4–E7 על S11 | ✔ | ראיה: סעיף 02
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:118 F4.6: הצירוף של כל המסננים (Phi_Total) על S11 | ✔ | ראיה: סעיף 02
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:119 F4.7: רשימת כל השורות שנכשלות, עם התאריך, הערכים והמסננים | ✔ | ראיה: סעיף 02
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:120 F4.8: מספר השורות ב־S11 שבהן Q≤24 | ✔ | ראיה: סעיף 02
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:121 F4.9: ‏E2–E7 על D: עוברים, נדחים, ואחוזים | ✔ | ראיה: סעיף 03
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:122 F4.10: ‏\ | ✔ | ראיה: סעיף 03
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:123 F4.11: ‏\ | ✔ | ראיה: סעיף 03
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:124 F4.12: היחסים n/\ | ✔ | ראיה: סעיף 03
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:125 F4.13: צורת המיקום של E3 מול R≥Abc על D, בשתי המוסכמות: הוכחה וספירה | ✔ | ראיה: טענה 2.1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:126 F4.14: הוכחה בנוסחה סגורה של כל ספירת מסנן, ושקילות E6 לרצף של 5 | ✔ | ראיה: סעיף 03, טענה 2.2
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:132 F5.1: ‏T17(א): סגירות על כל הזוגות של S11 | ✔ | ראיה: טענה 14.1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:133 F5.3: פונקציית הדרגה: המינימום והמקסימום | ✔ | ראיה: טענה 14.2
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:134 F5.4: האיבר התחתון והעליון, ודירוגי ה־colex שלהם | ✔ | ראיה: טענה 14.2
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:135 F5.5: מוביוס: יותר מ־900 אינטרוולים, עם בסיסים שכוללים את [1..6] ואת הבסיסים עם קואורדינטות סמוכות. מספר האינטרוולים שנבדקו ומספר אי־ההתאמות | ✔ | ראיה: טענה 14.3
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:136 F5.7: גודל אינטרוול בשתי הקבוצות | ✔ | ראיה: טענה 14.4
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:137 F5.8: הוכחה מלאה של נוסחת מוביוס המתוקנת | ✔ | ראיה: טענה 14.3
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:143 F6.2: ‏μx שולח את Δ לתוך עצמו, והוא אינבולוציה | ✔ | ראיה: טענה 11.1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:144 F6.3: ‏G(μx x) = J7·G(x) ו־S(μx x) = J7·S(x) | ✔ | ראיה: טענה 11.1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:145 F6.4: ‏μK הוא אינבולוציה | ✔ | ראיה: טענה 11.2
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:146 F6.5: ‏μx ו־μK מתחלפים על D | ✔ | ראיה: טענה 11.2
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:147 F6.6: סדר החבורה וסוג האיזומורפיזם, מהיחסים בין האיברים | ✔ | ראיה: טענה 11.2
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:148 F6.7: הטענה על הדירוג הדואלי: בכמה ששיות היא מתקיימת | ✔ | ראיה: טענה 11.3
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:149 F6.9: התמונה של μx ב־S11 נמצאת ב־Δ | ✔ | ראיה: טענה 11.7
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:150 F6.10: ‏39−x על S11, ושני האופרטורים על הדוגמה | ✔ | ראיה: טענה 11.7
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:151 F6.11: הדירוג הדואלי המתוקן, ‏z הדואלי, האנטי־אוטומורפיזם, ‏Aut(Δ) ו־Aut(D) | ✔ | ראיה: טענות 11.3–11.6
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:157 F7.1: ‏D2: הממוצע, המינימום והמקסימום | ✔ | ראיה: סעיף 15
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:158 F7.3: ‏rank חד־חד־ערכי על Δ | ✔ | ראיה: סעיף 09
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:159 F7.4: שחזור מ־5 קואורדינטות ומהסכום, לכל קואורדינטה מושמטת | ✔ | ראיה: סעיף 15
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:160 F7.5: מבנה המחזורים של T(z) | ✔ | ראיה: סעיף 15, הוכחה
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:161 F7.6: ערכי z שחוזרים ב־S11 | ✔ | ראיה: סעיף 15
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:162 F7.7: הפרעות: לכל קואורדינטה וכיוון, כמה נשארים וכמה יוצאים | ✔ | ראיה: סעיף 16
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:163 F7.8: בהפרעות שנשארות ב־Δ: ‏ΣG=36, ושני מרווחים סמוכים משתנים | ✔ | ראיה: סעיף 16
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:164 F7.9: הדוגמה, E=17 | ✔ | ראיה: סעיף 16
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:170 F8.1: ‏T04: ‏N_A ו־K כפי שהם בקובץ, בכל מקטע | ✔ | ראיה: סעיף 17
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:171 F8.2: ‏T04: המקסימום של ששת הערכים והמקסימום של Abc בכל מקטע | ✔ | ראיה: סעיף 17
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:172 F8.6: ‏S11: המינימום והמקסימום של כל קואורדינטה | ✔ | ראיה: סעיף 06
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:173 F8.7: סכום השורה ב־S11: מינימום, מקסימום, ממוצע, וסטיית תקן בשני ה־ddof | ✔ | ראיה: סעיף 06
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:174 F8.8: ספירת Q>23 מול C(13,6) ו־C(14,6), ספירת y<11 מול C(10,6), והמצבים כפול 7 | ✔ | ראיה: סעיף 03
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:175 F8.9: ‏T10: כל החלקים: ‏n, ‏ΣG, ‏ΣS, ממוצע z, סטיית תקן ב־ddof=1, ממוצע הסכום, ממוצע rank | ✔ | ראיה: סעיף 07
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:176 F8.12: ‏T11: לכל עמודה: ממוצע, סטיית תקן ב־ddof=1, מינימום ומקסימום | ✔ | ראיה: סעיף 08
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:177 F8.13: ‏T11: המרווחים, הערכים שלא נצפו, הזוגות והשלשות | ✔ | ראיה: סעיף 08
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:183 F9.1: ‏X_coord: הדרגה | ✔ | ראיה: סעיף 13
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:184 F9.2: ‏det של 7 השורות הראשונות, בחישוב מדויק | ✔ | ראיה: סעיף 13
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:185 F9.4: ‏M_inc: הדרגה וסכומי השורות | ✔ | ראיה: סעיף 13
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:186 F9.5: 37 הערכים הסינגולריים (שכוללים את חמשת העליונים ואת המינימום), עם הוכחה שכל שורש מבודד | ✔ | ראיה: סעיף 13
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:187 F9.6: ‏M_abc | ✔ | ראיה: סעיף 13
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:188 F9.7: ‏M_full: הדרגה, והבדיקה M_inc·1 − 6·M_abc·1 = 0 | ✔ | ראיה: סעיף 13
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:194 F10.1: ‏S11 בסדר כרונולוגי: כל המדדים ב־T13 | ✔ | ראיה: סעיף 10
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:195 F10.2: ‏W328 בסדר כרונולוגי: כל המדדים | ✔ | ראיה: סעיף 10
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:196 F10.3: ‏W328 בסדר הפוך: כל המדדים | ✔ | ראיה: סעיף 10
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:197 F10.4: ההוכחה שהמתאמים הם פונקציה של מטריצות השונות המשותפת, וההספק בתדר גבוה ב־50 ספרות | ✔ | ראיה: סעיף 10
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:203 F11.1: ‏log2 C, ‏log2 7, ‏log2\ | ✔ | ראיה: סעיף 12
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:204 F11.2: מספר הביטים השלם המינימלי | ✔ | ראיה: סעיף 12
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:210 F12.3: 29 הטעויות שנמצאו בממצאים, עם הערך המתוקן של כל אחת | ✔ | ראיה: סעיף 18
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:216 Q.1: השוואה צולבת מול T01–T19: ‏132 ערכים, 0 אי־התאמות | ✔ | ראיה: `results/crosscheck.json`
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:217 Q.2: בודק נכונות: ‏680 ערכים, ‏14 ציטוטים, ‏24 אילוצים, 0 שגיאות | ✔ | ראיה: `scripts/check_report.py`
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:225 F0.2: דוח קריאה: דפוסי סוגי התאים בכל העמודות | ✔ | ראיה: סעיף 00
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:226 F0.3: בעיות קריאה: הקפיצות ברצף המזהים (33) | ✔ | ראיה: סעיף 00
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:227 F0.8: הוכחת פורמט התאריך גם בלי ההנחה שכל העמודה בפורמט אחד, שורה אחר שורה על 1,830 המחרוזות הדו־משמעיות | ✔ | ראיה: סעיף 00 (מחרוזת אחת לא הוכרעה, מדווחת)
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:228 F2.6: ‏T12: לכל 4,558 השורות, לפי N_A ו־K של המקטע: חישוב rank ו־z ופענוח חזרה | ✔ | ראיה: סעיף 09
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:229 F2.7: ‏T12: השגיאה המרבית ב־z, ‏rank ו־Abc על כל הקובץ | ✔ | ראיה: סעיף 09
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:230 F2.8: ‏T12: השגיאה המרבית ב־x, מול השורה כפי שהיא ומול השורה ממוינת | ✔ | ראיה: סעיף 09
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:231 F3.1: ‏T07: הדפסת המטריצה A_gap | ✔ | ראיה: סעיף 04
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:232 F3.4: ‏T07: הערכים של G ו־S לכל שורה של S11 | ✔ | ראיה: סעיף 04, `results/S11_G_S_per_row.csv`
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:233 F4.15: ‏T06: היחסים n_S11/\ | ✔ | ראיה: סעיף 03
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:234 F5.2: ‏T17(ב): סגירות על מיליון זוגות אקראיים מתוך Δ | ⇄ | ראיה: סעיף 14 (ההחלפה מצוינת בדוח)
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:235 F5.6: ‏T17: רשימת 10 אי־ההתאמות הראשונות של מוביוס | ✔ | ראיה: סעיף 14
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:236 F6.1: ‏T14: הדפסת J_rev ו־J_rev_7 | ✔ | ראיה: סעיף 11
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:237 F6.8: ‏T14: טבלת הכפל של החבורה | ✔ | ראיה: סעיף 11
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:238 F7.2: ‏T18: מספר ערכי rank שונים בין ערכי x שונים ב־S11 | ✔ | ראיה: סעיף 15
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:239 F8.3: ‏T04: המינימום של ששת הערכים בכל מקטע | ✔ | ראיה: סעיף 17
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:240 F8.4: ‏T04: המינימום של Abc בכל מקטע | ✔ | ראיה: סעיף 17
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:241 F8.5: ‏T04: מספר השורות בכל מקטע שבהן ערך גדול מ־N_A או Abc גדול מ־K | ✔ | ראיה: סעיף 17
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:242 F8.10: ‏T10: סטיית התקן של z ב־ddof=0, בטבלה שבדוח | ✔ | ראיה: סעיף 07
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:243 F8.11: ‏T10: הזוגיות לפי אינדקס 1 כשורות נפרדות | ✔ | ראיה: סעיף 07
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:244 F8.14: ‏T11: סטיית התקן ב־ddof=0 לכל עמודה, בדוח | ✔ | ראיה: סעיף 08
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:245 F8.15: ‏T11: ממוצעים תיאורטיים `k·38/7` | ✔ | ראיה: סעיף 08 (בוצע לפי ההיתר המפורש שלך)
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:246 F9.3: ‏T16: הדטרמיננטה ב־float | ✔ | ראיה: סעיף 13
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:247 F12.1: כל טענה מספרית בממצאים: מיפוי למפתח בקובץ המקורות ופסיקה (נכון / שגוי / לא ניתן לבדיקה) | ✔ | ראיה: סעיף 18
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:248 F12.2: כל טענה מילולית בנרטיב: פסיקה עם נימוק | ✔ | ראיה: סעיף 18
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:249 F13.1: התמונה המאוחדת: מערכת, מבנה, מרחב, סימטריה, עם הפניה לכל הוכחה | ✔ | ראיה: סעיף 20
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:250 F13.2: השפעת התיקונים על המערכת, על המבנה, על המרחב ועל הסימטריה | ✔ | ראיה: סעיף 20.5
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:251 Q.3: בודק כיסוי: כל פריט ביומן הזה ממופה למפתח בקובץ המקורות ולמקום בדוח. פריט חסר עוצר את הפרסום | ✔ | ראיה: `scripts/check_coverage.py`
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:252 Q.4: ניסוח ה־PR וה־README: לא לטעון לכיסוי מלא לפני שכל הפריטים כאן סגורים | ✔ | ראיה: `README.md`, תיאור ה־PR
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:296 F14.2: משפט: כשכל הכתובות שונות, תמיד קיימת פונקציה מכתובת לכתובת הבאה (טבלה). לכן "קיום" אינו מבחן, והמבחן הוא נוסחה קומפקטית שעוברת על חלק הבדיקה | ✔ | ראיה: סעיף 21.3 בדוח
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:297 M0.1: חילוץ הרצפים: z, ‏x, ‏Abc, ‏S, ‏G ותאריכים, עם אינדקסים t = 0..1748. הגדרת הזוגות והשלשות בחלק הבנייה ובחלק הבדיקה | ✔ | ראיה: REPORT_investigation2.md, סעיף 1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:298 M0.2: השוואה מול חקירה 1: הכתובת הראשונה והאחרונה, וכל סטטיסטיקות dz, זהים לקובץ המקורות | ✔ | ראיה: REPORT_investigation2.md, סעיף 1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:299 M0.3: אימות סינתטי: פותר מודולרי לרקורסיה מסדר 1 ו־2, שמגלה מחדש פרמטרים שנשתלו | ✔ | ראיה: REPORT_investigation2.md, סעיף 1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:300 M0.4: אימות סינתטי: פותר אפיני מעל GF(2) שמגלה מחדש העתקה שנשתלה | ✔ | ראיה: REPORT_investigation2.md, סעיף 1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:301 M0.5: אימות סינתטי: ‏Berlekamp–Massey מגלה מחדש LFSR שנשתל, באורך ובמשוב הנכונים | ✔ | ראיה: REPORT_investigation2.md, סעיף 1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:302 M0.6: אימות סינתטי: חיפוש מישורים מוצא את היחס בשלשות של מחולל קונגרואנטי שנשתל | ✔ | ראיה: REPORT_investigation2.md, סעיף 1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:303 M0.7: אימות סינתטי: החיפוש הסימבולי ובדיקת התמורות מגלים מחדש ביטוי ותמורה שנשתלו | ✔ | ראיה: REPORT_investigation2.md, סעיף 1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:304 M0.8: אימות סינתטי: הדחסנים דוחסים רצף שבנוי מחזרות, מתחת לרף | ✔ | ראיה: REPORT_investigation2.md, סעיף 1
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:305 M1.1: דחיסות z: גודל דחוס ב־zlib, ‏bz2 ו־lzma, מול 24 ביט לכתובת | ✔ | ראיה: REPORT_investigation2.md, סעיף 2
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:306 M1.2: דחיסות dz: רצף ההפרשים מודולו \ | ✔ | ראיה: REPORT_investigation2.md, סעיף 2
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:307 M1.3: דחיסות S: מול הרף הקבוע של S. ‏S נמצא בהתאמה עם Δ, ולכן הרף הוא 22 ביט לרשומה | ✔ | ראיה: REPORT_investigation2.md, סעיף 2
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:308 M1.4: אנטרופיה אמפירית, בצורה מדויקת ועוד 50 ספרות: לכל רכיב של S, לכל ביט של z, ולרצף dz. מוצגים גם הספירות שמאחוריה | ✔ | ראיה: REPORT_investigation2.md, סעיף 2
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:309 M2.1: יחסים לינאריים בשלשות: ‏a·z_t + b·z_{t+1} + c·z_{t+2} + d ≡ 0 (mod \ | ✔ | ראיה: REPORT_investigation2.md, סעיף 3
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:310 M2.2: אותו חיפוש על המספרים השלמים, ומודולו כל גורם של \ | ✔ | ראיה: REPORT_investigation2.md, סעיף 3
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:311 M2.3: חיפוש סריג מקורב (LLL) על תת־קבוצה של שלשות הבנייה: היחס הקצר ביותר שנמצא, ובדיקתו על כל שלשות הבנייה והבדיקה | ✔ | ראיה: REPORT_investigation2.md, סעיף 3
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:312 M2.4: יחסים אפיניים בשלשות בכל גודל מקדמים: פתרון מלא מודולו כל חזקת ראשוני של \ | ✔ | ראיה: REPORT_investigation2.md, סעיף 3
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:313 M3.1: ייצוג של 24 ביט לכל כתובת, ובדיקה ש־z < 2^24 | ✔ | ראיה: REPORT_investigation2.md, סעיף 4
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:314 M3.2: העתקה אפינית מעל GF(2) לכל ביט פלט: אלימינציה מדויקת בחלק הבנייה. האם המערכת עקבית? ואם כן, בדיקה בחלק הבדיקה | ✔ | ראיה: REPORT_investigation2.md, סעיף 4
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:315 M3.3: סיבובים והזזות עם XOR של קבוע, ‏z_{t+1} = R(z_t) ⊕ c, לכל הסיבובים וההזזות. הוכחה שהמשפחה מוכלת ב־M3.2 | ✔ | ראיה: REPORT_investigation2.md, סעיף 4
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:316 M3.4: ‏Berlekamp–Massey לכל אחד מ־24 הביטים: הסיבוכיות הלינארית בחלק הבנייה, ותחזית LFSR בחלק הבדיקה | ✔ | ראיה: REPORT_investigation2.md, סעיף 4
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:317 M4.1: רקורסיה אפינית מסדר 1, ‏z_{t+1} ≡ a·z_t + b, פתרון מלא מודולו כל חזקת ראשוני שמחלקת את \ | ✔ | ראיה: REPORT_investigation2.md, סעיף 5
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:318 M4.2: רקורסיה אפינית מסדר 2, ‏z_{t+1} ≡ a·z_t + b·z_{t−1} + c, באותה שיטה, כולל rank, ‏Abc (כל 343 ההעתקות) ופתרון על השלמים | ✔ | ראיה: REPORT_investigation2.md, סעיף 5
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:319 M4.3: רקורסיה מסדר 2 מעל GF(2): העתקה אפינית מ־(z_t, z_{t−1}) לכל ביט פלט | ✔ | ראיה: REPORT_investigation2.md, סעיף 5
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:320 M5.1: הגדרת הדקדוק מראש: אופרנדים, פעולות ועומק מרבי, ומספר הביטויים לכל רכיב | ✔ | ראיה: REPORT_investigation2.md, סעיף 6
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:321 M5.2: חיפוש מלא בדקדוק: לכל רכיב של S_{t+1}, אילו ביטויים מתאימים לכל צעדי הבנייה, ואחר כך בדיקה | ✔ | ראיה: REPORT_investigation2.md, סעיף 6
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:322 M5.3: 5,040 התמורות של S: התאמה בבנייה ובבדיקה, ותמורה שתלויה ב־Abc | ✔ | ראיה: REPORT_investigation2.md, סעיף 6
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:323 M5.4: G נכלל במפורש באופרנדים ובמטרות של הדקדוק. אימות שהקשר G = S + (0,1,1,1,1,1,0) מתקיים בכל רשומה | ✔ | ראיה: REPORT_investigation2.md, סעיף 6
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:324 M6.1: טבלה מאוחדת של כל המשפחות: מספר המועמדים, ההתאמות בבנייה, ההתאמות בבדיקה, והפסיקה | ✔ | ראיה: REPORT_investigation2.md, סעיף 7 (אף נוסחה לא עברה, ולכן הצעד לא חושב)
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:325 M6.2: הרשומה ה־1,750 (‏t = 1749): מחושבת **רק** לנוסחה שעברה. אחרת, דיווח מפורש שאף נוסחה לא עברה | ✔ | ראיה: REPORT_investigation2.md, סעיף 7 (אף נוסחה לא עברה, ולכן הצעד לא חושב)
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:326 M6.3: דוח חקירה 2, וסקריפטים עצמאיים לכל מודול לסוכן הבודק, עם הגדרות, קלטים ופלטים, ורישום ב־REGISTRY | ✔ | ראיה: REPORT_investigation2.md, סעיף 9, ‏inv2/make_inv2.sh, ‏REGISTRY.md
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:327 Q.5: בודק נכונות ובודק כיסוי לחקירה 2 | ✔ | ראיה: inv2/check2.py: 0 שגיאות, כולל כיסוי של כל פריטי M
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:341 R1.1: יחסים מנוונים: ספירת היחסים המנוונים שנכללו בריצה הראשונה לכל מודולוס, והוכחה שהם מתקיימים גם על רצף ביקורת שרירותי, כלומר שהם אינם מידע | ✔ | ראיה: REPORT_investigation2_review.md, סעיף 2 (V1), ‏inv2/review/results/fixes.json
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:342 R1.2: הבדיקה הריקה: הוכחה שהביטוי הישן מחזיר "אמת" גם כשאין יחס (על רצף החזקות השלישיות), ושהבדיקה החדשה מחזירה את התשובה הנכונה | ✔ | ראיה: REPORT_investigation2_review.md, סעיף 2 (V3)
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:343 R2.1: התיקון לדחיסה: קידוד סדרתי מסתגל (KT). אימות סינתטי: ההסתברויות מסתכמות בדיוק ל־1, ורצפים שיש בהם מבנה נדחסים מתחת לרף | ✔ | ראיה: REPORT_investigation2_review.md, סעיף 6
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:344 R2.2: קידוד סדרתי מסתגל על S11: ‏Abc (סדר 0 וסדר 1), ‏S עם אילוץ הסכום, ו־z, מול הרף שאושר. אורך מדויק, ועוד 50 ספרות | ✔ | ראיה: REPORT_investigation2_review.md, סעיף 6
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:345 R3.1: גלאי טאוטולוגיות: כל טענה נבדקת גם על רצף ביקורת דטרמיניסטי במרחב. טענה שמתקיימת גם עליו מסווגת כתכונת מרחב | ✔ | ראיה: REPORT_investigation2_review.md, סעיף 6
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:346 R3.2: ביקורת חיובית לכל הצינור: על רצף הביקורת, שיש לו נוסחה ידועה, הצינור צריך למצוא את הנוסחה ולחשב נכון את הצעד הבא | ✔ | ראיה: REPORT_investigation2_review.md, סעיף 6
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:347 R4.1: דוח הביקורת: ההפרות, ההנחות הסמויות, אימות בלי בקרת כיסוי, מפת טעויות, והתיקונים עם ההוכחות | ✔ | ראיה: REPORT_investigation2_review.md
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:348 R4.2: ייצוא: כל הסקריפטים ופלטי המכונה של חקירה 2 ושל הביקורת, בלי עריכה, עם טביעות sha256 | ✔ | ראיה: investigation2_package (zip, tar.gz): 32 קבצים, זהים לבית לקבצים ששמורים ב־git, ‏MANIFEST.sha256 תקין
+  - [x] (בדיקה) examiner_recomputation/CHECKLIST.md:349 Q.6: בודק נכונות וכיסוי לדוח הביקורת | ✔ | ראיה: inv2/review/check_review.py: 0 שגיאות, כולל כיסוי של פריטי R
+  - [x] (שיטה) examiner_recomputation/CHECKLIST.md:9 פריט מסומן ✔ רק כשמתקיימים **כל** חמשת התנאים:
+  - [x] (שיטה) examiner_recomputation/CHECKLIST.md:27 **הכלל לסדר העבודה:** לא עוברים למשפחה הבאה לפני שכל הפריטים במשפחה הנוכחית מסומנים ✔, ‏⊘ או ⇄.
+  - [x] (שיטה) examiner_recomputation/CHECKLIST.md:262 **המטרה:** מעבר מהוכחת קיום (קיומה של העתקה דטרמיניסטית f: D → D, סעיף 21.3 בדוח) לבנייה מפורשת של נוסחה קומפקטית, ומציאת הצירוף של **הרשומה ה־1,750**, כלומר האינדקס t = 1749 בספירה t = 0..1748.
+  - [x] (שיטה) examiner_recomputation/CHECKLIST.md:265 - **חלק הבנייה (Train):** ‏874 הרשומות הראשונות של S11, ‏t = 0..873.
+  - [x] (שיטה) examiner_recomputation/CHECKLIST.md:266 - **חלק הבדיקה (Test):** ‏875 הרשומות הבאות, ‏t = 874..1748.
+  - [x] (שיטה) examiner_recomputation/CHECKLIST.md:268 **קריטריון הצלחה:** נוסחה עוברת רק אם היא משחזרת במדויק את **כל** צעדי חלק הבדיקה. צעד בדיקה הוא כל רשומת יעד בתחום t = 874..1748. הנוסחה מקבלת כקלט את המצב (או המצבים) שלפני היעד, כפי שהם בנתונים.
+  - [x] (שיטה) examiner_recomputation/CHECKLIST.md:280 - **דחיסות:** משווים את גודל הקובץ הדחוס בכל דחסן (zlib, ‏bz2, ‏lzma) לייצוג הקבוע של 24 ביט לכתובת (סעיף 12). אם אף דחסן לא יורד מתחת לרף, הדוח יכתוב "לא נמצאה דחיסה". אין שימוש בהתפלגות אחידה.
+  - [x] (שיטה) examiner_recomputation/CHECKLIST.md:281 - **אנטרופיה:** נמדדת על רכיבי S, על כל ביט של z, ועל רצף dz. לא על z עצמו, כי שם היא טריוויאלית.
+  - [x] (שיטה) examiner_recomputation/CHECKLIST.md:282 - **משפחות סגורות** (כדי למנוע את הטריוויאליות של סעיף 21.3):
+  - [x] (שיטה) examiner_recomputation/CHECKLIST.md:288 | 5 | דקדוק סופי של ביטויים בעומק מרבי שנקבע מראש, מעל S, ‏G, ‏Abc וקבועים 0–31. כולל סריקה של 5,040 התמורות של S, ודיווח על מספר הביטויים שנבדקו |
+  - [x] (שיטה) examiner_recomputation/CHECKLIST.md:355 הספירה נוצרת בסקריפט מתוך שורות הטבלאות.
+  - [x] (שיטה) examiner_recomputation/CHECKLIST.md:359 | ✔ בוצע | 152 |
+  - [x] (שיטה) examiner_recomputation/CHECKLIST.md:366 סך הכול: 153 פריטים. **פריטים פתוחים:** 0.
+  - [x] (בדיקה) ספירה חוזרת של שורות הטבלאות: {'✔': 152, '⇄': 1} — סך 153
+- [x] #268 `examiner_recomputation/README.md`
+  - [x] (שיטה) examiner_recomputation/README.md:4 Coverage is tracked item by item in `examiner_recomputation/CHECKLIST.md`: 112 requirements derived from the blind-audit package
+  - [x] (שיטה) examiner_recomputation/README.md:13 bash examiner_recomputation/scripts/make_all.sh
+  - [x] (שיטה) examiner_recomputation/README.md:15 Requirements: Python 3 with numpy and openpyxl. Run time is about one minute. All paths are relative to the repository root.
+  - [x] (שיטה) examiner_recomputation/README.md:20 | `analysis_scripts/blind_audit/agent_workspace/data/jspreadsheet.xlsx` | Raw data (the only source for S11 claims) |
+  - [x] (שיטה) examiner_recomputation/README.md:21 | `analysis_scripts/blind_audit/agent_workspace/data/segments.csv` | Segmentation. Used only for the conditional table in section 17 |
+  - [x] (שיטה) examiner_recomputation/README.md:22 | `analysis_scripts/blind_audit/agent_workspace/outputs/T01.txt` … `T19.txt` | Blind agent outputs, used for the cross-check |
+  - [x] (שיטה) examiner_recomputation/README.md:23 | `analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt` | Findings under review. Every quote in the report is checked against it verbatim |
+  - [x] (שיטה) examiner_recomputation/README.md:24 | `examiner_recomputation/inputs/structural_breaks_REPORT.md` | Structural-breaks report. Quotes used in section 17 |
+  - [x] (שיטה) examiner_recomputation/README.md:29 | `xcommon.py` | Shared exact-arithmetic helpers, loader, and model-free S11 definition |
+  - [x] (שיטה) examiner_recomputation/README.md:30 | `stage0_core.py` | Stage 0 (date format, S11 definition) and the core layer Δ (count, simplex, volume, bounds) |
+  - [x] (שיטה) examiner_recomputation/README.md:31 | `c1_space.py` | Sections 01–06: space, filters, counts over D, gap operator, coordinate-value counts, bounds |
+  - [x] (שיטה) examiner_recomputation/README.md:32 | `c2_sample.py` | Sections 07, 08, 10, 13: transfer, marginals, transitions (50-digit spectral), matrices (certified singular values) |
+  - [x] (שיטה) examiner_recomputation/README.md:33 | `c3_structure.py` | Sections 09, 11, 14, 15, 16: bijection, symmetry and Aut, lattice and Möbius, rigidity, perturbation |
+  - [x] (שיטה) examiner_recomputation/README.md:34 | `c4_info.py` | Section 12: code lengths |
+  - [x] (שיטה) examiner_recomputation/README.md:35 | `c5_derived.py` | Closed-form quantities used in the proofs |
+  - [x] (שיטה) examiner_recomputation/README.md:36 | `c6_completion.py` | Second-round items: cell types, id jumps, row-by-row date proof, whole-file encode/decode, per-row G/S, Möbius disagreement list, multiplication table, per-segment minima, parity by 1-based index, coordinate means over Δ, float determinant cross-check |
+  - [x] (שיטה) examiner_recomputation/README.md:37 | `c7_claims.py` | Claim-by-claim verdicts for every numeric and verbal claim in `SUBMITTED_FINDINGS.txt` (numeric verdicts computed) |
+  - [x] (שיטה) examiner_recomputation/README.md:38 | `check_coverage.py` | Coverage checker: every checklist item must map to evidence shown in the report |
+  - [x] (שיטה) examiner_recomputation/README.md:39 | `crosscheck.py` | Merges results into `sources.json` and cross-checks against T01–T19 |
+  - [x] (שיטה) examiner_recomputation/README.md:40 | `render.py` | Generates the report from `sources.json` only |
+  - [x] (שיטה) examiner_recomputation/README.md:41 | `check_report.py` | Automatic checker: values, verbatim quotes, no hand-typed numbers, consistency constraints |
+  - [x] (שיטה) examiner_recomputation/README.md:42 | `make_all.sh` | Runs the whole pipeline in order |
+  - [x] (שיטה) examiner_recomputation/README.md:47 | `examiner_recomputation/REPORT_corrected_research.md` | The corrected research report |
+  - [x] (שיטה) examiner_recomputation/README.md:48 | `examiner_recomputation/results/sources.json` | Every value cited in the report, with its kind and method |
+  - [x] (שיטה) examiner_recomputation/README.md:49 | `examiner_recomputation/results/crosscheck.json` | Cross-check result (132 checks) |
+  - [x] (שיטה) examiner_recomputation/README.md:50 | `examiner_recomputation/results/report_marked.md` | Report with provenance markers, as read by the checker |
+  - [x] (שיטה) examiner_recomputation/README.md:51 | `examiner_recomputation/results/S11_G_S_per_row.csv` | G and S for every S11 row (checklist F3.4) |
+  - [x] (שיטה) examiner_recomputation/README.md:52 | `examiner_recomputation/results/stage0_core.json`, `c1.json` … `c5.json`, `*_output.txt` | Raw outputs of each step |
+  - [x] (בדיקה) ספירה חוזרת ב־CHECKLIST.md: 112 פריטים בחקירה 1 (חלקים א–ג), 32 בחקירה 2, 9 בביקורת; סך 153
+- [x] #269 `examiner_recomputation/REGISTRY.md`
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:9 | `scripts/c1_space.py` | סעיפים 01–06: מרחב, מסננים, ספירות על D, אופרטור המרווחים, E_supp, חסמים | 145 | `a8ae4cd99e9fb21bc6e72ebf3660015833e7df4d932001eb65c33170f57ff266` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:10 | `scripts/c2_sample.py` | סעיפים 07, 08, 10, 13: העברה, שוליים, מעברים, ספקטרום, מטריצות וערכים סינגולריים | 229 | `bdf4f1e7846a5dd2b9d960c6648554fbb835eec63f930597789a59c32c33d45f` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:11 | `scripts/c3_structure.py` | סעיפים 09, 11, 14, 15, 16: ביג'קציה, סימטריה ו־Aut, סריג ומוביוס, קשיחות, הפרעות | 210 | `ae3f882f6f164921132f343cd0bd34e371a0084f0ea3d1326394b97dd86d7668` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:12 | `scripts/c4_info.py` | סעיף 12: אורכי קוד | 24 | `7a991a6ece6f4a2af8bf0ddad27f909cbf7f0b09e8420e01f41fef97fc422530` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:13 | `scripts/c5_derived.py` | גדלים בנוסחה סגורה עבור ההוכחות | 34 | `9e4e4520bda9adfbabbe947f8715a515dbea2642078926de75502d8119c86329` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:14 | `scripts/c6_completion.py` | פריטי הסבב השני (F0–F9) | 208 | `45040ab8b74413bc60d8bd7ac0e56d9bd7faad9bf01fb13c52650dc8230c7cf9` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:15 | `scripts/c7_claims.py` | פסיקה לכל טענה בממצאים (F12) | 292 | `8d7a0b07b9a8f1f2e03288ee836837d1072fc75c8c52d3d5242afc040c7a18c2` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:16 | `scripts/check_coverage.py` | בודק כיסוי: לכל פריט ביומן יש ראיה בדוח | 72 | `9866de94e05087ced45d2b0a95cf3989512ca687aa54127bebcb0f7a18824ef9` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:17 | `scripts/check_report.py` | בודק נכונות: ערכים, ציטוטים, מספרים בלי מקור, אילוצי עקביות | 98 | `69215426ac81733919be32f90866f1d0d1ee23423795570a55edd208de3296a4` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:18 | `scripts/crosscheck.py` | מיזוג למקורות והשוואה צולבת מול T01–T19 | 87 | `36a50198c66363aeab0e47ae28b1b1fae243e1e2dceb485bdb49d0854bed0ff5` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:19 | `scripts/make_all.sh` | הרצת כל הצינור לפי הסדר | 55 | `c7e2dfa6185cc4aa201d66d1fe434a057db595b817462669972a94edeef7f690` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:20 | `scripts/render.py` | יצירת הדוח מקובץ המקורות | 607 | `6018b82958dd7a12cfa67239ca4cb8e59f2f3fb142d5399e528ae00e5dd30f46` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:21 | `scripts/stage0_core.py` | שלב 0 (פורמט התאריך, S11) ושכבת הליבה Δ | 199 | `a0ec60f8e9dfbefbe35768b7fa05fa1a5a07e7511108552e2398e0c0e9da8ee8` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:22 | `scripts/xcommon.py` | עזרים משותפים באריתמטיקה מדויקת, קריאת הקובץ, הגדרת S11 בלי מודל | 96 | `6e52cc62f316763812091d191673cf52d7133301acb66e7969e7673a8834c6de` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:23 | `results/S11_G_S_per_row.csv` | פלט מכונה גולמי | 1750 | `0be7a614446cbbca4f4c11e7f5b709b6b5f73f3c413db0448e90b4f743fcb870` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:24 | `results/c1.json` | פלט מכונה גולמי | 1179 | `7d1b2854e01ce6681b44579e5c59c2f30fa7119cce2569dc50924abb415f1194` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:25 | `results/c1_output.txt` | פלט מכונה גולמי | 133 | `b5d43ce9a0df64129ecc718f9265d3767caf7368dd2fa38fe964a05aea81476f` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:26 | `results/c2.json` | פלט מכונה גולמי | 2052 | `267b91a4161cb275499d8c61f7681d5c3223fdbf273a19a5643f9cb25702aabe` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:27 | `results/c2_output.txt` | פלט מכונה גולמי | 373 | `47ef8a8ee83cb056d0360614e9ea26882681438aef2c392d2c5af3b4f9d5926e` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:28 | `results/c3.json` | פלט מכונה גולמי | 530 | `5eed7459b34908b6b27bdb0556bba8ff62c77601f22a7acceb2632b6cf81b5f1` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:29 | `results/c3_output.txt` | פלט מכונה גולמי | 69 | `7ba9e27becc6a7f26f15a8c39b758544d5c57e57b9639fffba17f6bb5a3a4f4a` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:30 | `results/c4.json` | פלט מכונה גולמי | 108 | `0de54f825d20bde1ebc2a21898a73436eadc149ad7350c6da84d2b2c0bc5ea02` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:31 | `results/c4_output.txt` | פלט מכונה גולמי | 18 | `8383801aafdbaa0fe006661d9e5abca57b52151ce5ebe288f7b70673c8e895ac` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:32 | `results/c5.json` | פלט מכונה גולמי | 98 | `1140770ef6059de39639114571d8fe03da4285406e6455e94165bca8b69f73f2` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:33 | `results/c5_output.txt` | פלט מכונה גולמי | 12 | `65a917b0d1157c4eb18f7cdf4bb9e73bde3d60793e20920576f8d977a6909fd8` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:34 | `results/c6.json` | פלט מכונה גולמי | 1316 | `7e54158bdadbb33bad82780accede4b6f31f78deb18afea8a5723205014649c8` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:35 | `results/c6_output.txt` | פלט מכונה גולמי | 93 | `b83abc391e3c29271a5f6be3a42fabf7ab64beb70d6ae119212a17946f85b6ca` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:36 | `results/c7.json` | פלט מכונה גולמי | 2548 | `7c82fda94c4afebe8676570d9cc0fa989aa815b93baee3068f21db5573bf2999` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:37 | `results/c7_output.txt` | פלט מכונה גולמי | 18 | `947cf92f851a9503ca8a1358b91afe78ed502baaf7d26e3cae6a009e41177634` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:38 | `results/crosscheck.json` | פלט מכונה גולמי | 4 | `66d27f9deed3105f59767e95922089dde6f0279d35ab209ebce632201ae86957` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:39 | `results/cx.json` | פלט מכונה גולמי | 1 | `31cdf87f79f6c3ff6b53529f36c037593c3c49c9db5d5aa17b4613ca8ce9cc94` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:40 | `results/report_marked.md` | פלט מכונה גולמי | 958 | `69e91eb5a0a055fcb178a84244b131bdb5c4491b314dab8fa4e157e130625107` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:41 | `results/sources.json` | פלט מכונה גולמי | 8269 | `4dcd788c291aa3a01e8ef3b9730077e0b66bb374315ace88f2c143a439e0e5f8` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:42 | `results/stage0_core.json` | פלט מכונה גולמי | 194 | `a2def2f28b7d977e686bd49e7270a1bf907a428d8a4e5fe510e8d868922795e6` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:43 | `results/stage0_core_output.txt` | פלט מכונה גולמי | 81 | `4d3da6f13404ab0cfc65dda2b7f6582bec02d125f3f3ad224c31e8b5c0679ede` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:44 | `inputs/structural_breaks_REPORT.md` | קלט | 60 | `446e90d62e4aeba9110cdc3596e7abfc383936b92363bdd450f697dca6c41d8f` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:45 | `REPORT_corrected_research.md` | הדוח, שנוצר ב־render.py | 958 | `6e8694f1aa2f9745734af0f38d4f4104288a1753e25e7c4ec160aa9717f45ac9` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:46 | `CHECKLIST.md` | יומן הבדיקות. הטביעה היא של הגרסה ב־commit 5641b20, לפני שנוסף חלק ה | 269 | `4a2367f941755d15658a28ba414911e6f687cd0a1d0ed67a6ec24862a9e80fef` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:47 | `README.md` | הוראות הרצה ורשימת נתיבים | 52 | `4b91d870b0dfe270f48a80bdc0b97e3b2bae4c95408591bd1eb62c8bad7c6069` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:55 | `inv2/i2_lib.py` | ספריית האלגוריתמים | 304 | `d3ea88ea376444c0b4a1beefbd9bddc4f9abf22fd77b1502fec80e347f5043fd` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:56 | `inv2/i2_selftest.py` | אימות סינתטי, M0.3–M0.8 | 121 | `9e91c23b169f568d002652bae3dae285f44a9758dbf6eb4ab0de381b4cb40d29` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:57 | `inv2/i2_data.py` | חילוץ הנתונים, M0.1–M0.2 | 38 | `6c10daa4f55a64c4d5c49d4dfd0e61142268e8552e530ed3ab541db355206e55` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:58 | `inv2/i2_modules.py` | מודולים 1–5 והטבלה המאוחדת | 198 | `f169abf525a6d1c2cc11a7d29b0270f0f5a9cd3a2d76f3669f246e4c614b99e6` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:59 | `inv2/render2.py` | יצירת דוח חקירה 2 | 212 | `f75fa76f43d069f5caae04c26b690c0b37474b496368a7e0d50db77b3265b8d2` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:60 | `inv2/check2.py` | בודק נכונות וכיסוי לחקירה 2 | 80 | `060f3827d843130fa43ee0cd95cf8512c9a2c2a2f4a20117c077d1ce7fb559b8` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:61 | `inv2/mark.py` | סימון פריטים ביומן וחישוב הסיכום | 34 | `5fee6e03aee82d42950529116c02e68f30e687deea0324eaf60ecf7849c3a4f8` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:62 | `inv2/make_inv2.sh` | הרצת חקירה 2 לפי הסדר | 12 | `ffa111293f41bb02970c44e4f9f0fa5bab40253d52782ffb04e475f6fc739ab7` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:63 | `REPORT_investigation2.md` | דוח חקירה 2 | 301 | `e0ef0926fa6d84749995d9a983e58dc2791e3e8c6c14c5e983f8d189a93968c9` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:64 | `inv2/results/S_train.json` | פלט מכונה גולמי | 1 | `04401024dbacee6138a16cbde293fffbf2232758605610cef0de9cafacfd46b7` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:65 | `inv2/results/m0.json` | פלט מכונה גולמי | 33 | `4fe7c90ec03219623b1ad9814d6ceb5130ef8e86b4cbdf36a869eef00ae943bd` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:66 | `inv2/results/m0_output.txt` | פלט מכונה גולמי | 14 | `78e82fb9bb869bb7ec4d4f653aaf16dafe75c517a19954aa90261afe0c57e732` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:67 | `inv2/results/modules.json` | פלט מכונה גולמי | 1040 | `dc33c1704ee343ebc97c2b17e6e7eebb3367b700693c27fd671da90ea641a091` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:68 | `inv2/results/modules_output.txt` | פלט מכונה גולמי | 62 | `a8aa3005afddb01b6a1d09392c4863643a4c3997322e34f8c6a381e7e447ecce` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:69 | `inv2/results/report2_marked.md` | פלט מכונה גולמי | 301 | `348c79da0d910ec2cf64776bc832f6889f79812c456f0e746aaa35c02ebed5bd` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:70 | `inv2/results/selftest.json` | פלט מכונה גולמי | 93 | `7901209b1b315ee5ea8ca59c0ea9ae61f3f31348f31e1261fc287c822452b1c2` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:71 | `inv2/results/selftest_output.txt` | פלט מכונה גולמי | 28 | `4f67cac9974d24cf0a4eed27acab9e47daca6e6769aaa276fde1a820faef81d2` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:72 | `inv2/results/seq.json` | פלט מכונה גולמי | 1 | `64428087f628e0ac82425a2e66c379faa3f6727da1440a61b85d803273e13acf` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:73 | `inv2/results/sources2.json` | פלט מכונה גולמי | 1370 | `fb3249e5184af8f3e30215ab2e2ab180614d4c3180c4acd7f0e3244e7185020e` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:81 | `inv2/review/r_fixes.py` | חישובי התיקונים, R1.1–R3.2 | 170 | `14f8643b900b6a0fab24496cbc1ab43de1c033e8f3b2d0bc683b924fe4e91a22` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:82 | `inv2/review/render_review.py` | יצירת דוח הביקורת | 157 | `9a801cb6f5d3ded524e260f9999fc841b9c17d10b38467242cc303015312acb2` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:83 | `inv2/review/check_review.py` | בודק נכונות וכיסוי לדוח הביקורת | 72 | `c0ad82a3b4885a6d013be4c26b62186a82af49326cf34bd44c8b841f31c06dd5` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:84 | `inv2/review/make_review.sh` | הרצת הביקורת לפי הסדר | 8 | `a0c44f8399febb0794c12b65b561e8bcc58f0e26b5ea893808a7c9a167bed401` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:85 | `REPORT_investigation2_review.md` | דוח הביקורת על חקירה 2 | 118 | `99cc39542ec76b7476fb383079a5532c72ea3bb2c31bb9ebc924f873f9eb9341` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:86 | `inv2/review/results/fixes.json` | פלט מכונה גולמי | 167 | `2de4e06c4cb2e4130aabcfb90d4161a4f1e5d544bfd9a573355c413aab7504e2` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:87 | `inv2/review/results/fixes_output.txt` | פלט מכונה גולמי | 54 | `1ea2d236cbe031650d583235edcc58df11587d38303fa0a079090e92dbc6237a` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:88 | `inv2/review/results/review_marked.md` | פלט מכונה גולמי | 118 | `0944ffe5c88895d927c320151e46e0de32966ec28a03b6b75085b6cb18c2653c` |
+  - [x] (נתונים) examiner_recomputation/REGISTRY.md:89 | `inv2/review/results/sources_review.json` | פלט מכונה גולמי | 1496 | `62db3c24a76a36a66f42e156a041f1c8c07311b8e5965fb41e98a3729c9d6444` |
+  - [x] (בדיקה) בדיקת גיבוב חוזרת של 67 הרשומות מול הקבצים במאגר: 60 זהים; 7 שונים: scripts/check_coverage.py (72→81 שורות), scripts/check_report.py, scripts/render.py (607→632), results/report_marked.md (958→982), REPORT_corrected_research.md (958→982), CHECKLIST.md (269→366, הקובץ עצמו מציין שהטביעה היא לפני חלק ה), inv2/mark.py
+- [x] #270 `examiner_recomputation/REPORT_corrected_research.md`
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:26 - **[אמפירי]** בקובץ יש 4,558 שורות. העמודות: [מספר מזהה, תאריך, Q, W, E, R, T, y, Abc]. בכל השורות, התאים שאחרי עמודת Abc ריקים (מספר השורות עם תוכן שם: 0).
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:27 - **[אמפירי]** תאי התאריך: 19 תאים מסוג תאריך, ו־4,539 מחרוזות. מתוך המחרוזות, 4,539 עם שנה בארבע ספרות.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:28 - **[הוכחה]** **פורמט התאריך הוא dd/mm/yyyy**, בהנחה שכל העמודה כתובה בפורמט אחד:
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:34 - **[אמפירי]** מזהים כפולים: 0. תאריכים כפולים: 0. הקובץ מכסה את התקופה 1968-09-03 עד 2026-11-07.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:38 - **[אמפירי]** השורה האחרונה בקובץ שבה `Abc > 7` היא {index: 2808, id: 2233, date: 2011-03-01, x: [13, 20, 25, 28, 33, 35], Abc: 8}.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:39 - **[אמפירי]** ב־S11 יש 1,749 שורות, מ־2011-03-05 עד 2026-11-07. השורות זהות לאלה שבטווח התאריכים של S11 בקובץ `segments.csv` (זהות לפי רשימת המזהים: אמת).
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:40 - **[אמפירי]** ב־S11: המקסימום של ששת הערכים הוא 37 והמינימום 1. ערכי Abc שנצפו: [1, 2, 3, 4, 5, 6, 7]. מספר השורות לכל ערך: {1: 242, 2: 248, 3: 257, 4: 236, 5: 262, 6: 265, 7: 239}. אלה ספירות בלבד.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:41 - **[אמפירי]** 1,749 מתוך 1,749 שורות עולות ממש.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:42 - **[הגדרה]** המרחב D מוגדר כאן לפי **המקסימום שנצפה** ב־S11: ‏`N = 37`, ‏`K = 7`. אין כאן טענה על "התומך האמיתי" של המערכת.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:43 - **[אמפירי]** החלון W328 (מזהים `3649` עד `3976`) מכיל 328 שורות, מ־2024-01-02 עד 2026-10-17. הוא **לא** כולל את 6 השורות האחרונות של S11, שהמזהים שלהן [3977, 3978, 3979, 3980, 3981, 3982].
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:73 **טענה 1.1: ‏|Δ| = 2,324,784**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:74 - **[הוכחה]** כל ששייה עולה ממש מגדירה תת־קבוצה בת `6` איברים של `{1..37}`. בכיוון ההפוך, מיון של תת־קבוצה כזו נותן ששייה עולה ממש אחת בדיוק. לכן `|Δ| = C(37,6)`.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:75 - **[ספירה מלאה]** הספירה החזירה 2,324,784 ששיות. כולן מקיימות את ההגדרה (אמת), וכולן שונות זו מזו (אמת).
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:76 - **[ספירה מלאה]** ספירה בדרך נפרדת: המיפוי `s(x) = (x1−1, x2−x1−1, …, x6−x5−1, 37−x6)` חד־חד־ערכי על Δ (אמת), וכל התמונות שלו אי־שליליות ובעלות סכום `31`. ספירה בתכנות דינמי של כל הווקטורים האלה החזירה 2,324,784.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:78 **טענה 1.2: ‏Δ היא בדיוק קבוצת הנקודות השלמות של סימפלקס בממד `6` ‏[הוכחה + ספירה מלאה]**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:83 - **[הוכחה]** הנפח הרציף: ‏`Vol(P) = |det|/6! = 887503681/720`. זה שווה ל־`31^6/6!` (אמת). ב־`50` ספרות: **1232644.00138888888888888888888888888888888888888888888888**.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:84 - **[הוכחה + ספירה מלאה]** החסמים: ‏`x(k) ≥ x1 + (k−1) ≥ k` ו־`x(k) ≤ x6 − (6−k) ≤ 31 + k`. כל החסמים מושגים: ‏x1 [1, 32], ‏x2 [2, 33], ‏x3 [3, 34], ‏x4 [4, 35], ‏x5 [5, 36], ‏x6 [6, 37]. סכום הששייה נע בין [21, 207].
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:86 **טענה 1.3: ‏|D| = 16,273,488** ‏**[הגדרה + ספירה מלאה]**. הגודל `|D| = |Δ| × |{1..7}|`, ובספירה ישירה של המכפלה התקבל 16,273,488.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:100 **טענה 2.1: מתי צורת המיקום של E3 שקולה ל־R ≥ Abc [הוכחה]**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:105 **טענה 2.2: ‏E6 שקול ל"אין רצף של `5` מספרים עוקבים" [הוכחה + ספירה מלאה]**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:138 - **[אמפירי]** מספר השורות שבהן `Q ≤ 24`: 1,749. מספר השורות שבהן `Q ≤ 23`: 1,748.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:155 - **[ספירה מלאה]** ‏`|Δ_eff|` (מסננים E4 עד E7): 2,318,040. נדחים 6,744. אחוז המעבר: 99.70990853343794520265108500402618049676873206284970.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:156 - **[ספירה מלאה]** ‏`|D_eff|` (מסננים E2 עד E7): 16,202,683. נדחים 70,805. אחוז המעבר: 99.56490581490581490581490581490581490581490581490581. עם E3 במוסכמה "Abc אחרי ערכים שווים" מתקבל 16,202,683, כלומר אותו ערך.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:157 - **[אמפירי]** יחסי ספירה, בלי שום פרשנות הסתברותית:
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:171 - **[אמפירי] (F4.15)** אותם יחסים באחוזים: `100·n_S11/|D|` = 1325/123284, ב־`50` ספרות 0.01074754226014730216410888679796242821452905486518; ‏`100·n_S11/|D_eff|` = 3300/305711, ב־`50` ספרות 0.01079450853911046707511342411624050165025138120643.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:175 - **[הוכחה]** ‏`rank(A_gap) = 6`, בחישוב מדויק על הרציונליים. ‏`1_7ᵀ·A_gap = [0, 0, 0, 0, 0, 0]`.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:176 - **[הגדרה]** ‏`ΣG = (x1−1) + Σ(x(k+1)−x(k)) + (37−x6) = 36`. זה סכום טלסקופי, ולכן הוא מתקיים **לכל `x ∈ ℤ^6`**. באותו אופן `ΣS = 36 − 5 = 31`, ו־`G2 + … + G6 = y − Q`.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:179 - **[הוכחה + ספירה מלאה]** **התוכן האמיתי נמצא באי־השוויונות:** ‏`x ∈ Δ` אם ורק אם `G ≥ (0,1,1,1,1,1,0)`. זה פשוט כתיבה מחדש של ההגדרה. מספר אי־ההתאמות על כל Δ: 0. ב־S11 האי־שוויונות מתקיימים ב־1,749 מתוך 1,749 שורות.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:181 - **[הגדרה] (F3.1)** ‏`A_gap` = [[1, 0, 0, 0, 0, 0], [-1, 1, 0, 0, 0, 0], [0, -1, 1, 0, 0, 0], [0, 0, -1, 1, 0, 0], [0, 0, 0, -1, 1, 0], [0, 0, 0, 0, -1, 1], [0, 0, 0, 0, 0, -1]]. ‏`b_gap` = [-1, 0, 0, 0, 0, 0, 37]. ‏`b_slack` = [-1, -1, -1, -1, -1, -1, 37].
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:182 - **[אמפירי] (F3.4)** הערכים של G ו־S לכל שורה של S11 נכתבו לקובץ `results/S11_G_S_per_row.csv`: 1,749 שורות, ‏sha256 = 0be7a614446cbbca4f4c11e7f5b709b6b5f73f3c413db0448e90b4f743fcb870.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:190 - **[ספירה מלאה]** מספר התאים שבהם הנוסחה שונה מהספירה על כל Δ: 0.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:191 - **[הוכחה]** סכומי השורות הם [2324784, 2324784, 2324784, 2324784, 2324784, 2324784]: כל שורה מחלקת את Δ לפי ערך הקואורדינטה ה־`(k+1)`.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:192 - **[הוכחה]** סכומי העמודות: הקבוצה [376992], כלומר `C(36,5)` = 376,992. כל ששייה שמכילה את הערך v נספרת פעם אחת בדיוק, ובוחרים את `5` הערכים האחרים מתוך `36`.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:206 - **[אמפירי]** המינימום לכל קואורדינטה: [1, 2, 3, 4, 7, 11]. המקסימום: [24, 32, 34, 35, 36, 37].
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:207 - **[אמפירי]** סכום הששייה: מינימום 39, מקסימום 187.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:208 - **[אמפירי]** הממוצע: שבר מדויק 199633/1749, ב־`50` ספרות 114.14122355631789594053744997141223556317895940537449.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:209 - **[אמפירי]** השונות, ddof=0: ‏1831423580/3059001. סטיית התקן: 24.46834477065541268272967693701569966270731367920255.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:210 - **[אמפירי]** השונות, ddof=1: ‏457855895/764313. סטיית התקן: 24.47534272440085471778545635083123569580336704539066.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:258 - **[אמפירי]** זוגות (Q,W): ‏262 זוגות שונים נצפו, מתוך `C(37,2)` = 666 זוגות אפשריים, כלומר 39.33933933933933933933933933933933933933933933933933 אחוז. התדירות המרבית: 55, בזוג [[1, 3]].
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:259 - **[אמפירי]** שלשות (Q,W,E): ‏1,102 שלשות שונות נצפו, מתוך 7,770 אפשריות, כלומר 14.18275418275418275418275418275418275418275418275418 אחוז. התדירות המרבית: 10, בשלשה [[1, 3, 4]].
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:276 **טענה 9.1 [הוכחה]: ‏rank(x) הוא מספר הששיות שקודמות ל־x בסדר colex.**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:282 - **[ספירה מלאה]** ‏rank הוא התאמה על `0..C−1`: אמת. מיון Δ לפי rank נותן סדרה עולה ממש בסדר colex: אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:283 - **[הוכחה]** ‏z הוא התאמה מ־D אל `{0..|D|−1}`. זה נובע מחילוק עם שארית ב־`7`: ‏`rank = z div 7`, ‏`Abc = (z mod 7) + 1`.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:284 - **[ספירה מלאה]** פענוח של **כל** ערך z בתחום, ואחריו קידוד חוזר: אי־התאמות 0. ערכי x מחוץ ל־Δ: 0. ערכי Abc מחוץ ל־`1..7`: 0.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:285 - **[אמפירי]** ב־S11 יש 1,749 ערכי z שונים.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:286 - **[אמפירי]** בכל הקובץ: 4,557 שורות עולות ממש. שורה אחת אינה עולה ממש: [{id: 8316, date: 1983-04-19, x: [6, 12, 13, 31, 34, 33], abc: 14}]. אין כאן טענה על הסיבה לכך.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:300 - **[אמפירי]** 1,749 שורות, 1,748 צעדים. מ־2011-03-05 עד 2026-11-07.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:302 - **[הוכחה]** זה סכום טלסקופי: הממוצע שווה ל־`(z_last − z_first)/(n−1)` (אמת), כאשר הערכים בקצוות הם [4568814, 13552926]. לכן הוא תלוי **רק בשתי נקודות הקצה**.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:311 - **[הוכחה + אימות מדויק]** שלושת המתאמים האלה הם פונקציות של מטריצות השונות המשותפת של ערכי z עוקבים בלבד: מטריצה `2×2` לזוגות, ו־`3×3` לשלשות. זה נובע מבילינאריות השונות המשותפת. השוויון אומת כשוויון של שברים מדויקים: אמת, ‏אמת, ‏אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:321 - **[אמפירי]** 328 שורות, 327 צעדים. מ־2024-01-02 עד 2026-10-17.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:323 - **[הוכחה]** זה סכום טלסקופי: הממוצע שווה ל־`(z_last − z_first)/(n−1)` (אמת), כאשר הערכים בקצוות הם [2249807, 14399552]. לכן הוא תלוי **רק בשתי נקודות הקצה**.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:332 - **[הוכחה + אימות מדויק]** שלושת המתאמים האלה הם פונקציות של מטריצות השונות המשותפת של ערכי z עוקבים בלבד: מטריצה `2×2` לזוגות, ו־`3×3` לשלשות. זה נובע מבילינאריות השונות המשותפת. השוויון אומת כשוויון של שברים מדויקים: אמת, ‏אמת, ‏אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:342 - **[אמפירי]** 328 שורות, 327 צעדים. מ־2026-10-17 עד 2024-01-02.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:344 - **[הוכחה]** זה סכום טלסקופי: הממוצע שווה ל־`(z_last − z_first)/(n−1)` (אמת), כאשר הערכים בקצוות הם [14399552, 2249807]. לכן הוא תלוי **רק בשתי נקודות הקצה**.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:353 - **[הוכחה + אימות מדויק]** שלושת המתאמים האלה הם פונקציות של מטריצות השונות המשותפת של ערכי z עוקבים בלבד: מטריצה `2×2` לזוגות, ו־`3×3` לשלשות. זה נובע מבילינאריות השונות המשותפת. השוויון אומת כשוויון של שברים מדויקים: אמת, ‏אמת, ‏אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:371 **טענה 11.1 [הוכחה + ספירה מלאה]: ‏μx שולח את Δ לתוך עצמו, והוא אינבולוציה.**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:376 **טענה 11.2 [ספירה מלאה]: ‏μK**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:382 **טענה 11.3 [הוכחה + ספירה מלאה]: הדירוג הדואלי**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:384 - **[ספירה מלאה]** סדר הספירה הוא סדר lex עולה ממש: אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:389 **טענה 11.4 [הוכחה]: ‏μx הופך את הסדר**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:391 - **[ספירה מלאה]** על כל 11,686,752 זוגות הכיסוי ב־Δ, מספר הכשלים בהיפוך: 0.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:393 **טענה 11.5 [הוכחה + ספירה מלאה]: ‏Aut(Δ, ≤) = {id}. האנטי־אוטומורפיזם היחיד של Δ הוא μx.**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:395 - **[ספירה מלאה]** כל x הוא החסם העליון (join) של האיברים הבלתי פריקים שמתחתיו. כשלים: 0.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:400 - **[ספירה מלאה]** על האיברים הבלתי פריקים: עידון צבעים (color refinement) נותן 186 מחלקות על 186 איברים, כלומר כל איבר במחלקה משלו. חיפוש מלא מצא 1 אוטומורפיזם. לכן `Aut(Δ) = {id}`.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:403 **טענה 11.6 [הוכחה + ספירה מלאה]: ‏D = Δ × שרשרת `{1..7}`, בסדר המכפלה**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:409 **טענה 11.7: האופרטור `39−x` אינו סימטריה של Δ**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:410 - **[הוכחה + ספירה מלאה]** ‏`39 − x` נשאר בתחום `[1, 37]` אם ורק אם `x1 ≥ 2`. מספר הששיות האלה הוא `C(36,6)` = 1,947,792. בספירה המלאה התקבל 1,947,792.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:411 - **[אמפירי]** ב־S11: 1,441 שורות נשארות בתחום.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:413 - **[אמפירי]** התמונה של μx נמצאת ב־Δ ב־1,749 שורות של S11. זה נובע ישירות מטענה 11.1.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:449 - **[הוכחה]** ‏`rank(X_coord) = 7` בחישוב מדויק. ‏`det` של `7` השורות הראשונות = 41,688, בחישוב Bareiss בשלמים.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:451 - **[הוכחה]** ‏`rank(M_inc) = 37`. סכומי השורות: [6]. ‏`rank(M_abc) = 7`, וסכומי העמודות: [242, 248, 257, 236, 262, 265, 239].
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:452 - **[הוכחה]** ‏`rank(M_full) = 43`. בנוסף, `M_full·(1_37, −6·1_7) = 0` (אמת). מכיוון שממד המרחב האפס הוא `37 + 7 − rank(M_full) = 1`, הוא בדיוק הישר שהווקטור הזה פורש.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:453 - **[הוכחה]** הערכים הסינגולריים של M_inc הם השורשים הריבועיים של הערכים העצמיים של מטריצת גרם. העקבה של מטריצת גרם: 10,494.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:502 **טענה 14.1 [הוכחה]: ‏(Δ, ≤) סגור למינימום ולמקסימום רכיב אחר רכיב.**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:505 - **[אמפירי]** על 1,530,375 זוגות של שורות S11: מינימום מחוץ ל־Δ 0 פעמים, מקסימום מחוץ ל־Δ 0 פעמים.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:507 **טענה 14.2 [הוכחה]: הכיסויים ופונקציית הדרגה**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:513 **טענה 14.3 [הוכחה מלאה]: פונקציית מוביוס**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:519 - **[אימות חישובי]** נבדקו 1,866 אינטרוולים. אי־התאמות לנוסחה המתוקנת: 0. אי־התאמות לנוסחה מהממצאים: 50. מספר האינטרוולים שבהם `μ ≠ 0`: 158.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:521 **טענה 14.4 [הוכחה]: ‏`|[x, y]| = Π(y(k) − x(k) + 1)` אם ורק אם `x(k+1) > y(k)` לכל k.**
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:524 - **[אימות]** כשהתנאי מתקיים: [1170, 0] (התאמות, אי־התאמות). כשהוא לא מתקיים: [0, 696].
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:545 - **[אמפירי]** ‏`D2·x` על S11 (6,996 ערכים): ממוצע 13/1749, ב־`50` ספרות 0.00743281875357347055460263007432818753573470554602. מינימום -28, מקסימום 29.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:546 - **[הוכחה]** ‏rank ו־z הם התאמות (סעיף 09), ולכן כל אחד מהם לבדו קובע את המצב.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:547 - **[הגדרה]** שחזור מ־`5` קואורדינטות ומהסכום: הקואורדינטה החסרה שווה לסכום פחות `5` האחרות. זו זהות, ולא תכונה של המרחב. בספירה המלאה, על כל `6` האפשרויות להשמטה: 0 כשלים.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:548 - **[הוכחה]** ‏`T(z) = (z + 1) mod |D|` הוא מחזור אחד: המסלול של `0` עובר על `0, 1, …, |D| − 1`. זה נכון לכל n, ולכן אינו מידע על המערכת.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:549 - **[אמפירי]** מספר ערכי z שחוזרים ב־S11: 0.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:551 - **[אמפירי] (F7.2)** ב־S11 יש 1,749 ערכי x שונים, וביניהם 1,749 ערכי rank שונים.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:555 - **[אמפירי]** לכל קואורדינטה וכיוון, מספר השורות שנשארות ב־Δ ומספר השורות שיוצאות: {Q+1: [1476, 273], Q-1: [1441, 308], W+1: [1478, 271], W-1: [1476, 273], E+1: [1465, 284], E-1: [1478, 271], R+1: [1458, 291], R-1: [1465, 284], T+1: [1475, 274], T-1: [1458, 291], y+1: [1460, 289], y-1: [1475, 274]}.
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:557 - **[הגדרה]** ההפרש `ΔG = A_gap·(±e_k)` משנה בדיוק שני מרווחים סמוכים, באחד `+1` ובשני `−1`. זו עמודה של A_gap, ולכן זה מתקיים **גם מחוץ ל־Δ**: ב־20,988 מתוך 20,988 הניסיונות. כך גם `ΣG = 36`: ב־20,988 מתוך 20,988.
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:614 N001 (SUBMITTED_FINDINGS:10): ` → Delta | = comb(37, 6) = 2,324,784` | 2,324,784 | 2324784 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:615 N002 (SUBMITTED_FINDINGS:11): ` → K | = 7` | 7 | 7 | הגדרה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:616 N003 (SUBMITTED_FINDINGS:13): ` → D | = 7 * comb(37, 6) = 16,273,488` | 16,273,488 | 16273488 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:617 N004 (SUBMITTED_FINDINGS:14): `887,503,681 / 720` → 887,503,681 | 887503681 | 31^6 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:618 N005 (SUBMITTED_FINDINGS:14): `= 108,211.77916666667` → 108,211.77916666667 | 1232644.00138888888888888888888888888888888888888888888888 | Vol(P), 50 ספרות | לא תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:619 N006 (SUBMITTED_FINDINGS:15): `[S1:39, S2:36, S3:39, S4:40, S5:42, S6:45, S7:49, S8:45, S9:34, S10:37, S11:37]` → [39, 36, 39, 40, 42, 45, 49, 45, 34, 37, 37] | [39, 36, 39, 40, 42, 45, 49, 45, 34, 37, 37] | segments.csv (מותנה) | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:620 N007 (SUBMITTED_FINDINGS:16): `Total_1968_2026: 4558` → 4558 | 4558 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:621 N008 (SUBMITTED_FINDINGS:16): `S11_Segment: 1749` → 1749 | 1749 | S11 בלי מודל | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:622 N009 (SUBMITTED_FINDINGS:16): `Active_328_Window: 328` → 328 | 328 | W328 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:623 N010 (SUBMITTED_FINDINGS:43): `= 16,252,467 / 16,273,488` → 16,252,467 | 16252467 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:624 N011 (SUBMITTED_FINDINGS:43): `(99.870827%` → 99.870827 | 99.87082670906200317965023847376788553259141494435612  (= 251275/2516) | אחוז מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:625 N012 (SUBMITTED_FINDINGS:43): `Rejected = 21,021)` → 21,021 | 21021 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:626 N013 (SUBMITTED_FINDINGS:44): `= 16,272,018 / 16,273,488` → 16,272,018 | 16272018 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:627 N014 (SUBMITTED_FINDINGS:44): `(99.990967%` → 99.990967 | 99.99096690273160861396155513802572626102037866743749  (= 1383675/13838) | אחוז מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:628 N015 (SUBMITTED_FINDINGS:44): `Rejected = 1,470)` → 1,470 | 1470 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:629 N016 (SUBMITTED_FINDINGS:45): `= 16,266,320 / 16,273,488` → 16,266,320 | 16266320 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:630 N017 (SUBMITTED_FINDINGS:45): `(99.955953%` → 99.955953 | 99.95595289712936771760301172065877948230889407359995  (= 14523500/145299) | אחוז מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:631 N018 (SUBMITTED_FINDINGS:45): `Rejected = 7,168)` → 7,168 | 7168 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:632 N019 (SUBMITTED_FINDINGS:46): `= 16,242,324 / 16,273,488` → 16,242,324 | 16242324 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:633 N020 (SUBMITTED_FINDINGS:46): `(99.808504%` → 99.808504 | 99.80849833791010261598496892614539673363202774967480  (= 690575/6919) | אחוז מדויק | לא תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:634 N021 (SUBMITTED_FINDINGS:46): `Rejected = 31,164)` → 31,164 | 31164 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:635 N022 (SUBMITTED_FINDINGS:47): `= 16,256,982 / 16,273,488` → 16,256,982 | 16256982 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:636 N023 (SUBMITTED_FINDINGS:47): `(99.898571%` → 99.898571 | 99.89857122210063386533974769268886915945739475151239  (= 9676775/96866) | אחוז מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:637 N024 (SUBMITTED_FINDINGS:47): `Rejected = 16,506)` → 16,506 | 16506 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:638 N025 (SUBMITTED_FINDINGS:48): `= 16,263,286 / 16,273,488` → 16,263,286 | 16263286 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:639 N026 (SUBMITTED_FINDINGS:48): `(99.937309%` → 99.937309 | 99.93730907596453814941209899193092470403394773142672  (= 203291075/2034186) | אחוז מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:640 N027 (SUBMITTED_FINDINGS:48): `Rejected = 10,202)` → 10,202 | 10202 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:641 N028 (SUBMITTED_FINDINGS:51): `= 2,318,040  / 2,324,784` → 2,318,040 | 2318040 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:642 N029 (SUBMITTED_FINDINGS:51): `(99.709909%` → 99.709909 | 99.70990853343794520265108500402618049676873206284970 | אחוז מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:643 N030 (SUBMITTED_FINDINGS:51): `Rejected = 6,744)` → 6,744 | 6744 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:644 N031 (SUBMITTED_FINDINGS:52): `= 16,202,683 / 16,273,488` → 16,202,683 | 16202683 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:645 N032 (SUBMITTED_FINDINGS:52): `(99.564906%` → 99.564906 | 99.56490581490581490581490581490581490581490581490581 | אחוז מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:646 N033 (SUBMITTED_FINDINGS:52): `Rejected = 70,805)` → 70,805 | 70805 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:647 N034 (SUBMITTED_FINDINGS:53): `= 0.0001074754` → 0.0001074754 | 0.00010747542260147302164108886797962428214529054865  (= 53/493136) | יחס מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:648 N035 (SUBMITTED_FINDINGS:53): `(0.01074754%)` → 0.01074754 | 0.01074754226014730216410888679796242821452905486518  (= 1325/123284) | באחוזים | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:649 N036 (SUBMITTED_FINDINGS:54): `= 0.0001079451` → 0.0001079451 | 0.00010794508539110467075113424116240501650251381206  (= 33/305711) | יחס מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:650 N037 (SUBMITTED_FINDINGS:54): `(0.01079451%)` → 0.01079451 | 0.01079450853911046707511342411624050165025138120643  (= 3300/305711) | באחוזים | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:651 N038 (SUBMITTED_FINDINGS:67): `Rank(A_gap) = 6` → 6 | 6 | דרגה מדויקת | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:652 N039 (SUBMITTED_FINDINGS:78): `Verified 1749 / 1749 S11 rows` → 1749 | 1749 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:653 N040 (SUBMITTED_FINDINGS:87): `Row_Sums(E_supp) = [2324784, 2324784, 2324784, 2324784, 2324784, 2324784]^T` → 2324784 | 2324784 | סכום שורה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:654 N041 (SUBMITTED_FINDINGS:88): `each = comb(36, 5) = 376,992` → 376,992 | 376992 | סכום עמודה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:655 N042 (SUBMITTED_FINDINGS:91): `Row 0 (Q): [` → [376992, 324632, 278256, 237336, 201376, 169911, 142506, 118755, 98280, 80730, 65780, 53130, 42504, 33649, 26334, 20349, 15504, 11628, 8568, 6188, 4368, 3003, 2 | [376992, 324632, 278256, 237336, 201376, 169911, 142506, 118755, 98280, 80730, 65780, 53130, 42504, 33649, 26334, 20349, 15504, 11628, 8568, 6188, 4368, 3003, 2 | נוסחה = ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:656 N043 (SUBMITTED_FINDINGS:92): `Row 1 (W): [` → [0, 52360, 92752, 122760, 143840, 157325, 164430, 166257, 163800, 157950, 149500, 139150, 127512, 115115, 102410, 89775, 77520, 65892, 55080, 45220, 36400, 2866 | [0, 52360, 92752, 122760, 143840, 157325, 164430, 166257, 163800, 157950, 149500, 139150, 127512, 115115, 102410, 89775, 77520, 65892, 55080, 45220, 36400, 2866 | נוסחה = ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:657 N044 (SUBMITTED_FINDINGS:93): `Row 2 (E): [` → [0, 0, 5984, 16368, 29760, 44950, 60900, 76734, 91728, 105300, 117000, 126500, 133584, 138138, 140140, 139650, 136800, 131784, 124848, 116280, 106400, 95550, 84 | [0, 0, 5984, 16368, 29760, 44950, 60900, 76734, 91728, 105300, 117000, 126500, 133584, 138138, 140140, 139650, 136800, 131784, 124848, 116280, 106400, 95550, 84 | נוסחה = ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:658 N045 (SUBMITTED_FINDINGS:94): `Row 3 (R): [` → [0, 0, 0, 528, 1984, 4650, 8700, 14210, 21168, 29484, 39000, 49500, 60720, 72358, 84084, 95550, 106400, 116280, 124848, 131784, 136800, 139650, 140140, 138138,  | [0, 0, 0, 528, 1984, 4650, 8700, 14210, 21168, 29484, 39000, 49500, 60720, 72358, 84084, 95550, 106400, 116280, 124848, 131784, 136800, 139650, 140140, 138138,  | נוסחה = ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:659 N046 (SUBMITTED_FINDINGS:95): `Row 4 (T): [` → [0, 0, 0, 0, 32, 155, 450, 1015, 1960, 3402, 5460, 8250, 11880, 16445, 22022, 28665, 36400, 45220, 55080, 65892, 77520, 89775, 102410, 115115, 127512, 139150, 1 | [0, 0, 0, 0, 32, 155, 450, 1015, 1960, 3402, 5460, 8250, 11880, 16445, 22022, 28665, 36400, 45220, 55080, 65892, 77520, 89775, 102410, 115115, 127512, 139150, 1 | נוסחה = ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:660 N047 (SUBMITTED_FINDINGS:96): `Row 5 (y): [` → [0, 0, 0, 0, 0, 1, 6, 21, 56, 126, 252, 462, 792, 1287, 2002, 3003, 4368, 6188, 8568, 11628, 15504, 20349, 26334, 33649, 42504, 53130, 65780, 80730, 98280, 1187 | [0, 0, 0, 0, 0, 1, 6, 21, 56, 126, 252, 462, 792, 1287, 2002, 3003, 4368, 6188, 8568, 11628, 15504, 20349, 26334, 33649, 42504, 53130, 65780, 80730, 98280, 1187 | נוסחה = ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:661 N048 (SUBMITTED_FINDINGS:101): `Theoretical_Coordinate_Bounds_Vector_Min = [1, 2, 3, 4, 5, 6]^T` → [1, 2, 3, 4, 5, 6] | [1, 2, 3, 4, 5, 6] | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:662 N049 (SUBMITTED_FINDINGS:102): `Theoretical_Coordinate_Bounds_Vector_Max = [32, 33, 34, 35, 36, 37]^T` → [32, 33, 34, 35, 36, 37] | [32, 33, 34, 35, 36, 37] | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:663 N050 (SUBMITTED_FINDINGS:103): `Theoretical_Row_Sum_Bounds = [21, 207]` → [21, 207] | [21, 207] | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:664 N051 (SUBMITTED_FINDINGS:104): `Empirical_S11_Coordinate_Min = [1, 2, 3, 4, 7, 11]^T` → [1, 2, 3, 4, 7, 11] | [1, 2, 3, 4, 7, 11] | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:665 N052 (SUBMITTED_FINDINGS:105): `Empirical_S11_Coordinate_Max = [24, 32, 34, 35, 36, 37]^T` → [24, 32, 34, 35, 36, 37] | [24, 32, 34, 35, 36, 37] | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:666 N053 (SUBMITTED_FINDINGS:106): `Empirical_S11_Row_Sum_Bounds = [39, 187]` → [39, 187] | [39, 187] | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:667 N054 (SUBMITTED_FINDINGS:106): `(Mean = 114.15` → 114.15 | 114.14122355631789594053744997141223556317895940537449  (= 199633/1749) | ממוצע מדויק | לא תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:668 N055 (SUBMITTED_FINDINGS:106): `Std = 26.84)` → 26.84 | 24.46834477065541268272967693701569966270731367920255 | ddof=0 | לא תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:669 N056 (SUBMITTED_FINDINGS:108): `= 1,716 tuples` → 1,716 | 3003 | ספירה מלאה, Q>23 | לא תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:670 N057 (SUBMITTED_FINDINGS:108): `(12,012 states)` → 12,012 | 21021 | ספירה מלאה, מצבים | לא תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:671 N058 (SUBMITTED_FINDINGS:109): `= 210 tuples` → 210 | 210 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:672 N059 (SUBMITTED_FINDINGS:109): `(1,470 states)` → 1,470 | 1470 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:673 N060 (SUBMITTED_FINDINGS:110): `Q=24 (1 row)` → 1 | 1 | שורות S11 שנכשלות ב־E4 (Q>23) | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:674 N061 (SUBMITTED_FINDINGS:110): `Abc in {R,T,y} (2 rows)` → 2 | 2 | שורות S11 שנכשלות ב־E2 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:675 N062 (SUBMITTED_FINDINGS:110): `(min=39)` → 39 | 39 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:676 N063 (SUBMITTED_FINDINGS:110): `(max=187)` → 187 | 187 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:677 N064 (SUBMITTED_FINDINGS:116): `n=874)` → 874 | 874 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:678 N065 (SUBMITTED_FINDINGS:116): `z_mean=8,044,098.24` → 8,044,098.24 | 8044098.23569794050343249427917620137299771167048054919908  (= 3515270929/437) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:679 N066 (SUBMITTED_FINDINGS:116): `z_std=4,762,278.61` → 4,762,278.61 | 4762278.61250277834706008801870477005288590331194502045782 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:680 N067 (SUBMITTED_FINDINGS:116): `sum_mean=113.76` → 113.76 | 113.75629290617848970251716247139588100686498855835240  (= 99423/874) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:681 N068 (SUBMITTED_FINDINGS:117): `n=875)` → 875 | 875 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:682 N069 (SUBMITTED_FINDINGS:117): `z_mean=8,287,547.91` → 8,287,547.91 | 8287547.90628571428571428571428571428571428571428571428571  (= 7251604418/875) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:683 N070 (SUBMITTED_FINDINGS:117): `z_std=4,597,495.77` → 4,597,495.77 | 4597495.76859452586869669282531638697346952944898999337019 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:684 N071 (SUBMITTED_FINDINGS:117): `sum_mean=114.53` → 114.53 | 114.52571428571428571428571428571428571428571428571428  (= 20042/175) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:685 N072 (SUBMITTED_FINDINGS:119): `n=875)` → 875 | 875 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:686 N073 (SUBMITTED_FINDINGS:119): `z_mean=8,123,561.51` → 8,123,561.51 | 8123561.50628571428571428571428571428571428571428571428571  (= 7108116318/875) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:687 N074 (SUBMITTED_FINDINGS:119): `z_std=4,684,317.70` → 4,684,317.70 | 4684317.69785886301553101641228347618163488757690117374151 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:688 N075 (SUBMITTED_FINDINGS:119): `sum_mean=114.55` → 114.55 | 114.54628571428571428571428571428571428571428571428571  (= 100228/875) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:689 N076 (SUBMITTED_FINDINGS:120): `n=874)` → 874 | 874 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:690 N077 (SUBMITTED_FINDINGS:120): `z_mean=8,208,272.26` → 8,208,272.26 | 8208272.26315789473684210526315789473684210526315789473684  (= 155957173/19) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:691 N078 (SUBMITTED_FINDINGS:120): `z_std=4,679,594.02` → 4,679,594.02 | 4679594.01991323307248252763082836566883733509461999040852 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:692 N079 (SUBMITTED_FINDINGS:120): `sum_mean=113.74` → 113.74 | 113.73569794050343249427917620137299771167048054919908  (= 99405/874) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:693 N080 (SUBMITTED_FINDINGS:122): `n=583)` → 583 | 583 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:694 N081 (SUBMITTED_FINDINGS:122): `z_mean=8,184,734.62` → 8,184,734.62 | 8184734.62092624356775300171526586620926243567753001715265  (= 4771700284/583) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:695 N082 (SUBMITTED_FINDINGS:122): `z_std=4,742,281.16` → 4,742,281.16 | 4742281.16177535213290077594252095397264015681264673651211 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:696 N083 (SUBMITTED_FINDINGS:122): `sum_mean=114.22` → 114.22 | 114.22469982847341337907375643224699828473413379073756  (= 66593/583) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:697 N084 (SUBMITTED_FINDINGS:123): `n=583)` → 583 | 583 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:698 N085 (SUBMITTED_FINDINGS:123): `z_mean=8,004,477.51` → 8,004,477.51 | 8004477.51114922813036020583190394511149228130360205831903  (= 4666610389/583) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:699 N086 (SUBMITTED_FINDINGS:123): `z_std=4,759,447.87` → 4,759,447.87 | 4759447.87056089579501195650939498875596657862166776545444 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:700 N087 (SUBMITTED_FINDINGS:123): `sum_mean=113.64` → 113.64 | 113.63636363636363636363636363636363636363636363636363  (= 1250/11) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:701 N088 (SUBMITTED_FINDINGS:124): `n=583)` → 583 | 583 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:702 N089 (SUBMITTED_FINDINGS:124): `z_mean=8,308,465.87` → 8,308,465.87 | 8308465.87135506003430531732418524871355060034305317324185  (= 4843835603/583) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:703 N090 (SUBMITTED_FINDINGS:124): `z_std=4,540,578.20` → 4,540,578.20 | 4540578.20381001661964432722267784226941757784224087763165 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:704 N091 (SUBMITTED_FINDINGS:124): `sum_mean=114.56` → 114.56 | 114.56260720411663807890222984562607204116638078902229  (= 66790/583) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:705 N092 (SUBMITTED_FINDINGS:130): `Mean_Vector_Empirical   = [5.48, 10.92, 16.31, 21.66, 27.15, 32.62]^T` → [5.48, 10.92, 16.31, 21.66, 27.15, 32.62] | [3195/583, 19105/1749, 28522/1749, 12625/583, 1439/53, 57059/1749] | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:706 N093 (SUBMITTED_FINDINGS:131): `= [5.4286, 10.8571, 16.2857, 21.7143, 27.1429, 32.5714]^T` → [5.4286, 10.8571, 16.2857, 21.7143, 27.1429, 32.5714] | [38/7, 76/7, 114/7, 152/7, 190/7, 228/7] | ממוצע על כל Δ, ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:707 N094 (SUBMITTED_FINDINGS:132): `Std_Vector_Empirical    = [4.36, 5.59, 6.18, 6.00, 5.46, 4.19]^T` → [4.36, 5.59, 6.18, 6.00, 5.46, 4.19] | [4.36287184381498149833901303133865526231381260148461, 5.59204923293689123973853527074296426781964536669904, 6.1800089636453000825970204165689208222944334371410 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:708 N095 (SUBMITTED_FINDINGS:132): `Std_Vector_Empirical    = [4.36, 5.59, 6.18, 6.00, 5.46, 4.19]^T` → [4.36, 5.59, 6.18, 6.00, 5.46, 4.19] | [4.36162441795851451656852339969730435482911997975464, 5.59045036250165467114120900932672553206248218635108, 6.1782419846345877554089785065916298971520189091757 | ddof=0 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:709 N096 (SUBMITTED_FINDINGS:133): `Interval_Mean_Vector_G  = [4.4803, 5.4431, 5.3842, 5.3476, 5.4957, 5.4728, 4.3762]^T` → [4.4803, 5.4431, 5.3842, 5.3476, 5.4957, 5.4728, 4.3762] | [2612/583, 9520/1749, 3139/583, 9353/1749, 3204/583, 9572/1749, 7654/1749] | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:710 N097 (SUBMITTED_FINDINGS:135): `occupied = 262` → 262 | 262 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:711 N098 (SUBMITTED_FINDINGS:135): `comb(37, 2)=666` → 666 | 666 | C(37,2) | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:712 N099 (SUBMITTED_FINDINGS:135): `(39.3393%)` → 39.3393 | 39.33933933933933933933933933933933933933933933933933 | אחוז | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:713 N100 (SUBMITTED_FINDINGS:135): `max_cell_freq = 55` → 55 | 55 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:714 N101 (SUBMITTED_FINDINGS:136): `occupied = 1,102` → 1,102 | 1102 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:715 N102 (SUBMITTED_FINDINGS:136): `comb(37, 3)=7,770` → 7,770 | 7770 | C(37,3) | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:716 N103 (SUBMITTED_FINDINGS:136): `(14.1828%)` → 14.1828 | 14.18275418275418275418275418275418275418275418275418 | אחוז | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:717 N104 (SUBMITTED_FINDINGS:136): `max_cell_freq = 10` → 10 | 10 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:718 N105 (SUBMITTED_FINDINGS:149): `Max_Error_z(4558 rows) = 0` → 0 | 0 | כל הקובץ (מותנה) | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:719 N106 (SUBMITTED_FINDINGS:149): `Max_Error_rank(4558 rows) = 0` → 0 | 0 | כל הקובץ (מותנה) | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:720 N107 (SUBMITTED_FINDINGS:149): `Max_Error_Abc(4558 rows) = 0` → 0 | 0 | כל הקובץ (מותנה) | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:721 N108 (SUBMITTED_FINDINGS:150): `Unique_z_S11 = 1749` → 1749 | 1749 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:722 N109 (SUBMITTED_FINDINGS:160): `Mean(dz) = +5,139.65` → +5,139.65 | 5139.65217391304347826086956521739130434782608695652173  (= 118212/23) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:723 N110 (SUBMITTED_FINDINGS:160): `Std(dz) = 6,499,365.24` → 6,499,365.24 | 6499365.24458217511521008079293922292128784695556109652730 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:724 N111 (SUBMITTED_FINDINGS:160): `Min(dz) = -16,189,066` → -16,189,066 | -16189066 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:725 N112 (SUBMITTED_FINDINGS:160): `Max(dz) = +15,706,594` → +15,706,594 | 15706594 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:726 N113 (SUBMITTED_FINDINGS:161): `mean = 35.43` → 35.43 | 35.43135011441647597254004576659038901601830663615560  (= 30967/874) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:727 N114 (SUBMITTED_FINDINGS:161): `min = 4` → 4 | 4 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:728 N115 (SUBMITTED_FINDINGS:161): `max = 115` → 115 | 115 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:729 N116 (SUBMITTED_FINDINGS:162): `mean = 11.18` → 11.18 | 11.18135011441647597254004576659038901601830663615560  (= 19545/1748) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:730 N117 (SUBMITTED_FINDINGS:162): `min = 2` → 2 | 2 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:731 N118 (SUBMITTED_FINDINGS:162): `max = 27` → 27 | 27 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:732 N119 (SUBMITTED_FINDINGS:163): `Corr(z_t, dz_t) = -0.6942` → -0.6942 | -0.69416970305416999328572493880772895157635832383898 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:733 N120 (SUBMITTED_FINDINGS:163): `(328-window: -0.6978)` → -0.6978 | -0.69761169803150694829591646039881284211252603873019 | W328 כרונולוגי | תואם רק במוסכמה חלופית: W328 בסדר הפוך
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:734 N121 (SUBMITTED_FINDINGS:164): `Corr(dz_t, dz_{t+1}) = -0.4728` → -0.4728 | -0.48415328255422438316289610712135473143273277675030 | S11 | לא תואם: הערך שייך ל־W328 ולא ל־S11
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:735 N122 (SUBMITTED_FINDINGS:165): `= -0.8061` → -0.8061 | -0.80608003709485116006972688333667797454003352210693 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:736 N123 (SUBMITTED_FINDINGS:165): `(328-window: -0.8133)` → -0.8133 | -0.81328942574049282293901155444321805172850692553032 | W328 כרונולוגי | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:737 N124 (SUBMITTED_FINDINGS:166): `Mean(dz_even) = +90,922.8` → +90,922.8 | 90922.84439359267734553775743707093821510297482837528604  (= 39733283/437) | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:738 N125 (SUBMITTED_FINDINGS:166): `Mean(dz_odd) = -80,643.5` → -80,643.5 | -80643.54004576659038901601830663615560640732265446224256  (= -35241227/437) | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:739 N126 (SUBMITTED_FINDINGS:167): `Mean(dz_even) = -388,495.9` → -388,495.9 | -388495.90243902439024390243902439024390243902439024390243  (= -15928332/41) | W328 כרונולוגי | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:740 N127 (SUBMITTED_FINDINGS:167): `Mean(dz_odd) = +465,417.6` → +465,417.6 | 465417.62576687116564417177914110429447852760736196319018  (= 75863073/163) | W328 כרונולוגי | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:741 N128 (SUBMITTED_FINDINGS:168): `79.47% (S11)` → 79.47 | 79.41730513542545036898223812074791807892498998497700 | (i) f>0.25 | תואם רק במוסכמה חלופית: (ii) f>=0.25
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:742 N129 (SUBMITTED_FINDINGS:168): `76.41% (328-window)` → 76.41 | 76.40801046800006296092464458056355182275790537570100 | (i) f>0.25 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:743 N130 (SUBMITTED_FINDINGS:188): `Duality_Verification_S11: 1749 / 1749` → 1749 | 1749 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:744 N131 (SUBMITTED_FINDINGS:193): `= 21.14879715 bits` → 21.14879715 | 21.14866524829534673520694149632902012987676481135739 | log2 C(37,6) | לא תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:745 N132 (SUBMITTED_FINDINGS:194): `H_Control = log2(7) = 2.80735492` → 2.80735492 | 2.80735492205760410744196931723183080864102662596614 | log2 7 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:746 N133 (SUBMITTED_FINDINGS:195): `= 23.95615207 bits/state` → 23.95615207 | 23.95602017035295084264891081356085093851779143732353 | log2 | D |  | לא תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:747 N134 (SUBMITTED_FINDINGS:196): `= 31.25672133 + 2.80735492` → 31.25672133 | 31.25672019377369869114682506567905299856854981803312 | 6 log2 37 | לא תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:748 N135 (SUBMITTED_FINDINGS:196): `= 34.06407625 bits/state` → 34.06407625 | 34.06407511583130279858879438291088380720957644399926 | 6 log2 37 + log2 7 | לא תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:749 N136 (SUBMITTED_FINDINGS:197): `= 10.10792418 bits/state` → 10.10792418 | 10.10805494547835195593988356935003286869178500667572 | הפרש | לא תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:750 N137 (SUBMITTED_FINDINGS:197): `(Ratio = 1.4219x)` → 1.4219 | 1.42194216207864493187580758906813677267062937780767 | יחס | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:751 N138 (SUBMITTED_FINDINGS:203): `Rank(X_coord) = 7` → 7 | 7 | דרגה מדויקת | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:752 N139 (SUBMITTED_FINDINGS:203): `= 41,688.00 != 0` → 41,688.00 | 41688 | det מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:753 N140 (SUBMITTED_FINDINGS:205): `Rank(M_inc) = 37` → 37 | 37 | דרגה מדויקת | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:754 N141 (SUBMITTED_FINDINGS:206): `M_inc @ 1_37 = 6 * 1_1749` → 6 | 6 | סכומי שורות | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:755 N142 (SUBMITTED_FINDINGS:207): `[41.32, 17.67, 17.53, 17.40, 17.08]` → [41.32, 17.67, 17.53, 17.40, 17.08] | [41.31890205819266178787939448820080248057788595344668, 17.66591800903330623804888573026557013372448584916519, 17.5315695478908524574062224394738617286140175585 | ערכים סינגולריים, 50 ספרות | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:756 N143 (SUBMITTED_FINDINGS:208): `Min_Singular_Value(M_inc) = 13.6006` → 13.6006 | 13.60061864498170228944988221987303494134842057032180 | ערך סינגולרי מינימלי | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:757 N144 (SUBMITTED_FINDINGS:210): `Rank(M_full) = 43` → 43 | 43 | דרגה מדויקת | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:758 N145 (SUBMITTED_FINDINGS:215): `6 * (37 - 6) = 186` → 186 | 186 | ספירה מלאה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:759 N146 (SUBMITTED_FINDINGS:219): `(rank = 0)` → 0 | 0 | colex | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:760 N147 (SUBMITTED_FINDINGS:220): `(rank = 2,324,783)` → 2,324,783 | 2324783 | colex | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:761 N148 (SUBMITTED_FINDINGS:235): `mean = +0.0074` → +0.0074 | 0.00743281875357347055460263007432818753573470554602  (= 13/1749) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:762 N149 (SUBMITTED_FINDINGS:235): `min = -28` → -28 | -28 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:763 N150 (SUBMITTED_FINDINGS:235): `max = +29` → +29 | 29 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:764 N151 (SUBMITTED_FINDINGS:242): `cycle length L = 16,273,488` → 16,273,488 | 16273488 |  | D | (הוכחה) | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:765 N152 (SUBMITTED_FINDINGS:244): `0 repeated z states` → 0 | 0 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:766 N153 (SUBMITTED_FINDINGS:253): `בדיוק 16,273,488 מצבים` → 16,273,488 | 16273488 |  | D |  | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:767 N154 (SUBMITTED_FINDINGS:254): `מכיל 1,749 שורות` → 1,749 | 1749 | n_S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:768 N155 (SUBMITTED_FINDINGS:254): `מתוך 4,558 שורות` → 4,558 | 4558 | ספירה | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:769 N156 (SUBMITTED_FINDINGS:270): `Q_{\min} = 1` → 1 | 1 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:770 N157 (SUBMITTED_FINDINGS:270): `Q_{\max} = 24` → 24 | 24 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:771 N158 (SUBMITTED_FINDINGS:270): `Y_{\min} = 11` → 11 | 11 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:772 N159 (SUBMITTED_FINDINGS:270): `Y_{\max} = 37` → 37 | 37 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:773 N160 (SUBMITTED_FINDINGS:271): `מינימום של 39` → 39 | 39 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:774 N161 (SUBMITTED_FINDINGS:271): `מקסימום של 187` → 187 | 187 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:775 N162 (SUBMITTED_FINDINGS:280): `1,148,831.9` → 1,148,831.9 | 1148831.86171428571428571428571428571428571428571428571428  (= 1005227879/875) | חצאים B: ‏875 הראשונות | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:776 N163 (SUBMITTED_FINDINGS:280): `1,184,299.7` → 1,184,299.7 | 1184299.74599542334096109839816933638443935926773455377574  (= 517538989/437) | חצאים B: ‏874 האחרונות | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:777 N164 (SUBMITTED_FINDINGS:282): `1,172,609.9` → 1,172,609.9 | 1172609.89359267734553775743707093821510297482837528604118 | זוגי לפי אינדקס 1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:778 N165 (SUBMITTED_FINDINGS:282): `1,160,508.4` → 1,160,508.4 | 1160508.35428571428571428571428571428571428571428571428571 | אי־זוגי לפי אינדקס 1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:779 N166 (SUBMITTED_FINDINGS:285): `ממוצע 5.48` → 5.48 | 5.48027444253859348198970840480274442538593481989708  (= 3195/583) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:780 N167 (SUBMITTED_FINDINGS:285): `סטיית תקן 4.36` → 4.36 | 4.36287184381498149833901303133865526231381260148461 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:781 N168 (SUBMITTED_FINDINGS:285): `טווח 1\text{–}24` → 1 | 1 | מינימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:782 N169 (SUBMITTED_FINDINGS:285): `טווח 1\text{–}24` → 24 | 24 | מקסימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:783 N170 (SUBMITTED_FINDINGS:286): `ממוצע 10.92` → 10.92 | 10.92338479130931961120640365923384791309319611206403  (= 19105/1749) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:784 N171 (SUBMITTED_FINDINGS:286): `סטיית תקן 5.59` → 5.59 | 5.59204923293689123973853527074296426781964536669904 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:785 N172 (SUBMITTED_FINDINGS:286): `טווח 2\text{–}32` → 2 | 2 | מינימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:786 N173 (SUBMITTED_FINDINGS:286): `טווח 2\text{–}32` → 32 | 32 | מקסימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:787 N174 (SUBMITTED_FINDINGS:287): `ממוצע 16.31` → 16.31 | 16.30760434534019439679817038307604345340194396798170  (= 28522/1749) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:788 N175 (SUBMITTED_FINDINGS:287): `סטיית תקן 6.18` → 6.18 | 6.18000896364530008259702041656892082229443343714105 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:789 N176 (SUBMITTED_FINDINGS:287): `טווח 3\text{–}34` → 3 | 3 | מינימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:790 N177 (SUBMITTED_FINDINGS:287): `טווח 3\text{–}34` → 34 | 34 | מקסימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:791 N178 (SUBMITTED_FINDINGS:288): `ממוצע 21.66` → 21.66 | 21.65523156089193825042881646655231560891938250428816  (= 12625/583) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:792 N179 (SUBMITTED_FINDINGS:288): `סטיית תקן 6.00` → 6.00 | 6.00272176211160757198620285522807931350130429416320 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:793 N180 (SUBMITTED_FINDINGS:288): `טווח 4\text{–}35` → 4 | 4 | מינימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:794 N181 (SUBMITTED_FINDINGS:288): `טווח 4\text{–}35` → 35 | 35 | מקסימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:795 N182 (SUBMITTED_FINDINGS:289): `ממוצע 27.15` → 27.15 | 27.15094339622641509433962264150943396226415094339622  (= 1439/53) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:796 N183 (SUBMITTED_FINDINGS:289): `סטיית תקן 5.46` → 5.46 | 5.45997245109374582919013836702092303265978509309810 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:797 N184 (SUBMITTED_FINDINGS:289): `טווח 7\text{–}36` → 7 | 7 | מינימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:798 N185 (SUBMITTED_FINDINGS:289): `טווח 7\text{–}36` → 36 | 36 | מקסימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:799 N186 (SUBMITTED_FINDINGS:290): `ממוצע 32.62` → 32.62 | 32.62378502001143510577472841623785020011435105774728  (= 57059/1749) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:800 N187 (SUBMITTED_FINDINGS:290): `סטיית תקן 4.19` → 4.19 | 4.19452968258718977658826834515663286375073232471555 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:801 N188 (SUBMITTED_FINDINGS:290): `טווח 11\text{–}37` → 11 | 11 | מינימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:802 N189 (SUBMITTED_FINDINGS:290): `טווח 11\text{–}37` → 37 | 37 | מקסימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:803 N190 (SUBMITTED_FINDINGS:300): `ממוצע מעבר של 5,139.65` → 5,139.65 | 5139.65217391304347826086956521739130434782608695652173  (= 118212/23) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:804 N191 (SUBMITTED_FINDINGS:300): `סטיית תקן של 6,499,365.24` → 6,499,365.24 | 6499365.24458217511521008079293922292128784695556109652730 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:805 N192 (SUBMITTED_FINDINGS:301): `r = -0.6942` → -0.6942 | -0.69416970305416999328572493880772895157635832383898 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:806 N193 (SUBMITTED_FINDINGS:310): `1,749 שורות ייחודיות` → 1,749 | 1749 | ערכי z שונים | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:807 N194 (SUBMITTED_FINDINGS:310): `כ־0.0107\%` → 0.0107 | 0.01074754226014730216410888679796242821452905486518  (= 1325/123284) | באחוזים | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:808 N195 (SUBMITTED_FINDINGS:320): `ממוצע 4.48 (טווח 0\text{–}23)` → 4.48 | 4.48027444253859348198970840480274442538593481989708  (= 2612/583) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:809 N196 (SUBMITTED_FINDINGS:320): `ממוצע 4.48 (טווח 0\text{–}23)` → 0 | 0 | מינימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:810 N197 (SUBMITTED_FINDINGS:320): `ממוצע 4.48 (טווח 0\text{–}23)` → 23 | 23 | מקסימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:811 N198 (SUBMITTED_FINDINGS:321): `סביב 5.35 \dots 5.50` → 5.35 | 5.34762721555174385363064608347627215551743853630646  (= 9353/1749) | המינימום של ממוצעי g2..g6 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:812 N199 (SUBMITTED_FINDINGS:321): `סביב 5.35 \dots 5.50` → 5.50 | 5.49571183533447684391080617495711835334476843910806  (= 3204/583) | המקסימום של ממוצעי g2..g6 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:813 N200 (SUBMITTED_FINDINGS:321): `מינימום קשיח של 1.00` → 1.00 | 1 | המינימום של g2..g6 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:814 N201 (SUBMITTED_FINDINGS:321): `ומקסימום מקומי עד 30` → 30 | 30 | המקסימום של g2..g6 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:815 N202 (SUBMITTED_FINDINGS:322): `ממוצע 4.38 (טווח 0\text{–}26)` → 4.38 | 4.37621497998856489422527158376214979988564894225271  (= 7654/1749) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:816 N203 (SUBMITTED_FINDINGS:322): `ממוצע 4.38 (טווח 0\text{–}26)` → 26 | 26 | מקסימום | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:817 N204 (SUBMITTED_FINDINGS:329): `[8, 13, 18, 20, 22, 37]` → [8, 13, 18, 20, 22, 37] | [8, 13, 18, 20, 22, 37] | 39−x (החשבון; האופרטור עצמו שגוי, ראה טבלת הטענות המילוליות) | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:818 N205 (SUBMITTED_FINDINGS:344): `21.149+2.807=23.956` → 21.149 | 21.14866524829534673520694149632902012987676481135739 | log2 C(37,6) | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:819 N206 (SUBMITTED_FINDINGS:344): `21.149+2.807=23.956` → 2.807 | 2.80735492205760410744196931723183080864102662596614 | log2 7 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:820 N207 (SUBMITTED_FINDINGS:344): `21.149+2.807=23.956` → 23.956 | 23.95602017035295084264891081356085093851779143732353 | log2 | D |  | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:821 N208 (SUBMITTED_FINDINGS:357): `\mathbf{41,688.00}` → 41,688.00 | 41688 | det מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:822 N209 (SUBMITTED_FINDINGS:362): `(1,749 מתוך 1,749)` → 1,749 | 1749 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:823 N210 (SUBMITTED_FINDINGS:366): `\mathbf{[1, 2, 3, 4, 7, 11]}` → [1, 2, 3, 4, 7, 11] | [1, 2, 3, 4, 7, 11] | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:824 N211 (SUBMITTED_FINDINGS:367): `\mathbf{[24, 32, 34, 35, 36, 37]}` → [24, 32, 34, 35, 36, 37] | [24, 32, 34, 35, 36, 37] | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:825 N212 (SUBMITTED_FINDINGS:371): `סביב 4.38 \dots 5.50` → 4.38 | 4.37621497998856489422527158376214979988564894225271  (= 7654/1749) | המינימום של ממוצעי g1..g7 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:826 N213 (SUBMITTED_FINDINGS:371): `סביב 4.38 \dots 5.50` → 5.50 | 5.49571183533447684391080617495711835334476843910806  (= 3204/583) | המקסימום של ממוצעי g1..g7 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:827 N214 (SUBMITTED_FINDINGS:371): `(g_1 = 4.48, g_2 = 5.44, g_3 = 5.38, g_4 = 5.35, g_5 = 5.50, g_6 = 5.47, g_7 = 4.38)` → [4.48, 5.44, 5.38, 5.35, 5.50, 5.47, 4.38] | [2612/583, 9520/1749, 3139/583, 9353/1749, 3204/583, 9572/1749, 7654/1749] | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:828 N215 (SUBMITTED_FINDINGS:374): `(1,749 מתוך 1,749` → 1,749 | 1749 | ערכי z שונים | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:829 N216 (SUBMITTED_FINDINGS:377): `הוא 0 (0 מתוך 1,749)` → 0 | 0 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:830 N217 (SUBMITTED_FINDINGS:382): `1,749 מתוך 1,749 שורות` → 1,749 | 1749 | Phi_Axiomatic | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:831 N218 (SUBMITTED_FINDINGS:386): `כ־0.010747\%` → 0.010747 | 0.01074754226014730216410888679796242821452905486518  (= 1325/123284) | באחוזים | לא תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:832 N219 (SUBMITTED_FINDINGS:393): `5,139.65` → 5,139.65 | 5139.65217391304347826086956521739130434782608695652173  (= 118212/23) | ממוצע מדויק | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:833 N220 (SUBMITTED_FINDINGS:394): `6,499,365.24` → 6,499,365.24 | 6499365.24458217511521008079293922292128784695556109652730 | ddof=1 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:834 N221 (SUBMITTED_FINDINGS:395): `מינימום של -16,189,066.0` → -16,189,066.0 | -16189066 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:835 N222 (SUBMITTED_FINDINGS:395): `מקסימום של +15,706,594.0` → +15,706,594.0 | 15706594 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:836 N223 (SUBMITTED_FINDINGS:396): `r = -0.6942` → -0.6942 | -0.69416970305416999328572493880772895157635832383898 | S11 | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:837 N224 (SUBMITTED_FINDINGS:399): `על 1,749 מתוך 1,749` → 1,749 | 1749 | ערכי z שונים | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:838 N225 (SUBMITTED_FINDINGS:404): `comb(37, 6) * 7 = 16,273,488` → 16,273,488 | 16273488 |  | D |  | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:839 N226 (SUBMITTED_FINDINGS:405): `= 108,211.77` → 108,211.77 | 1232644.00138888888888888888888888888888888888888888888888 | Vol(P) | לא תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:840 N227 (SUBMITTED_FINDINGS:406): `= 23.956` → 23.956 | 23.95602017035295084264891081356085093851779143732353 | log2 | D |  | תואם
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:846 T001 (SUBMITTED_FINDINGS:28): `pos(Abc in sort([Q, W, E, R, T, y, Abc])) <= 4   <=>   (R >= Abc)` → נכון רק במוסכמה ש־Abc ממוקם לפני ערכים שווים | טענה 2.1
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:847 T002 (SUBMITTED_FINDINGS:31): `[max consecutive run length <= 4]` → נכון | טענה 2.2
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:848 T003 (SUBMITTED_FINDINGS:67): `(Full column rank)` → נכון | סעיף 04
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:849 T004 (SUBMITTED_FINDINGS:79): `1_7^T @ G = 1_7^T @ b_gap` → נכון, אבל זו זהות שמתקיימת לכל x בשלמים, ולכן אינה מידע על המערכת | סעיף 04
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:850 T005 (SUBMITTED_FINDINGS:86): `Formula: E_supp[k, v-1] = comb(v - 1, k) * comb(37 - v, 5 - k)` → נכון. השם "ארהארט" אינו מדויק | סעיף 05
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:851 T006 (SUBMITTED_FINDINGS:173): `Automorphism_Group: Aut(Delta x K) ~= Z_2 x Z_2` → שגוי: Aut(D) הוא החבורה הטריוויאלית. רק תת־החבורה שנוצרת על ידי μx ו־μK איזומורפית ל־ℤ2×ℤ2 | טענות 11.2, 11.6
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:852 T007 (SUBMITTED_FINDINGS:185): `Dual_Rank: rank(mu_x(x)) = (comb(37, 6) - 1) - rank(x)` → שגוי. הנוסחה הנכונה מחליפה את סדר colex בסדר lex | טענה 11.3
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:853 T008 (SUBMITTED_FINDINGS:193): `H_Simplex = log2(comb(37, 6))` → מושג שגוי: אנטרופיית Shannon שווה ל־log2 של גודל הקבוצה רק תחת התפלגות אחידה | סעיף 12
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:854 T009 (SUBMITTED_FINDINGS:195): `H_Total_Shannon_Kolmogorov_Bound` → מושג שגוי (Shannon ו־Kolmogorov) | סעיף 12
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:855 T010 (SUBMITTED_FINDINGS:208): `(Full-rank non-singular Gram matrix M_inc^T @ M_inc)` → נכון | סעיף 13
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:856 T011 (SUBMITTED_FINDINGS:210): `single linear relation: M_inc @ 1_37 - 6 * M_abc @ 1_7 = 0` → נכון | סעיף 13
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:857 T012 (SUBMITTED_FINDINGS:215): `is a Bounded Distributive Lattice` → נכון: Δ היא תת־סריג של ℤ^6 (סגורה למינימום ולמקסימום), ולכן דיסטריבוטיבית | טענות 14.1, 14.2
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:858 T013 (SUBMITTED_FINDINGS:222): `mu(x, y) = (-1)^(sum_{k=1}^{6} (y_k - x_k))   if (y_k - x_k) in {0, 1} for all k in {1..6}` → שגוי. חסר התנאי ש־x + e_k נמצא ב־Δ | טענה 14.3
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:859 T014 (SUBMITTED_FINDINGS:225): `for non-overlapping intervals (x_{k+1} > y_k)` → נכון (אם ורק אם). השם "היפוך מוביוס" אינו קשור | טענה 14.4
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:860 T015 (SUBMITTED_FINDINGS:235): `(non-convex discrete slack distribution)` → לא מבוסס: לא הוגדר מה "לא קמור" ולא בוצעה בדיקה | סעיף 15
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:861 T016 (SUBMITTED_FINDINGS:237): `1 scalar (z) -> 100% unique recovery` → נכון | סעיף 09
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:862 T017 (SUBMITTED_FINDINGS:239): `5 coordinates + row_sum -> 100% unique recovery` → נכון, אבל זו זהות אלגברית ולא תכונה של המרחב | סעיף 15
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:863 T018 (SUBMITTED_FINDINGS:242): `1 single closed Hamiltonian orbit` → נכון באופן טריוויאלי: מתקיים לכל n | סעיף 15
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:864 T019 (SUBMITTED_FINDINGS:251): `הגבלת מעטפת כגון Q \le 24 (במשטר S11)` → סותר את E4 (Q ≤ 23) | סעיף 02
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:865 T020 (SUBMITTED_FINDINGS:257): `אומתה בפועל על 100% מהשורות בקובץ באפס שגיאות` → שגוי: שורה אחת בקובץ אינה עולה ממש, ושגיאת x בפענוח שלה שונה מאפס | סעיף 09
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:866 T021 (SUBMITTED_FINDINGS:275): `מוכיח מעל לכל ספק שחוקי המעטפת הללו הם אילוצי דגימה תצפיתיים חיצוניים` → התוכן נכון (המסננים אינם נגררים מ־Δ: ספירות הדחייה על D אינן אפס). הביטוי "מעל לכל ספק" מנופח | סעיף 03
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:867 T022 (SUBMITTED_FINDINGS:291): `ללא מרווחים ריקים (Holes) במרחב הכתובות הדיסקרטי` → שגוי: יש ערכים שלא נצפו ב־W, ב־T וב־y | סעיף 08
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:868 T023 (SUBMITTED_FINDINGS:291): `בהתאם לפולינומי ארהארט` → לא מבוסס | סעיף 05
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:869 T024 (SUBMITTED_FINDINGS:301): `המעיד על אטרקטור מרחבי וכוח מחזיר מובנה` → לא מבוסס: לא בוצע מבחן, והמתאם נקבע ממטריצת השונות המשותפת של ערכים עוקבים | סעיף 10
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:870 T025 (SUBMITTED_FINDINGS:310): `תוך שמירה מלאה על כל אילוצי המעטפת` → שגוי: יש שורות שנכשלות במסננים | סעיף 02
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:871 T026 (SUBMITTED_FINDINGS:316): `מבנה זה יוצר היררכיה מרחבית סגורה שבה כל קואורדינטה מהווה תת־מרחב מוכל בתוך קודמתה` → לא מבוסס: אין הגדרה מתמטית שהטענה מתייחסת אליה | סעיף 01
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:872 T027 (SUBMITTED_FINDINGS:327): `\mu(x) = (N_A + 2) - x` → שגוי: 39−x אינו שולח את Δ לתוך עצמה | טענה 11.7
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:873 T028 (SUBMITTED_FINDINGS:334): `כל כתובת z ממפה מרחב אינסופי לכאורה של ששיות לתוך צפיפות מידע אחידה` → לא מבוסס, ומניח התפלגות אחידה | סעיף 12
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:874 T029 (SUBMITTED_FINDINGS:345): `זהו האורך הבינארי האבסולוטי והמינימלי האפשרי לדחיסה ללא אובדן מידע של כל מצב במערכת` → שגוי מושגית: זה אורך קוד שמבוסס על גודל הקבוצה, ולא חסם דחיסה של הנתונים | סעיף 12
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:875 T030 (SUBMITTED_FINDINGS:350): `אם בקואורדינטות כגון [2, 17, 19, 21, 26, 31] מנוסה שינוי שבו E משתווה ל־W` → נכון שהשינוי מפר את Δ, אבל השינוי הוא של שתי יחידות ולא של יחידה אחת | סעיף 16
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:876 T031 (SUBMITTED_FINDINGS:353): `כל שינוי מינימלי בקואורדינטה גורר בהכרח קיזוז הפוך במרווח הסמוך` → נכון כזהות, שמתקיימת גם מחוץ ל־Δ. הטענה ש"אין קריסה" מתעלמת מההפרעות שיוצאות מ־Δ | סעיף 16
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:877 T032 (SUBMITTED_FINDINGS:357): `מה שמוכיח מתמטית שהמערכת אינה סינגולרית, וכי וקטורי המצבים בלתי תלויים לינארית לחלוטין` → שגוי | סעיף 13
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:878 T033 (SUBMITTED_FINDINGS:371): `המאפשרים הגדרת מטרואיד קומבינטורי על תאי החופש` → לא מבוסס | סעיף 04
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:879 T034 (SUBMITTED_FINDINGS:376): `מהווים את מספר האילוצים והמשתנים המינימלי הנדרש והמספיק לנעילת כתובת z יחידה` → שגוי: סקלר אחד (z) מספיק | סעיפים 09, 13
+  - [x] (בדיקה) examiner_recomputation/REPORT_corrected_research.md:880 T035 (SUBMITTED_FINDINGS:396): `המאשר פעולה כמתנד הרמוני בדיד` → לא מבוסס | סעיף 10
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:886 | N1 | 108,211.77916666667 | 887503681/720, ב־`50` ספרות 1232644.00138888888888888888888888888888888888888888888888 | חשבון |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:887 | N2 | comb(13, 6) = 1,716 tuples (12,012 states) | `C(14,6)` = 3,003, ובמצבים 21,021 | נוסחה |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:888 | N3, N4 | Mean = 114.15, Std = 26.84 | ממוצע 199633/1749; סטיית תקן 24.46834477065541268272967693701569966270731367920255 ‏(ddof=0), 24.47534272440085471778545635083123569580336704539066 ‏(ddof=1) | ערך |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:889 | N5–N7 | 21.14879715 | 21.14866524829534673520694149632902012987676481135739; ‏log2\|D\| = 23.95602017035295084264891081356085093851779143732353 | ספרות |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:890 | N6 | 31.25672133 | 31.25672019377369869114682506567905299856854981803312 | ספרות |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:891 | N8 | 99.808504% | 99.80849833791010261598496892614539673363202774967480 | חשבון |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:892 | N9 | Corr(dz_t, dz_{t+1}) = -0.4728 | ב־S11: -0.48415328255422438316289610712135473143273277675030 | העתקה |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:893 | N10 (נמצא בבדיקה טענה אחר טענה) | 0.010747\% | 0.01074754226014730216410888679796242821452905486518: חיתוך במקום עיגול | עיגול |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:894 | F1 | 2,324,783 - rank(x) | `colex(μx x) = C − 1 − lex(x)` (טענה 11.3) | נוסחה |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:895 | F2 | נוסחת מוביוס "מדויקת" | טענה 14.3 | נוסחה |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:896 | F3 | (N_A + 2) - x | `38 − x`; התמונה של הדוגמה: [7, 12, 17, 19, 21, 36] | נוסחה |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:897 | F4, F5 | ‏`Aut ≅ ℤ2×ℤ2`, ‏μx הוא אוטומורפיזם | ‏`Aut(Δ) = Aut(D) = {id}`; ‏μx הוא אנטי־אוטומורפיזם (טענות 11.4–11.6) | מושג |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:898 | F6 | ‏Shannon / Kolmogorov | אורכי קוד שמבוססים על גודל קבוצות (סעיף 12) | מושג |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:899 | F7 | "מטריצת ארהארט" | מטריצת ספירת ערכי הקואורדינטות (סעיף 05) | שם |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:900 | F8 | שקילות E3 בלי תנאי | טענה 2.1 | נוסחה |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:901 | C1 | "`0` שגיאות בכל השורות" | [{id: 8316, date: 1983-04-19, x: [6, 12, 13, 31, 34, 33], abc: 14}] | הכללה |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:902 | C2 | "ללא חורים" | W [29, 30, 31], ‏T [8], ‏y [12, 14] | הכללה |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:903 | C3, C4 | "שמירה מלאה"; שורת ההפרה של E6 הושמטה | 6 שורות נכשלות (סעיף 02) | הכללה |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:904 | C5 | Q \le 24 | E4 הוא `Q ≤ 23`; מספר השורות שנכשלות ב־E4: 1 | סתירה |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:905 | C6 | "מובהק", "אטרקטור", "מתנד" | סעיף 10 | פרשנות |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:906 | C7 | 41,688.00 | ‏`det ≠ 0` לא אומר שהמצבים בלתי תלויים (סעיף 13) | לוגיקה |
+  - [x] (טענה) examiner_recomputation/REPORT_corrected_research.md:907 | L1–L5 | מוסכמות לא מצוינות | כל מוסכמה מופיעה ליד המספר שלה | תיוג |
+- [x] #271 `examiner_recomputation/REPORT_investigation2.md`
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:5 - **נקודת המוצא:** בסעיף 21.3 בדוח המתוקן הוכח שקיימת העתקה `f: D → D` עם `f(z_t) = z_(t+1)` לכל צעד ב־S11. **המטרה כאן:** לבנות נוסחה מפורשת וקומפקטית ל־f, ולחשב את הרשומה הבאה, אם נוסחה כזו עוברת את קריטריון ההצלחה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:6 - **חלוקה שנקבעה מראש:** בחלק הבנייה הרשומות `t = 0..873` (874 רשומות). בחלק הבדיקה הרשומות `t = 874..1748` (875 רשומות).
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:7 - זוגות מסדר `1`: 873 לבנייה, 875 לבדיקה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:8 - שלשות מסדר `2`: 872 לבנייה, 875 לבדיקה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:9 - הרשומה הבאה היא הרשומה ה־1,750 ברצף, כלומר האינדקס 1,749.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:10 - **קריטריון הצלחה:** נוסחה עוברת רק אם היא נבנית מחלק הבנייה בלבד, ומשחזרת במדויק את **כל** צעדי חלק הבדיקה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:11 - **אריתמטיקה:** שלמים, שברים מדויקים, ו־GF(2). אין שימוש בהתפלגות אחידה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:12 - **היקף המסקנות:** כל מסקנה שלילית מוגבלת למשפחה שנבדקה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:16 - **[ספירה] (M0.1)** מספר הרשומות: 1,749, בטווח האינדקסים [0, 1748].
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:17 - **[השוואה] (M0.2)** כל הערכים זהים לחקירה 1: {z_first_last: אמת, n: אמת, mean_dz: אמת, var1_dz: אמת, min_max_dz: אמת, distinct_z: אמת, first_row: אמת}. כולם תואמים: אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:18 - **הפירוק של |D| לגורמים, בחלוקה ניסיונית בקוד:** {2: 4, 3: 1, 7: 2, 11: 1, 17: 1, 37: 1}. חזקות הראשוני: [16, 3, 49, 11, 17, 37]. המכפלה שלהן שווה ל־|D|: אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:20 **אימות סינתטי.** כל אלגוריתם הורץ על רצף שבניתי מתשובה ידועה, ונבדק שהוא מגלה בדיוק את התשובה הזו (M0.3–M0.8):
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:24 | `M0.3_order1_planted_(5,12345)_recovered_mod_every_prime_power_and_passes_test` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:25 | `M0.3_order2_planted_(3,7,1001)_recovered_mod_every_prime_power_and_passes_test` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:26 | `M0.3_rational_order1_planted_(4,-9)_recovered` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:27 | `M0.3_rational_order2_planted_(2,3,5)_recovered` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:28 | `M0.4_gf2_affine_planted_map_reproduces_all_test_bits` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:29 | `M0.5_bm_length_recovered` | 10 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:30 | `M0.5_bm_connection_equals_planted` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:31 | `M0.5_bm_predicts_all_500_held_out_bits` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:32 | `M0.6_exhaustive_planted_(5,-6,1,0)_found` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:33 | `M0.6_lll_shortest_relation` | [5, -6, 1, 0] |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:34 | `M0.6_lll_shortest_holds_on_all_triples` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:35 | `M0.6_complete_mod_q_planted_relation_found_for_every_q` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:36 | `M0.6_rank_over_Q_progression_below_4` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:37 | `M0.6_rank_over_Q_cubes_equals_4` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:38 | `M0.7_symbolic_depth2_planted_(S2+S5)mod32_found` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:39 | `M0.7_symbolic_depth3_planted_max(S1-S3,G6)_found` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:40 | `M0.7_expression_reevaluation_matches` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:41 | `M0.7_planted_permutation_found` | אמת |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:42 | `M0.8_every_compressor_below_baseline_on_repetitive_input` | אמת |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:46 **השיטה:** משווים את גודל הקובץ הדחוס, בביטים, לרף של ייצוג קבוע. הרף של z ושל dz הוא `24` ביט לכתובת (סעיף 12 בדוח המתוקן). הרף של S הוא המינימום הקבוע של Δ, כי S נמצא בהתאמה חד־חד־ערכית עם Δ.
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:50 | z | 41,976 | 42,064 | 45,936 | 42,464 | שקר |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:51 | dz מודולו \|D\| | 41,952 | 42,040 | 45,760 | 42,432 | שקר |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:52 | S | 38,478 | 54,096 | 50,664 | 48,384 | שקר |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:54 - dz מודולו |D| משחזר את z בהינתן z_0: אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:55 - **הקביעה, לפי הנוסח שאושר:** לא נמצאה דחיסה של z, של dz או של S.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:57 **אנטרופיה אמפירית [חישוב מדויק, `50` ספרות].** הנוסחה: `H = log2(n) − (1/n)·Σ c·log2(c)`, כאשר c הן הספירות שבטבלה.
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:61 | S0 | מספר ערכים שונים: 24 | 3.73211040345240515045198264769393986869878040323137 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:62 | S1 | מספר ערכים שונים: 25 | 3.71256020577522529585573786634590909045463780557322 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:63 | S2 | מספר ערכים שונים: 26 | 3.70424861378335842823746942397210006533445049148173 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:64 | S3 | מספר ערכים שונים: 25 | 3.68874974021742211776462734642275086313281917945651 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:65 | S4 | מספר ערכים שונים: 26 | 3.73393469655101155849487769015857757424623516158564 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:66 | S5 | מספר ערכים שונים: 22 | 3.71084392402818947296472864577449893357734669418060 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:67 | S6 | מספר ערכים שונים: 25 | 3.69553928445738350700889137813366305950146333339443 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:68 | ביט 0 של z | אחדות: 845, אפסים: 904 | 0.99917898452108279226778619082103899767562366787742 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:69 | ביט 1 של z | אחדות: 848, אפסים: 901 | 0.99933750416888465158282556086218904266936278792388 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:70 | ביט 2 של z | אחדות: 888, אפסים: 861 | 0.99982808661028797200777572070651492929436131340613 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:71 | ביט 3 של z | אחדות: 831, אפסים: 918 | 0.99821440620293792885608037426306709141904434968519 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:72 | ביט 4 של z | אחדות: 845, אפסים: 904 | 0.99917898452108279226778619082103899767562366787742 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:73 | ביט 5 של z | אחדות: 875, אפסים: 874 | 0.99999976418851783755598795889565993238987514822060 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:74 | ביט 6 של z | אחדות: 884, אפסים: 865 | 0.99991487038513989829511237015467117029767463713388 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:75 | ביט 7 של z | אחדות: 891, אפסים: 858 | 0.99974318607108508743040097192787631705032671938161 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:76 | ביט 8 של z | אחדות: 885, אפסים: 864 | 0.99989600464320479828068496177810810815844493581660 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:77 | ביט 9 של z | אחדות: 841, אפסים: 908 | 0.99894118326143128341484351069526554106721078955021 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:78 | ביט 10 של z | אחדות: 827, אפסים: 922 | 0.99787075377843146973979892950335466557070420502554 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:79 | ביט 11 של z | אחדות: 880, אפסים: 869 | 0.99997146662410304086419510479921019823619992823095 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:80 | ביט 12 של z | אחדות: 876, אפסים: 873 | 0.99999787769573548393166635841196862264364700565592 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:81 | ביט 13 של z | אחדות: 853, אפסים: 896 | 0.99956394065800778547015675284855892689637668966752 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:82 | ביט 14 של z | אחדות: 854, אפסים: 895 | 0.99960356460684553358987803502025600607996029493948 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:83 | ביט 15 של z | אחדות: 877, אפסים: 872 | 0.99999410470523713883619842779423347909769001674785 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:84 | ביט 16 של z | אחדות: 844, אפסים: 905 | 0.99912236754530725996667598352029555322914675086357 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:85 | ביט 17 של z | אחדות: 854, אפסים: 895 | 0.99960356460684553358987803502025600607996029493948 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:86 | ביט 18 של z | אחדות: 875, אפסים: 874 | 0.99999976418851783755598795889565993238987514822060 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:87 | ביט 19 של z | אחדות: 908, אפסים: 841 | 0.99894118326143128341484351069526554106721078955021 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:88 | ביט 20 של z | אחדות: 875, אפסים: 874 | 0.99999976418851783755598795889565993238987514822060 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:89 | ביט 21 של z | אחדות: 896, אפסים: 853 | 0.99956394065800778547015675284855892689637668966752 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:90 | ביט 22 של z | אחדות: 839, אפסים: 910 | 0.99881094767961428569395694298569114565669693484086 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:91 | ביט 23 של z | אחדות: 862, אפסים: 887 | 0.99985261281253526173431329719705654441872519947262 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:92 | dz | ערכים שונים: 1,748, ריבוי מרבי: 1 | 10.77148946950059836608766766706950326719233269510408 |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:96 **המשפחה:** `a·z_t + b·z_(t+1) + c·z_(t+2) + d ≡ 0`. מספר השלשות בבנייה ובבדיקה: [872, 875].
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:98 **יחסים מנוונים הוצאו.** יחס שבו a, ‏b ו־c כולם אפס מודולו m מתקיים לכל רצף שהוא, ולכן אינו מידע. בריצה הראשונה יחסים כאלה נספרו בטעות, והתיקון תועד ביומן.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:100 **M2.1–M2.2: חיפוש מלא במקדמים עד `16`:**
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:104 | mod_N | 35,936 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:105 | mod_16 | 35,910 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:106 | mod_3 | 34,606 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:107 | mod_49 | 35,936 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:108 | mod_11 | 35,910 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:109 | mod_17 | 35,936 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:110 | mod_37 | 35,936 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:111 | integers | 35,936 | 0 | 0 |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:113 **M2.4: פתרון מלא בכל גודל מקדמים [הוכחה + ספירה מלאה].**
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:114 - **המשפט:** יחס לא מנוון מודולו |D| קיים אם ורק אם קיים יחס לא מנוון מודולו חזקת ראשוני אחת לפחות של |D|.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:115 - **כיוון אחד:** בוחרים את היחס מודולו אותה חזקת ראשוני, ואפס בכל השאר, ומחברים בשארית הסינית.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:116 - **הכיוון השני:** יחס לא מנוון מודולו |D| נשאר לא מנוון מודולו גורם אחד לפחות.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:117 - **החיפוש:** לכל חזקת ראשוני q נבדקו כל הצירופים (a, b, c) מודולו q. ‏d נקבע מהשלשה הראשונה.
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:121 | 16 | 4,095 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:122 | 3 | 26 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:123 | 49 | 117,648 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:124 | 11 | 1,330 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:125 | 17 | 4,912 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:126 | 37 | 50,652 | 0 | 0 |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:128 - **מסקנה:** יחס לא מנוון מודולו |D| בחלק הבנייה: שקר.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:129 - **על המספרים השלמים:** הדרגה המדויקת מעל Q של `[z_t, z_(t+1), z_(t+2), 1]` בחלק הבנייה היא 4. דרגה `4` פירושה שאין שום יחס אפיני על השלמים. קיים יחס כזה: שקר.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:130 - **M2.3, בדיקת LLL** על `8` שלשות הבנייה הראשונות: מספר היחסים הלא מנוונים בבסיס המצומצם הוא 0. זה מתיישב עם הפתרון המלא של M2.4.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:134 - **(M3.1)** הכתובת הגדולה ביותר היא 16,271,725. כל הכתובות קטנות מ־`2^24`: אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:135 - **(M3.2) העתקה אפינית מעל GF(2) לכל ביט פלט [אלימינציה מדויקת]:**
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:136 - הדרגה של מערכת הבנייה לכל ביט: [24, 24, 25, 22, 24, 22, 25, 22, 24, 22, 22, 24, 22, 25, 22, 22, 22, 22, 24, 22, 25, 25, 22, 24].
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:137 - ביטים שמערכת הבנייה שלהם עקבית: [].
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:138 - ביטים שמערכת הבנייה והבדיקה יחד עקבית בהם: [].
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:139 - **(M3.3)** סיבובים והזזות, ועוד XOR של קבוע: 70 העתקות. מתאימות לכל צעדי הבנייה: [].
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:140 - **[הוכחה]** כל סיבוב וכל הזזה הם העתקות לינאריות מעל GF(2). לכן המשפחה הזו מוכלת במשפחה האפינית של M3.2, והתוצאות מתיישבות.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:141 - **(M3.4) Berlekamp–Massey לכל ביט.**
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:142 - **הערה על השיטה:** ‏BM מוצא **תמיד** LFSR שמשחזר את חלק הבנייה. לכן ההתאמה בבנייה מתקיימת מעצם הבנייה, והשאלה היא מה האורך L של ה־LFSR, ומה קורה בבדיקה.
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:146 | 0 | 437 | 432 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:147 | 1 | 437 | 418 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:148 | 2 | 437 | 441 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:149 | 3 | 436 | 431 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:150 | 4 | 437 | 435 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:151 | 5 | 437 | 437 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:152 | 6 | 437 | 441 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:153 | 7 | 438 | 431 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:154 | 8 | 437 | 440 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:155 | 9 | 440 | 430 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:156 | 10 | 438 | 444 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:157 | 11 | 437 | 451 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:158 | 12 | 437 | 427 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:159 | 13 | 438 | 420 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:160 | 14 | 438 | 440 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:161 | 15 | 439 | 440 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:162 | 16 | 436 | 415 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:163 | 17 | 437 | 445 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:164 | 18 | 438 | 402 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:165 | 19 | 437 | 441 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:166 | 20 | 436 | 433 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:167 | 21 | 437 | 451 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:168 | 22 | 437 | 438 מתוך 875 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:169 | 23 | 437 | 416 מתוך 875 |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:171 - ביטים שה־LFSR שלהם משחזר במלואו את חלק הבדיקה: [].
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:175 **השיטה [הוכחה + ספירה מלאה]:** נוסחה מודולו m קיימת אם ורק אם היא קיימת מודולו כל חזקת ראשוני של m. זה נובע משארית סינית. לכן בכל חזקת ראשוני נבדקו **כל** המקדמים האפשריים.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:177 **סדר `1`:**
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:181 | z | 16 | 256 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:182 | z | 3 | 9 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:183 | z | 49 | 2,401 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:184 | z | 11 | 121 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:185 | z | 17 | 289 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:186 | z | 37 | 1,369 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:187 | rank | 16 | 256 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:188 | rank | 3 | 9 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:189 | rank | 7 | 49 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:190 | rank | 11 | 121 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:191 | rank | 17 | 289 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:192 | rank | 37 | 1,369 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:193 | Abc | 7 | 49 | 0 | 0 |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:195 - נוסחה עוברת: z מודולו |D|: שקר; ‏rank: שקר; ‏Abc: שקר.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:197 **סדר `2`:**
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:201 | z | 16 | 4,096 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:202 | z | 3 | 27 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:203 | z | 49 | 117,649 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:204 | z | 11 | 1,331 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:205 | z | 17 | 4,913 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:206 | z | 37 | 50,653 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:207 | rank | 16 | 4,096 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:208 | rank | 3 | 27 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:209 | rank | 7 | 343 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:210 | rank | 11 | 1,331 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:211 | rank | 17 | 4,913 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:212 | rank | 37 | 50,653 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:213 | Abc | 7 | 343 | 0 | 0 |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:215 - נוסחה עוברת: z מודולו |D|: שקר; ‏rank: שקר; ‏Abc: שקר.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:217 **על המספרים השלמים.** הנוסחה נפתרה במדויק מהזוגות או מהשלשות הראשונים, ואז נבדקה:
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:218 - סדר `1`: המקדמים [1830362/2490351, -1062160373385/830117]. מתקיימת ב־2 זוגות בנייה, וב־0 זוגות בדיקה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:219 - סדר `2`: המקדמים [4256898876875/8313317779123, -9781560121567/8313317779123, 37904864469248963836/8313317779123]. מתקיימת ב־3 שלשות בנייה, וב־0 שלשות בדיקה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:220 - **[הוכחה]** המספרים האלה הם בדיוק מספר המשוואות שמהן המקדמים נפתרו. כלומר, הנוסחה לא מתקיימת באף צעד מעבר לאלה שהגדירו אותה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:221 - **(M4.3) GF(2) מסדר `2`:** הדרגות [49, 49, 49, 49, 47, 47, 49, 47, 47, 49, 47, 49, 47, 49, 49, 47, 49, 47, 49, 47, 49, 49, 47, 47]. ביטים עקביים בבנייה: []. ביטים עקביים בבנייה ובבדיקה יחד: [].
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:225 - **(M5.1) הדקדוק, שנקבע מראש:** {terminals: 47, terminal_names: S0..S6, G0..G6, Abc, c0..c31, ops: + - min max, depth: 3, wraps: raw, mod 32, forms: E1=terminal; E2=op(E1,E1); E3=op(E2,E1) or E1-E2}.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:226 - **(M5.4)** הקשר `G − S = (0,1,1,1,1,1,0)` מתקיים בכל רשומה: אמת. ‏G נכלל במפורש באופרנדים ובמטרות.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:227 - **(M5.2)** סך כל ההערכות של צמדי (ביטוי, עטיפה): 58,389,604.
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:231 | S0_next | 4,170,686 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:232 | S1_next | 4,170,686 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:233 | S2_next | 4,170,686 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:234 | S3_next | 4,170,686 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:235 | S4_next | 4,170,686 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:236 | S5_next | 4,170,686 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:237 | S6_next | 4,170,686 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:238 | G0_next | 4,170,686 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:239 | G1_next | 4,170,686 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:240 | G2_next | 4,170,686 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:241 | G3_next | 4,170,686 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:242 | G4_next | 4,170,686 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:243 | G5_next | 4,170,686 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:244 | G6_next | 4,170,686 | 0 | 0 |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:246 - **(M5.3)** נבדקו 5,040 תמורות של S. מתאימות לכל צעדי הבנייה: 0.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:247 - התמורות עם הכי הרבה התאמות בבנייה: [{pi: [3, 4, 6, 0, 1, 2, 5], train: 1, test: 0}, {pi: [0, 6, 5, 4, 1, 3, 2], train: 1, test: 0}, {pi: [0, 6, 5, 1, 4, 3, 2], train: 1, test: 0}, {pi: [0, 6, 4, 5, 1, 3, 2], train: 1, test: 0}, {pi: [0, 6, 4, 1, 5, 3, 2], train: 1, test: 0}].
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:248 - תמורה שתלויה ב־Abc: {1: {train_pairs: 121, test_pairs: 121, perms_matching_all_train: 0}, 2: {train_pairs: 125, test_pairs: 123, perms_matching_all_train: 0}, 3: {train_pairs: 128, test_pairs: 128, perms_matching_all_train: 0}, 4: {train_pairs: 121, test_pairs: 115, perms_matching_all_train: 0}, 5: {train_pairs: 121, test_pairs: 141, perms_matching_all_train: 0}, 6: {train_pa
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:254 | M2 יחס לינארי בשלשות, מקדמים עד 16, mod_N | 35936 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:255 | M2 יחס לינארי בשלשות, מקדמים עד 16, mod_16 | 35910 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:256 | M2 יחס לינארי בשלשות, מקדמים עד 16, mod_3 | 34606 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:257 | M2 יחס לינארי בשלשות, מקדמים עד 16, mod_49 | 35936 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:258 | M2 יחס לינארי בשלשות, מקדמים עד 16, mod_11 | 35910 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:259 | M2 יחס לינארי בשלשות, מקדמים עד 16, mod_17 | 35936 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:260 | M2 יחס לינארי בשלשות, מקדמים עד 16, mod_37 | 35936 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:261 | M2 יחס לינארי בשלשות, מקדמים עד 16, integers | 35936 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:262 | M2 יחס אפיני בשלשות מודולו |D|, כל גודל מקדמים (שלם, לפי חזקות ראשוני) | N^3 | חזקות ראשוני: 16:0, 3:0, 49:0, 11:0, 17:0, 37:0 | אין |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:263 | M2 יחס אפיני בשלשות על המספרים השלמים (דרגה מעל Q) | כל המקדמים | דרגה 4 | אין |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:264 | M3 העתקה אפינית מעל GF(2), סדר 1 (24 ביטים) | 24 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:265 | M3 סיבוב/הזזה ועוד XOR של קבוע | 70 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:266 | M3 LFSR לכל ביט (Berlekamp–Massey) | 24 | 24 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:267 | M4 רקורסיה אפינית מסדר 1, z מודולו |D| | N^2 | כל חזקות הראשוני: 16:0, 3:0, 49:0, 11:0, 17:0, 37:0 | אין |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:268 | M4 רקורסיה אפינית מסדר 1, rank מודולו C(37,6) | C^2 | כל חזקות הראשוני: 16:0, 3:0, 7:0, 11:0, 17:0, 37:0 | אין |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:269 | M4 רקורסיה אפינית מסדר 1, Abc מודולו 7 | 49 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:270 | M4 רקורסיה אפינית מסדר 2, z מודולו |D| | N^3 | כל חזקות הראשוני: 16:0, 3:0, 49:0, 11:0, 17:0, 37:0 | אין |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:271 | M4 רקורסיה אפינית מסדר 2, rank מודולו C(37,6) | C^3 | כל חזקות הראשוני: 16:0, 3:0, 7:0, 11:0, 17:0, 37:0 | אין |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:272 | M4 רקורסיה אפינית מסדר 2, Abc מודולו 7 | 343 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:273 | M4 העתקה אפינית מעל GF(2), סדר 2 (24 ביטים) | 24 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:274 | M5 דקדוק סימבולי, 14 רכיבי יעד (S ו־G) | 58389604 | 0 | 0 |
+  - [x] (מדידה) examiner_recomputation/REPORT_investigation2.md:275 | M5 תמורה של S (5,040) | 5040 | 0 | 0 |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:277 - **(M6.2) האם נוסחה למצב המלא עברה את קריטריון ההצלחה:** שקר.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:278 - **לכן, לפי הפרוטוקול, הרשומה ה־1,750 לא חושבה.** אין נוסחה שעברה, ולכן אין צעד מוכח להציג.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:282 - **מה שנשאר מוכח:** המרחב קשיח וממוספר באופן חד־ערכי, ולרצף יש ייצוג דטרמיניסטי מלא (סעיף 21 בדוח המתוקן).
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:283 - **מה שנמצא כאן:** בתוך המשפחות שנבדקו בחקירה 2, אין נוסחה קומפקטית שעוברת את קריטריון ההצלחה. בכל המשפחות, פרט ל־BM, אין אפילו נוסחה שמתאימה לכל צעדי הבנייה. ‏BM מתאים לבנייה מעצם הבנייה, אבל אף LFSR שהוא מצא לא משחזר את חלק הבדיקה במלואו (סעיף 4).
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:284 - **מה לא נבדק:**
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:285 - פולינומים מדרגה `2` ומעלה מודולו |D|.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:286 - ביטויים בעומק גדול מ־`3`.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:287 - פונקציות של התאריך.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:288 - מחוללים לא לינאריים מעל GF(2).
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:289 - תלות בזיכרון של יותר משני צעדים.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:290 - טענה על משפחות אלה דורשת חקירה נפרדת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:295 - `i2_data.py`: חילוץ הנתונים, ‏M0.1–M0.2.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:296 - `i2_selftest.py`: האימות הסינתטי, ‏M0.3–M0.8.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:297 - `i2_modules.py`: מודולים `1–5`, והטבלה המאוחדת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:298 - `render2.py`: יצירת הדוח הזה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2.md:299 - `check2.py`: הבודק.
+- [x] #272 `examiner_recomputation/REPORT_investigation2_review.md`
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:5 - **מסקנת חקירה 2 נשארת בתוקף:** בתוך המשפחות שנבדקו אין נוסחה קומפקטית ל־f שעוברת את קריטריון ההצלחה (סעיף 7 בדוח חקירה 2).
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:6 - **מה הביקורת מצאה:** הפרות בתוך העבודה עצמה, ואחת מהן נמצאה דווקא בתיקון. כולן תועדו, הוכחו כשגויות בחישוב, ותוקנו.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:7 - **ביקורת חיובית לכל הצינור:** על רצף ביקורת שיש לו נוסחה ידועה, הצינור מצא את הנוסחה וחישב נכון את הצעד הבא: אמת, אמת. כלומר, הצינור מסוגל לגלות מבנה כשהוא קיים.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:12 - **איך זה קרה:** בחיפוש המלא במקדמים עד `16`, צירופים שבהם a, ‏b ו־c כולם אפס מודולו m נספרו כיחסים. יחס כזה מתקיים לכל רצף שהוא.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:13 - **איך נמצא:** בריצה הראשונה, M6.2 ("נוסחה עברה") יצא אמת. בדיקת המקור הראתה שהיחסים שעברו הם מסוג זה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:14 - **הוכחה שזו טעות [ספירה מלאה] (R1.1):** מספר היחסים המנוונים שנספרו, לכל מודולוס: {mod_N: {degenerate_in_bound16: 0, hold_on_data: 0, hold_on_control: 0}, mod_16: {degenerate_in_bound16: 26, hold_on_data: 26, hold_on_control: 26}, mod_3: {degenerate_in_bound16: 1330, hold_on_data: 1330, hold_on_control: 1330}, mod_49: {degenerate_in_bound16: 0, hold_on_data: 0, hold_on_control: 0}, mod_11: {dege
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:15 - כל אחד מהם מתקיים **גם** על הנתונים **וגם** על רצף הביקורת: אמת. לכן הם אינם מידע על המערכת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:16 - **התיקון:** יחס מנוון מוצא במפורש, גם בחיפוש המלא וגם בבדיקת LLL. בנוסף נוסף M2.4, פתרון מלא בכל גודל מקדמים.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:19 - **איך זה קרה:** אותו שורש כמו V1. הווקטור `(0, 0, 0, −|D|)` מתקיים תמיד.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:20 - **איך נמצא, והתיקון:** באותה ריצה, ובאותו תיקון. ‏LLL הוא שיטה מקורבת, ולכן הוחלף כמקור הפסיקה בפתרון המלא של M2.4.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:23 - **הוכחה [חישוב] (R1.2):** הדרגה מעל Q של רצף החזקות השלישיות היא 4, כלומר אין שם יחס. ובכל זאת הביטוי הישן מחזיר אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:24 - **הבדיקה החדשה:** על החזקות השלישיות, הדרגה שווה ל־`4`: אמת. על הרצף החשבוני, הדרגה קטנה מ־`4` (היא 2): אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:27 - **איך זה קרה:** נבחרו דחסנים כלליים, שמחפשים מחרוזות בתים שחוזרות.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:28 - **הראיה שהמבחן היה חלש מראש:** כל הכתובות שונות זו מזו (חקירה 1, סעיף 15), ובכל ערכי dz הריבוי המרבי הוא 1. בפועל, zlib על z נתן 42,064 ביט, מול רף של 41,976.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:29 - **התיקון:** קידוד סדרתי מסתגל, והשוואה לקוד המנייתי המדויק (סעיף 6).
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:32 - **מה קרה:** הקידוד המסתגל של S נתן 38144.91917592882078681966242989731025367528439688047208 ביט. זה מתחת לרף הקבוע, 38,478. התוצאה נראתה כמו "נמצאה דחיסה".
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:33 - **למה זה לא נכון [חישוב]:** הרף הקבוע הוא עיגול כלפי מעלה. הוא גבוה מהקוד המנייתי המדויק ב־1488.98448073143856012305932292054379284553834493590975 ביט. מול הקוד המנייתי, הקידוד המסתגל ארוך ב־1155.90365666025934694272175281785404652082274181638184 ביט. האם הוא מתחת לקוד המנייתי: שקר.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:34 - **אותה תופעה ב־Abc:** הפער בין הרף הקבוע לקוד המנייתי הוא 336.93624132125041608399566416152791568684443118521976 ביט, והקידוד המסתגל ארוך מהקוד המנייתי ב־26.10113059895991867535809056189749631897627018218297 ביט.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:37 - **מה קרה:** הגרסה הראשונה של בדיקת M0.7 בדקה קוד שנכתב בתוך הבדיקה, ולא את פונקציית הספרייה שמודול 5 מריץ.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:38 - **התיקון:** החיפוש הועבר לספרייה, ונבדק שם על ביטויים מעומק `2` ומעומק `3` (דוח חקירה 2, סעיף 1).
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:41 - כלל העצירה של מודול 1.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:42 - אנטרופיה של z, שהיא טריוויאלית כשכל הכתובות שונות.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:43 - "אנטרופיה מקסימלית", שמשמעה השוואה להתפלגות אחידה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:44 - המספור של הרשומה הבאה (האינדקס לעומת המספר הסידורי).
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:52 | התפלגות אחידה | ‏"Shannon" ו"אנטרופיה מקסימלית" בפרוטוקול; הערה שלי על "הגרלה" | ההגדרות עצמן | הוסרה. ההשוואה היא לקודים קונקרטיים: קבוע ומנייתי |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:53 | שקיום f הוא מידע על המערכת | הניסוח לפני סעיף 21 | גלאי הטאוטולוגיות, R3.1 | סווג כתכונת מרחב |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:54 | שדחסן כללי מזהה מבנה | מודול 1 | ‏V4 | הוחלף בקידוד מסתגל |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:55 | ש־LLL מוצא כל יחס | מודול 2 | ‏V2 | הוחלף בפתרון מלא, M2.4 |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:56 | שהתאמה של BM בחלק הבנייה היא ממצא | מודול 3 | ‏BM מתאים לבנייה תמיד | סומן כהתאמה מעצם השיטה |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:57 | שרף קבוע הוא קוד מינימלי | התיקון של מודול 1 | ‏V5 | נוספה השוואה לקוד המנייתי המדויק |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:61 - **בחקירה 1:** הבודק בדק נכונות ולא כיסוי. עשרה מבחנים מהמפרט בוצעו רק חלקית. **התיקון:** בודק כיסוי שמבוסס על יומן שנגזר מהמפרט.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:62 - **בחקירה 2:** הבודק כלל כיסוי מההתחלה. אבל **לא הייתה ביקורת**: לא נבדק שהצינור מסוגל למצוא נוסחה כשהיא קיימת, ולא נבדק אילו טענות מתקיימות על כל רצף. **התיקון:** ביקורת חיובית (R3.2) וגלאי טאוטולוגיות (R3.1).
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:68 | V1 | מודול 2 | מקרה מנוון | ‏M6.2 יצא אמת בריצה הראשונה | ‏R1.1 | הוצאה מפורשת, ו־M2.4 | תוקן |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:69 | V2 | מודול 2, ‏LLL | מקרה מנוון ושיטה מקורבת | אותה ריצה | ‏R1.1 | פתרון מלא, M2.4 | תוקן |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:70 | V3 | האימות הסינתטי | בדיקה ריקה | קריאת הקוד | ‏R1.2 | בדיקות דרגה אמיתיות | תוקן |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:71 | V4 | מודול 1 | מבחן חלש | ניתוח התוצאות | ריבוי dz, ותוצאות הדחסנים | ‏R2 | תוקן |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:72 | V5 | התיקון של מודול 1 | כמעט־ממצא שגוי | השוואה לקוד המנייתי | ‏R2.2 | נוספה השוואה מנייתית | תוקן |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:73 | V6 | ‏M0.7 | בדיקת קוד אחר | קריאת הקוד | ‏M0.7 החדש | הבדיקה עברה לספרייה | תוקן |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:74 | V7 | הפרוטוקול | תכנון | לפני ההרצה | — | באישורך | תוקן |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:79 - ההסתברויות של מעריך KT מסתכמות בדיוק ל־`1`, בחשבון של שברים: אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:80 - רצף S קבוע: 404.72297161679501306251807706621126928212288865622621 ביט, מול רף של 11,000. מתחת לרף: אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:81 - ‏Abc מחזורי, במודל מסדר `1`: 136.38733922892303338476232968750456440143919858560173 ביט, מול רף של 2,100. מתחת לרף: אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:87 | Abc, סדר `0` | 4936.16488927770950259136242640036958063213183899696320 | 5,247 | 4910.06375867874958391600433583847208431315556881478023 | שקר |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:88 | Abc, סדר `1` | 5013.79542444792809448521016164159485338118022843631911 | 5,247 | 4910.06375867874958391600433583847208431315556881478023 | — |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:89 | S, עם אילוץ הסכום | 38144.91917592882078681966242989731025367528439688047208 | 38,478 | 36989.01551926856143987694067707945620715446165506409024 | שקר |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:90 | z = ‏S ו־Abc | 43081.08406520653028941102485629767983430741623587743529 | 41,976 | 41899.07927794731102379294501291792829146761722387887047 | שקר |
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:92 - **הקביעה:** הקידוד המסתגל ארוך מהקוד המנייתי המדויק בכל רצף. ההפרשים: ‏S ‏1155.90365666025934694272175281785404652082274181638184, ‏Abc ‏26.10113059895991867535809056189749631897627018218297, ‏z ‏1182.00478725921926561807984337975154283979901199856482 ביט. **לא נמצאה דחיסה.**
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:95 - **רצף הביקורת:** `z_c(t) = (7919·t + z_0) mod |D|`. המכפיל זר ל־|D|: אמת. הכתובות שונות זו מזו: אמת. כל המצבים ב־Δ: אמת. הקידוד החוזר מדויק: אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:96 - **על הנתונים:** {sumG_eq_36_all: אמת, sumS_eq_31_all: אמת, span_identity_all: אמת, one_T_dG_zero_all_steps: אמת, G_ge_gmin_all: אמת, addresses_distinct_(f_exists): אמת, perturbation_two_adjacent_gaps: אמת, Q_max: 24, y_min: 11, rowsum_min: 39, rowsum_max: 187, E4_Q_le_23_count: 1748, E7_count: 1746}.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:97 - **על רצף הביקורת:** {sumG_eq_36_all: אמת, sumS_eq_31_all: אמת, span_identity_all: אמת, one_T_dG_zero_all_steps: אמת, G_ge_gmin_all: אמת, addresses_distinct_(f_exists): אמת, perturbation_two_adjacent_gaps: אמת, Q_max: 27, y_min: 13, rowsum_min: 38, rowsum_max: 187, E4_Q_le_23_count: 1747, E7_count: 1746}.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:98 - **מסווגות כתכונות מרחב** (מתקיימות על שני הרצפים, ולכן אינן מידע על המערכת): [sumG_eq_36_all, sumS_eq_31_all, span_identity_all, one_T_dG_zero_all_steps, G_ge_gmin_all, addresses_distinct_(f_exists), perturbation_two_adjacent_gaps].
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:99 - **מסווגות כתכונות נתונים** (הערך שונה בין הרצפים): [Q_max, y_min, rowsum_min, E4_Q_le_23_count].
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:100 - **לא סווגו**, כי הערך המספרי יצא זהה בשני הרצפים: [rowsum_max, E7_count].
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:103 - לרצף הביקורת יש נוסחה ידועה: `z_c(t+1) = z_c(t) + 7919 (mod |D|)`, כלומר `a = 1`, `b = 7919`.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:104 - **פותר M4.1 על רצף הביקורת,** לכל חזקת ראשוני: {16: {train_solutions: 1, contains_true: אמת, passing_test: 1}, 3: {train_solutions: 1, contains_true: אמת, passing_test: 1}, 49: {train_solutions: 1, contains_true: אמת, passing_test: 1}, 11: {train_solutions: 1, contains_true: אמת, passing_test: 1}, 17: {train_solutions: 1, contains_true: אמת, passing_test: 1}, 37: {train_solutions: 1, contains_tr
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:105 - **הצעד הבא לפי הנוסחה:** 2,145,657. **הערך האמיתי:** 2,145,657. תואם: אמת.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:109 - **חקירה 2:** אין שינוי במסקנה. עכשיו היא גם נשענת על ביקורת חיובית, שמראה שהצינור היה מוצא נוסחה אילו הייתה קיימת במשפחה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:110 - **דחיסה:** הקביעה מנוסחת כעת מול הקוד המנייתי המדויק. **לא נמצאה דחיסה.**
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:111 - **מרחב מול נתונים:** יש רשימה מחושבת של הטענות שהן תכונות מרחב ושל הטענות שהן תכונות נתונים (R3.1).
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:115 - `inv2/review/r_fixes.py`: חישובי R1.1–R3.2.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:116 - `inv2/review/render_review.py`: יצירת הדוח הזה.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:117 - `inv2/review/check_review.py`: הבודק.
+  - [x] (טענה) examiner_recomputation/REPORT_investigation2_review.md:118 - `inv2/review/make_review.sh`: מריץ את כולם, אחרי `inv2/make_inv2.sh`.
+- [x] #273 `examiner_recomputation/inputs/structural_breaks_REPORT.md`
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:3 - **קוד:** `check_uniform_dependence.py`
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:4 - **פלט גולמי:** `check_uniform_dependence_output.txt`
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:5 - **קלט:** `R1/data/stage2_colex_formal.csv`, ו־`structural_breaks_results_original.json` (תוצאות ניתוח השברים המקורי)
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:9 **המיקום** של כל עשרת השברים נקבע מהנתונים בלבד, בלי מודל. **הקיום** שלהם, כלומר ההחלטה שבתאריך מסוים מתחיל משטר חדש, דורש מודל:
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:10 - 4 שברים נשמרים בכל המודלים שנבדקו.
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:11 - 6 שברים נשענים על המודל האחיד בלבד. אחד מהם הוא השבר שמגדיר את תחילת S11.
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:17 | P0 | הרצה חוזרת של המודל המקורי. התקבלו 10 שברים, זהים לחלוקה הקיימת | כן. הבדיקה רק מאמתת את השחזור |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:18 | P1 | לכל שבר: אילו מיקומים מתיישבים עם טווחי הערכים (N_A, ‏K, כלל ההפרדה) של שני המקטעים הסמוכים לו | לא. מתבסס על טווחי הערכים בלבד |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:19 | P2 | האם אפשר לאחד שני מקטעים סמוכים בלי לחרוג מטווחי הערכים | לא |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:20 | P3 | אותה שיטת חלוקה, עם מודל אחר: תדירות חופשית לכל ערך במקום תדירות אחידה | לא. זה מודל אחר, עם הנחות משלו |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:21 | P4 | שברים בהתפלגות הימים בשבוע, מהניתוח המקורי | לא. מתבסס על ספירות בלבד |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:27 | 1 | 1971-12-07 (תחילת S2) | ‏N_A 39→36, ‏K 39→8 | 3 מיקומים אפשריים | לא נמצא | — | **תלוי במודל** |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:28 | 2 | 1972-01-04 (סוף S2) | חזרה ל־39/39 | מיקום יחיד: מיד אחרי השורה מ־21.12.1971 שמפרה את כלל ההפרדה | לא נמצא | — | **תלוי במודל.** ‏S2 קיים רק כשכלל ההפרדה מוגדר כחוק קשיח |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:29 | 3 | 1982-01-19 | ‏N_A 39→40 | המופע הראשון של הערך 40 | לא נמצא | — | **תלוי במודל** |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:30 | 4 | 1986-06-17 | ‏N_A 40→42 | המופע הראשון של ערך גדול מ־40 | **נמצא, בדיוק באותה שורה** | 38 שורות לפני | **עמיד** |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:31 | 5 | 1990-11-13 | ‏N_A 42→45 | המופע הראשון של ערך גדול מ־42 | לא נמצא | — | **תלוי במודל** |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:32 | 6 | 1993-09-14 | ‏N_A 45→49 | המופע הראשון של ערך גדול מ־45 | לא נמצא | — | **תלוי במודל** |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:33 | 7 | 2000-07-08 | ‏N_A 49→45 | מיד אחרי המופע האחרון של ערך גדול מ־45 | לא נמצא | **בדיוק באותה שורה** | **עמיד** (ראיה חיצונית) |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:34 | 8 | 2004-03-12 | ‏N_A 45→34, ‏K 45→10, ההפרדה מסתיימת | 4 מיקומים אפשריים | **נמצא, בדיוק באותה שורה** | — | **עמיד** |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:35 | 9 | 2009-02-28 | ‏N_A 34→37, ‏K 10→8 | 7 מיקומים אפשריים | **נמצא, בדיוק באותה שורה** | — | **עמיד** |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:36 | 10 | **2011-03-05 (תחילת S11)** | ‏K 8→7 | מיד אחרי המופע האחרון של Abc = 8 | לא נמצא | — | **תלוי במודל** |
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:40 1. **מיקום השברים לא תלוי בהנחה האחידה.** בכל עשרת השברים, המודל האחיד בחר נקודה בקצה טווח המיקומים האפשריים, וזו נקודה שהנתונים קובעים לבד:
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:41 - **כשהטווח גדל:** המופע הראשון של ערך גבוה חדש.
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:42 - **כשהטווח קטן:** השורה שאחרי המופע האחרון של הערך הגבוה.
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:43 2. **קיום השברים תלוי במודל.** לפי P2, כל זוג מקטעים סמוכים אפשר לאחד בלי לחרוג מטווחי הערכים. לכן הטווחים לבדם לא מחייבים אף שבר.
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:44 - 4 שברים נשמרים בכל המודלים: ‏1986-06-17, ‏2000-07-08, ‏2004-03-12, ‏2009-02-28.
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:45 - 6 שברים נשענים על המודל האחיד בלבד.
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:46 3. **השבר שמגדיר את S11.** במודל הלא אחיד, S10 ו־S11 מתאחדים למשטר אחד שמתחיל ב־2009-02-28, עם N_A = 37 ו־K = 8.
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:47 - **עובדה שלא תלויה במודל:** ‏Abc = 8 לא מופיע באף אחת מ־1,749 השורות שאחרי 2011-03-01. לכן "K = 7 מאז 2011-03-05" הוא תיאור נכון.
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:48 - **מה שכן תלוי במודל:** הקביעה ש־S11 הוא משטר נפרד מ־S10.
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:52 גם P3 הוא מודל, ויש לו הנחות משלו:
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:53 - הוא מתייחס לששת הערכים בשורה כשש תצפיות נפרדות.
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:54 - הוא מטיל עונש גבוה על כל מקטע: ‏817, לעומת 25 במודל האחיד.
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:56 לכן אם P3 לא מוצא שבר, אין זו הוכחה שהשבר לא קיים. זה רק אומר שהשבר לא נתמך בכל המודלים שנבדקו.
+  - [x] (טענה) examiner_recomputation/inputs/structural_breaks_REPORT.md:60 כל ממצאי S11 נשענים על המקטע הזה: ‏K = 7, ‏|D| = 16,273,488, ו־1,749 שורות. ההגדרה של S11 כ"התקופה שבה Abc ≤ 7" נשארת תקפה גם בלי ההנחה האחידה. ההצגה של S11 כמשטר נפרד, בעיקר מול S10, תלויה בה.
+  - [x] (בדיקה) קובץ הקלט שהבודק ציטט ממנו (examiner_recomputation/REPORT_corrected_research.md:597 R1); הקוד check_uniform_dependence.py והפלט שהוא מציין אינם בתיקייה זו (ייבדקו אם יופיעו בהמשך המלאי)
+- [x] #274 `examiner_recomputation/inv2/check2.py`
+  - [x] (שיטה) examiner_recomputation/inv2/check2.py:18 בודק ערכים: כל סימון ⟦key|path|sep|shown⟧ בדוח מושווה לערך ב־sources2.json
+  - [x] (שיטה) examiner_recomputation/inv2/check2.py:26 אוסר ספרות חופשיות מחוץ לסימונים, פרט לרשימה לבנה בקוד
+  - [x] (בדיקה) examiner_recomputation/inv2/check2.py:41 9 אילוצי עקביות (M0.2, train+test = n, האינדקס הבא, בדיקות עצמיות, BM 10, M2.4, M6.2 מול הפסיקות, BM test totals, סכום הערכות M5)
+  - [x] (בדיקה) examiner_recomputation/inv2/check2.py:54 מפת כיסוי: לכל פריט M ביומן מפתחות חובה שמוצגים בדוח
+  - [x] (בדיקה) הרצה חוזרת: mapping/recompute/examiner/check2.output.txt → marked values: 586 ; consistency constraints: 9 ; M items: 30 ; errors: 0
+- [x] #275 `examiner_recomputation/inv2/i2_data.py`
+  - [x] (שיטה) examiner_recomputation/inv2/i2_data.py:10 קורא את jspreadsheet.xlsx דרך xcommon.load, בונה X, Abc, rank colex, z = 7·rank + Abc − 1, G, S לכל שורת S11
+  - [x] (נתונים) examiner_recomputation/inv2/i2_data.py:16 כותב seq.json ו־S_train.json (874 הראשונים)
+  - [x] (הגדרה) examiner_recomputation/inv2/i2_data.py:21 M0.1: n, טווח t, בנייה 0..873 (874), בדיקה 874..n−1, זוגות 873/n−874, שלשות 872/n−874, האינדקס הבא n והמספר הסידורי n+1
+  - [x] (בדיקה) examiner_recomputation/inv2/i2_data.py:28 M0.2: השוואה ל־sources.json של חקירה 1: z ראשון/אחרון, n, ממוצע dz, שונות dz, min/max dz, z שונים, השורה הראשונה
+- [x] #276 `examiner_recomputation/inv2/i2_lib.py`
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:12 d50: חיתוך ל־50 ספרות (ROUND_DOWN), דיוק 130
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:19 factorize: חלוקה ניסיונית
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:28 crt_pair: שארית סינית
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:37 affine1_solutions_mod_q / affine2_solutions_mod_q: חיפוש מלא של (a,b) / (a,b,c) מודולו q
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:64 rational_affine1/2: פתרון רציונלי מדויק מהמשוואות הראשונות
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:95 gf2_solve: אלימינציה מעל GF(2); affine_gf2_rows
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:124 berlekamp_massey ו־lfsr_predict_next
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:143 triple_relations_exhaustive: חיפוש מלא |a|,|b|,|c| ≤ bound, מוציא מנוונים מודולו mod
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:163 lll: LLL מדויק בשברים
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:188 lll_triple_relations: סריג יחסים בשלשות, מוציא מנוונים
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:206 compressed_sizes: zlib 9, bz2 9, lzma 9e
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:210 entropy_exact: H = log2 n − (1/n)Σ c log2 c
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:217 symbolic_search: דקדוק E1/E2/E3, פעולות + − min max, raw ו־mod 32, סינון מקדים על 8 שורות ואימות מלא
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:256 eval_expression_on: הערכה חוזרת בטוחה של ביטוי
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:279 triple_relations_mod_q_complete: כל (a,b,c,d) מודולו q
+  - [x] (שיטה) examiner_recomputation/inv2/i2_lib.py:294 rank_over_Q: דרגה מדויקת
+- [x] #277 `examiner_recomputation/inv2/i2_modules.py`
+  - [x] (הגדרה) examiner_recomputation/inv2/i2_modules.py:3 Train t=0..873; test t=874..1748; זוגות 873/875; שלשות 872/875
+  - [x] (בדיקה) examiner_recomputation/inv2/i2_modules.py:24 מודול 1: z ב־3 בתים, dz mod N, S בבתים; דחיסה מול רף; אנטרופיה של S0..S6, 24 ביטים של z ו־dz
+  - [x] (בדיקה) examiner_recomputation/inv2/i2_modules.py:49 מודול 2: יחסים בשלשות עד 16 (mod N, חזקות ראשוני, שלמים), LLL על 8 שלשות, פתרון מלא מודולו כל חזקת ראשוני, דרגה מעל Q
+  - [x] (בדיקה) examiner_recomputation/inv2/i2_modules.py:84 מודול 3: GF(2) אפיני לכל ביט, 70 סיבובים/הזזות + XOR, BM לכל ביט
+  - [x] (בדיקה) examiner_recomputation/inv2/i2_modules.py:118 מודול 4: סדר 1 ו־2 עבור z, rank, Abc; פתרון רציונלי; GF(2) מסדר 2
+  - [x] (בדיקה) examiner_recomputation/inv2/i2_modules.py:157 מודול 5: חיפוש סימבולי ל־14 רכיבי S ו־G; 5,040 תמורות של S; תמורה מותנית ב־Abc; G − S קבוע
+  - [x] (בדיקה) examiner_recomputation/inv2/i2_modules.py:192 מודול 6: טבלה מאוחדת ו־M6.2 (האם נוסחה למצב המלא עברה)
+- [x] #278 `examiner_recomputation/inv2/i2_selftest.py`
+  - [x] (בדיקה) examiner_recomputation/inv2/i2_selftest.py:19 M0.3: רקורסיה מסדר 1 שנשתלה (5,12345) ומסדר 2 (3,7,1001) מודולו N; רציונלי (4,−9) ו־(2,3,5); זרע קבוע 20261113
+  - [x] (בדיקה) examiner_recomputation/inv2/i2_selftest.py:45 M0.4: העתקה אפינית מעל GF(2) שנשתלה
+  - [x] (בדיקה) examiner_recomputation/inv2/i2_selftest.py:63 M0.5: LFSR באורך 10 שנשתל
+  - [x] (בדיקה) examiner_recomputation/inv2/i2_selftest.py:73 M0.6: LCG (5,777) — יחס (5,−6,1,0), LLL, פתרון מלא מודולו q; דרגה מעל Q לרצף חשבוני ולחזקות שלישיות
+  - [x] (בדיקה) examiner_recomputation/inv2/i2_selftest.py:90 M0.7: ביטוי (S2+S5) mod 32 ו־max(S1−S3, G6) על וקטורי S אמיתיים; תמורה (3,0,6,1,5,2,4)
+  - [x] (בדיקה) examiner_recomputation/inv2/i2_selftest.py:115 M0.8: רצף חוזר נדחס מתחת לרף
+- [x] #279 `examiner_recomputation/inv2/make_inv2.sh`
+  - [x] (שיטה) examiner_recomputation/inv2/make_inv2.sh:3 קלט: jspreadsheet.xlsx ו־results/sources.json של חקירה 1; פלט: inv2/results/* ו־REPORT_investigation2.md
+  - [x] (שיטה) examiner_recomputation/inv2/make_inv2.sh:7 סדר: i2_data → i2_selftest → i2_modules → render2 --mark → check2 → render2
+  - [x] (בדיקה) הרצה חוזרת על עותק ב־scratchpad (inv2run) הופעלה; ההשוואה לפלטים נרשמת בקובצי הפלט #283 ואילך
+- [x] #280 `examiner_recomputation/inv2/mark.py`
+  - [x] (שיטה) examiner_recomputation/inv2/mark.py:1 מסמן פריטים ביומן (סטטוס וראיה) ומחשב מחדש את חלק ד׳ (סיכום מספרי) מתוך שורות הטבלאות
+  - [x] (בדיקה) הגיבוב שונה מזה שב־REGISTRY.md:61 (נרשם ב־#269); 34 שורות בשני המקרים
+- [x] #281 `examiner_recomputation/inv2/render2.py`
+  - [x] (שיטה) examiner_recomputation/inv2/render2.py:7 ממזג m0.json, selftest.json, modules.json ל־sources2.json (מפתח ייחודי)
+  - [x] (שיטה) examiner_recomputation/inv2/render2.py:23 V/KL: כל ערך בדוח נמשך מהמקורות; במצב --mark מסומן ⟦key|path|sep|shown⟧ לבודק
+  - [x] (שיטה) examiner_recomputation/inv2/render2.py:34 יוצר את סעיפים מבוא, 1–9 של REPORT_investigation2.md; הטקסט הקבוע זהה לזה שנקרא ב־#271
+  - [x] (טענה) examiner_recomputation/inv2/render2.py:193 מה לא נבדק: פולינומים מדרגה ≥2, עומק >3, פונקציות של התאריך, מחוללים לא לינאריים, זיכרון >2
+- [x] #282 `examiner_recomputation/inv2/results/S_train.json`
+  - [x] (נתונים) examiner_recomputation/inv2/results/S_train.json:1 רשימה של 874 איברים; ראשון [1, 14, 1, 1, 4, 4, 6], אחרון [2, 5, 13, 0, 0, 0, 11]
+  - [x] (בדיקה) הרצה חוזרת של make_inv2.sh על עותק: הקובץ זהה בבייטים (mapping/recompute/examiner/inv2/)
+- [x] #283 `examiner_recomputation/inv2/results/m0.json`
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.1_n_records] 1749
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.1_t_range] [0, 1748]
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.1_train_records_t] [0, 873]
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.1_test_records_t] [874, 1748]
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.1_train_count] 874
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.1_test_count] 875
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.1_order1_train_pairs] 873
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.1_order1_test_pairs] 875
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.1_order2_train_triples] 872
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.1_order2_test_triples] 875
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.1_next_record_index] 1749
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.1_next_record_ordinal] 1750
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.2_crosscheck_with_investigation1] {"z_first_last": true, "n": true, "mean_dz": true, "var1_dz": true, "min_max_dz": true, "distinct_z": true, "first_row": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0.json:1 [M0.2_all_equal] true
+  - [x] (בדיקה) הרצה חוזרת של make_inv2.sh על עותק: הקובץ זהה בבייטים (mapping/recompute/examiner/inv2/)
+- [x] #284 `examiner_recomputation/inv2/results/m0_output.txt`
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:1 M0.1_n_records = 1749
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:2 M0.1_t_range = [0, 1748]
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:3 M0.1_train_records_t = [0, 873]
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:4 M0.1_test_records_t = [874, 1748]
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:5 M0.1_train_count = 874
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:6 M0.1_test_count = 875
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:7 M0.1_order1_train_pairs = 873
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:8 M0.1_order1_test_pairs = 875
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:9 M0.1_order2_train_triples = 872
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:10 M0.1_order2_test_triples = 875
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:11 M0.1_next_record_index = 1749
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:12 M0.1_next_record_ordinal = 1750
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:13 M0.2_crosscheck_with_investigation1 = {'z_first_last': True, 'n': True, 'mean_dz': True, 'var1_dz': True, 'min_max_dz': True, 'distinct_z': True, 'first_row': True}
+  - [x] (מדידה) examiner_recomputation/inv2/results/m0_output.txt:14 M0.2_all_equal = True
+  - [x] (בדיקה) הרצה חוזרת של make_inv2.sh על עותק: הקובץ זהה בבייטים (mapping/recompute/examiner/inv2/)
+- [x] #285 `examiner_recomputation/inv2/results/modules.json`
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [N] 16273488
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [C] 2324784
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M1.1_z_bytes] 5247
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M1.1_z_baseline_bits] 41976
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M1.1_z_compressed_bits] {"zlib_9": 42064, "bz2_9": 45936, "lzma_9e": 42464}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M1.1_z_any_compressor_below_baseline] false
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M1.2_dz_mod_N_reconstructs_z_given_z0] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M1.2_dz_baseline_bits] 41952
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M1.2_dz_compressed_bits] {"zlib_9": 42040, "bz2_9": 45760, "lzma_9e": 42432}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M1.2_dz_any_compressor_below_baseline] false
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M1.3_S_bytes] 12243
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M1.3_S_baseline_bits] 38478
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M1.3_S_compressed_bits] {"zlib_9": 54096, "bz2_9": 50664, "lzma_9e": 48384}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M1.3_S_any_compressor_below_baseline] false
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M1.4_entropy] {"S0": {"values": 24, "H": "3.73211040345240515045198264769393986869878040323137"}, "S1": {"values": 25, "H": "3.71256020577522529585573786634590909045463780557322"}, "S2": {"values": 26, "H": "3.70424861378335842823746942397210006533445049148173"}, "S3": {"values": 25, "H": "3.68874974021742211776462734642275086313281917945651"}, "S4": {"values": 26, "H": "3.73393469655101155849487769015857757424623516158564"}, "S5": {"values": 22, "H": "3.71084392402818947296472864577449893357734669418060"}, "
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M2_triples_train_test] [872, 875]
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M2.1-2.2_exhaustive_triple_relations_bound16] {"mod_N": {"tried": 35936, "note": "excludes degenerate relations with a,b,c all = 0 (mod m)", "train_relations": 0, "first_train_relations": [], "test_passing": 0}, "mod_16": {"tried": 35910, "note": "excludes degenerate relations with a,b,c all = 0 (mod m)", "train_relations": 0, "first_train_relations": [], "test_passing": 0}, "mod_3": {"tried": 34606, "note": "excludes degenerate relations with a,b,c all = 0 (mod m)", "train_relations": 0, "first_train_relations": [], "test_passing": 0}, "mo
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M2.3_lll_relations_on_first_8_train_triples] 0
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M2.3_lll_shortest] null
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M2.4_complete_relations_mod_each_prime_power] {"16": {"candidates_abc": 4095, "train_relations": 0, "train_and_test_relations": 0, "examples": []}, "3": {"candidates_abc": 26, "train_relations": 0, "train_and_test_relations": 0, "examples": []}, "49": {"candidates_abc": 117648, "train_relations": 0, "train_and_test_relations": 0, "examples": []}, "11": {"candidates_abc": 1330, "train_relations": 0, "train_and_test_relations": 0, "examples": []}, "17": {"candidates_abc": 4912, "train_relations": 0, "train_and_test_relations": 0, "examples": 
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M2.4_nondegenerate_relation_mod_N_exists_on_train] false
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M2.4_nondegenerate_relation_mod_N_passing_test] false
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M2.4_rank_over_Q_of_train_triples_with_constant] 4
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M2.4_integer_relation_exists_on_train] false
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M3.1_max_z] 16271725
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M3.1_all_below_2^24] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M3.2_gf2_affine_order1] {"consistent_bits_train": [], "ranks": [24, 24, 25, 22, 24, 22, 25, 22, 24, 22, 22, 24, 22, 25, 22, 22, 22, 22, 24, 22, 25, 25, 22, 24], "bits_consistent_train_and_test": []}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M3.3_shift_rotation_family_size] 70
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M3.3_train_matches] []
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M3.3_test_matches] []
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M3.4_berlekamp_massey_per_bit] [{"bit": 0, "L_train": 437, "test_correct": 432, "test_total": 875}, {"bit": 1, "L_train": 437, "test_correct": 418, "test_total": 875}, {"bit": 2, "L_train": 437, "test_correct": 441, "test_total": 875}, {"bit": 3, "L_train": 436, "test_correct": 431, "test_total": 875}, {"bit": 4, "L_train": 437, "test_correct": 435, "test_total": 875}, {"bit": 5, "L_train": 437, "test_correct": 437, "test_total": 875}, {"bit": 6, "L_train": 437, "test_correct": 441, "test_total": 875}, {"bit": 7, "L_train": 4
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M3.4_bits_fully_predicted_on_test] []
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.1_z_mod_prime_powers_of_N] {"16": {"candidates": 256, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "3": {"candidates": 9, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "49": {"candidates": 2401, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "11": {"candidates": 121, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "17": {"candidates": 289, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "37": {"candidates": 
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.1_z_formula_mod_N_exists_passing_test] false
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.1_rank_mod_prime_powers_of_C] {"16": {"candidates": 256, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "3": {"candidates": 9, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "7": {"candidates": 49, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "11": {"candidates": 121, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "17": {"candidates": 289, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "37": {"candidates": 136
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.1_rank_formula_mod_C_exists_passing_test] false
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.1_Abc_mod7] {"7": {"candidates": 49, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.1_Abc_formula_mod7_exists_passing_test] false
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.2_z_mod_prime_powers_of_N] {"16": {"candidates": 4096, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "3": {"candidates": 27, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "49": {"candidates": 117649, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "11": {"candidates": 1331, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "17": {"candidates": 4913, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "37": {"candida
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.2_z_formula_mod_N_exists_passing_test] false
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.2_rank_mod_prime_powers_of_C] {"16": {"candidates": 4096, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "3": {"candidates": 27, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "7": {"candidates": 343, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "11": {"candidates": 1331, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "17": {"candidates": 4913, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "37": {"candidates"
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.2_rank_formula_mod_C_exists_passing_test] false
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.2_Abc_mod7] {"7": {"candidates": 343, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.2_Abc_formula_mod7_exists_passing_test] false
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.1_integers_rational_fit_from_first_pairs] ["1830362/2490351", "-1062160373385/830117"]
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.1_integers_fit_holds_on_train_pairs] 2
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.1_integers_fit_holds_on_test_pairs] 0
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.2_integers_rational_fit_from_first_triples] ["4256898876875/8313317779123", "-9781560121567/8313317779123", "37904864469248963836/8313317779123"]
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.2_integers_fit_holds_on_train] 3
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.2_integers_fit_holds_on_test] 0
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M4.3_gf2_affine_order2] {"consistent_bits_train": [], "ranks": [49, 49, 49, 49, 47, 47, 49, 47, 47, 49, 47, 49, 47, 49, 49, 47, 49, 47, 49, 47, 49, 49, 47, 47], "bits_consistent_train_and_test": []}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M5.1_grammar] {"terminals": 47, "terminal_names": "S0..S6, G0..G6, Abc, c0..c31", "ops": "+ - min max", "depth": 3, "wraps": "raw, mod 32", "forms": "E1=terminal; E2=op(E1,E1); E3=op(E2,E1) or E1-E2"}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M5.2_symbolic_search] {"S0_next": {"evaluations": 4170686, "train_matches": 0, "train_examples": [], "test_passing": [], "test_passing_count": 0}, "S1_next": {"evaluations": 4170686, "train_matches": 0, "train_examples": [], "test_passing": [], "test_passing_count": 0}, "S2_next": {"evaluations": 4170686, "train_matches": 0, "train_examples": [], "test_passing": [], "test_passing_count": 0}, "S3_next": {"evaluations": 4170686, "train_matches": 0, "train_examples": [], "test_passing": [], "test_passing_count": 0}, "S4
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M5.2_total_expression_evaluations] 58389604
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M5.2_components_with_a_passing_expression] []
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M5.3_permutations_scanned] 5040
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M5.3_permutations_matching_all_train] 0
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M5.3_best_permutations_by_train_matches] [{"pi": [3, 4, 6, 0, 1, 2, 5], "train": 1, "test": 0}, {"pi": [0, 6, 5, 4, 1, 3, 2], "train": 1, "test": 0}, {"pi": [0, 6, 5, 1, 4, 3, 2], "train": 1, "test": 0}, {"pi": [0, 6, 4, 5, 1, 3, 2], "train": 1, "test": 0}, {"pi": [0, 6, 4, 1, 5, 3, 2], "train": 1, "test": 0}]
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M5.3_abc_conditioned_permutations] {"1": {"train_pairs": 121, "test_pairs": 121, "perms_matching_all_train": 0}, "2": {"train_pairs": 125, "test_pairs": 123, "perms_matching_all_train": 0}, "3": {"train_pairs": 128, "test_pairs": 128, "perms_matching_all_train": 0}, "4": {"train_pairs": 121, "test_pairs": 115, "perms_matching_all_train": 0}, "5": {"train_pairs": 121, "test_pairs": 141, "perms_matching_all_train": 0}, "6": {"train_pairs": 135, "test_pairs": 130, "perms_matching_all_train": 0}, "7": {"train_pairs": 122, "test_pairs
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M5.4_G_minus_S_constant] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M6.1_table] [{"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_N", "candidates": "35936", "train": "0", "test": "0"}, {"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_16", "candidates": "35910", "train": "0", "test": "0"}, {"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_3", "candidates": "34606", "train": "0", "test": "0"}, {"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_49", "candidates": "35936", "train": "0", "test": "0"}, {"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_11", "candidates"
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules.json:1 [M6.2_a_full_state_formula_passed] false
+  - [x] (בדיקה) הרצה חוזרת של make_inv2.sh על עותק: הקובץ זהה בבייטים (mapping/recompute/examiner/inv2/)
+- [x] #286 `examiner_recomputation/inv2/results/modules_output.txt`
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:1 N = 16273488
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:2 C = 2324784
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:3 M1.1_z_bytes = 5247
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:4 M1.1_z_baseline_bits = 41976
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:5 M1.1_z_compressed_bits = {'zlib_9': 42064, 'bz2_9': 45936, 'lzma_9e': 42464}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:6 M1.1_z_any_compressor_below_baseline = False
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:7 M1.2_dz_mod_N_reconstructs_z_given_z0 = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:8 M1.2_dz_baseline_bits = 41952
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:9 M1.2_dz_compressed_bits = {'zlib_9': 42040, 'bz2_9': 45760, 'lzma_9e': 42432}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:10 M1.2_dz_any_compressor_below_baseline = False
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:11 M1.3_S_bytes = 12243
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:12 M1.3_S_baseline_bits = 38478
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:13 M1.3_S_compressed_bits = {'zlib_9': 54096, 'bz2_9': 50664, 'lzma_9e': 48384}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:14 M1.3_S_any_compressor_below_baseline = False
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:15 M1.4_entropy = {'S0': {'values': 24, 'H': '3.73211040345240515045198264769393986869878040323137'}, 'S1': {'values': 25, 'H': '3.71256020577522529585573786634590909045463780557322'}, 'S2': {'values': 26, 'H': '3.70424861378335842823746942397210006533445049148173'}, 'S3': {'values': 25, 'H': '3.688749740217422117764 ...
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:16 M2_triples_train_test = [872, 875]
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:17 M2.1-2.2_exhaustive_triple_relations_bound16 = {'mod_N': {'tried': 35936, 'note': 'excludes degenerate relations with a,b,c all = 0 (mod m)', 'train_relations': 0, 'first_train_relations': [], 'test_passing': 0}, 'mod_16': {'tried': 35910, 'note': 'excludes degenerate relations with a,b,c all = 0 (mod m)', 'train_relations': 0, 'first_train_rela ...
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:18 M2.3_lll_relations_on_first_8_train_triples = 0
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:19 M2.3_lll_shortest = None
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:20 M2.4_complete_relations_mod_each_prime_power = {'16': {'candidates_abc': 4095, 'train_relations': 0, 'train_and_test_relations': 0, 'examples': []}, '3': {'candidates_abc': 26, 'train_relations': 0, 'train_and_test_relations': 0, 'examples': []}, '49': {'candidates_abc': 117648, 'train_relations': 0, 'train_and_test_relations': 0, 'examples': [] ...
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:21 M2.4_nondegenerate_relation_mod_N_exists_on_train = False
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:22 M2.4_nondegenerate_relation_mod_N_passing_test = False
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:23 M2.4_rank_over_Q_of_train_triples_with_constant = 4
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:24 M2.4_integer_relation_exists_on_train = False
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:25 M3.1_max_z = 16271725
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:26 M3.1_all_below_2^24 = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:27 M3.2_gf2_affine_order1 = {'consistent_bits_train': [], 'ranks': [24, 24, 25, 22, 24, 22, 25, 22, 24, 22, 22, 24, 22, 25, 22, 22, 22, 22, 24, 22, 25, 25, 22, 24], 'bits_consistent_train_and_test': []}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:28 M3.3_shift_rotation_family_size = 70
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:29 M3.3_train_matches = []
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:30 M3.3_test_matches = []
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:31 M3.4_berlekamp_massey_per_bit = [{'bit': 0, 'L_train': 437, 'test_correct': 432, 'test_total': 875}, {'bit': 1, 'L_train': 437, 'test_correct': 418, 'test_total': 875}, {'bit': 2, 'L_train': 437, 'test_correct': 441, 'test_total': 875}, {'bit': 3, 'L_train': 436, 'test_correct': 431, 'test_total': 875}, {'bit': 4, 'L_train': 437,  ...
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:32 M3.4_bits_fully_predicted_on_test = []
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:33 M4.1_z_mod_prime_powers_of_N = {'16': {'candidates': 256, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}, '3': {'candidates': 9, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}, '49': {'candidates': 2401, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}, '11': {'candi ...
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:34 M4.1_z_formula_mod_N_exists_passing_test = False
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:35 M4.1_rank_mod_prime_powers_of_C = {'16': {'candidates': 256, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}, '3': {'candidates': 9, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}, '7': {'candidates': 49, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}, '11': {'candidat ...
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:36 M4.1_rank_formula_mod_C_exists_passing_test = False
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:37 M4.1_Abc_mod7 = {'7': {'candidates': 49, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:38 M4.1_Abc_formula_mod7_exists_passing_test = False
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:39 M4.2_z_mod_prime_powers_of_N = {'16': {'candidates': 4096, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}, '3': {'candidates': 27, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}, '49': {'candidates': 117649, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}, '11': {'c ...
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:40 M4.2_z_formula_mod_N_exists_passing_test = False
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:41 M4.2_rank_mod_prime_powers_of_C = {'16': {'candidates': 4096, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}, '3': {'candidates': 27, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}, '7': {'candidates': 343, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}, '11': {'candi ...
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:42 M4.2_rank_formula_mod_C_exists_passing_test = False
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:43 M4.2_Abc_mod7 = {'7': {'candidates': 343, 'train_solutions': 0, 'train_and_test_solutions': 0, 'examples': []}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:44 M4.2_Abc_formula_mod7_exists_passing_test = False
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:45 M4.1_integers_rational_fit_from_first_pairs = ['1830362/2490351', '-1062160373385/830117']
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:46 M4.1_integers_fit_holds_on_train_pairs = 2
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:47 M4.1_integers_fit_holds_on_test_pairs = 0
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:48 M4.2_integers_rational_fit_from_first_triples = ['4256898876875/8313317779123', '-9781560121567/8313317779123', '37904864469248963836/8313317779123']
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:49 M4.2_integers_fit_holds_on_train = 3
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:50 M4.2_integers_fit_holds_on_test = 0
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:51 M4.3_gf2_affine_order2 = {'consistent_bits_train': [], 'ranks': [49, 49, 49, 49, 47, 47, 49, 47, 47, 49, 47, 49, 47, 49, 49, 47, 49, 47, 49, 47, 49, 49, 47, 47], 'bits_consistent_train_and_test': []}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:52 M5.1_grammar = {'terminals': 47, 'terminal_names': 'S0..S6, G0..G6, Abc, c0..c31', 'ops': '+ - min max', 'depth': 3, 'wraps': 'raw, mod 32', 'forms': 'E1=terminal; E2=op(E1,E1); E3=op(E2,E1) or E1-E2'}
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:53 M5.2_symbolic_search = {'S0_next': {'evaluations': 4170686, 'train_matches': 0, 'train_examples': [], 'test_passing': [], 'test_passing_count': 0}, 'S1_next': {'evaluations': 4170686, 'train_matches': 0, 'train_examples': [], 'test_passing': [], 'test_passing_count': 0}, 'S2_next': {'evaluations': 4170686, 'train_matches' ...
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:54 M5.2_total_expression_evaluations = 58389604
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:55 M5.2_components_with_a_passing_expression = []
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:56 M5.3_permutations_scanned = 5040
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:57 M5.3_permutations_matching_all_train = 0
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:58 M5.3_best_permutations_by_train_matches = [{'pi': [3, 4, 6, 0, 1, 2, 5], 'train': 1, 'test': 0}, {'pi': [0, 6, 5, 4, 1, 3, 2], 'train': 1, 'test': 0}, {'pi': [0, 6, 5, 1, 4, 3, 2], 'train': 1, 'test': 0}, {'pi': [0, 6, 4, 5, 1, 3, 2], 'train': 1, 'test': 0}, {'pi': [0, 6, 4, 1, 5, 3, 2], 'train': 1, 'test': 0}]
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:59 M5.3_abc_conditioned_permutations = {'1': {'train_pairs': 121, 'test_pairs': 121, 'perms_matching_all_train': 0}, '2': {'train_pairs': 125, 'test_pairs': 123, 'perms_matching_all_train': 0}, '3': {'train_pairs': 128, 'test_pairs': 128, 'perms_matching_all_train': 0}, '4': {'train_pairs': 121, 'test_pairs': 115, 'perms_matching_all_tra ...
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:60 M5.4_G_minus_S_constant = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:61 M6.1_table = [{'family': 'M2 יחס לינארי בשלשות, מקדמים עד 16, mod_N', 'candidates': '35936', 'train': '0', 'test': '0'}, {'family': 'M2 יחס לינארי בשלשות, מקדמים עד 16, mod_16', 'candidates': '35910', 'train': '0', 'test': '0'}, {'family': 'M2 יחס לינארי בשלשות, מקדמים עד 16, mod_3', 'candidates': '34606', 'trai ...
+  - [x] (מדידה) examiner_recomputation/inv2/results/modules_output.txt:62 M6.2_a_full_state_formula_passed = False
+  - [x] (בדיקה) הרצה חוזרת של make_inv2.sh על עותק: הקובץ זהה בבייטים (mapping/recompute/examiner/inv2/)
+- [x] #287 `examiner_recomputation/inv2/results/report2_marked.md`
+  - [x] (מדידה) examiner_recomputation/inv2/results/report2_marked.md:1 # חקירה 2: זיהוי פונקציית המעבר f וחישוב הצעד הבא
+  - [x] (מדידה) examiner_recomputation/inv2/results/report2_marked.md:3 ## מבוא: מטרה, מסגרת וכללים
+  - [x] (מדידה) examiner_recomputation/inv2/results/report2_marked.md:14 ## 1. נתונים ואימות האלגוריתמים (מודול 0)
+  - [x] (מדידה) examiner_recomputation/inv2/results/report2_marked.md:44 ## 2. מודול 1: דחיסות ואנטרופיה (מדד מידע בלבד)
+  - [x] (מדידה) examiner_recomputation/inv2/results/report2_marked.md:94 ## 3. מודול 2: יחסים לינאריים בשלשות עוקבות (מישורים מקבילים)
+  - [x] (מדידה) examiner_recomputation/inv2/results/report2_marked.md:132 ## 4. מודול 3: רמת הביט
+  - [x] (מדידה) examiner_recomputation/inv2/results/report2_marked.md:173 ## 5. מודול 4: רקורסיות אפיניות מסדר 1 ו־2
+  - [x] (מדידה) examiner_recomputation/inv2/results/report2_marked.md:223 ## 6. מודול 5: רגרסיה סימבולית במרחב S ו־G
+  - [x] (מדידה) examiner_recomputation/inv2/results/report2_marked.md:250 ## 7. מודול 6: טבלה מאוחדת והצעד הבא
+  - [x] (מדידה) examiner_recomputation/inv2/results/report2_marked.md:280 ## 8. מה התוצאות אומרות
+  - [x] (מדידה) examiner_recomputation/inv2/results/report2_marked.md:292 ## 9. דרך החישוב לסוכן הבודק
+  - [x] (בדיקה) הסרת הסימונים ⟦…⟧ נותנת טקסט זהה ל־REPORT_investigation2.md (נקרא במלואו ב־#271); 586 סימונים
+  - [x] (בדיקה) הרצה חוזרת של make_inv2.sh על עותק: הקובץ זהה בבייטים (mapping/recompute/examiner/inv2/)
+- [x] #288 `examiner_recomputation/inv2/results/selftest.json`
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [N_factorization] {"2": 4, "3": 1, "7": 2, "11": 1, "17": 1, "37": 1}
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [N_prime_powers] [16, 3, 49, 11, 17, 37]
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [N_equals_product_of_prime_powers] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.3_order1_planted_(5,12345)_recovered_mod_every_prime_power_and_passes_test] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.3_order2_planted_(3,7,1001)_recovered_mod_every_prime_power_and_passes_test] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.3_rational_order1_planted_(4,-9)_recovered] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.3_rational_order2_planted_(2,3,5)_recovered] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.4_gf2_affine_planted_map_reproduces_all_test_bits] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.4_gf2_ranks_per_output_bit_min_max] [21, 21]
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.5_bm_length_recovered] 10
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.5_bm_connection_equals_planted] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.5_bm_predicts_all_500_held_out_bits] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.6_exhaustive_relations_found_bound6] [[-5, -4, 1, 16271934], [-5, 1, 0, 16272711], [-5, 6, -1, 0], [0, -5, 1, 16272711], [0, 5, -1, 777], [5, -6, 1, 0]]
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.6_exhaustive_planted_(5,-6,1,0)_found] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.6_lll_shortest_relation] [5, -6, 1, 0]
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.6_lll_shortest_holds_on_all_triples] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.6_complete_mod_q_planted_relation_found_for_every_q] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.6_rank_over_Q_progression_below_4] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.6_rank_over_Q_cubes_equals_4] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.7_symbolic_depth2_planted_(S2+S5)mod32_found] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.7_symbolic_depth3_planted_max(S1-S3,G6)_found] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.7_symbolic_evaluations_per_target] 4170686
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.7_expression_reevaluation_matches] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.7_permutations_scanned] 5040
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.7_planted_permutation_found] true
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.8_repetitive_compressed_bits] {"zlib_9": 384, "bz2_9": 584, "lzma_9e": 864}
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.8_repetitive_baseline_bits] 41976
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest.json:1 [M0.8_every_compressor_below_baseline_on_repetitive_input] true
+  - [x] (בדיקה) הרצה חוזרת של make_inv2.sh על עותק: הקובץ זהה בבייטים (mapping/recompute/examiner/inv2/)
+- [x] #289 `examiner_recomputation/inv2/results/selftest_output.txt`
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:1 N_factorization = {'2': 4, '3': 1, '7': 2, '11': 1, '17': 1, '37': 1}
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:2 N_prime_powers = [16, 3, 49, 11, 17, 37]
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:3 N_equals_product_of_prime_powers = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:4 M0.3_order1_planted_(5,12345)_recovered_mod_every_prime_power_and_passes_test = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:5 M0.3_order2_planted_(3,7,1001)_recovered_mod_every_prime_power_and_passes_test = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:6 M0.3_rational_order1_planted_(4,-9)_recovered = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:7 M0.3_rational_order2_planted_(2,3,5)_recovered = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:8 M0.4_gf2_affine_planted_map_reproduces_all_test_bits = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:9 M0.4_gf2_ranks_per_output_bit_min_max = [21, 21]
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:10 M0.5_bm_length_recovered = 10
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:11 M0.5_bm_connection_equals_planted = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:12 M0.5_bm_predicts_all_500_held_out_bits = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:13 M0.6_exhaustive_relations_found_bound6 = [(-5, -4, 1, 16271934), (-5, 1, 0, 16272711), (-5, 6, -1, 0), (0, -5, 1, 16272711), (0, 5, -1, 777), (5, -6, 1, 0)]
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:14 M0.6_exhaustive_planted_(5,-6,1,0)_found = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:15 M0.6_lll_shortest_relation = [5, -6, 1, 0]
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:16 M0.6_lll_shortest_holds_on_all_triples = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:17 M0.6_complete_mod_q_planted_relation_found_for_every_q = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:18 M0.6_rank_over_Q_progression_below_4 = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:19 M0.6_rank_over_Q_cubes_equals_4 = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:20 M0.7_symbolic_depth2_planted_(S2+S5)mod32_found = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:21 M0.7_symbolic_depth3_planted_max(S1-S3,G6)_found = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:22 M0.7_symbolic_evaluations_per_target = 4170686
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:23 M0.7_expression_reevaluation_matches = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:24 M0.7_permutations_scanned = 5040
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:25 M0.7_planted_permutation_found = True
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:26 M0.8_repetitive_compressed_bits = {'zlib_9': 384, 'bz2_9': 584, 'lzma_9e': 864}
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:27 M0.8_repetitive_baseline_bits = 41976
+  - [x] (מדידה) examiner_recomputation/inv2/results/selftest_output.txt:28 M0.8_every_compressor_below_baseline_on_repetitive_input = True
+  - [x] (בדיקה) הרצה חוזרת של make_inv2.sh על עותק: הקובץ זהה בבייטים (mapping/recompute/examiner/inv2/)
+- [x] #290 `examiner_recomputation/inv2/results/seq.json`
+  - [x] (מדידה) examiner_recomputation/inv2/results/seq.json:1 [t] [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121,
+  - [x] (מדידה) examiner_recomputation/inv2/results/seq.json:1 [date] ["2011-03-05", "2011-03-08", "2011-03-12", "2011-03-15", "2011-03-19", "2011-03-22", "2011-03-26", "2011-03-29", "2011-04-02", "2011-04-05", "2011-04-09", "2011-04-12", "2011-04-16", "2011-04-20", "2011-04-23", "2011-04-27", "2011-04-30", "2011-05-03", "2011-05-07", "2011-05-11", "2011-05-14", "2011-05-17", "2011-05-21", "2011-05-24", "2011-05-28", "2011-05-31", "2011-06-04", "2011-06-08", "2011-06-11", "2011-06-14", "2011-06-18", "2011-06-21", "2011-06-25", "2011-06-28", "2011-07-02", "2011-07-
+  - [x] (מדידה) examiner_recomputation/inv2/results/seq.json:1 [id] [2234, 2235, 2236, 2237, 2238, 2239, 2240, 2241, 2242, 2243, 2244, 2245, 2246, 2247, 2248, 2249, 2250, 2251, 2252, 2253, 2254, 2255, 2256, 2257, 2258, 2259, 2260, 2261, 2262, 2263, 2264, 2265, 2266, 2267, 2268, 2269, 2270, 2271, 2272, 2273, 2274, 2275, 2276, 2277, 2278, 2279, 2280, 2281, 2282, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2292, 2293, 2294, 2295, 2296, 2297, 2298, 2299, 2300, 2301, 2302, 2303, 2304, 2305, 2306, 2307, 2308, 2309, 2310, 2311, 2312, 2313, 2314, 2315, 2316, 2
+  - [x] (מדידה) examiner_recomputation/inv2/results/seq.json:1 [x] [[2, 17, 19, 21, 26, 31], [2, 7, 8, 9, 13, 28], [3, 7, 14, 17, 18, 20], [4, 11, 18, 19, 22, 28], [8, 10, 17, 19, 24, 32], [4, 5, 7, 8, 15, 33], [8, 12, 13, 19, 23, 29], [6, 13, 21, 23, 24, 29], [6, 14, 16, 19, 21, 30], [5, 6, 8, 12, 29, 35], [6, 16, 18, 22, 26, 31], [5, 12, 17, 19, 24, 34], [7, 8, 11, 13, 15, 28], [12, 13, 15, 26, 28, 36], [10, 14, 19, 20, 23, 34], [3, 14, 17, 24, 30, 35], [3, 4, 19, 23, 27, 33], [5, 11, 13, 14, 34, 36], [1, 12, 14, 20, 21, 29], [4, 8, 12, 14, 22, 24], [10, 16, 
+  - [x] (מדידה) examiner_recomputation/inv2/results/seq.json:1 [Abc] [6, 3, 1, 2, 3, 7, 3, 1, 2, 7, 7, 2, 1, 4, 5, 4, 6, 4, 2, 4, 7, 2, 5, 4, 5, 2, 1, 7, 7, 3, 6, 2, 1, 4, 3, 3, 1, 3, 2, 5, 2, 7, 6, 2, 6, 3, 1, 1, 2, 4, 3, 5, 6, 1, 2, 7, 6, 5, 3, 6, 2, 7, 2, 3, 3, 4, 3, 1, 6, 2, 5, 1, 1, 1, 7, 6, 7, 2, 2, 3, 6, 7, 6, 2, 5, 7, 6, 7, 4, 1, 5, 2, 3, 5, 4, 3, 6, 5, 4, 4, 6, 3, 5, 2, 2, 7, 6, 5, 6, 5, 6, 7, 3, 5, 7, 2, 1, 3, 1, 2, 7, 2, 5, 2, 1, 2, 4, 3, 4, 7, 4, 1, 6, 4, 3, 3, 6, 1, 2, 1, 3, 3, 3, 2, 2, 6, 7, 6, 3, 7, 5, 3, 1, 4, 5, 3, 7, 1, 3, 7, 4, 6, 4, 6, 7, 2, 7
+  - [x] (מדידה) examiner_recomputation/inv2/results/seq.json:1 [rank] [652687, 296923, 35443, 320147, 773593, 908258, 406416, 418915, 494122, 1443563, 653680, 1144896, 298654, 1716981, 1138681, 1473154, 980108, 1861480, 396461, 122200, 2234617, 1175134, 1929487, 1868552, 805617, 939509, 190290, 2119340, 1400041, 213131, 876435, 1199849, 505726, 2307816, 526987, 2157309, 97193, 1648410, 1979582, 1731369, 670084, 1201071, 2075628, 1637496, 779870, 222643, 1637351, 2257561, 2298098, 2167993, 1589981, 316360, 154769, 222169, 391768, 1613088, 1271839, 1584589, 2228417,
+  - [x] (מדידה) examiner_recomputation/inv2/results/seq.json:1 [z] [4568814, 2078463, 248101, 2241030, 5415153, 6357812, 2844914, 2932405, 3458855, 10104947, 4575766, 8014273, 2090578, 12018870, 7970771, 10312081, 6860761, 13030363, 2775228, 855403, 15642325, 8225939, 13506413, 13079867, 5639323, 6576564, 1332030, 14835386, 9800293, 1491919, 6135050, 8398944, 3540082, 16154715, 3688911, 15101165, 680351, 11538872, 13857075, 12119587, 4690589, 8407503, 14529401, 11462473, 5459095, 1558503, 11461457, 15802927, 16086687, 15175954, 11129869, 2214524, 1083388, 15551
+  - [x] (מדידה) examiner_recomputation/inv2/results/seq.json:1 [S] [[1, 14, 1, 1, 4, 4, 6], [1, 4, 0, 0, 3, 14, 9], [2, 3, 6, 2, 0, 1, 17], [3, 6, 6, 0, 2, 5, 9], [7, 1, 6, 1, 4, 7, 5], [3, 0, 1, 0, 6, 17, 4], [7, 3, 0, 5, 3, 5, 8], [5, 6, 7, 1, 0, 4, 8], [5, 7, 1, 2, 1, 8, 7], [4, 0, 1, 3, 16, 5, 2], [5, 9, 1, 3, 3, 4, 6], [4, 6, 4, 1, 4, 9, 3], [6, 0, 2, 1, 1, 12, 9], [11, 0, 1, 10, 1, 7, 1], [9, 3, 4, 0, 2, 10, 3], [2, 10, 2, 6, 5, 4, 2], [2, 0, 14, 3, 3, 5, 4], [4, 5, 1, 0, 19, 1, 1], [0, 10, 1, 5, 0, 7, 8], [3, 3, 3, 1, 7, 1, 13], [9, 5, 4, 1, 11, 1, 0], [
+  - [x] (מדידה) examiner_recomputation/inv2/results/seq.json:1 [G] [[1, 15, 2, 2, 5, 5, 6], [1, 5, 1, 1, 4, 15, 9], [2, 4, 7, 3, 1, 2, 17], [3, 7, 7, 1, 3, 6, 9], [7, 2, 7, 2, 5, 8, 5], [3, 1, 2, 1, 7, 18, 4], [7, 4, 1, 6, 4, 6, 8], [5, 7, 8, 2, 1, 5, 8], [5, 8, 2, 3, 2, 9, 7], [4, 1, 2, 4, 17, 6, 2], [5, 10, 2, 4, 4, 5, 6], [4, 7, 5, 2, 5, 10, 3], [6, 1, 3, 2, 2, 13, 9], [11, 1, 2, 11, 2, 8, 1], [9, 4, 5, 1, 3, 11, 3], [2, 11, 3, 7, 6, 5, 2], [2, 1, 15, 4, 4, 6, 4], [4, 6, 2, 1, 20, 2, 1], [0, 11, 2, 6, 1, 8, 8], [3, 4, 4, 2, 8, 2, 13], [9, 6, 5, 2, 12, 2, 0],
+  - [x] (בדיקה) הרצה חוזרת של make_inv2.sh על עותק: הקובץ זהה בבייטים (mapping/recompute/examiner/inv2/)
+- [x] #291 `examiner_recomputation/inv2/results/sources2.json`
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.1_n_records] {"value": 1749}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.1_t_range] {"value": [0, 1748]}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.1_train_records_t] {"value": [0, 873]}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.1_test_records_t] {"value": [874, 1748]}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.1_train_count] {"value": 874}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.1_test_count] {"value": 875}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.1_order1_train_pairs] {"value": 873}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.1_order1_test_pairs] {"value": 875}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.1_order2_train_triples] {"value": 872}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.1_order2_test_triples] {"value": 875}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.1_next_record_index] {"value": 1749}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.1_next_record_ordinal] {"value": 1750}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.2_crosscheck_with_investigation1] {"value": {"z_first_last": true, "n": true, "mean_dz": true, "var1_dz": true, "min_max_dz": true, "distinct_z": true, "first_row": true}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.2_all_equal] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [N_factorization] {"value": {"2": 4, "3": 1, "7": 2, "11": 1, "17": 1, "37": 1}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [N_prime_powers] {"value": [16, 3, 49, 11, 17, 37]}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [N_equals_product_of_prime_powers] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.3_order1_planted_(5,12345)_recovered_mod_every_prime_power_and_passes_test] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.3_order2_planted_(3,7,1001)_recovered_mod_every_prime_power_and_passes_test] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.3_rational_order1_planted_(4,-9)_recovered] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.3_rational_order2_planted_(2,3,5)_recovered] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.4_gf2_affine_planted_map_reproduces_all_test_bits] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.4_gf2_ranks_per_output_bit_min_max] {"value": [21, 21]}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.5_bm_length_recovered] {"value": 10}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.5_bm_connection_equals_planted] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.5_bm_predicts_all_500_held_out_bits] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.6_exhaustive_relations_found_bound6] {"value": [[-5, -4, 1, 16271934], [-5, 1, 0, 16272711], [-5, 6, -1, 0], [0, -5, 1, 16272711], [0, 5, -1, 777], [5, -6, 1, 0]]}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.6_exhaustive_planted_(5,-6,1,0)_found] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.6_lll_shortest_relation] {"value": [5, -6, 1, 0]}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.6_lll_shortest_holds_on_all_triples] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.6_complete_mod_q_planted_relation_found_for_every_q] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.6_rank_over_Q_progression_below_4] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.6_rank_over_Q_cubes_equals_4] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.7_symbolic_depth2_planted_(S2+S5)mod32_found] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.7_symbolic_depth3_planted_max(S1-S3,G6)_found] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.7_symbolic_evaluations_per_target] {"value": 4170686}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.7_expression_reevaluation_matches] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.7_permutations_scanned] {"value": 5040}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.7_planted_permutation_found] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.8_repetitive_compressed_bits] {"value": {"zlib_9": 384, "bz2_9": 584, "lzma_9e": 864}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.8_repetitive_baseline_bits] {"value": 41976}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M0.8_every_compressor_below_baseline_on_repetitive_input] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [N] {"value": 16273488}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [C] {"value": 2324784}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M1.1_z_bytes] {"value": 5247}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M1.1_z_baseline_bits] {"value": 41976}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M1.1_z_compressed_bits] {"value": {"zlib_9": 42064, "bz2_9": 45936, "lzma_9e": 42464}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M1.1_z_any_compressor_below_baseline] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M1.2_dz_mod_N_reconstructs_z_given_z0] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M1.2_dz_baseline_bits] {"value": 41952}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M1.2_dz_compressed_bits] {"value": {"zlib_9": 42040, "bz2_9": 45760, "lzma_9e": 42432}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M1.2_dz_any_compressor_below_baseline] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M1.3_S_bytes] {"value": 12243}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M1.3_S_baseline_bits] {"value": 38478}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M1.3_S_compressed_bits] {"value": {"zlib_9": 54096, "bz2_9": 50664, "lzma_9e": 48384}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M1.3_S_any_compressor_below_baseline] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M1.4_entropy] {"value": {"S0": {"values": 24, "H": "3.73211040345240515045198264769393986869878040323137"}, "S1": {"values": 25, "H": "3.71256020577522529585573786634590909045463780557322"}, "S2": {"values": 26, "H": "3.70424861378335842823746942397210006533445049148173"}, "S3": {"values": 25, "H": "3.68874974021742211776462734642275086313281917945651"}, "S4": {"values": 26, "H": "3.73393469655101155849487769015857757424623516158564"}, "S5": {"values": 22, "H": "3.710843924028189472964728645774498933577346694
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M2_triples_train_test] {"value": [872, 875]}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M2.1-2.2_exhaustive_triple_relations_bound16] {"value": {"mod_N": {"tried": 35936, "note": "excludes degenerate relations with a,b,c all = 0 (mod m)", "train_relations": 0, "first_train_relations": [], "test_passing": 0}, "mod_16": {"tried": 35910, "note": "excludes degenerate relations with a,b,c all = 0 (mod m)", "train_relations": 0, "first_train_relations": [], "test_passing": 0}, "mod_3": {"tried": 34606, "note": "excludes degenerate relations with a,b,c all = 0 (mod m)", "train_relations": 0, "first_train_relations": [], "test_passing
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M2.3_lll_relations_on_first_8_train_triples] {"value": 0}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M2.3_lll_shortest] {"value": null}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M2.4_complete_relations_mod_each_prime_power] {"value": {"16": {"candidates_abc": 4095, "train_relations": 0, "train_and_test_relations": 0, "examples": []}, "3": {"candidates_abc": 26, "train_relations": 0, "train_and_test_relations": 0, "examples": []}, "49": {"candidates_abc": 117648, "train_relations": 0, "train_and_test_relations": 0, "examples": []}, "11": {"candidates_abc": 1330, "train_relations": 0, "train_and_test_relations": 0, "examples": []}, "17": {"candidates_abc": 4912, "train_relations": 0, "train_and_test_relations": 0, "e
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M2.4_nondegenerate_relation_mod_N_exists_on_train] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M2.4_nondegenerate_relation_mod_N_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M2.4_rank_over_Q_of_train_triples_with_constant] {"value": 4}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M2.4_integer_relation_exists_on_train] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M3.1_max_z] {"value": 16271725}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M3.1_all_below_2^24] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M3.2_gf2_affine_order1] {"value": {"consistent_bits_train": [], "ranks": [24, 24, 25, 22, 24, 22, 25, 22, 24, 22, 22, 24, 22, 25, 22, 22, 22, 22, 24, 22, 25, 25, 22, 24], "bits_consistent_train_and_test": []}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M3.3_shift_rotation_family_size] {"value": 70}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M3.3_train_matches] {"value": []}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M3.3_test_matches] {"value": []}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M3.4_berlekamp_massey_per_bit] {"value": [{"bit": 0, "L_train": 437, "test_correct": 432, "test_total": 875}, {"bit": 1, "L_train": 437, "test_correct": 418, "test_total": 875}, {"bit": 2, "L_train": 437, "test_correct": 441, "test_total": 875}, {"bit": 3, "L_train": 436, "test_correct": 431, "test_total": 875}, {"bit": 4, "L_train": 437, "test_correct": 435, "test_total": 875}, {"bit": 5, "L_train": 437, "test_correct": 437, "test_total": 875}, {"bit": 6, "L_train": 437, "test_correct": 441, "test_total": 875}, {"bit": 7, "L
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M3.4_bits_fully_predicted_on_test] {"value": []}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.1_z_mod_prime_powers_of_N] {"value": {"16": {"candidates": 256, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "3": {"candidates": 9, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "49": {"candidates": 2401, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "11": {"candidates": 121, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "17": {"candidates": 289, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "37": {"can
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.1_z_formula_mod_N_exists_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.1_rank_mod_prime_powers_of_C] {"value": {"16": {"candidates": 256, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "3": {"candidates": 9, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "7": {"candidates": 49, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "11": {"candidates": 121, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "17": {"candidates": 289, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "37": {"candid
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.1_rank_formula_mod_C_exists_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.1_Abc_mod7] {"value": {"7": {"candidates": 49, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.1_Abc_formula_mod7_exists_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.2_z_mod_prime_powers_of_N] {"value": {"16": {"candidates": 4096, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "3": {"candidates": 27, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "49": {"candidates": 117649, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "11": {"candidates": 1331, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "17": {"candidates": 4913, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "37":
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.2_z_formula_mod_N_exists_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.2_rank_mod_prime_powers_of_C] {"value": {"16": {"candidates": 4096, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "3": {"candidates": 27, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "7": {"candidates": 343, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "11": {"candidates": 1331, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "17": {"candidates": 4913, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "37": {"c
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.2_rank_formula_mod_C_exists_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.2_Abc_mod7] {"value": {"7": {"candidates": 343, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.2_Abc_formula_mod7_exists_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.1_integers_rational_fit_from_first_pairs] {"value": ["1830362/2490351", "-1062160373385/830117"]}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.1_integers_fit_holds_on_train_pairs] {"value": 2}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.1_integers_fit_holds_on_test_pairs] {"value": 0}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.2_integers_rational_fit_from_first_triples] {"value": ["4256898876875/8313317779123", "-9781560121567/8313317779123", "37904864469248963836/8313317779123"]}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.2_integers_fit_holds_on_train] {"value": 3}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.2_integers_fit_holds_on_test] {"value": 0}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M4.3_gf2_affine_order2] {"value": {"consistent_bits_train": [], "ranks": [49, 49, 49, 49, 47, 47, 49, 47, 47, 49, 47, 49, 47, 49, 49, 47, 49, 47, 49, 47, 49, 49, 47, 47], "bits_consistent_train_and_test": []}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M5.1_grammar] {"value": {"terminals": 47, "terminal_names": "S0..S6, G0..G6, Abc, c0..c31", "ops": "+ - min max", "depth": 3, "wraps": "raw, mod 32", "forms": "E1=terminal; E2=op(E1,E1); E3=op(E2,E1) or E1-E2"}}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M5.2_symbolic_search] {"value": {"S0_next": {"evaluations": 4170686, "train_matches": 0, "train_examples": [], "test_passing": [], "test_passing_count": 0}, "S1_next": {"evaluations": 4170686, "train_matches": 0, "train_examples": [], "test_passing": [], "test_passing_count": 0}, "S2_next": {"evaluations": 4170686, "train_matches": 0, "train_examples": [], "test_passing": [], "test_passing_count": 0}, "S3_next": {"evaluations": 4170686, "train_matches": 0, "train_examples": [], "test_passing": [], "test_passing_count
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M5.2_total_expression_evaluations] {"value": 58389604}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M5.2_components_with_a_passing_expression] {"value": []}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M5.3_permutations_scanned] {"value": 5040}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M5.3_permutations_matching_all_train] {"value": 0}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M5.3_best_permutations_by_train_matches] {"value": [{"pi": [3, 4, 6, 0, 1, 2, 5], "train": 1, "test": 0}, {"pi": [0, 6, 5, 4, 1, 3, 2], "train": 1, "test": 0}, {"pi": [0, 6, 5, 1, 4, 3, 2], "train": 1, "test": 0}, {"pi": [0, 6, 4, 5, 1, 3, 2], "train": 1, "test": 0}, {"pi": [0, 6, 4, 1, 5, 3, 2], "train": 1, "test": 0}]}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M5.3_abc_conditioned_permutations] {"value": {"1": {"train_pairs": 121, "test_pairs": 121, "perms_matching_all_train": 0}, "2": {"train_pairs": 125, "test_pairs": 123, "perms_matching_all_train": 0}, "3": {"train_pairs": 128, "test_pairs": 128, "perms_matching_all_train": 0}, "4": {"train_pairs": 121, "test_pairs": 115, "perms_matching_all_train": 0}, "5": {"train_pairs": 121, "test_pairs": 141, "perms_matching_all_train": 0}, "6": {"train_pairs": 135, "test_pairs": 130, "perms_matching_all_train": 0}, "7": {"train_pairs": 122, "
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M5.4_G_minus_S_constant] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M6.1_table] {"value": [{"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_N", "candidates": "35936", "train": "0", "test": "0"}, {"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_16", "candidates": "35910", "train": "0", "test": "0"}, {"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_3", "candidates": "34606", "train": "0", "test": "0"}, {"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_49", "candidates": "35936", "train": "0", "test": "0"}, {"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_11", "c
+  - [x] (מדידה) examiner_recomputation/inv2/results/sources2.json:1 [M6.2_a_full_state_formula_passed] {"value": false}
+  - [x] (בדיקה) הרצה חוזרת של make_inv2.sh על עותק: הקובץ זהה בבייטים (mapping/recompute/examiner/inv2/)
+- [x] #292 `examiner_recomputation/inv2/review/check_review.py`
+  - [x] (שיטה) examiner_recomputation/inv2/review/check_review.py:18 בדיקת ערכים מסומנים מול sources_review.json
+  - [x] (בדיקה) examiner_recomputation/inv2/review/check_review.py:41 8 אילוצי עקביות R
+  - [x] (בדיקה) examiner_recomputation/inv2/review/check_review.py:53 מפת כיסוי R1.1–R4.2
+  - [x] (בדיקה) הרצה חוזרת: marked values: 57 ; consistency constraints: 8 ; R items: 8 ; errors: 0
+- [x] #293 `examiner_recomputation/inv2/review/make_review.sh`
+  - [x] (שיטה) examiner_recomputation/inv2/review/make_review.sh:5 סדר ההרצה, אחרי make_inv2.sh
+  - [x] (בדיקה) הרצה חוזרת של make_review.sh על עותק (0.8 שניות): fixes.json, fixes_output.txt, review_marked.md, sources_review.json והדוח — זהים בבייטים (mapping/recompute/examiner/review/)
+- [x] #294 `examiner_recomputation/inv2/review/r_fixes.py`
+  - [x] (הגדרה) examiner_recomputation/inv2/review/r_fixes.py:22 רצף ביקורת z_c(t) = (7919·t + z_0) mod N, זר ל־N, כתובות שונות, כולם ב־Δ
+  - [x] (בדיקה) examiner_recomputation/inv2/review/r_fixes.py:40 R1.1 מניית יחסים מנוונים בכל מודולוס ובדיקתם על הנתונים ועל הביקורת
+  - [x] (בדיקה) examiner_recomputation/inv2/review/r_fixes.py:60 R1.2 דרגה מעל Q לחזקות שלישיות (4) ולרצף חשבוני (2)
+  - [x] (שיטה) examiner_recomputation/inv2/review/r_fixes.py:74 KT: p(a) = (2c_a + 1)/(2n + K); kt_S עם אילוץ הסכום
+  - [x] (בדיקה) examiner_recomputation/inv2/review/r_fixes.py:97 R2.1 בדיקות עצמיות (סכום הסתברויות 1, רצף קבוע, Abc מחזורי)
+  - [x] (מדידה) examiner_recomputation/inv2/review/r_fixes.py:105 R2.2 Abc סדר 0/1, S, z מול רף קבוע ומול קוד מנייתי n·log2|set|
+  - [x] (בדיקה) examiner_recomputation/inv2/review/r_fixes.py:130 R3.1 13 טענות על הנתונים ועל הביקורת
+  - [x] (בדיקה) examiner_recomputation/inv2/review/r_fixes.py:158 R3.2 פותר M4.1 על הביקורת והצעד הבא
+  - [x] (בדיקה) הרצה חוזרת של make_review.sh על עותק (0.8 שניות): fixes.json, fixes_output.txt, review_marked.md, sources_review.json והדוח — זהים בבייטים (mapping/recompute/examiner/review/)
+- [x] #295 `examiner_recomputation/inv2/review/render_review.py`
+  - [x] (שיטה) examiner_recomputation/inv2/review/render_review.py:7 מיזוג m0.json, modules.json, fixes.json ל־sources_review.json
+  - [x] (שיטה) examiner_recomputation/inv2/review/render_review.py:23 V/KL כמו ב־render2.py
+  - [x] (בדיקה) הרצה חוזרת של make_review.sh על עותק (0.8 שניות): fixes.json, fixes_output.txt, review_marked.md, sources_review.json והדוח — זהים בבייטים (mapping/recompute/examiner/review/)
+- [x] #296 `examiner_recomputation/inv2/review/results/fixes.json`
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R_control_multiplier] 7919
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R_control_multiplier_coprime_to_N] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R_control_distinct] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R_control_reencodes_exactly] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R_control_all_in_Delta] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R1.1_degenerate_relations_per_modulus] {"mod_N": {"degenerate_in_bound16": 0, "hold_on_data": 0, "hold_on_control": 0}, "mod_16": {"degenerate_in_bound16": 26, "hold_on_data": 26, "hold_on_control": 26}, "mod_3": {"degenerate_in_bound16": 1330, "hold_on_data": 1330, "hold_on_control": 1330}, "mod_49": {"degenerate_in_bound16": 0, "hold_on_data": 0, "hold_on_control": 0}, "mod_11": {"degenerate_in_bound16": 26, "hold_on_data": 26, "hold_on_control": 26}, "mod_17": {"degenerate_in_bound16": 0, "hold_on_data": 0, "hold_on_control": 0}, 
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R1.1_every_degenerate_holds_on_both_data_and_control] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R1.1_total_degenerate_counted_in_first_run] 1382
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R1.2_rank_cubes] 4
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R1.2_rank_progression] 2
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R1.2_old_check_on_cubes_(rank<4 or True)] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R1.2_new_check_cubes_rank_equals_4] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R1.2_new_check_progression_rank_below_4] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.1_kt_probabilities_sum_to_1] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.1_constant_S_bits] "404.72297161679501306251807706621126928212288865622621"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.1_constant_S_baseline] 11000
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.1_constant_S_below_baseline] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.1_cyclic_Abc_order1_bits] "136.38733922892303338476232968750456440143919858560173"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.1_cyclic_Abc_baseline_3bits] 2100
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.1_cyclic_Abc_order1_below_baseline] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_Abc_order0_bits] "4936.16488927770950259136242640036958063213183899696320"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_Abc_order1_bits] "5013.79542444792809448521016164159485338118022843631911"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_Abc_fixed_baseline_bits] 5247
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_S_bits] "38144.91917592882078681966242989731025367528439688047208"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_S_fixed_baseline_bits] 38478
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_z_total_bits_(S + best Abc model)] "43081.08406520653028941102485629767983430741623587743529"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_z_fixed_baseline_bits] 41976
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_z_bits_per_record] "24.63183765878017740961179237066762712081613278209115"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_S_bits_per_record] "21.80955927726061794558013861057593496493726952365950"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_compression_found_z_below_24n] false
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_compression_found_S_below_22n] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_compression_found_Abc_below_3n] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_note_bits_per_record_reference_log2D] "23.95602017035295084264891081356085093851779143732353"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_enumerative_code_S_bits_(n*log2 C(37,6))] "36989.01551926856143987694067707945620715446165506409024"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_enumerative_code_Abc_bits_(n*log2 7)] "4910.06375867874958391600433583847208431315556881478023"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_enumerative_code_z_bits_(n*log2 |D|)] "41899.07927794731102379294501291792829146761722387887047"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_S_adaptive_minus_enumerative_bits] "1155.90365666025934694272175281785404652082274181638184"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_Abc_adaptive_minus_enumerative_bits] "26.10113059895991867535809056189749631897627018218297"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_z_adaptive_minus_enumerative_bits] "1182.00478725921926561807984337975154283979901199856482"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_S_below_enumerative_code] false
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_Abc_below_enumerative_code] false
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_z_below_enumerative_code] false
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_fixed22_minus_enumerative_S_bits] "1488.98448073143856012305932292054379284553834493590975"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R2.2_fixed3_minus_enumerative_Abc_bits] "336.93624132125041608399566416152791568684443118521976"
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R3.1_claims_on_data] {"sumG_eq_36_all": true, "sumS_eq_31_all": true, "span_identity_all": true, "one_T_dG_zero_all_steps": true, "G_ge_gmin_all": true, "addresses_distinct_(f_exists)": true, "perturbation_two_adjacent_gaps": true, "Q_max": 24, "y_min": 11, "rowsum_min": 39, "rowsum_max": 187, "E4_Q_le_23_count": 1748, "E7_count": 1746}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R3.1_claims_on_control] {"sumG_eq_36_all": true, "sumS_eq_31_all": true, "span_identity_all": true, "one_T_dG_zero_all_steps": true, "G_ge_gmin_all": true, "addresses_distinct_(f_exists)": true, "perturbation_two_adjacent_gaps": true, "Q_max": 27, "y_min": 13, "rowsum_min": 38, "rowsum_max": 187, "E4_Q_le_23_count": 1747, "E7_count": 1746}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R3.1_classified_as_space_property] ["sumG_eq_36_all", "sumS_eq_31_all", "span_identity_all", "one_T_dG_zero_all_steps", "G_ge_gmin_all", "addresses_distinct_(f_exists)", "perturbation_two_adjacent_gaps"]
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R3.1_classified_as_data_property] ["Q_max", "y_min", "rowsum_min", "E4_Q_le_23_count"]
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R3.1_equal_value_on_both_not_classified] ["rowsum_max", "E7_count"]
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R3.2_control_order1_per_prime_power] {"16": {"train_solutions": 1, "contains_true": true, "passing_test": 1}, "3": {"train_solutions": 1, "contains_true": true, "passing_test": 1}, "49": {"train_solutions": 1, "contains_true": true, "passing_test": 1}, "11": {"train_solutions": 1, "contains_true": true, "passing_test": 1}, "17": {"train_solutions": 1, "contains_true": true, "passing_test": 1}, "37": {"train_solutions": 1, "contains_true": true, "passing_test": 1}}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R3.2_control_formula_found_and_passes_test] true
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R3.2_control_next_step_by_formula] 2145657
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R3.2_control_next_step_true] 2145657
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes.json:1 [R3.2_control_next_step_correct] true
+  - [x] (בדיקה) הרצה חוזרת של make_review.sh על עותק (0.8 שניות): fixes.json, fixes_output.txt, review_marked.md, sources_review.json והדוח — זהים בבייטים (mapping/recompute/examiner/review/)
+- [x] #297 `examiner_recomputation/inv2/review/results/fixes_output.txt`
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:1 R_control_multiplier = 7919
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:2 R_control_multiplier_coprime_to_N = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:3 R_control_distinct = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:4 R_control_reencodes_exactly = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:5 R_control_all_in_Delta = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:6 R1.1_degenerate_relations_per_modulus = {'mod_N': {'degenerate_in_bound16': 0, 'hold_on_data': 0, 'hold_on_control': 0}, 'mod_16': {'degenerate_in_bound16': 26, 'hold_on_data': 26, 'hold_on_control': 26}, 'mod_3': {'degenerate_in_bound16': 1330, 'hold_on_data': 1330, 'hold_on_control': 1330}, 'mod_49': {'degenerate_in_bound16': 0, 'hold_o ...
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:7 R1.1_every_degenerate_holds_on_both_data_and_control = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:8 R1.1_total_degenerate_counted_in_first_run = 1382
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:9 R1.2_rank_cubes = 4
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:10 R1.2_rank_progression = 2
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:11 R1.2_old_check_on_cubes_(rank<4 or True) = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:12 R1.2_new_check_cubes_rank_equals_4 = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:13 R1.2_new_check_progression_rank_below_4 = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:14 R2.1_kt_probabilities_sum_to_1 = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:15 R2.1_constant_S_bits = 404.72297161679501306251807706621126928212288865622621
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:16 R2.1_constant_S_baseline = 11000
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:17 R2.1_constant_S_below_baseline = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:18 R2.1_cyclic_Abc_order1_bits = 136.38733922892303338476232968750456440143919858560173
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:19 R2.1_cyclic_Abc_baseline_3bits = 2100
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:20 R2.1_cyclic_Abc_order1_below_baseline = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:21 R2.2_Abc_order0_bits = 4936.16488927770950259136242640036958063213183899696320
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:22 R2.2_Abc_order1_bits = 5013.79542444792809448521016164159485338118022843631911
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:23 R2.2_Abc_fixed_baseline_bits = 5247
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:24 R2.2_S_bits = 38144.91917592882078681966242989731025367528439688047208
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:25 R2.2_S_fixed_baseline_bits = 38478
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:26 R2.2_z_total_bits_(S + best Abc model) = 43081.08406520653028941102485629767983430741623587743529
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:27 R2.2_z_fixed_baseline_bits = 41976
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:28 R2.2_z_bits_per_record = 24.63183765878017740961179237066762712081613278209115
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:29 R2.2_S_bits_per_record = 21.80955927726061794558013861057593496493726952365950
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:30 R2.2_compression_found_z_below_24n = False
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:31 R2.2_compression_found_S_below_22n = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:32 R2.2_compression_found_Abc_below_3n = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:33 R2.2_note_bits_per_record_reference_log2D = 23.95602017035295084264891081356085093851779143732353
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:34 R2.2_enumerative_code_S_bits_(n*log2 C(37,6)) = 36989.01551926856143987694067707945620715446165506409024
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:35 R2.2_enumerative_code_Abc_bits_(n*log2 7) = 4910.06375867874958391600433583847208431315556881478023
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:36 R2.2_enumerative_code_z_bits_(n*log2 |D|) = 41899.07927794731102379294501291792829146761722387887047
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:37 R2.2_S_adaptive_minus_enumerative_bits = 1155.90365666025934694272175281785404652082274181638184
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:38 R2.2_Abc_adaptive_minus_enumerative_bits = 26.10113059895991867535809056189749631897627018218297
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:39 R2.2_z_adaptive_minus_enumerative_bits = 1182.00478725921926561807984337975154283979901199856482
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:40 R2.2_S_below_enumerative_code = False
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:41 R2.2_Abc_below_enumerative_code = False
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:42 R2.2_z_below_enumerative_code = False
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:43 R2.2_fixed22_minus_enumerative_S_bits = 1488.98448073143856012305932292054379284553834493590975
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:44 R2.2_fixed3_minus_enumerative_Abc_bits = 336.93624132125041608399566416152791568684443118521976
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:45 R3.1_claims_on_data = {'sumG_eq_36_all': True, 'sumS_eq_31_all': True, 'span_identity_all': True, 'one_T_dG_zero_all_steps': True, 'G_ge_gmin_all': True, 'addresses_distinct_(f_exists)': True, 'perturbation_two_adjacent_gaps': True, 'Q_max': 24, 'y_min': 11, 'rowsum_min': 39, 'rowsum_max': 187, 'E4_Q_le_23_count': 1748,  ...
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:46 R3.1_claims_on_control = {'sumG_eq_36_all': True, 'sumS_eq_31_all': True, 'span_identity_all': True, 'one_T_dG_zero_all_steps': True, 'G_ge_gmin_all': True, 'addresses_distinct_(f_exists)': True, 'perturbation_two_adjacent_gaps': True, 'Q_max': 27, 'y_min': 13, 'rowsum_min': 38, 'rowsum_max': 187, 'E4_Q_le_23_count': 1747,  ...
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:47 R3.1_classified_as_space_property = ['sumG_eq_36_all', 'sumS_eq_31_all', 'span_identity_all', 'one_T_dG_zero_all_steps', 'G_ge_gmin_all', 'addresses_distinct_(f_exists)', 'perturbation_two_adjacent_gaps']
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:48 R3.1_classified_as_data_property = ['Q_max', 'y_min', 'rowsum_min', 'E4_Q_le_23_count']
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:49 R3.1_equal_value_on_both_not_classified = ['rowsum_max', 'E7_count']
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:50 R3.2_control_order1_per_prime_power = {'16': {'train_solutions': 1, 'contains_true': True, 'passing_test': 1}, '3': {'train_solutions': 1, 'contains_true': True, 'passing_test': 1}, '49': {'train_solutions': 1, 'contains_true': True, 'passing_test': 1}, '11': {'train_solutions': 1, 'contains_true': True, 'passing_test': 1}, '17': {'trai ...
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:51 R3.2_control_formula_found_and_passes_test = True
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:52 R3.2_control_next_step_by_formula = 2145657
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:53 R3.2_control_next_step_true = 2145657
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/fixes_output.txt:54 R3.2_control_next_step_correct = True
+  - [x] (בדיקה) הרצה חוזרת של make_review.sh על עותק (0.8 שניות): fixes.json, fixes_output.txt, review_marked.md, sources_review.json והדוח — זהים בבייטים (mapping/recompute/examiner/review/)
+- [x] #298 `examiner_recomputation/inv2/review/results/review_marked.md`
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:1 # ביקורת על חקירה 2: הפרות, הנחות סמויות, כיסוי, מפת טעויות ותיקונים
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:3 ## 1. סיכום
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:9 ## 2. ההפרות שנמצאו בחקירה 2
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:11 ### V1: יחסים מנוונים נספרו כיחסים (מודול 2)
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:18 ### V2: ‏LLL החזיר את היחס הטריוויאלי
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:22 ### V3: בדיקה ריקה באימות הסינתטי
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:26 ### V4: מבחן דחיסה חלש (מודול 1)
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:31 ### V5: כמעט־ממצא שגוי, בתוך התיקון עצמו
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:36 ### V6: בדיקה עצמית של קוד שאינו הקוד שרץ
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:40 ### V7: נקודות בפרוטוקול שתוקנו לפני ההרצה
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:48 ## 3. ההנחות הסמויות
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:59 ## 4. אימות בלי בקרת כיסוי ובלי ביקורות
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:64 ## 5. מפת טעויות
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:76 ## 6. התיקונים המהותיים וההוכחות החישוביות
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:78 ### R2.1: אימות הקידוד המסתגל [בדיקה עצמית]
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:83 ### R2.2: הקידוד המסתגל על S11 [חישוב מדויק, `50` ספרות]
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:94 ### R3.1: גלאי טאוטולוגיות [ספירה מלאה]
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:102 ### R3.2: ביקורת חיובית לכל הצינור [הוכחה + ספירה]
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:107 ## 7. מה משתנה במסקנות
+  - [x] (טענה) examiner_recomputation/inv2/review/results/review_marked.md:113 ## 8. דרך החישוב לסוכן הבודק
+  - [x] (בדיקה) הסרת הסימונים נותנת טקסט זהה ל־REPORT_investigation2_review.md (הבדל יחיד בהשוואה האוטומטית נבע מתו | בשם מפתח בשורה 90, לא מהתוכן)
+  - [x] (בדיקה) הרצה חוזרת של make_review.sh על עותק (0.8 שניות): fixes.json, fixes_output.txt, review_marked.md, sources_review.json והדוח — זהים בבייטים (mapping/recompute/examiner/review/)
+- [x] #299 `examiner_recomputation/inv2/review/results/sources_review.json`
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.1_n_records] {"value": 1749}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.1_t_range] {"value": [0, 1748]}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.1_train_records_t] {"value": [0, 873]}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.1_test_records_t] {"value": [874, 1748]}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.1_train_count] {"value": 874}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.1_test_count] {"value": 875}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.1_order1_train_pairs] {"value": 873}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.1_order1_test_pairs] {"value": 875}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.1_order2_train_triples] {"value": 872}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.1_order2_test_triples] {"value": 875}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.1_next_record_index] {"value": 1749}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.1_next_record_ordinal] {"value": 1750}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.2_crosscheck_with_investigation1] {"value": {"z_first_last": true, "n": true, "mean_dz": true, "var1_dz": true, "min_max_dz": true, "distinct_z": true, "first_row": true}}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M0.2_all_equal] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [N] {"value": 16273488}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [C] {"value": 2324784}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M1.1_z_bytes] {"value": 5247}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M1.1_z_baseline_bits] {"value": 41976}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M1.1_z_compressed_bits] {"value": {"zlib_9": 42064, "bz2_9": 45936, "lzma_9e": 42464}}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M1.1_z_any_compressor_below_baseline] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M1.2_dz_mod_N_reconstructs_z_given_z0] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M1.2_dz_baseline_bits] {"value": 41952}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M1.2_dz_compressed_bits] {"value": {"zlib_9": 42040, "bz2_9": 45760, "lzma_9e": 42432}}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M1.2_dz_any_compressor_below_baseline] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M1.3_S_bytes] {"value": 12243}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M1.3_S_baseline_bits] {"value": 38478}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M1.3_S_compressed_bits] {"value": {"zlib_9": 54096, "bz2_9": 50664, "lzma_9e": 48384}}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M1.3_S_any_compressor_below_baseline] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M1.4_entropy] {"value": {"S0": {"values": 24, "H": "3.73211040345240515045198264769393986869878040323137"}, "S1": {"values": 25, "H": "3.71256020577522529585573786634590909045463780557322"}, "S2": {"values": 26, "H": "3.70424861378335842823746942397210006533445049148173"}, "S3": {"values": 25, "H": "3.68874974021742211776462734642275086313281917945651"}, "S4": {"values": 26, "H": "3.73393469655101155849487769015857757424623516158564"}, "S5": {"values": 22, "H": "3.710843924028189472964728645774498933577346694
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M2_triples_train_test] {"value": [872, 875]}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M2.1-2.2_exhaustive_triple_relations_bound16] {"value": {"mod_N": {"tried": 35936, "note": "excludes degenerate relations with a,b,c all = 0 (mod m)", "train_relations": 0, "first_train_relations": [], "test_passing": 0}, "mod_16": {"tried": 35910, "note": "excludes degenerate relations with a,b,c all = 0 (mod m)", "train_relations": 0, "first_train_relations": [], "test_passing": 0}, "mod_3": {"tried": 34606, "note": "excludes degenerate relations with a,b,c all = 0 (mod m)", "train_relations": 0, "first_train_relations": [], "test_passing
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M2.3_lll_relations_on_first_8_train_triples] {"value": 0}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M2.3_lll_shortest] {"value": null}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M2.4_complete_relations_mod_each_prime_power] {"value": {"16": {"candidates_abc": 4095, "train_relations": 0, "train_and_test_relations": 0, "examples": []}, "3": {"candidates_abc": 26, "train_relations": 0, "train_and_test_relations": 0, "examples": []}, "49": {"candidates_abc": 117648, "train_relations": 0, "train_and_test_relations": 0, "examples": []}, "11": {"candidates_abc": 1330, "train_relations": 0, "train_and_test_relations": 0, "examples": []}, "17": {"candidates_abc": 4912, "train_relations": 0, "train_and_test_relations": 0, "e
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M2.4_nondegenerate_relation_mod_N_exists_on_train] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M2.4_nondegenerate_relation_mod_N_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M2.4_rank_over_Q_of_train_triples_with_constant] {"value": 4}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M2.4_integer_relation_exists_on_train] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M3.1_max_z] {"value": 16271725}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M3.1_all_below_2^24] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M3.2_gf2_affine_order1] {"value": {"consistent_bits_train": [], "ranks": [24, 24, 25, 22, 24, 22, 25, 22, 24, 22, 22, 24, 22, 25, 22, 22, 22, 22, 24, 22, 25, 25, 22, 24], "bits_consistent_train_and_test": []}}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M3.3_shift_rotation_family_size] {"value": 70}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M3.3_train_matches] {"value": []}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M3.3_test_matches] {"value": []}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M3.4_berlekamp_massey_per_bit] {"value": [{"bit": 0, "L_train": 437, "test_correct": 432, "test_total": 875}, {"bit": 1, "L_train": 437, "test_correct": 418, "test_total": 875}, {"bit": 2, "L_train": 437, "test_correct": 441, "test_total": 875}, {"bit": 3, "L_train": 436, "test_correct": 431, "test_total": 875}, {"bit": 4, "L_train": 437, "test_correct": 435, "test_total": 875}, {"bit": 5, "L_train": 437, "test_correct": 437, "test_total": 875}, {"bit": 6, "L_train": 437, "test_correct": 441, "test_total": 875}, {"bit": 7, "L
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M3.4_bits_fully_predicted_on_test] {"value": []}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.1_z_mod_prime_powers_of_N] {"value": {"16": {"candidates": 256, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "3": {"candidates": 9, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "49": {"candidates": 2401, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "11": {"candidates": 121, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "17": {"candidates": 289, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "37": {"can
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.1_z_formula_mod_N_exists_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.1_rank_mod_prime_powers_of_C] {"value": {"16": {"candidates": 256, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "3": {"candidates": 9, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "7": {"candidates": 49, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "11": {"candidates": 121, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "17": {"candidates": 289, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "37": {"candid
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.1_rank_formula_mod_C_exists_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.1_Abc_mod7] {"value": {"7": {"candidates": 49, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}}}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.1_Abc_formula_mod7_exists_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.2_z_mod_prime_powers_of_N] {"value": {"16": {"candidates": 4096, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "3": {"candidates": 27, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "49": {"candidates": 117649, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "11": {"candidates": 1331, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "17": {"candidates": 4913, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "37":
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.2_z_formula_mod_N_exists_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.2_rank_mod_prime_powers_of_C] {"value": {"16": {"candidates": 4096, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "3": {"candidates": 27, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "7": {"candidates": 343, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "11": {"candidates": 1331, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "17": {"candidates": 4913, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}, "37": {"c
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.2_rank_formula_mod_C_exists_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.2_Abc_mod7] {"value": {"7": {"candidates": 343, "train_solutions": 0, "train_and_test_solutions": 0, "examples": []}}}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.2_Abc_formula_mod7_exists_passing_test] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.1_integers_rational_fit_from_first_pairs] {"value": ["1830362/2490351", "-1062160373385/830117"]}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.1_integers_fit_holds_on_train_pairs] {"value": 2}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.1_integers_fit_holds_on_test_pairs] {"value": 0}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.2_integers_rational_fit_from_first_triples] {"value": ["4256898876875/8313317779123", "-9781560121567/8313317779123", "37904864469248963836/8313317779123"]}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.2_integers_fit_holds_on_train] {"value": 3}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.2_integers_fit_holds_on_test] {"value": 0}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M4.3_gf2_affine_order2] {"value": {"consistent_bits_train": [], "ranks": [49, 49, 49, 49, 47, 47, 49, 47, 47, 49, 47, 49, 47, 49, 49, 47, 49, 47, 49, 47, 49, 49, 47, 47], "bits_consistent_train_and_test": []}}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M5.1_grammar] {"value": {"terminals": 47, "terminal_names": "S0..S6, G0..G6, Abc, c0..c31", "ops": "+ - min max", "depth": 3, "wraps": "raw, mod 32", "forms": "E1=terminal; E2=op(E1,E1); E3=op(E2,E1) or E1-E2"}}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M5.2_symbolic_search] {"value": {"S0_next": {"evaluations": 4170686, "train_matches": 0, "train_examples": [], "test_passing": [], "test_passing_count": 0}, "S1_next": {"evaluations": 4170686, "train_matches": 0, "train_examples": [], "test_passing": [], "test_passing_count": 0}, "S2_next": {"evaluations": 4170686, "train_matches": 0, "train_examples": [], "test_passing": [], "test_passing_count": 0}, "S3_next": {"evaluations": 4170686, "train_matches": 0, "train_examples": [], "test_passing": [], "test_passing_count
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M5.2_total_expression_evaluations] {"value": 58389604}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M5.2_components_with_a_passing_expression] {"value": []}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M5.3_permutations_scanned] {"value": 5040}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M5.3_permutations_matching_all_train] {"value": 0}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M5.3_best_permutations_by_train_matches] {"value": [{"pi": [3, 4, 6, 0, 1, 2, 5], "train": 1, "test": 0}, {"pi": [0, 6, 5, 4, 1, 3, 2], "train": 1, "test": 0}, {"pi": [0, 6, 5, 1, 4, 3, 2], "train": 1, "test": 0}, {"pi": [0, 6, 4, 5, 1, 3, 2], "train": 1, "test": 0}, {"pi": [0, 6, 4, 1, 5, 3, 2], "train": 1, "test": 0}]}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M5.3_abc_conditioned_permutations] {"value": {"1": {"train_pairs": 121, "test_pairs": 121, "perms_matching_all_train": 0}, "2": {"train_pairs": 125, "test_pairs": 123, "perms_matching_all_train": 0}, "3": {"train_pairs": 128, "test_pairs": 128, "perms_matching_all_train": 0}, "4": {"train_pairs": 121, "test_pairs": 115, "perms_matching_all_train": 0}, "5": {"train_pairs": 121, "test_pairs": 141, "perms_matching_all_train": 0}, "6": {"train_pairs": 135, "test_pairs": 130, "perms_matching_all_train": 0}, "7": {"train_pairs": 122, "
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M5.4_G_minus_S_constant] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M6.1_table] {"value": [{"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_N", "candidates": "35936", "train": "0", "test": "0"}, {"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_16", "candidates": "35910", "train": "0", "test": "0"}, {"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_3", "candidates": "34606", "train": "0", "test": "0"}, {"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_49", "candidates": "35936", "train": "0", "test": "0"}, {"family": "M2 יחס לינארי בשלשות, מקדמים עד 16, mod_11", "c
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [M6.2_a_full_state_formula_passed] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R_control_multiplier] {"value": 7919}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R_control_multiplier_coprime_to_N] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R_control_distinct] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R_control_reencodes_exactly] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R_control_all_in_Delta] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R1.1_degenerate_relations_per_modulus] {"value": {"mod_N": {"degenerate_in_bound16": 0, "hold_on_data": 0, "hold_on_control": 0}, "mod_16": {"degenerate_in_bound16": 26, "hold_on_data": 26, "hold_on_control": 26}, "mod_3": {"degenerate_in_bound16": 1330, "hold_on_data": 1330, "hold_on_control": 1330}, "mod_49": {"degenerate_in_bound16": 0, "hold_on_data": 0, "hold_on_control": 0}, "mod_11": {"degenerate_in_bound16": 26, "hold_on_data": 26, "hold_on_control": 26}, "mod_17": {"degenerate_in_bound16": 0, "hold_on_data": 0, "hold_on_cont
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R1.1_every_degenerate_holds_on_both_data_and_control] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R1.1_total_degenerate_counted_in_first_run] {"value": 1382}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R1.2_rank_cubes] {"value": 4}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R1.2_rank_progression] {"value": 2}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R1.2_old_check_on_cubes_(rank<4 or True)] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R1.2_new_check_cubes_rank_equals_4] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R1.2_new_check_progression_rank_below_4] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.1_kt_probabilities_sum_to_1] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.1_constant_S_bits] {"value": "404.72297161679501306251807706621126928212288865622621"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.1_constant_S_baseline] {"value": 11000}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.1_constant_S_below_baseline] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.1_cyclic_Abc_order1_bits] {"value": "136.38733922892303338476232968750456440143919858560173"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.1_cyclic_Abc_baseline_3bits] {"value": 2100}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.1_cyclic_Abc_order1_below_baseline] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_Abc_order0_bits] {"value": "4936.16488927770950259136242640036958063213183899696320"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_Abc_order1_bits] {"value": "5013.79542444792809448521016164159485338118022843631911"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_Abc_fixed_baseline_bits] {"value": 5247}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_S_bits] {"value": "38144.91917592882078681966242989731025367528439688047208"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_S_fixed_baseline_bits] {"value": 38478}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_z_total_bits_(S + best Abc model)] {"value": "43081.08406520653028941102485629767983430741623587743529"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_z_fixed_baseline_bits] {"value": 41976}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_z_bits_per_record] {"value": "24.63183765878017740961179237066762712081613278209115"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_S_bits_per_record] {"value": "21.80955927726061794558013861057593496493726952365950"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_compression_found_z_below_24n] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_compression_found_S_below_22n] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_compression_found_Abc_below_3n] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_note_bits_per_record_reference_log2D] {"value": "23.95602017035295084264891081356085093851779143732353"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_enumerative_code_S_bits_(n*log2 C(37,6))] {"value": "36989.01551926856143987694067707945620715446165506409024"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_enumerative_code_Abc_bits_(n*log2 7)] {"value": "4910.06375867874958391600433583847208431315556881478023"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_enumerative_code_z_bits_(n*log2 |D|)] {"value": "41899.07927794731102379294501291792829146761722387887047"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_S_adaptive_minus_enumerative_bits] {"value": "1155.90365666025934694272175281785404652082274181638184"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_Abc_adaptive_minus_enumerative_bits] {"value": "26.10113059895991867535809056189749631897627018218297"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_z_adaptive_minus_enumerative_bits] {"value": "1182.00478725921926561807984337975154283979901199856482"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_S_below_enumerative_code] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_Abc_below_enumerative_code] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_z_below_enumerative_code] {"value": false}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_fixed22_minus_enumerative_S_bits] {"value": "1488.98448073143856012305932292054379284553834493590975"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R2.2_fixed3_minus_enumerative_Abc_bits] {"value": "336.93624132125041608399566416152791568684443118521976"}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R3.1_claims_on_data] {"value": {"sumG_eq_36_all": true, "sumS_eq_31_all": true, "span_identity_all": true, "one_T_dG_zero_all_steps": true, "G_ge_gmin_all": true, "addresses_distinct_(f_exists)": true, "perturbation_two_adjacent_gaps": true, "Q_max": 24, "y_min": 11, "rowsum_min": 39, "rowsum_max": 187, "E4_Q_le_23_count": 1748, "E7_count": 1746}}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R3.1_claims_on_control] {"value": {"sumG_eq_36_all": true, "sumS_eq_31_all": true, "span_identity_all": true, "one_T_dG_zero_all_steps": true, "G_ge_gmin_all": true, "addresses_distinct_(f_exists)": true, "perturbation_two_adjacent_gaps": true, "Q_max": 27, "y_min": 13, "rowsum_min": 38, "rowsum_max": 187, "E4_Q_le_23_count": 1747, "E7_count": 1746}}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R3.1_classified_as_space_property] {"value": ["sumG_eq_36_all", "sumS_eq_31_all", "span_identity_all", "one_T_dG_zero_all_steps", "G_ge_gmin_all", "addresses_distinct_(f_exists)", "perturbation_two_adjacent_gaps"]}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R3.1_classified_as_data_property] {"value": ["Q_max", "y_min", "rowsum_min", "E4_Q_le_23_count"]}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R3.1_equal_value_on_both_not_classified] {"value": ["rowsum_max", "E7_count"]}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R3.2_control_order1_per_prime_power] {"value": {"16": {"train_solutions": 1, "contains_true": true, "passing_test": 1}, "3": {"train_solutions": 1, "contains_true": true, "passing_test": 1}, "49": {"train_solutions": 1, "contains_true": true, "passing_test": 1}, "11": {"train_solutions": 1, "contains_true": true, "passing_test": 1}, "17": {"train_solutions": 1, "contains_true": true, "passing_test": 1}, "37": {"train_solutions": 1, "contains_true": true, "passing_test": 1}}}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R3.2_control_formula_found_and_passes_test] {"value": true}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R3.2_control_next_step_by_formula] {"value": 2145657}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R3.2_control_next_step_true] {"value": 2145657}
+  - [x] (מדידה) examiner_recomputation/inv2/review/results/sources_review.json:1 [R3.2_control_next_step_correct] {"value": true}
+  - [x] (בדיקה) הרצה חוזרת של make_review.sh על עותק (0.8 שניות): fixes.json, fixes_output.txt, review_marked.md, sources_review.json והדוח — זהים בבייטים (mapping/recompute/examiner/review/)
 - [ ] #300 `examiner_recomputation/inv3_time/SPEC_DRAFT.md`
 - [ ] #301 `examiner_recomputation/inv7_interim_review/FILE_INVENTORY.md`
 - [ ] #302 `examiner_recomputation/inv7_interim_review/SUMMARY_REPORT.md`
