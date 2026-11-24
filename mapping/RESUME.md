@@ -1,8 +1,8 @@
 # נקודת עצירה והמשך (2026-11-24)
 
-- **הושלם:** קבצים #1–#266 (עד סוף discrete_combinatorial_system).
+- **הושלם:** קבצים #1–#337 (עד סוף examiner_recomputation).
 - **תיקיות שהושלמו:** קבצי השורש, `R1/`, `analysis_scripts/`.
-- **הבא:** #267 `examiner_recomputation/CHECKLIST.md`.
+- **הבא:** #338, ראשון בתיקייה examiner_review.
 - **נותרו בתיקייה:** #238–#266. ביניהם `build_*.py`, `matrix_350*.py`, `doc/build_doc.py`, `xl/build_xlsx.py` ו־`verification/`. כפילויות: #243–248 ו־#252–259 (נרשמות ב־`m.py dup`).
 - **אחר כך:** `examiner_recomputation`, `examiner_review`, `investigation3`, `investigation6`, `investigation7`, ואז תור חברי הארכיון (584).
 
