@@ -1,8 +1,8 @@
 # נקודת עצירה והמשך (2026-11-24)
 
-- **הושלם:** קבצים #1–#364 (עד סוף examiner_review).
+- **הושלם:** קבצים #1–#364 (עד investigation3/results/check4_output.txt).
 - **תיקיות שהושלמו:** קבצי השורש, `R1/`, `analysis_scripts/`.
-- **הבא:** #365 investigation3/REPORT_investigation3_U1_U2.md.
+- **הבא:** #365 investigation3/results/check5_output.txt (ממתין להרצה החוזרת של i5_structures ב־scratchpad/inv45).
 - **נותרו בתיקייה:** #238–#266. ביניהם `build_*.py`, `matrix_350*.py`, `doc/build_doc.py`, `xl/build_xlsx.py` ו־`verification/`. כפילויות: #243–248 ו־#252–259 (נרשמות ב־`m.py dup`).
 - **אחר כך:** `examiner_recomputation`, `examiner_review`, `investigation3`, `investigation6`, `investigation7`, ואז תור חברי הארכיון (584).
 
