@@ -55,10 +55,15 @@
 - **CO:** ‏"דטרמיננטה / Bareiss", ‏"דרגה", ב-mapping/VOCABULARY.md:54. ‏"מרווחים G / slack S", שם:72. ‏"עקרון שובך היונים", שם:36. ‏"כולם שלמים" (מ), ‏examiner_recomputation/REPORT_corrected_research.md:80.
 
 ## ענף 3: ‏Mor:claude/github-documentation-system-29xco7 ‏(ef65d5d)
-הענף מכיל תיעוד מסננים קודם, ב-`domain_filter_documentation/agents/G*_claims.md`. התיעוד כתוב בשפת התחומים ומצטט את Mor99.
-- **DS:** ‏"Lip(f)≤1 (מטריקה L1)" ו-"‖y−y'‖₁≤‖x−u‖₁+|C−d|", ‏G6_claims.md:23 (G6-016). ‏"x_n∈A ⟹ f(x_n)∈A; v_n∈A₇", ‏G6_claims.md:25. ‏"היחס אינו פונקציה" (מ), ‏G6_claims.md:88. ‏"הזזה מעגלית", ‏G4_claims.md:79. זו בדיקת תמורה ולא מחזוריות, ולכן לא נכנסה למילון.
-- **PG:** ‏"רכס/רכסים" (מ), ‏G4_claims.md:21. ‏"תכונת היהלום" (מ), ‏G6_claims.md:69. ‏"Σ\|det\|" (מ), ‏G6_claims.md:55. ‏"Σh*" (מ), ‏G6_claims.md:35. ‏"קמירות שריגית", ‏G6_claims.md:14. ‏"ספירה ממצה" (מ), ‏G3_claims.md:84. ‏"ייצוג H" (מ), ‏G1_claims.md:8.
-- **CO:** ‏"הליכה על צלע" (מ), ‏G6_claims.md:54. ‏"כולם שלמים" (מ), ‏G6_claims.md:59. ‏"|S|=C(37,7)−C(30,7)+7·C(36,5)", ‏G4_claims.md:69.
+**תיקון סבב 3:** הגרסה הקודמת של הסעיף נשענה על `domain_filter_documentation/`. זה תיעוד נגזר שכתב Claude, ולכן אינו מקור. הסעיף נכתב מחדש מהקבצים הלא-נגזרים של הענף בלבד, ב-SHA הקפוא ef65d5d.
+- **מה יש בענף מחוץ לתיעוד הנגזר:** ‏761 קבצים. ‏ef65d5d הוא e1c38e0 ועוד שני commits שמוסיפים רק את `domain_filter_documentation/` (29 קבצים). ‏`git diff --name-only e1c38e0 ef65d5d` לא מחזיר אף נתיב מחוץ לתיקייה הזו.
+- **כל התוכן הלא-נגזר משותף לענפים אחרים.** אין בענף אף קובץ לא-נגזר משלו (השוואה של נתיב ו-blob):
+  - כל 761 הקבצים זהים לקבצים ב-‏Mor:claude/simplex-merge-identity-iilny6 ‏(9a14cdf). ראו **ענף 1** למעלה.
+  - ‏758 מהם זהים לקבצים ב-‏Mor:claude/stoic-cannon-9xo0uh ‏(c47c0aa). ראו **ענף 2** למעלה. ‏3 הקבצים שבגרסה אחרת שם הם `discrete_combinatorial_system/{README,REGISTRY_LOG,SYNTHESIS}.md`.
+  - אותו עץ בדיוק (e1c38e0) הוא ה-SHA הקפוא של ‏Mor:claude/github-documentation-system-pm8w4q ושל ‏Mor:claude/fervent-knuth-gd0wpk.
+  - חלקים ממנו זהים גם ל-‏focused-ramanujan-rznyro ‏(609 קבצים, ‏A2), ל-‏nice-pasteur-w3a30u ‏(251, ‏A1) ול-‏brave-brown-zobtpd ‏(178, ‏A1).
+- **השלכה על פרק השפה:** כל כינוי מהקבצים הלא-נגזרים של ענף זה כבר מתועד בסעיף של ענף 2. דוגמאות: ‏`discrete_combinatorial_system/CONVERSIONS.md:28`, ‏`analysis_scripts/DOMAINS.md:19`, ‏`examiner_recomputation/REPORT_corrected_research.md:80`. כולם קיימים כאן באותו blob. ‏`mapping/VOCABULARY.md` אינו בענף הזה. התיקיות `archive_superseded/simplex_identity/` ו-`archive_superseded/geometric_study_v5/` (המקורות של סעיף ענף 1) אינן בענף הזה. לכן אין כינויים חדשים מענף 3.
+- **שינוי במילון:** הוסרו שני כינויים שמקורם היחיד היה `domain_filter_documentation/`: ‏"היחס אינו פונקציה" (‏DS-C1, ‏G6_claims.md:88) ו-"רכסים" (‏PG-C2, ‏G4_claims.md:21). שאר הכינויים שהסעיף הקודם ציטט מהתיקייה הזו נשארו, כי יש להם מקור לא-נגזר בענפים 1, ‏2 או 4, כמפורט בסעיפים שלהם.
 
 ## ענף 4: ‏Mor99:claude/fervent-bell-fnpcy4 ‏(5b384f1, ‏/home/user/mor99)
 ההגדרות ב-system_report/REPORT.md:57-91: ‏Λ, ‏Q = 36Δ₇, ‏V₀, ‏A₇, ‏τ, ‏Φ(x, C) = τ⁻¹(sort(x ∪ {C})), ‏Ψ, ‏S = Φ(D), ‏P₁₂₈ = conv(S), ‏T(m), ‏F(m), ‏dim F(m) = 7 − rank(A_{T(m)}). האוכלוסייה: "O = {(t_n, x_n, C_n)}, n = 0..1748 (S11)", שם:89.
@@ -67,4 +72,4 @@
 - **CO:** ‏"P ≠ conv(S)" (מ), ‏geometric_study/SUMMARY.md:36. ‏"tight normals" (מ), ‏batch9_geometric_study/files/2_verify_certificate.txt:8. ‏"כל אי-שוויון הדוק על קבוצה מדרגה 6 (ולכן פאה)", ‏geometric_study/SUMMARY.md:57. ‏"הליכה על צלעות" (מ), שם:59. ‏"מרחק השלד" (מ), שם:107. ‏"קופקטורים" (מ), שם:31. ‏"כולם שלמים" (מ), שם:44. ‏"אוניומודולרית" (בכתיב חריג, כבר מכוסה ב-"יונימודולר"), ‏system_report/REPORT.md:71.
 
 ---
-**מילון:** ‏75 כינויים ב-26 מסננים, בלי מסננים חדשים. כל כינוי מופיע כאן עם קובץ:שורה.
+**מילון:** ‏73 כינויים ב-26 מסננים (אחרי התיקון של סבב 3, ‏b02), בלי מסננים חדשים. כל כינוי מופיע כאן עם קובץ:שורה.

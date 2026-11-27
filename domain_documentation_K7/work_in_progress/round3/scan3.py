@@ -16,7 +16,7 @@ DERIVED=("domain_filter_documentation/","domain_documentation_K7/")
 C={}
 for f in F:
     fid=f[0]
-    C[(fid,"term")]=re.compile(f[4]+("|"+"|".join(EXTRA[fid]) if fid in EXTRA else ""),re.I)
+    C[(fid,"term")]=re.compile(f[4]+("|"+"|".join(re.escape(x) for x in EXTRA[fid]) if fid in EXTRA else ""),re.I)
     C[(fid,"symbol")]=re.compile(OVR.get(fid,f[5]))
     C[(fid,"role")]=re.compile(f[6],re.I)
     C[(fid,"file")]=re.compile(f[7],re.I)
