@@ -40,32 +40,54 @@ LEXW = 73 ** np.arange(7, -1, -1, dtype=np.int64)
 NAMES = ["||v||_1", "||v||_2^2", "||v||_inf", "nnz(v)", "|dz|", "|drank|",
          "min slack(m')", "#active facets(m')", "dist^2(m', centroid S)", "lex(v)"]
 
-def one(i):
+CH = 1_000_000                     # rows of D per chunk; keeps each worker well under 1 GB
+
+def _scores(i, sl):
     base = M[i].astype(np.int16)
-    v = (MM - base).astype(np.int16)
+    v = (MM[sl] - base).astype(np.int16)
     av = np.abs(v).astype(np.int32)
-    l1 = av.sum(1); li = av.max(1); nz = (v != 0).sum(1)
-    l2 = (av * av).sum(1)
-    dz = np.abs(ZZ - z[i]); dr = np.abs(RK - rk[i]); dC = CC - Cs[i]
+    l1 = av.sum(1); li = av.max(1); nz = (v != 0).sum(1); l2 = (av * av).sum(1)
+    dz = np.abs(ZZ[sl] - z[i]); dr = np.abs(RK[sl] - rk[i]); dC = CC[sl] - Cs[i]
     keep = ((l1 >= BND["l1"][0]) & (l1 <= BND["l1"][1]) & (li >= BND["linf"][0]) & (li <= BND["linf"][1])
-            & (nz >= BND["nnz"][0]) & (nz <= BND["nnz"][1]) & (JJ <= BND["j"][1])
+            & (nz >= BND["nnz"][0]) & (nz <= BND["nnz"][1]) & (JJ[sl] <= BND["j"][1])
             & (dC >= BND["dC"][0]) & (dC <= BND["dC"][1]) & (dr >= BND["drank"][0]) & (dr <= BND["drank"][1])
-            & (dz >= BND["dz"][0]) & (dz <= BND["dz"][1]) & (((ZZ - z[i]) - dC) % 7 == 0))
-    t = int(z[i + 1]); cov = bool(keep[t])
+            & (dz >= BND["dz"][0]) & (dz <= BND["dz"][1]) & (((ZZ[sl] - z[i]) - dC) % 7 == 0))
     lex = ((v.astype(np.int64) + 36) * LEXW).sum(1)
-    scores = [l1, l2, li, nz, dz, dr, SL, NA_, DC, lex]
-    out = []
-    for s in scores:
-        sk = s[keep]; st = s[t]
-        out.append((int((sk < st).sum()), int((sk == st).sum()), int((sk > st).sum())))
-    return i, cov, int(keep.sum()), out
+    return keep, [l1, l2, li, nz, dz, dr, SL[sl], NA_[sl], DC[sl], lex]
+
+def one(i):
+    t = int(z[i + 1])
+    tk, ts = _scores(i, slice(t, t + 1))
+    cov = bool(tk[0]); st = [int(s[0]) for s in ts]
+    acc = [[0, 0, 0] for _ in NAMES]; size = 0
+    for s0 in range(0, N_D, CH):
+        keep, sc = _scores(i, slice(s0, s0 + CH))
+        size += int(keep.sum())
+        for k, s in enumerate(sc):
+            sk = s[keep]
+            acc[k][0] += int((sk < st[k]).sum()); acc[k][1] += int((sk == st[k]).sum()); acc[k][2] += int((sk > st[k]).sum())
+    return i, cov, size, [tuple(a) for a in acc]
+
+CKPT = "C1_validate_checkpoint.jsonl"
 
 if __name__ == "__main__":
     t0 = time.time()
     print(f"train transitions 0..{SPLIT-1} ({SPLIT}) ; test {SPLIT}..{n-2} ({n-1-SPLIT})")
     print("bounds learned on train only:", BND)
-    with mp.get_context("fork").Pool(4) as pool:
-        res = sorted(pool.map(one, range(n - 1), chunksize=8))
+    import json
+    done = {}
+    if os.path.exists(CKPT):
+        with open(CKPT, encoding="utf-8") as fh:
+            for line in fh:
+                r = json.loads(line); done[r[0]] = (r[0], r[1], r[2], [tuple(a) for a in r[3]])
+    todo = [i for i in range(n - 1) if i not in done]
+    print(f"resumed {len(done)} transitions from checkpoint; computing {len(todo)}")
+    with mp.get_context("fork").Pool(4, maxtasksperchild=50) as pool, open(CKPT, "a", encoding="utf-8") as fh:
+        for r in pool.imap_unordered(one, todo, chunksize=1):
+            done[r[0]] = r; fh.write(json.dumps(r) + "\n"); fh.flush()
+            if len(done) % 100 == 0: print(f"  progress {len(done)}/{n-1}  {time.time()-t0:.0f}s", flush=True)
+    if len(done) != n - 1: raise AssertionError("missing transitions")
+    res = [done[i] for i in range(n - 1)]
     print(f"computed {len(res)} transitions in {time.time()-t0:.0f}s")
     cov = np.array([r[1] for r in res]); size = np.array([r[2] for r in res])
     print("\n=== (1) coverage and size of C_(n+1) with train-learned bounds")
