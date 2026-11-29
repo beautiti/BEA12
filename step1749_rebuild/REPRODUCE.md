@@ -52,6 +52,7 @@ PY=venv/bin/python bash reproduce_fast.sh
 | `T3_rules.py` | `out_T3_rules.txt` ורשומות גולמיות `T3_checkpoint.jsonl` | בדיקה 3: 30 כללי בחירה | כ־1.5 שעות על 4 ליבות |
 | `T3_control.py` | `out_T3_control.txt` | ביקורת שתולה לבדיקה 3 | כדקה |
 | `T4_mealy.py` | `out_T4_mealy.txt`, ‏`out_T4_control.txt` | בדיקה 4: מכונת Mealy מינימלית | כ־35 דקות |
+| `H_hebrew_export.py` | `hebrew_timeline_S11.csv`, ‏`hebrew_holidays_5771_5787.csv`, ‏`out_H_hebrew_cross.txt` | המרה מלאה ללוח העברי, בשתי גרסאות: לפני השקיעה (A) ואחריה (B). הצלבה עם מועדים וחגים לפי מנהג ישראל, שנבדקו מול 17 תאריכים ידועים | שניות |
 | `T5_ffield.py` | `out_T5_ffield.txt` | בדיקה 5: אלגברה מעל F₇, ‏F₃₇ ו־F₂ | כ־2 דקות |
 
 `C1_validate.py` ו־`T3_rules.py` ממשיכים מקובץ הרשומות אם הוא קיים. כדי להריץ אותם מאפס, מוחקים את קובץ ה־`.jsonl`.
