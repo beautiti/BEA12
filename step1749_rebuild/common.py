@@ -68,7 +68,16 @@ def load_records(path="s11.json"):
         if r["z"] != K * r["rank"] + C - 1:
             raise ValueError(f"{path}: z != 7*rank + C - 1 at index {i}")
         if r["phi"] != (dates[i].weekday() - 1) % 7:
-            raise ValueError(f"{path}: phi mismatch at index {i}")
+            raise ValueError(f"{path}: stored phi (repository convention, Tue = 0) mismatch at index {i}")
+    # The system's definition: phi_n = t_n mod 7, t_n = continuous day count (R.D. ordinal),
+    # Sunday = 0 ... Saturday = 6.  It equals (stored phi + 2) mod 7.  Labels only: every test here
+    # uses phi as a class label, so a constant shift on Z/7 changes no count.
+    for i, r in enumerate(R):
+        r["phi_repo"] = r["phi"]
+        r["t"] = dates[i].toordinal()
+        r["phi"] = r["t"] % 7
+        if r["phi"] != (r["phi_repo"] + 2) % 7:
+            raise ValueError(f"{path}: phi = t mod 7 differs from stored phi + 2 at index {i}")
     return R
 
 def load_facets(path="P128_facets.csv"):

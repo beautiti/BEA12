@@ -288,12 +288,12 @@
 
 === 2. explicit witnesses (q = 7, i.e. the component C; order 3)
   omega=(phi_n, Delta): transitions 2->3 (2011-03-15) and 46->47 (2011-08-16)
-     same inputs (z mod 7 at n, n-1, n-2) = (0, 2, 5), same omega (4, 3)
+     same inputs (z mod 7 at n, n-1, n-2) = (0, 2, 5), same omega (6, 3)
      outputs differ: 1 vs 0   => no map of these inputs exists
   omega=(phi_n, Delta, heb month): transitions 42->43 (2011-08-02) and 1373->1374 (2023-08-01)
-     same inputs (z mod 7 at n, n-1, n-2) = (5, 6, 1), same omega (4, 3, 5)
+     same inputs (z mod 7 at n, n-1, n-2) = (5, 6, 1), same omega (6, 3, 5)
      outputs differ: 1 vs 3   => no map of these inputs exists
 
 === 3. controls (deterministic)
-  planted order-3 map over F_7 with omega=(phi,Delta): contradictions 0, recurring 282, test right 210/210  -> PASS=True
-  planted order-4 dependence, tested at order 3: contradictions 412 of 454 recurring  -> PASS=True
+  planted order-3 map over F_7 with omega=(phi,Delta): contradictions 0, recurring 276, test right 201/201  -> PASS=True
+  planted order-4 dependence, tested at order 3: contradictions 408 of 445 recurring  -> PASS=True
