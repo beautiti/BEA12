@@ -53,6 +53,8 @@ PY=venv/bin/python bash reproduce_fast.sh
 | `T3_control.py` | `out_T3_control.txt` | ביקורת שתולה לבדיקה 3 | כדקה |
 | `T4_mealy.py` | `out_T4_mealy.txt`, ‏`out_T4_control.txt` | בדיקה 4: מכונת Mealy מינימלית | כ־35 דקות |
 | `H_hebrew_export.py` | `hebrew_timeline_S11.csv`, ‏`hebrew_holidays_5771_5787.csv`, ‏`out_H_hebrew_cross.txt` | המרה מלאה ללוח העברי, בשתי גרסאות: לפני השקיעה (A) ואחריה (B). הצלבה עם מועדים וחגים לפי מנהג ישראל, שנבדקו מול 17 תאריכים ידועים | שניות |
+| `H2_time_variable_export.py` | `time_variable_hebrew_S11.csv`, ‏`hebrew_holidays_verified.csv`, ‏`out_H2_verification.txt` | משתנה הזמן מוצלב עם תאריך עברי ועם חגים. ימי השבוע נבדקו ב־4 שיטות, התאריך העברי ב־4 מימושים, והחגים מגיעים מ־pyluach ומ־hdate. דורש `pip install pyluach==2.3.0 convertdate==2.5.1 hdate==1.2.2` | כ־2 דקות |
+| `H2_single_source_check.py` | `out_H2_single_source.txt` | בדיקה של ימים שרק ספרייה אחת מציינת, מול כללי `hebrew_holidays.py` | שניות |
 | `T5_ffield.py` | `out_T5_ffield.txt` | בדיקה 5: אלגברה מעל F₇, ‏F₃₇ ו־F₂ | כ־2 דקות |
 
 `C1_validate.py` ו־`T3_rules.py` ממשיכים מקובץ הרשומות אם הוא קיים. כדי להריץ אותם מאפס, מוחקים את קובץ ה־`.jsonl`.
