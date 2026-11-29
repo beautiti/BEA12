@@ -20,9 +20,16 @@ Dd = enumerate_D(); MM = Dd["mm"]; ZZ = Dd["z"]; RK = Dd["rank"]
 from itertools import combinations
 combs = np.array(list(combinations(range(1, 38), 6)), dtype=np.int64)
 cm = (np.int64(1) << (combs - 1)).sum(1)
+# rank must be the COLEX rank (the one z uses), not the lexicographic row index of itertools
+crank = np.zeros(len(combs), dtype=np.int64)
+for k in range(1, 7):
+    crank += np.array([comb(v - 1, k) if v >= 1 else 0 for v in range(39)], dtype=np.int64)[combs[:, k - 1]]
 MASK = np.empty(N_D, dtype=np.int64)
-for c in range(1, 8): MASK[7 * np.arange(len(combs)) + (c - 1)] = cm      # z = 7*rank + C - 1, rank = row
-del combs, cm, Dd
+for c in range(1, 8): MASK[7 * crank + (c - 1)] = cm                    # z = 7*colex_rank + C - 1
+# independent alignment check: the mask at index z must be the set x of the state with that z
+for _r in R:
+    if MASK[_r["z"]] != sum(1 << (v - 1) for v in _r["x"]): raise AssertionError("MASK not aligned with z")
+del combs, cm, crank, Dd
 NAMES = [f"{d}(m, m_t-{k})" for k in range(3) for d in ("L1", "L2", "Linf")] + \
         [f"overlap(x, x_t-{k})" for k in range(3)] + ["overlap(x, union of 3)", "(z - z_t) mod N", "(rank - rank_t) mod M"]
 CH = 1_000_000

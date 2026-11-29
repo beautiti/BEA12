@@ -18,8 +18,14 @@ Dd = enumerate_D(); MM = Dd["mm"].astype(np.float64); ZZ = Dd["z"]; del Dd
 PHI_D = np.c_[MM, MM ** 2]                                   # 16 features over all of D (float64, exact for these ints)
 combs = np.array(list(combinations(range(1, 38), 6)), dtype=np.int64)
 cm = (np.int64(1) << (combs - 1)).sum(1); MASK = np.empty(N_D, dtype=np.int64)
-for c in range(1, 8): MASK[7 * np.arange(len(combs)) + (c - 1)] = cm
-del combs, cm
+from math import comb as _comb
+crank = np.zeros(len(combs), dtype=np.int64)
+for k in range(1, 7):
+    crank += np.array([_comb(v - 1, k) if v >= 1 else 0 for v in range(39)], dtype=np.int64)[combs[:, k - 1]]
+for c in range(1, 8): MASK[7 * crank + (c - 1)] = cm                    # z = 7*colex_rank + C - 1
+for _r in g.R:
+    if MASK[_r["z"]] != sum(1 << (v - 1) for v in _r["x"]): raise AssertionError("MASK not aligned with z")
+del combs, cm, crank
 R = g.R; z = [r["z"] for r in R]
 mk = [sum(1 << (v - 1) for v in r["x"]) for r in R]
 phi_s = lambda i: np.array(mvec(R[i]["x"], R[i]["C"]) + [v * v for v in mvec(R[i]["x"], R[i]["C"])], dtype=np.int64)
@@ -54,7 +60,9 @@ def predict(t, wf, kmin):
     return int(ZZ[top].min()) == z[t + 1]
 
 t0 = time.time()
-for nn, kmin in (("N_J1 (|x cap x_t| >= 1)", 1), ("N_J2 (|x cap x_t| >= 2)", 2)):
+PARTS = (("N_J1 (|x cap x_t| >= 1)", 1), ("N_J2 (|x cap x_t| >= 2)", 2))
+if "--nj1-only" in sys.argv: PARTS = PARTS[:1]
+for nn, kmin in PARTS:
     inN = g.NB[nn]; cov = [t for t in range(g.T) if inN(t, t + 1)]
     for cn in list(g.CL)[:3]:
         cls = collections.defaultdict(list)
