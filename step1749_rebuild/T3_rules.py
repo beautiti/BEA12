@@ -59,7 +59,7 @@ def one(t):
             tie_small[k] += int(((s == st[k]) & (zk < tgt)).sum())
     sel_min = [lo[k] == 0 and tie_small[k] == 0 for k in range(15)]
     sel_max = [hi[k] == 0 and tie_small[k] == 0 for k in range(15)]
-    return t, sel_min, sel_max, lo, hi
+    return t, sel_min, sel_max, lo, hi, tie_small
 
 CKPT = "T3_checkpoint.jsonl"
 if __name__ == "__main__":
