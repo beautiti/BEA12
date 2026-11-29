@@ -1,0 +1,31 @@
+records s11.json: 1749; transitions 1748; Hebrew years 5771..5787 (153 windows)
+
+=== (i) context effect: 33,660 hypotheses; positive net gain: 0
+ net bits  family    window      target key          steps
+   -11.83  dmod2     5786-5787 C_t+1  (j_t)          132
+   -12.94  hmlen     5774-5775 C_t+1  (C_t)          211
+   -13.33  dmod2     5786-5786 C_t+1  (j_t)          114
+   -14.27  dmod2     5784-5787 C_t+1  (j_t)          360
+   -14.30  phi       5783-5786 C_t+1  ()             454
+   -14.30  phi       5784-5786 C_t+1  ()             342
+   -14.61  hmlen     5777-5777 C_t+1  (j_t)          109
+   -14.62  season    5781-5781 C_t+1  ()             103
+   -15.01  dmod2     5775-5778 C_t+1  (j_t)          435
+   -15.03  phi       5785-5786 C_t+1  ()             226
+   -15.04  ylen      5787-5787 j_t+1  (j_t)           18
+   -15.04  ylen      5787-5787 j_t+1  (C_t,j_t)       18
+
+=== (ii) key effect inside a context value: 224,272 hypotheses; positive net gain: 0
+ net bits  family    value                  window      target key          steps
+   -11.21  dmod10    7                      5783-5785 C_t+1  (j_t)           37
+   -11.27  gmonth    5                      5773-5787 C_t+1  (C_t,j_t)      134
+   -11.27  gmonth    5                      5773-5786 C_t+1  (C_t,j_t)      134
+   -11.84  gmonth    5                      5775-5787 C_t+1  (C_t,j_t)      117
+   -11.84  gmonth    5                      5775-5786 C_t+1  (C_t,j_t)      117
+   -11.84  gmonth    5                      5774-5787 C_t+1  (C_t,j_t)      126
+   -11.84  gmonth    5                      5774-5786 C_t+1  (C_t,j_t)      126
+   -12.03  gmonth    5                      5776-5787 C_t+1  (C_t,j_t)      108
+   -12.03  gmonth    5                      5776-5786 C_t+1  (C_t,j_t)      108
+   -12.48  dmod5     0                      5773-5773 C_t+1  (j_t)           21
+   -12.62  gmonth    5                      5775-5787 C_t+1  (C_t)          117
+   -12.62  gmonth    5                      5775-5786 C_t+1  (C_t)          117
