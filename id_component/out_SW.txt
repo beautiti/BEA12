@@ -1,0 +1,20 @@
+
+==== W1 the window law: every record at a local time t in [23:00, 23:40] (given by the researcher; the data hold dates only)
+   real elapsed time between consecutive records: Delta_t in [24*h - 40 min, 24*h + 40 min], h = gap in days
+   gap classes in days: {2: 346, 3: 737, 4: 594, 5: 64, 7: 2, 9: 1, 11: 1, 21: 1, 33: 1, 39: 1}
+   smallest separation between two classes: 24 h - 80 min > 0 -> no two classes overlap; the day classes are exact under the window law
+   the window ends before midnight -> the civil date of every record is unchanged by the window
+
+==== W2 Hebrew date under the window law: 23:00 is after sunset all year in Israel -> the Hebrew day of a record on civil date d is the Hebrew day that begins on the evening of d (variant B)
+   records with a variant-B Hebrew date in hebrew_timeline_S11.csv: 1749 of 1749
+   records whose variant-B Hebrew day is a holiday, by category: {'rosh_chodesh': 92, 'rabbinic': 73, 'chol_hamoed': 57, 'erev': 35, 'fast': 18, 'national': 14}
+   records on Shabbat under variant B: 1
+
+==== W3 replaced records re-crossed under the window law: the skipped nominal evening d -> Hebrew day of d+1 (holiday calendar is by civil daytime)
+   {'holiday on the Hebrew day of the skipped evening': 57, 'no calendar entry': 29}
+   entries: {'FAST_DAY:צום גדליה | צום גדליה': 11, 'YOM_TOV:שבועות': 10, 'FAST_DAY:ט׳ באב | ט׳ באב': 7, 'MEMORIAL_DAY:': 6, 'YOM_TOV:יום כיפור': 6, 'HOL_HAMOED:פסח': 5, 'YOM_TOV:ראש השנה': 5, 'YOM_TOV:פסח': 3, 'MODERN_HOLIDAY:': 2, 'HOL_HAMOED:סוכות': 1, 'MELACHA_PERMITTED_HOLIDAY:חנוכה': 1}
+   replacing record itself on a Hebrew holiday day (variant B):  {True: 15, False: 71}
+
+==== W4 added records under the window law (Hebrew day of d+1)
+   {'no calendar entry': 128, 'on a holiday-calendar day': 16}
+   entries: {'ROSH_CHODESH:ראש חודש': 7, 'MELACHA_PERMITTED_HOLIDAY:חנוכה': 2, 'MINOR_HOLIDAY:ט״ו באב': 1, ':פסח שני': 1, 'MELACHA_PERMITTED_HOLIDAY:שושן פורים': 1, 'HOL_HAMOED:פסח': 1, 'MINOR_HOLIDAY:ל״ג בעומר': 1, 'MEMORIAL_DAY:': 1, 'MODERN_HOLIDAY:': 1}
