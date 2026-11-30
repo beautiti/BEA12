@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>09_SPACES_ORDER_CHECK</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"Noto Sans Hebrew",Arial,sans-serif;max-width:1100px;margin:auto;padding:16px;line-height:1.5}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}th,td{border:1px solid #bbb;padding:4px 6px;vertical-align:top}th{background:#eee}
+  code{direction:ltr;unicode-bidi:embed} table{font-size:11px}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">09_SPACES_ORDER_CHECK</h1>
+</header>
+<h1
+id="09-סדר-colex-מול-סדר-לקסיקוגרפי-ומרחב-הזוגות-d-מול-מרחב-הווקטורים-s">09:
+סדר colex מול סדר לקסיקוגרפי, ומרחב הזוגות D מול מרחב הווקטורים S</h1>
+<p><strong>המקור:</strong> כל המספרים כאן הם פלט של
+<code>T4_rerun/space_check.py</code>. הפלט המלא נמצא
+ב־<code>T4_rerun/out_space_check.txt</code>.</p>
+<h2 id="1-הסדר-colex-ולא-לקסיקוגרפי">1. הסדר: colex, ולא לקסיקוגרפי</h2>
+<ul>
+<li><strong>ההגדרה:</strong> ‏rank(x) = Σ_{k=1..6} C(x_k − 1, k), כאשר x
+בסדר עולה. זה סדר colex. ‏z = 7·rank(x) + C − 1.</li>
+<li><strong>מה נבדק:</strong>
+<ul>
+<li>ה־rank השמור ב־s11.json שווה לדרגת ה־colex ב־1,749 מתוך 1,749
+רשומות. הוא שווה לדרגה הלקסיקוגרפית ב־0 מתוך 1,749.</li>
+<li><strong>דוגמה, רשומה 0:</strong> ‏x = (2, 17, 19, 21, 26, 31). דרגת
+colex: ‏652,687. דרגה לקסיקוגרפית: ‏682,438.</li>
+</ul></li>
+<li><strong>‏z:</strong> ‏z = 7·colex + C − 1 מתקיים ב־1,749 מתוך 1,749
+רשומות.</li>
+<li><strong>‏TOOL4:</strong> ‏ΔC ≡ Δz (mod 7) מתקיים ב־1,748 מתוך 1,748
+מעברים <strong>בשני הסדרים</strong>, כי z mod 7 = C − 1 בכל סדר. לכן
+TOOL4 לא תלוי בבחירת הסדר.</li>
+<li><strong>‏rank_colex היא התאמה חד־חד־ערכית</strong> על {0, …, C(37,6)
+− 1}. נבדק במנייה מלאה.</li>
+</ul>
+<h2 id="2-שני-מרחבים-שונים">2. שני מרחבים שונים</h2>
+<table>
+<thead>
+<tr class="header">
+<th>מרחב</th>
+<th>האיברים</th>
+<th>הגודל</th>
+<th>‏E3 בלבד (R ≥ C)</th>
+<th>המסכה של T1B: ‏E3, חסמי התאים ו־5 ערכי החורים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>‏D</strong>, זוגות (x, C), עם האינדקס z</td>
+<td>‏6-תת־קבוצה ו־C</td>
+<td><strong>16,273,488</strong> = 7·C(37,6)</td>
+<td>16,263,286</td>
+<td><strong>16,211,398</strong></td>
+</tr>
+<tr class="even">
+<td><strong>‏S = Φ(D)</strong>, וקטורי הפרשים m ∈ ℤ⁸ (P₁₂₈ ∩ Λ)</td>
+<td>‏m</td>
+<td><strong>10,898,616</strong></td>
+<td>10,897,972</td>
+<td><strong>10,855,528</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>‏Φ: D → S</strong> היא פונקציה רבים־לאחד: גודל הסיב הוא 1 עד
+7. ב־1,749 הרשומות יש 1,749 ערכי m שונים.</li>
+<li><strong>ההתאמה z → (x, m) נבדקה בכל 1,749 הרשומות:</strong> ‏MASK[z]
+= x, ו־MM[z] = Φ(x, C). זה בדיוק סוג הבאג שנמצא בעבר (קבצי
+<code>*_SUPERSEDED_mask_bug</code>), ובקוד שלי הוא לא קיים.</li>
+</ul>
+<h2 id="3-איזה-מספר-שייך-לאיזה-מרחב">3. איזה מספר שייך לאיזה מרחב</h2>
+<table>
+<thead>
+<tr class="header">
+<th>מספר</th>
+<th>המרחב</th>
+<th>מאיפה הוא</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>16,211,398 ‏(`</td>
+<td>S_bounded mask</td>
+<td>` ב־T1B)</td>
+</tr>
+<tr class="even">
+<td>10,855,528</td>
+<td><strong>‏S</strong>, וקטורים</td>
+<td>חושב עכשיו: התמונה של המסכה ב־S</td>
+</tr>
+<tr class="odd">
+<td>10,841,258 (במסמך 05)</td>
+<td>‏S, לפי הכתוב שם</td>
+<td><strong>לא שוחזר.</strong> קבוצת האילוצים שהפיקה אותו (הכוללת E2) לא
+מוגדרת אצלי במדויק. סימנתי אותו במסמך 05 כ"לא שוחזר"</td>
+</tr>
+<tr class="even">
+<td>16,211,398 "עם E3" (במסמך 05, ‏X12)</td>
+<td>‏D</td>
+<td><strong>התווית הייתה שגויה.</strong> ‏E3 לבד הוא 16,263,286. תיקנתי
+במסמך 05</td>
+</tr>
+<tr class="odd">
+<td>1.0018</td>
+<td><strong>‏D</strong></td>
+<td>16,273,488 / 16,244,296 = 1.001797. ‏𝒞₁₇₄₉ = 16,244,296
+<strong>זוגות</strong> (מהמאגר: T7-16 ו־step1749_analysis). <strong>לא
+חישבתי מחדש את 16,244,296</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-באיזה-מרחב-עובד-כל-חישוב-שלי">4. באיזה מרחב עובד כל חישוב
+שלי</h2>
+<ul>
+<li><strong>‏T1B (N_J1):</strong> המועמדים הם <strong>זוגות ב־D</strong>,
+לפי האינדקס z בסדר colex. הניקוד הוא פונקציה של m = Φ(x, C), כמו בקוד
+המקורי.
+<ul>
+<li><strong>השלכה:</strong> לזוגות עם אותו m יש אותו ניקוד. שוויון נשבר
+לפי ה־z הקטן ביותר.</li>
+<li><strong>שלב A (מחזורים):</strong> בנוי על מצבים בפועל (x, C).</li>
+</ul></li>
+<li><strong>‏T4 (k = 13):</strong> לא משתמש ב־D, ב־S, ב־rank או ב־z. הקלט
+הוא הלוח, והפלט הוא C.
+<ul>
+<li>‏R ≥ C ו־j ≤ 3 נבדקים על x_{n+1} של הרשומה.</li>
+</ul></li>
+<li><strong>חבילה 06:</strong> ‏z נלקח מ־s11.json והוא colex (נבדק). ‏m
+חושב ב־Φ.</li>
+<li><strong>קונוסים והפרדות (07 §3.2):</strong> ‏v = m_{n+1} − m_n, כלומר
+<strong>במרחב S</strong>.</li>
+</ul>
+<h2 id="5-מה-נשאר-פתוח">5. מה נשאר פתוח</h2>
+<ul>
+<li><strong>10,841,258:</strong> ההגדרה המדויקת של E2 ושל קבוצת האילוצים
+שהפיקה את המספר לא שוחזרה. זה לא משפיע על T4, על T1B או על חבילה 06, כי
+אף אחד מהם לא משתמש במספר הזה.</li>
+<li><strong>‏1.0018:</strong> נלקח מהמאגר. לא חישבתי מחדש את
+16,244,296.</li>
+</ul>
+</body>
+</html>
