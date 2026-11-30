@@ -46,6 +46,10 @@ lemmas checked (RUP): 353999, deletions skipped: 503499
 VERIFIED: the empty clause is derived -> the formula is UNSATISFIABLE
 exit=0 time=68s
 == k13_v0_split_constr-off_sb-off_cadical153
+original clauses read: 480670 (header 480670), top-level conflict already: 0
+lemmas checked (RUP): 1339911, deletions skipped: 1416211
+VERIFIED: the empty clause is derived -> the formula is UNSATISFIABLE
+exit=0
 ```
 
 ## 4. מה הוכח, ומה לא
