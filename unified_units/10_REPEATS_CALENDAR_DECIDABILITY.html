@@ -1,0 +1,4658 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>10</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"Noto Sans Hebrew",Arial,sans-serif;max-width:1100px;margin:auto;padding:16px;line-height:1.5}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}th,td{border:1px solid #bbb;padding:4px 6px;vertical-align:top}th{background:#eee}
+  code{direction:ltr;unicode-bidi:embed} table{font-size:11px}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">10</h1>
+</header>
+<h1
+id="10-מבנים-עם-חזרות-אמיתיות-פרמטרי-הלוח-העברי-וגבול-מה-שאפשר-להכריע-מתוך-הסדרה">10:
+מבנים עם חזרות אמיתיות, פרמטרי הלוח העברי, וגבול מה שאפשר להכריע מתוך
+הסדרה</h1>
+<p><strong>המקור:</strong> כל מספר כאן הוא פלט של קוד שהורץ בסשן
+הזה:</p>
+<ul>
+<li><code>REPEATS/repeats.py</code></li>
+<li><code>CAL_params/cal_fd.py</code></li>
+<li><code>CAL_params/t4_cal13.py</code></li>
+</ul>
+<p>כל משפחת בדיקות כוללת <strong>ביקורת חיובית</strong>: כלל שתול מאותה
+משפחה, שהבדיקה חייבת לזהות.</p>
+<h2 id="1-סיכום-התוצאות">1. סיכום התוצאות</h2>
+<table>
+<thead>
+<tr class="header">
+<th>הבדיקה</th>
+<th>מה נבדק</th>
+<th>התוצאה</th>
+<th>ביקורת חיובית</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1: תלות פונקציונלית על מפתחות לוח מצומצמים (9 מפתחות × 6 רכיבי מצב
+× 5 מטרות)</td>
+<td>יש חזרות אמיתיות: בכל מפתח יש הקשרים שמופיעים כמה פעמים</td>
+<td><strong>0 קובעים, 270 לא קובעים</strong> (270 צירופים)</td>
+<td>כלל שתול זוהה: 0 סתירות</td>
+</tr>
+<tr class="even">
+<td>P2: השפה (294) מול הפנים (1,455), בנפרד</td>
+<td>‏C_{n+1} מתוך מפתח, C_n ו־j_n, בכל תת־קבוצה</td>
+<td>סתירות בכל צירוף, גם על השפה וגם בפנים</td>
+<td>(כמו P1)</td>
+</tr>
+<tr class="odd">
+<td>P3.1: אופרטור אפיני m_{n+1} = A·m_n + b, לפי cls_{n+1} ולפי מחלקת
+B</td>
+<td>מעל ℚ, ‏GF(7) ו־GF(37)</td>
+<td><strong>אין</strong>, בכל הקבוצות</td>
+<td>‏A·m + b שתול זוהה</td>
+</tr>
+<tr class="even">
+<td>P3.2: ‏LCG ‏y_{n+1} ≡ a·y_n + c (mod M)</td>
+<td>‏y = z (colex), ‏rank colex, ‏rank lex. ‏M = ∣D∣, ‏C(37,6), ‏2²⁴, ‏2²¹</td>
+<td><strong>אין</strong>, בכל הקבוצות</td>
+<td>‏LCG שתול זוהה</td>
+</tr>
+<tr class="odd">
+<td>P3.3: שחזור מודולוס לא ידוע</td>
+<td>ה־gcd של דטרמיננטות</td>
+<td><strong>gcd = 1</strong> ב־z, ‏rank colex ו־rank lex. כלומר אין LCG
+בשום מודולוס</td>
+<td>המודולוס השתול שוחזר</td>
+</tr>
+<tr class="even">
+<td>פרמטרי הלוח העברי: תלות פונקציונלית</td>
+<td>11 פרמטרים בגרסה B, כל אחד לבד, עם C_n, ועם מחלקת B</td>
+<td><strong>לא קובעים.</strong> כל 11 יחד ייחודיים לכל תאריך, ולכן שם אי
+אפשר להכריע</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>פרמטרי הלוח העברי: נוסחה אפינית</td>
+<td>27 מקדמים (פרמטרים ב־n וב־n+1, ‏φ, ‏h, ‏C_n)</td>
+<td><strong>אין פתרון</strong> מעל GF(7) ומעל ℚ, ל־C_{n+1}, ‏ΔC, ‏j_{n+1}
+ו־Q_{n+1}</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>פרמטרי הלוח העברי כקלט למכונת Mealy עם 13 מצבים</td>
+<td>קלט לוח B ועוד פרמטר אחד; אילוצי פלט והקפאה</td>
+<td>ראו §2</td>
+<td>מכונה שתולה עם 3 מצבים זוהתה (מסמך 08)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-k--13-עם-פרמטר-לוח-בקלט">2. ‏k = 13 עם פרמטר לוח בקלט</h2>
+<table>
+<thead>
+<tr class="header">
+<th>פרמטר (n+1)</th>
+<th>סמלים</th>
+<th>תוצאה</th>
+<th>תעודה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B_leap</td>
+<td>37</td>
+<td><strong>UNSAT</strong> (11s)</td>
+<td>בבדיקה / לא נבדקה</td>
+</tr>
+<tr class="even">
+<td>B_year_kind</td>
+<td>47</td>
+<td><strong>UNSAT</strong> (25s)</td>
+<td>בבדיקה / לא נבדקה</td>
+</tr>
+<tr class="odd">
+<td>B_rosh_hashana_weekday</td>
+<td>59</td>
+<td><strong>UNSAT</strong> (11s)</td>
+<td>בבדיקה / לא נבדקה</td>
+</tr>
+<tr class="even">
+<td>B_year_length</td>
+<td>77</td>
+<td><strong>UNSAT</strong> (9s)</td>
+<td>בבדיקה / לא נבדקה</td>
+</tr>
+<tr class="odd">
+<td>B_heb_month_no(Nisan=1)</td>
+<td>101</td>
+<td><strong>UNSAT</strong> (11s)</td>
+<td>בבדיקה / לא נבדקה</td>
+</tr>
+<tr class="even">
+<td>B_metonic_year</td>
+<td>143</td>
+<td><strong>UNSAT</strong> (11s)</td>
+<td>בבדיקה / לא נבדקה</td>
+</tr>
+</tbody>
+</table>
+<p><strong>המשמעות:</strong> בכל פרמטר שנבדק, גם כשהוא נוסף לקלט אין
+מכונת Mealy עם 13 מצבים שמסבירה את C. הפרמטר לא סוגר את הפער.</p>
+<h2 id="3-גבול-ההכרעה-מה-אפשר-להכריע-מתוך-הסדרה-ומה-לא">3. גבול ההכרעה:
+מה אפשר להכריע מתוך הסדרה, ומה לא</h2>
+<h3 id="31-אי-אפשר-להכריע-מתוך-הסדרה-לבדה-טענות-עם-הוכחה">3.1 אי אפשר
+להכריע מתוך הסדרה לבדה (טענות עם הוכחה)</h3>
+<p><strong>א. "האם המערכת דטרמיניסטית?":</strong></p>
+<ul>
+<li><strong>ההוכחה:</strong> כל 1,749 המצבים שונים זה מזה (נבדק). לכן
+הטבלה n ↦ (x_{n+1}, C_{n+1}) היא פונקציה מוגדרת היטב על המצב, וכל סדרה
+סופית כזאת מיוצרת על ידי מחולל דטרמיניסטי, למשל טבלת חיפוש או מכונה עם
+1,749 מצבים.</li>
+<li><strong>מה זה אומר:</strong> הנתונים לא יכולים להפריך דטרמיניזם. הם
+גם לא יכולים לאשש אותו, כי אותה סדרה מתאימה גם ליחס שאינו פונקציה.</li>
+<li><strong>מעמד הטענה:</strong> טענה לוגית, לא אמפירית.</li>
+</ul>
+<p><strong>ב. "האם זה PRNG, או מנגנון שהלוח כופה, עם מצב פנימי שלא
+נחשף?":</strong></p>
+<ul>
+<li><strong>מה הסדרה לא יכולה להכריע:</strong> אם למצב הפנימי יש מספיק
+ערכים, כל סדרה מתאימה לו, ולכן הסדרה לבדה לא יכולה להכריע.</li>
+<li><strong>ההוכחה:</strong> מכונה עם 1,748 מצבים או יותר מתאימה לכל
+סדרה באורך הזה.</li>
+<li><strong>מה כן אפשר:</strong> רק לשלול <strong>משפחות
+מוגדרות</strong> עם תיאור קצר מהנתונים. כאן יש בדיוק 1,748·log₂7 ≈ 4,907
+ביטים של מידע על C.</li>
+</ul>
+<p><strong>ג. "האם קיים מחולל פשוט כלשהו?", בלי להגדיר
+משפחה:</strong></p>
+<ul>
+<li><strong>המצב:</strong> זו שאלה שאינה ניתנת לחישוב באופן כללי.
+סיבוכיות קולמוגורוב אינה ניתנת לחישוב.</li>
+<li><strong>המשמעות:</strong> אין רשימה סופית של בדיקות שמכסה כל מחולל.
+כל "אין" תקף רק למשפחה שנבדקה.</li>
+</ul>
+<p><strong>ד. זיכרון מכל סדר על המצב המלא:</strong></p>
+<ul>
+<li><strong>המצב:</strong> אי אפשר לבדוק אותו. כל הקשר מופיע פעם אחת
+(מסמך 07 §3.1).</li>
+</ul>
+<h3 id="32-אפשר-להכריע-מתוך-הסדרה-והוכרע">3.2 אפשר להכריע מתוך הסדרה
+(והוכרע)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>טענה</th>
+<th>מעמד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>אין מכונת Mealy עם 13 מצבים או פחות, על C, עם קלט הלוח</td>
+<td>‏k = 13: תעודות DRAT שנבדקו (08). ‏k ≤ 12: ההרצה הישנה ‏(Z3,
+‏UNSAT)</td>
+</tr>
+<tr class="even">
+<td>אין מכונה כזאת עם 13 מצבים גם כשפרמטר לוח נוסף לקלט</td>
+<td>תעודות שנבדקו (§2)</td>
+</tr>
+<tr class="odd">
+<td>אין אופרטור אפיני על m לפי סוג מעבר, מעל ℚ, ‏GF(7) או GF(37)</td>
+<td>חישוב מדויק, עם ביקורת חיובית</td>
+</tr>
+<tr class="even">
+<td>אין LCG על z או על rank, בשום מודולוס</td>
+<td>‏gcd = 1, עם ביקורת חיובית</td>
+</tr>
+<tr class="odd">
+<td>מפתחות לוח מצומצמים, עם C_n, ‏j_n או השפה, לא קובעים C, ‏ΔC, ‏j, השפה
+או f</td>
+<td>סתירות מפורשות, עם ביקורת חיובית</td>
+</tr>
+<tr class="even">
+<td>אין פונקציית תועלת שמסבירה את הבחירות על N_J1 באף מחלקת B</td>
+<td>מחזורי העדפה (07 §2)</td>
+</tr>
+<tr class="odd">
+<td>‏TOOL4: ‏C_{n+1} = ((C_n − 1 + Δz_n) mod 7) + 1</td>
+<td>1,748 מתוך 1,748. זהות של הקידוד, ולא חוק דינמי</td>
+</tr>
+<tr class="even">
+<td>שכבת הזמן: הסיווג 1,517 / 144 / 88 משבוע לוח B</td>
+<td>נבדק, לפי ההגדרה שנגזרה מהנתונים (06 §0)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-פתוח-אבל-ניתן-להכריע-עקרונית">3.3 פתוח, אבל ניתן להכריע
+עקרונית</h3>
+<ul>
+<li><strong>‏k = 14..26 במכונת Mealy על C:</strong> עד הגבול הזה מכונה
+עדיין דוחסת את הנתונים. ‏14–16 הוכרעו UNSAT על ידי הפותר, אבל בלי תעודה
+שנבדקה (07).</li>
+<li><strong>מכונה שמנבאת גם את x:</strong> לא רק את C.</li>
+<li><strong>משפחות שלא נבדקו:</strong> פולינומים ממעלה 4–5, פעולות סריג
+עם פרמטר, ו־XOR או shift על ביטים מעבר לחקירה 2.</li>
+</ul>
+<h3 id="34-מה-דורש-בירור-ממך-ולא-מהנתונים">3.4 מה דורש בירור ממך, ולא
+מהנתונים</h3>
+<ol type="1">
+<li><strong>אופי המחולל:</strong> מכונה פיזית או מחשב? האם x ו־C נוצרים
+באותו מנגנון או בשניים נפרדים?</li>
+<li><strong>ההגדרה הרשמית של added ו־replaced, ושל כלל החמישי.</strong>
+ההגדרה בחבילה 06 נגזרה מהנתונים.</li>
+<li><strong>האם S11 שלם:</strong> אין רשומות שחסרות או נמחקו.</li>
+<li><strong>ההגדרה של E2</strong> ‏(10,841,258 לא שוחזר; ראו 09).</li>
+</ol>
+<h2 id="נספח-a-פלט-מלא-של-הבדיקות-על-חזרות">נספח A: פלט מלא של הבדיקות
+על חזרות</h2>
+<h2 id="p1-תלות-פונקציונלית-על-מפתחות-לוח-מצומצמים-עם-חזרות-אמיתיות">P1.
+תלות פונקציונלית על מפתחות לוח מצומצמים, עם חזרות אמיתיות</h2>
+<p><strong>מה יש בטבלה:</strong></p>
+<ul>
+<li><strong>הקשרים:</strong> מספר ערכי המפתח.</li>
+<li><strong>חוזרים:</strong> מספר ההקשרים שמופיעים יותר מפעם אחת,
+ובסוגריים מספר המעברים שהם מכסים.</li>
+<li><strong>סותרים:</strong> הקשרים חוזרים שמקבלים יותר ממטרה אחת.</li>
+</ul>
+<p><strong>הכרעה:</strong> "קובע" = 0 סתירות, כשיש לפחות הקשר חוזר אחד.
+"לא קובע" = יש סתירה.</p>
+<table>
+<thead>
+<tr class="header">
+<th>מפתח לוח</th>
+<th>מצב</th>
+<th>מטרה</th>
+<th>הקשרים</th>
+<th>חוזרים (מעברים)</th>
+<th>סותרים</th>
+<th>הכרעה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>—</td>
+<td>C_{n+1}</td>
+<td>22</td>
+<td>14 (1740)</td>
+<td>14</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>—</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>22</td>
+<td>14 (1740)</td>
+<td>14</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>—</td>
+<td>j_{n+1}</td>
+<td>22</td>
+<td>14 (1740)</td>
+<td>13</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>—</td>
+<td>שפה_{n+1}</td>
+<td>22</td>
+<td>14 (1740)</td>
+<td>13</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>—</td>
+<td>f_{n+1}</td>
+<td>22</td>
+<td>14 (1740)</td>
+<td>13</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>C_n</td>
+<td>C_{n+1}</td>
+<td>92</td>
+<td>64 (1720)</td>
+<td>62</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>C_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>92</td>
+<td>64 (1720)</td>
+<td>62</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>C_n</td>
+<td>j_{n+1}</td>
+<td>92</td>
+<td>64 (1720)</td>
+<td>56</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>C_n</td>
+<td>שפה_{n+1}</td>
+<td>92</td>
+<td>64 (1720)</td>
+<td>43</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>C_n</td>
+<td>f_{n+1}</td>
+<td>92</td>
+<td>64 (1720)</td>
+<td>60</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>j_n</td>
+<td>C_{n+1}</td>
+<td>47</td>
+<td>35 (1736)</td>
+<td>34</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>j_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>47</td>
+<td>35 (1736)</td>
+<td>35</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>j_n</td>
+<td>j_{n+1}</td>
+<td>47</td>
+<td>35 (1736)</td>
+<td>30</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>j_n</td>
+<td>שפה_{n+1}</td>
+<td>47</td>
+<td>35 (1736)</td>
+<td>28</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>j_n</td>
+<td>f_{n+1}</td>
+<td>47</td>
+<td>35 (1736)</td>
+<td>33</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>(C_n, j_n)</td>
+<td>C_{n+1}</td>
+<td>168</td>
+<td>111 (1691)</td>
+<td>104</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>(C_n, j_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>168</td>
+<td>111 (1691)</td>
+<td>104</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>(C_n, j_n)</td>
+<td>j_{n+1}</td>
+<td>168</td>
+<td>111 (1691)</td>
+<td>89</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>(C_n, j_n)</td>
+<td>שפה_{n+1}</td>
+<td>168</td>
+<td>111 (1691)</td>
+<td>72</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>(C_n, j_n)</td>
+<td>f_{n+1}</td>
+<td>168</td>
+<td>111 (1691)</td>
+<td>99</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>שפה_n</td>
+<td>C_{n+1}</td>
+<td>34</td>
+<td>23 (1737)</td>
+<td>23</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>שפה_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>34</td>
+<td>23 (1737)</td>
+<td>23</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>שפה_n</td>
+<td>j_{n+1}</td>
+<td>34</td>
+<td>23 (1737)</td>
+<td>22</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>שפה_n</td>
+<td>שפה_{n+1}</td>
+<td>34</td>
+<td>23 (1737)</td>
+<td>20</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>שפה_n</td>
+<td>f_{n+1}</td>
+<td>34</td>
+<td>23 (1737)</td>
+<td>22</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>(C_n, שפה_n)</td>
+<td>C_{n+1}</td>
+<td>135</td>
+<td>91 (1704)</td>
+<td>86</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>(C_n, שפה_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>135</td>
+<td>91 (1704)</td>
+<td>86</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>(C_n, שפה_n)</td>
+<td>j_{n+1}</td>
+<td>135</td>
+<td>91 (1704)</td>
+<td>77</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B (יום→יום, h)</td>
+<td>(C_n, שפה_n)</td>
+<td>שפה_{n+1}</td>
+<td>135</td>
+<td>91 (1704)</td>
+<td>61</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B (יום→יום, h)</td>
+<td>(C_n, שפה_n)</td>
+<td>f_{n+1}</td>
+<td>135</td>
+<td>91 (1704)</td>
+<td>85</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>—</td>
+<td>C_{n+1}</td>
+<td>3</td>
+<td>3 (1748)</td>
+<td>3</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>—</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>3</td>
+<td>3 (1748)</td>
+<td>3</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>—</td>
+<td>j_{n+1}</td>
+<td>3</td>
+<td>3 (1748)</td>
+<td>3</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>—</td>
+<td>שפה_{n+1}</td>
+<td>3</td>
+<td>3 (1748)</td>
+<td>3</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>—</td>
+<td>f_{n+1}</td>
+<td>3</td>
+<td>3 (1748)</td>
+<td>3</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>C_n</td>
+<td>C_{n+1}</td>
+<td>21</td>
+<td>21 (1748)</td>
+<td>21</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>C_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>21</td>
+<td>21 (1748)</td>
+<td>21</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>C_n</td>
+<td>j_{n+1}</td>
+<td>21</td>
+<td>21 (1748)</td>
+<td>21</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>C_n</td>
+<td>שפה_{n+1}</td>
+<td>21</td>
+<td>21 (1748)</td>
+<td>20</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>C_n</td>
+<td>f_{n+1}</td>
+<td>21</td>
+<td>21 (1748)</td>
+<td>21</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>j_n</td>
+<td>C_{n+1}</td>
+<td>12</td>
+<td>11 (1747)</td>
+<td>11</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>j_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>12</td>
+<td>11 (1747)</td>
+<td>11</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>j_n</td>
+<td>j_{n+1}</td>
+<td>12</td>
+<td>11 (1747)</td>
+<td>10</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>j_n</td>
+<td>שפה_{n+1}</td>
+<td>12</td>
+<td>11 (1747)</td>
+<td>9</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>j_n</td>
+<td>f_{n+1}</td>
+<td>12</td>
+<td>11 (1747)</td>
+<td>11</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>(C_n, j_n)</td>
+<td>C_{n+1}</td>
+<td>57</td>
+<td>51 (1742)</td>
+<td>50</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>(C_n, j_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>57</td>
+<td>51 (1742)</td>
+<td>50</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>(C_n, j_n)</td>
+<td>j_{n+1}</td>
+<td>57</td>
+<td>51 (1742)</td>
+<td>47</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>(C_n, j_n)</td>
+<td>שפה_{n+1}</td>
+<td>57</td>
+<td>51 (1742)</td>
+<td>40</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>(C_n, j_n)</td>
+<td>f_{n+1}</td>
+<td>57</td>
+<td>51 (1742)</td>
+<td>47</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>שפה_n</td>
+<td>C_{n+1}</td>
+<td>6</td>
+<td>6 (1748)</td>
+<td>6</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>שפה_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>6</td>
+<td>6 (1748)</td>
+<td>6</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>שפה_n</td>
+<td>j_{n+1}</td>
+<td>6</td>
+<td>6 (1748)</td>
+<td>6</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>שפה_n</td>
+<td>שפה_{n+1}</td>
+<td>6</td>
+<td>6 (1748)</td>
+<td>6</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>שפה_n</td>
+<td>f_{n+1}</td>
+<td>6</td>
+<td>6 (1748)</td>
+<td>6</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>(C_n, שפה_n)</td>
+<td>C_{n+1}</td>
+<td>39</td>
+<td>36 (1745)</td>
+<td>36</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>(C_n, שפה_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>39</td>
+<td>36 (1745)</td>
+<td>36</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>(C_n, שפה_n)</td>
+<td>j_{n+1}</td>
+<td>39</td>
+<td>36 (1745)</td>
+<td>34</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1}</td>
+<td>(C_n, שפה_n)</td>
+<td>שפה_{n+1}</td>
+<td>39</td>
+<td>36 (1745)</td>
+<td>33</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1}</td>
+<td>(C_n, שפה_n)</td>
+<td>f_{n+1}</td>
+<td>39</td>
+<td>36 (1745)</td>
+<td>35</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>—</td>
+<td>C_{n+1}</td>
+<td>23</td>
+<td>15 (1740)</td>
+<td>15</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>—</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>23</td>
+<td>15 (1740)</td>
+<td>15</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>—</td>
+<td>j_{n+1}</td>
+<td>23</td>
+<td>15 (1740)</td>
+<td>14</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>—</td>
+<td>שפה_{n+1}</td>
+<td>23</td>
+<td>15 (1740)</td>
+<td>14</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>—</td>
+<td>f_{n+1}</td>
+<td>23</td>
+<td>15 (1740)</td>
+<td>14</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>C_n</td>
+<td>C_{n+1}</td>
+<td>96</td>
+<td>67 (1719)</td>
+<td>65</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>C_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>96</td>
+<td>67 (1719)</td>
+<td>65</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>C_n</td>
+<td>j_{n+1}</td>
+<td>96</td>
+<td>67 (1719)</td>
+<td>57</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>C_n</td>
+<td>שפה_{n+1}</td>
+<td>96</td>
+<td>67 (1719)</td>
+<td>43</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>C_n</td>
+<td>f_{n+1}</td>
+<td>96</td>
+<td>67 (1719)</td>
+<td>61</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>j_n</td>
+<td>C_{n+1}</td>
+<td>50</td>
+<td>37 (1735)</td>
+<td>36</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>j_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>50</td>
+<td>37 (1735)</td>
+<td>37</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>j_n</td>
+<td>j_{n+1}</td>
+<td>50</td>
+<td>37 (1735)</td>
+<td>31</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>j_n</td>
+<td>שפה_{n+1}</td>
+<td>50</td>
+<td>37 (1735)</td>
+<td>30</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>j_n</td>
+<td>f_{n+1}</td>
+<td>50</td>
+<td>37 (1735)</td>
+<td>34</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>(C_n, j_n)</td>
+<td>C_{n+1}</td>
+<td>175</td>
+<td>111 (1684)</td>
+<td>105</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>(C_n, j_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>175</td>
+<td>111 (1684)</td>
+<td>105</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>(C_n, j_n)</td>
+<td>j_{n+1}</td>
+<td>175</td>
+<td>111 (1684)</td>
+<td>89</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>(C_n, j_n)</td>
+<td>שפה_{n+1}</td>
+<td>175</td>
+<td>111 (1684)</td>
+<td>72</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>(C_n, j_n)</td>
+<td>f_{n+1}</td>
+<td>175</td>
+<td>111 (1684)</td>
+<td>99</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>שפה_n</td>
+<td>C_{n+1}</td>
+<td>36</td>
+<td>25 (1737)</td>
+<td>25</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>שפה_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>36</td>
+<td>25 (1737)</td>
+<td>25</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>שפה_n</td>
+<td>j_{n+1}</td>
+<td>36</td>
+<td>25 (1737)</td>
+<td>23</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>שפה_n</td>
+<td>שפה_{n+1}</td>
+<td>36</td>
+<td>25 (1737)</td>
+<td>22</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>שפה_n</td>
+<td>f_{n+1}</td>
+<td>36</td>
+<td>25 (1737)</td>
+<td>23</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>(C_n, שפה_n)</td>
+<td>C_{n+1}</td>
+<td>141</td>
+<td>91 (1698)</td>
+<td>86</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>(C_n, שפה_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>141</td>
+<td>91 (1698)</td>
+<td>86</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>(C_n, שפה_n)</td>
+<td>j_{n+1}</td>
+<td>141</td>
+<td>91 (1698)</td>
+<td>78</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>מחלקת B + cls</td>
+<td>(C_n, שפה_n)</td>
+<td>שפה_{n+1}</td>
+<td>141</td>
+<td>91 (1698)</td>
+<td>61</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>מחלקת B + cls</td>
+<td>(C_n, שפה_n)</td>
+<td>f_{n+1}</td>
+<td>141</td>
+<td>91 (1698)</td>
+<td>86</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>—</td>
+<td>C_{n+1}</td>
+<td>13</td>
+<td>13 (1748)</td>
+<td>13</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>—</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>13</td>
+<td>13 (1748)</td>
+<td>13</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>—</td>
+<td>j_{n+1}</td>
+<td>13</td>
+<td>13 (1748)</td>
+<td>13</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>—</td>
+<td>שפה_{n+1}</td>
+<td>13</td>
+<td>13 (1748)</td>
+<td>13</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>—</td>
+<td>f_{n+1}</td>
+<td>13</td>
+<td>13 (1748)</td>
+<td>13</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>C_n</td>
+<td>C_{n+1}</td>
+<td>91</td>
+<td>91 (1748)</td>
+<td>91</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>C_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>91</td>
+<td>91 (1748)</td>
+<td>91</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>C_n</td>
+<td>j_{n+1}</td>
+<td>91</td>
+<td>91 (1748)</td>
+<td>91</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>C_n</td>
+<td>שפה_{n+1}</td>
+<td>91</td>
+<td>91 (1748)</td>
+<td>83</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>C_n</td>
+<td>f_{n+1}</td>
+<td>91</td>
+<td>91 (1748)</td>
+<td>91</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>j_n</td>
+<td>C_{n+1}</td>
+<td>48</td>
+<td>46 (1746)</td>
+<td>45</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>j_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>48</td>
+<td>46 (1746)</td>
+<td>46</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>j_n</td>
+<td>j_{n+1}</td>
+<td>48</td>
+<td>46 (1746)</td>
+<td>46</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>j_n</td>
+<td>שפה_{n+1}</td>
+<td>48</td>
+<td>46 (1746)</td>
+<td>40</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>j_n</td>
+<td>f_{n+1}</td>
+<td>48</td>
+<td>46 (1746)</td>
+<td>46</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>C_{n+1}</td>
+<td>230</td>
+<td>202 (1720)</td>
+<td>200</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>230</td>
+<td>202 (1720)</td>
+<td>200</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>j_{n+1}</td>
+<td>230</td>
+<td>202 (1720)</td>
+<td>185</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>שפה_{n+1}</td>
+<td>230</td>
+<td>202 (1720)</td>
+<td>141</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>f_{n+1}</td>
+<td>230</td>
+<td>202 (1720)</td>
+<td>191</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>שפה_n</td>
+<td>C_{n+1}</td>
+<td>26</td>
+<td>26 (1748)</td>
+<td>26</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>שפה_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>26</td>
+<td>26 (1748)</td>
+<td>26</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>שפה_n</td>
+<td>j_{n+1}</td>
+<td>26</td>
+<td>26 (1748)</td>
+<td>26</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>שפה_n</td>
+<td>שפה_{n+1}</td>
+<td>26</td>
+<td>26 (1748)</td>
+<td>26</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>שפה_n</td>
+<td>f_{n+1}</td>
+<td>26</td>
+<td>26 (1748)</td>
+<td>26</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>C_{n+1}</td>
+<td>174</td>
+<td>165 (1739)</td>
+<td>161</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>174</td>
+<td>165 (1739)</td>
+<td>161</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>j_{n+1}</td>
+<td>174</td>
+<td>165 (1739)</td>
+<td>146</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>חודש עברי (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>שפה_{n+1}</td>
+<td>174</td>
+<td>165 (1739)</td>
+<td>118</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>חודש עברי (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>f_{n+1}</td>
+<td>174</td>
+<td>165 (1739)</td>
+<td>154</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>—</td>
+<td>C_{n+1}</td>
+<td>30</td>
+<td>30 (1748)</td>
+<td>30</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>—</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>30</td>
+<td>30 (1748)</td>
+<td>30</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>—</td>
+<td>j_{n+1}</td>
+<td>30</td>
+<td>30 (1748)</td>
+<td>30</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>—</td>
+<td>שפה_{n+1}</td>
+<td>30</td>
+<td>30 (1748)</td>
+<td>29</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>—</td>
+<td>f_{n+1}</td>
+<td>30</td>
+<td>30 (1748)</td>
+<td>30</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>C_n</td>
+<td>C_{n+1}</td>
+<td>210</td>
+<td>210 (1748)</td>
+<td>210</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>C_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>210</td>
+<td>210 (1748)</td>
+<td>210</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>C_n</td>
+<td>j_{n+1}</td>
+<td>210</td>
+<td>210 (1748)</td>
+<td>197</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>C_n</td>
+<td>שפה_{n+1}</td>
+<td>210</td>
+<td>210 (1748)</td>
+<td>159</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>C_n</td>
+<td>f_{n+1}</td>
+<td>210</td>
+<td>210 (1748)</td>
+<td>204</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>j_n</td>
+<td>C_{n+1}</td>
+<td>104</td>
+<td>97 (1741)</td>
+<td>95</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>j_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>104</td>
+<td>97 (1741)</td>
+<td>96</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>j_n</td>
+<td>j_{n+1}</td>
+<td>104</td>
+<td>97 (1741)</td>
+<td>85</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>j_n</td>
+<td>שפה_{n+1}</td>
+<td>104</td>
+<td>97 (1741)</td>
+<td>77</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>j_n</td>
+<td>f_{n+1}</td>
+<td>104</td>
+<td>97 (1741)</td>
+<td>94</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>C_{n+1}</td>
+<td>464</td>
+<td>370 (1654)</td>
+<td>357</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>464</td>
+<td>370 (1654)</td>
+<td>357</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>j_{n+1}</td>
+<td>464</td>
+<td>370 (1654)</td>
+<td>284</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>שפה_{n+1}</td>
+<td>464</td>
+<td>370 (1654)</td>
+<td>192</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>f_{n+1}</td>
+<td>464</td>
+<td>370 (1654)</td>
+<td>321</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>שפה_n</td>
+<td>C_{n+1}</td>
+<td>60</td>
+<td>60 (1748)</td>
+<td>60</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>שפה_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>60</td>
+<td>60 (1748)</td>
+<td>60</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>שפה_n</td>
+<td>j_{n+1}</td>
+<td>60</td>
+<td>60 (1748)</td>
+<td>58</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>שפה_n</td>
+<td>שפה_{n+1}</td>
+<td>60</td>
+<td>60 (1748)</td>
+<td>54</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>שפה_n</td>
+<td>f_{n+1}</td>
+<td>60</td>
+<td>60 (1748)</td>
+<td>60</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>C_{n+1}</td>
+<td>370</td>
+<td>285 (1663)</td>
+<td>272</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>370</td>
+<td>285 (1663)</td>
+<td>272</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>j_{n+1}</td>
+<td>370</td>
+<td>285 (1663)</td>
+<td>237</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום בחודש (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>שפה_{n+1}</td>
+<td>370</td>
+<td>285 (1663)</td>
+<td>174</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום בחודש (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>f_{n+1}</td>
+<td>370</td>
+<td>285 (1663)</td>
+<td>251</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>—</td>
+<td>C_{n+1}</td>
+<td>6</td>
+<td>6 (1748)</td>
+<td>6</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>—</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>6</td>
+<td>6 (1748)</td>
+<td>6</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>—</td>
+<td>j_{n+1}</td>
+<td>6</td>
+<td>6 (1748)</td>
+<td>6</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>—</td>
+<td>שפה_{n+1}</td>
+<td>6</td>
+<td>6 (1748)</td>
+<td>6</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>—</td>
+<td>f_{n+1}</td>
+<td>6</td>
+<td>6 (1748)</td>
+<td>6</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>C_n</td>
+<td>C_{n+1}</td>
+<td>42</td>
+<td>42 (1748)</td>
+<td>42</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>C_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>42</td>
+<td>42 (1748)</td>
+<td>42</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>C_n</td>
+<td>j_{n+1}</td>
+<td>42</td>
+<td>42 (1748)</td>
+<td>42</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>C_n</td>
+<td>שפה_{n+1}</td>
+<td>42</td>
+<td>42 (1748)</td>
+<td>41</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>C_n</td>
+<td>f_{n+1}</td>
+<td>42</td>
+<td>42 (1748)</td>
+<td>42</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>j_n</td>
+<td>C_{n+1}</td>
+<td>24</td>
+<td>23 (1747)</td>
+<td>23</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>j_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>24</td>
+<td>23 (1747)</td>
+<td>23</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>j_n</td>
+<td>j_{n+1}</td>
+<td>24</td>
+<td>23 (1747)</td>
+<td>23</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>j_n</td>
+<td>שפה_{n+1}</td>
+<td>24</td>
+<td>23 (1747)</td>
+<td>22</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>j_n</td>
+<td>f_{n+1}</td>
+<td>24</td>
+<td>23 (1747)</td>
+<td>23</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>(C_n, j_n)</td>
+<td>C_{n+1}</td>
+<td>118</td>
+<td>106 (1736)</td>
+<td>106</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>(C_n, j_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>118</td>
+<td>106 (1736)</td>
+<td>106</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>(C_n, j_n)</td>
+<td>j_{n+1}</td>
+<td>118</td>
+<td>106 (1736)</td>
+<td>99</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>(C_n, j_n)</td>
+<td>שפה_{n+1}</td>
+<td>118</td>
+<td>106 (1736)</td>
+<td>85</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>(C_n, j_n)</td>
+<td>f_{n+1}</td>
+<td>118</td>
+<td>106 (1736)</td>
+<td>100</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>שפה_n</td>
+<td>C_{n+1}</td>
+<td>12</td>
+<td>12 (1748)</td>
+<td>12</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>שפה_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>12</td>
+<td>12 (1748)</td>
+<td>12</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>שפה_n</td>
+<td>j_{n+1}</td>
+<td>12</td>
+<td>12 (1748)</td>
+<td>12</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>שפה_n</td>
+<td>שפה_{n+1}</td>
+<td>12</td>
+<td>12 (1748)</td>
+<td>12</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>שפה_n</td>
+<td>f_{n+1}</td>
+<td>12</td>
+<td>12 (1748)</td>
+<td>12</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>(C_n, שפה_n)</td>
+<td>C_{n+1}</td>
+<td>83</td>
+<td>79 (1744)</td>
+<td>77</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>(C_n, שפה_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>83</td>
+<td>79 (1744)</td>
+<td>77</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>(C_n, שפה_n)</td>
+<td>j_{n+1}</td>
+<td>83</td>
+<td>79 (1744)</td>
+<td>75</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>סוג שנה + מעוברת</td>
+<td>(C_n, שפה_n)</td>
+<td>שפה_{n+1}</td>
+<td>83</td>
+<td>79 (1744)</td>
+<td>67</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>סוג שנה + מעוברת</td>
+<td>(C_n, שפה_n)</td>
+<td>f_{n+1}</td>
+<td>83</td>
+<td>79 (1744)</td>
+<td>76</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>—</td>
+<td>C_{n+1}</td>
+<td>4</td>
+<td>4 (1748)</td>
+<td>4</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>—</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>4</td>
+<td>4 (1748)</td>
+<td>4</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>—</td>
+<td>j_{n+1}</td>
+<td>4</td>
+<td>4 (1748)</td>
+<td>4</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>—</td>
+<td>שפה_{n+1}</td>
+<td>4</td>
+<td>4 (1748)</td>
+<td>4</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>—</td>
+<td>f_{n+1}</td>
+<td>4</td>
+<td>4 (1748)</td>
+<td>4</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>C_n</td>
+<td>C_{n+1}</td>
+<td>28</td>
+<td>28 (1748)</td>
+<td>28</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>C_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>28</td>
+<td>28 (1748)</td>
+<td>28</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>C_n</td>
+<td>j_{n+1}</td>
+<td>28</td>
+<td>28 (1748)</td>
+<td>28</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>C_n</td>
+<td>שפה_{n+1}</td>
+<td>28</td>
+<td>28 (1748)</td>
+<td>28</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>C_n</td>
+<td>f_{n+1}</td>
+<td>28</td>
+<td>28 (1748)</td>
+<td>28</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>j_n</td>
+<td>C_{n+1}</td>
+<td>16</td>
+<td>16 (1748)</td>
+<td>16</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>j_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>16</td>
+<td>16 (1748)</td>
+<td>16</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>j_n</td>
+<td>j_{n+1}</td>
+<td>16</td>
+<td>16 (1748)</td>
+<td>16</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>j_n</td>
+<td>שפה_{n+1}</td>
+<td>16</td>
+<td>16 (1748)</td>
+<td>16</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>j_n</td>
+<td>f_{n+1}</td>
+<td>16</td>
+<td>16 (1748)</td>
+<td>16</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>(C_n, j_n)</td>
+<td>C_{n+1}</td>
+<td>80</td>
+<td>75 (1743)</td>
+<td>74</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>(C_n, j_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>80</td>
+<td>75 (1743)</td>
+<td>74</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>(C_n, j_n)</td>
+<td>j_{n+1}</td>
+<td>80</td>
+<td>75 (1743)</td>
+<td>73</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>(C_n, j_n)</td>
+<td>שפה_{n+1}</td>
+<td>80</td>
+<td>75 (1743)</td>
+<td>67</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>(C_n, j_n)</td>
+<td>f_{n+1}</td>
+<td>80</td>
+<td>75 (1743)</td>
+<td>72</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>שפה_n</td>
+<td>C_{n+1}</td>
+<td>8</td>
+<td>8 (1748)</td>
+<td>8</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>שפה_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>8</td>
+<td>8 (1748)</td>
+<td>8</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>שפה_n</td>
+<td>j_{n+1}</td>
+<td>8</td>
+<td>8 (1748)</td>
+<td>8</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>שפה_n</td>
+<td>שפה_{n+1}</td>
+<td>8</td>
+<td>8 (1748)</td>
+<td>8</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>שפה_n</td>
+<td>f_{n+1}</td>
+<td>8</td>
+<td>8 (1748)</td>
+<td>8</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>(C_n, שפה_n)</td>
+<td>C_{n+1}</td>
+<td>56</td>
+<td>56 (1748)</td>
+<td>56</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>(C_n, שפה_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>56</td>
+<td>56 (1748)</td>
+<td>56</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>(C_n, שפה_n)</td>
+<td>j_{n+1}</td>
+<td>56</td>
+<td>56 (1748)</td>
+<td>54</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>יום ר"ה</td>
+<td>(C_n, שפה_n)</td>
+<td>שפה_{n+1}</td>
+<td>56</td>
+<td>56 (1748)</td>
+<td>50</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>יום ר"ה</td>
+<td>(C_n, שפה_n)</td>
+<td>f_{n+1}</td>
+<td>56</td>
+<td>56 (1748)</td>
+<td>54</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>—</td>
+<td>C_{n+1}</td>
+<td>8</td>
+<td>8 (1748)</td>
+<td>8</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>—</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>8</td>
+<td>8 (1748)</td>
+<td>8</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>—</td>
+<td>j_{n+1}</td>
+<td>8</td>
+<td>8 (1748)</td>
+<td>8</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>—</td>
+<td>שפה_{n+1}</td>
+<td>8</td>
+<td>8 (1748)</td>
+<td>8</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>—</td>
+<td>f_{n+1}</td>
+<td>8</td>
+<td>8 (1748)</td>
+<td>8</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>C_n</td>
+<td>C_{n+1}</td>
+<td>53</td>
+<td>50 (1745)</td>
+<td>50</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>C_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>53</td>
+<td>50 (1745)</td>
+<td>50</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>C_n</td>
+<td>j_{n+1}</td>
+<td>53</td>
+<td>50 (1745)</td>
+<td>46</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>C_n</td>
+<td>שפה_{n+1}</td>
+<td>53</td>
+<td>50 (1745)</td>
+<td>34</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>C_n</td>
+<td>f_{n+1}</td>
+<td>53</td>
+<td>50 (1745)</td>
+<td>49</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>j_n</td>
+<td>C_{n+1}</td>
+<td>26</td>
+<td>22 (1744)</td>
+<td>22</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>j_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>26</td>
+<td>22 (1744)</td>
+<td>22</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>j_n</td>
+<td>j_{n+1}</td>
+<td>26</td>
+<td>22 (1744)</td>
+<td>22</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>j_n</td>
+<td>שפה_{n+1}</td>
+<td>26</td>
+<td>22 (1744)</td>
+<td>21</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>j_n</td>
+<td>f_{n+1}</td>
+<td>26</td>
+<td>22 (1744)</td>
+<td>21</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>C_{n+1}</td>
+<td>109</td>
+<td>82 (1721)</td>
+<td>81</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>109</td>
+<td>82 (1721)</td>
+<td>81</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>j_{n+1}</td>
+<td>109</td>
+<td>82 (1721)</td>
+<td>70</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>שפה_{n+1}</td>
+<td>109</td>
+<td>82 (1721)</td>
+<td>48</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>(C_n, j_n)</td>
+<td>f_{n+1}</td>
+<td>109</td>
+<td>82 (1721)</td>
+<td>73</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>שפה_n</td>
+<td>C_{n+1}</td>
+<td>16</td>
+<td>16 (1748)</td>
+<td>16</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>שפה_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>16</td>
+<td>16 (1748)</td>
+<td>16</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>שפה_n</td>
+<td>j_{n+1}</td>
+<td>16</td>
+<td>16 (1748)</td>
+<td>16</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>שפה_n</td>
+<td>שפה_{n+1}</td>
+<td>16</td>
+<td>16 (1748)</td>
+<td>14</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>שפה_n</td>
+<td>f_{n+1}</td>
+<td>16</td>
+<td>16 (1748)</td>
+<td>16</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>C_{n+1}</td>
+<td>89</td>
+<td>64 (1723)</td>
+<td>63</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>89</td>
+<td>64 (1723)</td>
+<td>63</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>j_{n+1}</td>
+<td>89</td>
+<td>64 (1723)</td>
+<td>58</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>קטגוריית מועד (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>שפה_{n+1}</td>
+<td>89</td>
+<td>64 (1723)</td>
+<td>41</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>קטגוריית מועד (n+1)</td>
+<td>(C_n, שפה_n)</td>
+<td>f_{n+1}</td>
+<td>89</td>
+<td>64 (1723)</td>
+<td>59</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>—</td>
+<td>C_{n+1}</td>
+<td>18</td>
+<td>14 (1744)</td>
+<td>14</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>—</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>18</td>
+<td>14 (1744)</td>
+<td>14</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>—</td>
+<td>j_{n+1}</td>
+<td>18</td>
+<td>14 (1744)</td>
+<td>13</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>—</td>
+<td>שפה_{n+1}</td>
+<td>18</td>
+<td>14 (1744)</td>
+<td>13</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>—</td>
+<td>f_{n+1}</td>
+<td>18</td>
+<td>14 (1744)</td>
+<td>13</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>C_n</td>
+<td>C_{n+1}</td>
+<td>89</td>
+<td>64 (1723)</td>
+<td>62</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>C_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>89</td>
+<td>64 (1723)</td>
+<td>62</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>C_n</td>
+<td>j_{n+1}</td>
+<td>89</td>
+<td>64 (1723)</td>
+<td>56</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>C_n</td>
+<td>שפה_{n+1}</td>
+<td>89</td>
+<td>64 (1723)</td>
+<td>43</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>C_n</td>
+<td>f_{n+1}</td>
+<td>89</td>
+<td>64 (1723)</td>
+<td>60</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>j_n</td>
+<td>C_{n+1}</td>
+<td>43</td>
+<td>35 (1740)</td>
+<td>34</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>j_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>43</td>
+<td>35 (1740)</td>
+<td>35</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>j_n</td>
+<td>j_{n+1}</td>
+<td>43</td>
+<td>35 (1740)</td>
+<td>30</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>j_n</td>
+<td>שפה_{n+1}</td>
+<td>43</td>
+<td>35 (1740)</td>
+<td>28</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>j_n</td>
+<td>f_{n+1}</td>
+<td>43</td>
+<td>35 (1740)</td>
+<td>33</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>(C_n, j_n)</td>
+<td>C_{n+1}</td>
+<td>165</td>
+<td>111 (1694)</td>
+<td>104</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>(C_n, j_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>165</td>
+<td>111 (1694)</td>
+<td>104</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>(C_n, j_n)</td>
+<td>j_{n+1}</td>
+<td>165</td>
+<td>111 (1694)</td>
+<td>89</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>(C_n, j_n)</td>
+<td>שפה_{n+1}</td>
+<td>165</td>
+<td>111 (1694)</td>
+<td>72</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>(C_n, j_n)</td>
+<td>f_{n+1}</td>
+<td>165</td>
+<td>111 (1694)</td>
+<td>99</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>שפה_n</td>
+<td>C_{n+1}</td>
+<td>30</td>
+<td>23 (1741)</td>
+<td>23</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>שפה_n</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>30</td>
+<td>23 (1741)</td>
+<td>23</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>שפה_n</td>
+<td>j_{n+1}</td>
+<td>30</td>
+<td>23 (1741)</td>
+<td>22</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>שפה_n</td>
+<td>שפה_{n+1}</td>
+<td>30</td>
+<td>23 (1741)</td>
+<td>20</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>שפה_n</td>
+<td>f_{n+1}</td>
+<td>30</td>
+<td>23 (1741)</td>
+<td>22</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>(C_n, שפה_n)</td>
+<td>C_{n+1}</td>
+<td>132</td>
+<td>91 (1707)</td>
+<td>86</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>(C_n, שפה_n)</td>
+<td>ΔC mod 7 (= Δz mod 7)</td>
+<td>132</td>
+<td>91 (1707)</td>
+<td>86</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>(C_n, שפה_n)</td>
+<td>j_{n+1}</td>
+<td>132</td>
+<td>91 (1707)</td>
+<td>77</td>
+<td>לא קובע</td>
+</tr>
+<tr class="odd">
+<td>φ_n, φ_{n+1}</td>
+<td>(C_n, שפה_n)</td>
+<td>שפה_{n+1}</td>
+<td>132</td>
+<td>91 (1707)</td>
+<td>61</td>
+<td>לא קובע</td>
+</tr>
+<tr class="even">
+<td>φ_n, φ_{n+1}</td>
+<td>(C_n, שפה_n)</td>
+<td>f_{n+1}</td>
+<td>132</td>
+<td>91 (1707)</td>
+<td>85</td>
+<td>לא קובע</td>
+</tr>
+</tbody>
+</table>
+<p><strong>מפתחות שקובעים מטרה:</strong> 0.</p>
+<ul>
+<li><strong>ביקורת חיובית P1:</strong> מטרה שתולה שהיא פונקציה של (מחלקת
+B, ‏cls, ‏C_n). התוצאה: 0 סתירות מתוך 67 הקשרים חוזרים, כלומר
+<strong>זוהתה כקובעת</strong>.</li>
+</ul>
+<h2 id="p2-השפה-c--x-294-מול-הפנים-1455">P2. השפה (C ∈ x, ‏294) מול הפנים
+(1,455)</h2>
+<ul>
+<li><strong>ספירה:</strong> 294 רשומות על השפה, ו־1455 בפנים.</li>
+<li><strong>מעברים:</strong> שפה→שפה 53; שפה→פנים 241; פנים→שפה 241;
+פנים→פנים 1213.</li>
+<li><strong>לפי cls_{n+1} (פנים / שפה):</strong> added: 115 / 29;
+regular: 1267 / 249; replaced: 72 / 16</li>
+<li><strong>ברשומות השפה, האינדקס k שבו C = x_k:</strong> k=1: 189, k=2:
+84, k=3: 19, k=4: 2</li>
+<li><strong>תת־הקבוצה שפה_{n+1}, ‏294 מעברים:</strong> מחלקת B + cls +
+C_n → C_{n+1}: חוזרים 29, סותרים 28 | מחלקת B + cls + (C_n, j_n) →
+C_{n+1}: חוזרים 43, סותרים 41 | חודש עברי (n+1) + C_n → C_{n+1}: חוזרים
+75, סותרים 69 | חודש עברי (n+1) + (C_n, j_n) → C_{n+1}: חוזרים 76,
+סותרים 68 | φ_n, φ_{n+1} + C_n → C_{n+1}: חוזרים 28, סותרים 27 | φ_n,
+φ_{n+1} + (C_n, j_n) → C_{n+1}: חוזרים 44, סותרים 42</li>
+<li><strong>תת־הקבוצה פנים_{n+1}, ‏1454 מעברים:</strong> מחלקת B + cls +
+C_n → C_{n+1}: חוזרים 62, סותרים 59 | מחלקת B + cls + (C_n, j_n) →
+C_{n+1}: חוזרים 103, סותרים 96 | חודש עברי (n+1) + C_n → C_{n+1}: חוזרים
+91, סותרים 91 | חודש עברי (n+1) + (C_n, j_n) → C_{n+1}: חוזרים 193,
+סותרים 192 | φ_n, φ_{n+1} + C_n → C_{n+1}: חוזרים 60, סותרים 57 | φ_n,
+φ_{n+1} + (C_n, j_n) → C_{n+1}: חוזרים 103, סותרים 95</li>
+</ul>
+<h2 id="p3-אופרטור-על-המצב-לפי-סוג-המעבר">P3. אופרטור על המצב לפי סוג
+המעבר</h2>
+<h3 id="p31-אופרטור-אפיני-על-m-m_n1--am_n--b">P3.1 אופרטור אפיני על m:
+‏m_{n+1} = A·m_n + b</h3>
+<p><strong>הבדיקה:</strong> לכל קואורדינטה, 9 נעלמים (8 מקדמים וקבוע).
+אופרטור קיים רק אם כל 8 הקואורדינטות פתירות.</p>
+<table>
+<thead>
+<tr class="header">
+<th>קבוצה</th>
+<th>מעברים</th>
+<th>‏ℚ</th>
+<th>‏GF(7)</th>
+<th>‏GF(37)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cls_{n+1} = regular</td>
+<td>1516</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1} = added</td>
+<td>144</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1} = replaced</td>
+<td>88</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="even">
+<td>מחלקה Sat→Tue</td>
+<td>712</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="odd">
+<td>מחלקה Tue→Sat</td>
+<td>573</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="even">
+<td>מחלקה Tue→Thu</td>
+<td>151</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="odd">
+<td>מחלקה Thu→Sat</td>
+<td>151</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="even">
+<td>כל 1,748</td>
+<td>1748</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>ביקורת חיובית P3.1:</strong> יעד שתול A·m + b על אותם 88
+מעברים. התוצאה: זוהה כקיים.</li>
+<li><strong>הערה:</strong> כש־1,748 משוואות פתירות, הדבר משמעותי רק אם
+מספר המשוואות גדול בהרבה מ־9. בקבוצות עם 9 מעברים או פחות, אופרטור
+"קיים" באופן ריק.</li>
+</ul>
+<h3 id="p32-מחולל-קונגרואנטי-ליניארי-lcg-y_n1--ay_n--c-mod-m">P3.2 מחולל
+קונגרואנטי ליניארי (LCG): ‏y_{n+1} ≡ a·y_n + c (mod M)</h3>
+<p><strong>המועמדים:</strong> ‏y = z (colex), ‏y = rank colex, ‏y = rank
+lex.</p>
+<table>
+<thead>
+<tr class="header">
+<th>קבוצה</th>
+<th>z colex, M = ∣D∣ = 16,273,488</th>
+<th>rank colex, M = C(37,6) = 2,324,784</th>
+<th>rank lex, M = 2,324,784</th>
+<th>z colex, M = 2^24</th>
+<th>rank colex, M = 2^21</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cls_{n+1} = regular</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="even">
+<td>cls_{n+1} = added</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="odd">
+<td>cls_{n+1} = replaced</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="even">
+<td>מחלקה Sat→Tue</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="odd">
+<td>מחלקה Tue→Sat</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="even">
+<td>מחלקה Tue→Thu</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="odd">
+<td>מחלקה Thu→Sat</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+<tr class="even">
+<td>כל 1,748</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+<td>אין</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>ביקורת חיובית P3.2:</strong> סדרת LCG שתולה באורך 1,748, עם
+M = 2,324,784. התוצאה: זוהתה.</li>
+</ul>
+<h3 id="p33-שחזור-מודולוס-לא-ידוע">P3.3 שחזור מודולוס לא ידוע</h3>
+<p><strong>הבדיקה:</strong> אם y = a·x + c (mod M), אז M מחלק כל
+דטרמיננטה (y_a − y_b)(x_c − x_d) − (y_c − y_d)(x_a − x_b). ה־gcd של
+הדטרמיננטות הוא כפולה של M. אם יוצא gcd = 1 או ערך קטן, אין LCG.</p>
+<ul>
+<li><strong>z colex, על כל הסדרה:</strong> gcd = 1</li>
+<li><strong>rank colex, על כל הסדרה:</strong> gcd = 1</li>
+<li><strong>rank lex, על כל הסדרה:</strong> gcd = 1</li>
+<li><strong>ביקורת חיובית P3.3:</strong> על ה־LCG השתול, gcd = 6974352
+(M = 2324784). שוחזר.</li>
+</ul>
+<h2
+id="נספח-b-פלט-מלא-של-פרמטרי-הלוח-תלות-פונקציונלית-ונוסחה-אפינית">נספח
+B: פלט מלא של פרמטרי הלוח (תלות פונקציונלית ונוסחה אפינית)</h2>
+<h2 id="a-תלות-פונקציונלית-האם-המפתח-קובע-את-המטרה">A. תלות פונקציונלית:
+האם המפתח קובע את המטרה?</h2>
+<p><strong>הנקודה:</strong> הפרמטר נלקח בתאריך היעד n+1. "פרמטר ו־C_n"
+מוסיף את המצב הנוכחי. "פרמטר ומחלקת B" מוסיף את מחלקת המעבר ואת cls.</p>
+<p><strong>קריאת התוצאה:</strong></p>
+<ul>
+<li><strong>"סותרים" &gt; 0:</strong> המפתח <strong>אינו</strong> קובע
+את המטרה.</li>
+<li><strong>"חוזרים" = 0:</strong> אי אפשר להכריע. כל הקשר מופיע פעם
+אחת, ולכן אין במה לבדוק.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>מפתח</th>
+<th>מטרה</th>
+<th>הקשרים</th>
+<th>חוזרים</th>
+<th>סותרים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>heb_day</td>
+<td>C_{n+1}</td>
+<td>30</td>
+<td>30</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>heb_day</td>
+<td>ΔC</td>
+<td>30</td>
+<td>30</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>heb_day</td>
+<td>j_{n+1}</td>
+<td>30</td>
+<td>30</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>heb_day</td>
+<td>Q_{n+1}</td>
+<td>30</td>
+<td>30</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>heb_day</td>
+<td>Y_{n+1}</td>
+<td>30</td>
+<td>30</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>heb_day</td>
+<td>m_{n+1}</td>
+<td>30</td>
+<td>30</td>
+<td>30</td>
+</tr>
+<tr class="odd">
+<td>heb_day + C_n</td>
+<td>C_{n+1}</td>
+<td>210</td>
+<td>210</td>
+<td>210</td>
+</tr>
+<tr class="even">
+<td>heb_day + C_n</td>
+<td>ΔC</td>
+<td>210</td>
+<td>210</td>
+<td>210</td>
+</tr>
+<tr class="odd">
+<td>heb_day + C_n</td>
+<td>j_{n+1}</td>
+<td>210</td>
+<td>210</td>
+<td>197</td>
+</tr>
+<tr class="even">
+<td>heb_day + C_n</td>
+<td>Q_{n+1}</td>
+<td>210</td>
+<td>210</td>
+<td>209</td>
+</tr>
+<tr class="odd">
+<td>heb_day + C_n</td>
+<td>Y_{n+1}</td>
+<td>210</td>
+<td>210</td>
+<td>210</td>
+</tr>
+<tr class="even">
+<td>heb_day + C_n</td>
+<td>m_{n+1}</td>
+<td>210</td>
+<td>210</td>
+<td>210</td>
+</tr>
+<tr class="odd">
+<td>heb_day + מחלקת B</td>
+<td>C_{n+1}</td>
+<td>196</td>
+<td>158</td>
+<td>155</td>
+</tr>
+<tr class="even">
+<td>heb_day + מחלקת B</td>
+<td>ΔC</td>
+<td>196</td>
+<td>158</td>
+<td>155</td>
+</tr>
+<tr class="odd">
+<td>heb_day + מחלקת B</td>
+<td>j_{n+1}</td>
+<td>196</td>
+<td>158</td>
+<td>137</td>
+</tr>
+<tr class="even">
+<td>heb_day + מחלקת B</td>
+<td>Q_{n+1}</td>
+<td>196</td>
+<td>158</td>
+<td>154</td>
+</tr>
+<tr class="odd">
+<td>heb_day + מחלקת B</td>
+<td>Y_{n+1}</td>
+<td>196</td>
+<td>158</td>
+<td>157</td>
+</tr>
+<tr class="even">
+<td>heb_day + מחלקת B</td>
+<td>m_{n+1}</td>
+<td>196</td>
+<td>158</td>
+<td>158</td>
+</tr>
+<tr class="odd">
+<td>heb_month_no</td>
+<td>C_{n+1}</td>
+<td>13</td>
+<td>13</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>heb_month_no</td>
+<td>ΔC</td>
+<td>13</td>
+<td>13</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>heb_month_no</td>
+<td>j_{n+1}</td>
+<td>13</td>
+<td>13</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>heb_month_no</td>
+<td>Q_{n+1}</td>
+<td>13</td>
+<td>13</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>heb_month_no</td>
+<td>Y_{n+1}</td>
+<td>13</td>
+<td>13</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>heb_month_no</td>
+<td>m_{n+1}</td>
+<td>13</td>
+<td>13</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>heb_month_no + C_n</td>
+<td>C_{n+1}</td>
+<td>91</td>
+<td>91</td>
+<td>91</td>
+</tr>
+<tr class="even">
+<td>heb_month_no + C_n</td>
+<td>ΔC</td>
+<td>91</td>
+<td>91</td>
+<td>91</td>
+</tr>
+<tr class="odd">
+<td>heb_month_no + C_n</td>
+<td>j_{n+1}</td>
+<td>91</td>
+<td>91</td>
+<td>91</td>
+</tr>
+<tr class="even">
+<td>heb_month_no + C_n</td>
+<td>Q_{n+1}</td>
+<td>91</td>
+<td>91</td>
+<td>91</td>
+</tr>
+<tr class="odd">
+<td>heb_month_no + C_n</td>
+<td>Y_{n+1}</td>
+<td>91</td>
+<td>91</td>
+<td>91</td>
+</tr>
+<tr class="even">
+<td>heb_month_no + C_n</td>
+<td>m_{n+1}</td>
+<td>91</td>
+<td>91</td>
+<td>91</td>
+</tr>
+<tr class="odd">
+<td>heb_month_no + מחלקת B</td>
+<td>C_{n+1}</td>
+<td>101</td>
+<td>79</td>
+<td>79</td>
+</tr>
+<tr class="even">
+<td>heb_month_no + מחלקת B</td>
+<td>ΔC</td>
+<td>101</td>
+<td>79</td>
+<td>78</td>
+</tr>
+<tr class="odd">
+<td>heb_month_no + מחלקת B</td>
+<td>j_{n+1}</td>
+<td>101</td>
+<td>79</td>
+<td>74</td>
+</tr>
+<tr class="even">
+<td>heb_month_no + מחלקת B</td>
+<td>Q_{n+1}</td>
+<td>101</td>
+<td>79</td>
+<td>78</td>
+</tr>
+<tr class="odd">
+<td>heb_month_no + מחלקת B</td>
+<td>Y_{n+1}</td>
+<td>101</td>
+<td>79</td>
+<td>79</td>
+</tr>
+<tr class="even">
+<td>heb_month_no + מחלקת B</td>
+<td>m_{n+1}</td>
+<td>101</td>
+<td>79</td>
+<td>79</td>
+</tr>
+<tr class="odd">
+<td>day_of_heb_year</td>
+<td>C_{n+1}</td>
+<td>333</td>
+<td>320</td>
+<td>303</td>
+</tr>
+<tr class="even">
+<td>day_of_heb_year</td>
+<td>ΔC</td>
+<td>333</td>
+<td>320</td>
+<td>315</td>
+</tr>
+<tr class="odd">
+<td>day_of_heb_year</td>
+<td>j_{n+1}</td>
+<td>333</td>
+<td>320</td>
+<td>264</td>
+</tr>
+<tr class="even">
+<td>day_of_heb_year</td>
+<td>Q_{n+1}</td>
+<td>333</td>
+<td>320</td>
+<td>317</td>
+</tr>
+<tr class="odd">
+<td>day_of_heb_year</td>
+<td>Y_{n+1}</td>
+<td>333</td>
+<td>320</td>
+<td>312</td>
+</tr>
+<tr class="even">
+<td>day_of_heb_year</td>
+<td>m_{n+1}</td>
+<td>333</td>
+<td>320</td>
+<td>320</td>
+</tr>
+<tr class="odd">
+<td>day_of_heb_year + C_n</td>
+<td>C_{n+1}</td>
+<td>1188</td>
+<td>395</td>
+<td>365</td>
+</tr>
+<tr class="even">
+<td>day_of_heb_year + C_n</td>
+<td>ΔC</td>
+<td>1188</td>
+<td>395</td>
+<td>365</td>
+</tr>
+<tr class="odd">
+<td>day_of_heb_year + C_n</td>
+<td>j_{n+1}</td>
+<td>1188</td>
+<td>395</td>
+<td>235</td>
+</tr>
+<tr class="even">
+<td>day_of_heb_year + C_n</td>
+<td>Q_{n+1}</td>
+<td>1188</td>
+<td>395</td>
+<td>367</td>
+</tr>
+<tr class="odd">
+<td>day_of_heb_year + C_n</td>
+<td>Y_{n+1}</td>
+<td>1188</td>
+<td>395</td>
+<td>357</td>
+</tr>
+<tr class="even">
+<td>day_of_heb_year + C_n</td>
+<td>m_{n+1}</td>
+<td>1188</td>
+<td>395</td>
+<td>395</td>
+</tr>
+<tr class="odd">
+<td>day_of_heb_year + מחלקת B</td>
+<td>C_{n+1}</td>
+<td>747</td>
+<td>417</td>
+<td>392</td>
+</tr>
+<tr class="even">
+<td>day_of_heb_year + מחלקת B</td>
+<td>ΔC</td>
+<td>747</td>
+<td>417</td>
+<td>399</td>
+</tr>
+<tr class="odd">
+<td>day_of_heb_year + מחלקת B</td>
+<td>j_{n+1}</td>
+<td>747</td>
+<td>417</td>
+<td>290</td>
+</tr>
+<tr class="even">
+<td>day_of_heb_year + מחלקת B</td>
+<td>Q_{n+1}</td>
+<td>747</td>
+<td>417</td>
+<td>397</td>
+</tr>
+<tr class="odd">
+<td>day_of_heb_year + מחלקת B</td>
+<td>Y_{n+1}</td>
+<td>747</td>
+<td>417</td>
+<td>399</td>
+</tr>
+<tr class="even">
+<td>day_of_heb_year + מחלקת B</td>
+<td>m_{n+1}</td>
+<td>747</td>
+<td>417</td>
+<td>417</td>
+</tr>
+<tr class="odd">
+<td>months_since_epoch</td>
+<td>C_{n+1}</td>
+<td>192</td>
+<td>192</td>
+<td>192</td>
+</tr>
+<tr class="even">
+<td>months_since_epoch</td>
+<td>ΔC</td>
+<td>192</td>
+<td>192</td>
+<td>192</td>
+</tr>
+<tr class="odd">
+<td>months_since_epoch</td>
+<td>j_{n+1}</td>
+<td>192</td>
+<td>192</td>
+<td>187</td>
+</tr>
+<tr class="even">
+<td>months_since_epoch</td>
+<td>Q_{n+1}</td>
+<td>192</td>
+<td>192</td>
+<td>192</td>
+</tr>
+<tr class="odd">
+<td>months_since_epoch</td>
+<td>Y_{n+1}</td>
+<td>192</td>
+<td>192</td>
+<td>192</td>
+</tr>
+<tr class="even">
+<td>months_since_epoch</td>
+<td>m_{n+1}</td>
+<td>192</td>
+<td>192</td>
+<td>192</td>
+</tr>
+<tr class="odd">
+<td>months_since_epoch + C_n</td>
+<td>C_{n+1}</td>
+<td>1031</td>
+<td>507</td>
+<td>451</td>
+</tr>
+<tr class="even">
+<td>months_since_epoch + C_n</td>
+<td>ΔC</td>
+<td>1031</td>
+<td>507</td>
+<td>451</td>
+</tr>
+<tr class="odd">
+<td>months_since_epoch + C_n</td>
+<td>j_{n+1}</td>
+<td>1031</td>
+<td>507</td>
+<td>307</td>
+</tr>
+<tr class="even">
+<td>months_since_epoch + C_n</td>
+<td>Q_{n+1}</td>
+<td>1031</td>
+<td>507</td>
+<td>474</td>
+</tr>
+<tr class="odd">
+<td>months_since_epoch + C_n</td>
+<td>Y_{n+1}</td>
+<td>1031</td>
+<td>507</td>
+<td>469</td>
+</tr>
+<tr class="even">
+<td>months_since_epoch + C_n</td>
+<td>m_{n+1}</td>
+<td>1031</td>
+<td>507</td>
+<td>507</td>
+</tr>
+<tr class="odd">
+<td>months_since_epoch + מחלקת B</td>
+<td>C_{n+1}</td>
+<td>743</td>
+<td>461</td>
+<td>441</td>
+</tr>
+<tr class="even">
+<td>months_since_epoch + מחלקת B</td>
+<td>ΔC</td>
+<td>743</td>
+<td>461</td>
+<td>448</td>
+</tr>
+<tr class="odd">
+<td>months_since_epoch + מחלקת B</td>
+<td>j_{n+1}</td>
+<td>743</td>
+<td>461</td>
+<td>333</td>
+</tr>
+<tr class="even">
+<td>months_since_epoch + מחלקת B</td>
+<td>Q_{n+1}</td>
+<td>743</td>
+<td>461</td>
+<td>445</td>
+</tr>
+<tr class="odd">
+<td>months_since_epoch + מחלקת B</td>
+<td>Y_{n+1}</td>
+<td>743</td>
+<td>461</td>
+<td>454</td>
+</tr>
+<tr class="even">
+<td>months_since_epoch + מחלקת B</td>
+<td>m_{n+1}</td>
+<td>743</td>
+<td>461</td>
+<td>461</td>
+</tr>
+<tr class="odd">
+<td>leap</td>
+<td>C_{n+1}</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>leap</td>
+<td>ΔC</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>leap</td>
+<td>j_{n+1}</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>leap</td>
+<td>Q_{n+1}</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>leap</td>
+<td>Y_{n+1}</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>leap</td>
+<td>m_{n+1}</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>leap + C_n</td>
+<td>C_{n+1}</td>
+<td>14</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>leap + C_n</td>
+<td>ΔC</td>
+<td>14</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>leap + C_n</td>
+<td>j_{n+1}</td>
+<td>14</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>leap + C_n</td>
+<td>Q_{n+1}</td>
+<td>14</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>leap + C_n</td>
+<td>Y_{n+1}</td>
+<td>14</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>leap + C_n</td>
+<td>m_{n+1}</td>
+<td>14</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>leap + מחלקת B</td>
+<td>C_{n+1}</td>
+<td>37</td>
+<td>26</td>
+<td>24</td>
+</tr>
+<tr class="even">
+<td>leap + מחלקת B</td>
+<td>ΔC</td>
+<td>37</td>
+<td>26</td>
+<td>26</td>
+</tr>
+<tr class="odd">
+<td>leap + מחלקת B</td>
+<td>j_{n+1}</td>
+<td>37</td>
+<td>26</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>leap + מחלקת B</td>
+<td>Q_{n+1}</td>
+<td>37</td>
+<td>26</td>
+<td>26</td>
+</tr>
+<tr class="odd">
+<td>leap + מחלקת B</td>
+<td>Y_{n+1}</td>
+<td>37</td>
+<td>26</td>
+<td>26</td>
+</tr>
+<tr class="even">
+<td>leap + מחלקת B</td>
+<td>m_{n+1}</td>
+<td>37</td>
+<td>26</td>
+<td>26</td>
+</tr>
+<tr class="odd">
+<td>year_length</td>
+<td>C_{n+1}</td>
+<td>6</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>year_length</td>
+<td>ΔC</td>
+<td>6</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>year_length</td>
+<td>j_{n+1}</td>
+<td>6</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>year_length</td>
+<td>Q_{n+1}</td>
+<td>6</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>year_length</td>
+<td>Y_{n+1}</td>
+<td>6</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>year_length</td>
+<td>m_{n+1}</td>
+<td>6</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>year_length + C_n</td>
+<td>C_{n+1}</td>
+<td>42</td>
+<td>42</td>
+<td>42</td>
+</tr>
+<tr class="even">
+<td>year_length + C_n</td>
+<td>ΔC</td>
+<td>42</td>
+<td>42</td>
+<td>42</td>
+</tr>
+<tr class="odd">
+<td>year_length + C_n</td>
+<td>j_{n+1}</td>
+<td>42</td>
+<td>42</td>
+<td>42</td>
+</tr>
+<tr class="even">
+<td>year_length + C_n</td>
+<td>Q_{n+1}</td>
+<td>42</td>
+<td>42</td>
+<td>42</td>
+</tr>
+<tr class="odd">
+<td>year_length + C_n</td>
+<td>Y_{n+1}</td>
+<td>42</td>
+<td>42</td>
+<td>42</td>
+</tr>
+<tr class="even">
+<td>year_length + C_n</td>
+<td>m_{n+1}</td>
+<td>42</td>
+<td>42</td>
+<td>42</td>
+</tr>
+<tr class="odd">
+<td>year_length + מחלקת B</td>
+<td>C_{n+1}</td>
+<td>77</td>
+<td>53</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>year_length + מחלקת B</td>
+<td>ΔC</td>
+<td>77</td>
+<td>53</td>
+<td>51</td>
+</tr>
+<tr class="odd">
+<td>year_length + מחלקת B</td>
+<td>j_{n+1}</td>
+<td>77</td>
+<td>53</td>
+<td>45</td>
+</tr>
+<tr class="even">
+<td>year_length + מחלקת B</td>
+<td>Q_{n+1}</td>
+<td>77</td>
+<td>53</td>
+<td>53</td>
+</tr>
+<tr class="odd">
+<td>year_length + מחלקת B</td>
+<td>Y_{n+1}</td>
+<td>77</td>
+<td>53</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>year_length + מחלקת B</td>
+<td>m_{n+1}</td>
+<td>77</td>
+<td>53</td>
+<td>53</td>
+</tr>
+<tr class="odd">
+<td>year_kind</td>
+<td>C_{n+1}</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>year_kind</td>
+<td>ΔC</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>year_kind</td>
+<td>j_{n+1}</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>year_kind</td>
+<td>Q_{n+1}</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>year_kind</td>
+<td>Y_{n+1}</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>year_kind</td>
+<td>m_{n+1}</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>year_kind + C_n</td>
+<td>C_{n+1}</td>
+<td>21</td>
+<td>21</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>year_kind + C_n</td>
+<td>ΔC</td>
+<td>21</td>
+<td>21</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>year_kind + C_n</td>
+<td>j_{n+1}</td>
+<td>21</td>
+<td>21</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>year_kind + C_n</td>
+<td>Q_{n+1}</td>
+<td>21</td>
+<td>21</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>year_kind + C_n</td>
+<td>Y_{n+1}</td>
+<td>21</td>
+<td>21</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>year_kind + C_n</td>
+<td>m_{n+1}</td>
+<td>21</td>
+<td>21</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>year_kind + מחלקת B</td>
+<td>C_{n+1}</td>
+<td>47</td>
+<td>37</td>
+<td>36</td>
+</tr>
+<tr class="even">
+<td>year_kind + מחלקת B</td>
+<td>ΔC</td>
+<td>47</td>
+<td>37</td>
+<td>36</td>
+</tr>
+<tr class="odd">
+<td>year_kind + מחלקת B</td>
+<td>j_{n+1}</td>
+<td>47</td>
+<td>37</td>
+<td>32</td>
+</tr>
+<tr class="even">
+<td>year_kind + מחלקת B</td>
+<td>Q_{n+1}</td>
+<td>47</td>
+<td>37</td>
+<td>37</td>
+</tr>
+<tr class="odd">
+<td>year_kind + מחלקת B</td>
+<td>Y_{n+1}</td>
+<td>47</td>
+<td>37</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>year_kind + מחלקת B</td>
+<td>m_{n+1}</td>
+<td>47</td>
+<td>37</td>
+<td>37</td>
+</tr>
+<tr class="odd">
+<td>rosh_hashana_weekday</td>
+<td>C_{n+1}</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>rosh_hashana_weekday</td>
+<td>ΔC</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>rosh_hashana_weekday</td>
+<td>j_{n+1}</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>rosh_hashana_weekday</td>
+<td>Q_{n+1}</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>rosh_hashana_weekday</td>
+<td>Y_{n+1}</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>rosh_hashana_weekday</td>
+<td>m_{n+1}</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>rosh_hashana_weekday + C_n</td>
+<td>C_{n+1}</td>
+<td>28</td>
+<td>28</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>rosh_hashana_weekday + C_n</td>
+<td>ΔC</td>
+<td>28</td>
+<td>28</td>
+<td>28</td>
+</tr>
+<tr class="odd">
+<td>rosh_hashana_weekday + C_n</td>
+<td>j_{n+1}</td>
+<td>28</td>
+<td>28</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>rosh_hashana_weekday + C_n</td>
+<td>Q_{n+1}</td>
+<td>28</td>
+<td>28</td>
+<td>28</td>
+</tr>
+<tr class="odd">
+<td>rosh_hashana_weekday + C_n</td>
+<td>Y_{n+1}</td>
+<td>28</td>
+<td>28</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>rosh_hashana_weekday + C_n</td>
+<td>m_{n+1}</td>
+<td>28</td>
+<td>28</td>
+<td>28</td>
+</tr>
+<tr class="odd">
+<td>rosh_hashana_weekday + מחלקת B</td>
+<td>C_{n+1}</td>
+<td>59</td>
+<td>41</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>rosh_hashana_weekday + מחלקת B</td>
+<td>ΔC</td>
+<td>59</td>
+<td>41</td>
+<td>39</td>
+</tr>
+<tr class="odd">
+<td>rosh_hashana_weekday + מחלקת B</td>
+<td>j_{n+1}</td>
+<td>59</td>
+<td>41</td>
+<td>34</td>
+</tr>
+<tr class="even">
+<td>rosh_hashana_weekday + מחלקת B</td>
+<td>Q_{n+1}</td>
+<td>59</td>
+<td>41</td>
+<td>41</td>
+</tr>
+<tr class="odd">
+<td>rosh_hashana_weekday + מחלקת B</td>
+<td>Y_{n+1}</td>
+<td>59</td>
+<td>41</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>rosh_hashana_weekday + מחלקת B</td>
+<td>m_{n+1}</td>
+<td>59</td>
+<td>41</td>
+<td>41</td>
+</tr>
+<tr class="odd">
+<td>metonic_year</td>
+<td>C_{n+1}</td>
+<td>17</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>metonic_year</td>
+<td>ΔC</td>
+<td>17</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>metonic_year</td>
+<td>j_{n+1}</td>
+<td>17</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>metonic_year</td>
+<td>Q_{n+1}</td>
+<td>17</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>metonic_year</td>
+<td>Y_{n+1}</td>
+<td>17</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>metonic_year</td>
+<td>m_{n+1}</td>
+<td>17</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>metonic_year + C_n</td>
+<td>C_{n+1}</td>
+<td>119</td>
+<td>117</td>
+<td>116</td>
+</tr>
+<tr class="even">
+<td>metonic_year + C_n</td>
+<td>ΔC</td>
+<td>119</td>
+<td>117</td>
+<td>116</td>
+</tr>
+<tr class="odd">
+<td>metonic_year + C_n</td>
+<td>j_{n+1}</td>
+<td>119</td>
+<td>117</td>
+<td>115</td>
+</tr>
+<tr class="even">
+<td>metonic_year + C_n</td>
+<td>Q_{n+1}</td>
+<td>119</td>
+<td>117</td>
+<td>116</td>
+</tr>
+<tr class="odd">
+<td>metonic_year + C_n</td>
+<td>Y_{n+1}</td>
+<td>119</td>
+<td>117</td>
+<td>117</td>
+</tr>
+<tr class="even">
+<td>metonic_year + C_n</td>
+<td>m_{n+1}</td>
+<td>119</td>
+<td>117</td>
+<td>117</td>
+</tr>
+<tr class="odd">
+<td>metonic_year + מחלקת B</td>
+<td>C_{n+1}</td>
+<td>143</td>
+<td>94</td>
+<td>92</td>
+</tr>
+<tr class="even">
+<td>metonic_year + מחלקת B</td>
+<td>ΔC</td>
+<td>143</td>
+<td>94</td>
+<td>91</td>
+</tr>
+<tr class="odd">
+<td>metonic_year + מחלקת B</td>
+<td>j_{n+1}</td>
+<td>143</td>
+<td>94</td>
+<td>85</td>
+</tr>
+<tr class="even">
+<td>metonic_year + מחלקת B</td>
+<td>Q_{n+1}</td>
+<td>143</td>
+<td>94</td>
+<td>94</td>
+</tr>
+<tr class="odd">
+<td>metonic_year + מחלקת B</td>
+<td>Y_{n+1}</td>
+<td>143</td>
+<td>94</td>
+<td>92</td>
+</tr>
+<tr class="even">
+<td>metonic_year + מחלקת B</td>
+<td>m_{n+1}</td>
+<td>143</td>
+<td>94</td>
+<td>94</td>
+</tr>
+<tr class="odd">
+<td>omer_day</td>
+<td>C_{n+1}</td>
+<td>45</td>
+<td>45</td>
+<td>44</td>
+</tr>
+<tr class="even">
+<td>omer_day</td>
+<td>ΔC</td>
+<td>45</td>
+<td>45</td>
+<td>45</td>
+</tr>
+<tr class="odd">
+<td>omer_day</td>
+<td>j_{n+1}</td>
+<td>45</td>
+<td>45</td>
+<td>41</td>
+</tr>
+<tr class="even">
+<td>omer_day</td>
+<td>Q_{n+1}</td>
+<td>45</td>
+<td>45</td>
+<td>43</td>
+</tr>
+<tr class="odd">
+<td>omer_day</td>
+<td>Y_{n+1}</td>
+<td>45</td>
+<td>45</td>
+<td>44</td>
+</tr>
+<tr class="even">
+<td>omer_day</td>
+<td>m_{n+1}</td>
+<td>45</td>
+<td>45</td>
+<td>45</td>
+</tr>
+<tr class="odd">
+<td>omer_day + C_n</td>
+<td>C_{n+1}</td>
+<td>166</td>
+<td>64</td>
+<td>58</td>
+</tr>
+<tr class="even">
+<td>omer_day + C_n</td>
+<td>ΔC</td>
+<td>166</td>
+<td>64</td>
+<td>58</td>
+</tr>
+<tr class="odd">
+<td>omer_day + C_n</td>
+<td>j_{n+1}</td>
+<td>166</td>
+<td>64</td>
+<td>44</td>
+</tr>
+<tr class="even">
+<td>omer_day + C_n</td>
+<td>Q_{n+1}</td>
+<td>166</td>
+<td>64</td>
+<td>60</td>
+</tr>
+<tr class="odd">
+<td>omer_day + C_n</td>
+<td>Y_{n+1}</td>
+<td>166</td>
+<td>64</td>
+<td>60</td>
+</tr>
+<tr class="even">
+<td>omer_day + C_n</td>
+<td>m_{n+1}</td>
+<td>166</td>
+<td>64</td>
+<td>64</td>
+</tr>
+<tr class="odd">
+<td>omer_day + מחלקת B</td>
+<td>C_{n+1}</td>
+<td>111</td>
+<td>73</td>
+<td>67</td>
+</tr>
+<tr class="even">
+<td>omer_day + מחלקת B</td>
+<td>ΔC</td>
+<td>111</td>
+<td>73</td>
+<td>72</td>
+</tr>
+<tr class="odd">
+<td>omer_day + מחלקת B</td>
+<td>j_{n+1}</td>
+<td>111</td>
+<td>73</td>
+<td>57</td>
+</tr>
+<tr class="even">
+<td>omer_day + מחלקת B</td>
+<td>Q_{n+1}</td>
+<td>111</td>
+<td>73</td>
+<td>70</td>
+</tr>
+<tr class="odd">
+<td>omer_day + מחלקת B</td>
+<td>Y_{n+1}</td>
+<td>111</td>
+<td>73</td>
+<td>72</td>
+</tr>
+<tr class="even">
+<td>omer_day + מחלקת B</td>
+<td>m_{n+1}</td>
+<td>111</td>
+<td>73</td>
+<td>73</td>
+</tr>
+<tr class="odd">
+<td>heb_year</td>
+<td>C_{n+1}</td>
+<td>17</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>heb_year</td>
+<td>ΔC</td>
+<td>17</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>heb_year</td>
+<td>j_{n+1}</td>
+<td>17</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>heb_year</td>
+<td>Q_{n+1}</td>
+<td>17</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>heb_year</td>
+<td>Y_{n+1}</td>
+<td>17</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>heb_year</td>
+<td>m_{n+1}</td>
+<td>17</td>
+<td>17</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>heb_year + C_n</td>
+<td>C_{n+1}</td>
+<td>119</td>
+<td>117</td>
+<td>116</td>
+</tr>
+<tr class="even">
+<td>heb_year + C_n</td>
+<td>ΔC</td>
+<td>119</td>
+<td>117</td>
+<td>116</td>
+</tr>
+<tr class="odd">
+<td>heb_year + C_n</td>
+<td>j_{n+1}</td>
+<td>119</td>
+<td>117</td>
+<td>115</td>
+</tr>
+<tr class="even">
+<td>heb_year + C_n</td>
+<td>Q_{n+1}</td>
+<td>119</td>
+<td>117</td>
+<td>116</td>
+</tr>
+<tr class="odd">
+<td>heb_year + C_n</td>
+<td>Y_{n+1}</td>
+<td>119</td>
+<td>117</td>
+<td>117</td>
+</tr>
+<tr class="even">
+<td>heb_year + C_n</td>
+<td>m_{n+1}</td>
+<td>119</td>
+<td>117</td>
+<td>117</td>
+</tr>
+<tr class="odd">
+<td>heb_year + מחלקת B</td>
+<td>C_{n+1}</td>
+<td>143</td>
+<td>94</td>
+<td>92</td>
+</tr>
+<tr class="even">
+<td>heb_year + מחלקת B</td>
+<td>ΔC</td>
+<td>143</td>
+<td>94</td>
+<td>91</td>
+</tr>
+<tr class="odd">
+<td>heb_year + מחלקת B</td>
+<td>j_{n+1}</td>
+<td>143</td>
+<td>94</td>
+<td>85</td>
+</tr>
+<tr class="even">
+<td>heb_year + מחלקת B</td>
+<td>Q_{n+1}</td>
+<td>143</td>
+<td>94</td>
+<td>94</td>
+</tr>
+<tr class="odd">
+<td>heb_year + מחלקת B</td>
+<td>Y_{n+1}</td>
+<td>143</td>
+<td>94</td>
+<td>92</td>
+</tr>
+<tr class="even">
+<td>heb_year + מחלקת B</td>
+<td>m_{n+1}</td>
+<td>143</td>
+<td>94</td>
+<td>94</td>
+</tr>
+<tr class="odd">
+<td>כל 11 הפרמטרים (n+1)</td>
+<td>C_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>כל 11 הפרמטרים (n+1)</td>
+<td>ΔC</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>כל 11 הפרמטרים (n+1)</td>
+<td>j_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>כל 11 הפרמטרים (n+1)</td>
+<td>Q_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>כל 11 הפרמטרים (n+1)</td>
+<td>Y_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>כל 11 הפרמטרים (n+1)</td>
+<td>m_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>כל 11 הפרמטרים (n+1) + C_n</td>
+<td>C_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>כל 11 הפרמטרים (n+1) + C_n</td>
+<td>ΔC</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>כל 11 הפרמטרים (n+1) + C_n</td>
+<td>j_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>כל 11 הפרמטרים (n+1) + C_n</td>
+<td>Q_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>כל 11 הפרמטרים (n+1) + C_n</td>
+<td>Y_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>כל 11 הפרמטרים (n+1) + C_n</td>
+<td>m_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>כל הפרמטרים ב־n וב־n+1 + C_n + מחלקת B</td>
+<td>C_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>כל הפרמטרים ב־n וב־n+1 + C_n + מחלקת B</td>
+<td>ΔC</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>כל הפרמטרים ב־n וב־n+1 + C_n + מחלקת B</td>
+<td>j_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>כל הפרמטרים ב־n וב־n+1 + C_n + מחלקת B</td>
+<td>Q_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>כל הפרמטרים ב־n וב־n+1 + C_n + מחלקת B</td>
+<td>Y_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>כל הפרמטרים ב־n וב־n+1 + C_n + מחלקת B</td>
+<td>m_{n+1}</td>
+<td>1748</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>מפתחות שקובעים מטרה, כלומר עם הקשרים חוזרים ו־0
+סתירות:</strong> 0. <strong>מפתחות שאי אפשר להכריע בהם, כלומר 0 הקשרים
+חוזרים:</strong> 18: כל 11 הפרמטרים (n+1); כל 11 הפרמטרים (n+1) + C_n;
+כל הפרמטרים ב־n וב־n+1 + C_n + מחלקת B</p>
+<h2 id="b-קשר-אפיני-האם-יש-נוסחה-ליניארית-מדויקת-לכל-1748-המעברים">B.
+קשר אפיני: האם יש נוסחה ליניארית מדויקת לכל 1,748 המעברים?</h2>
+<p><strong>המשתנים:</strong> 11 הפרמטרים בתאריך n ובתאריך n+1, ועוד φ_n,
+‏φ_{n+1}, ‏h, ‏C_n וקבוע. בסך הכול 27 מקדמים.</p>
+<table>
+<thead>
+<tr class="header">
+<th>המשוואה</th>
+<th>‏GF(7)</th>
+<th>‏ℚ</th>
+<th>דרגת המערכת</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C_{n+1} = Σ aᵢ·pᵢ + b</td>
+<td><strong>אין פתרון</strong></td>
+<td><strong>אין פתרון</strong></td>
+<td>22 / 25</td>
+</tr>
+<tr class="even">
+<td>ΔC = Σ aᵢ·pᵢ + b</td>
+<td><strong>אין פתרון</strong></td>
+<td><strong>אין פתרון</strong></td>
+<td>22 / 25</td>
+</tr>
+<tr class="odd">
+<td>j_{n+1} = Σ aᵢ·pᵢ + b</td>
+<td><strong>אין פתרון</strong></td>
+<td><strong>אין פתרון</strong></td>
+<td>22 / 25</td>
+</tr>
+<tr class="even">
+<td>Q_{n+1} = Σ aᵢ·pᵢ + b</td>
+<td><strong>אין פתרון</strong></td>
+<td><strong>אין פתרון</strong></td>
+<td>22 / 25</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
