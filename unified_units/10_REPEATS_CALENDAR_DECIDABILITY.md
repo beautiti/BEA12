@@ -27,7 +27,8 @@
 | B_rosh_hashana_weekday | 59 | **UNSAT** (11s) | אומתה |
 | B_year_length | 77 | **UNSAT** (9s) | אומתה |
 | B_heb_month_no(Nisan=1) | 101 | **UNSAT** (11s) | אומתה |
-| B_metonic_year | 143 | **UNSAT** (11s) | בבדיקה / לא נבדקה |
+| B_metonic_year | 143 | **UNSAT** (11s) | אומתה |
+| B_heb_day | 196 | **UNSAT** (108s) | אומתה |
 
 **המשמעות:** בכל פרמטר שנבדק, גם כשהוא נוסף לקלט אין מכונת Mealy עם 13 מצבים שמסבירה את C. הפרמטר לא סוגר את הפער.
 
