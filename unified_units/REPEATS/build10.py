@@ -31,7 +31,7 @@ P('| פרמטר (n+1) | סמלים | תוצאה | תעודה |'); P('|---|---|--
 for l in cal:
     m=re.match(r'k13_(.+?)_v2_full.*symbols=(\d+).*-> (\w+) in (\d+)s',l)
     if m:
-        p,s,r,t=m.groups(); v='אומתה' if re.search(re.escape('== k13_'+p+'_v2')+r'.*\n.*VERIFIED',chk) else 'בבדיקה / לא נבדקה'
+        p,s,r,t=m.groups(); v='אומתה' if re.search(re.escape('== k13_'+p+'_v2')+r'[^=]*VERIFIED',chk) else 'בבדיקה / לא נבדקה'
         P(f'| {p} | {s} | **{r}** ({t}s) | {v} |')
     elif l.startswith('['): P(f'| {l} | | | |')
 P('')
