@@ -1,0 +1,87 @@
+# מפת קבצים מלאה: ריצה 3 (ענף titi2 במאגר Mor99)
+
+ענף `titi2`, commit ‏`33479fe`. ‏2,980 קבצים ב-81 קבוצות תיקיות. כל קובץ מופיע בשורה משלו בקבצי הקבוצות.
+
+| קבוצה (תיקייה) | קבצים | קוד | מסמכים | גודל | קובץ מפה |
+|---|---|---|---|---|---|
+| `(שורש)` | 1 | 0 | 0 | 13 B | [files/שורש.md](files/שורש.md) |
+| `angel33` | 12 | 0 | 12 | 105.4 KB | [files/angel33.md](files/angel33.md) |
+| `angel33/claude` | 2 | 0 | 1 | 19.0 KB | [files/angel33__claude.md](files/angel33__claude.md) |
+| `angel33/claude/code` | 15 | 15 | 0 | 24.2 KB | [files/angel33__claude__code.md](files/angel33__claude__code.md) |
+| `angel33/claude/out` | 26 | 0 | 0 | 11.0 MB | [files/angel33__claude__out.md](files/angel33__claude__out.md) |
+| `angel33/claude_parallel` | 1 | 0 | 1 | 14.3 KB | [files/angel33__claude_parallel.md](files/angel33__claude_parallel.md) |
+| `angel33/claude_parallel/computations` | 11 | 6 | 0 | 17.5 KB | [files/angel33__claude_parallel__computations.md](files/angel33__claude_parallel__computations.md) |
+| `angel33/claude_parallel_run3b` | 1 | 0 | 1 | 15.1 KB | [files/angel33__claude_parallel_run3b.md](files/angel33__claude_parallel_run3b.md) |
+| `angel33/claude_parallel_run3b/computations` | 2 | 1 | 0 | 10.4 KB | [files/angel33__claude_parallel_run3b__computations.md](files/angel33__claude_parallel_run3b__computations.md) |
+| `angel33/computations_catalog` | 3 | 0 | 3 | 540.2 KB | [files/angel33__computations_catalog.md](files/angel33__computations_catalog.md) |
+| `angel33/data` | 3 | 0 | 0 | 1.3 MB | [files/angel33__data.md](files/angel33__data.md) |
+| `angel33/exports` | 1 | 0 | 0 | 634.3 KB | [files/angel33__exports.md](files/angel33__exports.md) |
+| `angel33/formal_map` | 1 | 0 | 1 | 205.5 KB | [files/angel33__formal_map.md](files/angel33__formal_map.md) |
+| `angel33/influence/computations` | 2 | 1 | 0 | 9.8 KB | [files/angel33__influence__computations.md](files/angel33__influence__computations.md) |
+| `angel33/laws_separation` | 1 | 0 | 1 | 10.5 KB | [files/angel33__laws_separation.md](files/angel33__laws_separation.md) |
+| `angel33/laws_separation/computations` | 2 | 1 | 0 | 3.6 KB | [files/angel33__laws_separation__computations.md](files/angel33__laws_separation__computations.md) |
+| `angel33/limit` | 2 | 0 | 2 | 114.5 KB | [files/angel33__limit.md](files/angel33__limit.md) |
+| `angel33/limit/code` | 14 | 13 | 0 | 114.1 KB | [files/angel33__limit__code.md](files/angel33__limit__code.md) |
+| `angel33/limit/computations` | 39 | 11 | 0 | 441.2 KB | [files/angel33__limit__computations.md](files/angel33__limit__computations.md) |
+| `angel33/limit/maps2` | 50 | 9 | 2 | 3.9 MB | [files/angel33__limit__maps2.md](files/angel33__limit__maps2.md) |
+| `angel33/limit/maps3` | 93 | 12 | 4 | 1.7 MB | [files/angel33__limit__maps3.md](files/angel33__limit__maps3.md) |
+| `angel33/limit/maps4` | 33 | 16 | 2 | 175.5 KB | [files/angel33__limit__maps4.md](files/angel33__limit__maps4.md) |
+| `angel33/limit/out` | 2230 | 0 | 0 | 190.5 MB | [חלק 1](files/angel33__limit__out_part1.md) · [חלק 2](files/angel33__limit__out_part2.md) · [חלק 3](files/angel33__limit__out_part3.md) |
+| `angel33/limit/run2` | 27 | 13 | 2 | 143.7 KB | [files/angel33__limit__run2.md](files/angel33__limit__run2.md) |
+| `angel33/registry` | 1 | 0 | 1 | 10.3 KB | [files/angel33__registry.md](files/angel33__registry.md) |
+| `angel33/registry/Titi` | 22 | 0 | 22 | 673.2 KB | [files/angel33__registry__Titi.md](files/angel33__registry__Titi.md) |
+| `angel33/registry/titi2` | 35 | 0 | 35 | 826.7 KB | [files/angel33__registry__titi2.md](files/angel33__registry__titi2.md) |
+| `angel33/reset/computations` | 8 | 4 | 0 | 42.3 KB | [files/angel33__reset__computations.md](files/angel33__reset__computations.md) |
+| `angel33/s11_contract` | 5 | 2 | 1 | 46.1 KB | [files/angel33__s11_contract.md](files/angel33__s11_contract.md) |
+| `angel33/s11_contract/inputs` | 4 | 0 | 0 | 1.2 MB | [files/angel33__s11_contract__inputs.md](files/angel33__s11_contract__inputs.md) |
+| `angel33/s11_feasible/computations` | 8 | 3 | 0 | 36.2 KB | [files/angel33__s11_feasible__computations.md](files/angel33__s11_feasible__computations.md) |
+| `angel33/system_map` | 1 | 0 | 1 | 15.4 KB | [files/angel33__system_map.md](files/angel33__system_map.md) |
+| `angel33/system_map/computations` | 2 | 1 | 0 | 14.1 KB | [files/angel33__system_map__computations.md](files/angel33__system_map__computations.md) |
+| `angel33/system_profile` | 1 | 0 | 1 | 15.9 KB | [files/angel33__system_profile.md](files/angel33__system_profile.md) |
+| `angel33/system_profile/computations` | 9 | 4 | 0 | 87.5 KB | [files/angel33__system_profile__computations.md](files/angel33__system_profile__computations.md) |
+| `angel33/transfer` | 1 | 0 | 1 | 5.8 KB | [files/angel33__transfer.md](files/angel33__transfer.md) |
+| `angel33/transfer/computations` | 2 | 1 | 0 | 3.4 KB | [files/angel33__transfer__computations.md](files/angel33__transfer__computations.md) |
+| `batch9_geometric_study` | 2 | 0 | 2 | 26.5 KB | [files/batch9_geometric_study.md](files/batch9_geometric_study.md) |
+| `batch9_geometric_study/export` | 2 | 0 | 2 | 127.3 KB | [files/batch9_geometric_study__export.md](files/batch9_geometric_study__export.md) |
+| `batch9_geometric_study/files` | 18 | 7 | 3 | 1.1 MB | [files/batch9_geometric_study__files.md](files/batch9_geometric_study__files.md) |
+| `batch9_geometric_study/rerun/geometric_study` | 2 | 0 | 0 | 5.3 KB | [files/batch9_geometric_study__rerun__geometric_study.md](files/batch9_geometric_study__rerun__geometric_study.md) |
+| `comparison_v6` | 2 | 0 | 2 | 18.0 KB | [files/comparison_v6.md](files/comparison_v6.md) |
+| `comparison_v6/other` | 9 | 4 | 0 | 1.0 MB | [files/comparison_v6__other.md](files/comparison_v6__other.md) |
+| `exports` | 5 | 2 | 1 | 14.5 MB | [files/exports.md](files/exports.md) |
+| `exports/focused` | 10 | 1 | 7 | 1.1 MB | [files/exports__focused.md](files/exports__focused.md) |
+| `exports/pdf` | 46 | 0 | 46 | 3.1 MB | [files/exports__pdf.md](files/exports__pdf.md) |
+| `final_decisions` | 3 | 0 | 1 | 100.1 KB | [files/final_decisions.md](files/final_decisions.md) |
+| `final_decisions/calibration` | 3 | 1 | 0 | 152.3 KB | [files/final_decisions__calibration.md](files/final_decisions__calibration.md) |
+| `final_decisions/calibration/__pycache__` | 1 | 0 | 0 | 8.1 KB | [files/final_decisions__calibration____pycache__.md](files/final_decisions__calibration____pycache__.md) |
+| `final_decisions/run/R1` | 1 | 0 | 0 | 231.2 KB | [files/final_decisions__run__R1.md](files/final_decisions__run__R1.md) |
+| `final_decisions/run/geometric_study` | 12 | 6 | 0 | 378.3 KB | [files/final_decisions__run__geometric_study.md](files/final_decisions__run__geometric_study.md) |
+| `geometric_study` | 11 | 4 | 2 | 874.3 KB | [files/geometric_study.md](files/geometric_study.md) |
+| `investigation8_v4` | 2 | 0 | 2 | 39.7 KB | [files/investigation8_v4.md](files/investigation8_v4.md) |
+| `investigation8_v4/code` | 18 | 18 | 0 | 57.5 KB | [files/investigation8_v4__code.md](files/investigation8_v4__code.md) |
+| `investigation8_v4/out` | 18 | 0 | 1 | 1,002.8 KB | [files/investigation8_v4__out.md](files/investigation8_v4__out.md) |
+| `investigation8_v5_audit` | 3 | 0 | 3 | 30.8 KB | [files/investigation8_v5_audit.md](files/investigation8_v5_audit.md) |
+| `investigation8_v5_audit/agent_code` | 14 | 13 | 0 | 58.9 KB | [files/investigation8_v5_audit__agent_code.md](files/investigation8_v5_audit__agent_code.md) |
+| `investigation8_v5_audit/batch4` | 2 | 0 | 0 | 122.4 KB | [files/investigation8_v5_audit__batch4.md](files/investigation8_v5_audit__batch4.md) |
+| `investigation8_v5_audit/code` | 2 | 2 | 0 | 5.3 KB | [files/investigation8_v5_audit__code.md](files/investigation8_v5_audit__code.md) |
+| `investigation8_v5_audit/out` | 17 | 0 | 0 | 14.6 MB | [files/investigation8_v5_audit__out.md](files/investigation8_v5_audit__out.md) |
+| `investigation8_v5_audit/rerun` | 4 | 0 | 0 | 2.2 KB | [files/investigation8_v5_audit__rerun.md](files/investigation8_v5_audit__rerun.md) |
+| `investigation8_v5_audit/rerun/code` | 9 | 9 | 0 | 45.4 KB | [files/investigation8_v5_audit__rerun__code.md](files/investigation8_v5_audit__rerun__code.md) |
+| `investigation8_v5_audit/rerun/out` | 12 | 0 | 0 | 14.5 MB | [files/investigation8_v5_audit__rerun__out.md](files/investigation8_v5_audit__rerun__out.md) |
+| `investigation8_v6` | 3 | 0 | 2 | 23.6 KB | [files/investigation8_v6.md](files/investigation8_v6.md) |
+| `investigation8_v6/code` | 13 | 13 | 0 | 41.7 KB | [files/investigation8_v6__code.md](files/investigation8_v6__code.md) |
+| `investigation8_v6/out` | 15 | 0 | 0 | 4.7 MB | [files/investigation8_v6__out.md](files/investigation8_v6__out.md) |
+| `master_synthesis` | 3 | 0 | 3 | 99.1 KB | [files/master_synthesis.md](files/master_synthesis.md) |
+| `master_synthesis/code` | 4 | 4 | 0 | 15.9 KB | [files/master_synthesis__code.md](files/master_synthesis__code.md) |
+| `master_synthesis/export` | 2 | 0 | 2 | 234.2 KB | [files/master_synthesis__export.md](files/master_synthesis__export.md) |
+| `master_synthesis/out` | 3 | 0 | 0 | 52.8 KB | [files/master_synthesis__out.md](files/master_synthesis__out.md) |
+| `simplex_identity` | 5 | 2 | 1 | 27.1 KB | [files/simplex_identity.md](files/simplex_identity.md) |
+| `simplex_identity/certificates` | 2 | 0 | 0 | 77.4 KB | [files/simplex_identity__certificates.md](files/simplex_identity__certificates.md) |
+| `simplex_identity_review` | 3 | 0 | 3 | 28.9 KB | [files/simplex_identity_review.md](files/simplex_identity_review.md) |
+| `simplex_identity_review/certificates` | 2 | 0 | 0 | 77.4 KB | [files/simplex_identity_review__certificates.md](files/simplex_identity_review__certificates.md) |
+| `simplex_identity_review/code` | 2 | 2 | 0 | 19.5 KB | [files/simplex_identity_review__code.md](files/simplex_identity_review__code.md) |
+| `simplex_identity_review/out` | 2 | 0 | 0 | 3.4 KB | [files/simplex_identity_review__out.md](files/simplex_identity_review__out.md) |
+| `system_report` | 2 | 0 | 2 | 35.6 KB | [files/system_report.md](files/system_report.md) |
+| `system_report/code` | 5 | 5 | 0 | 32.7 KB | [files/system_report__code.md](files/system_report__code.md) |
+| `system_report/export` | 2 | 0 | 2 | 203.0 KB | [files/system_report__export.md](files/system_report__export.md) |
+| `system_report/out` | 10 | 0 | 0 | 337.6 KB | [files/system_report__out.md](files/system_report__out.md) |
+| `user_reviewer_reports` | 3 | 0 | 3 | 69.3 KB | [files/user_reviewer_reports.md](files/user_reviewer_reports.md) |
