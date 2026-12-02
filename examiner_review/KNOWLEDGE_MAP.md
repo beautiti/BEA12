@@ -74,7 +74,7 @@
 | U8 | האם המעברים שומרים על הסדר בסריג. אם כן, f היא אנדומורפיזם | 3→2 | U1 |
 | U9 | **המצב Q:** מה בדיוק קובע את הצעד הבא. מסקנה של U3 עד U7 | 2 | U3, U5, U6, U7 |
 | U10 | האם יש רכיב נסתר, כלומר מצב שלא נצפה | 2 | U9 |
-| U11 | **כלל המעבר f או δ:** נוסחה קומפקטית על המצב Q. בניסוח עם היסטוריה וזמן: s_{n+1} = Γ(H_n, t_{n+1}). ראו [MASTER_SYNTHESIS §11.4 במאגר Mor99](https://github.com/beautiti/Mor99/blob/HEAD/master_synthesis/MASTER_SYNTHESIS.md#gamma-operator) | 2 | U9 |
+| U11 | **כלל המעבר f או δ:** נוסחה קומפקטית על המצב Q. בניסוח עם היסטוריה וזמן: s_{n+1} = Γ(H_n, t_{n+1}). המקור: [חוק D1 ב-SYSTEM_MAP_FORMAL.md, ענף titi2 במאגר Mor99](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/formal_map/SYSTEM_MAP_FORMAL.md?plain=1#L203-L212). קישור נוסף: [MASTER_SYNTHESIS §11.4](https://github.com/beautiti/Mor99/blob/claude/vigilant-einstein-4kjf2y/master_synthesis/MASTER_SYNTHESIS.md#gamma-operator) | 2 | U9 |
 | U12 | כמה שגיאות רישום יש בנתונים, וכמה נסבול | 3 | — |
 | U13 | המבנה המחזורי: מתי המסלול נכנס למחזור ובאיזה אורך | 2 | U11 |
 | U14 | **הצירוף הבא:** הערך של f במצב האחרון | 2 | U11 |
