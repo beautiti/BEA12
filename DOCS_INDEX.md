@@ -4,7 +4,7 @@
 
 **מה נכלל:** כל קובץ ‏.md, וכל קובץ ‏.txt, ‏.tsv, ‏.csv, ‏.log או ‏.json ששמו מעיד על יומן, מיפוי, אינדקס, מלאי, מניפסט, סיכום או הנחיות. הושמטו פלטי חישוב, העתקים בתיקיות `corpus`, ‏`scratch`, ‏`working_materials`, והקטלוג והיומן שהוכנו בשיחה הזו (הם כבר בענף, בתיקיות `computations_catalog` ו-`registry_Titi_titi2`).
 
-**איך לקרוא:** קבצים זהים (אותו תוכן) בכמה ענפים מופיעים בשורה אחת. העמודה "בענף limor" מקשרת לעותק בענף הזה. קבצים שכבר היו בענף (כי limor נפתח מענף ברירת המחדל של Mor) לא הועתקו שוב, והקישור מוביל אליהם במקומם.
+**איך לקרוא:** קבצים זהים (אותו תוכן) בכמה ענפים מופיעים בשורה אחת. העמודה "בענף הזה" מקשרת לעותק בענף הזה. קבצים שכבר היו בענף (כי הענף נפתח מענף ברירת המחדל של Mor) לא הועתקו שוב, והקישור מוביל אליהם במקומם.
 
 **סה"כ:** 544 קבצים ייחודיים; ‏467 הועתקו לתיקייה `branch_docs/`.
 
@@ -19,7 +19,7 @@
 <a id="log"></a>
 ## 1. יומני רישום, יומני הרצה ופנקסים
 
-| מסמך | מאגר וענף | מקור | בענף limor | נמצא גם ב- |
+| מסמך | מאגר וענף | מקור | בענף הזה | נמצא גם ב- |
 |---|---|---|---|---|
 | LEDGER_units_by_law.tsv | Mor, `claude/statistical-order-file-y5yu17` | [LEDGER_units_by_law.tsv](https://github.com/beautiti/Mor/blob/b5959bd32b22c991ec92c9ed6a50c1c23055361b/LEDGER_units_by_law.tsv) | [branch_docs/Mor/statistical-order-file-y5yu17/LEDGER_units_by_law.tsv](branch_docs/Mor/statistical-order-file-y5yu17/LEDGER_units_by_law.tsv) | — |
 | REGISTRY_LOG.md | Mor, `claude/admiring-babbage-6frgmj` | [analysis_scripts/REGISTRY_LOG.md](https://github.com/beautiti/Mor/blob/a72c552f0b6443bbb1d7416e7ae12832c9c2bf0a/analysis_scripts/REGISTRY_LOG.md) | [analysis_scripts/REGISTRY_LOG.md](analysis_scripts/REGISTRY_LOG.md) | 24 ענפים: Mor/`blissful-gauss-a9wsla`, Mor/`branch2-scientific-protocol-6m3gms`, Mor/`brave-brown-zobtpd`, Mor/`dazzling-edison-5c0ijv`, Mor/`determined-hamilton-qg6l05`, Mor/`epic-gauss-vc5clg`, Mor/`fervent-knuth-gd0wpk`, Mor/`festive-brown-05zgwx` … |
@@ -102,7 +102,7 @@
 <a id="map"></a>
 ## 2. מיפויים, אינדקסים, מלאי קבצים, מניפסטים ורשימות כיסוי
 
-| מסמך | מאגר וענף | מקור | בענף limor | נמצא גם ב- |
+| מסמך | מאגר וענף | מקור | בענף הזה | נמצא גם ב- |
 |---|---|---|---|---|
 | AGENT2_REGISTRY.md | Mor, `claude/R1-blind` | [AGENT2_REGISTRY.md](https://github.com/beautiti/Mor/blob/98e7c72d859bc24eb0b44f2b98c21faa9ec0584f/AGENT2_REGISTRY.md) | [branch_docs/Mor/R1-blind/AGENT2_REGISTRY.md](branch_docs/Mor/R1-blind/AGENT2_REGISTRY.md) | — |
 | MANIFEST.txt | Mor, `claude/admiring-babbage-6frgmj` | [MANIFEST.txt](https://github.com/beautiti/Mor/blob/a72c552f0b6443bbb1d7416e7ae12832c9c2bf0a/MANIFEST.txt) | [MANIFEST.txt](MANIFEST.txt) | 22 ענפים: Mor/`blissful-gauss-a9wsla`, Mor/`branch2-scientific-protocol-6m3gms`, Mor/`dazzling-edison-5c0ijv`, Mor/`determined-hamilton-qg6l05`, Mor/`epic-gauss-vc5clg`, Mor/`fervent-knuth-gd0wpk`, Mor/`festive-brown-05zgwx`, Mor/`fix-dynamic-system-state-1749-lbkkhg` … |
@@ -254,7 +254,7 @@
 <a id="sum"></a>
 ## 3. סיכומים, דוחות, ממצאים והחלטות
 
-| מסמך | מאגר וענף | מקור | בענף limor | נמצא גם ב- |
+| מסמך | מאגר וענף | מקור | בענף הזה | נמצא גם ב- |
 |---|---|---|---|---|
 | AGENT2_FINAL_CONCLUSIONS.md | Mor, `claude/R1-blind` | [AGENT2_FINAL_CONCLUSIONS.md](https://github.com/beautiti/Mor/blob/98e7c72d859bc24eb0b44f2b98c21faa9ec0584f/AGENT2_FINAL_CONCLUSIONS.md) | [branch_docs/Mor/R1-blind/AGENT2_FINAL_CONCLUSIONS.md](branch_docs/Mor/R1-blind/AGENT2_FINAL_CONCLUSIONS.md) | — |
 | AUDIT_REPORT_blind_audit.md | Mor, `claude/admiring-babbage-6frgmj` | [AUDIT_REPORT_blind_audit.md](https://github.com/beautiti/Mor/blob/a72c552f0b6443bbb1d7416e7ae12832c9c2bf0a/AUDIT_REPORT_blind_audit.md) | [AUDIT_REPORT_blind_audit.md](AUDIT_REPORT_blind_audit.md) | 22 ענפים: Mor/`blissful-gauss-a9wsla`, Mor/`branch2-scientific-protocol-6m3gms`, Mor/`brave-brown-zobtpd`, Mor/`dazzling-edison-5c0ijv`, Mor/`determined-hamilton-qg6l05`, Mor/`epic-gauss-vc5clg`, Mor/`fervent-knuth-gd0wpk`, Mor/`festive-brown-05zgwx` … |
@@ -372,7 +372,7 @@
 <a id="guide"></a>
 ## 4. הנחיות, מפרטים, פרוטוקולים ו-README
 
-| מסמך | מאגר וענף | מקור | בענף limor | נמצא גם ב- |
+| מסמך | מאגר וענף | מקור | בענף הזה | נמצא גם ב- |
 |---|---|---|---|---|
 | AGENT_INSTRUCTIONS.md | Mor, `claude/R1-blind` | [R1/AGENT_INSTRUCTIONS.md](https://github.com/beautiti/Mor/blob/98e7c72d859bc24eb0b44f2b98c21faa9ec0584f/R1/AGENT_INSTRUCTIONS.md) | [R1/AGENT_INSTRUCTIONS.md](R1/AGENT_INSTRUCTIONS.md) | 24 ענפים: Mor/`admiring-babbage-6frgmj`, Mor/`blissful-gauss-a9wsla`, Mor/`branch2-scientific-protocol-6m3gms`, Mor/`dazzling-edison-5c0ijv`, Mor/`determined-hamilton-qg6l05`, Mor/`epic-gauss-vc5clg`, Mor/`fervent-knuth-gd0wpk`, Mor/`festive-brown-05zgwx` … |
 | README.md | Mor, `claude/R1-blind` | [R2/README.md](https://github.com/beautiti/Mor/blob/98e7c72d859bc24eb0b44f2b98c21faa9ec0584f/R2/README.md) | [branch_docs/Mor/R1-blind/R2/README.md](branch_docs/Mor/R1-blind/R2/README.md) | — |
@@ -443,7 +443,7 @@
 <a id="doc"></a>
 ## 5. תיעוד טקסטואלי אחר
 
-| מסמך | מאגר וענף | מקור | בענף limor | נמצא גם ב- |
+| מסמך | מאגר וענף | מקור | בענף הזה | נמצא גם ב- |
 |---|---|---|---|---|
 | HANDOFF.md | Mor, `claude/admiring-babbage-6frgmj` | [HANDOFF.md](https://github.com/beautiti/Mor/blob/a72c552f0b6443bbb1d7416e7ae12832c9c2bf0a/HANDOFF.md) | [HANDOFF.md](HANDOFF.md) | 22 ענפים: Mor/`blissful-gauss-a9wsla`, Mor/`branch2-scientific-protocol-6m3gms`, Mor/`dazzling-edison-5c0ijv`, Mor/`determined-hamilton-qg6l05`, Mor/`epic-gauss-vc5clg`, Mor/`fervent-knuth-gd0wpk`, Mor/`festive-brown-05zgwx`, Mor/`fix-dynamic-system-state-1749-lbkkhg` … |
 | R1_COMPARISON.md | Mor, `claude/R1-blind` | [R1_COMPARISON.md](https://github.com/beautiti/Mor/blob/98e7c72d859bc24eb0b44f2b98c21faa9ec0584f/R1_COMPARISON.md) | [branch_docs/Mor/R1-blind/R1_COMPARISON.md](branch_docs/Mor/R1-blind/R1_COMPARISON.md) | — |
