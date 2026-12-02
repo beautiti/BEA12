@@ -1,0 +1,226 @@
+source commit: 00a0873a2a3fd94931ca4b3db3dc2c9e174a7a7d
+|S| = 10898616 (expected 10898616)
+candidates after exact midpoint pruning: 79  (time 159s)
+Qhull: 9430 triangulated facet simplices ; float volume (coords m0..m6) = 6685223.184524
+[H1] PASS facets (distinct exact hyperplanes): 128
+[H2] PASS every point of S (all 10898616) satisfies every facet inequality exactly
+[H3] PASS every facet contains 7 affinely independent points of S (is 6-dimensional)
+[V1] vertices of conv(S): 79 (of 79 candidates)
+     vertex list as m = (m0..m7) and as y (the 7 merged values):
+       m = [0, 0, 1, 1, 1, 1, 1, 31]   y = [1, 1, 2, 3, 4, 5, 6]
+       m = [0, 0, 1, 1, 1, 1, 32, 0]   y = [1, 1, 2, 3, 4, 5, 37]
+       m = [0, 0, 1, 1, 1, 32, 1, 0]   y = [1, 1, 2, 3, 4, 36, 37]
+       m = [0, 0, 1, 1, 32, 1, 1, 0]   y = [1, 1, 2, 3, 35, 36, 37]
+       m = [0, 0, 1, 32, 1, 1, 1, 0]   y = [1, 1, 2, 34, 35, 36, 37]
+       m = [0, 0, 32, 1, 1, 1, 1, 0]   y = [1, 1, 33, 34, 35, 36, 37]
+       m = [0, 1, 0, 1, 1, 1, 1, 31]   y = [1, 2, 2, 3, 4, 5, 6]
+       m = [0, 1, 0, 1, 1, 1, 32, 0]   y = [1, 2, 2, 3, 4, 5, 37]
+       m = [0, 1, 0, 1, 1, 32, 1, 0]   y = [1, 2, 2, 3, 4, 36, 37]
+       m = [0, 1, 0, 1, 32, 1, 1, 0]   y = [1, 2, 2, 3, 35, 36, 37]
+       m = [0, 1, 0, 32, 1, 1, 1, 0]   y = [1, 2, 2, 34, 35, 36, 37]
+       m = [0, 1, 1, 0, 1, 1, 1, 31]   y = [1, 2, 3, 3, 4, 5, 6]
+       m = [0, 1, 1, 0, 1, 1, 32, 0]   y = [1, 2, 3, 3, 4, 5, 37]
+       m = [0, 1, 1, 0, 1, 32, 1, 0]   y = [1, 2, 3, 3, 4, 36, 37]
+       m = [0, 1, 1, 0, 32, 1, 1, 0]   y = [1, 2, 3, 3, 35, 36, 37]
+       m = [0, 1, 1, 1, 0, 1, 1, 31]   y = [1, 2, 3, 4, 4, 5, 6]
+       m = [0, 1, 1, 1, 0, 1, 32, 0]   y = [1, 2, 3, 4, 4, 5, 37]
+       m = [0, 1, 1, 1, 0, 32, 1, 0]   y = [1, 2, 3, 4, 4, 36, 37]
+       m = [0, 1, 1, 1, 1, 0, 1, 31]   y = [1, 2, 3, 4, 5, 5, 6]
+       m = [0, 1, 1, 1, 1, 0, 32, 0]   y = [1, 2, 3, 4, 5, 5, 37]
+       m = [0, 1, 1, 1, 1, 1, 0, 31]   y = [1, 2, 3, 4, 5, 6, 6]
+       m = [0, 1, 1, 1, 1, 2, 0, 30]   y = [1, 2, 3, 4, 5, 7, 7]
+       m = [0, 1, 1, 1, 2, 1, 0, 30]   y = [1, 2, 3, 4, 6, 7, 7]
+       m = [0, 1, 1, 1, 3, 0, 1, 29]   y = [1, 2, 3, 4, 7, 7, 8]
+       m = [0, 1, 1, 1, 3, 0, 30, 0]   y = [1, 2, 3, 4, 7, 7, 37]
+       m = [0, 1, 1, 2, 1, 1, 0, 30]   y = [1, 2, 3, 5, 6, 7, 7]
+       m = [0, 1, 1, 3, 1, 0, 1, 29]   y = [1, 2, 3, 6, 7, 7, 8]
+       m = [0, 1, 1, 3, 1, 0, 30, 0]   y = [1, 2, 3, 6, 7, 7, 37]
+       m = [0, 1, 1, 4, 0, 1, 1, 28]   y = [1, 2, 3, 7, 7, 8, 9]
+       m = [0, 1, 1, 4, 0, 1, 29, 0]   y = [1, 2, 3, 7, 7, 8, 37]
+       m = [0, 1, 1, 4, 0, 29, 1, 0]   y = [1, 2, 3, 7, 7, 36, 37]
+       m = [0, 1, 2, 1, 1, 1, 0, 30]   y = [1, 2, 4, 5, 6, 7, 7]
+       m = [0, 1, 3, 1, 1, 0, 1, 29]   y = [1, 2, 5, 6, 7, 7, 8]
+       m = [0, 1, 3, 1, 1, 0, 30, 0]   y = [1, 2, 5, 6, 7, 7, 37]
+       m = [0, 1, 4, 1, 0, 1, 1, 28]   y = [1, 2, 6, 7, 7, 8, 9]
+       m = [0, 1, 4, 1, 0, 1, 29, 0]   y = [1, 2, 6, 7, 7, 8, 37]
+       m = [0, 1, 4, 1, 0, 29, 1, 0]   y = [1, 2, 6, 7, 7, 36, 37]
+       m = [0, 1, 5, 0, 1, 1, 1, 27]   y = [1, 2, 7, 7, 8, 9, 10]
+       m = [0, 1, 5, 0, 1, 1, 28, 0]   y = [1, 2, 7, 7, 8, 9, 37]
+       m = [0, 1, 5, 0, 1, 28, 1, 0]   y = [1, 2, 7, 7, 8, 36, 37]
+       m = [0, 1, 5, 0, 28, 1, 1, 0]   y = [1, 2, 7, 7, 35, 36, 37]
+       m = [0, 2, 1, 1, 1, 1, 0, 30]   y = [1, 3, 4, 5, 6, 7, 7]
+       m = [0, 3, 1, 1, 1, 0, 1, 29]   y = [1, 4, 5, 6, 7, 7, 8]
+       m = [0, 3, 1, 1, 1, 0, 30, 0]   y = [1, 4, 5, 6, 7, 7, 37]
+       m = [0, 4, 1, 1, 0, 1, 1, 28]   y = [1, 5, 6, 7, 7, 8, 9]
+       m = [0, 4, 1, 1, 0, 1, 29, 0]   y = [1, 5, 6, 7, 7, 8, 37]
+       m = [0, 4, 1, 1, 0, 29, 1, 0]   y = [1, 5, 6, 7, 7, 36, 37]
+       m = [0, 5, 1, 0, 1, 1, 1, 27]   y = [1, 6, 7, 7, 8, 9, 10]
+       m = [0, 5, 1, 0, 1, 1, 28, 0]   y = [1, 6, 7, 7, 8, 9, 37]
+       m = [0, 5, 1, 0, 1, 28, 1, 0]   y = [1, 6, 7, 7, 8, 36, 37]
+       m = [0, 5, 1, 0, 28, 1, 1, 0]   y = [1, 6, 7, 7, 35, 36, 37]
+       m = [0, 6, 0, 1, 1, 1, 1, 26]   y = [1, 7, 7, 8, 9, 10, 11]
+       m = [0, 6, 0, 1, 1, 1, 27, 0]   y = [1, 7, 7, 8, 9, 10, 37]
+       m = [0, 6, 0, 1, 1, 27, 1, 0]   y = [1, 7, 7, 8, 9, 36, 37]
+       m = [0, 6, 0, 1, 27, 1, 1, 0]   y = [1, 7, 7, 8, 35, 36, 37]
+       m = [0, 6, 0, 27, 1, 1, 1, 0]   y = [1, 7, 7, 34, 35, 36, 37]
+       m = [0, 31, 1, 1, 1, 1, 1, 0]   y = [1, 32, 33, 34, 35, 36, 37]
+       m = [1, 1, 1, 1, 1, 1, 0, 30]   y = [2, 3, 4, 5, 6, 7, 7]
+       m = [2, 1, 1, 1, 1, 0, 1, 29]   y = [3, 4, 5, 6, 7, 7, 8]
+       m = [2, 1, 1, 1, 1, 0, 30, 0]   y = [3, 4, 5, 6, 7, 7, 37]
+       m = [3, 1, 1, 1, 0, 1, 1, 28]   y = [4, 5, 6, 7, 7, 8, 9]
+       m = [3, 1, 1, 1, 0, 1, 29, 0]   y = [4, 5, 6, 7, 7, 8, 37]
+       m = [3, 1, 1, 1, 0, 29, 1, 0]   y = [4, 5, 6, 7, 7, 36, 37]
+       m = [4, 1, 1, 0, 1, 1, 1, 27]   y = [5, 6, 7, 7, 8, 9, 10]
+       m = [4, 1, 1, 0, 1, 1, 28, 0]   y = [5, 6, 7, 7, 8, 9, 37]
+       m = [4, 1, 1, 0, 1, 28, 1, 0]   y = [5, 6, 7, 7, 8, 36, 37]
+       m = [4, 1, 1, 0, 28, 1, 1, 0]   y = [5, 6, 7, 7, 35, 36, 37]
+       m = [5, 1, 0, 1, 1, 1, 1, 26]   y = [6, 7, 7, 8, 9, 10, 11]
+       m = [5, 1, 0, 1, 1, 1, 27, 0]   y = [6, 7, 7, 8, 9, 10, 37]
+       m = [5, 1, 0, 1, 1, 27, 1, 0]   y = [6, 7, 7, 8, 9, 36, 37]
+       m = [5, 1, 0, 1, 27, 1, 1, 0]   y = [6, 7, 7, 8, 35, 36, 37]
+       m = [5, 1, 0, 27, 1, 1, 1, 0]   y = [6, 7, 7, 34, 35, 36, 37]
+       m = [6, 0, 1, 1, 1, 1, 1, 25]   y = [7, 7, 8, 9, 10, 11, 12]
+       m = [6, 0, 1, 1, 1, 1, 26, 0]   y = [7, 7, 8, 9, 10, 11, 37]
+       m = [6, 0, 1, 1, 1, 26, 1, 0]   y = [7, 7, 8, 9, 10, 36, 37]
+       m = [6, 0, 1, 1, 26, 1, 1, 0]   y = [7, 7, 8, 9, 35, 36, 37]
+       m = [6, 0, 1, 26, 1, 1, 1, 0]   y = [7, 7, 8, 34, 35, 36, 37]
+       m = [6, 0, 26, 1, 1, 1, 1, 0]   y = [7, 7, 33, 34, 35, 36, 37]
+       m = [6, 25, 1, 1, 1, 1, 1, 0]   y = [7, 32, 33, 34, 35, 36, 37]
+[F1] facet inequalities (exact; coordinates m0..m7 with sum 36), with number of vertices on each:
+       -1*m0 <= 0                                                    vertices on facet: 57
+       -1*m1 + -1*m2 + -1*m3 + -1*m4 <= -3                           vertices on facet: 24
+       -1*m1 + -1*m2 + -1*m3 + -1*m5 <= -3                           vertices on facet: 24
+       -1*m1 + -1*m2 + -1*m3 + -1*m6 <= -3                           vertices on facet: 22
+       -1*m1 + -1*m2 + -1*m3 <= -2                                   vertices on facet: 24
+       -1*m1 + -1*m2 + -1*m4 + -1*m5 <= -3                           vertices on facet: 24
+       -1*m1 + -1*m2 + -1*m4 + -1*m6 <= -3                           vertices on facet: 22
+       -1*m1 + -1*m2 + -1*m4 <= -2                                   vertices on facet: 25
+       -1*m1 + -1*m2 + -1*m5 + -1*m6 <= -3                           vertices on facet: 20
+       -1*m1 + -1*m2 + -1*m5 <= -2                                   vertices on facet: 24
+       -1*m1 + -1*m2 + -1*m6 <= -2                                   vertices on facet: 21
+       -1*m1 + -1*m2 <= -1                                           vertices on facet: 20
+       -1*m1 + -1*m3 + -1*m4 + -1*m5 <= -3                           vertices on facet: 24
+       -1*m1 + -1*m3 + -1*m4 + -1*m6 <= -3                           vertices on facet: 22
+       -1*m1 + -1*m3 + -1*m4 <= -2                                   vertices on facet: 26
+       -1*m1 + -1*m3 + -1*m5 + -1*m6 <= -3                           vertices on facet: 20
+       -1*m1 + -1*m3 + -1*m5 <= -2                                   vertices on facet: 25
+       -1*m1 + -1*m3 + -1*m6 <= -2                                   vertices on facet: 22
+       -1*m1 + -1*m3 <= -1                                           vertices on facet: 22
+       -1*m1 + -1*m4 + -1*m5 + -1*m6 <= -3                           vertices on facet: 18
+       -1*m1 + -1*m4 + -1*m5 <= -2                                   vertices on facet: 24
+       -1*m1 + -1*m4 + -1*m6 <= -2                                   vertices on facet: 21
+       -1*m1 + -1*m4 <= -1                                           vertices on facet: 22
+       -1*m1 + -1*m5 + -1*m6 <= -2                                   vertices on facet: 18
+       -1*m1 + -1*m5 <= -1                                           vertices on facet: 20
+       -1*m1 + -1*m6 <= -1                                           vertices on facet: 16
+       -1*m1 <= 0                                                    vertices on facet: 12
+       -1*m2 + -1*m3 + -1*m4 + -1*m5 <= -3                           vertices on facet: 24
+       -1*m2 + -1*m3 + -1*m4 + -1*m6 <= -3                           vertices on facet: 22
+       -1*m2 + -1*m3 + -1*m4 <= -2                                   vertices on facet: 27
+       -1*m2 + -1*m3 + -1*m5 + -1*m6 <= -3                           vertices on facet: 20
+       -1*m2 + -1*m3 + -1*m5 <= -2                                   vertices on facet: 26
+       -1*m2 + -1*m3 + -1*m6 <= -2                                   vertices on facet: 23
+       -1*m2 + -1*m3 <= -1                                           vertices on facet: 24
+       -1*m2 + -1*m4 + -1*m5 + -1*m6 <= -3                           vertices on facet: 18
+       -1*m2 + -1*m4 + -1*m5 <= -2                                   vertices on facet: 25
+       -1*m2 + -1*m4 + -1*m6 <= -2                                   vertices on facet: 22
+       -1*m2 + -1*m4 <= -1                                           vertices on facet: 24
+       -1*m2 + -1*m5 + -1*m6 <= -2                                   vertices on facet: 19
+       -1*m2 + -1*m5 <= -1                                           vertices on facet: 22
+       -1*m2 + -1*m6 <= -1                                           vertices on facet: 18
+       -1*m2 <= 0                                                    vertices on facet: 15
+       -1*m3 + -1*m4 + -1*m5 + -1*m6 <= -3                           vertices on facet: 16
+       -1*m3 + -1*m4 + -1*m5 <= -2                                   vertices on facet: 24
+       -1*m3 + -1*m4 + -1*m6 <= -2                                   vertices on facet: 21
+       -1*m3 + -1*m4 <= -1                                           vertices on facet: 24
+       -1*m3 + -1*m5 + -1*m6 <= -2                                   vertices on facet: 18
+       -1*m3 + -1*m5 <= -1                                           vertices on facet: 22
+       -1*m3 + -1*m6 <= -1                                           vertices on facet: 18
+       -1*m3 <= 0                                                    vertices on facet: 16
+       -1*m4 + -1*m5 + -1*m6 <= -2                                   vertices on facet: 15
+       -1*m4 + -1*m5 <= -1                                           vertices on facet: 20
+       -1*m4 + -1*m6 <= -1                                           vertices on facet: 16
+       -1*m4 <= 0                                                    vertices on facet: 15
+       -1*m5 + -1*m6 <= -1                                           vertices on facet: 12
+       -1*m5 <= 0                                                    vertices on facet: 12
+       -1*m6 <= 0                                                    vertices on facet: 7
+       -1*m7 <= 0                                                    vertices on facet: 52
+       -26*m2 + -27*m3 + -28*m4 + -29*m5 + -30*m6 + -1*m7 <= -140    vertices on facet: 12
+       -27*m3 + -1*m4 + -29*m5 + -30*m6 + -1*m7 <= -87               vertices on facet: 16
+       -27*m3 + -28*m4 + -1*m5 + -30*m6 + -1*m7 <= -86               vertices on facet: 19
+       -27*m3 + -28*m4 + -29*m5 + -1*m6 + -1*m7 <= -85               vertices on facet: 22
+       -27*m3 + -28*m4 + -29*m5 + -30*m6 + -1*m7 <= -114             vertices on facet: 16
+       -28*m4 + -1*m5 + -1*m6 + -1*m7 <= -30                         vertices on facet: 21
+       -28*m4 + -1*m5 + -30*m6 + -1*m7 <= -59                        vertices on facet: 21
+       -28*m4 + -29*m5 + -1*m6 + -1*m7 <= -58                        vertices on facet: 25
+       -28*m4 + -29*m5 + -30*m6 + -1*m7 <= -87                       vertices on facet: 21
+       -29*m5 + -1*m6 + -1*m7 <= -30                                 vertices on facet: 28
+       -29*m5 + -30*m6 + -1*m7 <= -59                                vertices on facet: 28
+       -30*m6 + -1*m7 <= -30                                         vertices on facet: 38
+       1*m0 + -1*m2 + -2*m3 + -3*m4 + -4*m5 + -5*m6 <= -9            vertices on facet: 7
+       1*m0 + -1*m2 + -2*m3 + -3*m4 + -4*m5 <= -4                    vertices on facet: 11
+       1*m0 + -1*m2 + -2*m3 + -3*m4 + -5*m6 <= -5                    vertices on facet: 10
+       1*m0 + -1*m2 + -2*m3 + -3*m4 <= 0                             vertices on facet: 13
+       1*m0 + -1*m2 + -2*m3 + -4*m5 + -5*m6 <= -6                    vertices on facet: 9
+       1*m0 + -1*m2 + -2*m3 + -4*m5 <= -1                            vertices on facet: 12
+       1*m0 + -1*m2 + -2*m3 + -5*m6 <= -2                            vertices on facet: 11
+       1*m0 + -1*m2 + -2*m3 <= 3                                     vertices on facet: 13
+       1*m0 + -1*m2 + -3*m4 + -4*m5 + -5*m6 <= -7                    vertices on facet: 8
+       1*m0 + -1*m2 + -3*m4 + -4*m5 <= -2                            vertices on facet: 11
+       1*m0 + -1*m2 + -3*m4 + -5*m6 <= -3                            vertices on facet: 10
+       1*m0 + -1*m2 + -3*m4 <= 2                                     vertices on facet: 12
+       1*m0 + -1*m2 + -4*m5 + -5*m6 <= -4                            vertices on facet: 9
+       1*m0 + -1*m2 + -4*m5 <= 1                                     vertices on facet: 11
+       1*m0 + -1*m2 + -5*m6 <= 0                                     vertices on facet: 10
+       1*m0 + -1*m2 <= 5                                             vertices on facet: 11
+       1*m0 + -2*m3 + -3*m4 + -4*m5 + -5*m6 <= -8                    vertices on facet: 7
+       1*m0 + -2*m3 + -3*m4 + -4*m5 <= -3                            vertices on facet: 10
+       1*m0 + -2*m3 + -3*m4 + -5*m6 <= -4                            vertices on facet: 9
+       1*m0 + -2*m3 + -3*m4 <= 1                                     vertices on facet: 11
+       1*m0 + -2*m3 + -4*m5 + -5*m6 <= -5                            vertices on facet: 8
+       1*m0 + -2*m3 + -4*m5 <= 0                                     vertices on facet: 10
+       1*m0 + -2*m3 + -5*m6 <= -1                                    vertices on facet: 9
+       1*m0 + -2*m3 <= 4                                             vertices on facet: 10
+       1*m0 + -3*m4 + -4*m5 + -5*m6 <= -6                            vertices on facet: 7
+       1*m0 + -3*m4 + -4*m5 <= -1                                    vertices on facet: 9
+       1*m0 + -3*m4 + -5*m6 <= -2                                    vertices on facet: 8
+       1*m0 + -3*m4 <= 3                                             vertices on facet: 9
+       1*m0 + -4*m5 + -5*m6 <= -3                                    vertices on facet: 7
+       1*m0 + -4*m5 <= 2                                             vertices on facet: 8
+       1*m0 + -5*m6 <= 1                                             vertices on facet: 7
+       1*m0 + 1*m1 + -25*m2 + -26*m3 + -27*m4 + -28*m5 <= -75        vertices on facet: 18
+       1*m0 + 1*m1 + -25*m2 + -26*m3 + -27*m4 + -29*m6 <= -76        vertices on facet: 16
+       1*m0 + 1*m1 + -25*m2 + -26*m3 + -27*m4 <= -47                 vertices on facet: 20
+       1*m0 + 1*m1 + -25*m2 + -26*m3 + -28*m5 + -29*m6 <= -77        vertices on facet: 14
+       1*m0 + 1*m1 + -25*m2 + -26*m3 + -28*m5 <= -48                 vertices on facet: 18
+       1*m0 + 1*m1 + -25*m2 + -26*m3 + -29*m6 <= -49                 vertices on facet: 16
+       1*m0 + 1*m1 + -25*m2 + -26*m3 <= -20                          vertices on facet: 18
+       1*m0 + 1*m1 + -25*m2 + -27*m4 + -28*m5 + -29*m6 <= -78        vertices on facet: 12
+       1*m0 + 1*m1 + -25*m2 + -27*m4 + -28*m5 <= -49                 vertices on facet: 16
+       1*m0 + 1*m1 + -25*m2 + -27*m4 + -29*m6 <= -50                 vertices on facet: 14
+       1*m0 + 1*m1 + -25*m2 + -27*m4 <= -21                          vertices on facet: 16
+       1*m0 + 1*m1 + -25*m2 + -28*m5 + -29*m6 <= -51                 vertices on facet: 12
+       1*m0 + 1*m1 + -25*m2 + -28*m5 <= -22                          vertices on facet: 14
+       1*m0 + 1*m1 + -25*m2 + -29*m6 <= -23                          vertices on facet: 12
+       1*m0 + 1*m1 + -25*m2 <= 6                                     vertices on facet: 12
+       1*m0 + 1*m1 + 1*m2 + -26*m3 + -27*m4 <= -21                   vertices on facet: 22
+       1*m0 + 1*m1 + 1*m2 + -26*m3 + -28*m5 <= -22                   vertices on facet: 19
+       1*m0 + 1*m1 + 1*m2 + -26*m3 + -29*m6 <= -23                   vertices on facet: 16
+       1*m0 + 1*m1 + 1*m2 + -26*m3 <= 6                              vertices on facet: 16
+       1*m0 + 1*m1 + 1*m7 <= 32                                      vertices on facet: 15
+       1*m0 + 1*m2 + 1*m7 <= 32                                      vertices on facet: 16
+       1*m0 + 1*m3 + 1*m7 <= 32                                      vertices on facet: 17
+       1*m0 + 1*m4 + 1*m7 <= 32                                      vertices on facet: 18
+       1*m0 + 1*m5 + 1*m7 <= 32                                      vertices on facet: 19
+       1*m0 + 1*m6 + 1*m7 <= 32                                      vertices on facet: 20
+       1*m0 + 1*m7 <= 31                                             vertices on facet: 12
+       1*m0 <= 6                                                     vertices on facet: 7
+[F2] f-vector of conv(S) (f0..f6) = [79, 465, 1224, 1775, 1476, 665, 128] ; Euler-Poincare f0-f1+...+f6 = 2 (must be 2 for a 7-polytope): PASS
+     simplicial (every facet has exactly 7 vertices): False
+     pulling triangulation: 2915 simplices
+[W1] PASS exact volume, cone triangulation: normalized volume 7!*vol = 33693524850 ; pulling triangulation (face lattice only): 33693524850 ; Qhull float vol*7! = 33693524850.000
+     vol(conv S) = 33693524850 / 7! ; vol(36Delta7) = 36^7/7! = 78364164096/7! ; ratio = 5615587475/13060694016 = 0.429961
+     lattice points of conv(S) = |S| = 10898616 (S is lattice-convex, Theorem 4)
+[P2] PASS exact witness: the point m = ['6', '27/2', '1/2', '1/2', '1/2', '1/2', '31/60', '839/60'] lies in P (checked exactly: True) and violates the facet -26*m2 + -27*m3 + -28*m4 + -29*m5 + -30*m6 + -1*m7 <= -140 by 3331/60
+[P1] max over facets of (max over P of facet functional - rhs) = 55.5167 -> P = conv(S): False (float LP)
+total time 188s

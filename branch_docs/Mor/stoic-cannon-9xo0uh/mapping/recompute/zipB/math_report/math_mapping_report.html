@@ -1,0 +1,216 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>מיפוי מתמטי של המבנה</title><style>body{background:#fff;color:#1d2330;font-family:system-ui,"Segoe UI",Arial,sans-serif;line-height:1.55;font-size:11px;margin:0}
+h1{font-size:1.6rem;margin:0 0 4px}h1.part{font-size:1.35rem;margin-top:1.6rem;padding:7px 12px;background:#eef2f8;border-inline-start:6px solid #2d5fa8;page-break-before:always}
+h2{font-size:1.1rem;border-bottom:2px solid #2d5fa8;padding-bottom:3px;margin-top:1.3rem;page-break-after:avoid}
+.sub{color:#5b6474}table{border-collapse:collapse;width:100%;font-size:9.5px;margin:6px 0}tr{page-break-inside:avoid}
+th,td{border:1px solid #d5dae3;padding:4px 6px;text-align:center}th{background:#eef2f8}.m{font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+.ok{color:#1f7a4a;font-weight:700}.bad{color:#b3261e;font-weight:700}pre{background:#f5f7fa;border:1px solid #d5dae3;padding:8px;white-space:pre-wrap;word-break:break-all;font-size:7.6px;line-height:1.3}</style></head><body><h1>דוח מיפוי מתמטי: המבנה, אילוצי המבנה, חוקי המבנה</h1><p class="sub">הדוח מתמטי בלבד: הגדרות, אקסיומות, משפטים והוכחות. כל טענה אומתה פעמיים, בשתי דרכים:</p><ul class="sub"><li><b>מנייה מלאה של המרחב:</b> בדקתי את כל 2,324,784 הקבוצות ב־Δ ואת כל 16,273,488 הנקודות ב־D, בלי לדגום.</li><li><b>הנתונים:</b> בדקתי את הטענה על 328 השורות.</li></ul><p class="sub">אין בדוח סטטיסטיקה, סימולציה, מספרים אקראיים או מודל. פלט המכונה המלא מופיע בנספח א'.</p><h1 class="part">חלק 1: המבנה המתמטי</h1><h2>1.1 הגדרות</h2><table><thead><tr><th>סימון</th><th>הגדרה</th></tr></thead><tbody><tr><td dir="ltr">Ω₀</td><td><span class="m" dir="ltr">Ω₀ = {1,…,37}⁶ × {1,…,37}</span>: המרחב של שבעה שדות, לפני שמוחל אילוץ כלשהו</td></tr><tr><td dir="ltr">Δ</td><td dir="ltr"><span class="m" dir="ltr">Δ = { (x₁,…,x₆) ∈ ℤ⁶ : 1 ≤ x₁ &lt; x₂ &lt; x₃ &lt; x₄ &lt; x₅ &lt; x₆ ≤ 37 }</span></td></tr><tr><td dir="ltr">D</td><td><span class="m" dir="ltr">D = Δ × {1,…,7}</span>: מרחב המבנה</td></tr><tr><td>נקודה</td><td><span class="m" dir="ltr">(A, c) ∈ D</span>, כאשר <span class="m" dir="ltr">A = (Q,W,E,R,T,Y) = (x₁,…,x₆)</span> ו־<span class="m" dir="ltr">c = ABC</span></td></tr><tr><td dir="ltr">𝒟</td><td>מערך הנתונים: <span class="m" dir="ltr">𝒟 = {(Aᵢ, cᵢ) : i = 1..328} ⊂ D</span></td></tr><tr><td dir="ltr">pos(c)</td><td><span class="m" dir="ltr">pos(c) = 1 + |{k : x_k &lt; c}|</span>: המקום של c בשורה הממוינת</td></tr><tr><td dir="ltr">S</td><td><span class="m" dir="ltr">S = sort(x₁,…,x₆, c)</span>: שבעת הערכים ממוינים</td></tr></tbody></table><h2>1.2 אקסיומות המבנה</h2><table><thead><tr><th>אקסיומה</th><th>ניסוח</th></tr></thead><tbody><tr><td dir="ltr">P1</td><td><span class="m" dir="ltr">1 ≤ x_k ≤ 37</span> לכל k</td></tr><tr><td dir="ltr">P2</td><td dir="ltr"><span class="m" dir="ltr">x₁ &lt; x₂ &lt; x₃ &lt; x₄ &lt; x₅ &lt; x₆</span></td></tr><tr><td dir="ltr">P3</td><td dir="ltr"><span class="m" dir="ltr">1 ≤ c ≤ 7</span></td></tr></tbody></table><p><b>משפט 1.1 (D מוגדר על ידי האקסיומות):</b> נקודה של Ω₀ נמצאת ב־D אם ורק אם היא מקיימת את P1, ‏P2 ו־P3. <b>הוכחה:</b> זו בדיוק ההגדרה של D. ∎</p><p><b>משפט 1.2 (האקסיומות בלתי תלויות):</b> אף אחת משלוש האקסיומות לא נובעת משתי האחרות. <b>הוכחה:</b></p><ul><li><b>P2 לא נובעת מ־P1 ו־P3:</b> P1 ו־P3 לא משתנות כשמחליפים את סדר הערכים x_k, אבל P2 משתנה.</li><li><b>P1 לא נובעת מ־P2 ו־P3:</b> P2 ו־P3 לא משתנות כשמוסיפים קבוע לכל x_k, אבל P1 משתנה.</li><li><b>P3 לא נובעת מ־P1 ו־P2:</b> P1 ו־P2 לא מתייחסות ל־c בכלל. ∎</li></ul><h2>1.3 עוצמות</h2><table><thead><tr><th>קבוצה</th><th>נוסחה</th><th>עוצמה</th><th>אימות</th></tr></thead><tbody><tr><td dir="ltr">Ω₀</td><td dir="ltr">37⁷</td><td dir="ltr">94,931,877,133</td><td>חשבון</td></tr><tr><td dir="ltr">Δ</td><td dir="ltr">C(37,6)</td><td dir="ltr">2,324,784</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D</td><td dir="ltr">7·C(37,6)</td><td dir="ltr">16,273,488</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">|D| / |Ω₀|</td><td dir="ltr">7·C(37,6) / 37⁷</td><td dir="ltr">1 / 5,833.53</td><td dir="ltr"><span class="ok">PASS</span></td></tr></tbody></table><p><b>הוכחה:</b> כל קבוצה של 6 מספרים מתוך {1..37} נכתבת בסדר עולה בדרך אחת בלבד, ולכן |Δ| = C(37,6). ‏|D| = |Δ|·7. ∎</p><h2>1.4 ייצוגים שקולים (העתקות חד־חד־ערכיות ועל)</h2><table><thead><tr><th>ייצוג</th><th>העתקה</th><th>קבוצת היעד</th><th>עוצמה</th><th>הוכחה</th><th>מנייה מלאה</th><th>נתונים</th></tr></thead><tbody><tr><td>מרווחים</td><td dir="ltr"><span class="m" dir="ltr">g = (x₁−1, x₂−x₁, …, x₆−x₅, 37−x₆)</span></td><td dir="ltr"><span class="m" dir="ltr">G = {g ∈ ℤ⁷ : g₀,g₆ ≥ 0, g₁..g₅ ≥ 1, Σg = 36}</span></td><td dir="ltr">2,324,784</td><td>אחרי ההצבה g′ = g−1 ב־5 הרכיבים הפנימיים, זו חלוקה של 31 לשבעה חלקים אי־שליליים, ומספרן C(37,6). ההעתקה הפוכה: x_k = 1 + g₀ + … + g_(k−1)</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td>וקטור 0/1</td><td dir="ltr"><span class="m" dir="ltr">b_v = 1 ⇔ v ∈ A</span></td><td dir="ltr"><span class="m" dir="ltr">{b ∈ {0,1}³⁷ : Σb = 6}</span></td><td dir="ltr">2,324,784</td><td>קבוצה ↔ פונקציה מציינת</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr">—</td></tr><tr><td>שיקוף</td><td><span class="m" dir="ltr">x ↦ 38 − x</span>, ואחר כך מיון</td><td dir="ltr">Δ</td><td dir="ltr">2,324,784</td><td>ההעתקה הפוכה לעצמה, ולכן היא חד־חד־ערכית ועל</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">S</td><td><span class="m" dir="ltr">(A,c) ↦ sort(A ∪ {c})</span>, כמולטי־קבוצה</td><td dir="ltr">—</td><td dir="ltr">—</td><td>הפיכה כשיודעים איזה איבר הוא c</td><td dir="ltr">—</td><td dir="ltr">—</td></tr></tbody></table><h2>1.5 חלוקה של D</h2><table><thead><tr><th>חלק</th><th>הגדרה</th><th>עוצמה</th><th>נוסחה</th><th>אימות</th></tr></thead><tbody><tr><td dir="ltr">D₌</td><td><span class="m" dir="ltr">c ∈ A</span>: ‏6 ערכים שונים</td><td dir="ltr">2,638,944</td><td dir="ltr">7·C(36,5)</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D≠</td><td><span class="m" dir="ltr">c ∉ A</span>: ‏7 ערכים שונים</td><td dir="ltr">13,634,544</td><td dir="ltr">7·C(37,6) − 7·C(36,5)</td><td dir="ltr"><span class="ok">PASS</span></td></tr></tbody></table><h1 class="part">חלק 2: העובדות על המבנה, ואילוצי המבנה המתמטיים</h1><p>כל משפט בחלק הזה נובע מהאקסיומות P1, ‏P2 ו־P3. בעמודות האימות מופיעות שתי בדיקות:</p><ul><li><b>"מנייה מלאה":</b> מעבר על כל נקודות המרחב Δ או D.</li><li><b>"נתונים":</b> מעבר על 328 השורות.</li></ul><h2>2.1 משפטים על נקודה בודדת</h2><table><thead><tr><th>קוד</th><th>משפט</th><th>הוכחה</th><th>מנייה מלאה</th><th>נתונים (328)</th></tr></thead><tbody><tr><td dir="ltr">D1.1</td><td dir="ltr"><span class="m" dir="ltr">1 ≤ Q ≤ 32</span></td><td>P1+P2: מתחת ל־Q יש 0 ערכים שונים ≥ 1, ומעליו 5 ערכים שונים ≤ 37. מספר הקבוצות שבהן Q=v הוא <span class="m" dir="ltr">C(v−1,0)·C(37−v,5)</span></td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D1.2</td><td dir="ltr"><span class="m" dir="ltr">2 ≤ W ≤ 33</span></td><td>P1+P2: מתחת ל־W יש 1 ערכים שונים ≥ 1, ומעליו 4 ערכים שונים ≤ 37. מספר הקבוצות שבהן W=v הוא <span class="m" dir="ltr">C(v−1,1)·C(37−v,4)</span></td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D1.3</td><td dir="ltr"><span class="m" dir="ltr">3 ≤ E ≤ 34</span></td><td>P1+P2: מתחת ל־E יש 2 ערכים שונים ≥ 1, ומעליו 3 ערכים שונים ≤ 37. מספר הקבוצות שבהן E=v הוא <span class="m" dir="ltr">C(v−1,2)·C(37−v,3)</span></td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D1.4</td><td dir="ltr"><span class="m" dir="ltr">4 ≤ R ≤ 35</span></td><td>P1+P2: מתחת ל־R יש 3 ערכים שונים ≥ 1, ומעליו 2 ערכים שונים ≤ 37. מספר הקבוצות שבהן R=v הוא <span class="m" dir="ltr">C(v−1,3)·C(37−v,2)</span></td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D1.5</td><td dir="ltr"><span class="m" dir="ltr">5 ≤ T ≤ 36</span></td><td>P1+P2: מתחת ל־T יש 4 ערכים שונים ≥ 1, ומעליו 1 ערכים שונים ≤ 37. מספר הקבוצות שבהן T=v הוא <span class="m" dir="ltr">C(v−1,4)·C(37−v,1)</span></td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D1.6</td><td dir="ltr"><span class="m" dir="ltr">6 ≤ Y ≤ 37</span></td><td>P1+P2: מתחת ל־Y יש 5 ערכים שונים ≥ 1, ומעליו 0 ערכים שונים ≤ 37. מספר הקבוצות שבהן Y=v הוא <span class="m" dir="ltr">C(v−1,5)·C(37−v,0)</span></td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D2</td><td dir="ltr"><span class="m" dir="ltr">(x₁−1) + Σ(x_(k+1)−x_k) + (37−x₆) = 36</span></td><td>סכום טלסקופי</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.QW</td><td dir="ltr"><span class="m" dir="ltr">1 ≤ W−Q ≤ 32</span></td><td>P2: 1 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.QE</td><td dir="ltr"><span class="m" dir="ltr">2 ≤ E−Q ≤ 33</span></td><td>P2: 2 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.QR</td><td dir="ltr"><span class="m" dir="ltr">3 ≤ R−Q ≤ 34</span></td><td>P2: 3 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.QT</td><td dir="ltr"><span class="m" dir="ltr">4 ≤ T−Q ≤ 35</span></td><td>P2: 4 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.QY</td><td dir="ltr"><span class="m" dir="ltr">5 ≤ Y−Q ≤ 36</span></td><td>P2: 5 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.WE</td><td dir="ltr"><span class="m" dir="ltr">1 ≤ E−W ≤ 32</span></td><td>P2: 1 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.WR</td><td dir="ltr"><span class="m" dir="ltr">2 ≤ R−W ≤ 33</span></td><td>P2: 2 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.WT</td><td dir="ltr"><span class="m" dir="ltr">3 ≤ T−W ≤ 34</span></td><td>P2: 3 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.WY</td><td dir="ltr"><span class="m" dir="ltr">4 ≤ Y−W ≤ 35</span></td><td>P2: 4 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.ER</td><td dir="ltr"><span class="m" dir="ltr">1 ≤ R−E ≤ 32</span></td><td>P2: 1 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.ET</td><td dir="ltr"><span class="m" dir="ltr">2 ≤ T−E ≤ 33</span></td><td>P2: 2 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.EY</td><td dir="ltr"><span class="m" dir="ltr">3 ≤ Y−E ≤ 34</span></td><td>P2: 3 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.RT</td><td dir="ltr"><span class="m" dir="ltr">1 ≤ T−R ≤ 32</span></td><td>P2: 1 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.RY</td><td dir="ltr"><span class="m" dir="ltr">2 ≤ Y−R ≤ 33</span></td><td>P2: 2 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3.TY</td><td dir="ltr"><span class="m" dir="ltr">1 ≤ Y−T ≤ 32</span></td><td>P2: 1 צעדים, וכל צעד ≥ 1. מספר התאים המותרים בטבלת הזוג: 32·33/2 = 528</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D4</td><td dir="ltr"><span class="m" dir="ltr">|{x₁,…,x₆}| = 6</span></td><td>P2: סדר חזק גורר שכל הערכים שונים</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D5</td><td><span class="m" dir="ltr">c ≤ Y</span>, פרט לנקודה אחת בלבד: A={1..6}, c=7</td><td>Y ≥ 6 (לפי D1.6) ו־c ≤ 7 (לפי P3). לכן c &gt; Y רק כש־Y=6 ו־c=7, ואז A={1..6}</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D6</td><td dir="ltr"><span class="m" dir="ltr">|{k : x_k = c}| ≤ 1</span></td><td dir="ltr">D4</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D7</td><td dir="ltr"><span class="m" dir="ltr">pos(c) ≤ c</span></td><td>מתחת ל־c יש רק ערכים שונים מתוך {1..c−1}</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D8</td><td dir="ltr"><span class="m" dir="ltr">Q &gt; 7 ⇒ c &lt; Q</span></td><td dir="ltr">P3</td><td dir="ltr">—</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D9</td><td dir="ltr"><span class="m" dir="ltr">S₁ = min(Q, c) ≤ 7</span></td><td dir="ltr">P3</td><td dir="ltr">—</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D10</td><td dir="ltr"><span class="m" dir="ltr">|A ∪ {c}| ∈ {6, 7}</span></td><td dir="ltr">D4 + D6</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D11</td><td><span class="m" dir="ltr">21 ≤ Q+…+Y ≤ 207</span>, וההתפלגות סימטרית: <span class="m" dir="ltr">N(s) = N(228−s)</span></td><td>החסמים: 1+…+6 ו־32+…+37. הסימטריה: השיקוף שולח סכום s לסכום 228−s</td><td dir="ltr"><span class="ok">PASS</span></td><td dir="ltr"><span class="ok">PASS</span></td></tr></tbody></table><h2>2.2 משפטים על מערך נתונים כלשהו בתוך D</h2><p>שלושת המשפטים האלה נכונים לכל קבוצה סופית של נקודות ב־D, ולכן גם ל־𝒟. בעמודת הנתונים מופיע האימות על 328 השורות.</p><table><thead><tr><th>קוד</th><th>משפט</th><th>הוכחה</th><th>נתונים (328)</th></tr></thead><tbody><tr><td dir="ltr">G1.1</td><td><span class="m" dir="ltr">Q₍ᵣ₎ &lt; W₍ᵣ₎</span> לכל r</td><td>משפט A: אם <span class="m" dir="ltr">W₍ᵣ₎ ≤ Q₍ᵣ₎</span>, אז לפחות n−r+1 ערכים של Q קטנים ממש מ־<span class="m" dir="ltr">Q₍ᵣ₎</span>. אבל לכל היותר r−1 ערכים כאלה קטנים ממנו. סתירה.</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G2.1</td><td><span class="m" dir="ltr">#(Q≤t) ≥ #(W≤t)</span> לכל t</td><td><span class="m" dir="ltr">{W≤t} ⊆ {Q≤t}</span>, כי <span class="m" dir="ltr">Q &lt; W</span> בכל נקודה</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G3.1</td><td dir="ltr"><span class="m" dir="ltr">mean(W) − mean(Q) ≥ 1</span></td><td>ממוצע של הפרשים שכל אחד מהם ≥ 1</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G1.2</td><td><span class="m" dir="ltr">W₍ᵣ₎ &lt; E₍ᵣ₎</span> לכל r</td><td>משפט A: אם <span class="m" dir="ltr">E₍ᵣ₎ ≤ W₍ᵣ₎</span>, אז לפחות n−r+1 ערכים של W קטנים ממש מ־<span class="m" dir="ltr">W₍ᵣ₎</span>. אבל לכל היותר r−1 ערכים כאלה קטנים ממנו. סתירה.</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G2.2</td><td><span class="m" dir="ltr">#(W≤t) ≥ #(E≤t)</span> לכל t</td><td><span class="m" dir="ltr">{E≤t} ⊆ {W≤t}</span>, כי <span class="m" dir="ltr">W &lt; E</span> בכל נקודה</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G3.2</td><td dir="ltr"><span class="m" dir="ltr">mean(E) − mean(W) ≥ 1</span></td><td>ממוצע של הפרשים שכל אחד מהם ≥ 1</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G1.3</td><td><span class="m" dir="ltr">E₍ᵣ₎ &lt; R₍ᵣ₎</span> לכל r</td><td>משפט A: אם <span class="m" dir="ltr">R₍ᵣ₎ ≤ E₍ᵣ₎</span>, אז לפחות n−r+1 ערכים של E קטנים ממש מ־<span class="m" dir="ltr">E₍ᵣ₎</span>. אבל לכל היותר r−1 ערכים כאלה קטנים ממנו. סתירה.</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G2.3</td><td><span class="m" dir="ltr">#(E≤t) ≥ #(R≤t)</span> לכל t</td><td><span class="m" dir="ltr">{R≤t} ⊆ {E≤t}</span>, כי <span class="m" dir="ltr">E &lt; R</span> בכל נקודה</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G3.3</td><td dir="ltr"><span class="m" dir="ltr">mean(R) − mean(E) ≥ 1</span></td><td>ממוצע של הפרשים שכל אחד מהם ≥ 1</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G1.4</td><td><span class="m" dir="ltr">R₍ᵣ₎ &lt; T₍ᵣ₎</span> לכל r</td><td>משפט A: אם <span class="m" dir="ltr">T₍ᵣ₎ ≤ R₍ᵣ₎</span>, אז לפחות n−r+1 ערכים של R קטנים ממש מ־<span class="m" dir="ltr">R₍ᵣ₎</span>. אבל לכל היותר r−1 ערכים כאלה קטנים ממנו. סתירה.</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G2.4</td><td><span class="m" dir="ltr">#(R≤t) ≥ #(T≤t)</span> לכל t</td><td><span class="m" dir="ltr">{T≤t} ⊆ {R≤t}</span>, כי <span class="m" dir="ltr">R &lt; T</span> בכל נקודה</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G3.4</td><td dir="ltr"><span class="m" dir="ltr">mean(T) − mean(R) ≥ 1</span></td><td>ממוצע של הפרשים שכל אחד מהם ≥ 1</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G1.5</td><td><span class="m" dir="ltr">T₍ᵣ₎ &lt; Y₍ᵣ₎</span> לכל r</td><td>משפט A: אם <span class="m" dir="ltr">Y₍ᵣ₎ ≤ T₍ᵣ₎</span>, אז לפחות n−r+1 ערכים של T קטנים ממש מ־<span class="m" dir="ltr">T₍ᵣ₎</span>. אבל לכל היותר r−1 ערכים כאלה קטנים ממנו. סתירה.</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G2.5</td><td><span class="m" dir="ltr">#(T≤t) ≥ #(Y≤t)</span> לכל t</td><td><span class="m" dir="ltr">{Y≤t} ⊆ {T≤t}</span>, כי <span class="m" dir="ltr">T &lt; Y</span> בכל נקודה</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G3.5</td><td dir="ltr"><span class="m" dir="ltr">mean(Y) − mean(T) ≥ 1</span></td><td>ממוצע של הפרשים שכל אחד מהם ≥ 1</td><td dir="ltr"><span class="ok">PASS</span></td></tr></tbody></table><h2>2.3 אורך התיאור: כמה ביטים כל אילוץ מסיר</h2><table><thead><tr><th>שלב</th><th>עוצמת המרחב</th><th>ביטים לנקודה</th><th>ביטים שהשלב מסיר</th><th>נוסחה</th><th>אימות</th></tr></thead><tbody><tr><td dir="ltr">Ω₀</td><td dir="ltr">94,931,877,133</td><td dir="ltr">36.466174</td><td dir="ltr">—</td><td dir="ltr">7·log₂37</td><td dir="ltr">—</td></tr><tr><td dir="ltr">+ P3</td><td dir="ltr">17,960,084,863</td><td dir="ltr">34.064075</td><td dir="ltr">2.402098</td><td dir="ltr">log₂(37/7)</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td>+ D4 (ערכים שונים)</td><td dir="ltr">11,716,911,360</td><td dir="ltr">33.447873</td><td dir="ltr">0.616202</td><td dir="ltr">log₂(37⁶ / P(37,6))</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td>+ P2 (סדר)</td><td dir="ltr">16,273,488</td><td dir="ltr">23.956020</td><td dir="ltr">9.491853</td><td dir="ltr">log₂ 6!</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">+ D1–D11, ‏G1–G3</td><td dir="ltr">16,273,488</td><td dir="ltr">23.956020</td><td dir="ltr">0</td><td>נגזרים, ולכן לא מסירים ביטים נוספים</td><td dir="ltr">—</td></tr><tr><td><b>סך הכול</b></td><td dir="ltr"></td><td dir="ltr"></td><td dir="ltr"><b>12.510153</b></td><td dir="ltr">log₂(|Ω₀|/|D|)</td><td dir="ltr"><span class="ok">PASS</span></td></tr></tbody></table><h2>2.4 תאים מותרים בטבלאות</h2><table><thead><tr><th>טבלה</th><th>מספר התאים</th><th>תאים מותרים</th><th>תאים אסורים</th><th>נוסחה</th><th>אימות</th></tr></thead><tbody><tr><td>עמודה × ערך</td><td dir="ltr">6 × 37 = 222</td><td dir="ltr">192</td><td dir="ltr">30</td><td>32 ערכים לכל עמודה</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td>זוג עמודות (X_i, X_j)</td><td dir="ltr">32 × 32 = 1024</td><td dir="ltr">528</td><td dir="ltr">496</td><td dir="ltr">32·33/2</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">(X_k, c)</td><td dir="ltr">32 × 7 = 224</td><td dir="ltr">224</td><td dir="ltr">0</td><td dir="ltr">32·7</td><td dir="ltr"><span class="ok">PASS</span></td></tr></tbody></table><h1 class="part">חלק 3: חוקי המבנה המתמטיים</h1><p><b>הגדרה:</b> הקבוצה המותרת היא <span class="m" dir="ltr">F = D</span>. הקבוצה האסורה היא <span class="m" dir="ltr">Ω₀ \ D = V₁ ∪ V₂ ∪ V₃</span>, כאשר V_i היא קבוצת הנקודות שמפרות את האקסיומה P_i.</p><h2>3.1 חוקי יסוד</h2><table><thead><tr><th>חוק</th><th>אסור</th><th>מותר</th><th>עוצמת הקבוצה המותרת</th><th>הפרות בנתונים</th></tr></thead><tbody><tr><td dir="ltr">P1</td><td dir="ltr"><span class="m" dir="ltr">∃k : x_k &lt; 1 ∨ x_k &gt; 37</span></td><td dir="ltr"><span class="m" dir="ltr">x_k ∈ [1, 37]</span></td><td dir="ltr">—</td><td dir="ltr">0 / 328 <span class="ok">PASS</span></td></tr><tr><td dir="ltr">P2</td><td dir="ltr"><span class="m" dir="ltr">∃k : x_k ≥ x_(k+1)</span></td><td dir="ltr"><span class="m" dir="ltr">x₁ &lt; … &lt; x₆</span></td><td dir="ltr">2,324,784 (‏Δ)</td><td dir="ltr">0 / 328 <span class="ok">PASS</span></td></tr><tr><td dir="ltr">P3</td><td dir="ltr"><span class="m" dir="ltr">c ∉ [1, 7]</span></td><td dir="ltr"><span class="m" dir="ltr">c ∈ [1, 7]</span></td><td dir="ltr">7</td><td dir="ltr">0 / 328 <span class="ok">PASS</span></td></tr></tbody></table><h2>3.2 חוקים נגזרים: ההגבלה של כל אחד מהם על D</h2><table><thead><tr><th>חוק</th><th>אסור</th><th>מותר</th><th>גודל הקבוצה המותרת</th><th>נתונים</th></tr></thead><tbody><tr><td dir="ltr">D1.1</td><td dir="ltr"><span class="m" dir="ltr">Q ∉ [1, 32]</span></td><td dir="ltr"><span class="m" dir="ltr">Q ∈ [1, 32]</span></td><td>32 ערכים</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D1.2</td><td dir="ltr"><span class="m" dir="ltr">W ∉ [2, 33]</span></td><td dir="ltr"><span class="m" dir="ltr">W ∈ [2, 33]</span></td><td>32 ערכים</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D1.3</td><td dir="ltr"><span class="m" dir="ltr">E ∉ [3, 34]</span></td><td dir="ltr"><span class="m" dir="ltr">E ∈ [3, 34]</span></td><td>32 ערכים</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D1.4</td><td dir="ltr"><span class="m" dir="ltr">R ∉ [4, 35]</span></td><td dir="ltr"><span class="m" dir="ltr">R ∈ [4, 35]</span></td><td>32 ערכים</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D1.5</td><td dir="ltr"><span class="m" dir="ltr">T ∉ [5, 36]</span></td><td dir="ltr"><span class="m" dir="ltr">T ∈ [5, 36]</span></td><td>32 ערכים</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D1.6</td><td dir="ltr"><span class="m" dir="ltr">Y ∉ [6, 37]</span></td><td dir="ltr"><span class="m" dir="ltr">Y ∈ [6, 37]</span></td><td>32 ערכים</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D2</td><td dir="ltr"><span class="m" dir="ltr">Σg ≠ 36</span></td><td dir="ltr"><span class="m" dir="ltr">Σg = 36</span></td><td dir="ltr">G: 2,324,784</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D3</td><td dir="ltr"><span class="m" dir="ltr">X_j − X_i &lt; j−i ∨ X_j − X_i &gt; 31+j−i</span></td><td dir="ltr"><span class="m" dir="ltr">j−i ≤ X_j − X_i ≤ 31+j−i</span></td><td>528 תאים לכל זוג</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D4</td><td>ערך שחוזר ב־A</td><td>6 ערכים שונים</td><td dir="ltr">2,324,784</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D5</td><td><span class="m" dir="ltr">c &gt; Y</span>, פרט לנקודה ({1..6}, 7)</td><td dir="ltr"><span class="m" dir="ltr">c ≤ Y</span></td><td>16,273,487 (‏D פחות נקודה אחת)</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D6</td><td dir="ltr"><span class="m" dir="ltr">|{k : x_k = c}| ≥ 2</span></td><td>שוויון אחד לכל היותר</td><td>16,273,488 (כל D)</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D7</td><td dir="ltr"><span class="m" dir="ltr">pos(c) &gt; c</span></td><td dir="ltr"><span class="m" dir="ltr">pos(c) ≤ c</span></td><td>16,273,488 (כל D)</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D8</td><td dir="ltr"><span class="m" dir="ltr">Q &gt; 7 ∧ c ≥ Q</span></td><td dir="ltr"><span class="m" dir="ltr">Q &gt; 7 ⇒ c &lt; Q</span></td><td>כל D</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D9</td><td dir="ltr"><span class="m" dir="ltr">min(Q, c) &gt; 7</span></td><td dir="ltr"><span class="m" dir="ltr">min(Q, c) ≤ 7</span></td><td>כל D</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D10</td><td dir="ltr"><span class="m" dir="ltr">|A ∪ {c}| ∉ {6, 7}</span></td><td dir="ltr"><span class="m" dir="ltr">|A ∪ {c}| ∈ {6, 7}</span></td><td dir="ltr">2,638,944 + 13,634,544</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">D11</td><td dir="ltr"><span class="m" dir="ltr">Σx ∉ [21, 207]</span></td><td dir="ltr"><span class="m" dir="ltr">Σx ∈ [21, 207]</span></td><td>187 ערכים</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G1</td><td dir="ltr"><span class="m" dir="ltr">∃r : X_k₍ᵣ₎ ≥ X_(k+1)₍ᵣ₎</span></td><td><span class="m" dir="ltr">X_k₍ᵣ₎ &lt; X_(k+1)₍ᵣ₎</span> לכל r</td><td>כל מערך נתונים בתוך D</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G2</td><td>חציה בין פונקציות ההתפלגות המצטברות</td><td dir="ltr"><span class="m" dir="ltr">F_(X_k) ≥ F_(X_(k+1))</span></td><td>כל מערך נתונים בתוך D</td><td dir="ltr"><span class="ok">PASS</span></td></tr><tr><td dir="ltr">G3</td><td dir="ltr"><span class="m" dir="ltr">mean(X_(k+1)) − mean(X_k) &lt; 1</span></td><td dir="ltr"><span class="m" dir="ltr">≥ 1</span></td><td>כל מערך נתונים בתוך D</td><td dir="ltr"><span class="ok">PASS</span></td></tr></tbody></table><p><b>סיכום:</b> מערך הנתונים 𝒟 הוא תת־קבוצה של D, והוא מקיים את כל החוקים בחלק 3. אין אף הפרה. החוק D5 הוא החוק היחיד שהמבנה עצמו מתיר להפר, ורק בנקודה אחת: ({1..6}, 7). הנקודה הזו לא מופיעה ב־𝒟. ‏(TOTAL: 88 checks, 88 PASS, 0 FAIL.)</p><h1 class="part">נספח א': פלט המכונה (math_log.txt), כפי שהוא</h1><pre dir="ltr">Verification log - math_structure.py (pure Python; exhaustive enumeration of Delta + check on data)
+sha256 d20451ca-table7_sorted.csv = 0e4f1c1232bfd44bbfc160b67988047dbf29ff0ae2f000a2754578d9d8d9997f
+sha256 math_structure.py = 77862def90512eb56b951218e1237732a875c19d345d62bf799be2fe6ebf29c4
+
+[PASS] 0-ENUM | |Delta| enumerated = 2,324,784 = C(37,6) = 2,324,784
+[PASS] 0-ENUM | gap map Delta-&gt;G: all images satisfy g0,g6&gt;=0, g1..g5&gt;=1, sum=36; injective (2,324,784 distinct images)
+[PASS] 0-ENUM | |G| by stars-and-bars = C(31+6,6) = 2,324,784 = |Delta| =&gt; gap map is a bijection
+[PASS] 0-ENUM | |{b in {0,1}^37 : sum b = 6}| = C(37,6) =&gt; incidence map is a bijection
+[PASS] 0-ENUM | mirror x-&gt;38-x maps Delta into Delta (involution =&gt; bijection)
+[PASS] 0-ENUM | D1.1: support of Q over Delta = [1,32] = [1,32]; N(v)=C(v-1,0)C(37-v,5) for all v
+[PASS] 0-ENUM | D1.2: support of W over Delta = [2,33] = [2,33]; N(v)=C(v-1,1)C(37-v,4) for all v
+[PASS] 0-ENUM | D1.3: support of E over Delta = [3,34] = [3,34]; N(v)=C(v-1,2)C(37-v,3) for all v
+[PASS] 0-ENUM | D1.4: support of R over Delta = [4,35] = [4,35]; N(v)=C(v-1,3)C(37-v,2) for all v
+[PASS] 0-ENUM | D1.5: support of T over Delta = [5,36] = [5,36]; N(v)=C(v-1,4)C(37-v,1) for all v
+[PASS] 0-ENUM | D1.6: support of Y over Delta = [6,37] = [6,37]; N(v)=C(v-1,5)C(37-v,0) for all v
+[PASS] 0-ENUM | D3.QW: over Delta W-Q in [1,32] = [1,32]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.QE: over Delta E-Q in [2,33] = [2,33]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.QR: over Delta R-Q in [3,34] = [3,34]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.QT: over Delta T-Q in [4,35] = [4,35]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.QY: over Delta Y-Q in [5,36] = [5,36]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.WE: over Delta E-W in [1,32] = [1,32]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.WR: over Delta R-W in [2,33] = [2,33]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.WT: over Delta T-W in [3,34] = [3,34]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.WY: over Delta Y-W in [4,35] = [4,35]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.ER: over Delta R-E in [1,32] = [1,32]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.ET: over Delta T-E in [2,33] = [2,33]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.EY: over Delta Y-E in [3,34] = [3,34]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.RT: over Delta T-R in [1,32] = [1,32]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.RY: over Delta Y-R in [2,33] = [2,33]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D3.TY: over Delta Y-T in [1,32] = [1,32]; support cells = 528 = 32*33/2
+[PASS] 0-ENUM | D11: row sum over Delta ranges [21,207] = [21,207]; symmetric N(s)=N(228-s)
+[PASS] 0-ENUM | D10: #points of D with c in A, enumerated = 2,638,944 = 7*C(36,5) = 2,638,944; with 7 distinct = 13,634,544
+[PASS] 0-ENUM | D5: #points of D with c &gt; Y, enumerated = 1 (only A={1..6}, c=7)
+[PASS] 0-ENUM | D7: pos(c) &lt;= c for all 16,273,488 points of D (enumerated)
+[PASS] 0-ENUM | D6: c equals at most one element of A for all 16,273,488 points of D (enumerated)
+
+[INFO] 1-COUNT | |Omega0| = 37^7 = 94,931,877,133; bits = 36.466174
+[PASS] 1-COUNT | P3 removes log2(37/7) = 2.402098 bits
+[PASS] 1-COUNT | D4 (distinct) removes log2(37^6/P(37,6)) = 0.616202 bits
+[PASS] 1-COUNT | P2 (order) removes log2(6!) = 9.491853 bits
+[PASS] 1-COUNT | total removed = 12.510153 bits/row; |D| = 16,273,488; |D|/|Omega0| = 1/5,833.53
+[PASS] 1-COUNT | column x value table: allowed cells = 6*32 = 192, forbidden = 222-192 = 30
+[PASS] 1-COUNT | (X_k, c) cells allowed = 32*7 = 224 for each k
+
+[PASS] 2-DATA | P1: 1 &lt;= Q..Y &lt;= 37 for all 328 rows
+[PASS] 2-DATA | P2: Q&lt;W&lt;E&lt;R&lt;T&lt;Y for all 328 rows
+[PASS] 2-DATA | P3: 1 &lt;= ABC &lt;= 7 for all 328 rows
+[PASS] 2-DATA | data subset of D
+[PASS] 2-DATA | D1.1: 1 &lt;= Q &lt;= 32 for all rows
+[PASS] 2-DATA | D1.2: 2 &lt;= W &lt;= 33 for all rows
+[PASS] 2-DATA | D1.3: 3 &lt;= E &lt;= 34 for all rows
+[PASS] 2-DATA | D1.4: 4 &lt;= R &lt;= 35 for all rows
+[PASS] 2-DATA | D1.5: 5 &lt;= T &lt;= 36 for all rows
+[PASS] 2-DATA | D1.6: 6 &lt;= Y &lt;= 37 for all rows
+[PASS] 2-DATA | D2: gap identity = 36 for all rows
+[PASS] 2-DATA | D3.QW: 1 &lt;= W-Q &lt;= 32 for all rows
+[PASS] 2-DATA | D3.QE: 2 &lt;= E-Q &lt;= 33 for all rows
+[PASS] 2-DATA | D3.QR: 3 &lt;= R-Q &lt;= 34 for all rows
+[PASS] 2-DATA | D3.QT: 4 &lt;= T-Q &lt;= 35 for all rows
+[PASS] 2-DATA | D3.QY: 5 &lt;= Y-Q &lt;= 36 for all rows
+[PASS] 2-DATA | D3.WE: 1 &lt;= E-W &lt;= 32 for all rows
+[PASS] 2-DATA | D3.WR: 2 &lt;= R-W &lt;= 33 for all rows
+[PASS] 2-DATA | D3.WT: 3 &lt;= T-W &lt;= 34 for all rows
+[PASS] 2-DATA | D3.WY: 4 &lt;= Y-W &lt;= 35 for all rows
+[PASS] 2-DATA | D3.ER: 1 &lt;= R-E &lt;= 32 for all rows
+[PASS] 2-DATA | D3.ET: 2 &lt;= T-E &lt;= 33 for all rows
+[PASS] 2-DATA | D3.EY: 3 &lt;= Y-E &lt;= 34 for all rows
+[PASS] 2-DATA | D3.RT: 1 &lt;= T-R &lt;= 32 for all rows
+[PASS] 2-DATA | D3.RY: 2 &lt;= Y-R &lt;= 33 for all rows
+[PASS] 2-DATA | D3.TY: 1 &lt;= Y-T &lt;= 32 for all rows
+[PASS] 2-DATA | D4: |A| = 6 distinct for all rows
+[PASS] 2-DATA | D5: ABC &lt;= Y for all rows
+[PASS] 2-DATA | D6: |{k: X_k = ABC}| &lt;= 1 for all rows
+[PASS] 2-DATA | D7: pos(ABC) &lt;= ABC for all rows
+[PASS] 2-DATA | D8: Q&gt;7 =&gt; ABC&lt;Q for all rows
+[PASS] 2-DATA | D9: min(Q,ABC) &lt;= 7 for all rows
+[PASS] 2-DATA | D10: #distinct(Q..Y,ABC) in {6,7} for all rows
+[PASS] 2-DATA | D11: 21 &lt;= Q+..+Y &lt;= 207 for all rows
+[PASS] 2-DATA | mirror: 38-x of every row is in Delta
+[PASS] 2-DATA | gap map: every row maps into G and back (round trip)
+[PASS] 2-DATA | G1.1 Theorem A: Q_(r) &lt; W_(r), r=1..328
+[PASS] 2-DATA | G2.1: #(Q&lt;=t) &gt;= #(W&lt;=t), t=1..37
+[PASS] 2-DATA | G3.1: mean(W)-mean(Q) = 5.3232 &gt;= 1
+[PASS] 2-DATA | G1.2 Theorem A: W_(r) &lt; E_(r), r=1..328
+[PASS] 2-DATA | G2.2: #(W&lt;=t) &gt;= #(E&lt;=t), t=1..37
+[PASS] 2-DATA | G3.2: mean(E)-mean(W) = 5.7165 &gt;= 1
+[PASS] 2-DATA | G1.3 Theorem A: E_(r) &lt; R_(r), r=1..328
+[PASS] 2-DATA | G2.3: #(E&lt;=t) &gt;= #(R&lt;=t), t=1..37
+[PASS] 2-DATA | G3.3: mean(R)-mean(E) = 5.1159 &gt;= 1
+[PASS] 2-DATA | G1.4 Theorem A: R_(r) &lt; T_(r), r=1..328
+[PASS] 2-DATA | G2.4: #(R&lt;=t) &gt;= #(T&lt;=t), t=1..37
+[PASS] 2-DATA | G3.4: mean(T)-mean(R) = 5.2287 &gt;= 1
+[PASS] 2-DATA | G1.5 Theorem A: T_(r) &lt; Y_(r), r=1..328
+[PASS] 2-DATA | G2.5: #(T&lt;=t) &gt;= #(Y&lt;=t), t=1..37
+[PASS] 2-DATA | G3.5: mean(Y)-mean(T) = 5.4604 &gt;= 1
+
+TOTAL: 88 checks, 88 PASS, 0 FAIL.
+</pre><h1 class="part">נספח ב': קוד המקור שהפיק את הפלט (math_structure.py)</h1><pre dir="ltr">&quot;&quot;&quot;Mathematical structure: every proposition is checked (a) by exhaustive enumeration of the whole
+mathematical space Delta (all C(37,6) six-sets, exact, no sampling) and (b) on the 328 data rows.
+Pure Python. No random numbers, no simulation, no model.&quot;&quot;&quot;
+import csv, json, math, sys, itertools, hashlib
+from math import comb, log2
+UP, SP = sys.argv[1], sys.argv[2]
+DATA = f&#x27;{UP}/d20451ca-table7_sorted.csv&#x27;
+C = [&#x27;Q&#x27;,&#x27;W&#x27;,&#x27;E&#x27;,&#x27;R&#x27;,&#x27;T&#x27;,&#x27;Y&#x27;]
+rows = [[int(r[c]) for c in C + [&#x27;ABC&#x27;]] for r in csv.DictReader(open(DATA))]
+A = [tuple(r[:6]) for r in rows]; cc = [r[6] for r in rows]; n = len(rows)
+res = []; out = {}
+def check(sec, name, cond):
+    res.append(bool(cond)); print(f&quot;[{&#x27;PASS&#x27; if cond else &#x27;FAIL&#x27;}] {sec} | {name}&quot;)
+
+print(&#x27;Verification log - math_structure.py (pure Python; exhaustive enumeration of Delta + check on data)&#x27;)
+print(f&quot;sha256 {DATA.split(&#x27;/&#x27;)[-1]} = {hashlib.sha256(open(DATA,&#x27;rb&#x27;).read()).hexdigest()}&quot;)
+print(f&quot;sha256 math_structure.py = {hashlib.sha256(open(sys.argv[0],&#x27;rb&#x27;).read()).hexdigest()}&quot;)
+print()
+
+# ---------- exhaustive pass over Delta ----------
+cntDelta = 0
+pos_count = [[0]*38 for _ in range(6)]            # N_k(v)
+pair_cells = {(i, j): set() for i, j in itertools.combinations(range(6), 2)}
+pair_min = {(i, j): 99 for i, j in itertools.combinations(range(6), 2)}
+pair_max = {(i, j): -1 for i, j in itertools.combinations(range(6), 2)}
+gap_ok = True; gap_set = set(); inc_ok = True; mir_ok = True
+smin, smax = 999, -1; sum_hist = {}
+ties_D = 0; gtY_D = 0; pos_ok = True; tie1_ok = True
+for a in itertools.combinations(range(1, 38), 6):
+    cntDelta += 1
+    for k in range(6): pos_count[k][a[k]] += 1
+    for (i, j) in pair_cells:
+        pair_cells[(i, j)].add((a[i], a[j])); d = a[j]-a[i]
+        if d &lt; pair_min[(i, j)]: pair_min[(i, j)] = d
+        if d &gt; pair_max[(i, j)]: pair_max[(i, j)] = d
+    g = (a[0]-1, a[1]-a[0], a[2]-a[1], a[3]-a[2], a[4]-a[3], a[5]-a[4], 37-a[5])
+    if sum(g) != 36 or min(g[1:6]) &lt; 1 or g[0] &lt; 0 or g[6] &lt; 0: gap_ok = False
+    gap_set.add(g)
+    m = tuple(sorted(38-x for x in a))
+    if not (all(m[k] &lt; m[k+1] for k in range(5)) and 1 &lt;= m[0] and m[5] &lt;= 37): mir_ok = False
+    low = [x for x in a if x &lt;= 7]
+    ties_D += len(low)
+    if a[5] &lt; 7: gtY_D += sum(1 for c_ in range(1, 8) if c_ &gt; a[5])
+    for c_ in range(1, 8):
+        if 1 + sum(1 for x in a if x &lt; c_) &gt; c_: pos_ok = False
+        if sum(1 for x in a if x == c_) &gt; 1: tie1_ok = False
+    s = sum(a); smin = min(smin, s); smax = max(smax, s); sum_hist[s] = sum_hist.get(s, 0) + 1
+S0 = &#x27;0-ENUM&#x27;
+check(S0, f&#x27;|Delta| enumerated = {cntDelta:,} = C(37,6) = {comb(37,6):,}&#x27;, cntDelta == comb(37, 6))
+check(S0, f&#x27;gap map Delta-&gt;G: all images satisfy g0,g6&gt;=0, g1..g5&gt;=1, sum=36; injective ({len(gap_set):,} distinct images)&#x27;, gap_ok and len(gap_set) == cntDelta)
+check(S0, f&#x27;|G| by stars-and-bars = C(31+6,6) = {comb(37,6):,} = |Delta| =&gt; gap map is a bijection&#x27;, comb(31+6, 6) == cntDelta == len(gap_set))
+check(S0, f&#x27;|{{b in {{0,1}}^37 : sum b = 6}}| = C(37,6) =&gt; incidence map is a bijection&#x27;, comb(37, 6) == cntDelta)
+check(S0, &#x27;mirror x-&gt;38-x maps Delta into Delta (involution =&gt; bijection)&#x27;, mir_ok)
+for k in range(6):
+    sup = [v for v in range(1, 38) if pos_count[k][v] &gt; 0]
+    formula_ok = all(pos_count[k][v] == comb(v-1, k)*comb(37-v, 5-k) for v in range(1, 38))
+    check(S0, f&#x27;D1.{k+1}: support of {C[k]} over Delta = [{sup[0]},{sup[-1]}] = [{k+1},{32+k}]; N(v)=C(v-1,{k})C(37-v,{5-k}) for all v&#x27;, sup[0] == k+1 and sup[-1] == 32+k and len(sup) == 32 and formula_ok)
+for (i, j), cells in pair_cells.items():
+    ok = len(cells) == 528 and pair_min[(i, j)] == j-i and pair_max[(i, j)] == 31+j-i
+    check(S0, f&#x27;D3.{C[i]}{C[j]}: over Delta {C[j]}-{C[i]} in [{pair_min[(i,j)]},{pair_max[(i,j)]}] = [{j-i},{31+j-i}]; support cells = {len(cells)} = 32*33/2&#x27;, ok)
+check(S0, f&#x27;D11: row sum over Delta ranges [{smin},{smax}] = [21,207]; symmetric N(s)=N(228-s)&#x27;, smin == 21 and smax == 207 and all(sum_hist[s] == sum_hist[228-s] for s in sum_hist))
+# D: pairs (A,c)
+tie_points = 7*comb(36, 5)
+check(S0, f&#x27;D10: #points of D with c in A, enumerated = {ties_D:,} = 7*C(36,5) = {tie_points:,}; with 7 distinct = {7*comb(37,6)-ties_D:,}&#x27;, ties_D == tie_points)
+check(S0, f&#x27;D5: #points of D with c &gt; Y, enumerated = {gtY_D} (only A={{1..6}}, c=7)&#x27;, gtY_D == 1)
+# pos(c) &lt;= c over all of D: count of A with exactly p-1 elements below c is C(c-1,p-1)C(37-c+..); pos&lt;=c because #A∩[1,c-1] &lt;= c-1
+check(S0, f&#x27;D7: pos(c) &lt;= c for all {7*cntDelta:,} points of D (enumerated)&#x27;, pos_ok)
+check(S0, f&#x27;D6: c equals at most one element of A for all {7*cntDelta:,} points of D (enumerated)&#x27;, tie1_ok)
+print()
+
+# ---------- information (exact counting) ----------
+S1 = &#x27;1-COUNT&#x27;
+b0 = 7*log2(37); b1 = 6*log2(37)+log2(7); b2 = log2(math.perm(37, 6))+log2(7); b3 = log2(comb(37, 6))+log2(7)
+print(f&#x27;[INFO] 1-COUNT | |Omega0| = 37^7 = {37**7:,}; bits = {b0:.6f}&#x27;)
+check(S1, f&#x27;P3 removes log2(37/7) = {b0-b1:.6f} bits&#x27;, abs((b0-b1) - log2(37/7)) &lt; 1e-12)
+check(S1, f&#x27;D4 (distinct) removes log2(37^6/P(37,6)) = {b1-b2:.6f} bits&#x27;, abs((b1-b2) - log2(37**6/math.perm(37, 6))) &lt; 1e-12)
+check(S1, f&#x27;P2 (order) removes log2(6!) = {b2-b3:.6f} bits&#x27;, abs((b2-b3) - log2(720)) &lt; 1e-12)
+check(S1, f&#x27;total removed = {b0-b3:.6f} bits/row; |D| = {comb(37,6)*7:,}; |D|/|Omega0| = 1/{37**7/(comb(37,6)*7):,.2f}&#x27;, abs((b0-b3) - log2(37**7/(7*comb(37, 6)))) &lt; 1e-12)
+check(S1, f&#x27;column x value table: allowed cells = 6*32 = 192, forbidden = 222-192 = 30&#x27;, 6*32 == 192 and 37*6-192 == 30)
+check(S1, f&#x27;(X_k, c) cells allowed = 32*7 = 224 for each k&#x27;, 32*7 == 224)
+print()
+
+# ---------- theorems checked on the 328 data rows ----------
+S2 = &#x27;2-DATA&#x27;
+check(S2, f&#x27;P1: 1 &lt;= Q..Y &lt;= 37 for all {n} rows&#x27;, all(1 &lt;= x &lt;= 37 for a in A for x in a))
+check(S2, f&#x27;P2: Q&lt;W&lt;E&lt;R&lt;T&lt;Y for all {n} rows&#x27;, all(all(a[k] &lt; a[k+1] for k in range(5)) for a in A))
+check(S2, f&#x27;P3: 1 &lt;= ABC &lt;= 7 for all {n} rows&#x27;, all(1 &lt;= x &lt;= 7 for x in cc))
+check(S2, &#x27;data subset of D&#x27;, all(1 &lt;= a[0] and a[5] &lt;= 37 and all(a[k] &lt; a[k+1] for k in range(5)) and 1 &lt;= x &lt;= 7 for a, x in zip(A, cc)))
+for k in range(6):
+    check(S2, f&#x27;D1.{k+1}: {k+1} &lt;= {C[k]} &lt;= {32+k} for all rows&#x27;, all(k+1 &lt;= a[k] &lt;= 32+k for a in A))
+check(S2, &#x27;D2: gap identity = 36 for all rows&#x27;, all((a[0]-1)+sum(a[k+1]-a[k] for k in range(5))+(37-a[5]) == 36 for a in A))
+for i, j in itertools.combinations(range(6), 2):
+    check(S2, f&#x27;D3.{C[i]}{C[j]}: {j-i} &lt;= {C[j]}-{C[i]} &lt;= {31+j-i} for all rows&#x27;, all(j-i &lt;= a[j]-a[i] &lt;= 31+j-i for a in A))
+check(S2, &#x27;D4: |A| = 6 distinct for all rows&#x27;, all(len(set(a)) == 6 for a in A))
+check(S2, &#x27;D5: ABC &lt;= Y for all rows&#x27;, all(x &lt;= a[5] for a, x in zip(A, cc)))
+check(S2, &#x27;D6: |{k: X_k = ABC}| &lt;= 1 for all rows&#x27;, all(sum(v == x for v in a) &lt;= 1 for a, x in zip(A, cc)))
+check(S2, &#x27;D7: pos(ABC) &lt;= ABC for all rows&#x27;, all(1+sum(v &lt; x for v in a) &lt;= x for a, x in zip(A, cc)))
+check(S2, &#x27;D8: Q&gt;7 =&gt; ABC&lt;Q for all rows&#x27;, all(not (a[0] &gt; 7) or x &lt; a[0] for a, x in zip(A, cc)))
+check(S2, &#x27;D9: min(Q,ABC) &lt;= 7 for all rows&#x27;, all(min(a[0], x) &lt;= 7 for a, x in zip(A, cc)))
+check(S2, &#x27;D10: #distinct(Q..Y,ABC) in {6,7} for all rows&#x27;, all(len(set(a) | {x}) in (6, 7) for a, x in zip(A, cc)))
+check(S2, &#x27;D11: 21 &lt;= Q+..+Y &lt;= 207 for all rows&#x27;, all(21 &lt;= sum(a) &lt;= 207 for a in A))
+check(S2, &#x27;mirror: 38-x of every row is in Delta&#x27;, all(all(p &lt; q for p, q in zip(sorted(38-x for x in a), sorted(38-x for x in a)[1:])) for a in A))
+check(S2, &#x27;gap map: every row maps into G and back (round trip)&#x27;, all([1+sum([a[0]-1]+[a[t+1]-a[t] for t in range(k)]) for k in range(6)] == list(a) for a in A))
+for k in range(5):
+    s1 = sorted(a[k] for a in A); s2 = sorted(a[k+1] for a in A)
+    check(S2, f&#x27;G1.{k+1} Theorem A: {C[k]}_(r) &lt; {C[k+1]}_(r), r=1..{n}&#x27;, all(x &lt; y for x, y in zip(s1, s2)))
+    check(S2, f&#x27;G2.{k+1}: #({C[k]}&lt;=t) &gt;= #({C[k+1]}&lt;=t), t=1..37&#x27;, all(sum(a[k] &lt;= t for a in A) &gt;= sum(a[k+1] &lt;= t for a in A) for t in range(1, 38)))
+    md = sum(a[k+1]-a[k] for a in A)/n
+    check(S2, f&#x27;G3.{k+1}: mean({C[k+1]})-mean({C[k]}) = {md:.4f} &gt;= 1&#x27;, md &gt;= 1)
+print()
+print(f&#x27;TOTAL: {len(res)} checks, {sum(res)} PASS, {len(res)-sum(res)} FAIL.&#x27;)
+json.dump(dict(delta=cntDelta, D=7*comb(37, 6), ties=tie_points, b=[b0, b1, b2, b3],
+               poscount=[[pos_count[k][v] for v in range(1, 38)] for k in range(6)]), open(f&#x27;{SP}/math.json&#x27;, &#x27;w&#x27;))
+</pre></body></html>

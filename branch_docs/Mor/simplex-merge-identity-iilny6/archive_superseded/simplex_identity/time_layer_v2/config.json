@@ -1,0 +1,32 @@
+{
+  "spec": "Owner specification 'אובייקטים מתמטיים ומרחבים', sections 1-4. Nothing outside it is computed.",
+  "section_1": {
+    "data_path": "R1/data/jspreadsheet.xlsx",
+    "observations": {"regime_first_date": "2011-03-05", "expected_N": 1749,
+                     "definition": "O = contiguous date block from regime_first_date to the end of the file (A0_alphabet.py)"},
+    "D": {"x_values": [1, 37], "x_size": 6, "C_values": [1, 7]},
+    "Phi": "y = sorted(x + [C]) ; m = (y1-1, y2-y1, ..., y7-y6, 37-y7) in Q ∩ Lambda",
+    "Psi": "(x, C) -> (m, j), j = index of the first occurrence of C in y",
+    "P128": {"certificate": "simplex_identity/certificates/convS_certificate.json",
+             "certificate_sha256_file": "simplex_identity/certificates/convS_certificate.json.sha256",
+             "definition": "P_128 = conv(S) = {m : a.m <= b for the 128 certificate inequalities}, S = Phi(D)",
+             "expected": {"vertices": 79, "facets": 128, "edges": 465, "simplices": 2915}},
+    "pi": {"definition": "pi^{-1}(m) = {(x, C) in D : Phi(x, C) = m} ; f = |pi^{-1}(m)|", "expected_range": [1, 5]},
+    "time": {"t_n": "proleptic Gregorian day number of the date", "h_n+1": "t_{n+1} - t_n", "phi_n": "t_n mod 7"}
+  },
+  "section_3": {
+    "B_skeleton": {"mapping": "nearest vertices of P_128 in L1 distance on y = cumulative coordinates of m (ties: all nearest)",
+                   "graph": "the 465 edges of P_128 (certificate)", "distance": "minimal edge-path length between the vertex sets of consecutive states"},
+    "B_lags_k": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "B_D1": {"max_k": 30, "min_pairs_per_dt": 30},
+    "B_h_groups_direct_comparison": [[3], [4], [7, 9, 11, 21, 33, 39]],
+    "C_contraction": {"rho": "||y_{n+1}-y_n||_1 / (||x_{n+1}-x_n||_1 + |C_{n+1}-C_n|)",
+                      "Delta": "(||x_{n+1}-x_n||_1 + |C_{n+1}-C_n|) - ||y_{n+1}-y_n||_1"}
+  },
+  "section_4": {
+    "seed": 20261121, "B": 10000, "min_B": 5000, "workers": 4,
+    "comparison_functional": "weighted total-variation distance: sum over groups g of (n_g / N) * TV(distribution in g, pooled distribution) ; for vector quantities (facet incidence, barycentres) the weighted L1 / squared-Euclidean distance of group summaries from the pooled summary",
+    "range_of_Sigma_N": [0.025, 0.975],
+    "range_note": "a quantity deviates if its observed value lies outside the central 95% of its Sigma_N values"
+  }
+}

@@ -1,0 +1,220 @@
+{
+ "regime": "S1",
+ "pair_laws": [
+  {
+   "law": "x_{n+1} != x_n (no repeated 6-set)",
+   "checked": 169,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 165,
+   "ctrl_shifts_where_it_also_holds": 165,
+   "status": "holds, but also on decoupled pairs: population property (split)"
+  },
+  {
+   "law": "(x,C)_{n+1} != (x,C)_n",
+   "checked": 169,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 165,
+   "ctrl_shifts_where_it_also_holds": 165,
+   "status": "holds, but also on decoupled pairs: population property (split)"
+  },
+  {
+   "law": "C_{n+1} != C_n",
+   "checked": 169,
+   "exceptions": 1,
+   "counterexamples_first10": [
+    [
+     6805,
+     6806
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "|x_n & x_{n+1}| <= 3 (observed maximum)",
+   "checked": 169,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 165,
+   "ctrl_shifts_where_it_also_holds": 109,
+   "status": "holds, but also on decoupled pairs: population property (split)",
+   "overlap_counts": {
+    "0": 55,
+    "1": 74,
+    "2": 34,
+    "3": 6
+   }
+  },
+  {
+   "law": "|x_n & x_{n+1}| <= 2",
+   "checked": 169,
+   "exceptions": 6,
+   "counterexamples_first10": [
+    [
+     6916,
+     6917
+    ],
+    [
+     6930,
+     6931
+    ],
+    [
+     7012,
+     7013
+    ],
+    [
+     7020,
+     7021
+    ],
+    [
+     7108,
+     7109
+    ],
+    [
+     7124,
+     7125
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "C_{n+1} not in x_n",
+   "checked": 169,
+   "exceptions": 28,
+   "counterexamples_first10": [
+    [
+     6806,
+     6807
+    ],
+    [
+     6907,
+     6908
+    ],
+    [
+     6917,
+     6918
+    ],
+    [
+     6921,
+     6922
+    ],
+    [
+     6923,
+     6924
+    ],
+    [
+     6925,
+     6926
+    ],
+    [
+     6932,
+     6933
+    ],
+    [
+     6938,
+     6939
+    ],
+    [
+     6944,
+     6945
+    ],
+    [
+     7005,
+     7006
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "C_n not in x_{n+1}",
+   "checked": 169,
+   "exceptions": 26,
+   "counterexamples_first10": [
+    [
+     6814,
+     6815
+    ],
+    [
+     6815,
+     6816
+    ],
+    [
+     6817,
+     6818
+    ],
+    [
+     6909,
+     6910
+    ],
+    [
+     6911,
+     6912
+    ],
+    [
+     6920,
+     6921
+    ],
+    [
+     6925,
+     6926
+    ],
+    [
+     6928,
+     6929
+    ],
+    [
+     6929,
+     6930
+    ],
+    [
+     6934,
+     6935
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "no two consecutive shifted transitions (tr_n=S => tr_{n+1}!=S)",
+   "checked": 169,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 165,
+   "ctrl_shifts_where_it_also_holds": 165,
+   "status": "holds, but also on decoupled pairs: population property (split)"
+  },
+  {
+   "law": "an off-slot record is followed by an on-slot record",
+   "checked": 169,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 165,
+   "ctrl_shifts_where_it_also_holds": 165,
+   "status": "holds, but also on decoupled pairs: population property (split)"
+  }
+ ],
+ "id_law": {
+  "law": "id_{n+1} = id_n + 1 inside a calendar year (YYNN period) / always (running counter from id 1035, 1999-08-31)",
+  "checked": 169,
+  "exceptions": [],
+  "holds": true
+ },
+ "h_values": [
+  7
+ ],
+ "class_pairs": {
+  "R->R": 169
+ },
+ "max_records_per_Sat_Fri_week": 1,
+ "slots_per_week": 1,
+ "weeks_with_more_than_slots+1": []
+}

@@ -1,0 +1,17 @@
+CHECK 11.8
+TASK: 11.8 לחשב את Duality_Verification_S11.
+
+=== Duality verification on S11: mu = (mu_x, mu_K) ===
+rows: 1749
+mu(mu(x,Abc)) == (x,Abc) for all rows: True
+dual states satisfy Phi_Axiomatic: 1749
+dual gap = reversed gap on all rows: True
+row sum identity sum(mu x) = 6(N_A+1) - sum(x) on all rows: True
+dual z: min 14037 max 16272926 distinct 1749
+  dual states passing E2: 1748
+  dual states passing E3: 1747
+  dual states passing E4: 1746
+  dual states passing E5: 1749
+  dual states passing E6: 1749
+  dual states passing E7: 1747
+  dual states passing Phi_Total (E2..E7): 1743

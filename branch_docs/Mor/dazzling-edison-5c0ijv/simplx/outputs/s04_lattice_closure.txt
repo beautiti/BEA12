@@ -1,0 +1,63 @@
+=== 04 LATTICE STRUCTURE AND CLOSURE ===
+--- 4.1 geometric lattice: Delta = Z^7 intersected with 31*(standard 6-simplex) ---
+affine lattice {s in Z^7: sum s = 31} = (31,0,...,0) + A6, A6 = {v in Z^7: sum v = 0}, dim 6, basis e_i - e_{i+1}
+Gram matrix of the basis (Cartan matrix of A6):
+[[ 2 -1  0  0  0  0]
+ [-1  2 -1  0  0  0]
+ [ 0 -1  2 -1  0  0]
+ [ 0  0 -1  2 -1  0]
+ [ 0  0  0 -1  2 -1]
+ [ 0  0  0  0 -1  2]]
+det(Gram) = 7  (covolume^2 of A6 in its hyperplane; equals 7)
+
+--- 4.2 brute force over all of Delta: faces, degrees, edges of the move graph s -> s + e_i - e_j ---
+|Delta| enumerated: 2,324,784
+z = number of nonzero coordinates | points (brute force) | C(7,z)*C(30,z-1) | face dimension z-1
+  z=1: 7 | 7 | 0
+  z=2: 630 | 630 | 1
+  z=3: 15,225 | 15,225 | 2
+  z=4: 142,100 | 142,100 | 3
+  z=5: 575,505 | 575,505 | 4
+  z=6: 997,542 | 997,542 | 5
+  z=7: 593,775 | 593,775 | 6
+degree of s in the move graph = 6 * z(s) (move e_i - e_j allowed iff s_j >= 1, i != j)
+sum of degrees = 81,807,264 ; undirected edges = 40,903,632 ; formula 21*C(36,6) = 40,903,632
+interior points (all s_i >= 1) = 593,775 = C(30,6) = 593,775
+vertices of the simplex (z=1): 7
+S11 observed points by z: {2: 1, 3: 13, 4: 108, 5: 427, 6: 755, 7: 445}
+
+--- 4.3 order lattice: x <= y componentwise  <=>  partial sums p_k = x_k - k = s0+..+s_{k-1} componentwise ---
+{p: 0 <= p1 <= ... <= p6 <= 31} = L(6,31) (partitions in a 6 x 31 box); meet/join = componentwise min/max
+size check: |L(6,31)| = C(37,6) = 2,324,784 ; rank(x) = sum p_k ranges over 0..186
+all 1,528,626 pairs of observed S11 points: meet is a 6-subset of [37]: True; join is a 6-subset of [37]: True
+comparable pairs among observed points: 516,111 of 1,528,626
+colex rank is order preserving on all comparable observed pairs (linear extension): True
+distributivity a^(bvc) = (a^b)v(a^c) checked exhaustively on L(6,4) (210^3 = 9,261,000 triples): violations = 0
+
+--- 4.4 what the factors [7] and W add ---
+D = Delta x [7] x W. Only Delta carries simplex lattice points. [7] is a chain 1<...<7 (or a set), W a 2-point set.
+If [7] is ordered and W unordered: D = two disjoint copies of the distributive lattice L(6,31) x chain(7).
+   |L(6,31) x chain(7)| = 16,273,488; copies: 2; total 32,546,976
+The relation C in x (294 rows) is a relation between coordinates, not a constraint of D (D is a full product).
+
+--- 4.5 is C a 'dynamic closure'? each formal reading tested ---
+R1 closure operator (extensive, monotone, idempotent map on subsets of Delta): C is a value in [7], not a map on subsets.
+   no operator is defined by the data or by the claim -> the reading is not well typed without a definition.
+R2 invariance: is D closed under the observed transitions (image stays in D)?
+   Delta x [7]: images inside 1748/1748 (true by construction: N, K are the maxima of the same rows)
+   Delta x [7] x W: transitions with both ends in D: 1288/1748
+R3 C closes the determinism of s (s alone not a function, (s,C) is):
+   distinct s among 1749 S11 rows: 1749; distinct (s,C): 1749
+   no s repeats inside S11, so 's alone' is not refuted and C resolves nothing: the reading is untestable on S11.
+R4 C is a closed sub-system (C_{t+1} a function of C_t):
+   transition counts C_t (rows 1..7) -> C_{t+1} (cols 1..7):
+[[36 45 35 23 38 37 28]
+ [42 30 39 34 34 29 40]
+ [41 26 39 44 38 35 33]
+ [36 37 34 28 37 34 30]
+ [38 32 35 49 31 44 33]
+ [24 40 42 27 45 40 47]
+ [25 38 33 31 39 45 28]]
+   number of distinct successors per C value: [7, 7, 7, 7, 7, 7, 7]  (a function needs all = 1) -> refuted
+   (C_t, w_t) -> C_{t+1}: distinct successors per state: {'C=1,Tue': 7, 'C=1,Sat': 7, 'C=2,Tue': 7, 'C=2,Sat': 7, 'C=3,Tue': 7, 'C=3,Sat': 7, 'C=4,Tue': 7, 'C=4,Sat': 7, 'C=5,Tue': 7, 'C=5,Sat': 7, 'C=6,Tue': 7, 'C=6,Sat': 7, 'C=7,Tue': 7, 'C=7,Sat': 7} -> refuted
+R5 C a function of the lattice point s (C = h(s)): no s repeats, so every h fits. Untestable (no discriminating power).

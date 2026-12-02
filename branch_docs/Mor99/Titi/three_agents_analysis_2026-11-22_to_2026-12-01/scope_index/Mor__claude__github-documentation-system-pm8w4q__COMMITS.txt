@@ -1,0 +1,439 @@
+014263e | 2026-11-29 12:17:40 +0000 | beautiti | Fiber conditioning and the sliding-window transducer, with train/test split
+
+A	step1749_analysis/10_fiber_operators.py
+A	step1749_analysis/11_transducer.py
+A	step1749_analysis/out_10_fiber.txt
+A	step1749_analysis/out_11_transducer.txt
+d411125 | 2026-11-29 12:14:58 +0000 | beautiti | Audit of the code critiques, and an exact proof replacing the congruence scan
+
+A	step1749_analysis/08_audit_fixes.py
+A	step1749_analysis/09_congruence_proof.py
+A	step1749_analysis/out_08_audit.txt
+A	step1749_analysis/out_09_congruence.txt
+539cb6d | 2026-11-29 11:32:12 +0000 | beautiti | Self-test: positive and negative controls for the search routines
+
+A	step1749_analysis/07_selftest.py
+A	step1749_analysis/out_07_selftest.txt
+a2cebc9 | 2026-11-29 11:25:14 +0000 | beautiti | Factorisation of the moduli and the order-3 affine recurrence search
+
+M	.gitignore
+A	step1749_analysis/05_factor.py
+A	step1749_analysis/06_recurrence_k3.py
+A	step1749_analysis/out_05_factor.txt
+A	step1749_analysis/out_06_recurrence.txt
+cde87b5 | 2026-11-29 10:33:48 +0000 | beautiti | Drop the two large intermediate arrays from the step-1749 folder
+
+A	step1749_analysis/.gitignore
+D	step1749_analysis/minslack_D.npy
+D	step1749_analysis/slack.npy
+f974d06 | 2026-11-29 10:33:21 +0000 | beautiti | Step-1749 analysis: reproducible scripts with inputs and raw outputs
+
+A	step1749_analysis/00_load.py
+A	step1749_analysis/01_invariants.py
+A	step1749_analysis/02_p128_active.py
+A	step1749_analysis/03_slack_invariant.py
+A	step1749_analysis/04_narrow_C1749.py
+A	step1749_analysis/P128_facets.csv
+A	step1749_analysis/README.md
+A	step1749_analysis/minslack_D.npy
+A	step1749_analysis/out_00_load.txt
+A	step1749_analysis/out_01_invariants.txt
+A	step1749_analysis/out_02_p128_active.txt
+A	step1749_analysis/out_03_slack_invariant.txt
+A	step1749_analysis/out_04_narrow.txt
+A	step1749_analysis/s11.json
+A	step1749_analysis/slack.npy
+A	step1749_analysis/stage2_colex_formal.csv
+54a56a7 | 2026-11-28 20:31:55 +0000 | beautiti | Deterministic system map organised around the transition operator T
+
+A	deterministic_system_map/00_MAP.md
+A	deterministic_system_map/mk.py
+A	"deterministic_system_map/\327\224\327\236\327\242\327\250\327\233\327\252_\327\224\327\223\327\230\327\250\327\236\327\231\327\240\327\231\327\241\327\230\327\231\327\252.zip"
+A	"deterministic_system_map/\327\224\327\236\327\242\327\250\327\233\327\252_\327\224\327\223\327\230\327\250\327\236\327\231\327\240\327\231\327\241\327\230\327\231\327\252_\327\236\327\231\327\244\327\225\327\231_\327\224\327\222\327\223\327\250\327\252\327\231.docx"
+7692977 | 2026-11-28 20:19:41 +0000 | beautiti | Formal definitional mapping of the deterministic system (20 items)
+
+A	formal_system_mapping/00_MAPPING.md
+A	formal_system_mapping/mk.py
+A	"formal_system_mapping/\327\236\327\231\327\244\327\225\327\231_\327\244\327\225\327\250\327\236\327\234\327\231.zip"
+A	"formal_system_mapping/\327\236\327\231\327\244\327\225\327\231_\327\244\327\225\327\250\327\236\327\234\327\231_\327\224\327\236\327\242\327\250\327\233\327\252_\327\224\327\223\327\230\327\250\327\236\327\231\327\240\327\231\327\241\327\230\327\231\327\252.docx"
+e5bd24a | 2026-11-28 16:39:08 +0000 | Claude | Formal definitions & complete formulas report (all collected formulations per concept)
+
+A	"domain_documentation_K7/interim_report/\327\223\327\225\327\227_\327\224\327\222\327\223\327\250\327\225\327\252_\327\244\327\225\327\250\327\236\327\234\327\231\327\225\327\252_\327\225\327\240\327\225\327\241\327\227\327\220\327\225\327\252_\327\236\327\234\327\220\327\225\327\252.docx"
+f20c217 | 2026-11-28 13:29:16 +0000 | Claude | Mapped interim report: show zero counts
+
+M	"domain_documentation_K7/interim_report/\327\223\327\225\327\227_\327\221\327\231\327\240\327\231\327\231\327\235_\327\236\327\236\327\225\327\244\327\224_\327\234\327\244\327\231_\327\236\327\241\327\240\327\240\327\231\327\235.docx"
+3c92639 | 2026-11-28 13:28:49 +0000 | Claude | Mapped interim report (single DOCX) organized by domain filter coverage
+
+A	"domain_documentation_K7/interim_report/\327\223\327\225\327\227_\327\221\327\231\327\240\327\231\327\231\327\235_\327\236\327\236\327\225\327\244\327\224_\327\234\327\244\327\231_\327\236\327\241\327\240\327\240\327\231\327\235.docx"
+0938adc | 2026-11-28 13:25:12 +0000 | Claude | Backup: round-3 partial batches after usage-limit stop
+
+A	domain_documentation_K7/work_in_progress/round3/out/A1_b05_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A2_p2b03_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A6_b04_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A6_b07_confirm.md
+494a684 | 2026-11-28 07:38:01 +0000 | Claude | Interim report export: refreshed, xlsx and zip
+
+M	domain_documentation_K7/interim_report/00_README.md
+M	domain_documentation_K7/interim_report/01_DS.md
+M	domain_documentation_K7/interim_report/02_PG.md
+M	domain_documentation_K7/interim_report/03_CO.md
+M	domain_documentation_K7/interim_report/04_other_objects.md
+M	domain_documentation_K7/interim_report/05_coverage.md
+A	domain_documentation_K7/interim_report/interim_report.xlsx
+A	domain_documentation_K7/interim_report/interim_report.zip
+M	domain_documentation_K7/interim_report/registry_interim.tsv
+2aa0867 | 2026-11-28 07:37:38 +0000 | Claude | Backup: A3 round-3 p2b02 complete (A3 finished)
+
+M	domain_documentation_K7/work_in_progress/round3/out/A2_p2b03_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A2_p2b04_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A3_p2b02_confirm.md
+A	domain_documentation_K7/work_in_progress/round3/out/A3_p2b02_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A6_b04_labeled.tsv
+6eb9f6e | 2026-11-28 07:36:02 +0000 | Claude | Backup: A5 round-3 b04 complete (inferred S11 labels replaced with source wording)
+
+A	domain_documentation_K7/work_in_progress/round3/out/A2_p2b03_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A5_b04_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A6_b04_labeled.tsv
+050fcc8 | 2026-11-28 07:35:01 +0000 | Claude | Interim report: everything collected so far (labeled rows by domain/filter, other objects, coverage)
+
+A	domain_documentation_K7/interim_report/00_README.md
+A	domain_documentation_K7/interim_report/01_DS.md
+A	domain_documentation_K7/interim_report/02_PG.md
+A	domain_documentation_K7/interim_report/03_CO.md
+A	domain_documentation_K7/interim_report/04_other_objects.md
+A	domain_documentation_K7/interim_report/05_coverage.md
+A	domain_documentation_K7/interim_report/registry_interim.tsv
+643edfb | 2026-11-28 07:33:40 +0000 | Claude | Backup: A1 round-3 b04 complete
+
+A	domain_documentation_K7/work_in_progress/round3/out/A1_b04_confirm.md
+A	domain_documentation_K7/work_in_progress/round3/out/A1_b04_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A2_p2b02_confirm.md
+A	domain_documentation_K7/work_in_progress/round3/out/A2_p2b02_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A5_b04_confirm.md
+A	domain_documentation_K7/work_in_progress/round3/out/A5_b04_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A5_p2b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A6_b04_confirm.md
+A	domain_documentation_K7/work_in_progress/round3/out/A6_b04_labeled.tsv
+2b81814 | 2026-11-28 07:27:23 +0000 | Claude | Backup: round-3 partial batches after usage-limit stop
+
+M	domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A5_p2b01_labeled.tsv
+6360998 | 2026-11-27 20:54:17 +0000 | Claude | Backup: A6 round-3 b03 complete (inferred subset labels replaced with 'not stated in source')
+
+M	domain_documentation_K7/work_in_progress/round3/out/A6_b03_labeled.tsv
+e748631 | 2026-11-27 20:53:59 +0000 | Claude | Backup: A1 round-3 b03 complete
+
+A	domain_documentation_K7/work_in_progress/round3/out/A6_b03_confirm.md
+M	domain_documentation_K7/work_in_progress/round3/out/A6_b03_labeled.tsv
+e62bebe | 2026-11-27 20:53:44 +0000 | Claude | Backup: A2 round-3 p2b01 complete
+
+M	domain_documentation_K7/work_in_progress/round3/out/A1_b03_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A2_p2b01_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A5_p2b01_confirm.md
+M	domain_documentation_K7/work_in_progress/round3/out/A6_b03_labeled.tsv
+b5a406d | 2026-11-27 20:51:30 +0000 | Claude | Backup: A5 round-3 b03 complete
+
+M	domain_documentation_K7/work_in_progress/round3/out/A1_b03_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A5_b03_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A6_b03_labeled.tsv
+7176a32 | 2026-11-27 20:50:35 +0000 | Claude | Backup: A4 round-3 p2b01 complete
+
+M	domain_documentation_K7/work_in_progress/round3/out/A1_b03_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A2_p2b01_confirm.md
+A	domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_confirm.md
+A	domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A4_p2b01_confirm.md
+A	domain_documentation_K7/work_in_progress/round3/out/A4_p2b01_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A5_b03_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A6_b03_labeled.tsv
+9546c6b | 2026-11-27 20:44:35 +0000 | Claude | Backup: A3 round-3 b02 complete
+
+M	domain_documentation_K7/work_in_progress/round3/out/A1_b03_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A3_b02_labeled.tsv
+10a80e4 | 2026-11-27 20:43:27 +0000 | Claude | Round 3: pass-2 scan with repository dictionary (263 aliases), new rows; A2/A6 batches complete
+
+A	domain_documentation_K7/work_in_progress/round3/dictionary_forms.json
+A	domain_documentation_K7/work_in_progress/round3/file_status_pass2.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A1_b03_confirm.md
+A	domain_documentation_K7/work_in_progress/round3/out/A1_b03_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A2_dictionary.json
+A	domain_documentation_K7/work_in_progress/round3/out/A2_language.md
+A	domain_documentation_K7/work_in_progress/round3/out/A3_b02_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A5_b03_confirm.md
+A	domain_documentation_K7/work_in_progress/round3/out/A5_b03_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A6_b02_confirm.md
+A	domain_documentation_K7/work_in_progress/round3/out/A6_b02_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/registry_raw_pass2.tsv.gz
+c7d47fe | 2026-11-27 13:46:43 +0000 | Claude | Backup: A1 round-3 b02 complete
+
+M	domain_documentation_K7/work_in_progress/round3/out/A1_b02_labeled.tsv
+16aa82f | 2026-11-27 13:44:53 +0000 | Claude | Backup: A5 round-3 b02 complete (catalog rows: object label from path replaced with 'not stated in source')
+
+M	domain_documentation_K7/work_in_progress/round3/out/A1_b02_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A3_b02_confirm.md
+A	domain_documentation_K7/work_in_progress/round3/out/A5_b02_confirm.md
+A	domain_documentation_K7/work_in_progress/round3/out/A5_b02_labeled.tsv
+5f59bfd | 2026-11-27 13:42:18 +0000 | Claude | Backup: A3 round-3 b01 complete; escape dictionary forms in pass-2 scan
+
+M	domain_documentation_K7/work_in_progress/round3/out/A1_b02_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A3_dictionary.json
+A	domain_documentation_K7/work_in_progress/round3/out/A3_language.md
+M	domain_documentation_K7/work_in_progress/round3/out/A6_dictionary.json
+M	domain_documentation_K7/work_in_progress/round3/out/A6_language.md
+M	domain_documentation_K7/work_in_progress/round3/scan3.py
+4a44a50 | 2026-11-27 13:40:47 +0000 | Claude | Backup: A6 round-3 b01 complete
+
+M	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
+207b69d | 2026-11-27 13:40:26 +0000 | Claude | Backup: A5 round-3 b01 complete
+
+M	domain_documentation_K7/work_in_progress/round3/out/A1_b02_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A6_language.md
+f675449 | 2026-11-27 13:40:02 +0000 | Claude | Backup: A4 round-3 complete (language chapter)
+
+A	domain_documentation_K7/work_in_progress/round3/out/A1_b02_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A4_language.md
+A	domain_documentation_K7/work_in_progress/round3/out/A5_language.md
+A	domain_documentation_K7/work_in_progress/round3/out/A6_dictionary.json
+8d88636 | 2026-11-27 13:39:02 +0000 | Claude | Backup: round-3 agent outputs
+
+A	domain_documentation_K7/work_in_progress/round3/out/A1_b02_confirm.md
+043b99b | 2026-11-27 13:38:15 +0000 | Claude | Backup: round-3 partial labeled batches (usage limit stop)
+
+M	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
+M	domain_documentation_K7/work_in_progress/round3/out/A3_b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A4_dictionary.json
+671b3bc | 2026-11-27 08:21:38 +0000 | Claude | Round 3: A1 batch 01 labeled, language chapter, dictionary
+
+A	domain_documentation_K7/work_in_progress/round3/out/A1_b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A1_dictionary.json
+A	domain_documentation_K7/work_in_progress/round3/out/A1_language.md
+A	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A3_b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A4_b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A5_b01_labeled.tsv
+A	domain_documentation_K7/work_in_progress/round3/out/A5_dictionary.json
+A	domain_documentation_K7/work_in_progress/round3/out/A6_b01_labeled.tsv
+335fa20 | 2026-11-27 08:11:40 +0000 | Claude | Round 3 (final methodology): frozen SHAs, pass-1 mechanical scan, raw registry, brief
+
+A	domain_documentation_K7/work_in_progress/round3/BRIEF_v3.md
+A	domain_documentation_K7/work_in_progress/round3/file_status_pass1.tsv
+A	domain_documentation_K7/work_in_progress/round3/frozen_shas.tsv
+A	domain_documentation_K7/work_in_progress/round3/registry_raw_pass1.tsv.gz
+A	domain_documentation_K7/work_in_progress/round3/scan3.py
+a855a7b | 2026-11-27 06:10:24 +0000 | Claude | Round 2 brief addendum: collect-only, no rejection, no grading
+
+A	domain_documentation_K7/work_in_progress/round2/BRIEF_v2_ADDENDUM.md
+d7ac83e | 2026-11-27 06:08:19 +0000 | Claude | Backup: round-2 partial outputs after second usage-limit stop
+
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A2_claims.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A2_files.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A5_claims.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A5_files.tsv
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A5_report.md
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A6_claims.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A6_files.tsv
+ccb94bc | 2026-11-27 05:39:33 +0000 | Claude | Backup: round-2 A1 complete
+
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A1_report.md
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A2_claims.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A2_files.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A3_claims.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A3_files.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A5_claims.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A5_files.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A6_claims.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A6_files.tsv
+60a12df | 2026-11-27 05:37:35 +0000 | Claude | Backup: round-2 A4 complete
+
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A1_claims.tsv
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A1_files.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A2_claims.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A2_files.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A3_claims.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A3_files.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A4_claims.tsv
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A4_files.tsv
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A4_report.md
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A5_claims.tsv
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A5_files.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A6_claims.tsv
+M	domain_documentation_K7/work_in_progress/round2/agents_out/A6_files.tsv
+6849f3e | 2026-11-27 05:34:18 +0000 | Claude | Backup: round-2 partial agent outputs (interrupted by usage limit)
+
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A1_claims.tsv
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A2_claims.tsv
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A2_files.tsv
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A3_claims.tsv
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A3_files.tsv
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A4_claims.tsv
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A5_claims.tsv
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A6_claims.tsv
+A	domain_documentation_K7/work_in_progress/round2/agents_out/A6_files.tsv
+231c16c | 2026-11-26 21:37:10 +0000 | Claude | Round 2 brief
+
+A	domain_documentation_K7/work_in_progress/round2/BRIEF_v2.md
+7054fdd | 2026-11-26 21:36:26 +0000 | Claude | Round 2: full filter table (user filters only), full line-by-line scan, query×file×branch×repo matrix, manifests
+
+A	domain_documentation_K7/work_in_progress/filters.py
+A	domain_documentation_K7/work_in_progress/round2/filters.py
+A	domain_documentation_K7/work_in_progress/round2/manifest_A1.tsv
+A	domain_documentation_K7/work_in_progress/round2/manifest_A2.tsv
+A	domain_documentation_K7/work_in_progress/round2/manifest_A3.tsv
+A	domain_documentation_K7/work_in_progress/round2/manifest_A4.tsv
+A	domain_documentation_K7/work_in_progress/round2/manifest_A5.tsv
+A	domain_documentation_K7/work_in_progress/round2/manifest_A6.tsv
+A	domain_documentation_K7/work_in_progress/round2/matrix_query_file_branch_repo.tsv.gz
+A	domain_documentation_K7/work_in_progress/round2/scan.py
+A	domain_documentation_K7/work_in_progress/round2/zero_hit_contents.tsv
+A	domain_documentation_K7/work_in_progress/scan.py
+bbf8a6d | 2026-11-26 16:50:05 +0000 | Claude | Domain documentation (S11, K=7, Q=36·Δ7): DS, PG, CO reports, integrated report, tables, inventory, registry
+
+A	domain_documentation_K7/01_DS_discrete_dynamical_systems.md
+A	domain_documentation_K7/02_PG_polytopes_lattice_points.md
+A	domain_documentation_K7/03_CO_combinatorial_optimization.md
+A	domain_documentation_K7/04_SYSTEM_integrated.md
+A	domain_documentation_K7/05_TABLES_duplicates_contradictions_versions_coverage.md
+A	domain_documentation_K7/README.md
+A	domain_documentation_K7/inventory/FILES_STATUS_all_matched.tsv
+A	domain_documentation_K7/inventory/branch_base.tsv
+A	domain_documentation_K7/inventory/coverage_query_branch.csv
+A	domain_documentation_K7/inventory/duplicates_by_content.tsv
+A	domain_documentation_K7/inventory/groups.json
+A	domain_documentation_K7/inventory/inventory_all_files.csv.gz
+A	domain_documentation_K7/inventory/manifest_A1.tsv
+A	domain_documentation_K7/inventory/manifest_A2.tsv
+A	domain_documentation_K7/inventory/manifest_A3.tsv
+A	domain_documentation_K7/inventory/manifest_A4.tsv
+A	domain_documentation_K7/inventory/manifest_A5.tsv
+A	domain_documentation_K7/inventory/manifest_A6.tsv
+A	domain_documentation_K7/registry/A1_claims.tsv
+A	domain_documentation_K7/registry/A1_files.tsv
+A	domain_documentation_K7/registry/A1_report.md
+A	domain_documentation_K7/registry/A2_claims.tsv
+A	domain_documentation_K7/registry/A2_files.tsv
+A	domain_documentation_K7/registry/A2_report.md
+A	domain_documentation_K7/registry/A3_claims.tsv
+A	domain_documentation_K7/registry/A3_files.tsv
+A	domain_documentation_K7/registry/A3_report.md
+A	domain_documentation_K7/registry/A4_claims.tsv
+A	domain_documentation_K7/registry/A4_files.tsv
+A	domain_documentation_K7/registry/A4_report.md
+A	domain_documentation_K7/registry/A5_claims.tsv
+A	domain_documentation_K7/registry/A5_files.tsv
+A	domain_documentation_K7/registry/A5_report.md
+A	domain_documentation_K7/registry/A6_claims.tsv
+A	domain_documentation_K7/registry/A6_files.tsv
+A	domain_documentation_K7/registry/A6_report.md
+A	domain_documentation_K7/registry/M_registry.tsv
+A	domain_documentation_K7/registry/M_tables.md
+A	domain_documentation_K7/registry/V_summary.md
+A	domain_documentation_K7/registry/V_verification.tsv
+334b192 | 2026-11-26 16:47:49 +0000 | Claude | Backup: domain report drafts DS/PG/CO
+
+A	domain_documentation_K7/work_in_progress/final_drafts/n_CO.md
+A	domain_documentation_K7/work_in_progress/final_drafts/n_DS.md
+A	domain_documentation_K7/work_in_progress/final_drafts/n_PG.md
+ba094f1 | 2026-11-26 16:43:24 +0000 | Claude | Backup: cross-branch mapping registry and tables
+
+M	domain_documentation_K7/work_in_progress/RESUME.md
+A	domain_documentation_K7/work_in_progress/agents_partial/M_tables.md
+c9a41d0 | 2026-11-26 16:39:40 +0000 | Claude | Backup: independent verification results
+
+M	domain_documentation_K7/work_in_progress/RESUME.md
+ee8e9ee | 2026-11-26 16:39:29 +0000 | Claude | Backup: all agent outputs, scratch notes and resume state
+
+A	domain_documentation_K7/work_in_progress/RESUME.md
+A	domain_documentation_K7/work_in_progress/agent_scratch/a3/cnt.json
+A	domain_documentation_K7/work_in_progress/agent_scratch/a3/dates.tsv
+A	domain_documentation_K7/work_in_progress/agent_scratch/a3/files.py
+A	domain_documentation_K7/work_in_progress/agent_scratch/a3/gen.py
+A	domain_documentation_K7/work_in_progress/agent_scratch/a3/idx.tsv
+A	domain_documentation_K7/work_in_progress/agent_scratch/a3/notes.txt
+A	domain_documentation_K7/work_in_progress/agent_scratch/a3/qmat.md
+A	domain_documentation_K7/work_in_progress/agent_scratch/a3/t.sh
+A	domain_documentation_K7/work_in_progress/agent_scratch/a6/claims.py
+A	domain_documentation_K7/work_in_progress/agent_scratch/a6/dates.json
+A	domain_documentation_K7/work_in_progress/agent_scratch/a6/dates.py
+A	domain_documentation_K7/work_in_progress/agent_scratch/a6/dates2.py
+A	domain_documentation_K7/work_in_progress/agent_scratch/a6/files.py
+A	domain_documentation_K7/work_in_progress/agent_scratch/a6/matrix.md
+A	domain_documentation_K7/work_in_progress/agent_scratch/a6/matrix.py
+A	domain_documentation_K7/work_in_progress/agent_scratch/a6/matrix.tsv
+A	domain_documentation_K7/work_in_progress/agent_scratch/a6/ncl.json
+A	domain_documentation_K7/work_in_progress/agent_scratch/a6/perfile_hits.json
+A	domain_documentation_K7/work_in_progress/agent_scratch/a6/r.sh
+A	domain_documentation_K7/work_in_progress/agent_scratch/a6/report_body.md
+A	domain_documentation_K7/work_in_progress/agent_scratch/a6/report_head.md
+A	domain_documentation_K7/work_in_progress/agent_scratch/work/build.py
+A	domain_documentation_K7/work_in_progress/agent_scratch/work/claimcount.json
+A	domain_documentation_K7/work_in_progress/agent_scratch/work/claims_src.py
+A	domain_documentation_K7/work_in_progress/agent_scratch/work/marked_stripped.txt
+A	domain_documentation_K7/work_in_progress/agent_scratch/work/matrix.md
+A	domain_documentation_K7/work_in_progress/agent_scratch/work/report_head.md
+A	domain_documentation_K7/work_in_progress/agent_scratch/work/report_tail.md
+A	domain_documentation_K7/work_in_progress/agent_scratch/work/tails.txt
+A	domain_documentation_K7/work_in_progress/agent_scratch/work/tails_n.txt
+A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/build.py
+A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/c.tsv
+A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/hits.py
+A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/list.txt
+A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/moved.tsv
+A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/other.json
+A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/qm.md
+A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/qm.py
+A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/rep_body.md
+A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/rep_head.md
+A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/rep_other.md
+A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/s.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/.dates_A5.json
+A	domain_documentation_K7/work_in_progress/agents_partial/M_registry.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/V_summary.md
+A	domain_documentation_K7/work_in_progress/agents_partial/V_verification.tsv
+ff96623 | 2026-11-26 16:30:45 +0000 | Claude | WIP: all six branch agent outputs
+
+A	domain_documentation_K7/work_in_progress/agents_partial/A2_claims.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/A2_files.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/A2_report.md
+3d94e92 | 2026-11-26 16:27:11 +0000 | Claude | WIP: agent outputs A1,A3,A4,A5,A6 complete
+
+A	domain_documentation_K7/work_in_progress/agents_partial/A1_report.md
+A	domain_documentation_K7/work_in_progress/agents_partial/A3_claims.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/A3_files.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/A3_report.md
+M	domain_documentation_K7/work_in_progress/agents_partial/A5_claims.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/A5_files.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/A5_report.md
+A	domain_documentation_K7/work_in_progress/agents_partial/A6_report.md
+37d52e4 | 2026-11-26 16:23:46 +0000 | Claude | WIP: stage-0 inventory, query matrix, partial agent outputs (K=7, S11 scope)
+
+A	domain_documentation_K7/work_in_progress/BRIEF.md
+A	domain_documentation_K7/work_in_progress/agents_partial/A1_claims.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/A1_files.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/A4_claims.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/A4_files.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/A4_report.md
+A	domain_documentation_K7/work_in_progress/agents_partial/A5_claims.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/A6_claims.tsv
+A	domain_documentation_K7/work_in_progress/agents_partial/A6_files.tsv
+A	domain_documentation_K7/work_in_progress/stage0/a4_claims.py
+A	domain_documentation_K7/work_in_progress/stage0/a4_files.py
+A	domain_documentation_K7/work_in_progress/stage0/branch_base.tsv
+A	domain_documentation_K7/work_in_progress/stage0/coverage_query_branch.csv
+A	domain_documentation_K7/work_in_progress/stage0/duplicates_by_content.tsv
+A	domain_documentation_K7/work_in_progress/stage0/groups.json
+A	domain_documentation_K7/work_in_progress/stage0/inventory.csv.gz
+A	domain_documentation_K7/work_in_progress/stage0/manifest_A1.tsv
+A	domain_documentation_K7/work_in_progress/stage0/manifest_A2.tsv
+A	domain_documentation_K7/work_in_progress/stage0/manifest_A3.tsv
+A	domain_documentation_K7/work_in_progress/stage0/manifest_A4.tsv
+A	domain_documentation_K7/work_in_progress/stage0/manifest_A5.tsv
+A	domain_documentation_K7/work_in_progress/stage0/manifest_A6.tsv
+A	domain_documentation_K7/work_in_progress/stage0/qmatrix.py
+A	domain_documentation_K7/work_in_progress/stage0/stage0.py

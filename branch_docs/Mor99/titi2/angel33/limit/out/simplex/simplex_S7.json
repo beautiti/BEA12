@@ -1,0 +1,116 @@
+{
+ "regime": "S7",
+ "type": "I",
+ "n": 354,
+ "dim_parts_k": 8,
+ "sum_S": 42,
+ "lattice_points_Delta": 85900584,
+ "possible_steps_x_part": 171091974073,
+ "possible_steps_total": 171091974073,
+ "transitions": 353,
+ "distinct_observed_steps": 353,
+ "repeated_steps": [],
+ "negation_closed_pairs": 0,
+ "step_size_half_L1": {
+  "max": 36,
+  "min": 6,
+  "bound_S": 42
+ },
+ "lattice_rank": 7,
+ "lattice_dim": 7,
+ "lattice_index": 1,
+ "first_transition_index_full_lattice": 8,
+ "first_transition_id_full_lattice": 9345,
+ "zero_count_distribution": {
+  "0": 105,
+  "1": 139,
+  "2": 86,
+  "3": 21,
+  "4": 3
+ },
+ "zero_coordinate_counts": {
+  "0": 53,
+  "1": 48,
+  "2": 48,
+  "3": 46,
+  "4": 43,
+  "5": 48,
+  "6": 43,
+  "7": 57
+ },
+ "face_transition_counts(|Z_n|,|Z_n+1|)": {
+  "0->0": 30,
+  "0->1": 47,
+  "0->2": 24,
+  "0->3": 3,
+  "0->4": 1,
+  "1->0": 42,
+  "1->1": 49,
+  "1->2": 37,
+  "1->3": 9,
+  "1->4": 2,
+  "2->0": 25,
+  "2->1": 37,
+  "2->2": 16,
+  "2->3": 7,
+  "3->0": 7,
+  "3->1": 4,
+  "3->2": 8,
+  "3->3": 2,
+  "4->1": 2,
+  "4->2": 1
+ },
+ "steps_staying_on_a_common_face": {
+  "observed": 49,
+  "ctrl_min": 34,
+  "ctrl_max": 64,
+  "ctrl_valid_shifts": 349
+ },
+ "steps_changing_zero_set": 314,
+ "step_determination": {
+  "m_n": {
+   "classes": 353,
+   "transitions": 353,
+   "injective": true,
+   "D": 0,
+   "contra_classes": 0,
+   "ctrl_zero_shifts": 349,
+   "ctrl_valid_shifts": 349,
+   "verdict": "split closure"
+  },
+  "Z_n": {
+   "classes": 57,
+   "transitions": 353,
+   "injective": false,
+   "D": 296,
+   "contra_classes": 36,
+   "verdict": "does not determine"
+  },
+  "(Z_n,phi_n+1,h_n,cls_n)": {
+   "classes": 95,
+   "transitions": 353,
+   "injective": false,
+   "D": 258,
+   "contra_classes": 37,
+   "verdict": "does not determine"
+  },
+  "(phi_n+1,h_n,cls_n)": {
+   "classes": 13,
+   "transitions": 353,
+   "injective": false,
+   "D": 340,
+   "contra_classes": 6,
+   "verdict": "does not determine"
+  },
+  "(m_n,phi_n+1,h_n,cls_n)": {
+   "classes": 353,
+   "transitions": 353,
+   "injective": true,
+   "D": 0,
+   "contra_classes": 0,
+   "ctrl_zero_shifts": 349,
+   "ctrl_valid_shifts": 349,
+   "verdict": "split closure"
+  }
+ }
+}

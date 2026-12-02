@@ -1,0 +1,8 @@
+CHECK 14.3
+TASK: 14.3 להגדיר את Meet ולבדוק סגירות.
+Poset: Delta with componentwise order x <= w iff x_k <= w_k for all k. rank function rho(x) = sum_k (x_k - k).
+
+=== Definition ===
+Meet(x,w) = (min(x_k, w_k))_k
+all unordered S11 pairs (incl. self): 1530375 ; meets outside Delta: 0
+meet of all S11 rows = [1, 2, 3, 4, 7, 11] valid: True

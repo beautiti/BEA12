@@ -1,0 +1,88 @@
+## 2A. C — definitions checked on all rows
+z mod K == C-1: 4558 of 4558
+dC == dz (mod K) within regime: 4547 of 4547
+
+## 2B. C — bound by chain elements: rows with C <= x_k, per regime (k=1..6); j = #{x<C} distribution; edge C in x
+S1| rows=170 C<=x_k counts [20, 46, 73, 94, 121, 153] | always-bounding k: none | j {0: 20, 1: 26, 2: 27, 3: 21, 4: 27, 5: 32, 6: 17} | edge C in x=0
+S2| rows=3 C<=x_k counts [2, 3, 3, 3, 3, 3] | always-bounding k: [2, 3, 4, 5, 6] | j {0: 2, 1: 1} | edge C in x=1
+S3| rows=521 C<=x_k counts [85, 158, 238, 302, 364, 449] | always-bounding k: none | j {0: 85, 1: 73, 2: 80, 3: 64, 4: 62, 5: 85, 6: 72} | edge C in x=0
+S4| rows=230 C<=x_k counts [28, 58, 88, 121, 163, 198] | always-bounding k: none | j {0: 28, 1: 30, 2: 30, 3: 33, 4: 42, 5: 35, 6: 32} | edge C in x=0
+S5| rows=230 C<=x_k counts [40, 68, 93, 128, 162, 201] | always-bounding k: none | j {0: 40, 1: 28, 2: 25, 3: 35, 4: 34, 5: 39, 6: 29} | edge C in x=0
+S6| rows=147 C<=x_k counts [22, 38, 55, 81, 97, 122] | always-bounding k: none | j {0: 22, 1: 16, 2: 17, 3: 26, 4: 16, 5: 25, 6: 25} | edge C in x=0
+S7| rows=354 C<=x_k counts [42, 97, 155, 203, 253, 296] | always-bounding k: none | j {0: 42, 1: 55, 2: 58, 3: 48, 4: 50, 5: 43, 6: 58} | edge C in x=0
+S8| rows=384 C<=x_k counts [51, 93, 146, 214, 272, 326] | always-bounding k: none | j {0: 51, 1: 42, 2: 53, 3: 68, 4: 58, 5: 54, 6: 58} | edge C in x=0
+S9| rows=549 C<=x_k counts [232, 411, 519, 547, 549, 549] | always-bounding k: [5, 6] | j {0: 232, 1: 179, 2: 108, 3: 28, 4: 2} | edge C in x=95
+S10| rows=221 C<=x_k counts [134, 203, 220, 221, 221, 221] | always-bounding k: [4, 5, 6] | j {0: 134, 1: 69, 2: 17, 3: 1} | edge C in x=54
+S11| rows=1749 C<=x_k counts [1073, 1599, 1725, 1749, 1749, 1749] | always-bounding k: [4, 5, 6] | j {0: 1073, 1: 526, 2: 126, 3: 24} | edge C in x=294
+
+## 2C. x — unseen values per coordinate within law range, per regime (explicit when <=6)
+S1| x1:16 values ; x2:9 values ; x3:8 values ; x4:[4, 5, 6, 8, 10, 36] ; x5:9 values ; x6:15 values
+S2| x1:28 values ; x2:28 values ; x3:28 values ; x4:28 values ; x5:28 values ; x6:29 values
+S3| x1:12 values ; x2:[27, 29, 31, 33, 34, 35] ; x3:[34, 35, 36] ; x4:[4, 5] ; x5:[5, 6, 7, 8, 9, 13] ; x6:11 values
+S4| x1:13 values ; x2:8 values ; x3:[3, 4, 30, 35, 37] ; x4:[4, 5, 6, 7, 8, 9] ; x5:8 values ; x6:16 values
+S5| x1:10 values ; x2:8 values ; x3:[3, 34, 37, 38, 39] ; x4:[4, 5, 6, 9, 39] ; x5:8 values ; x6:13 values
+S6| x1:21 values ; x2:15 values ; x3:8 values ; x4:8 values ; x5:11 values ; x6:19 values
+S7| x1:17 values ; x2:10 values ; x3:[3, 39, 40, 41, 45, 46] ; x4:7 values ; x5:11 values ; x6:15 values
+S8| x1:17 values ; x2:8 values ; x3:[37, 39, 40, 41, 42] ; x4:8 values ; x5:9 values ; x6:14 values
+S9| x1:10 values ; x2:[25, 27, 29, 30] ; x3:[30, 31] ; x4:[4, 9] ; x5:[5, 6, 8, 9] ; x6:9 values
+S10| x1:12 values ; x2:8 values ; x3:[3, 32, 33, 34] ; x4:[4, 5, 6] ; x5:8 values ; x6:13 values
+S11| x1:8 values ; x2:[29, 30, 31, 33] ; x3:[] ; x4:[] ; x5:[5, 6, 8] ; x6:7 values
+distinct 6-sets per regime: {'S1': 170, 'S2': 3, 'S3': 520, 'S4': 230, 'S5': 230, 'S6': 147, 'S7': 354, 'S8': 384, 'S9': 548, 'S10': 220, 'S11': 1749}
+
+## 2D. id — order and counting
+id strictly increasing within each calendar-era block? yearly era rows: 1610  counter era rows: 2948
+id step across every long interval (seg, from, to, h, id step): [('S2', '1971-12-21', '1972-01-04', 14, 50), ('S3', '1973-12-11', '1974-01-01', 21, 51), ('S3', '1978-12-19', '1979-01-02', 14, 50), ('S4', '1985-12-24', '1986-01-07', 14, 48), ('S6', '1991-01-08', '1991-01-22', 14, 1), ('S7', '1995-09-28', '1995-10-12', 14, 2), ('S8', '2003-12-09', '2003-12-16', 7, 1), ('S9', '2005-09-20', '2005-09-27', 7, 1), ('S9', '2006-12-05', '2006-12-12', 7, 1), ('S11', '2020-03-17', '2020-04-25', 39, 1), ('S11', '2020-04-25', '2020-05-02', 7, 1), ('S11', '2020-09-17', '2020-10-20', 33, 1), ('S11', '2023-10-03', '2023-10-24', 21, 1), ('S11', '2025-06-12', '2025-06-21', 9, 1), ('S11', '2025-06-21', '2025-06-28', 7, 1), ('S11', '2026-02-24', '2026-03-07', 11, 1)]
+
+## 2E. PRACTICAL TEST — permutation families x_{n+1} = T_key(x_n), T_key ∈ Sym([1..N_A]) (whole system, key includes N_A)
+-- transitions inside regime: 4547
+single T per N_A                                           keys=    8 testable_pairs= 2576419 violating= 1704897 -> REFUTED e.g. ('1968-09-03', '1968-09-10')
+T_{C_n}  (C selects the map)                               keys=  235 testable_pairs=  296923 violating=  197161 -> REFUTED e.g. ('1968-09-03', '1968-12-31')
+F^{h_n} (same h -> same map)                               keys=   50 testable_pairs= 1084732 violating=  715798 -> REFUTED e.g. ('1968-09-03', '1968-09-10')
+T_slot (weekday_n -> weekday_{n+1})                        keys=   85 testable_pairs=  984362 violating=  649425 -> REFUTED e.g. ('1968-09-03', '1968-09-10')
+T_{C_n, h_n}                                               keys=  475 testable_pairs=  106789 violating=   70837 -> REFUTED e.g. ('1968-09-03', '1968-12-31')
+T_{C_n, slot}                                              keys=  612 testable_pairs=   94229 violating=   62458 -> REFUTED e.g. ('1968-09-03', '1968-12-31')
+T_{id_n mod 7}                                             keys=   51 testable_pairs=  366130 violating=  242798 -> REFUTED e.g. ('1968-09-03', '1968-10-22')
+type I: 7-set x∪{C}, single T                              keys=    5 testable_pairs=  491012 violating=  340128 -> REFUTED e.g. ('1968-09-03', '1968-09-10')
+type I: 7-set x∪{C}, F^{h_n}                               keys=   34 testable_pairs=  371407 violating=  258306 -> REFUTED e.g. ('1968-09-03', '1968-09-10')
+-- transitions inside block (reset at long intervals): 4532
+single T per N_A                                           keys=   24 testable_pairs=  882236 violating=  582142 -> REFUTED e.g. ('1968-09-03', '1968-09-10')
+T_{C_n}  (C selects the map)                               keys=  534 testable_pairs=   96531 violating=   63941 -> REFUTED e.g. ('1968-09-03', '1968-12-31')
+F^{h_n} (same h -> same map)                               keys=   83 testable_pairs=  408094 violating=  268020 -> REFUTED e.g. ('1968-09-03', '1968-09-10')
+T_slot (weekday_n -> weekday_{n+1})                        keys=  164 testable_pairs=  371866 violating=  244057 -> REFUTED e.g. ('1968-09-03', '1968-09-10')
+T_{C_n, h_n}                                               keys=  847 testable_pairs=   36884 violating=   24376 -> REFUTED e.g. ('1968-09-03', '1968-12-31')
+T_{C_n, slot}                                              keys= 1036 testable_pairs=   32704 violating=   21578 -> REFUTED e.g. ('1968-09-03', '1968-12-31')
+T_{id_n mod 7}                                             keys=  163 testable_pairs=  124115 violating=   82010 -> REFUTED e.g. ('1968-09-03', '1968-10-22')
+type I: 7-set x∪{C}, single T                              keys=   13 testable_pairs=  221402 violating=  152926 -> REFUTED e.g. ('1968-09-03', '1968-09-10')
+type I: 7-set x∪{C}, F^{h_n}                               keys=   43 testable_pairs=  171030 violating=  118312 -> REFUTED e.g. ('1968-09-03', '1968-09-10')
+
+## 2F. PRACTICAL TEST — C driven by time: C_{n+1} ≡ a·C_n + c·h_n + e (mod K), per regime and per block; also C_{n+1} = f(C_n, h_n, slot)
+S1| affine solutions whole regime: 0 | per block (blocks with >=3 transitions) solutions: [0] | f(C_n,h,slot) conflicting keys=35 of 38
+S2| affine solutions whole regime: 8 | per block (blocks with >=3 transitions) solutions: [] | f(C_n,h,slot) conflicting keys=0 of 2
+S3| affine solutions whole regime: 0 | per block (blocks with >=3 transitions) solutions: [0, 0, 0] | f(C_n,h,slot) conflicting keys=39 of 41
+S4| affine solutions whole regime: 0 | per block (blocks with >=3 transitions) solutions: [0, 0] | f(C_n,h,slot) conflicting keys=39 of 53
+S5| affine solutions whole regime: 0 | per block (blocks with >=3 transitions) solutions: [0] | f(C_n,h,slot) conflicting keys=41 of 70
+S6| affine solutions whole regime: 0 | per block (blocks with >=3 transitions) solutions: [0, 0] | f(C_n,h,slot) conflicting keys=34 of 58
+S7| affine solutions whole regime: 0 | per block (blocks with >=3 transitions) solutions: [0, 0] | f(C_n,h,slot) conflicting keys=53 of 96
+S8| affine solutions whole regime: 0 | per block (blocks with >=3 transitions) solutions: [0, 0] | f(C_n,h,slot) conflicting keys=86 of 129
+S9| affine solutions whole regime: 0 | per block (blocks with >=3 transitions) solutions: [0, 0, 0] | f(C_n,h,slot) conflicting keys=47 of 76
+S10| affine solutions whole regime: 0 | per block (blocks with >=3 transitions) solutions: [0] | f(C_n,h,slot) conflicting keys=24 of 40
+S11| affine solutions whole regime: 0 | per block (blocks with >=3 transitions) solutions: [0, 0, 0, 0, 0, 0] | f(C_n,h,slot) conflicting keys=62 of 92
+
+## 2G. PRACTICAL TEST — values as direct affine function of time: y_n ≡ a·t_n + b (mod M). gcd of all 2x2 determinants; gcd=1 => no M>1 (per regime)
+S1| z~day:gcd=7 rank~day:gcd=7 C~day:gcd=7 x1~day:gcd=7 x6~day:gcd=7 g0~day:gcd=7 z~id:gcd=1 rank~id:gcd=1 C~id:gcd=1 x1~id:gcd=1 x6~id:gcd=1 g0~id:gcd=1
+S2| z~day:gcd=56300860 rank~day:gcd=7037597 C~day:gcd=84 x1~day:gcd=252 x6~day:gcd=28 g0~day:gcd=252 z~id:gcd=8042980 rank~id:gcd=1005371 C~id:gcd=12 x1~id:gcd=36 x6~id:gcd=4 g0~id:gcd=36
+S3| z~day:gcd=7 rank~day:gcd=7 C~day:gcd=7 x1~day:gcd=7 x6~day:gcd=7 g0~day:gcd=7 z~id:gcd=1 rank~id:gcd=1 C~id:gcd=1 x1~id:gcd=1 x6~id:gcd=1 g0~id:gcd=1
+S4| z~day:gcd=1 rank~day:gcd=1 C~day:gcd=1 x1~day:gcd=1 x6~day:gcd=1 g0~day:gcd=1 z~id:gcd=1 rank~id:gcd=1 C~id:gcd=1 x1~id:gcd=1 x6~id:gcd=1 g0~id:gcd=1
+S5| z~day:gcd=1 rank~day:gcd=1 C~day:gcd=1 x1~day:gcd=1 x6~day:gcd=1 g0~day:gcd=1 z~id:gcd=1 rank~id:gcd=1 C~id:gcd=1 x1~id:gcd=1 x6~id:gcd=1 g0~id:gcd=1
+S6| z~day:gcd=1 rank~day:gcd=1 C~day:gcd=1 x1~day:gcd=1 x6~day:gcd=1 g0~day:gcd=1 z~id:gcd=1 rank~id:gcd=1 C~id:gcd=1 x1~id:gcd=1 x6~id:gcd=1 g0~id:gcd=1
+S7| z~day:gcd=1 rank~day:gcd=1 C~day:gcd=1 x1~day:gcd=1 x6~day:gcd=1 g0~day:gcd=1 z~id:gcd=1 rank~id:gcd=1 C~id:gcd=1 x1~id:gcd=1 x6~id:gcd=1 g0~id:gcd=1
+S8| z~day:gcd=1 rank~day:gcd=1 C~day:gcd=1 x1~day:gcd=1 x6~day:gcd=1 g0~day:gcd=1 z~id:gcd=1 rank~id:gcd=1 C~id:gcd=1 x1~id:gcd=1 x6~id:gcd=1 g0~id:gcd=1
+S9| z~day:gcd=1 rank~day:gcd=1 C~day:gcd=1 x1~day:gcd=1 x6~day:gcd=1 g0~day:gcd=1 z~id:gcd=1 rank~id:gcd=1 C~id:gcd=1 x1~id:gcd=1 x6~id:gcd=1 g0~id:gcd=1
+S10| z~day:gcd=1 rank~day:gcd=1 C~day:gcd=1 x1~day:gcd=1 x6~day:gcd=1 g0~day:gcd=1 z~id:gcd=1 rank~id:gcd=1 C~id:gcd=1 x1~id:gcd=1 x6~id:gcd=1 g0~id:gcd=1
+S11| z~day:gcd=1 rank~day:gcd=1 C~day:gcd=1 x1~day:gcd=1 x6~day:gcd=1 g0~day:gcd=1 z~id:gcd=1 rank~id:gcd=1 C~id:gcd=1 x1~id:gcd=1 x6~id:gcd=1 g0~id:gcd=1
+
+## 2H. PRACTICAL TEST — gap vector g (7 coords): (a) permutation of gaps g_{n+1}=π(g_n) needs equal multisets; (b) affine g_{n+1}=A·g_n+b over Q, exact, per block
+(a) transitions with equal gap multiset: 5 of 4547
+(b) blocks: {'no solution': 23, 'too short': 1}
+DONE
+DONE exit=0

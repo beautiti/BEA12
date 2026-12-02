@@ -1,0 +1,311 @@
+{
+ "regime": "S4",
+ "n": 230,
+ "type": "I",
+ "N_A": 40,
+ "K": 40,
+ "date_first": "1982-01-19",
+ "date_last": "1986-06-10",
+ "id_first": 8203,
+ "id_last": 8623,
+ "slot_weekdays_tmod7": [
+  2
+ ],
+ "phi_counts": {
+  "1": 2,
+  "2": 222,
+  "3": 1,
+  "4": 4,
+  "5": 1
+ },
+ "h_counts": {
+  "3": 1,
+  "4": 1,
+  "5": 1,
+  "6": 2,
+  "7": 220,
+  "8": 2,
+  "9": 1,
+  "14": 1
+ },
+ "onslot_records": 222,
+ "offslot_records": 8,
+ "transitions": 229,
+ "tr_counts": {
+  "N": 216,
+  "S": 13
+ },
+ "shifted_by_definition": {
+  "D_main(phi_n in slots and t_n+1 = next slot day)": 13,
+  "D1(phi_n+1 not in slots)": 8,
+  "D2(t_n+1 != next slot day after t_n)": 10,
+  "D3(either endpoint off-slot)": 12,
+  "D4(phi_n in slots and h = nominal gap of phi_n), same as D_main": 13
+ },
+ "shifted_list": [
+  {
+   "id": 8531,
+   "date": "1985-07-30",
+   "id_next": 8532,
+   "date_next": "1985-08-02",
+   "h": 3,
+   "phi": 2,
+   "phi_next": 5
+  },
+  {
+   "id": 8532,
+   "date": "1985-08-02",
+   "id_next": 8533,
+   "date_next": "1985-08-06",
+   "h": 4,
+   "phi": 5,
+   "phi_next": 2
+  },
+  {
+   "id": 8538,
+   "date": "1985-09-10",
+   "id_next": 8539,
+   "date_next": "1985-09-19",
+   "h": 9,
+   "phi": 2,
+   "phi_next": 4
+  },
+  {
+   "id": 8539,
+   "date": "1985-09-19",
+   "id_next": 8540,
+   "date_next": "1985-09-26",
+   "h": 7,
+   "phi": 4,
+   "phi_next": 4
+  },
+  {
+   "id": 8540,
+   "date": "1985-09-26",
+   "id_next": 8541,
+   "date_next": "1985-10-03",
+   "h": 7,
+   "phi": 4,
+   "phi_next": 4
+  },
+  {
+   "id": 8541,
+   "date": "1985-10-03",
+   "id_next": 8542,
+   "date_next": "1985-10-10",
+   "h": 7,
+   "phi": 4,
+   "phi_next": 4
+  },
+  {
+   "id": 8542,
+   "date": "1985-10-10",
+   "id_next": 8543,
+   "date_next": "1985-10-15",
+   "h": 5,
+   "phi": 4,
+   "phi_next": 2
+  },
+  {
+   "id": 8544,
+   "date": "1985-10-22",
+   "id_next": 8545,
+   "date_next": "1985-10-30",
+   "h": 8,
+   "phi": 2,
+   "phi_next": 3
+  },
+  {
+   "id": 8545,
+   "date": "1985-10-30",
+   "id_next": 8546,
+   "date_next": "1985-11-05",
+   "h": 6,
+   "phi": 3,
+   "phi_next": 2
+  },
+  {
+   "id": 8553,
+   "date": "1985-12-24",
+   "id_next": 8601,
+   "date_next": "1986-01-07",
+   "h": 14,
+   "phi": 2,
+   "phi_next": 2
+  },
+  {
+   "id": 8615,
+   "date": "1986-04-15",
+   "id_next": 8616,
+   "date_next": "1986-04-21",
+   "h": 6,
+   "phi": 2,
+   "phi_next": 1
+  },
+  {
+   "id": 8616,
+   "date": "1986-04-21",
+   "id_next": 8617,
+   "date_next": "1986-04-28",
+   "h": 7,
+   "phi": 1,
+   "phi_next": 1
+  },
+  {
+   "id": 8617,
+   "date": "1986-04-28",
+   "id_next": 8618,
+   "date_next": "1986-05-06",
+   "h": 8,
+   "phi": 1,
+   "phi_next": 2
+  }
+ ],
+ "skips_between_onslot_records": [
+  {
+   "id": 8553,
+   "date": "1985-12-24",
+   "id_next": 8601,
+   "date_next": "1986-01-07",
+   "h": 14,
+   "phi": 2,
+   "phi_next": 2
+  }
+ ],
+ "cls_counts": {
+  "R": 222,
+  "A": 1,
+  "P": 7
+ },
+ "class_ambiguous_weeks": [],
+ "added_by_definition": {
+  "week starting t%7==0: added": 1,
+  "week starting t%7==1: added": 1,
+  "week starting t%7==2: added": 2,
+  "week starting t%7==3: added": 3,
+  "week starting t%7==4: added": 2,
+  "week starting t%7==5: added": 1,
+  "week starting t%7==6: added": 1,
+  "nearest slot day (tie->p) missing => replaced; added": 1,
+  "nearest slot day (tie->q) missing => replaced; added": 1
+ },
+ "slot_days_in_span": 230,
+ "slot_days_without_record": 8,
+ "x_sorted_strict": 1,
+ "x_in_1_NA": 1,
+ "rank_equals_colex": 230,
+ "z_equals_K_rank_plus_C_minus_1": 230,
+ "z_mod_K_equals_C_minus_1": 230,
+ "C_in_1_K": 230,
+ "C_in_x": 0,
+ "j_counts": {
+  "0": 28,
+  "1": 30,
+  "2": 30,
+  "3": 33,
+  "4": 42,
+  "5": 35,
+  "6": 32
+ },
+ "records_R_ge_C": 121,
+ "records_x5_ge_C": 163,
+ "records_j4": [
+  8206,
+  8208,
+  8210,
+  8212,
+  8231,
+  8239,
+  8246,
+  8248,
+  8303,
+  8307,
+  8314,
+  8320,
+  8321,
+  8327,
+  8331,
+  8349,
+  8404,
+  8405,
+  8406,
+  8410,
+  8411,
+  8419,
+  8423,
+  8430,
+  8439,
+  8450,
+  8508,
+  8513,
+  8520,
+  8522,
+  8524,
+  8532,
+  8539,
+  8550,
+  8551,
+  8601,
+  8611,
+  8612,
+  8616,
+  8618,
+  8621,
+  8622
+ ],
+ "id_jumps": [
+  {
+   "id": 8252,
+   "date": "1982-12-28",
+   "id_next": 8301,
+   "date_next": "1983-01-04",
+   "diff": 49,
+   "kind": "year boundary"
+  },
+  {
+   "id": 8352,
+   "date": "1983-12-27",
+   "id_next": 8401,
+   "date_next": "1984-01-03",
+   "diff": 49,
+   "kind": "year boundary"
+  },
+  {
+   "id": 8452,
+   "date": "1984-12-25",
+   "id_next": 8501,
+   "date_next": "1985-01-01",
+   "diff": 49,
+   "kind": "year boundary"
+  },
+  {
+   "id": 8553,
+   "date": "1985-12-24",
+   "id_next": 8601,
+   "date_next": "1986-01-07",
+   "diff": 48,
+   "kind": "year boundary"
+  }
+ ],
+ "gaps_within_year_and_id_diff": [
+  [
+   8538,
+   8539,
+   1
+  ],
+  [
+   8544,
+   8545,
+   1
+  ],
+  [
+   8617,
+   8618,
+   1
+  ]
+ ],
+ "rows_stored_unsorted_in_file": [
+  8316
+ ],
+ "hour_23": "no time column in the file: not verifiable from the data"
+}

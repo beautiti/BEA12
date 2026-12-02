@@ -1,0 +1,7 @@
+CHECK 10.11
+TASK: 10.11 לחשב את Corr(z_t, dz_t) ב־S11.
+Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
+
+=== Definition ===
+Pearson Corr(z_t, dz_t) for t = 0..n-2 over S11
+Corr = -0.694170

@@ -1,0 +1,69 @@
+{
+ "regime": "S2",
+ "n": 3,
+ "type": "II",
+ "N_A": 36,
+ "K": 8,
+ "date_first": "1971-12-07",
+ "date_last": "1971-12-21",
+ "id_first": 7149,
+ "id_last": 7151,
+ "slot_weekdays_tmod7": [
+  2
+ ],
+ "phi_counts": {
+  "2": 3
+ },
+ "h_counts": {
+  "7": 2
+ },
+ "onslot_records": 3,
+ "offslot_records": 0,
+ "transitions": 2,
+ "tr_counts": {
+  "N": 2,
+  "S": 0
+ },
+ "shifted_by_definition": {
+  "D_main(phi_n in slots and t_n+1 = next slot day)": 0,
+  "D1(phi_n+1 not in slots)": 0,
+  "D2(t_n+1 != next slot day after t_n)": 0,
+  "D3(either endpoint off-slot)": 0,
+  "D4(phi_n in slots and h = nominal gap of phi_n), same as D_main": 0
+ },
+ "shifted_list": [],
+ "skips_between_onslot_records": [],
+ "cls_counts": {
+  "R": 3
+ },
+ "class_ambiguous_weeks": [],
+ "added_by_definition": {
+  "week starting t%7==0: added": 0,
+  "week starting t%7==1: added": 0,
+  "week starting t%7==2: added": 0,
+  "week starting t%7==3: added": 0,
+  "week starting t%7==4: added": 0,
+  "week starting t%7==5: added": 0,
+  "week starting t%7==6: added": 0
+ },
+ "slot_days_in_span": 3,
+ "slot_days_without_record": 0,
+ "x_sorted_strict": 1,
+ "x_in_1_NA": 1,
+ "rank_equals_colex": 3,
+ "z_equals_K_rank_plus_C_minus_1": 3,
+ "z_mod_K_equals_C_minus_1": 3,
+ "C_in_1_K": 3,
+ "C_in_x": 1,
+ "j_counts": {
+  "0": 2,
+  "1": 1
+ },
+ "records_R_ge_C": 3,
+ "records_x5_ge_C": 3,
+ "records_j4": [],
+ "id_jumps": [],
+ "gaps_within_year_and_id_diff": [],
+ "rows_stored_unsorted_in_file": [],
+ "hour_23": "no time column in the file: not verifiable from the data"
+}

@@ -1,0 +1,6 @@
+CHECK 13.6
+TASK: 13.6 לחשב את Min_Singular_Value(M_inc), ולבדוק את מטריצת Gram.
+X_coord = S11 rows x [Q,W,E,R,T,y,Abc] (1749x7); M_inc = row-incidence of x values (1749x37); M_full = [M_inc | onehot(Abc)] (1749x44)
+Min singular value = 13.600619 ; sqrt(min eigenvalue of Gram) = 13.600619
+Gram = M^T M: diag equals value frequencies: True ; equals co-occurrence matrix: True ; symmetric: True
+Gram row sums = 6*freq: True ; trace = 10494 ; positive definite: True

@@ -1,0 +1,22 @@
+J1. joint states x_t = (s0..s6, C, phi, Delta) for t = 2..1749: 1748 ; distinct: 1748
+    distinct (s, C) alone: 1748 ; distinct s alone: 1748
+J2. directed transition graph on joint states: vertices 1748 ; edges 1747 ; max out-degree 1 ; max in-degree 1 ; simple directed path: True ; b0 = 1 ; b1 = 0
+    -> every joint state occurs once, so the transition graph is one directed path: no cycle, b1 = 0; any homology of this
+       graph (path homology included) is that of a path. A threshold filtration "edges counted >= k" keeps nothing for k >= 2,
+       since every edge is counted exactly 1 time(s).
+J3. weekly vectors v_k in {0..7}^7 (pasted proposal): weeks with observations 809 ; distinct vectors 250 ; coordinates per vector: 7 values of C or 0; entries of s in the vector: 0 of 7 (s is not encoded)
+J4. distinct weekly support sets (offsets from Tuesday) that occur: 12
+      ['Sat', 'Tue']: 565
+      ['Sat', 'Thu', 'Tue']: 137
+      ['Sun', 'Tue']: 34
+      ['Sat', 'Wed']: 18
+      ['Sat']: 15
+      ['Sat', 'Thu']: 13
+      ['Thu', 'Tue']: 11
+      ['Mon', 'Sat', 'Tue']: 6
+      ['Mon', 'Sat', 'Wed']: 3
+      ['Sun', 'Thu', 'Tue']: 3
+      ['Tue']: 3
+      ['Fri', 'Tue']: 1
+    nonempty proper subsets of occurring sets that do NOT occur: [['Wed'], ['Thu'], ['Fri'], ['Sun'], ['Mon'], ['Mon', 'Tue'], ['Mon', 'Wed'], ['Sun', 'Thu'], ['Mon', 'Sat']]
+    occurring sets closed under taking nonempty subsets (abstract simplicial complex): False

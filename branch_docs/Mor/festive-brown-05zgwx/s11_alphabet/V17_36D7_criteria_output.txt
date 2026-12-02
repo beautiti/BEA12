@@ -1,0 +1,10 @@
+V-representation: 8 vertices 36*e_i, i = 0..7
+H-representation: equation m0 + ... + m7 = 36 ; 8 facet inequalities m_i >= 0 (facet i = vertices except 36*e_i)
+affine rank of the 8 vertices: 7 (7 = affinely independent -> conv is a single 7-simplex)
+non-empty faces = non-empty vertex subsets: 255 = 2^8 - 1 = 255 ; each subset spans its own face with exactly that vertex set: True -> face lattice is the Boolean lattice B_8
+f-vector sum 255
+normalized volume (7! x Euclidean volume in the coordinates m0..m6) = 36^7 = 78364164096 ; lattice simplex is a unimodular simplex dilated by 36
+vertices of Q contained in I: 0 of 8
+analogue N=10 K=3 k=4: |Q| = 2002 ; |I| = 483 ; lattice points of Q inside conv(I) = 483 ; not in I = 0 ; examples []
+analogue N=12 K=4 k=5: |Q| = 12376 ; |I| = 2216 ; lattice points of Q inside conv(I) = 2216 ; not in I = 0 ; examples []
+-> I is lattice-convex (I = conv(I) cap Z^n) on an analogue iff 'not in I' = 0

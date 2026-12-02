@@ -1,0 +1,160 @@
+=== (א) φ -> C ===
+whole system key (seg,φ) -> C: (keys, contradicting keys, keys with >=2 records) = (45, 38, 38)
+  S1 K=39 φ=1: records=170 distinct C=38 missing C values=[37]
+  S1: C values missing in the whole regime: [37]
+  S2 K=8 φ=1: records=3 distinct C=3 missing C values=[2, 3, 4, 5, 7]  [records < K: missing values are forced by counting]
+  S2: C values missing in the whole regime: [2, 3, 4, 5, 7]
+  S3 K=39 φ=1: records=521 distinct C=39 missing C values=[]
+  S3: C values missing in the whole regime: []
+  S4 K=40 φ=0: records=2 distinct C=2 missing C values=38 values  [records < K: missing values are forced by counting]
+  S4 K=40 φ=1: records=222 distinct C=40 missing C values=[]
+  S4 K=40 φ=2: records=1 distinct C=1 missing C values=39 values  [records < K: missing values are forced by counting]
+  S4 K=40 φ=3: records=4 distinct C=4 missing C values=36 values  [records < K: missing values are forced by counting]
+  S4 K=40 φ=4: records=1 distinct C=1 missing C values=39 values  [records < K: missing values are forced by counting]
+  S4: C values missing in the whole regime: []
+  S5 K=42 φ=0: records=2 distinct C=2 missing C values=40 values  [records < K: missing values are forced by counting]
+  S5 K=42 φ=1: records=213 distinct C=42 missing C values=[]
+  S5 K=42 φ=2: records=6 distinct C=6 missing C values=36 values  [records < K: missing values are forced by counting]
+  S5 K=42 φ=3: records=9 distinct C=8 missing C values=34 values  [records < K: missing values are forced by counting]
+  S5: C values missing in the whole regime: []
+  S6 K=45 φ=0: records=1 distinct C=1 missing C values=44 values  [records < K: missing values are forced by counting]
+  S6 K=45 φ=1: records=135 distinct C=41 missing C values=[9, 14, 35, 43]
+  S6 K=45 φ=2: records=6 distinct C=5 missing C values=40 values  [records < K: missing values are forced by counting]
+  S6 K=45 φ=3: records=5 distinct C=4 missing C values=41 values  [records < K: missing values are forced by counting]
+  S6: C values missing in the whole regime: [9, 14, 43]
+  S7 K=49 φ=0: records=1 distinct C=1 missing C values=48 values  [records < K: missing values are forced by counting]
+  S7 K=49 φ=1: records=323 distinct C=49 missing C values=[]
+  S7 K=49 φ=2: records=7 distinct C=6 missing C values=43 values  [records < K: missing values are forced by counting]
+  S7 K=49 φ=3: records=23 distinct C=17 missing C values=32 values  [records < K: missing values are forced by counting]
+  S7: C values missing in the whole regime: []
+  S8 K=45 φ=1: records=187 distinct C=45 missing C values=[]
+  S8 K=45 φ=2: records=5 distinct C=5 missing C values=40 values  [records < K: missing values are forced by counting]
+  S8 K=45 φ=3: records=1 distinct C=1 missing C values=44 values  [records < K: missing values are forced by counting]
+  S8 K=45 φ=4: records=11 distinct C=9 missing C values=36 values  [records < K: missing values are forced by counting]
+  S8 K=45 φ=5: records=177 distinct C=45 missing C values=[]
+  S8 K=45 φ=6: records=3 distinct C=3 missing C values=42 values  [records < K: missing values are forced by counting]
+  S8: C values missing in the whole regime: []
+  S9 K=10 φ=0: records=1 distinct C=1 missing C values=[1, 3, 4, 5, 6, 7, 8, 9, 10]  [records < K: missing values are forced by counting]
+  S9 K=10 φ=1: records=246 distinct C=10 missing C values=[]
+  S9 K=10 φ=2: records=12 distinct C=7 missing C values=[3, 7, 9]
+  S9 K=10 φ=3: records=34 distinct C=10 missing C values=[]
+  S9 K=10 φ=4: records=6 distinct C=5 missing C values=[1, 3, 4, 7, 8]  [records < K: missing values are forced by counting]
+  S9 K=10 φ=5: records=246 distinct C=10 missing C values=[]
+  S9 K=10 φ=6: records=4 distinct C=3 missing C values=[2, 4, 5, 6, 8, 9, 10]  [records < K: missing values are forced by counting]
+  S9: C values missing in the whole regime: []
+  S10 K=8 φ=1: records=101 distinct C=8 missing C values=[]
+  S10 K=8 φ=2: records=4 distinct C=3 missing C values=[1, 2, 3, 6, 8]  [records < K: missing values are forced by counting]
+  S10 K=8 φ=3: records=11 distinct C=6 missing C values=[5, 7]
+  S10 K=8 φ=5: records=102 distinct C=8 missing C values=[]
+  S10 K=8 φ=6: records=3 distinct C=3 missing C values=[1, 2, 3, 5, 7]  [records < K: missing values are forced by counting]
+  S10: C values missing in the whole regime: []
+  S11 K=7 φ=0: records=9 distinct C=7 missing C values=[]
+  S11 K=7 φ=1: records=760 distinct C=7 missing C values=[]
+  S11 K=7 φ=2: records=21 distinct C=6 missing C values=[3]
+  S11 K=7 φ=3: records=164 distinct C=7 missing C values=[]
+  S11 K=7 φ=4: records=1 distinct C=1 missing C values=[1, 2, 3, 4, 6, 7]  [records < K: missing values are forced by counting]
+  S11 K=7 φ=5: records=757 distinct C=7 missing C values=[]
+  S11 K=7 φ=6: records=37 distinct C=7 missing C values=[]
+  S11: C values missing in the whole regime: []
+
+=== (ב) id mod q -> C_{n+1} ===
+id_{n+1}-id_n over 4547 within-regime transitions: {1: 4515, 83: 1, 49: 22, 51: 1, 48: 4, 50: 2, 2: 1, -8899: 1}
+q=2:
+    S1: base(38, 35) id_n(68, 51) id_n+1(68, 51) samePartition=True
+    S2: base(2, 0) id_n(2, 0) id_n+1(2, 0) samePartition=True
+    S3: base(39, 39) id_n(77, 75) id_n+1(77, 75) samePartition=False
+    S4: base(48, 39) id_n(81, 59) id_n+1(81, 59) samePartition=False
+    S5: base(57, 42) id_n(91, 61) id_n+1(91, 61) samePartition=True
+    S6: base(53, 35) id_n(78, 40) id_n+1(78, 40) samePartition=True
+    S7: base(74, 53) id_n(124, 91) id_n+1(123, 91) samePartition=False
+    S8: base(110, 84) id_n(113, 84) id_n+1(113, 84) samePartition=True
+    S9: base(47, 32) id_n(78, 52) id_n+1(78, 52) samePartition=True
+    S10: base(28, 21) id_n(47, 29) id_n+1(47, 29) samePartition=True
+    S11: base(42, 36) id_n(73, 60) id_n+1(73, 60) samePartition=True
+    ALL: base(538, 416) id_n(832, 602) id_n+1(831, 602) samePartition=False
+q=3:
+    S1: base(38, 35) id_n(92, 52) id_n+1(92, 51) samePartition=False
+    S2: base(2, 0) id_n(2, 0) id_n+1(2, 0) samePartition=True
+    S3: base(39, 39) id_n(112, 108) id_n+1(113, 109) samePartition=False
+    S4: base(48, 39) id_n(108, 63) id_n+1(108, 64) samePartition=False
+    S5: base(57, 42) id_n(115, 57) id_n+1(115, 57) samePartition=True
+    S6: base(53, 35) id_n(98, 36) id_n+1(98, 36) samePartition=True
+    S7: base(74, 53) id_n(164, 103) id_n+1(163, 104) samePartition=False
+    S8: base(110, 84) id_n(224, 116) id_n+1(224, 116) samePartition=True
+    S9: base(47, 32) id_n(101, 70) id_n+1(101, 70) samePartition=True
+    S10: base(28, 21) id_n(62, 47) id_n+1(62, 47) samePartition=True
+    S11: base(42, 36) id_n(102, 77) id_n+1(102, 77) samePartition=True
+    ALL: base(538, 416) id_n(1180, 729) id_n+1(1180, 731) samePartition=False
+q=7:
+    S1: base(38, 35) id_n(131, 29) id_n+1(131, 29) samePartition=False
+    S2: base(2, 0) id_n(2, 0) id_n+1(2, 0) samePartition=True
+    S3: base(39, 39) id_n(232, 151) id_n+1(231, 152) samePartition=False
+    S4: base(48, 39) id_n(166, 48) id_n+1(164, 49) samePartition=False
+    S5: base(57, 42) id_n(166, 49) id_n+1(167, 49) samePartition=False
+    S6: base(53, 35) id_n(123, 20) id_n+1(121, 22) samePartition=False
+    S7: base(74, 53) id_n(240, 91) id_n+1(239, 90) samePartition=False
+    S8: base(110, 84) id_n(298, 71) id_n+1(298, 71) samePartition=True
+    S9: base(47, 32) id_n(189, 129) id_n+1(189, 129) samePartition=True
+    S10: base(28, 21) id_n(113, 57) id_n+1(113, 57) samePartition=True
+    S11: base(42, 36) id_n(197, 150) id_n+1(197, 150) samePartition=True
+    ALL: base(538, 416) id_n(1857, 795) id_n+1(1852, 798) samePartition=False
+q=14:
+    S1: base(38, 35) id_n(151, 15) id_n+1(150, 16) samePartition=False
+    S2: base(2, 0) id_n(2, 0) id_n+1(2, 0) samePartition=True
+    S3: base(39, 39) id_n(344, 134) id_n+1(341, 135) samePartition=False
+    S4: base(48, 39) id_n(193, 30) id_n+1(194, 29) samePartition=False
+    S5: base(57, 42) id_n(194, 35) id_n+1(194, 35) samePartition=False
+    S6: base(53, 35) id_n(131, 13) id_n+1(131, 13) samePartition=True
+    S7: base(74, 53) id_n(289, 58) id_n+1(288, 59) samePartition=False
+    S8: base(110, 84) id_n(299, 70) id_n+1(299, 70) samePartition=True
+    S9: base(47, 32) id_n(285, 134) id_n+1(285, 134) samePartition=True
+    S10: base(28, 21) id_n(138, 50) id_n+1(138, 50) samePartition=True
+    S11: base(42, 36) id_n(329, 246) id_n+1(329, 246) samePartition=True
+    ALL: base(538, 416) id_n(2355, 785) id_n+1(2351, 787) samePartition=False
+q=49:
+    S1: base(38, 35) id_n(167, 2) id_n+1(167, 2) samePartition=True
+    S2: base(2, 0) id_n(2, 0) id_n+1(2, 0) samePartition=True
+    S3: base(39, 39) id_n(462, 54) id_n+1(458, 57) samePartition=False
+    S4: base(48, 39) id_n(221, 8) id_n+1(221, 8) samePartition=True
+    S5: base(57, 42) id_n(217, 12) id_n+1(217, 12) samePartition=True
+    S6: base(53, 35) id_n(138, 8) id_n+1(138, 8) samePartition=True
+    S7: base(74, 53) id_n(332, 21) id_n+1(331, 20) samePartition=False
+    S8: base(110, 84) id_n(369, 13) id_n+1(369, 13) samePartition=True
+    S9: base(47, 32) id_n(454, 74) id_n+1(454, 74) samePartition=True
+    S10: base(28, 21) id_n(198, 20) id_n+1(198, 20) samePartition=True
+    S11: base(42, 36) id_n(800, 448) id_n+1(800, 448) samePartition=True
+    ALL: base(538, 416) id_n(3360, 660) id_n+1(3355, 662) samePartition=False
+
+id ≡ n - 575 in counter period, so id mod q is the record index n mod q (shifted). Check id mod q == (n-575) mod q for all n>=?:
+  counter-period records 2948 id == n-575: 2948
+
+minimal q (<=4600) such that key (seg,C_n,φ_{n+1}, id_n mod q) -> C_{n+1} has 0 contradictions:
+  S1: transitions=169 minimal q=78: keys=169, keys shared by >=2 transitions=0, transitions in shared keys=0
+  S2: transitions=2 minimal q=1: keys=2, keys shared by >=2 transitions=0, transitions in shared keys=0
+  S3: transitions=520 minimal q=373: keys=520, keys shared by >=2 transitions=0, transitions in shared keys=0
+  S4: transitions=229 minimal q=134: keys=229, keys shared by >=2 transitions=0, transitions in shared keys=0
+  S5: transitions=229 minimal q=68: keys=229, keys shared by >=2 transitions=0, transitions in shared keys=0
+  S6: transitions=146 minimal q=35: keys=146, keys shared by >=2 transitions=0, transitions in shared keys=0
+  S7: transitions=353 minimal q=153: keys=353, keys shared by >=2 transitions=0, transitions in shared keys=0
+  S8: transitions=383 minimal q=121: keys=383, keys shared by >=2 transitions=0, transitions in shared keys=0
+  S9: transitions=548 minimal q=406: keys=548, keys shared by >=2 transitions=0, transitions in shared keys=0
+  S10: transitions=220 minimal q=151: keys=220, keys shared by >=2 transitions=0, transitions in shared keys=0
+  S11: transitions=1748 minimal q=1645: keys=1747, keys shared by >=2 transitions=1, transitions in shared keys=2
+  ALL: transitions=4547 minimal q=1645: keys=4546, keys shared by >=2 transitions=1, transitions in shared keys=2
+
+=== (ג) C ו-x: האם C פונקציה של x? (מפתחות x שחוזרים בתוך משטר) ===
+  S1: distinct x=170, x values occurring >=2 times=0, of them with different C=0
+  S2: distinct x=3, x values occurring >=2 times=0, of them with different C=0
+  S3: distinct x=520, x values occurring >=2 times=1, of them with different C=0
+  S4: distinct x=230, x values occurring >=2 times=0, of them with different C=0
+  S5: distinct x=230, x values occurring >=2 times=0, of them with different C=0
+  S6: distinct x=147, x values occurring >=2 times=0, of them with different C=0
+  S7: distinct x=354, x values occurring >=2 times=0, of them with different C=0
+  S8: distinct x=384, x values occurring >=2 times=0, of them with different C=0
+  S9: distinct x=548, x values occurring >=2 times=1, of them with different C=1
+  S10: distinct x=220, x values occurring >=2 times=1, of them with different C=1
+  S11: distinct x=1749, x values occurring >=2 times=0, of them with different C=0
+  ALL (seg,x)->C: 4555 2 3
+  ALL (seg,j)->C: 64 62 62
+  ALL (seg,C)->j: 323 277 312
+DONE exit=0

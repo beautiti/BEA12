@@ -1,0 +1,51 @@
+[IN] data R1/data/jspreadsheet.xlsx sha256 92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a
+[IN] certificate origin/claude/simplex-merge-identity-iilny6:geometric_study/1_hull_certificate.json sha256 955447d6546d6f0d91fe473a7fd27b26e2d39708f5ce89bd14c3355d530c48d8
+[IN] cross-check origin/claude/simplex-merge-identity-iilny6:geometric_study/4_time_layer_v6.txt sha256 372bcfd54a1fdfa5d5cfb3d7f578d8f8f8d7d6c9e6d54d0b1f95eda0781917eb
+[IN] python 3.13.18 ; numpy 2.5.3 ; openpyxl 3.1.5
+[R0] rows in file 4558 ; distinct dates 4558
+[R1] S11 = records dated 2011-03-05 .. 2026-11-07 : N = 1749
+[R2] every m in Q ∩ Lambda (sum 36, m >= 0): True ; every m satisfies all 128 inequalities (m in P_128): True
+[R3] distinct m: 1749 of 1749 ; distinct (x, C): 1749 ; distinct x: 1749
+[R4] Psi^-1(m_n, j_n) = (x_n, C_n): 1749 of 1749
+[R5] fibre sizes f_n: {1: 746, 2: 638, 3: 308, 4: 56, 5: 1}
+[R6] cells j_n: {0: 1073, 1: 526, 2: 126, 3: 24}
+[R7] C in x (m in S_dup): 294 ; of these with f = 1: 294
+[R8] L4 check: C not in x  =>  f >= j + 1 : violations 0 of 1455
+[R9] m with a zero coordinate: 880 ; S_dup points with no tight facet (would be interior): 0
+[R10] |F(m_n)| (tight facets) distribution: {0: 820, 1: 554, 2: 212, 3: 61, 4: 63, 5: 17, 6: 6, 8: 11, 9: 3, 16: 2}
+[R11] dim of minimal face distribution: {2: 6, 3: 40, 4: 117, 5: 212, 6: 554, 7: 820} ; states that are vertices of P_128 (dim 0): 0
+[R12] facets of P_128 tight at >= 1 state: 77 of 128
+[R13] distinct carrier faces (distinct tight-facet sets, incl. the interior) among the 1749 states: 133
+[R14] classes: {'interior': 820, 'boundary': 635, 'inner boundary (C in x)': 294}
+[S1] steps N-1 = 1748 ; every v_n in A_7 (sum of coordinates 0): True
+[S2] sum of all step vectors = m_N-1 - m_0 (telescoping): [0, -3, 13, -1, 2, -2, -4, -5] == [0, -3, 13, -1, 2, -2, -4, -5] : True ; it is the zero vector: False
+[S3] lattice move distance d_M = (1/2)||v_n||_1 : min 3 max 30 ; ||v_n||_1 min 6 max 60 ; single lattice edges e_a - e_b: 0
+[S4] max d_M over S = max over vertex pairs of P_128 (convexity of the L1 norm): 32
+[S5] h_n+1 ≡ phi_n+1 - phi_n (mod 7) for all 1748 steps: True ; phi_n counts {0: 37, 1: 9, 2: 760, 3: 21, 4: 164, 5: 1, 6: 757} ; h counts {2: 346, 3: 737, 4: 594, 5: 64, 7: 2, 9: 1, 11: 1, 21: 1, 33: 1, 39: 1} ; steps with h >= 7: 7
+[S6] consecutive steps: Delta = (||dx||_1 + |dC|) - ||dy||_1 >= 0 at all steps: True ; Delta distribution {0: 1236, 2: 244, 4: 124, 6: 84, 8: 50, 10: 9, 12: 1}
+[S7] L3: steps with j_n = j_n+1: 829 ; of them with Delta = 0 (isometry): 829 ; by cell: {0: 657, 1: 158, 2: 14}
+[S8] steps with j_n != j_n+1: 919 ; of them Delta = 0: 407 ; Delta > 0: 512
+[S9] L2 on all pairs of S11: 1528626 pairs (= N(N-1)/2 = 1528626) ; violations of ||dy||_1 <= ||dx||_1 + |dC| : 0
+[S10] cell transitions (j_n, j_n+1): {(0, 0): 657, (0, 1): 327, (0, 2): 74, (0, 3): 15, (1, 0): 325, (1, 1): 158, (1, 2): 35, (1, 3): 7, (2, 0): 77, (2, 1): 33, (2, 2): 14, (2, 3): 2, (3, 0): 14, (3, 1): 7, (3, 2): 3}
+[S11] fibre transitions (f_n, f_n+1): {(1, 1): 303, (1, 2): 289, (1, 3): 129, (1, 4): 25, (2, 1): 281, (2, 2): 233, (2, 3): 100, (2, 4): 22, (2, 5): 1, (3, 1): 135, (3, 2): 99, (3, 3): 65, (3, 4): 9, (4, 1): 26, (4, 2): 16, (4, 3): 14, (5, 1): 1}
+[S12] carrier-face transitions: distinct (F(m_n), F(m_n+1)) pairs: 424 ; nodes used (distinct carrier faces): 133
+[F1] pairs (n, n') where an alternative fibre member (x', C') of m_n has x' = x_n' (n != n'): 1 ; list: [(755, 455, [2, 5, 10, 12, 18, 26], 6, 4, '2989', '2689')]
+[J01] sum over fibre sizes of #states = N: 1749 = 1749 : PASS
+[J02] sum over cells j of #states = N: 1749 = 1749 : PASS
+[J03] sum over minimal-face dimensions of #states = N: 1749 = 1749 : PASS
+[J04] sum over |F(m)| classes of #states = N: 1749 = 1749 : PASS
+[J05] interior + boundary + inner boundary = N: 1749 = 1749 : PASS
+[J06] sum over carrier faces of #states = N: 1749 = 1749 : PASS
+[J07] sum over phi classes of #states = N: 1749 = 1749 : PASS
+[J08] sum over h classes of #steps = N - 1: 1748 = 1748 : PASS
+[J09] sum of the cell-transition matrix = N - 1: 1748 = 1748 : PASS
+[J10] sum of the fibre-transition matrix = N - 1: 1748 = 1748 : PASS
+[J11] sum over Delta values of #steps = N - 1: 1748 = 1748 : PASS
+[J12] same-cell steps + cell-changing steps = N - 1: 1748 = 1748 : PASS
+[J13] isometries (Delta = 0) = same-cell isometries + cell-changing isometries: 1236 = 1236 : PASS
+[J14] row sums of the cell-transition matrix = #states with j_n = j (n <= N-2), summed: 1748 = 1748 : PASS
+[J15] pairs of S11 = N(N-1)/2: 1528626 = 1528626 : PASS
+[J16] C in x states + C not in x states = N: 1749 = 1749 : PASS
+[J17] telescoping: sum_n v_n = m_N-1 - m_0: [0, -3, 13, -1, 2, -2, -4, -5] = [0, -3, 13, -1, 2, -2, -4, -5] : PASS
+[JL] S11 ledger: 17 PASS of 17
+[X1] v6 states table rows 1749 ; rows equal to this recomputation in (m, j, f): 1749

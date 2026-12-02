@@ -1,0 +1,68 @@
+## 0. Is the regime (hence Omega_n) a function of the date? segments as date intervals:
+[('S1', '1968-09-03', '1971-11-30'), ('S2', '1971-12-07', '1971-12-21'), ('S3', '1972-01-04', '1982-01-12'), ('S4', '1982-01-19', '1986-06-10'), ('S5', '1986-06-17', '1990-11-06'), ('S6', '1990-11-13', '1993-09-07'), ('S7', '1993-09-14', '2000-07-04'), ('S8', '2000-07-08', '2004-03-09'), ('S9', '2004-03-12', '2009-02-24'), ('S10', '2009-02-28', '2011-03-01'), ('S11', '2011-03-05', '2026-11-07')]
+intervals disjoint and ordered: True
+
+## 1. C ← x (same record): exact constraints
+S1| type I rows=170 | C∉x: 170 | C<=x_k counts [20, 46, 73, 94, 121, 153]
+S2| type II rows=3 | C∉x: 2 | C<=x_k counts [2, 3, 3, 3, 3, 3]
+S3| type I rows=521 | C∉x: 521 | C<=x_k counts [85, 158, 238, 302, 364, 449]
+S4| type I rows=230 | C∉x: 230 | C<=x_k counts [28, 58, 88, 121, 163, 198]
+S5| type I rows=230 | C∉x: 230 | C<=x_k counts [40, 68, 93, 128, 162, 201]
+S6| type I rows=147 | C∉x: 147 | C<=x_k counts [22, 38, 55, 81, 97, 122]
+S7| type I rows=354 | C∉x: 354 | C<=x_k counts [42, 97, 155, 203, 253, 296]
+S8| type I rows=384 | C∉x: 384 | C<=x_k counts [51, 93, 146, 214, 272, 326]
+S9| type II rows=549 | C∉x: 454 | C<=x_k counts [232, 411, 519, 547, 549, 549]
+S10| type II rows=221 | C∉x: 167 | C<=x_k counts [134, 203, 220, 221, 221, 221]
+S11| type II rows=1749 | C∉x: 1455 | C<=x_k counts [1073, 1599, 1725, 1749, 1749, 1749]
+
+## 2. C ← weekday φ (same record): for each weekday with >= 3K records, C values that never occur
+S1| K=39 | φ=1:n=170 missing [37]
+S2| K=8 | φ=1:n=3
+S3| K=39 | φ=1:n=521
+S4| K=40 | φ=0:n=2 ; φ=1:n=222 ; φ=2:n=1 ; φ=3:n=4 ; φ=4:n=1
+S5| K=42 | φ=0:n=2 ; φ=1:n=213 ; φ=2:n=6 ; φ=3:n=9
+S6| K=45 | φ=0:n=1 ; φ=1:n=135 missing [9, 14, 35, 43] ; φ=2:n=6 ; φ=3:n=5
+S7| K=49 | φ=0:n=1 ; φ=1:n=323 ; φ=2:n=7 ; φ=3:n=23
+S8| K=45 | φ=1:n=187 ; φ=2:n=5 ; φ=3:n=1 ; φ=4:n=11 ; φ=5:n=177 ; φ=6:n=3
+S9| K=10 | φ=0:n=1 ; φ=1:n=246 ; φ=2:n=12 ; φ=3:n=34 ; φ=4:n=6 ; φ=5:n=246 ; φ=6:n=4
+S10| K=8 | φ=1:n=101 ; φ=2:n=4 ; φ=3:n=11 ; φ=5:n=102 ; φ=6:n=3
+S11| K=7 | φ=0:n=9 ; φ=1:n=760 ; φ=2:n=21 missing [3] ; φ=3:n=164 ; φ=4:n=1 ; φ=5:n=757 ; φ=6:n=37
+
+## 3. C_{n+1} ← (C_n, φ_{n+1}) and the added effect of id mod q, with control (id taken from the next record)
+S1| base(C_n,φ)=35/38 ; q=2: with id 51/68 | control 51/68 ; q=3: with id 51/92 | control 52/91 ; q=7: with id 29/131 | control 29/131 ; q=14: with id 16/150 | control 17/149 ; q=49: with id 2/167 | control 2/167
+S3| base(C_n,φ)=39/39 ; q=2: with id 75/77 | control 75/77 ; q=3: with id 109/113 | control 108/113 ; q=7: with id 152/231 | control 154/231 ; q=14: with id 135/341 | control 136/341 ; q=49: with id 57/458 | control 56/460
+S4| base(C_n,φ)=39/48 ; q=2: with id 59/81 | control 58/81 ; q=3: with id 64/108 | control 65/108 ; q=7: with id 49/164 | control 48/163 ; q=14: with id 29/194 | control 29/193 ; q=49: with id 8/221 | control 8/221
+S5| base(C_n,φ)=42/57 ; q=2: with id 61/91 | control 61/91 ; q=3: with id 57/115 | control 57/115 ; q=7: with id 49/167 | control 47/169 ; q=14: with id 35/194 | control 33/196 ; q=49: with id 12/217 | control 11/218
+S6| base(C_n,φ)=35/53 ; q=2: with id 40/78 | control 40/78 ; q=3: with id 36/98 | control 36/98 ; q=7: with id 22/121 | control 20/123 ; q=14: with id 13/131 | control 12/132 ; q=49: with id 8/138 | control 7/139
+S7| base(C_n,φ)=53/74 ; q=2: with id 91/123 | control 91/123 ; q=3: with id 104/163 | control 104/163 ; q=7: with id 90/239 | control 89/239 ; q=14: with id 59/288 | control 59/287 ; q=49: with id 20/331 | control 19/331
+S8| base(C_n,φ)=84/110 ; q=2: with id 84/113 | control 84/113 ; q=3: with id 116/224 | control 116/224 ; q=7: with id 71/298 | control 71/298 ; q=14: with id 70/299 | control 70/299 ; q=49: with id 13/369 | control 13/369
+S9| base(C_n,φ)=32/47 ; q=2: with id 52/78 | control 52/78 ; q=3: with id 70/101 | control 70/101 ; q=7: with id 129/189 | control 129/189 ; q=14: with id 134/285 | control 134/285 ; q=49: with id 74/454 | control 74/454
+S10| base(C_n,φ)=21/28 ; q=2: with id 29/47 | control 29/47 ; q=3: with id 47/62 | control 47/62 ; q=7: with id 57/113 | control 57/113 ; q=14: with id 50/138 | control 50/138 ; q=49: with id 20/198 | control 20/198
+S11| base(C_n,φ)=36/42 ; q=2: with id 60/73 | control 60/73 ; q=3: with id 77/102 | control 77/102 ; q=7: with id 150/197 | control 150/197 ; q=14: with id 246/329 | control 246/329 ; q=49: with id 448/800 | control 448/800
+
+## 4. C_n ← id_n mod q (same record): conflicts with id vs control (id of next record), q in {2,3,7,14,49}
+S1| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
+S2| q=2: id 1/2 control 1/2 ; q=3: id 0/3 control 1/2 ; q=7: id 0/3 control 0/3 ; q=14: id 0/3 control 0/3 ; q=49: id 0/3 control 0/3
+S3| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
+S4| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
+S5| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
+S6| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 48/49 control 48/49
+S7| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
+S8| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
+S9| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
+S10| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
+S11| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
+
+## 5. exact relation C ≡ a·id + b (mod K) inside each regime (all a,b)
+S1| K=39 solutions=[]
+S2| K=8 solutions=[]
+S3| K=39 solutions=[]
+S4| K=40 solutions=[]
+S5| K=42 solutions=[]
+S6| K=45 solutions=[]
+S7| K=49 solutions=[]
+S8| K=45 solutions=[]
+S9| K=10 solutions=[]
+S10| K=8 solutions=[]
+S11| K=7 solutions=[]
+DONE

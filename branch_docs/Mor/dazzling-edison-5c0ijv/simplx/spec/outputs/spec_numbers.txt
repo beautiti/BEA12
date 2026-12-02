@@ -1,0 +1,39 @@
+[N1] raw rows: 4558; S11 states: 1749; S11 transitions: 1748; dates 2011-03-05 .. 2026-11-07
+[N2] S11 max number: 37; Abc range: 1..7
+[N3] S11 states per weekday (1=Sun..7=Sat): {1: 37, 2: 9, 3: 760, 4: 21, 5: 164, 6: 1, 7: 757}; sum 1749
+[N4] |Delta| = C(37,6) = 2,324,784; |D| = |Delta| * 7 * 7 = 113,914,416
+[N5] calendar identity w_(t+1) = w_t + (day gap) mod 7 holds on every S11 transition: True
+[N6] number of distinct w_(t+1) for each w_t: {1: 2, 2: 1, 3: 5, 4: 1, 5: 3, 6: 1, 7: 5}
+[N7] S11 states with C = Abc equal to an element of x (C and x on the same number line): 294
+[N8] distinct states (x,C,w): 1749; distinct x: 1749; distinct (x,C): 1749
+[N9] ordered pairs of distinct observed states comparable in the Gale order on x: 516,111 of 3,057,252
+[N10] unknowns per target coordinate for a polynomial map of total degree <= d in 8 variables, C(8+d,d), versus n-1 = 1748 equations:
+      d=1:     9 unknowns -> more equations than unknowns (falsifiable)
+      d=2:    45 unknowns -> more equations than unknowns (falsifiable)
+      d=3:   165 unknowns -> more equations than unknowns (falsifiable)
+      d=4:   495 unknowns -> more equations than unknowns (falsifiable)
+      d=5:  1287 unknowns -> more equations than unknowns (falsifiable)
+      d=6:  3003 unknowns -> unknowns >= equations (any data fit; not falsifiable)
+      d=7:  6435 unknowns -> unknowns >= equations (any data fit; not falsifiable)
+[N11] skew product per C-fibre: affine map in 6 free gap coordinates per target = 7 unknowns; transitions per source value of C: {1: 242, 2: 248, 3: 256, 4: 236, 5: 262, 6: 265, 7: 239}
+[N12] an affine map on an 8-dimensional affine space is fixed by 8+1 = 9 affinely independent points (9 unknowns per target coordinate: 8 coefficients + 1 constant)
+[N13] S11 states with at least one gap s_i = 0 (on the boundary of the simplex): 1304 of 1749
+[N14] |S7| = 5040 permutations of (s0..s6); mu: x -> 38-x acts on gaps as the reversal (6,5,4,3,2,1,0), which is one of them: True; checked on all S11 states: True
+[N15] degree 1: rank over F_37 of the degree-<=d design on the 1749 S11 states, dropping s0..s6 in turn: [9, 9, 9, 9, 9, 9, 9]; identical: True
+[N15] degree 2: rank over F_37 of the degree-<=d design on the 1749 S11 states, dropping s0..s6 in turn: [45, 45, 45, 45, 45, 45, 45]; identical: True
+[N15] degree 3: rank over F_37 of the degree-<=d design on the 1749 S11 states, dropping s0..s6 in turn: [165, 165, 165, 165, 165, 165, 165]; identical: True
+[N16] source fibres (C,w) with at least one transition: 42 of 49; transitions per fibre: min 1, max 127
+      fibres with w in (Tue=3, Sat=7): sizes [91, 95, 97, 98, 103, 109, 109, 111, 112, 113, 115, 116, 120, 127]
+      unknowns of a degree-<=d polynomial in 6 gaps, C(6+d,d): {1: 7, 2: 28, 3: 84, 4: 210, 5: 462, 6: 924, 7: 1716}
+      d=1: fibres with more transitions than unknowns (falsifiable inside the fibre): 22
+      d=2: fibres with more transitions than unknowns (falsifiable inside the fibre): 16
+      d=3: fibres with more transitions than unknowns (falsifiable inside the fibre): 14
+      d=4: fibres with more transitions than unknowns (falsifiable inside the fibre): 0
+      d=5: fibres with more transitions than unknowns (falsifiable inside the fibre): 0
+      d=6: fibres with more transitions than unknowns (falsifiable inside the fibre): 0
+      d=7: fibres with more transitions than unknowns (falsifiable inside the fibre): 0
+[N17] affine (H2/H4): parameters m=9; windows W=1740; longest span S=10; guaranteed recovery of a law with at most 173 exceptions
+[N17] degree 2 (H1): parameters m=45; windows W=1704; longest span S=63; guaranteed recovery of a law with at most 27 exceptions
+[N17] degree 3 (H1): parameters m=165; windows W=1584; longest span S=211; guaranteed recovery of a law with at most 7 exceptions
+[N18] k=20: number of supports C(6435,20) = 10^57.8; naming a support costs 37 symbols of F_37; description of a 20-term law = 20 + 37 = 57 symbols vs 1748 data symbols per target
+[N18] k=50: number of supports C(6435,50) = 10^125.9; naming a support costs 81 symbols of F_37; description of a 50-term law = 50 + 81 = 131 symbols vs 1748 data symbols per target
