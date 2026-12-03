@@ -19,8 +19,8 @@ V=[
  (r'A8[abc]_cloud',"T4","ענן 4,558 נקודות בסימפלקס משותף N ≥ 49, 'no regimes, no split': ערבוב Ω_r של משטרים שונים"),
  (r'limit/maps[34]/code/q_maps\.py|maps3/out/items/(Q5|Q9|B13)',"T1,T5","בתוך titi2: מטריצות מעבר לכל משטר בלי חיתוך בלוקים, ולכל רכיב בנפרד"),
  (r'angel33/claude/code/transition_matrices|angel33/claude/out/transition_matrices',"T1","מטריצות מעבר לכל משטר בלי חיתוך בלוקים"),
- (r'geometric_study/4_time_layer\.py',"T2,T1","'4 בלוקים רציפים' בגודל 437 לפי אינדקס, ואף גבול לא חופף להפסקת AP1"),
- (r'4_time_layer_v[2-6]|time_layer_v[2-5]',"T1,T8,T6","מעברים עם h ≥ 7 נקראים 'נושאי מידע' (פריט 9.4), אף שלפי AP1 הם גבולות איפוס; ρ ≤ 1 זהות של המיון"),
+ (r'geometric_study/4_time_layer\.py',"T1","4 הבלוקים (437/437/437/438) הם בלוקי אימות לפי החלטת הבעלים (config.json, non_hereditary) ולא בלוקי זיכרון: תקין. המעברים עצמם כוללים את 7 מעברי האיפוס"),
+ (r'4_time_layer_v[2-6]|time_layer_v[2-5]',"T1","§4.10: ‏L1–L4 (משפטים 7, 5.1, 3.8) וצמצומי Θ (חצי-מרחב, קונוס, הדרה). הקובץ עצמו קובע נכון ש-L1–L4 לא מצמצמים מועמדים. מחלקות המעבר כוללות את 7 מעברי האיפוס"),
  (r'investigation6/t_stage45|FULL_stage3',"T5,T4,T9","גרפי Rauzy חושבו (k=1,2) על הטלות x1..x6, בחלונות שחוצים בלוקים ומשטרים; הקישור ב-titi2 §19.8 מפנה ל-FULL_stage3.json, והתוצאה נמצאת ב-FULL_stage45.json"),
  (r'Tomi1/computations/c8_',"T2","מצבי איפוס: per_segment_reset או S11_reset (h ≥ 7); הגרסה per_segment לא כוללת את הפסקות AP1"),
  (r'Tomi2/computations/t2_c1',"OK","איפוס בכל h ≥ 7 ב-S11 (C003 = AP1, 8 בלוקים); תואם ל-titi2"),
@@ -42,7 +42,7 @@ for r in S:
     rows.append(dict(sec=','.join(r['secs']),topic=topic.get(k,'גרף ב-Mor99/Titi (מהמיפוי הקודם)'),repo=r['repo'],ref=br,path=r['path'],kind=r['kind'],lines=r['lines'],codes=codes,note=note,
         url=url.get(k,f"https://github.com/beautiti/{r['repo']}/blob/{r['ref'].replace('origin/','')}/{r['path']}")))
 rows.sort(key=lambda x:(x['sec'],x['repo'],x['path']))
-with open('registry.tsv','w') as f:
+with open('../registry.tsv','w') as f:
     f.write('\t'.join(['section','topic','repo','ref','path','kind','lines','error_codes','note','url'])+'\n')
     for x in rows: f.write('\t'.join(str(x[c]) for c in ['sec','topic','repo','ref','path','kind','lines','codes','note','url'])+'\n')
 json.dump(rows,open('registry.json','w'),ensure_ascii=False)
