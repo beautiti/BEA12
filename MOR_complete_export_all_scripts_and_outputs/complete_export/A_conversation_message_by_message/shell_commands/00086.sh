@@ -1,0 +1,3 @@
+# Make JSON keys marker-safe and rerun
+# timestamp: 2026-11-13T22:11:55.975Z
+sed -i 's/VAL\[f"{pname}|{kind}"\] = row/VAL[f"{pname}~{kind}"] = row/; s/row\[f"{q:.2f}"\] = dict/row[f"q{round(q*100):03d}"] = dict/; s/min(\[float(q) for q, v in r.items()/min([int(q[1:]) for q, v in r.items()/; s/put("V1_smallest_fraction_detected"/put("V1_smallest_percent_of_steps_detected"/' i4_rules.py && grep -n 'q{round\|~{kind\|int(q\[1:\])' i4_rules.py && python3 -I i4_rules.py results results/rules.json > results/rules_output.txt && sed -i 's/"selftest3.json"\]/"selftest3.json", "rules.json"]/' i3_check.py && tail -2 results/rules_output.txt | cut -c1-400

@@ -1,0 +1,10 @@
+S7_2_johnson_bound_pair_packing = 43
+S7_2_greedy_packing_from_same_records = 14
+S7_3_shadows_coverings = <dict with 4 entries>
+[{'premise': ['slot=Mon', 'month=4'], 'conclusion': '2 in x', 'support': 4, 'raw_gain': 10.551553014802906, 'raw_gain_3dp': '10.552'}, {'premise': ['month=4', 'day_mod7=2'], 'conclusion': '2 in x', 'support': 4, 'raw_gain': 10.551553014802906, 'raw_gain_3dp': '10.552'}, {'premise': ['month=8', 'day_mod4=0'], 'conclusion': '10 not in x', 'support': 39, 'raw_gain': 9.969555359869656, 'raw_gain_3dp': '9.970'}]
+{'pairs': 1110, 'counts': [332, 515, 205, 54, 4, 0, 0], 'raw_gain_3dp': '-28.988', 'raw_gain': -28.987613134335334} {'pairs': 708, 'counts': [214, 326, 133, 33, 2, 0, 0], 'raw_gain_3dp': '-29.713', 'raw_gain': -29.712881602102016}
+t2 50 316 {'shadow': 595, 'kruskal_katona_minimum': 43, 'maximum': 666}
+t3 401 None {'shadow': 1777, 'kruskal_katona_minimum': 105, 'maximum': 2000}
+t4 4662 None {'shadow': 1486, 'kruskal_katona_minimum': 161, 'maximum': 1500}
+t5 74993 None {'shadow': 600, 'kruskal_katona_minimum': 159, 'maximum': 600}
+[{'start': '2014-06-10', 'length': 66, 'longest_up_chain': 6, 'longest_down_chain': 5}, {'start': '2012-08-04', 'length': 57, 'longest_up_chain': 5, 'longest_down_chain': 4}]

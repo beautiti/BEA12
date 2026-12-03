@@ -1,0 +1,17 @@
+system: 2505 points ; transitions on the clock d: 2504
+
+=== SPACE AND DIMENSION ===
+s in 31*Delta_6 (s>=0, sum 31): 2505/2505
+affine dim of the points in (s0..s6, C, phi, h): 9 of 9 possible (7 coords of s on 1 hyperplane = 6, + C + phi + h)
+affine dim of s alone: 6 of 6
+
+=== TRANSITIONS p -> p+ (consecutive on the clock d) ===
+delta s in A6 (sum 0): 2504/2504 ; distinct delta s: 2504
+affine dim of the steps delta s: 6 of 6
+step polytope: dim 6, vertices 378, origin strictly inside: True
+clock law phi+ = phi + (d+ - d) mod 7: 2504/2504
+day steps d+ - d observed: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 21, 23, 28, 31, 33, 35, 39, 42, 49, 53, 56, 59, 63, 67, 70, 77, 83, 84, 85, 87, 91, 98, 112, 119, 122, 124, 126, 133, 140, 147, 154, 161, 168, 175, 182, 210, 217, 224, 245, 251, 259, 357, 469, 837]
+affine law s+ = A s + b(C) (mod 31), per coordinate: solution exists for coordinates: []
+affine law C+ = w.s + alpha C + gamma phi + beta (mod 7): solution exists: False
+polynomial relation between p and p+ (16 variables), degree <= 1: monomials 17, rank 17 -> none exists over Q
+polynomial relation between p and p+ (16 variables), degree <= 2: monomials 153, rank 153 -> none exists over Q
