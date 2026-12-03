@@ -1087,17 +1087,17 @@ x_{n+1} =
 | ‏7!·vol = 33,693,524,850; ‏f-vector | §11 | A | Mor99 · Titi · `angel/Tomi1/TOMI1_REPORT_POSITIVE.md:111` (P072); ‏titi2 · `SYSTEM_MAP_FORMAL.md:553`, ‏`:577` |
 | ‏5,198 סימפלקסים (placing) | §11 | **לא מאומת** | לא נמצא מקור ב-Mor99 Titi או ב-titi2 |
 | ‏vol(31Δ₆) = 31⁶/6! = 887,503,681/720 ≈ 1,232,644.0014 | §11 | B | V124. מופיע גם ב-Mor99 · Titi · `three_agents_analysis_…/working_materials/agent2_scratch/interim/interim_report/02_PG.md:1106` (טיוטת עבודה, לא מסמך סופי) |
-| ‏L(31) = binom(37,6) = 2,324,784; טווח rank_colex ‏[0, 2,324,783] | §5, ‏§11 | B + A | V125; ‏Mor99 · Titi · `angel/Tomi1/TOMI1_REPORT_POSITIVE.md:82` (P042) |
-| N05 | §10 | A | Mor99 · Titi · `angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md:18` |
-| N17, ‏N18 | §10 | A | שם, שורות 42, ‏43 |
-| N23 (משפט הצמצום) | §10 | A | שם, שורה 48; הסתייגות V01 ב-`angel/Tomi2/TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md:15` |
-| ‏721,354 = 721,354 (L3); ‏0 הפרות על 1,528,626 (L2) | §10 | A + B | Mor99 · Titi · `batch9_geometric_study/REPORT.md:129`; זהויות הזוגות חושבו מחדש ב-verify.py (L2/L3) |
-| ‏1,043,821 .. 10,590,561 (טווח מועמדים, §4.10) | §10 | A | Mor99 · Titi · `comparison_v6/other/4_time_layer_v6.txt:1384` |
-| "המועמדים ל-m_{n+1} אחרי L1–L4 הם כל 10,898,616 הנקודות" | §10 | A | Mor99 · Titi · `batch9_geometric_study/files/4_time_layer_v6.txt:1655`; ‏`comparison_v6/other/4_time_layer_v6.py:545` |
+| ‏L(31) = binom(37,6) = 2,324,784; טווח rank_colex ‏[0, 2,324,783] | §6, ‏§11 | B + A | V125; ‏Mor99 · Titi · `angel/Tomi1/TOMI1_REPORT_POSITIVE.md:82` (P042) |
+| N05 | §10.3 | A | Mor99 · Titi · `angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md:18` |
+| N17, ‏N18 | §10.8 | A | שם, שורות 42, ‏43 |
+| N23 (משפט הצמצום) | §10.4 | A | שם, שורה 48; הסתייגות V01 ב-`angel/Tomi2/TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md:15` |
+| ‏721,354 = 721,354 (L3); ‏0 הפרות על 1,528,626 (L2) | §10.3 | A + B | Mor99 · Titi · `batch9_geometric_study/REPORT.md:129`; זהויות הזוגות חושבו מחדש ב-verify.py (L2/L3) |
+| ‏1,043,821 .. 10,590,561 (טווח מועמדים, §4.10) | §10.6 | A | Mor99 · Titi · `comparison_v6/other/4_time_layer_v6.txt:1384` |
+| "המועמדים ל-m_{n+1} אחרי L1–L4 הם כל 10,898,616 הנקודות" | §10.3 | A | Mor99 · Titi · `batch9_geometric_study/files/4_time_layer_v6.txt:1655`; ‏`comparison_v6/other/4_time_layer_v6.py:545` |
 | ‏1,669 מתוך 1,748 מעברים במרחק d_P = 0 | §11.1 | A | Mor99 · Titi · `exports/pdf/ALL_REPORTS.html:11065` (ייצוא HTML; המקור ה-md לא אותר) |
-| ‏317,682 | §10 | A | titi2 · `COMPARISON.md:18` |
-| ‏116,590.6 / 18,426.1 | §10 | A | titi2 · `LIMIT_RUN2_REPORT.md:91`; ‏`run2/computations/06_hidden_state.out:16` |
-| ‏−0.4659 | §4 | A | titi2 · `reset/computations/r2b_reference_out.txt:1`; ‏`SYSTEM_MAP_FORMAL.md:425` |
+| ‏317,682 | §10.7 | A | titi2 · `COMPARISON.md:18` |
+| ‏116,590.6 / 18,426.1 | §10.8 | A | titi2 · `LIMIT_RUN2_REPORT.md:91`; ‏`run2/computations/06_hidden_state.out:16` |
+| ‏−0.4659 | §3.12 | A | titi2 · `reset/computations/r2b_reference_out.txt:1`; ‏`SYSTEM_MAP_FORMAL.md:425` |
 | ‏ImΦ = 10,898,616; ‏\|D\| = 16,273,488; ‏log₂\|Ω\| = 23.9505; גודלי המרחבים | §5.6 | B | V-ids בקטע "space sizes" ב-verify_out.txt (ספירה ממצה) |
 | טבלת M2 המלאה (§5.3א) | §5.3א | B | שורות TABLE-M2 ב-verify_out.txt |
 
