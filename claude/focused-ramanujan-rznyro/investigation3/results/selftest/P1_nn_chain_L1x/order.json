@@ -1,0 +1,311 @@
+{
+ "O0_prereg": {
+  "permutations": 500,
+  "seed": 20261113,
+  "alpha": "1/20",
+  "correction": "Holm",
+  "sidedness": "two-sided",
+  "null": "record order uniformly permuted; each record (x, Abc) kept whole",
+  "lag": 1
+ },
+ "O1_observed_A_consecutive_means": {
+  "A1": {
+   "metric": "d_J",
+   "observed_exact": "2981/874",
+   "observed_6dp": "3.410755",
+   "null_mean_exact": "3842360/764313",
+   "null_mean_6dp": "5.027207"
+  },
+  "A2": {
+   "metric": "d_L1x",
+   "observed_exact": "10863/1748",
+   "observed_6dp": "6.214531",
+   "null_mean_exact": "2460280/69483",
+   "null_mean_6dp": "35.408373"
+  },
+  "A3": {
+   "metric": "d_L1S",
+   "observed_exact": "4177/437",
+   "observed_6dp": "9.558352",
+   "null_mean_exact": "8087724/254771",
+   "null_mean_6dp": "31.745073"
+  },
+  "A4": {
+   "metric": "d_eq_Abc",
+   "observed_exact": "1503/1748",
+   "observed_6dp": "0.859840",
+   "null_mean_exact": "1310599/1528626",
+   "null_mean_6dp": "0.857371"
+  }
+ },
+ "O1_observed_B_mantel_correlations": {
+  "B1": {
+   "input_metric": "d_J",
+   "output_metric": "d_J",
+   "observed_6dp": "0.181592"
+  },
+  "B2": {
+   "input_metric": "d_L1x",
+   "output_metric": "d_L1x",
+   "observed_6dp": "0.946398"
+  },
+  "B3": {
+   "input_metric": "d_L1S",
+   "output_metric": "d_L1S",
+   "observed_6dp": "0.760590"
+  },
+  "B4": {
+   "input_metric": "d_eq_Abc",
+   "output_metric": "d_eq_Abc",
+   "observed_6dp": "0.000538"
+  },
+  "B5": {
+   "input_metric": "d_J",
+   "output_metric": "d_eq_Abc",
+   "observed_6dp": "-0.000475"
+  },
+  "B6": {
+   "input_metric": "d_L1x",
+   "output_metric": "d_eq_Abc",
+   "observed_6dp": "0.000751"
+  },
+  "B7": {
+   "input_metric": "d_L1S",
+   "output_metric": "d_eq_Abc",
+   "observed_6dp": "0.001368"
+  },
+  "B8": {
+   "input_metric": "d_eq_Abc",
+   "output_metric": "d_J",
+   "observed_6dp": "-0.000599"
+  },
+  "B9": {
+   "input_metric": "d_eq_Abc",
+   "output_metric": "d_L1x",
+   "observed_6dp": "0.000671"
+  },
+  "B10": {
+   "input_metric": "d_eq_Abc",
+   "output_metric": "d_L1S",
+   "observed_6dp": "0.000406"
+  }
+ },
+ "O1_float_vs_exact_B_max_abs_diff_below_1e-9": true,
+ "O2_results": {
+  "A1": {
+   "kind": "A",
+   "metric": "d_J",
+   "observed_6dp": "3.410755",
+   "null_mean_6dp": "5.027207",
+   "perm_mean_6dp": "5.026733",
+   "perm_sd_6dp": "0.020041",
+   "extreme_count": 0,
+   "p_exact": "1/501",
+   "p_6dp": "0.001996",
+   "holm_rank": 1,
+   "holm_threshold_exact": "1/280",
+   "holm_reject": true
+  },
+  "A2": {
+   "kind": "A",
+   "metric": "d_L1x",
+   "observed_6dp": "6.214531",
+   "null_mean_6dp": "35.408373",
+   "perm_mean_6dp": "35.405325",
+   "perm_sd_6dp": "0.304754",
+   "extreme_count": 0,
+   "p_exact": "1/501",
+   "p_6dp": "0.001996",
+   "holm_rank": 2,
+   "holm_threshold_exact": "1/260",
+   "holm_reject": true
+  },
+  "A3": {
+   "kind": "A",
+   "metric": "d_L1S",
+   "observed_6dp": "9.558352",
+   "null_mean_6dp": "31.745073",
+   "perm_mean_6dp": "31.747643",
+   "perm_sd_6dp": "0.186890",
+   "extreme_count": 0,
+   "p_exact": "1/501",
+   "p_6dp": "0.001996",
+   "holm_rank": 3,
+   "holm_threshold_exact": "1/240",
+   "holm_reject": true
+  },
+  "A4": {
+   "kind": "A",
+   "metric": "d_eq_Abc",
+   "observed_6dp": "0.859840",
+   "null_mean_6dp": "0.857371",
+   "perm_mean_6dp": "0.857364",
+   "perm_sd_6dp": "0.008356",
+   "extreme_count": 377,
+   "p_exact": "126/167",
+   "p_6dp": "0.754491",
+   "holm_rank": 14,
+   "holm_threshold_exact": "1/20",
+   "holm_reject": false
+  },
+  "B1": {
+   "kind": "B",
+   "input_metric": "d_J",
+   "output_metric": "d_J",
+   "observed_6dp": "0.181592",
+   "perm_mean_6dp": "0.000004",
+   "perm_sd_6dp": "0.000790",
+   "extreme_count": 0,
+   "p_exact": "1/501",
+   "p_6dp": "0.001996",
+   "holm_rank": 4,
+   "holm_threshold_exact": "1/220",
+   "holm_reject": true
+  },
+  "B2": {
+   "kind": "B",
+   "input_metric": "d_L1x",
+   "output_metric": "d_L1x",
+   "observed_6dp": "0.946398",
+   "perm_mean_6dp": "-0.001080",
+   "perm_sd_6dp": "0.009393",
+   "extreme_count": 0,
+   "p_exact": "1/501",
+   "p_6dp": "0.001996",
+   "holm_rank": 5,
+   "holm_threshold_exact": "1/200",
+   "holm_reject": true
+  },
+  "B3": {
+   "kind": "B",
+   "input_metric": "d_L1S",
+   "output_metric": "d_L1S",
+   "observed_6dp": "0.760590",
+   "perm_mean_6dp": "-0.000348",
+   "perm_sd_6dp": "0.007601",
+   "extreme_count": 0,
+   "p_exact": "1/501",
+   "p_6dp": "0.001996",
+   "holm_rank": 6,
+   "holm_threshold_exact": "1/180",
+   "holm_reject": true
+  },
+  "B4": {
+   "kind": "B",
+   "input_metric": "d_eq_Abc",
+   "output_metric": "d_eq_Abc",
+   "observed_6dp": "0.000538",
+   "perm_mean_6dp": "0.000062",
+   "perm_sd_6dp": "0.000810",
+   "extreme_count": 293,
+   "p_exact": "98/167",
+   "p_6dp": "0.586826",
+   "holm_rank": 12,
+   "holm_threshold_exact": "1/60",
+   "holm_reject": false
+  },
+  "B5": {
+   "kind": "B",
+   "input_metric": "d_J",
+   "output_metric": "d_eq_Abc",
+   "observed_6dp": "-0.000475",
+   "perm_mean_6dp": "0.000004",
+   "perm_sd_6dp": "0.000800",
+   "extreme_count": 282,
+   "p_exact": "283/501",
+   "p_6dp": "0.564870",
+   "holm_rank": 11,
+   "holm_threshold_exact": "1/80",
+   "holm_reject": false
+  },
+  "B6": {
+   "kind": "B",
+   "input_metric": "d_L1x",
+   "output_metric": "d_eq_Abc",
+   "observed_6dp": "0.000751",
+   "perm_mean_6dp": "-0.000026",
+   "perm_sd_6dp": "0.000744",
+   "extreme_count": 139,
+   "p_exact": "140/501",
+   "p_6dp": "0.279441",
+   "holm_rank": 8,
+   "holm_threshold_exact": "1/140",
+   "holm_reject": false
+  },
+  "B7": {
+   "kind": "B",
+   "input_metric": "d_L1S",
+   "output_metric": "d_eq_Abc",
+   "observed_6dp": "0.001368",
+   "perm_mean_6dp": "-0.000004",
+   "perm_sd_6dp": "0.000767",
+   "extreme_count": 34,
+   "p_exact": "35/501",
+   "p_6dp": "0.069860",
+   "holm_rank": 7,
+   "holm_threshold_exact": "1/160",
+   "holm_reject": false
+  },
+  "B8": {
+   "kind": "B",
+   "input_metric": "d_eq_Abc",
+   "output_metric": "d_J",
+   "observed_6dp": "-0.000599",
+   "perm_mean_6dp": "-0.000035",
+   "perm_sd_6dp": "0.000805",
+   "extreme_count": 249,
+   "p_exact": "250/501",
+   "p_6dp": "0.499002",
+   "holm_rank": 10,
+   "holm_threshold_exact": "1/100",
+   "holm_reject": false
+  },
+  "B9": {
+   "kind": "B",
+   "input_metric": "d_eq_Abc",
+   "output_metric": "d_L1x",
+   "observed_6dp": "0.000671",
+   "perm_mean_6dp": "0.000033",
+   "perm_sd_6dp": "0.000731",
+   "extreme_count": 180,
+   "p_exact": "181/501",
+   "p_6dp": "0.361277",
+   "holm_rank": 9,
+   "holm_threshold_exact": "1/120",
+   "holm_reject": false
+  },
+  "B10": {
+   "kind": "B",
+   "input_metric": "d_eq_Abc",
+   "output_metric": "d_L1S",
+   "observed_6dp": "0.000406",
+   "perm_mean_6dp": "0.000045",
+   "perm_sd_6dp": "0.000785",
+   "extreme_count": 322,
+   "p_exact": "323/501",
+   "p_6dp": "0.644711",
+   "holm_rank": 13,
+   "holm_threshold_exact": "1/40",
+   "holm_reject": false
+  }
+ },
+ "O2_tests_total": 14,
+ "O2_min_attainable_p_exact": "1/501",
+ "O2_min_p_below_first_holm_threshold": true,
+ "O2_rejected_after_holm": [
+  "A1",
+  "A2",
+  "A3",
+  "B1",
+  "B2",
+  "B3"
+ ],
+ "O2_unadjusted_p_le_alpha": [
+  "A1",
+  "A2",
+  "A3",
+  "B1",
+  "B2",
+  "B3"
+ ]
+}

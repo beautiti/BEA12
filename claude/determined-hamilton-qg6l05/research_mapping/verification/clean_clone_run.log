@@ -1,0 +1,104 @@
+{
+ "lattice_points": 32224114,
+ "formula_C(43,7)": 32224114,
+ "points_by_face_dimension": {
+  "0": 8,
+  "1": 980,
+  "2": 33320,
+  "3": 458150,
+  "4": 2932160,
+  "5": 9089696,
+  "6": 12985280,
+  "7": 6724520
+ },
+ "interior_points(all m_i>=1)": 6724520,
+ "formula_C(35,7)": 6724520,
+ "f_vector(dim0..7)": [
+  8,
+  28,
+  56,
+  70,
+  56,
+  28,
+  8,
+  1
+ ],
+ "affine_rank_of_vertices": 7,
+ "normalized_volume_7!vol": 78364164096,
+ "S_size": 10898616,
+ "S_share_of_Q": 0.338213,
+ "vertices_of_Q_in_S": 0,
+ "S_points_by_face_dimension_of_Q": {
+  "4": 88264,
+  "5": 1205776,
+  "6": 4440836,
+  "7": 5163740
+ }
+}
+parsed facets: 128 vertices: 79
+|S| = 10898616
+(2) validity on all S: True
+(3) every inequality facet-defining (affine rank 6 of its vertices): True
+(4) ridges checked: 1330 ; ridges not in exactly two listed facets: 0 -> facet list complete: True
+(5) all listed vertices are in S and are vertices (tight normals + sum-row have rank 8): True
+(6) points of 36*Delta_7: 32224114 ; satisfying all facets: 10898616 ; equals |S|: True ; set-equal to S: True
+IDENTICAL to the committed output (timing lines excluded)
+{
+ "population": "S11",
+ "records": 1749,
+ "A_rank_tests": {
+  "step1_(s,C)->(x,C)": {
+   "rank_in_1": 8,
+   "rank_in_1_out": 8,
+   "affine_map_exists": true
+  },
+  "step2_(x,C)->y": {
+   "rank_in_1": 8,
+   "rank_in_1_out": 11,
+   "affine_map_exists": false
+  },
+  "step3_y->m": {
+   "rank_in_1": 8,
+   "rank_in_1_out": 8,
+   "affine_map_exists": true
+  },
+  "whole_(s,C)->m": {
+   "rank_in_1": 8,
+   "rank_in_1_out": 11,
+   "affine_map_exists": false
+  }
+ },
+ "B_position_j": {
+  "0": 1073,
+  "1": 526,
+  "2": 126,
+  "3": 24
+ },
+ "B_C_in_x": 294,
+ "C_whole_space": {
+  "states": 16273488,
+  "image_m": 10898616,
+  "image_m_j": 16273488,
+  "formula_image_m": 10898616,
+  "formula_matches": true,
+  "lattice_points_36Delta7": 32224114,
+  "share_of_36Delta7": 0.338213
+ }
+}
+S11 {'betti': [1, 0, 0, 5979, 0, 0], 'identical_over_all_primes': True, 'n_primes': 47}
+S1 {'betti': [1, 0, 511, 0, 0, 0], 'identical_over_all_primes': True, 'n_primes': 47}
+S2 {'betti': [1, 1, 0, 0, 0, 0], 'identical_over_all_primes': True, 'n_primes': 47}
+S3 {'betti': [1, 0, 707, 2, 0, 0], 'identical_over_all_primes': True, 'n_primes': 47}
+S4 {'betti': [1, 0, 714, 0, 0, 0], 'identical_over_all_primes': True, 'n_primes': 47}
+S5 {'betti': [1, 0, 797, 0, 0, 0], 'identical_over_all_primes': True, 'n_primes': 47}
+S6 {'betti': [1, 0, 365, 0, 0, 0], 'identical_over_all_primes': True, 'n_primes': 47}
+S7 {'betti': [1, 0, 1304, 0, 0, 0], 'identical_over_all_primes': True, 'n_primes': 47}
+S8 {'betti': [1, 0, 1218, 0, 0, 0], 'identical_over_all_primes': True, 'n_primes': 47}
+S9 {'betti': [1, 0, 14, 312, 0, 0], 'identical_over_all_primes': True, 'n_primes': 47}
+S10 {'betti': [1, 0, 634, 2, 0, 0], 'identical_over_all_primes': True, 'n_primes': 47}
+A_full_4558 {'betti': [1, 0, 348, 14286, 0, 0], 'identical_over_all_primes': True, 'n_primes': 47}
+segment   S1  S2   S3   S4   S5   S6   S7   S8   S9  S10   S11
+in_SYS    22   2   74   23   22   11    8   16  379  199  1749
+rows     170   3  521  230  230  147  354  384  549  221  1749 total 2505
+{'seven_sets': 792, 'inner_points': 792, 'equal': True, 'shifted_into_small_simplex': True}
+ALLDONE

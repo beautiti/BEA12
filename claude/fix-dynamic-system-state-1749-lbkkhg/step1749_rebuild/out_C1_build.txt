@@ -1,0 +1,51 @@
+records 1749  transitions 1748  last date 2026-11-07
+m_1748 = [1, 1, 24, 1, 4, 3, 1, 1]   z = 13,552,926  rank = 1,936,132  C = 3
+bounds computed from all 1,748 transitions (min, max):
+   l1     (6, 60)
+   linf   (2, 26)
+   nnz    (4, 8)
+   drank  (287, 2312724)
+   dz     (2009, 16189066)
+   dC     (-6, 6)
+   j      (0, 3)
+
+=== Route A: lattice-first
+  points of Lambda with m >= 0                 : 32,224,114   (= C(43,7) = 32,224,114)
+  of them in P128                              : 10,898,616   (|S| in the repository = 10,898,616; equal: True)
+  of them satisfying the v-bounds              : 31,950,497
+  in P128 AND satisfying the v-bounds  (m-level): 10,889,670
+  states (x, C) in Psi^-1 of those m           : 16,257,447
+  state-level bound                 alone   cumulative
+  j <= 3                       16,247,547   16,247,547
+  dC in [-6,6]                 16,257,447   16,247,547
+  |drank| in [287,2312724]     16,254,201   16,244,301
+  |dz| in [2009,16189066]      16,254,196   16,244,296
+  dz = dC (mod 7)              16,257,447   16,244,296
+  |C_1749| route A = 16,244,296
+  Psi^-1 vectorised vs scalar reference on 2,000 m: mismatches 0
+
+=== Route B: state-first over all of D
+  |D| = 16,273,488 ; states with Phi in P128: 16,273,488  ; Phi(D) in Lambda: True
+  distinct m over D = |Phi(D)| = 10,898,616
+  bound                             alone   cumulative   distinct m
+  ||v||_1 in [6,60]            16,272,486   16,272,486   10,897,944
+  ||v||_inf in [2,26]          16,269,587   16,269,100   10,895,565
+  nnz(v) in [4,8]              16,261,431   16,257,447   10,889,670
+  m in P128                    16,273,488   16,257,447   10,889,670
+  j <= 3                       16,263,286   16,247,547   10,889,152
+  dC in [-6,6]                 16,273,488   16,247,547   10,889,152
+  |drank| in [287,2312724]     16,269,477   16,244,301   10,886,492
+  |dz| in [2009,16189066]      16,269,471   16,244,296   10,886,487
+  dz = dC (mod 7)              16,273,488   16,244,296   10,886,487
+  |C_1749| route B = 16,244,296
+
+=== agreement of the two routes
+  identical z-sets: True
+
+=== which bounds carry information (proved, not sampled)
+  'dz = dC (mod 7)' on all of D: True   (identity: z = 7*rank + C - 1)
+  'dC in [-6,6]'   on all of D: True   (identity: C in 1..7)
+  'm in P128'      on all of D: True   (identity: S = Phi(D) = P128 cap Lambda)
+
+|C_1749| = 16,244,296 states  (10,886,487 distinct m)  of |D| = 16,273,488
+saved C1749_z.npy   elapsed 287s

@@ -1,0 +1,31 @@
+affine (A, b): parameters m = 9; windows W = 1740; longest window S = 10; guaranteed to find any law with at most 173 exceptions
+   target s0: best law over all windows reproduces k = 80 of 1748 (exceptions e = 1668); k > m: True; description 1767 >= 1748; (i)+(ii): False; best constant law reproduces 308; (iii) k > 308: False; LAW WITH EXCEPTIONS: False
+   target s1: best law over all windows reproduces k = 81 of 1748 (exceptions e = 1667); k > m: True; description 1766 >= 1748; (i)+(ii): False; best constant law reproduces 273; (iii) k > 273: False; LAW WITH EXCEPTIONS: False
+   target s2: best law over all windows reproduces k = 81 of 1748 (exceptions e = 1667); k > m: True; description 1766 >= 1748; (i)+(ii): False; best constant law reproduces 271; (iii) k > 271: False; LAW WITH EXCEPTIONS: False
+   target s3: best law over all windows reproduces k = 80 of 1748 (exceptions e = 1668); k > m: True; description 1767 >= 1748; (i)+(ii): False; best constant law reproduces 284; (iii) k > 284: False; LAW WITH EXCEPTIONS: False
+   target s4: best law over all windows reproduces k = 84 of 1748 (exceptions e = 1664); k > m: True; description 1766 >= 1748; (i)+(ii): False; best constant law reproduces 291; (iii) k > 291: False; LAW WITH EXCEPTIONS: False
+   target s5: best law over all windows reproduces k = 213 of 1748 (exceptions e = 1535); k > m: True; description 1723 < 1748; (i)+(ii): True; best constant law reproduces 274; (iii) k > 274: False; LAW WITH EXCEPTIONS: False
+      the law (mod 37): s5' = 12*1 + 9*w
+      variables the law depends on: ['w']
+      most frequent target value of s5' and its count: 0 x 274
+   target C: best law over all windows reproduces k = 81 of 1748 (exceptions e = 1667); k > m: True; description 1766 >= 1748; (i)+(ii): False; best constant law reproduces 264; (iii) k > 264: False; LAW WITH EXCEPTIONS: False
+   target w: best law over all windows reproduces k = 1285 of 1748 (exceptions e = 463); k > m: True; description 751 < 1748; (i)+(ii): True; best constant law reproduces 760; (iii) k > 760: True; LAW WITH EXCEPTIONS: True
+      the law (mod 37): w' = 10*1 + 36*w
+      variables the law depends on: ['w']
+      most frequent target value of w' and its count: 3 x 760
+degree 2: parameters m = 45; windows W = 1704; longest window S = 63; guaranteed to find any law with at most 27 exceptions
+   target s0: best law over all windows reproduces k = 116 of 1748 (exceptions e = 1632); k > m: True; description 1795 >= 1748; (i)+(ii): False; best constant law reproduces 308; (iii) k > 308: False; LAW WITH EXCEPTIONS: False
+   target s1: best law over all windows reproduces k = 117 of 1748 (exceptions e = 1631); k > m: True; description 1795 >= 1748; (i)+(ii): False; best constant law reproduces 273; (iii) k > 273: False; LAW WITH EXCEPTIONS: False
+   target s2: best law over all windows reproduces k = 116 of 1748 (exceptions e = 1632); k > m: True; description 1795 >= 1748; (i)+(ii): False; best constant law reproduces 271; (iii) k > 271: False; LAW WITH EXCEPTIONS: False
+   target s3: best law over all windows reproduces k = 113 of 1748 (exceptions e = 1635); k > m: True; description 1796 >= 1748; (i)+(ii): False; best constant law reproduces 284; (iii) k > 284: False; LAW WITH EXCEPTIONS: False
+   target s4: best law over all windows reproduces k = 114 of 1748 (exceptions e = 1634); k > m: True; description 1795 >= 1748; (i)+(ii): False; best constant law reproduces 291; (iii) k > 291: False; LAW WITH EXCEPTIONS: False
+   target s5: best law over all windows reproduces k = 113 of 1748 (exceptions e = 1635); k > m: True; description 1796 >= 1748; (i)+(ii): False; best constant law reproduces 274; (iii) k > 274: False; LAW WITH EXCEPTIONS: False
+   target C: best law over all windows reproduces k = 120 of 1748 (exceptions e = 1628); k > m: True; description 1794 >= 1748; (i)+(ii): False; best constant law reproduces 264; (iii) k > 264: False; LAW WITH EXCEPTIONS: False
+   target w: best law over all windows reproduces k = 1472 of 1748 (exceptions e = 276); k > m: True; description 532 < 1748; (i)+(ii): True; best constant law reproduces 760; (iii) k > 760: True; LAW WITH EXCEPTIONS: True
+      the law (mod 37): w' = 18*1 + 4*w + 18*w*w
+      variables the law depends on: ['w']
+      most frequent target value of w' and its count: 3 x 760
+
+DECISION: computed on S11, criterion (i)+(ii) alone is NOT sufficient: it accepts laws that reproduce fewer transitions
+than a constant (they only exploit a frequent target value). With (iii) added the criterion separates a dependence on the
+source state from a frequent value; the targets that meet (i)+(ii)+(iii) are marked LAW WITH EXCEPTIONS: True above.

@@ -1,0 +1,25 @@
+records 4558 ; ids distinct: True
+
+=== per segment: dates, id range, consecutive id steps
+  S1   1968-09-03..1971-11-30  n= 170  id 6801..7148  steps {1: 166, 83: 1, 49: 2}
+  S2   1971-12-07..1971-12-21  n=   3  id 7149..7151  steps {1: 2}
+  S3   1972-01-04..1982-01-12  n= 521  id 7201..8202  steps {1: 510, 49: 6, 51: 1, 48: 2, 50: 1}
+  S4   1982-01-19..1986-06-10  n= 230  id 8203..8623  steps {1: 225, 49: 3, 48: 1}
+  S5   1986-06-17..1990-11-06  n= 230  id 8624..9045  steps {1: 225, 49: 4}
+  S6   1990-11-13..1993-09-07  n= 147  id 9046..9336  steps {1: 143, 49: 3}
+  S7   1993-09-14..2000-07-04  n= 354  id 9337..1079  steps {1: 345, 49: 4, 2: 1, 48: 1, 50: 1, -8899: 1}
+  S8   2000-07-08..2004-03-09  n= 384  id 1080..1463  steps {1: 383}
+  S9   2004-03-12..2009-02-24  n= 549  id 1464..2012  steps {1: 548}
+  S10  2009-02-28..2011-03-01  n= 221  id 2013..2233  steps {1: 220}
+  S11  2011-03-05..2026-11-07  n=1749  id 2234..3982  steps {1: 1748}
+
+=== year-coded format: id // 100 == year mod 100 (id = YY*100 + number within the year)
+  year-coded records: 1610 ; last one: 1999-08-24 id 9934 ; numbers within a year: 1..53
+  next record: 1999-08-31 id 1035  -> from here the id is a running serial number
+  serial part: 2948 records, steps {1: 2947}
+
+=== every place where the id skips (step other than 1 inside a year or inside the serial part)
+  1995-09-28 id 9539 -> 1995-10-12 id 9541  (step 2, S7)
+
+=== S11
+  id = 2234 + n for every n = 0..1748: True

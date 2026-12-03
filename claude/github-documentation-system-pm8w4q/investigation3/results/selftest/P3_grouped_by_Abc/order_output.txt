@@ -1,0 +1,12 @@
+O0_prereg = {'permutations': 500, 'seed': 20261113, 'alpha': '1/20', 'correction': 'Holm', 'sidedness': 'two-sided', 'null': 'record order uniformly permuted; each record (x, Abc) kept whole', 'lag': 1}
+O1_observed_A_consecutive_means = {'A1': {'metric': 'd_J', 'observed_exact': '8771/1748', 'observed_6dp': '5.017735', 'null_mean_exact': '3842360/764313', 'null_mean_6dp': '5.027207'}, 'A2': {'metric': 'd_L1x', 'observed_exact': '31005/874', 'observed_6dp': '35.474828', 'null_mean_exact': '2460280/69483', 'null_mean_6dp': '35.408373'}, 'A3': {'metric': 'd_L1S', 'observed_exact': '27695/874', 'observed_6dp': '31.687643', 'null_mean ...
+O1_observed_B_mantel_correlations = {'B1': {'input_metric': 'd_J', 'output_metric': 'd_J', 'observed_6dp': '0.000272'}, 'B2': {'input_metric': 'd_L1x', 'output_metric': 'd_L1x', 'observed_6dp': '0.002566'}, 'B3': {'input_metric': 'd_L1S', 'output_metric': 'd_L1S', 'observed_6dp': '0.000856'}, 'B4': {'input_metric': 'd_eq_Abc', 'output_metric': 'd_eq_Abc', 'observed_6dp': '0.991953'}, 'B5': {'input_metric': 'd_J', 'output_metric': 'd ...
+O1_float_vs_exact_B_max_abs_diff_below_1e-9 = True
+  permutations done: 200 (121s)
+  permutations done: 400 (247s)
+O2_results = {'A1': {'kind': 'A', 'metric': 'd_J', 'observed_6dp': '5.017735', 'null_mean_6dp': '5.027207', 'perm_mean_6dp': '5.027283', 'perm_sd_6dp': '0.020971', 'extreme_count': 332, 'p_exact': '111/167', 'p_6dp': '0.664671', 'holm_rank': 9, 'holm_threshold_exact': '1/120', 'holm_reject': False}, 'A2': {'kind': 'A', 'metric': 'd_L1x', 'observed_6dp': '35.474828', 'null_mean_6dp': '35.408373', 'perm_mean_6dp ...
+O2_tests_total = 14
+O2_min_attainable_p_exact = 1/501
+O2_min_p_below_first_holm_threshold = True
+O2_rejected_after_holm = ['A4', 'B4']
+O2_unadjusted_p_le_alpha = ['A4', 'B4']

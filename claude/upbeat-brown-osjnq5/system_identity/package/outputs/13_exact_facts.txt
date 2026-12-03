@@ -1,0 +1,28 @@
+rows 4558 | first 1968-09-03 | last 2026-11-07
+            n       first        last  N_A  max_x   K  max_Abc  Abc_in_x
+segment                                                                 
+S1        170  1968-09-03  1971-11-30   39     39  39       39         0
+S2          3  1971-12-07  1971-12-21   36     36   8        8         1
+S3        521  1972-01-04  1982-01-12   39     39  39       39         0
+S4        230  1982-01-19  1986-06-10   40     40  40       40         0
+S5        230  1986-06-17  1990-11-06   42     42  42       42         0
+S6        147  1990-11-13  1993-09-07   45     45  45       45         0
+S7        354  1993-09-14  2000-07-04   49     49  49       49         0
+S8        384  2000-07-08  2004-03-09   45     45  45       45         0
+S9        549  2004-03-12  2009-02-24   34     34  10       10        95
+S10       221  2009-02-28  2011-03-01   37     37   8        8        54
+S11      1749  2011-03-05  2026-11-07   37     37   7        7       294
+N_A == max_x in all segments: True | K == max_Abc in all segments: True
+Abc in x, segments S1,S3..S8 total: 0 of 2036
+raw rows not increasing:        id       date  Q   W   E   R   T   y
+759  8316 1983-04-19  6  12  13  31  34  33
+sextets (as sets) occurring more than once: 5
+   (np.int64(1), np.int64(11), np.int64(15), np.int64(16), np.int64(23), np.int64(32)) [(7817, datetime.date(1978, 4, 25), 'S3', 28), (2548, datetime.date(2014, 1, 18), 'S11', 5)]
+   (np.int64(4), np.int64(7), np.int64(19), np.int64(28), np.int64(31), np.int64(32)) [(8151, datetime.date(1981, 12, 22), 'S3', 18), (8152, datetime.date(1981, 12, 29), 'S3', 18)]
+   (np.int64(10), np.int64(21), np.int64(28), np.int64(30), np.int64(31), np.int64(35)) [(1285, datetime.date(2002, 6, 25), 'S8', 19), (2571, datetime.date(2014, 4, 8), 'S11', 6)]
+   (np.int64(5), np.int64(14), np.int64(15), np.int64(23), np.int64(25), np.int64(34)) [(1639, datetime.date(2005, 11, 15), 'S9', 7), (1984, datetime.date(2008, 12, 2), 'S9', 1)]
+   (np.int64(13), np.int64(14), np.int64(26), np.int64(32), np.int64(33), np.int64(36)) [(2187, datetime.date(2010, 9, 21), 'S10', 1), (2194, datetime.date(2010, 10, 16), 'S10', 2)]
+full rows (set,Abc) occurring more than once: {(np.int64(4), np.int64(7), np.int64(19), np.int64(28), np.int64(31), np.int64(32), np.int64(18)): 2}
+in-space 2501 | exact affine rank V: 9 | exact affine rank (s|onehot C|onehot phi|onehot h): 27 | distinct V: 2501
+S11 | exact affine rank V: 9 | exact affine rank (s|onehot C|onehot phi|onehot h): 27 | distinct V: 1749
+exit=0

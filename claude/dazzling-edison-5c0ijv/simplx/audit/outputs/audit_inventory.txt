@@ -1,0 +1,154 @@
+branch simplx  commit 8460395bb5347652858a4ce22257a17515a41922
+tracked files (excluding simplx/audit/ itself): 826
+
+A. INVENTORY per top-level folder
+folder                                 code   output   report    input  archive    other
+(root)                                    0        1        2        0        3        1
+R1                                        0        0        1        2        0        0
+analysis_scripts                         71       72       23        8        1        1
+discrete_combinatorial_system            43       20       11        6        0        0
+examiner_recomputation                   26       32       13        0        0        0
+examiner_review                           1        1        5        0        0        0
+investigation3                           16       99        6        0        0        0
+investigation6                           11      132        1        0        0        0
+investigation7                           13      137        1        0        0        1
+simplx                                   27       31        2        2        1        2
+TOTAL                                   208      525       65       18        5        5
+code/output by extension: {'.csv': 31, '.json': 332, '.png': 1, '.py': 198, '.sh': 10, '.txt': 160, 'discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/SHA256SUMS': 1}
+
+A2. ARCHIVES (members, of which .py)
+  MOR_complete_export_all_scripts_and_outputs.zip: members 1077, .py 89
+  MOR_handoff_all_scripts_and_outputs.zip: members 485, .py 59
+  analysis_scripts/blind_audit.tar.gz: members 74, .py 39
+  investigation7_interim.zip: members 135, .py 13
+  simplx/simplx_package.zip: members 64, .py 25
+
+B. DUPLICATE CODE (identical .py content at several paths)
+  .py files: 198; distinct contents: 170; contents present at >1 path: 14; files that are copies of another: 28
+    analysis_scripts/answer4q.py == discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/answer4q.py == discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/answer4q.py
+    analysis_scripts/chi_D.py == discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/chi_D.py == discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/chi_D.py
+    analysis_scripts/codec/verify_codec.py == discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/codec/verify_codec.py == discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/codec/verify_codec.py
+    analysis_scripts/constraints.py == discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/constraints.py == discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/constraints.py
+    analysis_scripts/facts4q.py == discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/facts4q.py == discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/facts4q.py
+    analysis_scripts/filter_enum.py == discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/filter_enum.py == discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/filter_enum.py
+    analysis_scripts/math_axioms.py == discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/math_axioms.py == discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_axioms.py
+    analysis_scripts/math_structure.py == discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/math_structure.py == discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/math_structure.py
+    analysis_scripts/recheck_table.py == discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/recheck_table.py == discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/recheck_table.py
+    analysis_scripts/structure_log.py == discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/structure_log.py == discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_log.py
+    analysis_scripts/structure_tests.py == discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/structure_tests.py == discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/structure_tests.py
+    analysis_scripts/verify_answers.py == discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/verify_answers.py == discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/verify_answers.py
+
+C. FEATURE MATRIX: number of .py files per folder whose source matches the pattern
+  RANDOM/SHUFFLE                           /shuffle|np\.random|default_rng|random\.(shuffle|sample|seed|randint|random)|surrogate|bootstrap/
+  PERMUTATION-TEST                         /permutation test|permutation-test|record order shuffled/
+  PROB/UNIFORM                             /uniform|chi2|chisq|chi-square|p_value|pvalue|p-value|binom|poisson|entropy|log2\(p|np\.log2\(pp/
+  GLOBAL-AVERAGE                           /global average|global averages|segment average/
+  INDEX z/colex                            /colex|\bdz\b|z_t|unrank|z = K|z=K/
+  W328 window                              /\b328\b|3649|3976/
+  W={Tue,Sat}                              /isin\(\[1, ?5\]\)|\(wd == 1\) \| \(wd == 5\)/
+  weekday 0..6                             /dayofweek|weekday\(\)/
+  gaps s / Delta                           /gaps_of|gaps_S_N|gap vector|\bDelta\b/
+  polynomial monomials                     /monomial/
+  Smith/HNF                                /smith|hermite|hnf/
+  Promotion/Rowmotion                      /rowmotion|promotion/
+  homomesy                                 /homomes/
+  order-preservation of f / lattice hom.   /f\(p\) ?<= ?f\(q\)|lattice homomorphism|order.preserving map|isotone/
+feature                                    analysis_scr discrete_com examiner_rec examiner_rev investigatio investigatio investigatio       simplx
+RANDOM/SHUFFLE                                        2            0            1            0            8            1            2            0
+PERMUTATION-TEST                                      0            0            0            0            1            0            0            0
+PROB/UNIFORM                                         12            9            7            0            2            0            1            2
+GLOBAL-AVERAGE                                        0            0            0            0            0            0            0            1
+INDEX z/colex                                        44           17           14            1            5            3            4            3
+W328 window                                          35           35            6            0            0            0            0            0
+W={Tue,Sat}                                           0            0            0            0            0            0            0           10
+weekday 0..6                                          3            0            0            0            4            0            0            5
+gaps s / Delta                                       23           13           12            0            1            2            0           17
+polynomial monomials                                  0            0            0            0            0            0            0            5
+Smith/HNF                                             0            0            0            0            0            0            0            3
+Promotion/Rowmotion                                   0            0            0            0            0            0            0            2
+homomesy                                              0            0            0            0            0            0            0            2
+order-preservation of f / lattice hom.                0            0            0            0            2            0            0            0
+py files per folder                                  69           42           23            1           15           10           13           25
+
+D. FILES PER FEATURE (outside the zip_A/zip_B/blind_audit copies)
+  RANDOM/SHUFFLE: 12: ['examiner_recomputation/inv2/i2_selftest.py', 'investigation3/i3_order.py', 'investigation3/i3_order2.py', 'investigation3/i3_render.py', 'investigation3/i3_selftest.py', 'investigation3/i3_selftest2.py', 'investigation3/i3_selftest3.py', 'investigation3/i3_space.py', 'investigation3/i4_rules.py', 'investigation6/t_validate.py', 'investigation7/s8.py', 'investigation7/tests.py']
+  PERMUTATION-TEST: 1: ['investigation3/i3_order.py']
+  PROB/UNIFORM: 23: ['analysis_scripts/generator/analyze_generator.py', 'analysis_scripts/lattice_path/lattice_path.py', 'analysis_scripts/relations/relations_space.py', 'analysis_scripts/signature/verify_signature.py', 'analysis_scripts/stage1_time/stage1_time_analysis.py', 'analysis_scripts/structural_breaks/structural_breaks.py', 'analysis_scripts/structure_log.py', 'analysis_scripts/structure_tests.py', 'analysis_scripts/verify_answers.py', 'analysis_scripts/verify_claims/verify_formulas.py', 'discrete_combinatorial_system/verification/structural_checks.py', 'examiner_recomputation/inv2/check2.py', 'examiner_recomputation/inv2/i2_lib.py', 'examiner_recomputation/inv2/i2_modules.py', 'examiner_recomputation/inv2/render2.py', 'examiner_recomputation/inv2/review/r_fixes.py', 'examiner_recomputation/inv2/review/render_review.py', 'examiner_recomputation/scripts/c1_space.py', 'investigation3/i3_order.py', 'investigation3/i3_selftest.py', 'investigation7/s37.py', 'simplx/code/c06_excess_check.py', 'simplx/code/s02_spaces.py']
+  GLOBAL-AVERAGE: 1: ['simplx/code/c04_homomesy.py']
+  INDEX z/colex: 51: ['analysis_scripts/abc_clock/abc_periodicity.py', 'analysis_scripts/answer4q.py', 'analysis_scripts/codec/verify_codec.py', 'analysis_scripts/facts4q.py', 'analysis_scripts/filter_enum.py', 'analysis_scripts/generator/analyze_generator.py', 'analysis_scripts/generator/colex_codec.py', 'analysis_scripts/generator/colex_steps.py', 'analysis_scripts/lattice_path/lattice_path.py', 'analysis_scripts/math_compute/compute_all.py', 'analysis_scripts/math_corrected/recompute_and_correct.py', 'analysis_scripts/relations/relations_space.py', 'analysis_scripts/signature/verify_signature.py', 'analysis_scripts/stage2/stage2_colex.py', 'analysis_scripts/stage2_formal/stage2_colex_formal.py', 'analysis_scripts/verify_answers.py', 'analysis_scripts/verify_claims/verify_formulas.py', 'analysis_scripts/verify_claims/verify_s11_claims.py', 'analysis_scripts/why_329.py', 'discrete_combinatorial_system/verification/segments_checks.py', 'discrete_combinatorial_system/verification/structural_checks.py', 'examiner_recomputation/inv2/i2_data.py', 'examiner_recomputation/inv2/i2_modules.py', 'examiner_recomputation/inv2/render2.py', 'examiner_recomputation/inv2/review/r_fixes.py', 'examiner_recomputation/inv2/review/render_review.py', 'examiner_recomputation/scripts/c2_sample.py', 'examiner_recomputation/scripts/c3_structure.py', 'examiner_recomputation/scripts/c6_completion.py', 'examiner_recomputation/scripts/c7_claims.py', 'examiner_recomputation/scripts/check_coverage.py', 'examiner_recomputation/scripts/check_report.py', 'examiner_recomputation/scripts/crosscheck.py', 'examiner_recomputation/scripts/render.py', 'examiner_recomputation/scripts/xcommon.py', 'examiner_review/verify_review.py', 'investigation3/i3_lib.py', 'investigation3/i3_metrics.py', 'investigation3/i3_render.py', 'investigation3/i4_rules.py', 'investigation3/i5_structures.py', 'investigation6/t_lib.py', 'investigation6/t_stage45.py', 'investigation6/t_validate.py', 'investigation7/s01.py', 'investigation7/s37.py', 'investigation7/s8.py', 'investigation7/s_lib.py', 'simplx/code/lib.py', 'simplx/code/q08_lattice.py', 'simplx/code/s04_lattice_closure.py']
+  W328 window: 22: ['analysis_scripts/answer4q.py', 'analysis_scripts/chi_D.py', 'analysis_scripts/codec/verify_codec.py', 'analysis_scripts/constraints.py', 'analysis_scripts/facts4q.py', 'analysis_scripts/filter_enum.py', 'analysis_scripts/generator/analyze_generator.py', 'analysis_scripts/math_axioms.py', 'analysis_scripts/math_compute/compute_all.py', 'analysis_scripts/math_corrected/recompute_and_correct.py', 'analysis_scripts/math_structure.py', 'analysis_scripts/recheck_table.py', 'analysis_scripts/structure_log.py', 'analysis_scripts/verify_answers.py', 'discrete_combinatorial_system/verification/segments_checks.py', 'discrete_combinatorial_system/verification/structural_checks.py', 'examiner_recomputation/scripts/c1_space.py', 'examiner_recomputation/scripts/c7_claims.py', 'examiner_recomputation/scripts/check_report.py', 'examiner_recomputation/scripts/crosscheck.py', 'examiner_recomputation/scripts/render.py', 'examiner_recomputation/scripts/xcommon.py']
+  W={Tue,Sat}: 10: ['simplx/code/c00_assumptions.py', 'simplx/code/c01_poly.py', 'simplx/code/c02_modular.py', 'simplx/code/c05_criteria.py', 'simplx/code/c06_excess_check.py', 'simplx/code/q03_time.py', 'simplx/code/q04_A1.py', 'simplx/code/q05_A2.py', 'simplx/code/q07_otherdays.py', 'simplx/code/s04_lattice_closure.py']
+  weekday 0..6: 12: ['analysis_scripts/relations/relations_space.py', 'analysis_scripts/stage1_time/stage1_time_analysis.py', 'analysis_scripts/structural_breaks/structural_breaks.py', 'investigation3/i3_order2.py', 'investigation3/i3_selftest2.py', 'investigation3/i3_space.py', 'investigation3/i4_rules.py', 'simplx/code/c00_assumptions.py', 'simplx/code/lib.py', 'simplx/code/q04_A1.py', 'simplx/code/q06_A3.py', 'simplx/code/s03_time_claims.py']
+  gaps s / Delta: 37: ['analysis_scripts/math_axioms.py', 'analysis_scripts/math_corrected/recompute_and_correct.py', 'analysis_scripts/math_structure.py', 'analysis_scripts/structure_log.py', 'analysis_scripts/verify_answers.py', 'examiner_recomputation/inv2/i2_lib.py', 'examiner_recomputation/scripts/c1_space.py', 'examiner_recomputation/scripts/c2_sample.py', 'examiner_recomputation/scripts/c3_structure.py', 'examiner_recomputation/scripts/c4_info.py', 'examiner_recomputation/scripts/c6_completion.py', 'examiner_recomputation/scripts/c7_claims.py', 'examiner_recomputation/scripts/check_coverage.py', 'examiner_recomputation/scripts/check_report.py', 'examiner_recomputation/scripts/crosscheck.py', 'examiner_recomputation/scripts/render.py', 'examiner_recomputation/scripts/stage0_core.py', 'investigation3/i3_metrics.py', 'investigation6/t_lib.py', 'investigation6/t_stage3.py', 'simplx/code/c01_poly.py', 'simplx/code/c02_modular.py', 'simplx/code/c03_promotion.py', 'simplx/code/c04_homomesy.py', 'simplx/code/c05_criteria.py', 'simplx/code/c06_excess_check.py', 'simplx/code/lib.py', 'simplx/code/q03_time.py', 'simplx/code/q04_A1.py', 'simplx/code/q05_A2.py', 'simplx/code/q06_A3.py', 'simplx/code/q07_otherdays.py', 'simplx/code/q08_lattice.py', 'simplx/code/q09_closure.py', 'simplx/code/s02_spaces.py', 'simplx/code/s03_time_claims.py', 'simplx/code/s04_lattice_closure.py']
+  polynomial monomials: 5: ['simplx/code/alg.py', 'simplx/code/c00_assumptions.py', 'simplx/code/c01_poly.py', 'simplx/code/c05_criteria.py', 'simplx/code/c06_excess_check.py']
+  Smith/HNF: 3: ['simplx/code/alg.py', 'simplx/code/c00_assumptions.py', 'simplx/code/c02_modular.py']
+  Promotion/Rowmotion: 2: ['simplx/code/c03_promotion.py', 'simplx/code/make_report.py']
+  homomesy: 2: ['simplx/code/c04_homomesy.py', 'simplx/code/make_report.py']
+  order-preservation of f / lattice hom.: 2: ['investigation3/i3_selftest3.py', 'investigation3/i3_space.py']
+
+E. EVIDENCE LINES used in the report
+  E1 W={Tue,Sat} filter inside simplx/code
+      simplx/code/c00_assumptions.py:25: oth = ~s11.wd.isin([1, 5]).to_numpy()
+      simplx/code/c01_poly.py:34: keep = (wd == 1) | (wd == 5)
+      simplx/code/c02_modular.py:52: keep = (wd == 1) | (wd == 5)
+      simplx/code/c05_criteria.py:58: inw = (wd == 1) | (wd == 5)
+      simplx/code/c06_excess_check.py:38: keep = (wd == 1) | (wd == 5)
+      simplx/code/q03_time.py:32: o = int((~g.wd.isin([1, 5])).sum())
+      simplx/code/q04_A1.py:23: inw = (wd == 1) | (wd == 5)
+      simplx/code/q05_A2.py:34: inw = (wd == 1) | (wd == 5)
+      simplx/code/q07_otherdays.py:12: oth = ~((wd == 1) | (wd == 5))
+      simplx/code/s04_lattice_closure.py:77: both = ((wd == 1) | (wd == 5))
+  E2 c01 tests static relations P(p)=0 and scalar conservation, not the map
+      simplx/code/c01_poly.py:4: static : P(p_t) = 0 for every observed point                          (a relation the points satisfy)
+      simplx/code/c01_poly.py:5: dynamic: Phi(p_{t+1}) - Phi(p_t) = k for every observed transition      (weighted conservation / constant drift;
+      simplx/code/c01_poly.py:53: out("(dynamic: 'rank_D' column = min(rank on DxD, rank of the transition-graph matrix, #vertices+1); 'distinct rows' = distinct transitions mod p)")
+  E3 c04 compares a segment of f with the average over all of Delta
+      simplx/code/c04_homomesy.py:1: """C4. Proof or refutation of homomesy: the average of a statistic g over EVERY orbit of f equals the global average of g on Delta.
+      simplx/code/c04_homomesy.py:3: (a) global averages of the statistics on Delta (all 2,324,784 points) and on [7] for C.
+      simplx/code/c04_homomesy.py:6: the segment is closed only if a state repeats. Computed: repetition, and the exact segment average vs the global one."""
+      simplx/code/c04_homomesy.py:35: out(f"global averages on Delta (|Delta| = {N:,}):")
+  E4 c05 MDL baseline = log2|D| per step (equal code length for every point of D)
+      simplx/code/c05_criteria.py:6: K3 minimum description length       : code length (bits) of the observed transitions: L0 = sum log2|D| (index in a fixed
+      simplx/code/c05_criteria.py:28: L0 = T * log2(D7)
+      simplx/code/c05_criteria.py:31: out(f"K3 baseline L0 = T * log2|Delta x [7]| = {L0:.3f} bits")
+  E5 c01 "generic rank" reference
+      simplx/code/c01_poly.py:17: * generic rank = min(k_dist, rank_D): the rank that k distinct points of D in general position have.
+      simplx/code/c01_poly.py:18: * excess = generic rank - data rank. excess > 0  <=> the data satisfies a relation that is NOT forced by D and NOT forced by
+      simplx/code/c01_poly.py:54: out("field | d | basis size | s-part rank on sub-lattice (= #s-monomials?) | rank_D | distinct rows mod p | data rank | generic rank | excess | second
+      simplx/code/c01_poly.py:85: # rank of that graph matrix bounds the rank of ANY evaluation, so the generic rank is
+  E6 c06 bits saved relative to the whole fibre
+      simplx/code/c06_excess_check.py:11: 5. MDL (counting code lengths, no probability): bits saved = sum over truly exposed test rows of log2(|fibre| / |allowed|);
+  E7 q08/s04: W treated as 2 points
+      simplx/code/s04_lattice_closure.py:68: out("D = Delta x [7] x W. Only Delta carries simplex lattice points. [7] is a chain 1<...<7 (or a set), W a 2-point set.")
+      simplx/code/s04_lattice_closure.py:69: out("If [7] is ordered and W unordered: D = two disjoint copies of the distributive lattice L(6,31) x chain(7).")
+  E8 investigation3 permutation tests
+      investigation3/i3_order.py:2: """Step 3 (U2): does the time order carry information? Permutation tests (record order shuffled, each record kept whole).
+      investigation3/i3_order.py:3: Pre-registered: 14 tests, B permutations, fixed seed, two-sided p-values, Holm correction at alpha.
+      investigation3/i3_order.py:16: put("O0_prereg", dict(permutations=B, seed=SEED, alpha=fstr(ALPHA), correction="Holm", sidedness="two-sided",
+      investigation3/i3_order.py:53: # ---------- permutations ----------
+  E9 investigation6 affine laws on pairs (d, d+h) grouped by day difference
+      investigation6/t_stage3.py:3: 3.1 per day-difference h: structure of all pairs (d, d+h) against the same structure over all pairs (time-free)
+      investigation6/t_stage3.py:85: # ================= 3.3 autonomous affine laws per h, exact =================
+      investigation6/t_stage3.py:124: pool = np.bincount(full[np.triu_indices(n, 1)], minlength=7).astype(float); pp = pool / pool.sum()
+  E10 W328 used together with S11
+      examiner_recomputation/scripts/c2_sample.py:2: """Sections 07, 08, 10, 13 on S11 (and W328 for 10). Exact arithmetic; 50-digit layer only for sqrt/spectral/singular values.
+      examiner_recomputation/scripts/c2_sample.py:11: rows, chron, s11, w328 = load(xlsx)
+      examiner_recomputation/scripts/c2_sample.py:146: transitions(w328, "W328c")
+      examiner_recomputation/scripts/c2_sample.py:147: transitions(w328[::-1], "W328r")
+  E11 index z as the object (signature)
+      analysis_scripts/signature/verify_signature.py:1: """אימות החתימה הפורמלית z: D = Δ⁶₃₇ × {1..7} → [0, 16,273,487], על כל המרחב (מנייה מלאה) ועל נתוני S11.
+      analysis_scripts/signature/verify_signature.py:2: z(x, ABC) = 7·rank(x) + (ABC − 1),  rank(x) = Σ_{k=1..6} C(x_k − 1, k)
+      analysis_scripts/signature/verify_signature.py:3: ABC = (z mod 7) + 1,  rank(x) = ⌊z / 7⌋
+      analysis_scripts/signature/verify_signature.py:22: # 3. z על כל D
+
+F. COVERAGE OF THE REQUIRED TESTS (pattern search over ALL .py files)
+  polynomial MAP p_{t+1} = F(p_t) fitted per target coordinate (design matrix of p_t, targets p_{t+1})
+     /targets?\s*=\s*.*\[1:\]|Y\s*=\s*X\[1:\]|next[-_ ]state coordinate/ -> 0 file(s): []
+  affine map extracted from 9 affinely independent states (HNF)
+     /affinely independent/ -> 0 file(s): []
+  order preservation / lattice homomorphism of f
+     /f\(p\) ?<= ?f\(q\)|lattice homomorphism|order.preserving map|isotone/ -> 2 file(s): ['investigation3/i3_selftest3.py', 'investigation3/i3_space.py']
+  behaviour of f at the boundary faces s_i = 0 (transitions from boundary points)
+     /boundary condition|from boundary|face s_i ?= ?0.*transition/ -> 0 file(s): []
+  skew product s' = A_c s + b_c per value of C
+     /A_c|per value of C|per c-fibre|skew product/ -> 14 file(s): ['analysis_scripts/codec/verify_codec.py', 'examiner_recomputation/inv2/review/r_fixes.py', 'examiner_recomputation/scripts/check_coverage.py', 'examiner_recomputation/scripts/check_report.py', 'examiner_recomputation/scripts/render.py', 'examiner_recomputation/scripts/stage0_core.py', 'investigation3/i3_order.py', 'investigation3/i3_render.py', 'investigation6/t_aggregate.py', 'investigation6/t_render.py', 'investigation6/t_stage3.py', 'investigation7/agg.py', 'investigation7/s37.py', 'investigation7/s8.py']

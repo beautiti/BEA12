@@ -1,0 +1,12 @@
+
+==== 3a the day-gap vector (Delta d_(n-1), Delta d_n) along id, against the Hebrew calendar (variant B)
+   distinct pairs 26 : {(4, 3): 560, (3, 4): 542, (2, 3): 148, (3, 2): 147, (2, 2): 139, (5, 2): 51, (2, 4): 30, (3, 5): 29, (2, 5): 27, (4, 4): 17, (3, 3): 16, (5, 3): 9, (4, 2): 8, (4, 5): 8, (5, 4): 4, (7, 3): 2, (3, 39): 1, (39, 7): 1, (2, 33): 1, (33, 4): 1, (3, 21): 1, (21, 2): 1, (2, 9): 1, (9, 7): 1, (3, 11): 1, (11, 3): 1}
+   (pair is the nominal (3,4)/(4,3), record on a Hebrew holiday day): {(False, False): 536, (False, True): 109, (True, False): 923, (True, True): 179}
+
+==== 3b C unchanged (C_(n+1) = C_n) against the off-schedule records
+   steps with C unchanged: 232 ; of them touching an off-schedule record (n or n+1): 47 ; steps touching an off-schedule record overall: 460
+   C unchanged by step gap (Delta d_(n+1)): {2: 33, 3: 116, 4: 78, 5: 4, 11: 1}  vs all steps: {2: 346, 3: 737, 4: 594, 5: 64, 7: 2, 9: 1, 11: 1, 21: 1, 33: 1, 39: 1}
+   C unchanged at n->n+1 from (Delta d_(n-1), Delta d_n)      keys   26 | repeated   16 | consistent    2 | contradictory   14 -> not a function
+   C_n from (Delta d_(n-1), Delta d_n)                        keys   26 | repeated   16 | consistent    0 | contradictory   16 -> not a function
+   C unchanged at n->n+1 from (Delta d_(n-1), Delta d_n, holiday on n) keys   40 | repeated   29 | consistent    7 | contradictory   22 -> not a function
+   C_n from (Delta d_(n-1), Delta d_n, holiday on n)          keys   40 | repeated   29 | consistent    0 | contradictory   29 -> not a function
