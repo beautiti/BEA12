@@ -22,11 +22,11 @@ for kn,kf in ks.items():
             k=kf(t); d[k].add(tf(t)); c[k]+=1
         print(f'  {kn:24s} -> {tn:8s}: contexts {len(d)}, repeated {sum(1 for k in d if c[k]>1)}, contradictory {sum(1 for k in d if len(d[k])>1)}')
 print('== sh-3: AP1 clique with v2 (canonical cls) refined by one Hebrew parameter of date n+1')
-spec=importlib.util.spec_from_file_location('a4',__file__.replace('a5_open.py','a4_clique.py'))
+import os; A4=os.path.join(os.path.dirname(os.path.abspath(__file__)),'a4_clique.py'); spec=importlib.util.spec_from_file_location('a4',A4)
 src=open(spec.origin).read().split('# ---- controls ----')[0]
 import types; m=types.ModuleType('a4'); sys_argv=sys.argv; sys.argv=[sys.argv[0],sys_argv[1],sys_argv[3]]
 src=src.replace("run(lambda t:(R[t]['phi'],R[t+1]['h']),'v0 (phi_n,h_{n+1})')",'').replace("run(lambda t:(R[t]['weekday'],R[t+1]['weekday'],R[t+1]['h'],canon[t+1]),'v2 canonical cls')",'').replace("run(lambda t:(R[t]['weekday'],R[t+1]['weekday'],R[t+1]['h'],R[t+1]['cls']),'v2 comp1 cls')",'')
-src=src.replace("json.dump(","(lambda *a,**k:None)(")
-exec(src,m.__dict__); sys.argv=sys_argv
+# (clique files are written by run(), one per parameter)
+m.__dict__['__file__']=A4; exec(src,m.__dict__); sys.argv=sys_argv
 for col in ['B_leap','B_year_kind','B_rosh_hashana_weekday','B_year_length','B_heb_month_no(Nisan=1)','B_metonic_year','B_heb_day']:
     m.run(lambda t,col=col:(R[t]['weekday'],R[t+1]['weekday'],R[t+1]['h'],canon[t+1],H[t+1][col]),'v2+'+col)

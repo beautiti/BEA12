@@ -3,7 +3,7 @@ Positions = in-block steps. Two positions are incompatible if, reading the same 
 either block), the outputs differ at some step. Pairwise-incompatible positions need distinct states in ANY machine,
 whatever the start state of each block -> the clique size is a lower bound on k for the free-start (Def 9.1) model.
 args: 06_records_full.csv titi2_records.csv"""
-import csv,sys,numpy as np
+import csv,sys,os,numpy as np
 R=list(csv.DictReader(open(sys.argv[1],encoding='utf-8-sig')))
 canon=[r['cls'] for r in csv.DictReader(open(sys.argv[2])) if r['seg']=='S11']
 L=1748; gap=[int(R[t+1]['h'])>=7 for t in range(L)]
@@ -38,7 +38,7 @@ def run(sym,name):
             if cand[v]: cl.append(v); cand&=inc[v]
         if len(cl)>len(best): best=cl
     ok=inc[np.ix_(best,best)].sum()==len(best)*(len(best)-1)
-    import json; json.dump([int(steps[v]) for v in best],open(f'../out/clique_{name.split()[0]}_{len(best)}.json','w'))
+    import json; json.dump([int(steps[v]) for v in best],open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','out',f'clique_{name.split()[0]}_{len(best)}.json'),'w'))
     print(f'{name}: positions {M}, incompatible pairs {int(inc.sum()//2)}, clique lower bound on k = {len(best)} (verified={ok})',flush=True)
 run(lambda t:(R[t]['phi'],R[t+1]['h']),'v0 (phi_n,h_{n+1})')
 run(lambda t:(R[t]['weekday'],R[t+1]['weekday'],R[t+1]['h'],canon[t+1]),'v2 canonical cls')

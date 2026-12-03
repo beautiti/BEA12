@@ -18,7 +18,7 @@
 | [12_CORE_ERRORS_AUTOMATA.md](12_CORE_ERRORS_AUTOMATA.md) | **שלב ג:** חמשת השורשים |
 | [13_SYNTHESIS_AUTOMATA.md](13_SYNTHESIS_AUTOMATA.md) | **שלב ד, הסינתזה המלאה:** מה תקין; חסם הקליקה בתוך AP1 (k ≥ 411); חוק הזמן, פונקציית ההזזה, האופרטור והאיפוס; רכיבים שהשתמשו בהגדרות לא נכון |
 | [14_DECISIONS_AUTOMATA.md](14_DECISIONS_AUTOMATA.md) | **דוח החלטות:** ‏A-1 עד A-7; החלטה אחת שנדרשת ממך (ה-1); ארבעת העקרונות; גורל החישובים; יומן שאילתות ש-0 עד ש-5 |
-| [code/](code/) | ‏`a_inputs.py`, ‏`a2_mealy.py`, ‏`a3_checks.py`, ‏`a4_clique.py`, ‏`a4_verify.py`, ‏`a5_open.py`, ‏`a_registry.py` |
+| [code/](code/) | ‏`a_inputs.py`, ‏`a2_mealy.py`, ‏`a3_checks.py`, ‏`a4_clique.py`, ‏`a4_verify.py`, ‏`a5_open.py`, ‏`a6_verify_cal.py` (בדיקה עצמאית של קליקות CAL ושל המונים), ‏`a_registry.py` |
 | [out/](out/) | הפלטים, כולל הקליקות (`clique_*.json`) ולוג התעודות |
 
 **הרצה מחדש:**
