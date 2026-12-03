@@ -1,8 +1,0 @@
-CHECK 10.3
-TASK: 10.3 להגדיר את dG_t ולמצוא את שמורת המעבר האלגברית.
-Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
-
-=== Definition ===
-dG_t = G_{t+1} - G_t ; invariant: 1_7^T dG_t = 0 (since 1^T G_t = N_A+1 for every t)
-number of steps 1748 ; values of 1^T dG_t: [0] ; exceptions: 0
-also 1^T dS_t values: [0]

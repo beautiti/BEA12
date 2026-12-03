@@ -1,9 +1,0 @@
-CHECK 04.5
-TASK: 04.5 לבנות את Affine_Offset_Vectors: b_slack.
-
-=== Definition ===
-S = G - 1_7 = A_gap @ x + b_slack, b_slack = b_gap - 1_7
-
-=== Result ===
-b_slack = [-1 -1 -1 -1 -1 -1 37]
-verification on S11: max |A_gap x + b_slack - S| = 0

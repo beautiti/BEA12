@@ -1,8 +1,0 @@
-CHECK B2.9
-TASK: B2.9 מתאם בין מיקום השורה לגודל הקפיצה הבאה (← 10.11).
-Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
-
-=== Definition ===
-Corr(z_t, dz_t) (position of the row in address space vs size of the next jump)
-Corr = -0.694170
-additional: Corr(z_t, |dz_t|) = 0.026558 ; Corr(t, |dz_t|) = -0.020799

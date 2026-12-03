@@ -1,7 +1,0 @@
-CHECK 10.10
-TASK: 10.10 לחשב את L_inf_Step_Norm: ממוצע, מינימום, מקסימום.
-Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
-
-=== Definition ===
-L_inf_Step_Norm_t = max_k |x_{t+1,k} - x_{t,k}|
-mean = 11.181350 ; min = 2 ; max = 27

@@ -1,9 +1,0 @@
-CHECK 09.1
-TASK: 09.1 לבנות את Forward_Colex_Map: rank(x).
-
-=== Definition ===
-rank(x) = sum_{k=1..6} C(x_k - 1, k)  (colexicographic)
-x = [2, 17, 19, 21, 26, 31]  terms [1, 120, 816, 4845, 53130, 593775]  rank = 652687
-x = [2, 7, 8, 9, 13, 28]  terms [1, 15, 35, 70, 792, 296010]  rank = 296923
-x = [3, 7, 14, 17, 18, 20]  terms [2, 15, 286, 1820, 6188, 27132]  rank = 35443
-S11: agreement with csv rank column on 1749 of 1749 rows

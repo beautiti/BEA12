@@ -1,7 +1,0 @@
-CHECK 10.15
-TASK: 10.15 לחשב את Harmonic_Accel_Corr בחלון 328.
-Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
-
-=== Definition ===
-same as 10.14 inside the 328-row window (mean over window z)
-pairs = 326 ; Corr = -0.813289

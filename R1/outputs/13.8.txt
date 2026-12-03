@@ -1,8 +1,0 @@
-CHECK 13.8
-TASK: 13.8 למצוא את התלויות הלינאריות ב־M_full.
-X_coord = S11 rows x [Q,W,E,R,T,y,Abc] (1749x7); M_inc = row-incidence of x values (1749x37); M_full = [M_inc | onehot(Abc)] (1749x44)
-rank = 43 ; nullity = 1
-candidate dependency v = (1_37, -6*1_7): M_full @ v == 0 on all rows: True
-v lies in numerical nullspace (residual 2.921e-14)
-i.e. sum of incidence columns = 6 * sum of Abc one-hot columns = 6 * 1_n
-additional: M_inc @ 1 = 6*1 ; OH @ 1 = 1

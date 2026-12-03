@@ -1,6 +1,0 @@
-CHECK B7.6
-TASK: B7.6 מתאם בין z_t לבין dz (← 10.11).
-Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
-
-=== Result ===
-Corr(z_t, dz_t) = -0.694170

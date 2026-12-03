@@ -1,8 +1,0 @@
-CHECK F.12
-TASK: F.12 Support_Polynomial.
-
-=== Formula ===
-Support polynomial of coordinate k: P_k(t) = sum_{v=1..N_A} C(v-1,k-1) C(N_A-v,6-k) t^v
-P_k(1) = C(N_A,6) ; sum_k P_k(t) = C(N_A-1,5) * (t + t^2 + ... + t^N_A)
-S11 (N_A=37): P_k(1) = [2324784, 2324784, 2324784, 2324784, 2324784, 2324784] ; sum_k coefficients all equal [376992] ; C(N_A-1,5) = 376992
-P_k'(1)/P_k(1) = E[x_k] = ['38/7', '76/7', '114/7', '152/7', '190/7', '228/7']

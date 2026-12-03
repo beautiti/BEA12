@@ -1,9 +1,0 @@
-CHECK 05.1
-TASK: 05.1 לגזור את נוסחת E_supp[k, v-1].
-
-=== Derivation ===
-E_supp[k, v-1] = #{x in Delta : x_k = v} : choose k-1 values below v and 6-k values above v
-E_supp[k, v-1] = C(v-1, k-1) * C(N_A - v, 6 - k)
-
-=== Verification by enumeration of Delta ===
-formula == enumeration: True

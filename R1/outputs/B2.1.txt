@@ -1,7 +1,0 @@
-CHECK B2.1
-TASK: B2.1 פיצול לחצאים לפי הטקסט: זהות סכום המרווחים וממוצע rank בכל חצי.
-Definition: S11 rows in chronological order, 0-based index i=0..1748.
-Halves: np.array_split(idx,2) (H1 = first ceil(n/2) rows); Parity: even/odd 0-based index; Thirds: np.array_split(idx,3).
-Metrics: sum(G) and sum(S) = totals over all rows and gap/slack entries; z_mean; z_std (ddof=0); sum_mean = mean row sum.
-H1: rows 875 ; gap-sum identity holds on 875 rows (values [38]) ; mean rank = 1148831.861714
-H2: rows 874 ; gap-sum identity holds on 874 rows (values [38]) ; mean rank = 1184299.745995

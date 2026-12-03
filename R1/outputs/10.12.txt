@@ -1,7 +1,0 @@
-CHECK 10.12
-TASK: 10.12 לחשב את Corr(z_t, dz_t) בחלון 328.
-Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
-
-=== Definition ===
-Pearson Corr(z_t, dz_t) within the 328-row window (dz computed inside the window, 327 pairs)
-Corr = -0.697612
