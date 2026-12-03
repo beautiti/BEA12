@@ -1,7 +1,7 @@
 """verify.py - independent recomputation of every computed claim (class B) in 06_LAWS_DEFINITIONS_S.md.
 
 Inputs (sha256 checked at start; the run stops if any hash differs):
-  RAW  ../../discrete_combinatorial_system/sources/stage2_colex_formal/stage2_colex_formal.csv
+  RAW  ../discrete_combinatorial_system/sources/stage2_colex_formal/stage2_colex_formal.csv
        Mor/Titi; identical blob 0f178b7a in Mor99/titi2 angel33/data/stage2_colex_formal.csv
   REC  inputs/records_titi2.csv      = git show origin/titi2:angel33/claude/out/records.csv (Mor99)
   R06  inputs/06_records_full.csv    = git show origin/claude/serene-meitner-ufbwlj:unified_units/06_records_full.csv (Mor)
@@ -15,7 +15,7 @@ import csv, hashlib, datetime as dt, collections as co, itertools as it, sys
 from math import comb, log2
 import numpy as np
 
-RAW = '../../discrete_combinatorial_system/sources/stage2_colex_formal/stage2_colex_formal.csv'
+RAW = '../discrete_combinatorial_system/sources/stage2_colex_formal/stage2_colex_formal.csv'
 REC = 'inputs/records_titi2.csv'
 R06 = 'inputs/06_records_full.csv'
 SHA = {RAW: 'fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e',
