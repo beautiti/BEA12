@@ -1,7 +1,0 @@
-s per state: vector of length 7 (s0..s6); weekday per state: one number in Z/7, values [1, 2, 3, 4, 5, 6, 7]
-w^T s requires a vector of the same length as s: 7 ; the weekday is a scalar (length 1)
-if the weekday were used as the weight on every coordinate, w^T s = w * sum(s) = 31*w on all states: True -> the formula would no longer depend on s at all
-the weight vector ranges over (Z/m)^7 (m^7 vectors, e.g. 7^7 = 823543 for m = 7); the weekday ranges over Z/7 (7 values)
-
-DECISION: they are different objects (a vector in (Z/m)^7 and a scalar in Z/7); using one letter for both is a type
-error. The weight vector is written a = (a_0..a_6): c' = (a^T s + alpha c + beta) mod 7 and sum a_i s_i == k (mod m).
