@@ -26,10 +26,10 @@
   - **Γ-05** [עובדה · מחושב] 5 ערכי x חוזרים בקובץ, וכל החמישה עם המשך שונה. לכן אין העתקה f: D → D ואין העתקה אוטונומית מסדר ראשון על x; חוק המעבר לא-אוטונומי או בעל זיכרון.  
     מקור: [`TOMI2_REPORT2_POSITIVE_ADDITIONS.md:18`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md#L18), [`TOMI2_REPORT2_POSITIVE_ADDITIONS.md:19`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md#L19), [`06_LAWS_DEFINITIONS_S.md:673`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L673)  
     בדיקות: עצמאי ממוסכמות הזמן: טענה על חזרות x בלבד
-  - **Γ-42** [עובדה · מחושב, תוויות לא מוגדרות] מספר ערכי x שעוברים מרשומה לרשומה (|x_n ∩ x_{n+1}|) קרוב לייחוס של המרחב (Σ 36/N_A) בכל סוגי המעברים: 'none' 1,538 מול 1,491.7; 'W' 2,738 מול 2,689.1; 'Y' 29 מול 23.1; 'G' 11 מול 14.0; 'B' 8 מול 9.0.  
+  - **Γ-42** [עובדה · מחושב] מספר ערכי x שעוברים מרשומה לרשומה (|x_n ∩ x_{n+1}|) קרוב לייחוס של המרחב (Σ 36/N_A) בכל סוגי המעברים: 'none' 1,538 מול 1,491.7; 'W' 2,738 מול 2,689.1; 'Y' 29 מול 23.1; 'G' 11 מול 14.0; 'B' 8 מול 9.0.  
     מקור: [`r1_reset_tests_out.txt:15`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt#L15), [`r1_reset_tests_out.txt:16`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt#L16), [`r1_reset_tests_out.txt:17`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt#L17), [`r1_reset_tests_out.txt:18`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt#L18), [`r1_reset_tests_out.txt:19`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt#L19)  
     בדיקות: על S1–S11 כולם  
-    הערה: התוויות W/Y/G/B לא מוגדרות במקורות שעברתי והסקריפט לא נמצא במאגר. לפני שימוש בממצא צריך לאתר את ההגדרות
+    הערה: ההגדרות בסקריפט r1_reset_tests.py (Mor99 33479fe, שורות 2, 11–18): B = חילוף משטר; G = מרווח ארוך (h ≥ 14 ב-S1–S7, h ≥ 7 ב-S8–S11); Y = 1 בינואר לפני 1999-08-31; W = תחילת שבוע עברי בגרסה B (השבוע מתחיל בשבת). כל מעבר מקבל את הסוג הראשון שמתקיים, בסדר B, G, Y, W. תיקון: בגרסה הקודמת כתבתי שהסקריפט חסר. הוא חסר רק בעותק שב-titi3
 
 ## Γ.4 משפחות העתקה שנשללו
 
