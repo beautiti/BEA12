@@ -45,3 +45,26 @@ HIST	definition	06	749	S(H_n)	S11	HN,LMAX				פרוטוקול סטטיסטיקו
 N17	result	06	765	N17	S11	MEMS11				N17: אין Mealy שמתאפסת ל-q₀ בכל בלוק
 N18	result	06	765	N18	S11	MEMS11				N18: אין Mealy עם k ≤ 16 (התחלה חופשית)
 MCLOSE	result	06	768	k ≥ 19	S11	LMAX	N18			קו ה-Mealy נסגר ב-k ≥ 19
+E1	result	06	1000	| E1 |	S11	STATE,REG				E1 (שגוי): μ(x) = 39 − x
+E2	result	06	1001	| E2 |	S11	STATE,REG				E2 (שגוי): Dual_Rank בנוסח הישן
+E3	result	06	1002	| E3 |	ALL	STATE				E3 (שגוי): מביוס בלי התנאי x_k+1 < x_{k+1}
+E4	result	06	1003	| E4 |	S11	STATE				E4 (שגוי): נפח סימפלקס שגוי
+E5	result	06	1004	| E5 |	ALL	T,PHI			V013	E5 (שגוי): φ = (t − 5) mod 7
+E6	result	06	1005	| E6 |	S11	A1a,REG			V057,V060	E6 (שגוי): ב-S11 יש 16 בלוקים
+E7	result	06	1006	| E7 |	S11	L2,L3				E7 (שגוי): Γ היא מנגנון דחייה גאומטרי מטרי
+E8	result	06	1007	| E8 |	ALL	WEEK			V031	E8 (שגוי): שבוע מעוגן לשלישי
+E9	result	06	1008	| E9 |	ALL	Z2				E9 (שגוי): בלוק לפי משבצת ריקה
+E10	result	06	1009	| E10 |	S11	M2,M4			V122	E10 (שגוי): חורי x₆ נובעים מ-M4
+E11	result	06	1010	| E11 |	ALL	CLS			V037	E11 (שגוי): נוסח הגדרה 2.6 הישן כהגדרה הקנונית
+E12	result	06	1011	| E12 |	S11	CLS,WEEK				E12 (שגוי): comp1 הזיז את עוגן השבוע
+E13	result	06	1012	| E13 |	S11	PHI				E13 (שגוי): ה-phi של Tomi2 הוא isoweekday
+E14	result	06	1013	| E14 |	S11	A1				E14 (שגוי): Mealy עם איפוס ב-h ≥ 7 מפרה את A1 בגבול שבוע
+E15	result	06	1019	| E15 |	S11	STATE				E15 (שגוי): הקישור לגרפי Rauzy: FULL_stage3.json
+E16	result	06	1020	| E16 |	S11	STATE				E16 (שגוי): גרפי Rauzy לא נבנו
+E17	result	06	1021	| E17 |	ALL	CLS			V033,V035	E17 (שגוי): 4,163/198/197 regular/added/replaced כספירה קנונית
+E18	result	06	1022	| E18 |	S11	MEMS11				E18 (שגוי): 4 בלוקי האימות של 4_time_layer כטעות
+E19	result	06	1023	| E19 |	S11	MEMS11				E19 (שגוי): אורכי בלוקי האימות 438,437,437,437
+E20	result	06	1024	| E20 |	ALL	Z1,A1				E20 (שגוי): T8 "h נושא מידע רק כש-h ≥ 7" כסתירה ל-A1
+E21	result	06	1025	| E21 |	ALL	PHI				E21 (שגוי): עמודת phi כסתירה להגדרה 2.1
+E22	result	06	1026	| E22 |	ALL	HN,DEC_D1				E22 (שגוי): הגדרה 9.1 מילולית: מעבר שבוע ב-beg(n)
+E23	result	06	1027	| E23 |	S11	L2,L3				E23 (שגוי): Θ בהכרח אלגוריתם דחייה מטרי

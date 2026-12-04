@@ -113,7 +113,7 @@ def fill(n):                                      # blueprint fillcolorizer
 dot = ['digraph G {', 'rankdir=BT; node [style="filled,setlinewidth(3)", fontname="DejaVu Sans", fontsize=10];']
 for i in order:
     n = N[i]
-    lab = f"{i} [{n['pop']}]\\n{n['title']}" + ('\\nמותנה ב: ' + ','.join(n['cond']) if n['cond'] else '')
+    lab = f"{i} [{n['pop']}]\\n{n['title'].replace('"', '\\"')}" + ('\\nמותנה ב: ' + ','.join(n['cond']) if n['cond'] else '')
     style = 'filled,dashed,setlinewidth(3)' if n['cond'] else 'filled,setlinewidth(3)'   # addition: conditional
     dot.append(f'"{i}" [label="{lab}", color="{border(n)}", fillcolor="{fill(n)}", style="{style}", '
                f'shape={"box" if n["type"] == "definition" else "ellipse"}];')
