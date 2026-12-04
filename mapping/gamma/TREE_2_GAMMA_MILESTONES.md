@@ -1,0 +1,55 @@
+# עץ 2 · Γ (D1): אבני דרך שאינן רלוונטיות עוד
+
+לכל פריט: מה נטען, למה זה כבר לא בתוקף (שגוי, הוחלף, מודל שסותר את A1a, נפסל בביקורת, הוצג בחוזקה יתרה), ומה מחליף אותו.
+
+## מ.1 חישובים שדורשים חישוב מחדש
+
+- **Γ-31** [הוחלף חלקית · שגוי חלקית (T1)] המחלקות של 𝓗, ‏𝓒, ‏𝓔 ב-4_time_layer_v6 §4.10 כוללות את 7 מעברי האיפוס של S11. ההגדרות תקינות; המספרים (1,043,821…10,590,561; מינימום 80; 217 הדרות) צריכים חישוב מחדש בלי המעברים האלה.  
+  מקור: [`06_LAWS_DEFINITIONS_S.md:735`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L735), [`06_LAWS_DEFINITIONS_S.md:729`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L729), [`06_LAWS_DEFINITIONS_S.md:733`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L733)  
+  בדיקות: נכשל בבדיקה A1 של §13
+
+## מ.2 מודלים שסותרים את A1a
+
+- **Γ-32** [הוחלף · שגוי לפי A1a] Path₁₇₄₉ כמסלול אחד (β₀ = 1) — שגוי. לפי A1a ‏β₀ = 8: שישה שבילים ושני צמתים בודדים.  
+  מקור: [`06_LAWS_DEFINITIONS_S.md:823`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L823)  
+  בדיקות: נכשל בבדיקה A1
+- **Γ-33** [הוחלף · תקף רק למודל שנבדק] חסם תחתון של 519 מצבים (פלט C) ו-760 (פלט מלא) למכונת Mealy על כל 4,558 הרשומות כרצף אחד. המודל לא חותך בלוקים ומערבב 11 משטרים, ולכן החסם אינו חל על Γ כפי שהיא מוגדרת היום.  
+  מקור: [`LIMIT_RUN2_REPORT.md:76`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md#L76), [`LIMIT_RUN2_REPORT.md:78`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md#L78), [`LIMIT_RUN2_REPORT.md:74`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md#L74)  
+  בדיקות: נכשל ב-A1 וב-R
+- **Γ-34** [הוחלף · פסול (AUDIT_77)] מכונה שמתאפסת למצב התחלה יחיד בכל בלוק 'מופרכת לכל מספר מצבים' (N17; גם LIMIT run2 עם הדוגמה 1972-01-04 / 1979-01-02). ההפרכה נכונה למודל, אבל המודל מתעלם מ-ρ_beg ∈ H_n, ולכן אינו שולל את Γ.  
+  מקור: [`TOMI2_REPORT2_POSITIVE_ADDITIONS.md:42`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md#L42), [`LIMIT_RUN2_REPORT.md:80`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md#L80), [`audit_matrix.tsv:10`](https://github.com/beautiti/Mor/blob/titi3/robot/audit77/audit_matrix.tsv#L10), [`r1_reset_tests_out.txt:3`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt#L3)  
+  בדיקות: נכשל ב-A1 (הגדרה 9.1)
+- **Γ-35** [שגוי · שגוי] 'פירוק הבעיה ל-16 בלוקים' עבור סדרת S11 (15 הפסקות). 16 הוא מספר בלוקי הזמן בכל המערכת; ב-S11 יש 8 בלוקי זיכרון (7 הפסקות).  
+  מקור: [`SYSTEM_MAP_FORMAL.md:391`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md#L391), [`06_LAWS_DEFINITIONS_S.md:632`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L632)  
+  בדיקות: ערבוב בין רמת המערכת לרמת המשטר
+- **Γ-43** [הוחלף · הוחלף] מבחני serene-meitner (T4 = Mealy, ‏LCG, ‏QCG, ‏GF(2), ‏P2) רצו ברצף אחד על 1,748 המעברים, בלי חלוקה לבלוקים ובלי אתחול בכל בלוק. הוחלפו במבחנים בכל בלוק (Tomi1 3א.1 / P171) ובמתמר בבלוקים (Tomi2 N18).  
+  מקור: [`18_SUMMARY_EPISTEMIC.md:73`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor/serene-meitner-ufbwlj/unified_units/18_SUMMARY_EPISTEMIC.md#L73), [`TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md:44`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md#L44), [`18_SUMMARY_EPISTEMIC.md:43`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor/serene-meitner-ufbwlj/unified_units/18_SUMMARY_EPISTEMIC.md#L43), [`TOMI1_REPORT_POSITIVE.md:221`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md#L221)  
+  בדיקות: נכשל ב-A1  
+  הערה: תעודת k ≤ 13 של serene-meitner עצמה נשארת תקפה כשלילה על הרצף המלא, ותואמת את N18
+- **Γ-44** [תוקן · תוקן] 'בדיוק 5 פערים' ב-S11. יש 7 מעברי איפוס (h ≥ 7) ו-8 בלוקים: 1,001 / 1 / 48 / 345 / 191 / 1 / 82 / 80. ה-5 הם המעברים עם h > 7 בלבד.  
+  מקור: [`TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md:43`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md#L43)
+
+## מ.3 קבצים שנפסלו בביקורת
+
+- **Γ-36** [פסול · פסול (AUDIT_77)] c8_mealy.py של Tomi1: מכונה אחת ל-11 משטרים (R), איפוס רק בחילוף משטר (A1), קלט בלי hd ובלי מחלקה (Z3, CLS), ו-C מנותק מ-x. גם 50 מתוך 63 קובצי האוטומטים בקורפוס three_agents נפסלו (עיוורון לציר הזמן, רציפות בלי איפוס, ניתוק C מ-x).  
+  מקור: [`audit_matrix.tsv:4`](https://github.com/beautiti/Mor/blob/titi3/robot/audit77/audit_matrix.tsv#L4)  
+  בדיקות: נכשל ב-Z3, CLS, R, A1, Ω
+
+## מ.4 טענות שהוצגו בחוזקה יתרה
+
+- **Γ-24** [הופרך · הופרך (E7, E23)] 'דחייה גאומטרית' כמנגנון של Γ (cos ממוצע −0.459 בין צעדים עוקבים). הקוסינוס לא תלוי ברציפות: הייחוס המבני למצבים בלתי תלויים הוא −0.5 בדיוק, ובין רשומות רחוקות (L = 200) הוא −0.4696, כמעט כמו ב-L = 1 (−0.4659). אי-ההתרחבות ב-L₁ היא זהות. הפרשנות הורדה מהסינתזה (D-4).  
+  מקור: [`SYSTEM_MAP_FORMAL.md:393`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md#L393), [`r2_reset_dynamics_out.txt:12`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r2_reset_dynamics_out.txt#L12), [`r2b_reference_out.txt:1`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r2b_reference_out.txt#L1), [`r2b_reference_out.txt:4`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r2b_reference_out.txt#L4), [`06_LAWS_DEFINITIONS_S.md:1006`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L1006), [`06_LAWS_DEFINITIONS_S.md:1027`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L1027)  
+  בדיקות: נכשל בבדיקה Γ (זהות או מבנה סטטי מוצגים כמחולל)
+- **Γ-37** [הוחלש · תוקן] 'C ≤ x₄ ב-1,749/1,749' כממצא חזק: ב-1,743 רשומות זה מתקיים אוטומטית (x₄ ≥ 7 ≥ C); החסם נושא מידע רק ב-6 רשומות ב-S11 ומוציא 0.06% מ-Ω.  
+  מקור: [`LIMIT_RUN2_REPORT.md:158`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md#L158)
+- **Γ-38** [תוקן · תוקן] המספרים 23.955 ביט ו-41,706 ביט (robot 04 ג.1) חושבו על D_S11 אחרי M4 ולא על Ω_S11. הערכים הנכונים 23.9505 ו-41,698; ההחלטה L_max = 2,000 לא משתנה.  
+  מקור: [`06_LAWS_DEFINITIONS_S.md:696`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L696)
+- **Γ-45** [הוחלש · לא מתועד / לא עבר כיול] הכרעות הצימוד לזמן Θ (A / B / C / NOT A, ‏investigation8 v2–v6, ‏MASTER, ‏comparison) נשענות על כללי ספירה מול ערבוב או הזזות, ולפי Tomi1 אינן מתועדות. v6 עצמו מסייג: ההכרעה 'C' נכונה רק ביחס לכלל כפי שנוסח, שלא מבחין בין הדרה שנכפית מגודל המדגם לבין הגבלה מבנית. מה שנשאר: 4 קונוסים ו-2 הפרדות בתעודת LP, אבל בכיול של final_decisions גם הם לא חורגים מקו הבסיס (Γ-20).  
+  מקור: [`TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md:78`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md#L78), [`REPORT.md:61`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/investigation8_v6/REPORT.md#L61)  
+  הערה: הקישור בין סייג v6 לבין תוצאת הכיול הוא הסקה שלי [C]: הכיול נעשה על 217 ההדרות של 4_time_layer_v6, לא על 326 האילוצים של v6
+
+## מ.5 החלטות שסגרו כיוון
+
+- **Γ-39** [נסגר · הכרעה] d_P (מרחק בגרף הצלעות של P₁₂₈) לא מריצים על S11: קוטר 3, ו-1,669 מתוך 1,748 מעברים במרחק 0.  
+  מקור: [`06_LAWS_DEFINITIONS_S.md:803`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L803)
+
