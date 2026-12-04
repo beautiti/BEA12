@@ -35,6 +35,13 @@ Q=[ # id, file, line, quote
 ("jan",L,621,"[פתוח] 1 בינואר:"),
 ("revert","robot/06_LOG.md",35,"בוצע בלי אימות ובלי אישורך"),
 ("E14",L,1013,"| E14 |"),
+("V052","robot/verify.py",190,"inside regime"),
+("V053","robot/verify.py",191,"time blocks by breaks only (whole system) = breaks+1"),
+("D1dec","robot/04_DECISIONS.md",11,"1 בינואר מאפס רק את ord של id"),
+("corr05","robot/05_CORRECTIONS.md",31,"1 בינואר"),
+("own151",L,1056,"P1 (שיוך איפוס 1 בינואר"),
+("ap1inf","robot/00_INFRASTRUCTURE.md",41,"AP1: מעבר משטר (10), 1 בינואר (31), שבוע"),
+("par48","branch_docs/Mor99/titi2/angel33/claude_parallel/CLAUDE_PARALLEL_REPORT.md",48,"בתוך המקטעים"),
 ]
 bad=0; out={}
 for i,f,ln,q in Q:
