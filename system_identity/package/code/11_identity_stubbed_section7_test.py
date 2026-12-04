@@ -1,6 +1,0 @@
-# quick run of section 7 only, by stubbing heavy parts (reads 10_identity.py and executes a reduced copy)
-src=open('code/10_identity.py').read()
-src=src.replace("X37 = np.array(list(itertools.combinations(range(1, 38), 6)), dtype=np.int16)","X37 = np.array(list(itertools.combinations(range(1, 38), 6))[:10], dtype=np.int16)")
-src=src.replace("D = np.abs(s[:, None, :] - s[None, :, :]).sum(2)","D = np.abs(s[:200, None, :] - s[None, :200, :]).sum(2); n_=n; n=200")
-src=src.replace("same = (C[:, None] == C[None, :])[iu]","same = (C[:200, None] == C[None, :200])[iu]; n=n_")
-exec(compile(src,'x','exec'),{'__file__':'code/10_identity.py','__name__':'__main__'})
