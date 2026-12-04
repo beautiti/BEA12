@@ -61,8 +61,11 @@
   - **Γ-15** [עובדה · הוכח] הצפנה: התצורה 'מצב = מונה id, פלט = E_k(id)' מתיישבת עם כל הנתונים ואי אפשר להפריך אותה בלי האלגוריתם.  
     מקור: [`LIMIT_RUN2_REPORT.md:92`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md#L92), [`18_SUMMARY_EPISTEMIC.md:61`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor/serene-meitner-ufbwlj/unified_units/18_SUMMARY_EPISTEMIC.md#L61)  
     הערה: גבול אפיסטמי: מגדיר מה אינו ניתן להכרעה מהנתונים
+  - **Γ-47** [עובדה (היסטוריה) · מתועד] 06 נכתב (7add95c, ‏2026-12-03 20:17) כשעתיים וחצי אחרי AUDIT_77 (8de8d24, 17:43), ולא שילב את פסקי הביקורת. ניסיון לצמצם את N17 לקלט שנבדק (5062a24) בוטל אחרי 5 דקות (7527854). לפי 06_LOG הסיבה הייתה תהליכית, 'בוצע בלי אימות ובלי אישורך', ולא דחייה של התוכן.  
+    מקור: [`06_LOG.md:35`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LOG.md#L35)  
+    הערה: תאריכי הקומיטים מתוך git log של titi3
 - **נשלל / הוכח שלילית**
-  - **Γ-12** [נשלל (בהסתייגות) · מחושב, עם הסתייגות ביקורת] אין מתמר Mealy על C שמתחיל כל בלוק (8 בלוקים, h ≥ 7) במצב שרירותי עם k ≤ 16 מצבים, בקלט (φ, h) ובקלט לוח B. ‏k ≤ 13 עם תעודות DRAT; 14–17 על ידי הפותר; ‏k = 17 בקלט (φ, h) לא הוכרע.  
+  - **Γ-12** [נשלל (בהסתייגות) · פותר (k ≤ 16 בשני הקלטים; k = 17 רק ב-v2), עם הסתייגות ביקורת] אין מתמר Mealy על C שמתחיל כל בלוק (8 בלוקים, h ≥ 7) במצב שרירותי עם k ≤ 16 מצבים, בקלט (φ, h) ובקלט לוח B. ‏k ≤ 13 עם תעודות DRAT; 14–17 על ידי הפותר; ‏k = 17 בקלט (φ, h) לא הוכרע.  
     מקור: [`TOMI2_REPORT2_POSITIVE_ADDITIONS.md:43`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md#L43), [`06_LAWS_DEFINITIONS_S.md:765`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L765)  
     בדיקות: AUDIT_77: t2_c1b_mealy_freestart.py = חלקי (Z3: hd_{n+1} חסר בקלט; CLS: מחלקה לפי comp1; Ω: הפלט C מנותק מ-x)  
     הערה: ראו Γ-29 (הסתירה בין §10.8 ל-AUDIT_77) ו-Γ-30 (מה השלילה כן מוכיחה)
@@ -72,8 +75,8 @@
 - **פתוח**
   - **Γ-29** [סתירה פתוחה · —] מסמך החוקים §10.8 מציג את N17/N18 כ-[מחושב] בלי הסתייגות, ואילו AUDIT_77 פוסל את החישובים שמאחוריהם: t2_c1_mealy_reset.py ו-t2_c1c_mealy_all.py = פסול; t2_c1b_mealy_freestart.py ו-t2_c1d (k 14–17) = חלקי. הסיבות: hd_{n+1} חסר בקלט (Z3), מחלקה לפי comp1 ולא הכלל הקנוני (CLS), איפוס ל-q₀ יחיד מתעלם מ-ρ_beg ∈ H_n (A1), והפלט C מנותק מ-x (Ω).  
     מקור: [`06_LAWS_DEFINITIONS_S.md:765`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L765), [`audit_matrix.tsv:10`](https://github.com/beautiti/Mor/blob/titi3/robot/audit77/audit_matrix.tsv#L10), [`audit_matrix.tsv:11`](https://github.com/beautiti/Mor/blob/titi3/robot/audit77/audit_matrix.tsv#L11), [`06_LAWS_DEFINITIONS_S.md:761`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L761)  
-    הערה: לא הכרעתי. ההכרעה לפי סדר הסמכות במסמך החוקים: AUDIT_77 הוא חלק מ-robot וגובר על דוחות הסוכנים (דרגה 7)
-  - **Γ-30** [הסקה · C (הסקה שלי, טעונה אישור)] הסתייגות 'C מנותק מ-x' אינה מבטלת את השלילה: מכונה עם k מצבים שמפיקה את (x, C) מפיקה גם את ההטלה C באותו קלט. לכן אי-קיום מכונה ל-C עם k ≤ 16 גורר אי-קיום מכונה ל-s עם k ≤ 16 באותו קלט. מה שכן פתוח: קלט שכולל hd_{n+1} ואת המחלקה הקנונית (Γ-27). איפוס ל-q₀ יחיד (N17) אכן אינו מודל נכון של A1a, כי Γ רשאית להיות תלויה ב-ρ_beg.  
+    הערה: שורש הסתירה (בדיקה מול הקוד ב-Mor99 6f40dd0): N17 הוא משפט נכון על מודל שסותר את A1a. ארבע תחילות בלוק עם אותו קלט (6, 3) נותנות C = 3, 1, 6, 6, ולכן המודל UNSAT לכל k (גם k = 30, ב-1 שנייה). N18 הוא חיפוש אמיתי (A1 = PASS במטריצה), אבל על קלט מצומצם. ראו Γ-46 ו-Γ-47
+  - **Γ-30** [הסקה · C (הסקה שלי, טעונה אישור)] שתי הסתייגויות של AUDIT_77 על N18 אינן מבטלות את השלילה: (א) 'C מנותק מ-x': מכונה עם k מצבים שמפיקה את (x, C) מפיקה גם את ההטלה C באותו קלט; (ב) constr = off: זו הקלה (פחות אילוצים), ו-UNSAT של הבעיה המוקלת גורר UNSAT של הבעיה המלאה. לכן N18 שולל מכונה על s המלא, באותו קלט. מה שלא עובר: קלט עשיר יותר (hd_{n+1}, מחלקה קנונית) יכול להפוך את הבעיה ל-SAT, ולכן N18 לא שולל מכונה בקלט המלא (Γ-27). N17 לא שולל כלום על Γ, כי איפוס ל-q₀ סותר את ρ_beg ∈ H_n.  
     מקור: [`AUDIT_77.md:48`](https://github.com/beautiti/Mor/blob/titi3/robot/audit77/AUDIT_77.md#L48)  
     הערה: זו ההסקה היחידה בענף שאינה ציטוט; מסומנת לבדיקתך
 
