@@ -94,15 +94,15 @@ def vpop(v):
 # ---------------------------------------------------------------- aliases used for edge support (visible, editable)
 ALIASES = {
  't@3.1': [r'(?<![A-Za-z_])t(?:_\{?n|\)| ↦|\(| =)', r't = ordinal', r'הזמן'], 'φ@3.2': [r'φ', r'\bphi\b'],
- 'ZT1': [r'\bZ1\b', r'ZT1'], 'ZT2': [r'\bZ2\b', r'ZT2', r'משבצ'], 'ZT3': [r'\bZ3\b', r'ZT3'], 'ZT4': [r'\bZ4\b', r'ZT4'],
+ 'Z1': [r'\bZ1\b', r'ZT1'], 'Z2': [r'\bZ2\b', r'ZT2', r'משבצ'], 'Z3': [r'\bZ3\b', r'ZT3'], 'Z4': [r'\bZ4\b', r'ZT4'],
  'Def2.2@3.5': [r'הגדרה 2\.2', r'מוזז', r'נומינלי'], 'Def2.5@3.8': [r'הגדרה 2\.5', r'שבוע'], 'Def2.6@3.9': [r'הגדרה 2\.6', r'מחלק'],
  'r@4': [r'(?<![A-Za-z_])r\(t', r'r → r′', r'(?<![A-Za-z_])r′', r'משטר', r'\bS\d+\b', r'N_A', r'K_r'],
  's_n@5': [r's_n', r'x_n', r'C_n', r'x_k', r'\(x,\s?C\)', r'x₄', r'Δx', r'Δg', r'Δm', r'\bz\b'],
  'M1': [r'\bM1\b', r'M1–M4'], 'M2': [r'\bM2\b', r'M1–M4', r'Hol', r'חורי'], 'M3': [r'\bM3\b', r'M1–M4'], 'M4': [r'\bM4\b', r'M1–M4', r'C ≤ x₄'],
- 'Ω_r@5.6': [r'Ω'], 'SH1': [r'\bS1\b', r'SH1'], 'SH2': [r'\bS2\b', r'SH2'], 'SH3': [r'\bS3\b', r'SH3'], 'SH4': [r'\bS4\b', r'SH4'], 'SH5': [r'\bS5\b', r'SH5'],
- 'YC1': [r'\bY1\b', r'YC1'], 'YC2': [r'\bY2\b', r'YC2'], 'AP1': [r'\bA1\b(?![ab])', r'AP1', r'איפוס'],
+ 'Ω_r@5.6': [r'Ω'], 'SB1': [r'SH1'], 'SB2': [r'SH2'], 'SB3': [r'SH3'], 'SB4': [r'SH4'], 'SB5': [r'SH5'],   # 'S1'..'S5' alone is not used: it is also a regime (06 §1.1 line 95)
+ 'Y1': [r'\bY1\b', r'YC1'], 'Y2': [r'\bY2\b', r'YC2'], 'A1': [r'\bA1\b(?![ab])', r'AP1', r'איפוס'],
  'D-1@04': [r'D-1'], 'A1a': [r'A1a', r'איפוס זיכרון', r'beg\(n\)'], 'A1b': [r'A1b'],
- 'H_n@10.1': [r'H_n'], 'DN1': [r'\bD1\b', r'DN1', r'Γ', r'Θ'], 'L2@10.3': [r'\bL2\b'], 'L3@10.3': [r'\bL3\b'],
+ 'H_n@10.1': [r'H_n'], 'D1': [r'\bD1\b', r'DN1', r'Γ', r'Θ'], 'L2@10.3': [r'\bL2\b'], 'L3@10.3': [r'\bL3\b'],
  'map:NEG@10.4': [r'שלילה', r'נשלל'], 'N23@10.4': [r'N23'], 'L_max@10.5': [r'L_max'], 'map:MEMS11@9.2': [r'8 בלוקים', r'בלוקי זיכרון', r'בלוק'],
  'N18@10.8': [r'N18'], 'map:BLK16@9.2': [r'16'], 'map:SEG26@9.2': [r'26'], 'map:HIST@10.7': [r'S\(H_n\)'],
 }
@@ -116,8 +116,34 @@ def support(u, vtext):
             k = m.start(); return vtext[max(0, k - 35):m.end() + 35].replace('\n', ' ').replace('\t', ' ').strip()
     return ''
 
+# ---------------------------------------------------------------- add every tagged line of 06 that no v1 node covers (U57: "תוסיף לגרף מה שהמקור מראה")
+# A tagged line = a line with a bracket tag from TAGW. Covered = it is a v1 node line, or lies inside the section body of a v1 header node.
+# Each added node: id 'L06:<line>' (the source line itself; no name invented), no edges (candidate parents listed, not drawn), checks = V ids on the line.
+_hdr = [i for i, l in enumerate(SRC['06'], 1) if re.match(r'^#{1,3} ', l)]
+_cov = set()
+for n in v1:
+    if n['file'] != '06': continue
+    ln = int(n['line'])
+    if re.match(r'^#{2,3} ', SRC['06'][ln - 1]): _cov |= set(range(ln, min([h for h in _hdr if h > ln] + [len(SRC['06']) + 1])))
+    else: _cov.add(ln)
+ADDED = []
+LEGEND = {}   # 06 lines 16–22: the source's own definition of each tag
+for i in range(16, 23):
+    m = re.match(r'^\| \*\*\[([^\]]+)\]\*\* \| (.*) \|$', SRC['06'][i - 1])
+    if m: LEGEND[re.split(r'[ ;,:]', m.group(1))[0]] = f'06:{i} "{m.group(2)}"'
+
+for i, l in enumerate(SRC['06'], 1):
+    if i in _cov or not tags(l) or 14 <= i <= 22 or 1078 <= i <= 1081: continue   # 06 lines 14–22 and 1078–1081 are the source's tag legend, not claims
+    oid = f'L06:{i}'
+    vs = [v for v in sorted({'V' + m for m in re.findall(r'(?<![A-Za-z0-9])V(\d{3}[a-z]?)', l)}) if v in VR]
+    v1.append({'id': oid, 'type': 'result', 'file': '06', 'line': str(i), 'anchor': l.strip()[:12], 'pop': '', 'uses_statement': '', 'uses_proof': '',
+               'checks': ','.join(vs), 'refuted_by': '', 'title': re.sub(r'\s+', ' ', l.strip())[:80]})
+    idm[oid] = {'old_id': oid, 'new_id': oid, 'src_token': '—', 'id_kind': 'tagged 06 line not covered by v1 (added mechanically)'}
+    ADDED.append(oid)
+
 # ---------------------------------------------------------------- build v2 rows
 rows, edges_q, edges_r = [], [], []
+VT, TL, TS = {}, {}, {}
 for n in v1:
     o = n['id']; i = NEW(o); f = n['file']; ln = int(n['line'])
     s = SRC[f][ln - 1]; assert n['anchor'] in s, (o, n['anchor'])
@@ -137,6 +163,8 @@ for n in v1:
                 break
     ts = [x for h in par_h for x in tags(h)]
     allt = ' '.join(tl + ts)
+    VT[i], TL[i], TS[i] = vtext, tl, ts
+    cand = ','.join(k for k, v in ALIASES.items() if k != i and any(re.search(a, vtext) for a in v if not re.search(r'[\u0590-\u05FF]', a) and a not in (r'\bS\d+\b', r'N_A', r'K_r', r'16', r'26'))) if o in ADDED else ''
     cited_here = sorted({'V' + m for m in re.findall(r'(?<![A-Za-z0-9])V(\d{3}[a-z]?)', vtext)})
     # --- mechanical source type (no rule of mine: just what the source tags/table say)
     if in15: tsrc = 'open decision (§15 table)'
@@ -149,13 +177,15 @@ for n in v1:
         if 'הוכח' in allt: parts.append('[הוכח]')
         if 'נגזר' in allt: parts.append('[נגזר]')
         if 'נוסח' in allt: parts.append('[נוסח הבעלים]')
+        if re.search(r'\[פתוח|פתוח[:\]]', allt): parts.append('[פתוח]')
+        if 'שגוי' in allt: parts.append('[שגוי]')
         tsrc = ' + '.join(parts) or 'no tag in source'
     # --- readings side by side (owner's rules of 2026-12-05 quoted; owner decides between A and B)
     rA = rB = ''
     if '[נקבע]' in tsrc:
-        rA = 'envelope law -> needs proof (owner rule: [נקבע] law of §0)'
-        rB = 'computational definition -> no proof needed (owner rule: computational [נקבע])'
-    elif 'decision tag' in tsrc: rA = 'decision -> needs proof (owner rule 2026-12-05)'
+        rA = 'reading A: envelope -> needs proof (U47 "מעטפת כן")'
+        rB = 'reading B: computational -> no proof (U47 "חישובית לא")'
+    elif 'decision tag' in tsrc: rA = 'decision -> needs proof (U43 "החלטת הבעלים נדרשת להוכחה")'
     tused = n['type']
     if o.endswith('c') and in14 and tused == 'decision': tused = 'result'      # E18c: see corrections.tsv
     corr = ''
@@ -168,6 +198,7 @@ for n in v1:
             (edges_q if q else edges_r).append({'from': nu, 'to': i, 'kind': kind, 'quote': q,
                                                'why_recommended': '' if q else 'no alias of the parent found in the statement text'})
     chk = sp(n['checks']); ref = sp(n['refuted_by'])
+    if o in ADDED: corr = 'added: tagged 06 line not covered by any v1 node'
     if o == 'M4':
         chk.append('V078')
         corr = 'M4: V078 (type I regimes: C in x = 0) added; it covers the type-I part of §5.5 that V076/V077 (type II only) do not'
@@ -193,11 +224,12 @@ for n in v1:
                      claim_pop_quote=popq(re.sub(r'\[[^\]]*\]', '', vtext)), evidence_in_source_tag=' '.join(t for t in tl if re.match(r'(מחושב|חושב)', t)), checks_cited_in_06_text=','.join(cited_here), pop_v1_mapping=n['pop'],
                      checks=','.join(chk), refuted_by=','.join(ref), check_named_by=' '.join(named),
                      check_pop=' '.join(f'{v}:{vpop(v)}' for v in chk + ref), check_inputs=' '.join(cin), raw_status=rawst,
-                     correction=corr, title=n['title'], statement=s.strip()[:300]))
+                     candidate_parents_not_drawn=cand, source_tag_meaning=' ; '.join(sorted({f'[{w}] = {LEGEND[w]}' for t in tl + ts for w in [re.split(r'[ ;,:]', t.strip())[0]] if w in LEGEND})), correction=corr, title=n['title'], statement=s.strip()[:300]))
 N = {r['id']: r for r in rows}
 
 # ---------------------------------------------------------------- Blueprint status, two edge sets
-def status(edges):
+def status(edges, T=None):
+    T = T or {i: N[i]['type_used'] for i in N}
     par = co.defaultdict(list)
     for e in edges: par[e['to']].append(e)
     order, st = [], {}
@@ -210,22 +242,68 @@ def status(edges):
     for i in N: visit(i)
     S = {}
     for i in order:
-        r = N[i]; t = r['type_used']
+        r = N[i]; t = T[i]
         nr = t == 'open'
         pr = t in ('result', 'decision', 'envelope') and bool(r['checks']) and all(VR[c] == 'PASS' for c in sp(r['checks']))
         rf = bool(r['refuted_by']) and all(VR[c] == 'PASS' for c in sp(r['refuted_by']))
         anc = set()
         for e in par[i]: anc |= {e['from']} | S[e['from']]['anc']
         S[i] = dict(notready=nr, stated=not nr, proved=pr, refuted=rf, anc=anc,
-                    can_state=all(not N[e['from']]['type_used'] == 'open' for e in par[i] if e['kind'] == 'uses_statement') and not nr,
-                    can_prove=all(not N[e['from']]['type_used'] == 'open' for e in par[i]))
+                    can_state=all(not T[e['from']] == 'open' for e in par[i] if e['kind'] == 'uses_statement') and not nr,
+                    can_prove=all(not T[e['from']] == 'open' for e in par[i]))
     for i in order:
         a = S[i]['anc']
-        S[i]['fully_proved'] = all(S[x]['proved'] or N[x]['type_used'] == 'definition' for x in a | {i})
+        S[i]['fully_proved'] = all(S[x]['proved'] or T[x] == 'definition' for x in a | {i})
         S[i]['cond'] = sorted(x for x in a if S[x]['notready'])
     return S, order
 SQ, order = status(edges_q)
 SR, _ = status(edges_q + edges_r)
+
+# ---------------------------------------------------------------- every interpretation side by side (owner U62: "לתת לנתונים ולאימות עצמו לדבר")
+# Each dimension is a choice the source/owner did not fix; all values are computed, none is chosen.
+STRICT = {k: [a for a in v if not re.search(r'[\u0590-\u05FF]', a) and a not in (r'\bS\d+\b', r'N_A', r'K_r', r'16', r'26')] for k, v in ALIASES.items()}
+def strict_quote(u, vt):
+    for rx in STRICT.get(u, []):
+        if re.search(rx, vt): return True
+    return False
+edges_s = [e for e in edges_q + edges_r if strict_quote(e['from'], VT[e['to']])]
+EDGESETS = {'E1_strict_token': edges_s, 'E2_token_or_word': edges_q, 'E3_all_v1': edges_q + edges_r}
+def ttype(i, scope, nk, ut):
+    r = N[i]
+    if r['type_source'].startswith('open'): return 'open'
+    if r['type_source'].startswith('erratum'): return 'result'
+    if '[פתוח]' in r['type_source'] and re.search(r'פתוח', ' '.join(TL[i])): return 'open'   # 06:21 '[פתוח] = ממתין להכרעה'
+    t = ' '.join(TL[i] + (TS[i] if scope == 'T2_line+headers' else []))
+    if re.search(r'הכרעת|הכרעה|החלטת', t): return 'decision'
+    if 'נקבע' in t: return 'envelope' if nk == 'K1_envelope' else 'definition'
+    if re.search(r'מחושב|חושב|הוכח|נגזר', t): return 'result'
+    return 'definition' if ut == 'U1_definition' else 'result'
+DIMS = [('edges', list(EDGESETS)), ('tag_scope', ['T1_line', 'T2_line+headers']), ('nikba', ['K1_envelope', 'K2_computational']),   # K1 = needs a check: U47 'מעטפת כן' and 06:16 'חייב להיות עקבי'; K2 = U47 'חישובית לא'
+        ('untagged', ['U1_definition', 'U2_result'])]
+import itertools
+VAR = {}
+for combo in itertools.product(*[v for _, v in DIMS]):
+    e, sc, nk, ut = combo
+    T = {i: ttype(i, sc, nk, ut) for i in N}
+    VAR[combo] = (status(EDGESETS[e], T)[0], T)
+def verdict(key):
+    vals = {c: VAR[c][0][i][key] for c in VAR}
+    n = sum(vals.values())
+    if n == len(vals): return 'yes in all %d' % len(vals), ''
+    if n == 0: return 'no in all %d' % len(vals), ''
+    dep = []
+    for d, (dn, opts) in enumerate(DIMS):
+        if any(vals[c] != vals[c[:d] + (o,) + c[d + 1:]] for c in VAR for o in opts): dep.append(dn)
+    return f'yes in {n}/{len(vals)}', ','.join(dep)
+for i in N:
+    r = N[i]
+    for key in ('proved', 'fully_proved', 'refuted'):
+        r[f'{key}_across_variants'], r[f'{key}_depends_on'] = verdict(key)
+    cs = {tuple(VAR[c][0][i]['cond']) for c in VAR}
+    r['conditional_across_variants'] = ' | '.join(sorted(','.join(x) or '—' for x in cs))
+    r['type_across_variants'] = ','.join(sorted({VAR[c][1][i] for c in VAR}))
+with open(os.path.join(HERE, 'edges_strict.tsv'), 'w', encoding='utf-8') as fh:
+    w = csv.DictWriter(fh, ['from', 'to', 'kind', 'quote', 'why_recommended'], delimiter='\t', lineterminator='\n'); w.writeheader(); w.writerows(edges_s)
 yn = lambda b: 'yes' if b else 'no'
 def regset(text):
     """regime tokens in a text -> set of ints; ranges 'Sa–Sb', 'Sa..Sb', 'Sa-Sb', '{Sa, …, Sb}' expanded"""
@@ -293,3 +371,23 @@ for tag, S in (('Q', SQ), ('Q+R', SR)):
 print('type_source:', dict(co.Counter(r['type_source'] for r in rows)))
 print('coverage:', dict(co.Counter(r['coverage'].split(':')[0] for r in rows)))
 print('raw_status:', dict(co.Counter(r['raw_status'] for r in rows)))
+
+# ---------------------------------------------------------------- graph of the 24 interpretations (what holds in all of them)
+def vcol(r):
+    if r['refuted_across_variants'].startswith('yes in all'): return '#FF6060'
+    if r['fully_proved_across_variants'].startswith('yes in all'): return '#1CAC78'
+    if r['proved_across_variants'].startswith('yes in all'): return '#9CEC8B'
+    if 'yes in' in r['proved_across_variants'] or 'yes in' in r['fully_proved_across_variants']: return '#FFE08A'
+    return 'white'
+sk = {(e['from'], e['to']) for e in edges_s}; qk = {(e['from'], e['to']) for e in edges_q}
+d = ['digraph G {', 'rankdir=LR; node [fontname="DejaVu Sans", fontsize=10];']
+for i in order:
+    r = N[i]
+    lab = f"{i}\\nP: {r['proved_across_variants']}\\nFP: {r['fully_proved_across_variants']}" + (f"\\nתלוי ב: {r['fully_proved_depends_on'] or r['proved_depends_on']}" if (r['fully_proved_depends_on'] or r['proved_depends_on']) else '')
+    d.append(f'"{i}" [label="{lab}", shape={"octagon" if "open" in r["type_across_variants"] else "box"}, style=filled, fillcolor="{vcol(r)}"];')
+for e in edges_q + edges_r:
+    k = (e['from'], e['to'])
+    d.append(f'"{k[0]}" -> "{k[1]}" [style={"solid" if k in sk else "dashed" if k in qk else "dotted"}{"" if k in qk else ", color=gray"}];')
+d.append('}')
+open(os.path.join(HERE, 'graph_variants.dot'), 'w', encoding='utf-8').write('\n'.join(d))
+subprocess.run('unflatten -l 3 -f -c 8 graph_variants.dot | dot -Tsvg -o graph_variants.svg', shell=True, cwd=HERE, check=True)

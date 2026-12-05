@@ -1,13 +1,13 @@
 old_id	new_id	src_token	id_kind
 T	t@3.1	t	source token + section
 PHI	φ@3.2	φ	source token + section
-Z1	ZT1	Z1≡ZT1	source normalized notation (§1.1)
-Z2	ZT2	Z2≡ZT2	source normalized notation (§1.1)
+Z1	Z1	Z1≡ZT1	source token as in 06 §0 (unique inside the graph)
+Z2	Z2	Z2≡ZT2	source token as in 06 §0 (unique inside the graph)
 SHIFT	Def2.2@3.5	הגדרה 2.2	source definition number + section
-Z3	ZT3	Z3≡ZT3	source normalized notation (§1.1)
+Z3	Z3	Z3≡ZT3	source token as in 06 §0 (unique inside the graph)
 WEEK	Def2.5@3.8	הגדרה 2.5	source definition number + section
 CLS	Def2.6@3.9	הגדרה 2.6	source definition number + section
-Z4	ZT4	Z4≡ZT4	source normalized notation (§1.1)
+Z4	Z4	Z4≡ZT4	source token as in 06 §0 (unique inside the graph)
 REG	r@4	r (הגדרה 3.1)	source token + section
 STATE	s_n@5	s_n (הגדרה 1.2)	source token + section
 M1	M1	M1	source token (no collision found)
@@ -15,10 +15,10 @@ M2	M2	M2	source token (no collision found)
 M3	M3	M3	source token (no collision found)
 M4	M4	M4	source token (no collision found)
 OMEGA	Ω_r@5.6	Ω_r (הגדרה 4.1)	source token + section
-S3	SH3	S3≡SH3	source normalized notation (§1.1)
-S4	SH4	S4≡SH4	source normalized notation (§1.1)
-Y2	YC2	Y2≡YC2	source normalized notation (§1.1)
-A1	AP1	A1≡AP1	source normalized notation (§1.1)
+S3	SB3	S3≡SH3	NEW free symbol for conservation laws (owner U57: not S; SB = 0 hits in Mor and Mor99 text files)
+S4	SB4	S4≡SH4	NEW free symbol for conservation laws (owner U57: not S; SB = 0 hits in Mor and Mor99 text files)
+Y2	Y2	Y2≡YC2	source token as in 06 §0 (unique inside the graph)
+A1	A1	A1≡AP1	source token as in 06 §0 (unique inside the graph)
 DEC_D1	D-1@04	D-1	source token + file 04_DECISIONS
 P1	P1@15	P1	source token + section
 A1a	A1a	A1a	source token (as in source)
@@ -27,7 +27,7 @@ BLK16	map:BLK16@9.2	—	MAPPING LABEL (table row, no source token)
 SEG26	map:SEG26@9.2	—	MAPPING LABEL (table row, no source token)
 MEMS11	map:MEMS11@9.2	—	MAPPING LABEL (table row, no source token)
 HN	H_n@10.1	H_n (הגדרה 9.1)	source token + section
-D1	DN1	D1≡DN1	source normalized notation (§1.1)
+D1	D1	D1≡DN1	source token as in 06 §0 (unique inside the graph)
 L2	L2@10.3	L2	source token + section
 L3	L3@10.3	L3	source token + section
 NEG	map:NEG@10.4	—	MAPPING LABEL (section heading, no source token)
@@ -95,7 +95,7 @@ E22	E22@14	E22	errata row, column 'wrong claim' (§14)
 E22c	E22@14/fix	E22	errata row, column 'correction' (§14)
 E23	E23@14	E23	errata row, column 'wrong claim' (§14)
 E23c	E23@14/fix	E23	errata row, column 'correction' (§14)
-NEW_SH1	SH1	S1≡SH1	source normalized notation (§1.1)
-NEW_SH2	SH2	S2≡SH2	source normalized notation (§1.1)
-NEW_SH5	SH5	S5≡SH5	source normalized notation (§1.1)
-NEW_YC1	YC1	Y1≡YC1	source normalized notation (§1.1)
+NEW_SH1	SB1	S1≡SH1	NEW free symbol for conservation laws (owner U57: not S; SB = 0 hits in Mor and Mor99 text files)
+NEW_SH2	SB2	S2≡SH2	NEW free symbol for conservation laws (owner U57: not S; SB = 0 hits in Mor and Mor99 text files)
+NEW_SH5	SB5	S5≡SH5	NEW free symbol for conservation laws (owner U57: not S; SB = 0 hits in Mor and Mor99 text files)
+NEW_YC1	Y1	Y1≡YC1	source token as in 06 §0 (unique inside the graph)
