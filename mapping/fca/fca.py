@@ -57,7 +57,7 @@ while A is not None:
 assert I1 == I2, f'enumerations disagree: {len(I1)} vs {len(I2)}'
 
 # ---- Hasse diagram (reduced labelling: attribute at its attribute concept, object count)
-I = sorted(I1, key=len)
+I = sorted(I1, key=lambda i: (len(i), sorted(i)))   # deterministic order (string hashing is randomised)
 cov = [(a, b) for a in I for b in I if a < b and not any(a < c < b for c in I)]
 attr_at = {i: [m for m in M if cl(frozenset([m])) == i] for i in I}
 dot = ['digraph L { rankdir=BT; node [shape=box, fontname="DejaVu Sans", fontsize=9];']
@@ -79,13 +79,13 @@ with open(os.path.join(HERE, 'concepts.tsv'), 'w', encoding='utf-8') as f:
 with open(os.path.join(HERE, 'dg_base.tsv'), 'w', encoding='utf-8') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n')
     w.writerow(['premise', 'conclusion', 'support'])
-    for P, Q in sorted(L, key=lambda pq: -len(ext(pq[0]))):
+    for P, Q in sorted(L, key=lambda pq: (-len(ext(pq[0])), sorted(pq[0]))):
         w.writerow([' ; '.join(sorted(P)), ' ; '.join(sorted(Q)), len(ext(P))])
 
 print(f'objects {len(G)}  attributes {len(M)}  concepts {len(I)} (two enumerations agree)  '
       f'covering edges {len(cov)}  DG-base size {len(L)}')
 print('DG implications with support >= 5:')
-for P, Q in sorted(L, key=lambda pq: -len(ext(pq[0]))):
+for P, Q in sorted(L, key=lambda pq: (-len(ext(pq[0])), sorted(pq[0]))):
     if len(ext(P)) >= 5: print(f'  [{len(ext(P)):2}] {sorted(P)} -> {sorted(Q)}')
 
 # ---- catalog: which attributes can be coded automatically?
