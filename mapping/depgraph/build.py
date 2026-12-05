@@ -13,6 +13,8 @@ Two additions approved in the method table:
   conditional   : an open decision P# is an ancestor
 Owner rule (2026-12-05): a decision ([הכרעת בעלים] / [הכרעה] / decision) requires proof —
   type 'decision' is NOT counted as proved by default (unlike a definition); proved only by its V-checks.
+Owner rule (2026-12-05): a [נקבע] item that is an envelope law (one of the 17 laws of 06 §0) requires proof —
+  type 'envelope', proved only by its V-checks; a computational [נקבע] definition does not (type 'definition').
 Optional extension, OFF by default (owner decision pending): --population-scope
   conditional only if the population of P# intersects the node's population.
 
@@ -30,7 +32,7 @@ nodes = list(csv.DictReader(open(os.path.join(HERE, 'nodes.tsv'), encoding='utf-
 N = {n['id']: n for n in nodes}
 assert len(N) == len(nodes), 'duplicate ids'
 for n in nodes:
-    assert n['type'] in ('definition', 'decision', 'result', 'open'), n['id']
+    assert n['type'] in ('definition', 'decision', 'envelope', 'result', 'open'), n['id']
     for k in ('uses_statement', 'uses_proof', 'checks', 'refuted_by'): n[k] = sp(n[k])
     n['deps'] = n['uses_statement'] + n['uses_proof']
     for u in n['deps']: assert u in N, f'{n["id"]}: unknown dependency {u}'
@@ -61,7 +63,7 @@ assert not missing, f'V-ids not produced by verify.py: {missing}'
 for n in nodes:
     n['notready'] = n['type'] == 'open'
     n['stated'] = not n['notready']
-    n['proved'] = n['type'] in ('result', 'decision') and bool(n['checks']) and all(V[c] == 'PASS' for c in n['checks'])
+    n['proved'] = n['type'] in ('result', 'decision', 'envelope') and bool(n['checks']) and all(V[c] == 'PASS' for c in n['checks'])
     n['refuted'] = bool(n['refuted_by']) and all(V[c] == 'PASS' for c in n['refuted_by'])
 for n in nodes:
     n['can_state'] = all(N[u]['stated'] for u in n['uses_statement']) and not n['notready']
@@ -95,6 +97,7 @@ for n in nodes:
     wrong = re.fullmatch(r'E\d+', i) is not None
     if n['notready']: g = 'פער-הכרעה'
     elif n['type'] == 'decision' and not n['proved']: g = 'פער-החלטה'
+    elif n['type'] == 'envelope' and not n['proved']: g = 'פער-מעטפת'
     elif wrong and not n['refuted']: g = 'פער-שגיאה'
     elif n['type'] == 'result' and not wrong and not n['proved'] and not n['refuted']: g = 'פער-תוצאה'
     n['gap'] = g
@@ -135,7 +138,7 @@ for i in order:
     lab = f"{i} [{n['pop']}]" + (f" · {n['gap']}" if n['gap'] else '') + f"\\n{n['title'].replace('"', '\\"')}" + ('\\nמותנה ב: ' + ','.join(n['cond']) if n['cond'] else '')
     style = 'filled,dashed,setlinewidth(3)' if n['cond'] else 'filled,setlinewidth(3)'   # addition: conditional
     dot.append(f'"{i}" [label="{lab}", color="{border(n)}", fillcolor="{fill(n)}", style="{style}", '
-               f'shape={"box" if n["type"] == "definition" else ("hexagon" if n["type"] == "decision" else "ellipse")}];')
+               f'shape={"box" if n["type"] == "definition" else ("hexagon" if n["type"] == "decision" else ("house" if n["type"] == "envelope" else "ellipse"))}];')
     for u in n['uses_statement']: dot.append(f'"{u}" -> "{i}" [style=dashed];')   # statement edge
     for u in n['uses_proof']: dot.append(f'"{u}" -> "{i}" [style=solid];')        # proof edge
 dot.append('}')

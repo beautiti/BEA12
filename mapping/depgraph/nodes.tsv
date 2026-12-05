@@ -7,18 +7,18 @@ SHIFT	result	06	283	הגדרה 2.2	ALL	Z2,P2		V020,V021,V022		מעבר נומי�
 Z3	result	06	302	Z3	S6-S11	T		V027		Z3: הלוח העברי
 WEEK	result	06	309	הגדרה 2.5	ALL	PHI,P2		V028,V029,V030		השבוע העברי (מתחיל בשבת)
 CLS	decision	06	319	הגדרה 2.6	ALL	WEEK,SHIFT,P3		V032,V033,V034		מחלקת הרשומה (כלל הסמיכות)
-Z4	definition	06	349	Z4	ALL	T				Z4: מונה הרשומות
+Z4	envelope	06	349	Z4	ALL	T				Z4: מונה הרשומות
 REG	definition	06	417	הגדרה 3.1	ALL	T		V003,V004,V005		המשטר r(t)
 STATE	definition	06	444	הגדרה 1.2	ALL					מצב s = (x, C)
-M1	definition	06	448	N_A − 6 + k	ALL	STATE,REG		V070		M1: שרשרת וטווח
-M2	definition	06	451	Hol_{r,k}	ALL	M1,P6		V072		M2: טווח נצפה וחורים
-M3	definition	06	513	1 ≤ C ≤ K_r	ALL	STATE,REG		V071		M3: רכיב C
-M4	definition	06	515	M4	ALL	M3		V076,V077		M4: C קובע את x
+M1	envelope	06	448	N_A − 6 + k	ALL	STATE,REG		V070		M1: שרשרת וטווח
+M2	envelope	06	451	Hol_{r,k}	ALL	M1,P6		V072		M2: טווח נצפה וחורים
+M3	envelope	06	513	1 ≤ C ≤ K_r	ALL	STATE,REG		V071		M3: רכיב C
+M4	envelope	06	515	M4	ALL	M3		V076,V077		M4: C קובע את x
 OMEGA	definition	06	532	Ω_r	ALL	M1,M2,M3,M4		V084		המרחב Ω_r
 S3	result	06	584	ΣΔg = 0	ALL	STATE		V103		S3: שימור (זהות קידוד)
 S4	result	06	585	z mod K = C − 1	ALL	STATE		V104,V105		S4: z mod K = C − 1 (זהות)
 Y2	result	06	597	Y2	ALL	REG,M1,M3,M4		V107		Y2: גבול משטר
-A1	definition	06	604	פונקציה של הזמן בלבד	ALL	T,REG,WEEK		V050,V051,V052		A1: אירועי האיפוס
+A1	envelope	06	604	פונקציה של הזמן בלבד	ALL	T,REG,WEEK		V050,V051,V052		A1: אירועי האיפוס
 DEC_D1	decision	04	11	D-1	ALL	T,REG				D-1: רק משטר+הפסקה מאפסים זיכרון
 P1	open	06	1035	P1	S1-S7					P1: 1 בינואר — A1a או A1b
 A1a	decision	06	618	A1a	ALL	T,REG,DEC_D1,P1				A1a: איפוס זיכרון beg(n)
@@ -27,7 +27,7 @@ BLK16	result	06	630	16	ALL	T,REG		V052,V053		16 בלוקי זמן לפי הפס�
 SEG26	result	06	631	26	ALL	A1a,REG		V054,V055		26 מקטעים משולבים (§9.3)
 MEMS11	result	06	632	בלוקי זיכרון ב-S11	S11	A1a		V056,V057,V058		8 בלוקי זיכרון ב-S11
 HN	definition	06	644	הגדרה 9.1	ALL	A1a				H_n: ההיסטוריה מאז beg(n)
-D1	definition	06	645	D1	ALL	HN,OMEGA,Z1,Z2,Z3,Z4,WEEK,CLS,REG				D1: s_{n+1} = Γ(H_n, t_{n+1})
+D1	envelope	06	645	D1	ALL	HN,OMEGA,Z1,Z2,Z3,Z4,WEEK,CLS,REG				D1: s_{n+1} = Γ(H_n, t_{n+1})
 L2	result	06	663	L2	S11	STATE		V110		L2: אי-התרחבות (זהות)
 L3	result	06	664	L3	S11	STATE		V111,V112		L3: איזומטריה כש-j נשמר (זהות)
 NEG	result	06	675	10.4	S11	D1				9 משפחות העתקה שנשללו
@@ -40,8 +40,8 @@ P6	open	06	1040	P6	S1-S8					P6: טווחים וחורים של S2 ומשטרי�
 P9	open	06	1043	P9	S11			V120		P9: (rank mod K)+1 ≤ x₄ — פוסל 2 רשומות
 P10	open	06	1044	P10	S11					P10: I_j כפונקציה דטרמיניסטית
 P11	open	06	1045	P11	S11					P11: תיקוני ג.0 (𝓗/𝓒/𝓔 בלי מעברי איפוס)
-CAND	result	06	700	10.6	S11	A1a,OMEGA,M4,L3,LMAX,P5,P9,P10,P11				הנוסחה המועמדת ל-x_{n+1} (לא נבדקה)
-HIST	definition	06	749	S(H_n)	S11	HN,LMAX				פרוטוקול סטטיסטיקות היסטוריה (walk-forward)
+CAND	result	06	700	10.6	S11	A1a,OMEGA,M4,L3,LMAX,P5,P9,P10,P11,P15				הנוסחה המועמדת ל-x_{n+1} (לא נבדקה)
+HIST	definition	06	749	S(H_n)	S11	HN,LMAX,P12,P15				פרוטוקול סטטיסטיקות היסטוריה (walk-forward)
 N17	result	06	765	N17	S11	MEMS11				N17: אין Mealy שמתאפסת ל-q₀ בכל בלוק
 N18	result	06	765	N18	S11	MEMS11				N18: אין Mealy עם k ≤ 16 (התחלה חופשית)
 MCLOSE	result	06	768	k ≥ 19	S11	LMAX	N18			קו ה-Mealy נסגר ב-k ≥ 19
@@ -79,3 +79,7 @@ E20c	result	06	1024	| E20 |	ALL	Z1				E20 נכון: T8 היא טענה אלגב�
 E21	result	06	1025	| E21 |	ALL	PHI				E21 שגוי: עמודת phi כסתירה להגדרה 2.1 · הנכון: PHI
 E22	result	06	1026	| E22 |	ALL	HN,WEEK				E22 שגוי: הגדרה 9.1 מילולית כוללת מעבר שבוע ב-beg(n) · הנכון: DEC_D1, HN
 E23	result	06	1027	| E23 |	S11	D1	L2			E23 שגוי: Θ בהכרח אלגוריתם דחייה מטרי · הנכון: L2 זהות; ראו E7
+P12	open	06	1046	| P12 |	S11					P12: 233 מוני השימוש (פתוח ב-titi2)
+P13	open	06	1047	| P13 |	ALL					P13: קישור למחברת ב-titi2 §17–§18 הוסר
+P15	open	06	1049	| P15 |	S11					P15: F₀ / F(m_n) בסקריפטי s11_feasible
+N05N06	result	06	673	N05–N06	ALL	HN,STATE				N05–N06: אין העתקה f: D → D (5 ערכי x חוזרים עם המשך שונה)
