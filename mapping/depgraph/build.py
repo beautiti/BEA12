@@ -84,17 +84,34 @@ for n in nodes:
     else:
         n['cond'], n['cond_out'] = opens, []
 
+# gap labels — derived only from the flags above (no new status):
+#   פער-הכרעה  : notready (open decision P#)
+#   פער-החלטה  : decision, not proved
+#   פער-תוצאה  : result, not proved, not refuted (not a wrong errata claim)
+#   פער-שגיאה  : wrong errata claim (id E<number>) not refuted mechanically
+desc = {i: [j for j in order if i in anc[j]] for i in order}
+for n in nodes:
+    i, g = n['id'], ''
+    wrong = re.fullmatch(r'E\d+', i) is not None
+    if n['notready']: g = 'פער-הכרעה'
+    elif n['type'] == 'decision' and not n['proved']: g = 'פער-החלטה'
+    elif wrong and not n['refuted']: g = 'פער-שגיאה'
+    elif n['type'] == 'result' and not wrong and not n['proved'] and not n['refuted']: g = 'פער-תוצאה'
+    n['gap'] = g
+    n['gap_label'] = (f"{g} · {i} · {n['pop']} · " + ('אין בדיקת V' if not n['checks'] else 'בדיקות: ' + ','.join(n['checks']))
+                      + f" · משפיע על {len(desc[i])} צאצאים" + (' · מותנה ב: ' + ','.join(n['cond']) if n['cond'] else '')) if g else ''
+
 # outputs
 tag = '_scoped' if SCOPE else ''
 with open(os.path.join(HERE, f'status{tag}.tsv'), 'w', encoding='utf-8') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n')
     w.writerow(['id', 'type', 'pop', 'stated', 'can_state', 'notready', 'proved', 'can_prove', 'fully_proved',
-                'refuted', 'conditional_on', 'open_outside_population', 'checks', 'source', 'title'])
+                'refuted', 'gap', 'gap_label', 'conditional_on', 'open_outside_population', 'checks', 'source', 'title'])
     yn = lambda b: 'yes' if b else 'no'
     for i in order:
         n = N[i]
         w.writerow([i, n['type'], n['pop'], yn(n['stated']), yn(n['can_state']), yn(n['notready']), yn(n['proved']),
-                    yn(n['can_prove']), yn(n['fully_proved']), yn(n['refuted']), ','.join(n['cond']),
+                    yn(n['can_prove']), yn(n['fully_proved']), yn(n['refuted']), n['gap'], n['gap_label'], ','.join(n['cond']),
                     ','.join(n['cond_out']), ','.join(n['checks']), f"{FILES[n['file']]}:{n['line']}", n['title']])
 
 def border(n):                                    # blueprint colorizer (no mathlib here)
@@ -115,7 +132,7 @@ def fill(n):                                      # blueprint fillcolorizer
 dot = ['digraph G {', 'rankdir=BT; node [style="filled,setlinewidth(3)", fontname="DejaVu Sans", fontsize=10];']
 for i in order:
     n = N[i]
-    lab = f"{i} [{n['pop']}]\\n{n['title'].replace('"', '\\"')}" + ('\\nמותנה ב: ' + ','.join(n['cond']) if n['cond'] else '')
+    lab = f"{i} [{n['pop']}]" + (f" · {n['gap']}" if n['gap'] else '') + f"\\n{n['title'].replace('"', '\\"')}" + ('\\nמותנה ב: ' + ','.join(n['cond']) if n['cond'] else '')
     style = 'filled,dashed,setlinewidth(3)' if n['cond'] else 'filled,setlinewidth(3)'   # addition: conditional
     dot.append(f'"{i}" [label="{lab}", color="{border(n)}", fillcolor="{fill(n)}", style="{style}", '
                f'shape={"box" if n["type"] == "definition" else ("hexagon" if n["type"] == "decision" else "ellipse")}];')
@@ -132,3 +149,12 @@ for k in ('proved', 'fully_proved', 'refuted'):
 print('results not proved (no mechanical check):', [i for i in order if N[i]['type'] == 'result' and not N[i]['proved']])
 print('conditional:', {i: N[i]['cond'] for i in order if N[i]['cond']})
 if SCOPE: print('excluded by population:', {i: N[i]['cond_out'] for i in order if N[i]['cond_out']})
+
+# gap report
+with open(os.path.join(HERE, f'gaps{tag}.tsv'), 'w', encoding='utf-8') as f:
+    w = csv.writer(f, delimiter='\t', lineterminator='\n')
+    w.writerow(['gap', 'id', 'label', 'title', 'source'])
+    for n in sorted((n for n in nodes if n['gap']), key=lambda n: (n['gap'], -len(desc[n['id']]))):
+        w.writerow([n['gap'], n['id'], n['gap_label'], n['title'], f"{FILES[n['file']]}:{n['line']}"])
+from collections import Counter
+print('gaps:', dict(Counter(n['gap'] for n in nodes if n['gap'])), 'total', sum(1 for n in nodes if n['gap']))
