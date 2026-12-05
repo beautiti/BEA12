@@ -15,13 +15,12 @@ M2	envelope	06	451	Hol_{r,k}	ALL	M1,P6		V072		M2: טווח נצפה וחורים
 M3	envelope	06	513	1 ≤ C ≤ K_r	ALL	STATE,REG		V071		M3: רכיב C
 M4	envelope	06	515	M4	ALL	M3		V076,V077		M4: C קובע את x
 OMEGA	definition	06	532	Ω_r	ALL	M1,M2,M3,M4		V084		המרחב Ω_r
-OMEGARULE	decision	06	538	כל חישוב על המצבים נעשה על Ω_r	ALL	OMEGA				כלל §5.6: כל חישוב על המצבים נעשה על Ω_r, לא על D_r, ועל x ו-C יחד
 S1	result	06	582	Σg = N_A − 6	ALL	STATE		V101		S1: Σg = N_A − 6 (זהות קידוד)
 S2	result	06	583	Σm = N_A − 1	ALL	STATE		V102		S2: Σm = N_A − 1 (זהות קידוד)
 S3	result	06	584	ΣΔg = 0	ALL	STATE		V103		S3: שימור (זהות קידוד)
 S4	result	06	585	z mod K = C − 1	ALL	STATE		V104,V105		S4: z mod K = C − 1 (זהות)
-S5	envelope	06	586	נשמרים	ALL	REG,OMEGA		V004,V005		S5: r, N_A, K, Ω_r נשמרים בתוך משטר
-Y1	envelope	06	596	כל רשומה נמצאת ב-Ω_r	ALL	REG,OMEGA,M1,M2,M3,M4		V070,V071,V072,V076,V077		Y1: בתוך משטר, כל רשומה ב-Ω_r ו-M1–M4 מתקיימים
+S5	envelope	06	586	נשמרים	ALL	REG,OMEGA				S5: r, N_A, K, Ω_r נשמרים בתוך משטר
+Y1	envelope	06	596	כל רשומה נמצאת ב-Ω_r	ALL	REG,OMEGA,M1,M2,M3,M4				Y1: בתוך משטר, כל רשומה ב-Ω_r ו-M1–M4 מתקיימים
 Y2	result	06	597	Y2	ALL	REG,M1,M3,M4		V107		Y2: גבול משטר
 A1	envelope	06	604	פונקציה של הזמן בלבד	ALL	T,REG,WEEK		V050,V051,V052		A1: אירועי האיפוס
 DEC_D1	decision	04	11	D-1	ALL	T,REG				D-1: רק משטר+הפסקה מאפסים זיכרון
@@ -33,7 +32,7 @@ SEG26	result	06	631	26	ALL	A1a,REG		V054,V055		26 מקטעים משולבים (�
 MEMS11	result	06	632	בלוקי זיכרון ב-S11	S11	A1a		V056,V057,V058		8 בלוקי זיכרון ב-S11
 HN	definition	06	644	הגדרה 9.1	ALL	A1a				H_n: ההיסטוריה מאז beg(n)
 D1	envelope	06	645	D1	ALL	HN,OMEGA,Z1,Z2,Z3,Z4,WEEK,CLS,REG				D1: s_{n+1} = Γ(H_n, t_{n+1})
-L1	result	06	662	L1: 	S11	S2,S3		V103		L1: Δm ∈ A₇ (זהות, נובעת מ-S2–S3)
+L1	result	06	662	L1: 	S11	STATE	S2,S3	V103		L1: Δm ∈ A₇ (זהות, נובעת מ-S2–S3)
 L2	result	06	663	L2	S11	STATE		V110		L2: אי-התרחבות (זהות)
 L3	result	06	664	L3	S11	STATE		V111,V112		L3: איזומטריה כש-j נשמר (זהות)
 NEG	result	06	675	10.4	S11	D1				9 משפחות העתקה שנשללו

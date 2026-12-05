@@ -141,33 +141,6 @@ for i in order:
                f'shape={"box" if n["type"] == "definition" else ("hexagon" if n["type"] == "decision" else ("house" if n["type"] == "envelope" else "ellipse"))}];')
     for u in n['uses_statement']: dot.append(f'"{u}" -> "{i}" [style=dashed];')   # statement edge
     for u in n['uses_proof']: dot.append(f'"{u}" -> "{i}" [style=solid];')        # proof edge
-# law families: parsed from the 06 §0 table "17 החוקים, ב-6 משפחות" at build time (not hard-coded);
-# every listed law must be a node, the per-family counts and the total must match the table.
-def expand(spec):
-    m = re.fullmatch(r'([A-Z])(\d+)\s*[–-]\s*\1?(\d+)', spec.strip())
-    return [f'{m.group(1)}{k}' for k in range(int(m.group(2)), int(m.group(3)) + 1)] if m else [spec.strip()]
-s06 = src['06']
-h = next(k for k, l in enumerate(s06) if '17 החוקים' in l and 'משפחות' in l)
-FAM = []
-for l in s06[h + 1:]:
-    if FAM and not l.startswith('|'): break
-    c = [x.strip() for x in l.strip().strip('|').split('|')]
-    if len(c) == 3 and c[2].isdigit():
-        FAM.append((c[0], c[1], int(c[2]), expand(c[1]), h + 1))
-for fam, spec, cnt, mem, _ in FAM:
-    assert len(mem) == cnt, f'family {fam}: {spec} expands to {len(mem)}, table says {cnt}'
-    miss = [m for m in mem if m not in N]
-    assert not miss, f'family {fam}: laws missing from the graph: {miss}'
-assert sum(f[2] for f in FAM) == 17 and len(FAM) == 6, 'expected 17 laws in 6 families'
-for k, (fam, spec, cnt, mem, _) in enumerate(FAM):
-    dot.append(f'subgraph "cluster_family_{k}" {{ label="משפחה: {fam} ({spec}, {cnt})"; style="rounded,bold"; color="gray30"; fontsize=12; '
-               + ' '.join(f'"{m}";' for m in mem) + ' }')
-with open(os.path.join(HERE, 'families.tsv'), 'w', encoding='utf-8') as f:
-    w = csv.writer(f, delimiter='\t', lineterminator='\n')
-    w.writerow(['family', 'laws', 'count', 'nodes_in_graph', 'types', 'proved', 'source'])
-    for fam, spec, cnt, mem, ln in FAM:
-        w.writerow([fam, spec, cnt, f'{sum(m in N for m in mem)}/{cnt}', ','.join(f'{m}:{N[m]["type"]}' for m in mem),
-                    ','.join(m for m in mem if N[m]['proved']) or '-', f'{FILES["06"]}:{ln}'])
 dot.append('}')
 open(os.path.join(HERE, f'graph{tag}.dot'), 'w', encoding='utf-8').write('\n'.join(dot))
 subprocess.run(['dot', '-Tsvg', f'graph{tag}.dot', '-o', f'graph{tag}.svg'], cwd=HERE, check=True)

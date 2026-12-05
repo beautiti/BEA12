@@ -44,8 +44,6 @@ rankdir=BT; node [style="filled,setlinewidth(3)", fontname="DejaVu Sans", fontsi
 "M2" -> "OMEGA" [style=dashed];
 "M3" -> "OMEGA" [style=dashed];
 "M4" -> "OMEGA" [style=dashed];
-"OMEGARULE" [label="OMEGARULE [ALL] · פער-החלטה\nכלל §5.6: כל חישוב על המצבים נעשה על Ω_r, לא על D_r, ועל x ו-C יחד\nמותנה ב: P6", color="green", fillcolor="#A3D6FF", style="filled,dashed,setlinewidth(3)", shape=hexagon];
-"OMEGA" -> "OMEGARULE" [style=dashed];
 "S1" [label="S1 [ALL]\nS1: Σg = N_A − 6 (זהות קידוד)", color="green", fillcolor="#1CAC78", style="filled,setlinewidth(3)", shape=ellipse];
 "STATE" -> "S1" [style=dashed];
 "S2" [label="S2 [ALL]\nS2: Σm = N_A − 1 (זהות קידוד)", color="green", fillcolor="#1CAC78", style="filled,setlinewidth(3)", shape=ellipse];
@@ -54,10 +52,10 @@ rankdir=BT; node [style="filled,setlinewidth(3)", fontname="DejaVu Sans", fontsi
 "STATE" -> "S3" [style=dashed];
 "S4" [label="S4 [ALL]\nS4: z mod K = C − 1 (זהות)", color="green", fillcolor="#1CAC78", style="filled,setlinewidth(3)", shape=ellipse];
 "STATE" -> "S4" [style=dashed];
-"S5" [label="S5 [ALL]\nS5: r, N_A, K, Ω_r נשמרים בתוך משטר\nמותנה ב: P6", color="green", fillcolor="#9CEC8B", style="filled,dashed,setlinewidth(3)", shape=house];
+"S5" [label="S5 [ALL] · פער-מעטפת\nS5: r, N_A, K, Ω_r נשמרים בתוך משטר\nמותנה ב: P6", color="green", fillcolor="#A3D6FF", style="filled,dashed,setlinewidth(3)", shape=house];
 "REG" -> "S5" [style=dashed];
 "OMEGA" -> "S5" [style=dashed];
-"Y1" [label="Y1 [ALL]\nY1: בתוך משטר, כל רשומה ב-Ω_r ו-M1–M4 מתקיימים\nמותנה ב: P6", color="green", fillcolor="#9CEC8B", style="filled,dashed,setlinewidth(3)", shape=house];
+"Y1" [label="Y1 [ALL] · פער-מעטפת\nY1: בתוך משטר, כל רשומה ב-Ω_r ו-M1–M4 מתקיימים\nמותנה ב: P6", color="green", fillcolor="#A3D6FF", style="filled,dashed,setlinewidth(3)", shape=house];
 "REG" -> "Y1" [style=dashed];
 "OMEGA" -> "Y1" [style=dashed];
 "M1" -> "Y1" [style=dashed];
@@ -107,8 +105,9 @@ rankdir=BT; node [style="filled,setlinewidth(3)", fontname="DejaVu Sans", fontsi
 "CLS" -> "D1" [style=dashed];
 "REG" -> "D1" [style=dashed];
 "L1" [label="L1 [S11]\nL1: Δm ∈ A₇ (זהות, נובעת מ-S2–S3)", color="green", fillcolor="#1CAC78", style="filled,setlinewidth(3)", shape=ellipse];
-"S2" -> "L1" [style=dashed];
-"S3" -> "L1" [style=dashed];
+"STATE" -> "L1" [style=dashed];
+"S2" -> "L1" [style=solid];
+"S3" -> "L1" [style=solid];
 "L2" [label="L2 [S11]\nL2: אי-התרחבות (זהות)", color="green", fillcolor="#1CAC78", style="filled,setlinewidth(3)", shape=ellipse];
 "STATE" -> "L2" [style=dashed];
 "L3" [label="L3 [S11]\nL3: איזומטריה כש-j נשמר (זהות)", color="green", fillcolor="#1CAC78", style="filled,setlinewidth(3)", shape=ellipse];
@@ -218,10 +217,4 @@ rankdir=BT; node [style="filled,setlinewidth(3)", fontname="DejaVu Sans", fontsi
 "N05N06" [label="N05N06 [ALL] · פער-תוצאה\nN05–N06: אין העתקה f: D → D (5 ערכי x חוזרים עם המשך שונה)\nמותנה ב: P1", color="green", fillcolor="#A3D6FF", style="filled,dashed,setlinewidth(3)", shape=ellipse];
 "HN" -> "N05N06" [style=dashed];
 "STATE" -> "N05N06" [style=dashed];
-subgraph "cluster_family_0" { label="משפחה: זמן (Z1–Z4, 4)"; style="rounded,bold"; color="gray30"; fontsize=12; "Z1"; "Z2"; "Z3"; "Z4"; }
-subgraph "cluster_family_1" { label="משפחה: מצב ומרחב (M1–M4, 4)"; style="rounded,bold"; color="gray30"; fontsize=12; "M1"; "M2"; "M3"; "M4"; }
-subgraph "cluster_family_2" { label="משפחה: שימור (S1–S5, 5)"; style="rounded,bold"; color="gray30"; fontsize=12; "S1"; "S2"; "S3"; "S4"; "S5"; }
-subgraph "cluster_family_3" { label="משפחה: יציבות (Y1–Y2, 2)"; style="rounded,bold"; color="gray30"; fontsize=12; "Y1"; "Y2"; }
-subgraph "cluster_family_4" { label="משפחה: איפוס (A1, 1)"; style="rounded,bold"; color="gray30"; fontsize=12; "A1"; }
-subgraph "cluster_family_5" { label="משפחה: דינמיקה (D1, 1)"; style="rounded,bold"; color="gray30"; fontsize=12; "D1"; }
 }
