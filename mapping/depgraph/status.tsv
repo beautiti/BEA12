@@ -13,11 +13,12 @@ Z4	envelope	ALL	yes	yes	no	no	yes	no	no	פער-מעטפת	פער-מעטפת · Z
 REG	definition	ALL	yes	yes	no	no	yes	yes	no					V003,V004,V005	robot/06_LAWS_DEFINITIONS_S.md:417	המשטר r(t)
 STATE	definition	ALL	yes	yes	no	no	yes	yes	no						robot/06_LAWS_DEFINITIONS_S.md:444	מצב s = (x, C)
 M1	envelope	ALL	yes	yes	no	yes	yes	yes	no					V070	robot/06_LAWS_DEFINITIONS_S.md:448	M1: שרשרת וטווח
-P6	open	S1-S8	no	no	yes	no	yes	no	no	פער-הכרעה	פער-הכרעה · P6 · S1-S8 · אין בדיקת V · משפיע על 14 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1040	P6: טווחים וחורים של S2 ומשטרים מוקדמים
+P6	open	S1-S8	no	no	yes	no	yes	no	no	פער-הכרעה	פער-הכרעה · P6 · S1-S8 · אין בדיקת V · משפיע על 15 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1040	P6: טווחים וחורים של S2 ומשטרים מוקדמים
 M2	envelope	ALL	yes	no	no	yes	no	no	no			P6		V072	robot/06_LAWS_DEFINITIONS_S.md:451	M2: טווח נצפה וחורים
 M3	envelope	ALL	yes	yes	no	yes	yes	yes	no					V071	robot/06_LAWS_DEFINITIONS_S.md:513	M3: רכיב C
 M4	envelope	ALL	yes	yes	no	yes	yes	yes	no					V076,V077	robot/06_LAWS_DEFINITIONS_S.md:515	M4: C קובע את x
 OMEGA	definition	ALL	yes	yes	no	no	yes	no	no			P6		V084	robot/06_LAWS_DEFINITIONS_S.md:532	המרחב Ω_r
+OMEGARULE	decision	ALL	yes	yes	no	no	yes	no	no	פער-החלטה	פער-החלטה · OMEGARULE · ALL · אין בדיקת V · משפיע על 0 צאצאים · מותנה ב: P6	P6			robot/06_LAWS_DEFINITIONS_S.md:538	כלל §5.6: כל חישוב על המצבים נעשה על Ω_r, לא על D_r, ועל x ו-C יחד
 S1	result	ALL	yes	yes	no	yes	yes	yes	no					V101	robot/06_LAWS_DEFINITIONS_S.md:582	S1: Σg = N_A − 6 (זהות קידוד)
 S2	result	ALL	yes	yes	no	yes	yes	yes	no					V102	robot/06_LAWS_DEFINITIONS_S.md:583	S2: Σm = N_A − 1 (זהות קידוד)
 S3	result	ALL	yes	yes	no	yes	yes	yes	no					V103	robot/06_LAWS_DEFINITIONS_S.md:584	S3: שימור (זהות קידוד)
@@ -35,6 +36,7 @@ SEG26	result	ALL	yes	yes	no	yes	yes	no	no			P1		V054,V055	robot/06_LAWS_DEFINITI
 MEMS11	result	S11	yes	yes	no	yes	yes	no	no			P1		V056,V057,V058	robot/06_LAWS_DEFINITIONS_S.md:632	8 בלוקי זיכרון ב-S11
 HN	definition	ALL	yes	yes	no	no	yes	no	no			P1			robot/06_LAWS_DEFINITIONS_S.md:644	H_n: ההיסטוריה מאז beg(n)
 D1	envelope	ALL	yes	yes	no	no	yes	no	no	פער-מעטפת	פער-מעטפת · D1 · ALL · אין בדיקת V · משפיע על 4 צאצאים · מותנה ב: P1,P2,P3,P6	P1,P2,P3,P6			robot/06_LAWS_DEFINITIONS_S.md:645	D1: s_{n+1} = Γ(H_n, t_{n+1})
+L1	result	S11	yes	yes	no	yes	yes	yes	no					V103	robot/06_LAWS_DEFINITIONS_S.md:662	L1: Δm ∈ A₇ (זהות, נובעת מ-S2–S3)
 L2	result	S11	yes	yes	no	yes	yes	yes	no					V110	robot/06_LAWS_DEFINITIONS_S.md:663	L2: אי-התרחבות (זהות)
 L3	result	S11	yes	yes	no	yes	yes	yes	no					V111,V112	robot/06_LAWS_DEFINITIONS_S.md:664	L3: איזומטריה כש-j נשמר (זהות)
 NEG	result	S11	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · NEG · S11 · אין בדיקת V · משפיע על 1 צאצאים · מותנה ב: P1,P2,P3,P6	P1,P2,P3,P6			robot/06_LAWS_DEFINITIONS_S.md:675	9 משפחות העתקה שנשללו
