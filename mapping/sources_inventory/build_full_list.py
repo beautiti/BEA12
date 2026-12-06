@@ -65,6 +65,12 @@ for fn,tag,pk,st in (('agent1_positive_items.tsv','AGENT1_POSITIVE_FINDINGS (thr
     for r in csv.DictReader(open(fn),delimiter='\t',quoting=csv.QUOTE_NONE):
         add(item=('A1-' if fn.startswith('agent1') else 'T1-')+r[pk],origin_table=fn+' (positive inventory, read; numeric items checked on raw)',source=tag+' ; refs: '+r.get('source_refs_as_written',r.get('source_refs','')),
             status_as_written=r['status_as_written'],population_as_written='(see statement)',statement=r[st],raw_check=r['raw_check'])
+for r in csv.DictReader(open('master_synthesis_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
+    add(item=r['item'],origin_table='master_synthesis_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+for r in csv.DictReader(open('final_synthesis_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
+    add(item=r['item'],origin_table='final_synthesis_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+for r in csv.DictReader(open('agent2_contradictions_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
+    add(item='A2-'+r['cid'],origin_table='agent2_contradictions_items.tsv (contradictions between sources, read; numeric ones checked)',source='AGENT2_CONTRADICTIONS_AND_INDECISION.md '+r['cid'],status_as_written='CONTRADICTION (as written): '+r['title'],population_as_written='(see text)',statement=r['text'],raw_check=r['raw_check'])
 cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
 with open('FULL_LIST.tsv','w') as f:
     f.write('\t'.join(cols)+'\n')
