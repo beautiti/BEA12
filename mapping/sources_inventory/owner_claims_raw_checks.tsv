@@ -1,0 +1,11 @@
+cid	source	line	claim_as_written	population_as_written	raw_result	verdict
+C01	SYSTEM_MAP_FORMAL §12 (owner findings, verbatim)	391	S11 מתחלק ל-16 בלוקים (h_n ≥ 7, AP_1)	S11 1,749	S11: 7 breaks h≥7 (39,7,33,21,9,7,11) → 8 blocks (verify V056/V057). 16 = whole system S1–S11: 15 breaks (h≥14 in S1–S7, h≥7 in S8–S11) + 1 (verify V052/V053, PASS on raw S-partition)	NO_MATCH for population S11; the number 16 matches population S1–S11 (same note already in SMF l.160, l.424)
+C02	SYSTEM_MAP_FORMAL §12–18 (owner findings, "מועתק מילה במילה")	392	M_4: C ≤ x_4 ; j ∈ {0,1,2,3}	S11	0 violations; j counts 0:1073 1:526 2:126 3:24	MATCH
+C03	SYSTEM_MAP_FORMAL §12–18 (owner findings, "מועתק מילה במילה")	392	j_{n+1} = j_n in ~47% of steps	S11	829/1748 = 47.43%	MATCH
+C04	SYSTEM_MAP_FORMAL §12–18 (owner findings, "מועתק מילה במילה")	393	no repeated state: 1,749 unique of 1,749	S11	1,749 distinct (x,C); 1,749 distinct x	MATCH
+C05	SYSTEM_MAP_FORMAL §12–18 (owner findings, "מועתק מילה במילה")	393	mean cos of consecutive steps = −0.459	S11	−0.4592 over all 1,747 pairs (−0.4583 within blocks only); step = Δm, m = Φ(x,C) gap vector (definition as I read SMF §5)	MATCH
+C06	SYSTEM_MAP_FORMAL §12–18 (owner findings, "מועתק מילה במילה")	470,582	Hol_{x_2} = {29,30,31,33}, Hol_{x_5} = {8}	S11	x2 observed 2..32, holes {29,30,31}; 33 lies above observed max; x5 holes {8}; also x6 holes {12,14} not listed in text	PARTIAL (33 and x6 holes differ)
+C07	SYSTEM_MAP_FORMAL §12–18 (owner findings, "מועתק מילה במילה")	289,562,722	|D_S11| = 16,273,488; after M_4 16,263,286	formal space S11 (N_A=37,K=7)	16,273,488 ; 16,263,286 (enumeration)	MATCH (exact)
+C08	SYSTEM_MAP_FORMAL §12–18 (owner findings, "מועתק מילה במילה")	63,635	|Im Φ| = 10,898,616	formal space S11	10,898,616 (enumeration over all 6-subsets × C∈1..7)	MATCH (exact)
+C09	SYSTEM_MAP_FORMAL §12–18 (owner findings, "מועתק מילה במילה")	693	712 Sat→Tue, 571 Tue→Sat, 151 Tue→Thu steps	S11	Sat→Tue 712, Tue→Sat 573, Tue→Thu 151 (all steps, weekday by date; text's classes carry '|0' suffix = q=0, which I did not reproduce)	MATCH 2 of 3; Tue→Sat differs by 2
+C10	SYSTEM_MAP_FORMAL §12–18 (owner findings, "מועתק מילה במילה")	628,682	SH_2: Σ m_i = N_A − 1 = 36	S11	all 1,749 records sum to 36	MATCH (identity of the encoding)
