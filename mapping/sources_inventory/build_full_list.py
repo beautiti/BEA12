@@ -107,6 +107,16 @@ for r in csv.DictReader(open('ds01_catalog_rows.tsv'),delimiter='\t',quoting=csv
     add(item=r['item'],origin_table='ds01_catalog_rows.tsv (secondary catalog of quotes; status = cataloger tag; not checked row by row)',source=r['source']+' ← '+r['cited_file_line'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check='')
 for r in csv.DictReader(open('ds01_discrete_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
     add(item=r['item'],origin_table='ds01_discrete_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+for r in csv.DictReader(open('tables05_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
+    add(item=r['item'],origin_table='tables05_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+for r in csv.DictReader(open('pg02_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
+    add(item=r['item'],origin_table='pg02_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+for r in csv.DictReader(open('co03_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
+    add(item=r['item'],origin_table='co03_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+for r in csv.DictReader(open('co03_catalog_rows.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
+    add(item=r['item'],origin_table='co03_catalog_rows.tsv (secondary catalog of quotes; status = cataloger tag; not checked row by row)',source=r['source']+' ← '+r['cited_file_line'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check='')
+for r in csv.DictReader(open('co03p_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
+    add(item=r['item'],origin_table='co03p_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
 cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
 with open('FULL_LIST.tsv','w') as f:
     f.write('\t'.join(cols)+'\n')
