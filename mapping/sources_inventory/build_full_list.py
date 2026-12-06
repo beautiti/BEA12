@@ -81,6 +81,12 @@ for r in csv.DictReader(open('root_causes_items.tsv'),delimiter='	',quoting=csv.
     add(item=r['item'],origin_table='root_causes_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
 for r in csv.DictReader(open('tomi1_gaps_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
     add(item=r['item'],origin_table='tomi1_gaps_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+for r in csv.DictReader(open('tomi2_positive_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
+    add(item=r['item'],origin_table='tomi2_positive_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+for r in csv.DictReader(open('tomi2_report1_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
+    add(item=r['item'],origin_table='tomi2_report1_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+for r in csv.DictReader(open('tomi2_report3_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
+    add(item=r['item'],origin_table='tomi2_report3_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
 cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
 with open('FULL_LIST.tsv','w') as f:
     f.write('\t'.join(cols)+'\n')
