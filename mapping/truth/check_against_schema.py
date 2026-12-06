@@ -111,12 +111,22 @@ def check_truth(schema, truth, base):
             errs.append(f"{i}: id not in schema")
         if e.get('label') not in schema['label_enum']:
             errs.append(f"{i}: label '{e.get('label')}' not in closed dictionary")
-        if e.get('label') == 'חוק' or (str(i).startswith('NUM-') and e.get('included') == 'נכלל'):
+        basis = e.get('law_basis')
+        if e.get('label') == 'חוק' and e.get('included') == 'נכלל' and basis not in schema['law_basis_enum']:
+            errs.append(f"{i}: included law without law_basis in {schema['law_basis_enum']}")
+        needs_comp = basis == '[מחושב]' or (str(i).startswith('NUM-') and e.get('included') == 'נכלל')
+        if needs_comp:
             cs = e.get('computational_source') or {}
             if not all(cs.get(k) for k in ('script', 'output_file', 'locator')):
-                errs.append(f"{i}: law/number without computational_source")
+                errs.append(f"{i}: computed law/number without computational_source")
             elif not os.path.exists(os.path.join(base, cs['output_file'])):
                 errs.append(f"{i}: computational_source output_file missing: {cs['output_file']}")
+        if basis in ('[נקבע]', '[הגדרה]'):
+            fs = e.get('formal_source') or {}
+            if not all(fs.get(k) for k in ('repo', 'ref', 'path', 'line', 'tag', 'quote')):
+                errs.append(f"{i}: formal law without complete formal_source")
+            elif fs['tag'] != basis or basis not in fs['quote']:
+                errs.append(f"{i}: formal_source tag/quote does not carry {basis}")
         for t in e.get('difference_tags', []):
             if t not in schema['sm_tags_for_differences']:
                 errs.append(f"{i}: difference tag '{t}' not one of the five SM tags")
@@ -186,8 +196,22 @@ if a.selftest:
         t = {'entries': [dict(id=i, item='x', group='G5', label='חוק' if i == law else 'לא מסווג', included='נכלל',
                               reason='x', registry_status='שוחזר') for i in schema['required_item_ids']]}
         e, _, _ = check_truth(schema, t, D)
+        hit = any(law in x and 'law_basis' in x for x in e)
+        lines.append(f"included law without law_basis: {'REJECTED (ok)' if hit else 'ACCEPTED (selftest FAILED)'}")
+        fail |= not hit
+        for ent in t['entries']:
+            if ent['id'] == law:
+                ent['law_basis'] = '[מחושב]'
+        e, _, _ = check_truth(schema, t, D)
         hit = any(law in x and 'computational_source' in x for x in e)
-        lines.append(f"law without computational_source: {'REJECTED (ok)' if hit else 'ACCEPTED (selftest FAILED)'}")
+        lines.append(f"[מחושב] law without computational_source: {'REJECTED (ok)' if hit else 'ACCEPTED (selftest FAILED)'}")
+        fail |= not hit
+        for ent in t['entries']:
+            if ent['id'] == law:
+                ent['law_basis'] = '[נקבע]'
+        e, _, _ = check_truth(schema, t, D)
+        hit = any(law in x and 'formal_source' in x for x in e)
+        lines.append(f"[נקבע] law without formal_source: {'REJECTED (ok)' if hit else 'ACCEPTED (selftest FAILED)'}")
         fail |= not hit
 
 txt = '\n'.join(lines)

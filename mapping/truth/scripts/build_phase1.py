@@ -20,6 +20,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--repo', default='/home/user/Mor')
 ap.add_argument('--mor99', default='/home/user/mor99')
 ap.add_argument('--out', default=None)
+ap.add_argument('--diff-name', default='registry_diff.tsv')
 args = ap.parse_args()
 OUT = args.out or os.path.join(args.repo, 'mapping/truth')
 RAW = os.path.join(OUT, 'raw')
@@ -152,28 +153,35 @@ GROUP_RX = {
     'G1': r'רשומה|מצב|הרכיב|רכיב|עמודת|השישייה|x_|x₁|x₂|x₅|x₆|Abc|s_n|וקטור ה|sort\(x|קואורדינט|\(x,\s?C\)|C ∈ x|C∉x|ההיסטוריה|H_n',
     'G2': r'זמן|יום|ימים|שבוע|תאריך|לוח|mod 7|φ|ראשון|שלישי|שני =|מרווח|\bid\b|מונ(?:ה|י)|added|replaced|משבצ|19\d\d|20\d\d|\bh_n|d_n|t_n|Tue|Sat|cal|מניית',
     'G3': r'משטר|מסגרת|מקטע|S1\.\.S11|S1\s?<|S11|R1–R9|N_A|K_r|שכבה|השליש|SYS',
-    'G4': r'מרחב|פוליטופ|פאה|פאות|סימפלקס|Δ|סריג|colex|lex|rank|דרגה|קידוד|\bz\b|Ω|P_128|conv|קונוס|חרוט|קליפ|Ehrhart|ממד|חבורה|AGL|S_7|ℤ|36Δ|Λ|מטריק|נורמה|\bL1\b|ℓ1|הטלה|ביג׳קציה|Ψ|Φ|\bתא\b|Cell|f-וקטור|על-מישור|אוטומורפיזמ|שיקוף|רטרקציה|סיב',
+    'G4': r'מרחב|פוליטופ|פאה|פאות|סימפלקס|Δ|סריג|שריג|colex|lex|rank|דרג(?:ה|ות)|קידוד|\bz\b|Ω|P_128|conv|קונוס|חרוט|קליפ|Ehrhart|ממד|חבורה|AGL|S_7|ℤ|36Δ|Λ|מטריק|נורמה|\bL1\b|ℓ1|הטלה|ביג׳קציה|Ψ|Φ|\bתא\b|Cell|f-וקטור|על-מישור|אוטומורפיזמ|שיקוף|רטרקציה|סיב',
     'G5': r'חוק|אקסיומ|סף|מסנן|E1–E7|E2–E7|אוטומט|Mealy|δ|כלל המעבר|פונקציית המעבר|פונקציית הפלט|אלפבית|Γ|Θ|איפוס|שימור|התכנסות|מעבר|כלל|פרדיקט|אילוץ|MDL',
-    'G6': r'בדיקה|ביקורת|ממצא|פריט|טענה|שאלה|קריטריון|מזהה|מזהי|קוד |תג|סטטיסטיקה|מדד|חומר|תרחיש|יחידה|נושא|סעיף|שגיאה|תיקון|סיכום מקור|החלטה|הכרעה|עובדה|עיקרון|לסוכן|אישור|MATCH|TAUT|\[|בטבלת|הנחה|מבחן|סתירה|תעודה|אופרטור ביקורת|תיקיית|שם קטע|נתיב קובץ|הסוכן|נפסל|פסולה|נשלל',
+    'G6': r'בדיקה|ביקורת|ממצא|פריט|טענה|שאלה|קריטריון|מזהה|מזהי|קוד |תג|סטטיסטיקה|מדד|חומר|תרחיש|יחידה|נושא|סעיף|שגיאה|תיקון|סיכום מקור|החלטה|הכרעה|עובדה|עיקרון|לסוכן|אישור|MATCH|TAUT|\[(?:נקבע|מחושב|מוכח|נשלל|הגדרה|נתון|אמפירי|מסגרת|עיקרון|אובייקט|קידוד|נורמה|אוכלוסייה|מוסכמה)\]|בטבלת|הנחה|מבחן|סתירה|תעודה|אופרטור ביקורת|תיקיית|שם קטע|נתיב קובץ|הסוכן|נפסל|פסולה|נשלל',
 }
 GROUP_RE = {g: re.compile(rx) for g, rx in GROUP_RX.items()}
 
 # label rules (builder's decision): a label is attached only when the source's own
 # meaning name says the word literally. Otherwise "לא מסווג". No new label exists.
-# The word must OPEN the meaning name (after optional quote/space), as a whole word:
-# "חוק האיפוס A1", "חוק M1: ...", "אילוץ נגזר D1". A mention inside the text
-# ("הוצג כחוק", "החוקיים", "למחוק") does not attach the label.
-LABEL_RULES = [
-    ('חוק', re.compile(r'^\W*(?:חוק|law)(?![א-תA-Za-z])', re.I)),
-    ('אילוץ', re.compile(r'^\W*(?:אילוץ|constraint)(?![א-תA-Za-z])', re.I)),
-    ('דטרמיניסטיות', re.compile(r'^\W*(?:דטרמיניסטי\w*|determinis\w*)', re.I)),
-]
+# Label rules (v2, after the owner's decision of 2026-12-06, fix 1):
+#  (a) the word opens the meaning name: "חוק האיפוס A1", "אילוץ נגזר D1";
+#  (b) the word opens the text after an ID prefix and a colon: "X: חוק ...";
+#  (c) a token meaning that names an explicit law in parentheses, "(חוק M4 ...)",
+#      gets חוק instead of the default אסימון;
+#  (d) אילוץ as a whole word anywhere, one Hebrew prefix letter allowed ("באילוץ").
+# A mention such as "הוצג כחוק", "החוקיים", "למחוק" does not attach a label.
+LABEL_WORDS = [('חוק', r'חוק|law'), ('אילוץ', r'אילוץ|constraint'),
+               ('דטרמיניסטיות', r'דטרמיניסטי\w*|determinis\w*')]
 
 
 def label_for_meaning(kind, text):
-    for lab, r in LABEL_RULES:
-        if r.search(text):
+    t = text.strip()
+    for lab, w in LABEL_WORDS:
+        if re.match(r'^\W*(?:%s)(?![א-תA-Za-z])' % w, t, re.I) or \
+           re.match(r'^[^:]+:\s*(?:%s)(?![א-תA-Za-z])' % w, t, re.I):
             return lab
+    if kind == 'token' and re.search(r'\(חוק [A-Z]', t):
+        return 'חוק'
+    if re.search(r'(?<![א-ת])[בוהלמשכ]?אילוץ(?![א-ת])', t):
+        return 'אילוץ'
     return 'אסימון' if kind == 'token' else 'לא מסווג'
 
 
@@ -232,8 +240,10 @@ FAMILIES = [
     ('CO-C3', ['CO-C3'], None, None),
     ('M-B001..M-B146', rng('M-B', 1, 146, 3), None, None),
     ('M-O001..M-O047', rng('M-O', 1, 47, 3), None, None),
-    ('G1.1..G8.3', [f"G{a}.{b}" for a in range(1, 9) for b in range(1, 4)],
-     re.compile(r'^G([1-8])\.(\d{1,2})$'), lambda m: int(m.group(2)) > 3),
+    # owner's decision 2026-12-06, fix 3: the real sub-ranges, no G6.*
+    ('G1.1..G8.3 (G1.1..G1.7, G2.1..G2.5, G3.1..G3.5, G4.1..G4.3, G5.1..G5.4, G7.1..G7.2, G8.1..G8.2)',
+     [f"G{a}.{b}" for a, hi in ((1, 7), (2, 5), (3, 5), (4, 3), (5, 4), (7, 2), (8, 2)) for b in range(1, hi + 1)],
+     None, None),
     ('G003', ['G003'], None, None),
     ('G5-D17', ['G5-D17'], None, None),
     ('N01..N29', rng('N', 1, 29, 2), None, None),
@@ -356,6 +366,31 @@ for k, v in TOT.items():
         add('NUM', k, f"{k} = {v}", ['NUM'], 'לא מסווג', True, 'totals.json', True,
             'מספר שהמבקר הקודם חישב; יחושב מחדש בשלב 2 מהקבצים הגולמיים', 'מתועד בקובץ')
 
+# ------------------------------------------- fix 4: one row per string
+# A string that has a row in a dedicated section (CID/TAG/A7/BR) keeps only that row;
+# its LAB/TOK row (automatic layer, or curated layer) is dropped and noted in `extra`.
+# An automatic-layer string that also has a curated LAB/TOK row keeps the curated row.
+DEDUP_REMOVED = []  # (id, item, section, layer, kept_id, kept_section)
+dedicated = {r['item']: r for r in ROWS if r['section'] in ('CID', 'TAG', 'A7', 'BR')}
+curated_rows = {r['item']: r for r in ROWS if r['section'] in ('LAB', 'TOK') and 'layer=curated' in r['extra']}
+keep = []
+for r in ROWS:
+    if r['section'] in ('LAB', 'TOK'):
+        layer = 'auto' if 'layer=auto' in r['extra'] else 'curated'
+        k = dedicated.get(r['item']) or (curated_rows.get(r['item']) if layer == 'auto' else None)
+        if k is not None and k is not r:
+            DEDUP_REMOVED.append((r['id'], r['item'], r['section'], layer, k['id'], k['section']))
+            note = f"גם מחרוזת בשכבה {'המאומתת' if layer == 'curated' else 'האוטומטית'} ({r['extra']}); שורת {r['section']} {r['id']} אוחדה לכאן"
+            k['extra'] = (k['extra'] + '; ' if k['extra'] else '') + note
+            continue
+    keep.append(r)
+ROWS[:] = keep
+n_auto = sum(1 for r in ROWS if 'layer=auto' in r['extra'] and r['section'] in ('LAB', 'TOK'))
+with open(os.path.join(RAW, 'dedup_removed.tsv'), 'w', newline='') as fh:
+    w = csv.writer(fh, delimiter='\t', lineterminator='\n')
+    w.writerow(['removed_id', 'item', 'section', 'layer', 'kept_id', 'kept_section'])
+    w.writerows(DEDUP_REMOVED)
+
 # ------------------------------------------- write INVENTORY.tsv
 ids = [r['id'] for r in ROWS]
 assert len(ids) == len(set(ids)), 'id collision'
@@ -394,7 +429,7 @@ json.dump(LABELS, open(os.path.join(OUT, 'LABELS.json'), 'w'), ensure_ascii=Fals
 # ------------------------------------------- SCHEMA.json
 STATUS_ALL = SM_TAGS + ORIGIN + VALID + AUTO
 SCHEMA = {
-    'schema_version': 1,
+    'schema_version': 2,
     'source_commit': COMMIT,
     'source_files_count': 29,
     'label_enum': [l['label'] for l in LABELS['labels']] + ['לא מסווג'],
@@ -407,19 +442,23 @@ SCHEMA = {
     'inventory_required_columns': COLS,
     'required_item_ids': ids,
     'required_ids_by_section': {s: [r['id'] for r in ROWS if r['section'] == s] for s in sorted({r['section'] for r in ROWS})},
-    'required_law_ids': law_ids,
+    'required_law_ids': [r['id'] for r in ROWS if r['label'] == 'חוק'],
+    'law_basis_enum': ['[מחושב]', '[נקבע]', '[הגדרה]'],
     'required_token_ids': [r['id'] for r in ROWS if r['label'] == 'אסימון'],
     'truth_entry_required_fields': ['id', 'item', 'group', 'label', 'included', 'reason', 'registry_status'],
     'truth_entry_conditional': {
-        'if label == חוק or section == NUM and included == נכלל':
+        'if label == חוק and included == נכלל': 'law_basis ∈ law_basis_enum חובה',
+        'if law_basis == [מחושב], or section == NUM and included == נכלל':
             'computational_source = {script, output_file, locator} חובה, וכל שלושת השדות לא ריקים; output_file חייב להיות קיים תחת mapping/truth/',
+        'if law_basis ∈ {[נקבע], [הגדרה]}':
+            'formal_source = {repo, ref, path, line, tag, quote} חובה; computational_source לא נדרש; tag == law_basis; quote מכיל את tag',
         'if differences': 'difference_tags ⊆ sm_tags_for_differences; סתירה אמיתית רק כשחמשת התגים זהים והערך שונה',
     },
     'rules': [
         'כל מזהה ב-required_item_ids מופיע פעם אחת בדיוק בתוצר (N נכנסו = N יצאו).',
         'label ∈ label_enum; תווית אחרת נדחית.',
         'group: רשימה מופרדת ב-; שכל איבר בה ∈ group_enum.',
-        'חוק בלי computational_source נדחה.',
+        'חוק [מחושב] בלי computational_source נדחה; חוק [נקבע]/[הגדרה] בלי formal_source נדחה; חוק נכלל בלי law_basis נדחה.',
         'מזהה שאינו ב-required_item_ids נדחה (אין פריטים חדשים בלי עדכון המלאי).',
     ],
 }
@@ -445,19 +484,29 @@ for r in ROWS:
             if o[fld] != r[fld]:
                 diff.append(('שונה', r['id'], r['item'][:120], fld, f"{o[fld]} → {r[fld]}"))
     new_reg.append(dict(reg_id=r['id'], item=r['item'], section=r['section'], label=r['label'], group=r['group'],
-                        included=r['included'], registry_status=r['registry_status'], first_seen_run=first, last_run=run_id))
+                        included=r['included'], registry_status=r['registry_status'], first_seen_run=first, last_run=run_id,
+                        active='כן', removal_reason=''))
+removed_reason = {d[0]: f"כפילות בין מקטעים: המחרוזת נשמרה בשורה {d[4]} ({d[5]})" for d in DEDUP_REMOVED}
 for rid, o in old.items():
     if rid not in ids:
-        diff.append(('לא הופיע בריצה זו (נשמר במרשם)', rid, o['item'][:120], '', ''))
+        why = removed_reason.get(rid)
+        if not why and o['section'] == 'CID' and re.fullmatch(r'G[1-8]\.\d+', o['item']):
+            why = 'מזהה רפאים מהפריסה הקרטזית G1.1..G8.3; הוחלף בטווחי המשנה שקבעה בעלת המחקר (תיקון 3)'
+        why = why or 'לא נוצר בריצה זו'
+        diff.append(('הוסר', rid, o['item'][:120], 'reason', why))
         o = dict(o)
+        o['active'] = 'לא'
+        o['removal_reason'] = why
         new_reg.append(o)
-RCOLS = ['reg_id', 'item', 'section', 'label', 'group', 'included', 'registry_status', 'first_seen_run', 'last_run']
+    elif old[rid].get('active') == 'לא':
+        diff.append(('הוחזר', rid, o['item'][:120], '', ''))
+RCOLS = ['reg_id', 'item', 'section', 'label', 'group', 'included', 'registry_status', 'first_seen_run', 'last_run', 'active', 'removal_reason']
 with open(REG, 'w', newline='') as fh:
     w = csv.DictWriter(fh, fieldnames=RCOLS, delimiter='\t', lineterminator='\n')
     w.writeheader()
     for r in new_reg:
-        w.writerow({k: str(r[k]).replace('\t', ' ').replace('\n', ' ') for k in RCOLS})
-with open(os.path.join(RAW, 'registry_diff.tsv'), 'w', newline='') as fh:
+        w.writerow({k: str(r.get(k, '')).replace('\t', ' ').replace('\n', ' ') for k in RCOLS})
+with open(os.path.join(RAW, args.diff_name), 'w', newline='') as fh:
     w = csv.writer(fh, delimiter='\t', lineterminator='\n')
     w.writerow(['change', 'reg_id', 'item', 'field', 'old_to_new'])
     w.writerows(diff)
@@ -479,7 +528,8 @@ for r in ROWS:
         gc[g] += 1
 cnt['by_group_membership'] = dict(sorted(gc.items()))
 cnt['by_label'] = dict(collections.Counter(r['label'] for r in ROWS))
-cnt['laws'] = len(law_ids)
+cnt['laws'] = sum(1 for r in ROWS if r['label'] == 'חוק')
+cnt['dedup_removed'] = dict(collections.Counter(f'{d[2]}/{d[3]}→{d[5]}' for d in DEDUP_REMOVED))
 cnt['curated_strings'] = len(by_string)
 cnt['auto_strings_ge2_uncurated'] = n_auto
 cnt['claim_id_families'] = [dict(spec=s, expanded=n, extras_found=e, found=f) for s, n, e, f in fam_stats]
