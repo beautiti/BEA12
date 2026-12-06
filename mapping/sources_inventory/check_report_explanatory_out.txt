@@ -1,0 +1,36 @@
+1 Abc in x, S11: 294
+2 x values appearing twice in ALL: 5  with different successor x: 5
+3 states (x,C) with >1 distinct successor: [((4, 7, 19, 28, 31, 32), 18)]
+4 id-row (0-based) most common: [(-575, 2948), (7126, 53), (7414, 53), (7653, 53)]
+   S8 id step +1 on all: True [(1, 383)]
+   S9 id step +1 on all: True [(1, 548)]
+   S10 id step +1 on all: True [(1, 220)]
+   S11 id step +1 on all: True [(1, 1748)]
+  overall id step counter [(1, 4524), (49, 22), (48, 4), (50, 3)]
+5 rho1 0.0360 rho2 0.0051  corr(dz,dz+1) -0.4842  formula (2r1-r2-1)/(2(1-r1)) -0.4839  corr(z,dz) -0.6942  -sqrt((1-r1)/2) -0.6942
+6 steps where m_{n+1} is a permutation of m_n (S11): 0   m sum {36}
+7 6-subsets of [37] with sum<46: 3221
+8 first S11 2011-03-05 m0 (1, 4, 11, 2, 2, 5, 5, 6) j0 1
+11 j arcs within blocks: 15  3->3 present: False [(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (1, 3), (2, 0), (2, 1), (2, 2), (2, 3), (3, 0), (3, 1), (3, 2)]
+12 S1 K 39 missing Abc values: [37]
+12 S6 K 45 missing Abc values: [9, 14, 43]
+13 best F in S7, C_{n+1}=F(C_n): 304 of 1748
+14 S1 c>max(x): 17 of 170 10.0%
+14 S2 c>max(x): 0 of 3 0.0%
+14 S3 c>max(x): 72 of 521 13.8%
+14 S4 c>max(x): 32 of 230 13.9%
+14 S5 c>max(x): 29 of 230 12.6%
+14 S6 c>max(x): 25 of 147 17.0%
+14 S7 c>max(x): 58 of 354 16.4%
+14 S8 c>max(x): 58 of 384 15.1%
+14 S9 c>max(x): 0 of 549 0.0%
+14 S10 c>max(x): 0 of 221 0.0%
+14 S11 c>max(x): 0 of 1749 0.0%
+6b steps where s_{n+1} is a permutation of s_n (S11): 3
+13b best F in S7 with C_{n+1}=F^{h_n}(C_n): 293
+4b segments with id=row-575: Counter({'S11': 1749, 'S9': 549, 'S8': 384, 'S10': 221, 'S7': 45})
+10 r1 -> [949, 129, 59]
+10 r2 -> [132, 301, 14]
+10 r3 -> [57, 17, 90]
+41 distinct δs 1748 distinct δm 1748 of 1748
+26 last transition 2026-11-03 Tue -> 2026-11-07 Sat
