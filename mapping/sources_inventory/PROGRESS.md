@@ -37,3 +37,8 @@
 - **מסמכי החוקים:** מתוך 46 נקראו 7 (06, ‏SYSTEM_MAP_FORMAL, ‏LAWS_SEPARATION, ‏19_LAWS_TAXONOMY, ‏MY_SYSTEM_FOUNDATION…, ‏FRAMEWORK, ‏DEFINITIONS_AND_FORMULAS). מ-SYSTEM_MAP_FORMAL נקראו רק §0, §10 ו-§12–18; מ-DEFINITIONS_AND_FORMULAS רק תוכן העניינים.
 - **מפרטים ודוחות:** ‏21 מפרטים ו-219 דוחות, ובהם 6,000 ניסוחים שונים בערך.
 - **קבצי tsv/json/py:** יש בהם מילות חוק (registry, ‏findings, ‏verify), אבל טרם הוצאו מהם יחידות.
+
+## עדכון: כל 46 מסמכי החוקים ו-21 המפרטים נקראו
+- כל אחד מ-46 מסמכי החוקים מופיע לפחות בטבלת בדיקה אחת. כך גם 21 המפרטים.
+- נבנתה רשימה מאוחדת: `FULL_LIST.tsv`, ‏1,019 שורות, שנבנית על ידי `build_full_list.py`. עדיין לא נבנה אף צומת.
+- עוד לא נקראו ידנית: 219 דוחות, ושלושה קטלוגים משניים (FINDINGS, ‏M_registry, ‏LEDGER) שעברו רק בדיקות מדגמיות.
