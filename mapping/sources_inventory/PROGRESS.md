@@ -68,11 +68,31 @@
 - **φ:** שלוש מוסכמות.
 - **מספר החוקים הדינמיים:** 1 או 3.
 
-**עוד לא נקרא ידנית:**
-- REPORT_corrected_research (982 שורות);
-- 01_DS (3,055 שורות);
-- 01_DS_discrete_dynamical_systems;
-- 02_GAP_UNITS (גרסה 1);
-- יתרת law_cut.txt.
+**נוספו (המשך 2026-12-06):**
+
+| דוח | טבלה | בדיקה | ממצא עיקרי |
+|---|---|---|---|
+| REPORT_corrected_research | corrected_research_items.tsv (35) | check_corrected_research.py | הגדרה מכוננת של S11 בלי מודל (הרצף האחרון עם Abc≤7) זהה לעמודת segment. כל המספרים שנבדקו שוחזרו. במקור: E2–E7 "אינם חוקים" (6 שורות נכשלות); ΣG=36 "זהות, לא מידע על המערכת"; Aut(D)={id}; קיום f "טאוטולוגי" |
+| 01_DS (קטלוג ציטוטים) | ds01_items.tsv (22) + ds01_catalog_rows.tsv (2,855) | check_ds01.py | |S|=10,898,616 שוחזר. גם 829 צעדים בתוך תא, 1,236 איזומטריות, ‏C∈x ב-294 שורות, ומילת פערים (147, 1,742). שתי הגדרות D_eff (16,202,683 / 16,242,723) |
+| 01_DS_discrete | ds01_discrete_items.tsv (25) | check_ds01b.py | ‏M-B069 ("בנתונים j=0..4"): ב-S11 רק j=0..3. ‏M-B146 (1,640/243) לא שוחזר בשום קריאה שניסיתי. ‏248/1,748 ו-0.9103 שוחזרו. הכרעת Θ קיימת בכמה גרסאות |
+| n_DS | — | — | מוכל כולו ב-01_DS_discrete (0 שורות שונות) |
+| 02_GAP_UNITS גרסה 1 | — | — | מוכל כולו בגרסה 2 (0 שורות שונות) |
+
+**עוד לא נקרא ידנית** (מקורות של שורות law_cut.txt בלי טבלה ידנית, לפי מספר השורות):
+- ALL_REPORTS.html (175);
+- 04_BRANCH_BY_BRANCH (72);
+- LOG.md (71);
+- report_marked (60);
+- 03_CO (59);
+- 05_TABLES_duplicates_contradictions (58);
+- 02_brave-brown_ALL_CHECKS (51);
+- PROPER_PROTOCOL (42);
+- CHECKLIST (34);
+- 03_CO_combinatorial_optimization (34);
+- G6_claims (33);
+- COMPUTATIONS_FULL_CATALOG (33);
+- AGENT2_FINAL_CONCLUSIONS (33);
+- REPORT.md (32);
+- ועוד.
 
 עדיין לא נבנה אף צומת.
