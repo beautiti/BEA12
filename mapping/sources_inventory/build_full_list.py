@@ -73,6 +73,10 @@ for r in csv.DictReader(open('agent2_contradictions_items.tsv'),delimiter='\t',q
     add(item='A2-'+r['cid'],origin_table='agent2_contradictions_items.tsv (contradictions between sources, read; numeric ones checked)',source='AGENT2_CONTRADICTIONS_AND_INDECISION.md '+r['cid'],status_as_written='CONTRADICTION (as written): '+r['title'],population_as_written='(see text)',statement=r['text'],raw_check=r['raw_check'])
 for r in csv.DictReader(open('reviewer_integration_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
     add(item=r['item'],origin_table='reviewer_integration_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+for r in csv.DictReader(open('maps3_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
+    add(item=r['item'],origin_table='maps3_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+for r in csv.DictReader(open('audit77_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
+    add(item=r['item'],origin_table='audit77_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
 cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
 with open('FULL_LIST.tsv','w') as f:
     f.write('\t'.join(cols)+'\n')
