@@ -95,6 +95,8 @@ for r in csv.DictReader(open('run3b_items.tsv'),delimiter='	',quoting=csv.QUOTE_
     add(item=r['item'],origin_table='run3b_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
 for r in csv.DictReader(open('briefs_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
     add(item=r['item'],origin_table='briefs_items.tsv (read; checked where numeric)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+for r in csv.DictReader(open('maps2_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
+    add(item=r['item'],origin_table='maps2_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
 cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
 with open('FULL_LIST.tsv','w') as f:
     f.write('\t'.join(cols)+'\n')
