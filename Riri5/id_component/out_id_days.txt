@@ -1,0 +1,106 @@
+input id_component/hebrew_timeline_S11.csv sha256 11f08c889d462abdf345a1792ddb5d895b3eadcb874083d490d142bf86047bf0
+input id_component/hebrew_holidays_verified.csv sha256 01870c1c67ed37ab78daa65f759edfc140149cb934d0b25e5072084ce1957e9e
+classes: {'Sat': 757, 'Tue': 760, 'replaced': 88, 'added': 144}
+
+==== E1 id parity and phase by class
+id parity counts (value = phase for Tue/Sat, 0/1)
+   Tue      id even n= 255 {0: 255}
+   Tue      id odd  n= 505 {1: 505}
+   Sat      id even n= 506 {1: 506}
+   Sat      id odd  n= 251 {0: 251}
+   added    id even n=  73 {'-': 73}
+   added    id odd  n=  71 {'-': 71}
+   replaced id even n=  41 {'-': 41}
+   replaced id odd  n=  47 {'-': 47}
+
+==== E2 components by class and id parity
+C (ABC)
+   Tue      id even n= 255 {1: 29, 2: 39, 3: 33, 4: 33, 5: 38, 6: 44, 7: 39}
+   Tue      id odd  n= 505 {1: 66, 2: 72, 3: 80, 4: 76, 5: 82, 6: 71, 7: 58}
+   Sat      id even n= 506 {1: 80, 2: 70, 3: 74, 4: 56, 5: 71, 6: 82, 7: 73}
+   Sat      id odd  n= 251 {1: 36, 2: 28, 3: 36, 4: 35, 5: 32, 6: 45, 7: 39}
+   added    id even n=  73 {1: 5, 2: 17, 3: 13, 4: 8, 5: 12, 6: 10, 7: 8}
+   added    id odd  n=  71 {1: 11, 2: 8, 3: 10, 4: 14, 5: 12, 6: 5, 7: 11}
+   replaced id even n=  41 {1: 8, 2: 7, 3: 8, 4: 4, 5: 4, 6: 4, 7: 6}
+   replaced id odd  n=  47 {1: 7, 2: 7, 3: 3, 4: 10, 5: 11, 6: 4, 7: 5}
+j (cell)
+   Tue      id even n= 255 {0: 139, 1: 93, 2: 19, 3: 4}
+   Tue      id odd  n= 505 {0: 306, 1: 161, 2: 29, 3: 9}
+   Sat      id even n= 506 {0: 321, 1: 144, 2: 37, 3: 4}
+   Sat      id odd  n= 251 {0: 155, 1: 70, 2: 21, 3: 5}
+   added    id even n=  73 {0: 50, 1: 18, 2: 5}
+   added    id odd  n=  71 {0: 47, 1: 15, 2: 9}
+   replaced id even n=  41 {0: 24, 1: 11, 2: 5, 3: 1}
+   replaced id odd  n=  47 {0: 31, 1: 14, 2: 1, 3: 1}
+C in x
+   Tue      id even n= 255 {False: 209, True: 46}
+   Tue      id odd  n= 505 {False: 418, True: 87}
+   Sat      id even n= 506 {False: 429, True: 77}
+   Sat      id odd  n= 251 {False: 212, True: 39}
+   added    id even n=  73 {False: 60, True: 13}
+   added    id odd  n=  71 {False: 55, True: 16}
+   replaced id even n=  41 {False: 35, True: 6}
+   replaced id odd  n=  47 {False: 37, True: 10}
+boundary of P128
+   Tue      id even n= 255 {False: 122, True: 133}
+   Tue      id odd  n= 505 {False: 237, True: 268}
+   Sat      id even n= 506 {False: 232, True: 274}
+   Sat      id odd  n= 251 {False: 117, True: 134}
+   added    id even n=  73 {False: 40, True: 33}
+   added    id odd  n=  71 {False: 30, True: 41}
+   replaced id even n=  41 {False: 16, True: 25}
+   replaced id odd  n=  47 {False: 26, True: 21}
+dim F
+   Tue      id even n= 255 {3: 8, 4: 16, 5: 30, 6: 79, 7: 122}
+   Tue      id odd  n= 505 {2: 1, 3: 15, 4: 33, 5: 59, 6: 160, 7: 237}
+   Sat      id even n= 506 {2: 4, 3: 7, 4: 39, 5: 63, 6: 161, 7: 232}
+   Sat      id odd  n= 251 {2: 1, 3: 3, 4: 10, 5: 35, 6: 85, 7: 117}
+   added    id even n=  73 {3: 1, 4: 7, 5: 8, 6: 17, 7: 40}
+   added    id odd  n=  71 {3: 1, 4: 8, 5: 7, 6: 25, 7: 30}
+   replaced id even n=  41 {3: 2, 4: 1, 5: 5, 6: 17, 7: 16}
+   replaced id odd  n=  47 {3: 3, 4: 3, 5: 5, 6: 10, 7: 26}
+
+==== E3 functional checks inside each class: is the component a function of id mod q ?
+Tue 760
+   C: q with a function (and >=2 records per residue on average): none
+   j: q with a function (and >=2 records per residue on average): none
+   boundary: q with a function (and >=2 records per residue on average): none
+   dimF: q with a function (and >=2 records per residue on average): none
+   nearest vertex: q with a function (and >=2 records per residue on average): none
+Sat 757
+   C: q with a function (and >=2 records per residue on average): none
+   j: q with a function (and >=2 records per residue on average): none
+   boundary: q with a function (and >=2 records per residue on average): none
+   dimF: q with a function (and >=2 records per residue on average): none
+   nearest vertex: q with a function (and >=2 records per residue on average): none
+added 144
+   C: q with a function (and >=2 records per residue on average): none
+   j: q with a function (and >=2 records per residue on average): none
+   boundary: q with a function (and >=2 records per residue on average): none
+   dimF: q with a function (and >=2 records per residue on average): none
+   nearest vertex: q with a function (and >=2 records per residue on average): none
+replaced 88
+   C: q with a function (and >=2 records per residue on average): none
+   j: q with a function (and >=2 records per residue on average): none
+   boundary: q with a function (and >=2 records per residue on average): none
+   dimF: q with a function (and >=2 records per residue on average): none
+   nearest vertex: q with a function (and >=2 records per residue on average): none
+
+==== E4 Hebrew calendar: replaced records -> the nominal day they replaced
+{'skipped nominal day is a holiday-calendar day': 53, 'skipped nominal day: no calendar entry': 33}
+offset of the record from the skipped nominal day (days): {-2: 10, -1: 10, 1: 54, 2: 12}
+calendar entries on the skipped days: {'EREV_YOM_TOV:': 17, 'YOM_TOV:ראש השנה': 11, 'YOM_TOV:פסח': 5, 'MODERN_HOLIDAY:': 5, 'YOM_TOV:יום כיפור': 5, 'ROSH_CHODESH:ראש חודש': 2, 'EREV_YOM_TOV:פסח': 2, 'MEMORIAL_DAY:': 2, 'MELACHA_PERMITTED_HOLIDAY:שושן פורים': 1, 'YOM_TOV:סוכות': 1, 'YOM_TOV | YOM_TOV:שמיני עצרת': 1, 'MELACHA_PERMITTED_HOLIDAY:חנוכה': 1}
+
+==== E5 Hebrew calendar: added records (Thursday between Tue and Sat)
+{'added record on a holiday-calendar day': 20, 'added record: no calendar entry': 124}
+entries: {'ROSH_CHODESH:ראש חודש': 7, 'FAST_DAY:י׳ בטבת | י׳ בטבת': 2, 'MEMORIAL_DAY:': 2, 'MELACHA_PERMITTED_HOLIDAY:חנוכה': 2, 'MINOR_HOLIDAY:ט״ו בשבט': 2, 'YOM_TOV:שבועות': 1, 'FAST_DAY:ט׳ באב | ט׳ באב': 1, 'MELACHA_PERMITTED_HOLIDAY:פורים': 1, 'MINOR_HOLIDAY:ל״ג בעומר': 1, 'YOM_TOV:פסח': 1}
+Hebrew month (variant B): {'תמוז': 17, 'אלול': 16, 'סיוון': 14, 'אייר': 13, 'אב': 13, 'חשוון': 13, 'כסלו': 13, 'טבת': 12, 'אדר': 8, 'ניסן': 8, 'שבט': 7, 'אדר ב׳': 4, 'תשרי': 3, 'אדר א׳': 3}
+
+==== E6 records whose own date is a holiday-calendar day, by class
+{('Sat', False): 669, ('Sat', True): 88, ('Tue', False): 652, ('Tue', True): 108, ('added', False): 124, ('added', True): 20, ('replaced', False): 47, ('replaced', True): 41}
+
+==== E7 slot accounting: Tue/Sat slots after the first record, and how the records cover them
+slots 1636 ; with a Tue/Sat record 1516 ; replaced slots 87 ; empty slots 33
+records after the first: 1748 = {'Tue': 760, 'Sat': 756, 'replaced': 88, 'added': 144}
+check: covered + replaced slots + empty = 1636
+empty slots: ['2019-06-08', '2019-08-10', '2020-03-21', '2020-03-24', '2020-03-28', '2020-03-31', '2020-04-04', '2020-04-07', '2020-04-11', '2020-04-14', '2020-04-18', '2020-04-21', '2020-04-28', '2020-09-22', '2020-09-26', '2020-09-29', '2020-10-03', '2020-10-06', '2020-10-10', '2020-10-13', '2020-10-17', '2023-10-07', '2023-10-10', '2023-10-14', '2023-10-17', '2023-10-21', '2025-04-12', '2025-06-14', '2025-06-17', '2025-06-24', '2025-10-07', '2026-02-28', '2026-03-03']
