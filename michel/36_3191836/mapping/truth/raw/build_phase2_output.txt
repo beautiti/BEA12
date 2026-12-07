@@ -1,0 +1,66 @@
+{
+ "n_in": 2372,
+ "n_out": 2372,
+ "included": 109,
+ "included_by_section": {
+  "MEA": 24,
+  "NUM": 85
+ },
+ "quotes": {
+  "verbatim": 4184,
+  "mismatch": 88,
+  "blob_missing": 6
+ },
+ "rerun": "הרצה חוזרת של 02_extract.py של המבקר על הקורפוס (7,793 קבצים): strings_scanned.tsv זהה כקבוצת שורות (סדר השורות שונה בגלל ריבוי תהליכים); 71,905 מול 71,905 שורות; sha256 של השורות הממוינות b644bcda894490d5 מול b644bcda894490d5",
+ "collisions": {
+  "A1": [
+   "MEA-9f9850ad",
+   "MEA-f901c924"
+  ],
+  "D1": [
+   "MEA-465c8e58",
+   "MEA-382899b3"
+  ],
+  "Z2": [
+   "MEA-6846675d",
+   "MEA-54c6216b"
+  ]
+ },
+ "same_object": [
+  [
+   "X1 משוואת היום בשבוע φ_{n+1} ≡ φ_n + h_n (mod 7)",
+   [
+    "MEA-cc968b07",
+    "MEA-576a59fe",
+    "MEA-54c6216b"
+   ]
+  ],
+  [
+   "X5 z mod 7 = C − 1",
+   [
+    "MEA-439575cb",
+    "MEA-0d27d610"
+   ]
+  ]
+ ],
+ "contradictions": [],
+ "tests": {
+  "weekday_equation": true,
+  "strict_order_h_ge_2": true,
+  "z_mod7": true,
+  "mean_chain": true,
+  "x_strictly_increasing": false,
+  "cdf_chain": true,
+  "M1_chain_range": false,
+  "M3_C_range": true,
+  "M4_C_not_in_x": false,
+  "slack_sum_31": true,
+  "S11_1749": true,
+  "pairs_1748": true,
+  "W328": true,
+  "Delta_2324784": true,
+  "D_16273488": true,
+  "Q_lattice_C43_7": true,
+  "E4_C14_6": true
+ }
+}

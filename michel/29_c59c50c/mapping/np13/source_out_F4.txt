@@ -1,0 +1,58 @@
+
+==== F4 the phase of id (added records so far) and the other counters: do they determine ABC / QWERTY features ?
+-- target C (ABC)
+   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
+   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
+   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
+   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
+   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
+   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent     6 | contradictory   223 -> not a function
+-- target Q
+   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
+   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
+   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
+   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
+   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
+   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent     1 | contradictory   228 -> not a function
+-- target Y
+   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
+   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
+   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
+   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
+   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
+   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent     2 | contradictory   227 -> not a function
+-- target rank mod 7
+   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
+   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
+   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
+   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
+   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
+   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent     8 | contradictory   221 -> not a function
+-- target j
+   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
+   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
+   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
+   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
+   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
+   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent    33 | contradictory   196 -> not a function
+-- target C in x
+   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
+   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
+   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
+   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
+   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     1 | contradictory    46 -> not a function
+   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent    78 | contradictory   151 -> not a function
+-- target boundary
+   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
+   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
+   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
+   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
+   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
+   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent    25 | contradictory   204 -> not a function
+-- target dim F
+   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
+   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
+   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
+   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
+   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
+   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent    12 | contradictory   217 -> not a function
