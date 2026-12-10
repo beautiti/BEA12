@@ -1,0 +1,14 @@
+{
+ "tool": "mcp__github__create_pull_request",
+ "timestamp": "2026-11-13T16:44:40.300Z",
+ "input": {
+  "owner": "beautiti",
+  "repo": "Mor",
+  "head": "claude/focused-ramanujan-rznyro",
+  "base": "claude/fervent-knuth-gd0wpk",
+  "draft": true,
+  "title": "Critical review of investigation 2 (examiner_review/)",
+  "body": "Adds `examiner_review/`:\n\n- `CRITICAL_REVIEW_investigation2.md`: a review, in Hebrew, of investigation 2 and of every script listed for it in `examiner_recomputation/REGISTRY.md` on branch `claude/nice-pasteur-w3a30u`. The review makes no assumption about where the data came from. It looks for the root causes of the failed checks: how the argument in section 21.3–21.4 was phrased, assumptions in how the question was set up, tools that don't fit the data, the design of the checks, and code bugs.\n- `verify_review.py`: the script that produces every new number in the review. These are counts over the space of all possible sequences, exact GF(2) ranks, and properties read directly from the file.\n- `verify_review_output.txt`: the script's output.\n\nMain code findings:\n- `gf2_solve` stops at the first inconsistency. So the ranks reported for M3.2 and M4.3 are partial: the true design ranks are 25 and 49, and the augmented ranks are 26 and 50. The verdict that the systems are inconsistent still holds.\n- The `M6.2` pass condition includes a result that comes from the training data only.\n- `check2.py` re-applies the same formula it is meant to check, so its \"0 errors\" does not verify the conclusions.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01BnjUbKvkPqQYfmpJ9svrXZ"
+ },
+ "result": "{\"id\":\"5299327976\",\"url\":\"https://github.com/beautiti/Mor/pull/4\"}"
+}

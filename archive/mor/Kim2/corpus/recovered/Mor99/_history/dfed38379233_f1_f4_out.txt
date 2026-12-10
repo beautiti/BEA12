@@ -1,0 +1,22 @@
+================ COMPUTATION 1: input integrity and S11 extraction ================
+rows failing "ascending chain & law range" on the RAW columns: [(759, '1983-04-19', '8316', 'S4', [6, 12, 13, 31, 34, 33])]
+  row index n=759 date=1983-04-19 id=8316 regime=S4 -> inside S11: False ; sorted=[6, 12, 13, 31, 33, 34] ; sorted passes law: True
+S11 rows: 1749 first 2011-03-05 last 2026-11-07 N_A={'37'} K={'7'}
+transition kinds: {'nominal': 1283, 'shifted': 465} | shifted split by class of record n+1: {'shifted:replaced': 88, 'shifted:regular': 233, 'shifted:added': 144}
+record classes in S11 (version B week): {'regular': 1517, 'replaced': 88, 'added': 144}
+external stops (h>=7): [('2020-03-17', '2020-04-25', 39, 'shifted:regular'), ('2020-04-25', '2020-05-02', 7, 'shifted:regular'), ('2020-09-17', '2020-10-20', 33, 'shifted:regular'), ('2023-10-03', '2023-10-24', 21, 'shifted:regular'), ('2025-06-12', '2025-06-21', 9, 'shifted:regular'), ('2025-06-21', '2025-06-28', 7, 'shifted:regular'), ('2026-02-24', '2026-03-07', 11, 'shifted:regular')]
+
+================ COMPUTATION 2: |F(m_n)| on every S11 step ================
+|D| = 16273488
+P128: states of D violating any of the 128 inequalities: 0  -> the constraint m ∈ P128 ∩ Λ excludes 0 states of D (it is the convex hull of Φ(D))
+constraint C<=x4 (j<=3): keeps 16263286
+envelope x1<=24, x6>=11, x2∉{29,30,31,33}, x5∉{5,6,8} (S11 unseen values, from C2): keeps 16231929
+|F0| = |D ∩ chain ∩ envelope| = 16222857
+observed states violating P128: 0 | j distribution: {1: 526, 0: 1073, 2: 126, 3: 24}
+cones: investigation8_v6/out/04_cones.json -> entering_decision = [] (main classes Sat->Tue, Tue->Sat, Tue->Thu, Thu->Sat: cone = whole V0; q>=1: 7 vectors < threshold 8). No cone constraint is applied.
+j-rule (j_n=3 => j_(n+1)≠3) applies on 24 steps and removes 165312 states there
+|F(m_n)| over 1,748 steps: min=16057545 median=16222857 max=16222857 | distinct values: [16057545, 16222857]
+true state (x_{n+1},C_{n+1}) inside F(m_n): 1748 of 1748  NOTE: the envelope and the j-rule were read from these same 1,749 records (in-sample), so this containment is guaranteed by construction
+walk-forward envelope (values seen in first 1166 records, applied to last 583): records outside = 1 ['2026-03-28']
+
+================ COMPUTATION 3: true m_{n+1} against the uniform reference on F(m_n) ================

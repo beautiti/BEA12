@@ -1,0 +1,51 @@
+D-h1 week circle Z/7 (Tue = 0)
+  [GEO] un-anchored: cycle on 7 phases, b0 = 1, b1 = 1 (a circle)
+  [GEO] anchored = cut at Tue: path 0-1-...-7 (Tue .. next Tue), b0 = 1, b1 = 0 (a segment of length 7)
+  [ALG] rotations k: phase -> phase + k form Z/7; fixing Tue (k = 0) leaves only the identity: True
+  [SHAPE] un-anchored: circle; anchored: segment [0,7] with Sat at 4, i.e. the point (4,3) of the 1-simplex 7*Delta_1 (a segment)
+D-h2 weekly point b in {0,1}^7
+  [ALG] Boolean lattice: OR/AND closed on all 16384 pairs: True ; XOR group (Z/2)^7 closed: True
+  [ALG] Z/7 rotation orbits (necklaces) on {0,1}^7: 20 ; orbit of v* has size 7
+  [ALG] members of the orbit of v* that contain Tue (anchored readings): [(1, 0, 0, 0, 1, 0, 0), (1, 0, 0, 1, 0, 0, 0)] -> gap compositions [(4, 3), (3, 4)]
+  [GEO] {0,1}^7 = vertices of the 7-cube; weekly points with Tue present = the face b_0 = 1, a 6-cube with 64 vertices
+  [SHAPE] vertices of the 7-cube, rotated by Z/7 (cyclic shift of coordinates)
+D-h3 gap map (anchored at Tue)
+  [ALG] weekly points with b_0 = 1: 64 ; compositions of 7: 64 ; gap map injective: True ; onto: True
+  [GEO] a composition with k parts is an interior lattice point of 7*Delta_{k-1}; parts sum to 7 for all: True
+  [ALG] gap(v*) = (4, 3) (Tue, Sat); the rotation of v* that puts Sat on phase 0 is (1, 0, 0, 1, 0, 0, 0) (Tue, Fri) with gap (3, 4) -> (4,3) and (3,4) are distinct anchored points of one rotation orbit
+  [SHAPE] the nominal week is the point (4,3) of the segment 7*Delta_1 (2 parts); other weekly points lie in 7*Delta_{k-1}, k = number of phases
+D-h4 symmetry versus dynamics
+  [ALG] SYMMETRY: maps x -> e*x + s of Z/7 with v*(e*x+s) = v*(x) for all x: [(1, 0), (-1, 4)] ; those fixing Tue (0 -> 0): [(1, 0)]
+  [ALG] DYNAMICS: sigma(h) = 7 - h: sigma(4) = 3 , sigma(3) = 4 ; sigma o sigma = id on {3,4}: True
+  [GEO] symmetry = reflection of the circle through the axis between Tue and Sat (fixes the set {Tue, Sat}); dynamics = walking around the circle by 4 then 3 (returns to Tue after one turn: 4+3 = 7 )
+  [SHAPE] symmetry: a mirror axis of the heptagon; dynamics: a closed walk of two steps on the heptagon
+DATA: 1749 elements placed in 819 Tuesday-anchored weeks (first Tue 2011-03-01); elements placed: 1749
+  distinct weekly points: 13
+    b = (1, 0, 0, 0, 1, 0, 0)  phases [0, 4]  anchored composition: (4, 3)  weeks: 565
+    b = (1, 0, 1, 0, 1, 0, 0)  phases [0, 2, 4]  anchored composition: (2, 2, 3)  weeks: 137
+    b = (1, 0, 0, 0, 0, 1, 0)  phases [0, 5]  anchored composition: (5, 2)  weeks: 34
+    b = (0, 1, 0, 0, 1, 0, 0)  phases [1, 4]  anchored composition: Tue absent: anchored gap map not defined  weeks: 18
+    b = (0, 0, 0, 0, 1, 0, 0)  phases [4]  anchored composition: Tue absent: anchored gap map not defined  weeks: 15
+    b = (0, 0, 1, 0, 1, 0, 0)  phases [2, 4]  anchored composition: Tue absent: anchored gap map not defined  weeks: 13
+    b = (1, 0, 1, 0, 0, 0, 0)  phases [0, 2]  anchored composition: (2, 5)  weeks: 11
+    b = (0, 0, 0, 0, 0, 0, 0)  phases []  anchored composition: empty week  weeks: 10
+    b = (1, 0, 0, 0, 1, 0, 1)  phases [0, 4, 6]  anchored composition: (4, 2, 1)  weeks: 6
+    b = (0, 1, 0, 0, 1, 0, 1)  phases [1, 4, 6]  anchored composition: Tue absent: anchored gap map not defined  weeks: 3
+    b = (1, 0, 1, 0, 0, 1, 0)  phases [0, 2, 5]  anchored composition: (2, 3, 2)  weeks: 3
+    b = (1, 0, 0, 0, 0, 0, 0)  phases [0]  anchored composition: (7,)  weeks: 3
+    b = (1, 0, 0, 1, 0, 0, 0)  phases [0, 3]  anchored composition: (3, 4)  weeks: 1
+  weeks equal to v* (composition (4,3)): 565 of 819
+  CHECK (representation, not a finding): element gaps h_2..h_n re-derived from the weekly points equal the gaps from the dates: True (1748 gaps)
+  gaps > 7, each with the weekly points strictly between the two elements:
+    element 1002: h = 39; from week 472 phase 0 to week 477 phase 4; weeks between: 4; of them empty: 4
+    element 1051: h = 33; from week 498 phase 2 to week 503 phase 0; weeks between: 4; of them empty: 4
+    element 1396: h = 21; from week 657 phase 0 to week 660 phase 0; weeks between: 2; of them empty: 2
+    element 1587: h = 9; from week 745 phase 2 to week 746 phase 4; weeks between: 0; of them empty: 0
+    element 1670: h = 11; from week 782 phase 0 to week 783 phase 4; weeks between: 0; of them empty: 0
+  every element gap is a sum of day steps on the day line; values > 7 need no new structure: h lies in Z>0, its
+  residue h mod 7 is the displacement on the week circle
+  DYNAMICS week -> next week: 13 weekly points, 48 distinct directed edges, 818 week steps
+  strongly connected components (Morse sets): 1 ; recurrent ones (cycle or self-loop): 1 ; sizes: [13]
+  v* has a self-loop (week (4,3) followed by week (4,3)): True ; such steps: 386
+  v* lies in the largest Morse set: True ; size of that set: 13
+  Morse sets that are not recurrent (transient weekly points): []

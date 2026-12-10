@@ -1,0 +1,163 @@
+{
+ "title": "Beni1 truth schema",
+ "closed_labels": [
+  "חוק",
+  "אילוץ",
+  "אסימון",
+  "דטרמיניסטיות",
+  "לא מסווג"
+ ],
+ "required_items": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14
+ ],
+ "item_keys": {
+  "1": "97609f92d874a469ed3e315ebcf10181036eb2d2b7015fc1c97363e4df4f9142",
+  "2": "3d0934e2a544720ad622b7ef7c6408a7d78fc98c3af22c4749e61e73525f833d",
+  "3": "17cd911ed41a1d544627e47e003e25c176e4119781f2b11e576dbe108872d80c",
+  "4": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+  "5": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+  "6": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+  "7": "d2ee6e55ef70ebe8712f644ab441bca365b085285557dc647c73abddbf27c056",
+  "8": "e4c759e0775e9435f28b53f636e362b9eaad8595eabe68da9b26798f7a6dbf56",
+  "9": "55145b4bffd08dd2806b3156d2d53f3bbfacde6bc4318e9c7053b89ead62e2e4",
+  "10": "cea26b1687229f348a577f6bba7fdfed63a6eb383e00c689ab656e0a261cbb53",
+  "11": "95179649da7609d60c338fc9f599da963470a0581ede7dd26647eb6e126cf3d3",
+  "12": "0c7c23aae23a2e0e008729ad80e77b55f0e88ad7a1b8adcdb7c694a5deeb9c59",
+  "13": "3d0934e2a544720ad622b7ef7c6408a7d78fc98c3af22c4749e61e73525f833d",
+  "14": "17cd911ed41a1d544627e47e003e25c176e4119781f2b11e576dbe108872d80c"
+ },
+ "populations": {
+  "POP-ALL": {
+   "n": 4558,
+   "predicate": "כל השורות של הקובץ הגולמי (S1..S11)"
+  },
+  "POP-S1": {
+   "n": 170,
+   "predicate": "משטר S1 לפי תאריך (06 §3.2 שורה 422)"
+  },
+  "POP-S2": {
+   "n": 3,
+   "predicate": "משטר S2 לפי תאריך (06 §3.2 שורה 423)"
+  },
+  "POP-S3": {
+   "n": 521,
+   "predicate": "משטר S3 לפי תאריך (06 §3.2 שורה 424)"
+  },
+  "POP-S4": {
+   "n": 230,
+   "predicate": "משטר S4 לפי תאריך (06 §3.2 שורה 425)"
+  },
+  "POP-S5": {
+   "n": 230,
+   "predicate": "משטר S5 לפי תאריך (06 §3.2 שורה 426)"
+  },
+  "POP-S6": {
+   "n": 147,
+   "predicate": "משטר S6 לפי תאריך (06 §3.2 שורה 427)"
+  },
+  "POP-S7": {
+   "n": 354,
+   "predicate": "משטר S7 לפי תאריך (06 §3.2 שורה 428)"
+  },
+  "POP-S8": {
+   "n": 384,
+   "predicate": "משטר S8 לפי תאריך (06 §3.2 שורה 429)"
+  },
+  "POP-S9": {
+   "n": 549,
+   "predicate": "משטר S9 לפי תאריך (06 §3.2 שורה 430)"
+  },
+  "POP-S10": {
+   "n": 221,
+   "predicate": "משטר S10 לפי תאריך (06 §3.2 שורה 431)"
+  },
+  "POP-S11": {
+   "n": 1749,
+   "predicate": "משטר S11 לפי תאריך (06 §3.2 שורה 432)"
+  },
+  "POP-Z1966": {
+   "n": 1966,
+   "predicate": "z mod 7 = C − 1, z = colex(x)·K_r + (C − 1), על כל שורות הקובץ"
+  },
+  "RANGE:S1-S10": {
+   "n": 2809,
+   "predicate": "איחוד המשטרים S1..S10"
+  },
+  "RANGE:S1-S2": {
+   "n": 173,
+   "predicate": "איחוד המשטרים S1..S2"
+  },
+  "RANGE:S3-S11": {
+   "n": 4385,
+   "predicate": "איחוד המשטרים S3..S11"
+  },
+  "RANGE:S6-S11": {
+   "n": 3404,
+   "predicate": "איחוד המשטרים S6..S11"
+  },
+  "RANGE:S9-S11": {
+   "n": 2519,
+   "predicate": "איחוד המשטרים S9..S11"
+  }
+ },
+ "documents": {
+  "TRUTH.md": [
+   "POP-ALL",
+   "POP-S11"
+  ],
+  "REPORT_Z1966_S9_S7_S2.md": [
+   "POP-Z1966",
+   "POP-S9",
+   "POP-S7",
+   "POP-S2"
+  ],
+  "REPORT_OTHER_REGIMES.md": [
+   "POP-S1",
+   "POP-S3",
+   "POP-S4",
+   "POP-S5",
+   "POP-S6",
+   "POP-S8",
+   "POP-S10",
+   "RANGE:S1-S10",
+   "RANGE:S1-S2",
+   "RANGE:S3-S11",
+   "RANGE:S6-S11",
+   "RANGE:S9-S11"
+  ]
+ },
+ "record_required": [
+  "record_id",
+  "merge_key",
+  "population",
+  "population_n",
+  "doc",
+  "kind",
+  "label",
+  "basis",
+  "items",
+  "statement",
+  "value"
+ ],
+ "kinds": {
+  "computed": "basis [מחושב]; computational_source {script, output_file, locator} חובה",
+  "verified_statement": "basis [מחושב]; computational_source חובה; found_in_29 {file, line} חובה",
+  "formal_law": "label חוק; basis [נקבע] או [הגדרה]; formal_source {file_in_29, line, tag_verbatim} חובה; tag_verbatim מופיע בשורה",
+  "not_computable": "אין ערך מספרי; מוצג כ\"לא ניתן לחישוב\""
+ },
+ "merge_rule": "record_id = sha256(merge_key | population)[:12]; ערכים שונים לאותו record_id = סתירה = דחייה",
+ "accounting_rule": "מספר שורות ACCOUNTING.tsv = מספר שורות hits.tsv; כל hit_id פעם אחת"
+}

@@ -1,0 +1,118 @@
+{
+ "regime": "S9",
+ "type": "II",
+ "n": 549,
+ "dim_parts_k": 7,
+ "sum_S": 28,
+ "lattice_points_Delta": 1344904,
+ "possible_steps_x_part": 690699787,
+ "possible_steps_total": 13123295953,
+ "transitions": 548,
+ "distinct_observed_steps": 548,
+ "repeated_steps": [],
+ "negation_closed_pairs": 0,
+ "step_size_half_L1": {
+  "max": 25,
+  "min": 5,
+  "bound_S": 28
+ },
+ "lattice_rank": 7,
+ "lattice_dim": 7,
+ "lattice_index": 1,
+ "first_transition_index_full_lattice": 9,
+ "first_transition_id_full_lattice": 1473,
+ "zero_count_distribution": {
+  "0": 132,
+  "1": 235,
+  "2": 135,
+  "3": 42,
+  "4": 4,
+  "5": 1
+ },
+ "zero_coordinate_counts": {
+  "0": 97,
+  "1": 98,
+  "2": 91,
+  "3": 72,
+  "4": 89,
+  "5": 110,
+  "6": 95
+ },
+ "face_transition_counts(|Z_n|,|Z_n+1|)": {
+  "0->0": 24,
+  "0->1": 59,
+  "0->2": 33,
+  "0->3": 15,
+  "0->4": 1,
+  "1->0": 68,
+  "1->1": 93,
+  "1->2": 56,
+  "1->3": 16,
+  "1->4": 1,
+  "2->0": 32,
+  "2->1": 61,
+  "2->2": 29,
+  "2->3": 11,
+  "2->4": 2,
+  "3->0": 6,
+  "3->1": 19,
+  "3->2": 16,
+  "3->5": 1,
+  "4->0": 1,
+  "4->1": 2,
+  "4->2": 1,
+  "5->0": 1
+ },
+ "steps_staying_on_a_common_face": {
+  "observed": 103,
+  "ctrl_min": 81,
+  "ctrl_max": 125,
+  "ctrl_valid_shifts": 544
+ },
+ "steps_changing_zero_set": 514,
+ "C_boundary(C=1 or C=K)": 96,
+ "step_determination": {
+  "m_n": {
+   "classes": 547,
+   "transitions": 548,
+   "injective": false,
+   "D": 1,
+   "contra_classes": 1,
+   "verdict": "does not determine"
+  },
+  "Z_n": {
+   "classes": 60,
+   "transitions": 548,
+   "injective": false,
+   "D": 488,
+   "contra_classes": 39,
+   "verdict": "does not determine"
+  },
+  "(Z_n,phi_n+1,h_n,cls_n)": {
+   "classes": 158,
+   "transitions": 548,
+   "injective": false,
+   "D": 390,
+   "contra_classes": 65,
+   "verdict": "does not determine"
+  },
+  "(phi_n+1,h_n,cls_n)": {
+   "classes": 16,
+   "transitions": 548,
+   "injective": false,
+   "D": 532,
+   "contra_classes": 12,
+   "verdict": "does not determine"
+  },
+  "(m_n,phi_n+1,h_n,cls_n)": {
+   "classes": 548,
+   "transitions": 548,
+   "injective": true,
+   "D": 0,
+   "contra_classes": 0,
+   "ctrl_zero_shifts": 544,
+   "ctrl_valid_shifts": 544,
+   "verdict": "split closure"
+  }
+ }
+}

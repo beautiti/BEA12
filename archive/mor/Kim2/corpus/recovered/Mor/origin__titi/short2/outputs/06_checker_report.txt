@@ -1,0 +1,5 @@
+truth.json: ACCEPTED (0 errors)
+counts: formulas 14, atoms 19, tokens 107, laws 218 (included 110)
+selftest new label                    -> REJECTED (R1 REGTAB.R1.start: verification='כמעט אומת' not in closed dictionary verification)
+selftest missing token                -> REJECTED (R2 tokens: missing ['F14.a1.t7'] extra [] duplicates 0)
+selftest computed law without source  -> REJECTED (R3 REGTAB.R1.start: computed law without computational_source)

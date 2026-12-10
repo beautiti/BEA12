@@ -1,0 +1,10 @@
+# יומן מפקח (ניטרלי)
+המפקח אינו מתערב בתוכן, אינו מציע הכרעות ואינו מצמצם פערים. היומן מתעד מצב ריצה ושמירה בלבד.
+
+| זמן (UTC) | אירוע |
+|---|---|
+| 2026-12-01 14:50 | נפתח ענף Titi; נשמרו USER_BRIEF (מילה במילה) ומלאי מלא של 29 ענפים. tomi1 מופעל. |
+| 2026-12-01 14:55 | לפי הבהרת המשתמשת: התיקייה שונתה ל-angel/ עם Tomi1, Tomi2, Tomi3. ההבהרה נוספה מילה במילה ל-USER_BRIEF. ההבהרה הועברה ל-Tomi1 שכבר רץ. |
+| 2026-12-01 15:05 | Tomi1 סיים. נשמרו: TOMI1_REPORT_POSITIVE.md, TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md, TOMI1_FILE_SELECTION_LOG.md, TOMI1_RUN_RECORD.md, computations/. הקישורים הזמניים נמחקו. Tomi2 מופעל. |
+| 2026-12-01 15:16 | לבקשת המשתמשת הותקנה python-sat (1.9.dev25) ונבדקה. Tomi2, שרץ כעת, קיבל הודעה על כך. |
+| 2026-12-01 15:51 | Tomi2 סיים. נשמרו: TOMI2_REPORT1_GAPS_ZEROED.md, TOMI2_REPORT2_POSITIVE_ADDITIONS.md, TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md, TOMI2_RUN_RECORD.md, computations/. ריצת k=17 (לוח B) של Tomi2 עדיין רצה ברקע; הפלט יישמר בסיומה. |

@@ -1,0 +1,100 @@
+python 3.13.18 ; input R1/data/jspreadsheet.xlsx sha256 92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a
+records in file: 4558 ; X: 2505 rows x 7 columns (int) ; written to X_2505x7.csv, sha256 6347533bfdbeaf6f6dc069df1287b69e683d52059fde40584ee6e199113080c7
+
+SANITY: rows with some s_i < 0: 0 ; rows with sum != 31: 0
+SANITY PASSED: all 2505 rows have s_i >= 0 for i = 1..7 and row sum = 31
+
+(1) AFFINE RANK: reference x0 = X[0] = [2, 10, 3, 3, 2, 7, 4] (id 6801, 1968-09-03) ; D = X - x0 has 2504 rows x 7 ; rank(D) over Q = 6 (maximum possible 6)
+
+(2) LATTICE INDEX (Smith normal form of D, 2504 x 7):
+    integer row reduction of D gives a basis of the row lattice with 6 rows
+    non-zero invariant factors: [1, 1, 1, 1, 1, 1] ; product = 1
+    same in the basis e_i - e_{i+1} of A6 (2504 x 6): invariant factors [1, 1, 1, 1, 1, 1] ; product = 1
+    independent check with sympy 1.14.0 smith_normal_form on the row basis: invariant factors [1, 1, 1, 1, 1, 1]
+    -> lattice index 1 (1 = the differences generate the full lattice A6, no holes)
+
+(3) SIMPLEX VERTICES PRESENT: unique rows 2503 ; unique rows with max(row) == 31: 0 (of 7 vertices of 31*Delta_6)
+    largest entry in X: 29
+
+(4) ZERO PATTERNS: unique rows of (X == 0): 79 of 127 (127 = all 2^7 boolean patterns except 1111111, which is impossible because the row sum is 31 ; each pattern = one face of 31*Delta_6)
+    by number of zero coordinates (0 = interior): {0: 1, 1: 7, 2: 21, 3: 34, 4: 15, 5: 1}
+    patterns (1 = coordinate equals 0):
+      0000000
+      0000001
+      0000010
+      0000011
+      0000100
+      0000101
+      0000110
+      0000111
+      0001000
+      0001001
+      0001010
+      0001011
+      0001100
+      0001101
+      0001110
+      0010000
+      0010001
+      0010010
+      0010011
+      0010100
+      0010101
+      0010110
+      0011000
+      0011001
+      0011010
+      0011011
+      0011100
+      0011110
+      0100000
+      0100001
+      0100010
+      0100011
+      0100100
+      0100110
+      0101000
+      0101001
+      0101010
+      0101100
+      0101110
+      0110000
+      0110001
+      0110010
+      0110100
+      0111000
+      1000000
+      1000001
+      1000010
+      1000011
+      1000100
+      1000101
+      1000110
+      1001000
+      1001001
+      1001010
+      1001011
+      1001100
+      1001101
+      1001111
+      1010000
+      1010001
+      1010010
+      1010100
+      1010110
+      1011000
+      1011001
+      1011010
+      1100000
+      1100001
+      1100010
+      1100011
+      1100100
+      1100101
+      1101000
+      1101100
+      1110000
+      1110001
+      1110010
+      1110100
+      1111000

@@ -1,0 +1,316 @@
+{
+ "regime": "S11",
+ "n": 1749,
+ "type": "II",
+ "N_A": 37,
+ "K": 7,
+ "T1": {
+  "records_C_in_x": 294,
+  "ids_C_in_x_first20": [
+   2239,
+   2253,
+   2259,
+   2263,
+   2285,
+   2297,
+   2299,
+   2303,
+   2305,
+   2310,
+   2316,
+   2319,
+   2321,
+   2323,
+   2336,
+   2342,
+   2347,
+   2357,
+   2360,
+   2364
+  ],
+  "ctrl_C_in_x_under_shifts": {
+   "shifts": 1748,
+   "min": 236,
+   "max": 331,
+   "shifts_with_0": 0
+  },
+  "j_counts": {
+   "0": 1073,
+   "1": 526,
+   "2": 126,
+   "3": 24
+  },
+  "j_max": 3,
+  "bounds": {
+   "C<=x1": {
+    "violations": 676,
+    "violations_of_C<x1": 865,
+    "records_where_bound_can_bind(x1<K)": 1183,
+    "ctrl_violations_under_shifts": {
+     "min": 639,
+     "max": 720,
+     "shifts_with_0": 0
+    },
+    "violating_ids_first20": [
+     2234,
+     2235,
+     2239,
+     2243,
+     2244,
+     2249,
+     2250,
+     2252,
+     2256,
+     2262,
+     2263,
+     2264,
+     2269,
+     2271,
+     2273,
+     2275,
+     2276,
+     2278,
+     2285,
+     2293
+    ]
+   },
+   "C<=x2": {
+    "violations": 150,
+    "violations_of_C<x2": 234,
+    "records_where_bound_can_bind(x2<K)": 431,
+    "ctrl_violations_under_shifts": {
+     "min": 131,
+     "max": 190,
+     "shifts_with_0": 0
+    },
+    "violating_ids_first20": [
+     2239,
+     2243,
+     2250,
+     2271,
+     2275,
+     2276,
+     2278,
+     2285,
+     2293,
+     2315,
+     2318,
+     2319,
+     2320,
+     2333,
+     2334,
+     2344,
+     2345,
+     2347,
+     2348,
+     2363
+    ]
+   },
+   "C<=x3": {
+    "violations": 24,
+    "violations_of_C<x3": 43,
+    "records_where_bound_can_bind(x3<K)": 78,
+    "ctrl_violations_under_shifts": {
+     "min": 12,
+     "max": 36,
+     "shifts_with_0": 0
+    },
+    "violating_ids_first20": [
+     2285,
+     2315,
+     2363,
+     2429,
+     2473,
+     2501,
+     2553,
+     2594,
+     2806,
+     2857,
+     2992,
+     3001,
+     3085,
+     3203,
+     3337,
+     3339,
+     3446,
+     3460,
+     3468,
+     3470
+    ]
+   },
+   "C<=x4": {
+    "violations": 0,
+    "violations_of_C<x4": 2,
+    "records_where_bound_can_bind(x4<K)": 6,
+    "ctrl_violations_under_shifts": {
+     "min": 0,
+     "max": 5,
+     "shifts_with_0": 321
+    },
+    "violating_ids_first20": []
+   },
+   "C<=x5": {
+    "violations": 0,
+    "violations_of_C<x5": 0,
+    "records_where_bound_can_bind(x5<K)": 0,
+    "ctrl_violations_under_shifts": {
+     "min": 0,
+     "max": 0,
+     "shifts_with_0": 1748
+    },
+    "violating_ids_first20": []
+   },
+   "C<=x6": {
+    "violations": 0,
+    "violations_of_C<x6": 0,
+    "records_where_bound_can_bind(x6<K)": 0,
+    "ctrl_violations_under_shifts": {
+     "min": 0,
+     "max": 0,
+     "shifts_with_0": 1748
+    },
+    "violating_ids_first20": []
+   }
+  },
+  "tightest_bound_C<=x_i": "C<=x4",
+  "C_min_max": [
+   1,
+   7
+  ]
+ },
+ "T2": {
+  "0": {
+   "records": 37,
+   "C_values_seen": 7,
+   "K": 7,
+   "missing": [],
+   "status": "all K values seen: phi does not constrain C [exhaustive]"
+  },
+  "1": {
+   "records": 9,
+   "C_values_seen": 7,
+   "K": 7,
+   "missing": [],
+   "status": "all K values seen: phi does not constrain C [exhaustive]"
+  },
+  "2": {
+   "records": 760,
+   "C_values_seen": 7,
+   "K": 7,
+   "missing": [],
+   "status": "all K values seen: phi does not constrain C [exhaustive]"
+  },
+  "3": {
+   "records": 21,
+   "C_values_seen": 6,
+   "K": 7,
+   "missing": [
+    3
+   ],
+   "status": "values missing with records >= K: not a proven constraint [not verified]"
+  },
+  "4": {
+   "records": 164,
+   "C_values_seen": 7,
+   "K": 7,
+   "missing": [],
+   "status": "all K values seen: phi does not constrain C [exhaustive]"
+  },
+  "5": {
+   "records": 1,
+   "C_values_seen": 1,
+   "K": 7,
+   "missing": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "status": "records < K: cannot decide (counting bound)"
+  },
+  "6": {
+   "records": 757,
+   "C_values_seen": 7,
+   "K": 7,
+   "missing": [],
+   "status": "all K values seen: phi does not constrain C [exhaustive]"
+  }
+ },
+ "T3": {
+  "(C_n,phi_n+1)": {
+   "classes": 42,
+   "max_class": 129,
+   "D": 1368,
+   "contra_classes": 36,
+   "ctrl_minD": 1351,
+   "ctrl_shifts_D0": 0
+  },
+  "q=2": {
+   "classes": 73,
+   "max_class": 87,
+   "classes_of_size_1": 12,
+   "possible_keys": 98,
+   "transitions": 1748,
+   "D": 1318,
+   "contra_classes": 60,
+   "ctrl_shifts": 1744,
+   "ctrl_minD": 1301,
+   "ctrl_shifts_D0": 0,
+   "verdict": "does not determine (D>0)"
+  },
+  "q=3": {
+   "classes": 102,
+   "max_class": 45,
+   "classes_of_size_1": 24,
+   "possible_keys": 147,
+   "transitions": 1748,
+   "D": 1287,
+   "contra_classes": 77,
+   "ctrl_shifts": 1744,
+   "ctrl_minD": 1265,
+   "ctrl_shifts_D0": 0,
+   "verdict": "does not determine (D>0)"
+  },
+  "q=7": {
+   "classes": 197,
+   "max_class": 23,
+   "classes_of_size_1": 43,
+   "possible_keys": 343,
+   "transitions": 1748,
+   "D": 1181,
+   "contra_classes": 150,
+   "ctrl_shifts": 1744,
+   "ctrl_minD": 1160,
+   "ctrl_shifts_D0": 0,
+   "verdict": "does not determine (D>0)"
+  },
+  "q=14": {
+   "classes": 329,
+   "max_class": 16,
+   "classes_of_size_1": 76,
+   "possible_keys": 686,
+   "transitions": 1748,
+   "D": 1072,
+   "contra_classes": 246,
+   "ctrl_shifts": 1744,
+   "ctrl_minD": 1046,
+   "ctrl_shifts_D0": 0,
+   "verdict": "does not determine (D>0)"
+  },
+  "q=49": {
+   "classes": 800,
+   "max_class": 6,
+   "classes_of_size_1": 320,
+   "possible_keys": 2401,
+   "transitions": 1748,
+   "D": 736,
+   "contra_classes": 448,
+   "ctrl_shifts": 1744,
+   "ctrl_minD": 710,
+   "ctrl_shifts_D0": 0,
+   "verdict": "does not determine (D>0)"
+  }
+ }
+}

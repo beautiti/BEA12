@@ -1,0 +1,107 @@
+{
+ "regime": "S2",
+ "pair_laws": [
+  {
+   "law": "x_{n+1} != x_n (no repeated 6-set)",
+   "checked": 2,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 0,
+   "ctrl_shifts_where_it_also_holds": 0,
+   "status": "holds; control not available (too few transitions)"
+  },
+  {
+   "law": "(x,C)_{n+1} != (x,C)_n",
+   "checked": 2,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 0,
+   "ctrl_shifts_where_it_also_holds": 0,
+   "status": "holds; control not available (too few transitions)"
+  },
+  {
+   "law": "C_{n+1} != C_n",
+   "checked": 2,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 0,
+   "ctrl_shifts_where_it_also_holds": 0,
+   "status": "holds; control not available (too few transitions)"
+  },
+  {
+   "law": "|x_n & x_{n+1}| <= 3 (observed maximum)",
+   "checked": 2,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 0,
+   "ctrl_shifts_where_it_also_holds": 0,
+   "status": "holds; control not available (too few transitions)",
+   "overlap_counts": {
+    "1": 1,
+    "3": 1
+   }
+  },
+  {
+   "law": "|x_n & x_{n+1}| <= 2",
+   "checked": 2,
+   "exceptions": 1,
+   "counterexamples_first10": [
+    [
+     7149,
+     7150
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "C_{n+1} not in x_n",
+   "checked": 2,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 0,
+   "ctrl_shifts_where_it_also_holds": 0,
+   "status": "holds; control not available (too few transitions)"
+  },
+  {
+   "law": "no two consecutive shifted transitions (tr_n=S => tr_{n+1}!=S)",
+   "checked": 2,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 0,
+   "ctrl_shifts_where_it_also_holds": 0,
+   "status": "holds; control not available (too few transitions)"
+  },
+  {
+   "law": "an off-slot record is followed by an on-slot record",
+   "checked": 2,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 0,
+   "ctrl_shifts_where_it_also_holds": 0,
+   "status": "holds; control not available (too few transitions)"
+  }
+ ],
+ "id_law": {
+  "law": "id_{n+1} = id_n + 1 inside a calendar year (YYNN period) / always (running counter from id 1035, 1999-08-31)",
+  "checked": 2,
+  "exceptions": [],
+  "holds": true
+ },
+ "h_values": [
+  7
+ ],
+ "class_pairs": {
+  "R->R": 2
+ },
+ "max_records_per_Sat_Fri_week": 1,
+ "slots_per_week": 1,
+ "weeks_with_more_than_slots+1": []
+}

@@ -1,0 +1,11 @@
+CHECK PASS | errors: 0
+rows: truth 287 partial 85 separate 62 formal 5 ledger 2410 recomputed tests 196
+SELFTEST new label -> rejected
+SELFTEST missing formula in ledger -> rejected
+SELFTEST missing inventory id -> rejected
+SELFTEST computed law without source -> rejected
+SELFTEST locator to other numbers -> rejected
+SELFTEST formal source missing tag -> rejected
+SELFTEST separate population leak -> rejected
+SELFTEST contradiction -> rejected
+SELFTEST formal included without re-read -> rejected

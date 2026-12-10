@@ -1,0 +1,7 @@
+CHECK 10.16
+TASK: 10.16 לחשב את Parity_Asymmetry_S11: Mean(dz_even) ו־Mean(dz_odd).
+Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
+
+=== Definition ===
+dz_even = dz_t for even t (0-based step index), dz_odd = dz_t for odd t
+S11: Mean(dz_even) = 90922.844394 (n=874) ; Mean(dz_odd) = -80643.540046 (n=874) ; difference = 171566.384439

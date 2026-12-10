@@ -1,0 +1,1001 @@
+{
+ "log": [
+  {
+   "t": "2026-11-23 20:59:15Z",
+   "type": "note",
+   "text": "תחילת מיפוי לפי mapping/SPEC.md. מלאי נוצר: mapping/inventory.json"
+  },
+  {
+   "t": "2026-11-23 20:59:19Z",
+   "type": "note",
+   "text": "כניסה לשורש המאגר: 8 קבצים בשורש (לפי סדר שמות)."
+  },
+  {
+   "t": "2026-11-23 20:59:19Z",
+   "type": "open",
+   "n": 1,
+   "path": ".gitignore",
+   "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+   "lines": 2,
+   "bytes": 19,
+   "mode": "קריאה מלאה",
+   "summary": "הגדרת git: מתעלם מ־__pycache__/ ו־*.pyc. אין בקובץ מידע מחקרי."
+  },
+  {
+   "t": "2026-11-23 20:59:32Z",
+   "type": "open",
+   "n": 2,
+   "path": "AUDIT_REPORT_blind_audit.md",
+   "sha256": "577ee64a71d664c4c02b12e73fd6aa1ec027928fe1fafe606583d72a0c551486",
+   "lines": 238,
+   "bytes": 22093,
+   "mode": "קריאה מלאה, 238 שורות",
+   "summary": "דוח בחינה (2026-11-12) של חבילת blind_audit: אימות כל טענות SUBMITTED_FINDINGS.txt מול פלטי הסוכן, חישוב עצמאי ומנייה מלאה של Δ (2,324,784) ושל D (16,273,488). רוב הטענות המספריות אומתו; 8 ערכים מספריים ו־7 טענות מבניות נמצאו שגויים, עם ערכים מתוקנים (סעיף 4). כולל מבחני השוואה למודל iid למדדי dz, וחריגה בנתון הגולמי id 8316."
+  },
+  {
+   "t": "2026-11-23 21:00:30Z",
+   "type": "open",
+   "n": 3,
+   "path": "HANDOFF.md",
+   "sha256": "1879353403ea5f74c3fa9dedf255a3880c6cbebdaa7f70dbb12349125eed513a",
+   "lines": 46,
+   "bytes": 4716,
+   "mode": "קריאה מלאה, 46 שורות",
+   "summary": "חבילת העברה: מבנה התיקיות ומצבן. חקירות 3–5 הושלמו (בהסתייגות: בחקירה 3 הזמן נמדד במספר רשומה); חקירה 6 סומנה 'לא תקפה' בגלל סטיות מפרוטוקול; חקירה 7 בתהליך – רק ריצת ניסיון על 150 רשומות S11. כולל כללי העבודה של המשתמשת."
+  },
+  {
+   "t": "2026-11-23 21:00:51Z",
+   "type": "open",
+   "n": 4,
+   "path": "MANIFEST.txt",
+   "sha256": "6dd1d282d6433b8cd54c5a3e816b3427e700587c969c498553ea8a58550b4ee6",
+   "lines": 427,
+   "bytes": 77765,
+   "mode": "קריאה מלאה בפייתון: 427 שורות, כל שורה נבדקה (נתיב | קומיט | נושא)",
+   "summary": "רשימת 424 קבצים שנוצרו בשיחה הקודמת (examiner_review, investigation3, investigation6, investigation7), עם הקומיט האחרון ונושאו; 23 קומיטים שונים. כל 424 הנתיבים קיימים במאגר (0 חסרים). שורה 427: inputs/investigation2_original הועתק ללא שינוי מהענף claude/nice-pasteur-w3a30u."
+  },
+  {
+   "t": "2026-11-23 21:01:30Z",
+   "type": "open",
+   "n": 5,
+   "path": "MOR_complete_export_all_scripts_and_outputs.zip",
+   "sha256": "58c4008dd7200d2c8e9001d942a958cb62e9b196a3bdceb8b9c737cf92644d20",
+   "lines": null,
+   "bytes": 2937359,
+   "mode": "ארכיון: רשימת תוכן מלאה בפייתון והשוואה בגיבוב לכל קובץ במאגר (mapping/tools/zipcheck.py); README קרא במלואו",
+   "summary": "ייצוא מלא של השיחה הקודמת: 1,077 חברים. 493 זהים בגיבוב לקבצים פרוסים. 584 ללא עותק: 572 בחלק A (תמליל הודעה אחר הודעה: 74 הודעות משתמשת, 37 קבצים שנכתבו בכל גרסה, 225 פקודות shell עם פלט, 22 פעולות אחרות), 7 קבצי scratchpad, 4 קבצים בחלק B שהם גרסאות ישנות של קבצים פרוסים (CHECKLIST.md, REGISTRY.md, inv2/mark.py, scripts/check_coverage.py – בגרסה הפרוסה נוספו חלק ו ושורות ביקורת), ו־README. חברי התור נרשמו בצ׳קליסט."
+  },
+  {
+   "t": "2026-11-23 21:01:44Z",
+   "type": "open",
+   "n": 6,
+   "path": "MOR_handoff_all_scripts_and_outputs.zip",
+   "sha256": "97ac80bdf0c1630c98373965667f359a102918903740ac33dd54704fa90822a4",
+   "lines": null,
+   "bytes": 2282724,
+   "mode": "ארכיון: רשימת תוכן מלאה והשוואה בגיבוב (zipcheck.py)",
+   "summary": "חבילת ההעברה: 485 חברים. 481 זהים בגיבוב לקבצים פרוסים (examiner_review, investigation3, investigation6, investigation7, inputs). 4 ללא עותק פרוס, והם זהים בגיבוב ל־4 הגרסאות הישנות בחלק B של ארכיון הייצוא (CHECKLIST.md, REGISTRY.md, inv2/mark.py, scripts/check_coverage.py). אין בארכיון זה תוכן ייחודי שאינו קיים בארכיון #5."
+  },
+  {
+   "t": "2026-11-23 21:02:04Z",
+   "type": "open",
+   "n": 7,
+   "path": "investigation7_interim.zip",
+   "sha256": "5f7d498cbf0d69d3f7e25970115e72ec6a334810335c2699e3d6e1217db847c2",
+   "lines": null,
+   "bytes": 189986,
+   "mode": "ארכיון: רשימת תוכן מלאה והשוואה בגיבוב; 2 החברים הייחודיים נקראו במלואם שורה אחר שורה",
+   "summary": "חבילת ביניים של חקירה 7: 135 חברים, 133 זהים בגיבוב לקבצים פרוסים (investigation7, examiner_review). ייחודיים: README_INTERIM.txt (9 שורות: חבילה לא סופית, אין עדיין ריצה מלאה ודוח) ו־investigation7/outputs_subset150_log.txt בגרסה של 136 שורות, שהיא רישא מדויקת של הגרסה הפרוסה (155 שורות). הלוג מתעד שלבים 0.1–1.7, 2_light, ומניית אוטומטים בשלב 2 (C1/C2, בסיסים 2–10 ו־zeck)."
+  },
+  {
+   "t": "2026-11-23 21:02:04Z",
+   "type": "note",
+   "text": "חבר ארכיון נקרא: `investigation7_interim.zip::README_INTERIM.txt` – נקרא במלואו (9 שורות)"
+  },
+  {
+   "t": "2026-11-23 21:02:05Z",
+   "type": "note",
+   "text": "חבר ארכיון נקרא: `investigation7_interim.zip::investigation7/outputs_subset150_log.txt` – נקרא במלואו (136 שורות); רישא של הקובץ הפרוס"
+  },
+  {
+   "t": "2026-11-23 21:02:05Z",
+   "type": "note",
+   "text": "סיום קבצי השורש: 7/7. מעבר לתיקייה R1."
+  },
+  {
+   "t": "2026-11-23 21:02:11Z",
+   "type": "note",
+   "text": "כניסה לתיקייה R1: 3 קבצים (AGENT_INSTRUCTIONS.md, PROMPT_R1_research_extension.md?, data/stage2_colex_formal.csv)"
+  },
+  {
+   "t": "2026-11-23 21:02:14Z",
+   "type": "note",
+   "text": "תיקון להערה הקודמת: קבצי R1 בפועל הם AGENT_INSTRUCTIONS.md, data/jspreadsheet.xlsx, data/stage2_colex_formal.csv."
+  },
+  {
+   "t": "2026-11-23 21:02:30Z",
+   "type": "open",
+   "n": 8,
+   "path": "R1/AGENT_INSTRUCTIONS.md",
+   "sha256": "40b4f1d0c3b9fcf378a0ff8fa953fca9489c7da0eb9770d945fe08b1db8c7e6e",
+   "lines": 295,
+   "bytes": 18646,
+   "mode": "קריאה מלאה, 295 שורות",
+   "summary": "הנחיות לסוכן עיוור R1: עבודה רק בתוך R1, ללא ערכים צפויים, סקריפט לכל בדיקה, run_all.sh, MANIFEST.sha256, ללא פרשנות. רשימת 213 בדיקות: A (חתימה z), 01–15 (מרחב, סינון, מנייה, מטריצות, E_supp, חסמים, העברה, שוליים, ביג׳קציה, מעברים, סימטריה, אנטרופיה, SVD, סריג ומוביוס, קשיחות), B1–B7 (גושי טקסט) ו־F (נוסחאות). זהו מפרט בדיקות ללא תוצאות; התוצאות נמצאות בתיקיית blind_audit."
+  },
+  {
+   "t": "2026-11-23 21:03:30Z",
+   "type": "open",
+   "n": 9,
+   "path": "R1/data/jspreadsheet.xlsx",
+   "sha256": "92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a",
+   "lines": null,
+   "bytes": 236785,
+   "mode": "קריאה מלאה בפייתון של כל 4,559 השורות (openpyxl, mapping/tools/read_xlsx.py); סיכום מבני ב־mapping/reads/jspreadsheet.xlsx.json וכל הרשומות ב־.records.json",
+   "summary": "קובץ הנתונים הגולמי: גיליון אחד, כותרת (מספר מזהה, תאריך, Q,W,E,R,T,y, Abc), 4,558 רשומות, 1968-09-03 עד 2026-11-07. כל הרשומות פוענחו (0 בעיות). הקובץ מסודר בסדר כרונולוגי יורד (החדש ראשון), בלי תאריכים כפולים; ב־id יש 33 קפיצות. ימי שבוע: שלישי 2,881, שבת 1,282 (שבת מופיעה החל מ־2000-07-08), חמישי 251, אחרים 144. מעברים עוקבים: שבת→שלישי 1,215, שלישי→שבת 1,032. שורה אחת אינה עולה ממש (id 8316)."
+  },
+  {
+   "t": "2026-11-23 21:04:20Z",
+   "type": "open",
+   "n": 10,
+   "path": "R1/data/stage2_colex_formal.csv",
+   "sha256": "fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e",
+   "lines": 4559,
+   "bytes": 1171447,
+   "mode": "קריאה מלאה בפייתון: 4,559 שורות × 68 עמודות; כל העמודות הנגזרות חושבו מחדש (mapping/tools/read_colex_csv.py ובדיקת עמודות הפענוח u1..u6, dec_*)",
+   "summary": "קובץ המקטעים (המשטרים): לכל רשומה date, id, segment, N_A, K, x, Abc, ועמודות colex: c_i, C(c_i,i), rank, z=K·rank+(Abc−1), פענוח הדרגתי ודגלים. 11 מקטעים S1–S11 עם N_A ו־K קבועים בכל מקטע. סדר עולה לפי תאריך. כל השורות זהות לקובץ הגולמי (תאריך, id, x, Abc). כל העמודות הנגזרות שוחזרו בדיוק, חוץ מהדגל order_ok בשורה id 8316 (בקובץ 1, בחישוב 0). מקטע S8 מתחיל ב־2000-07-08, תאריך השבת הראשונה."
+  },
+  {
+   "t": "2026-11-23 21:04:20Z",
+   "type": "note",
+   "text": "תיקון מקור בממצא F0040: R1/data/stage2_colex_formal.csv:3800 ← R1/data/stage2_colex_formal.csv:761 (מספר שורה שגוי ברישום המקורי)"
+  },
+  {
+   "t": "2026-11-23 21:04:20Z",
+   "type": "note",
+   "text": "תיקון מקור בממצא F0041: R1/data/stage2_colex_formal.csv:2898 ← R1/data/stage2_colex_formal.csv:1657 (מספר שורה שגוי ברישום המקורי)"
+  },
+  {
+   "t": "2026-11-23 21:04:20Z",
+   "type": "note",
+   "text": "תיקון מקור בממצא F0042: R1/data/stage2_colex_formal.csv:2810 ← R1/data/stage2_colex_formal.csv:2811 (מספר שורה שגוי ברישום המקורי)"
+  },
+  {
+   "t": "2026-11-23 21:04:36Z",
+   "type": "note",
+   "text": "סיום תיקייה R1: 3/3 קבצים. מעבר לתיקייה analysis_scripts (176 קבצים)."
+  }
+ ],
+ "items": {
+  "AUDIT_REPORT_blind_audit.md": [
+   {
+    "text": "שורה 29: sha256sum -c MANIFEST.sha256 – 41/41 OK",
+    "kind": "test"
+   },
+   {
+    "text": "שורה 30: קריאת xlsx עצמאית – 4,558 שורות, 0 שגיאות פענוח (14 מספריות, 5 מעורבות, 4,539 מחרוזות)",
+    "kind": "test"
+   },
+   {
+    "text": "שורה 31: stage2_colex_formal.csv מול xlsx – 4,558/4,558 זהות (תאריך, id, מקטע, x, Abc)",
+    "kind": "test"
+   },
+   {
+    "text": "שורה 32: שורות לפי מקטע S1..S11 = 170,3,521,230,230,147,354,384,549,221,1749; סכום 4,558",
+    "kind": "measurement"
+   },
+   {
+    "text": "שורה 33: חלון W328 (id 3649–3976), 2024-01-02 עד 2026-10-17, כולו ב־S11",
+    "kind": "measurement"
+   },
+   {
+    "text": "שורה 34: חריגה בנתון גולמי id 8316 (S4, 1983-04-19) [6,12,13,31,34,33] – אינו עולה ממש; דגלי ה־CSV לא מזהים",
+    "kind": "test"
+   },
+   {
+    "text": "שורה 35: 33 קפיצות ב־id, סדר הקובץ אינו כרונולוגי",
+    "kind": "measurement"
+   },
+   {
+    "text": "שורות 45–49: |Δ|=C(37,6)=2,324,784; |K|=7; |D|=16,273,488; N_A לפי מקטע; ספירות שורות – אומתו",
+    "kind": "test"
+   },
+   {
+    "text": "שורה 47: נפח 31^6/6! – הוגש 108,211.779, מאומת 1,232,644.001388; הנפח הרציף 36^6/6!=3,023,308.8",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 55–57: E1 (0 כפילויות ב־S11), E3 (תלוי בכלל שוויון: 0 או 15,862 אי־התאמות על D), E6 ⇔ אין רצף 5 עוקבים",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 61–71: ספירות סינון על D: E4 21,021; E5 1,470; E6 7,168; E7 31,164 (99.808498%); E2 16,506; E3 10,202; |Δ_eff|=2,318,040; |D_eff|=16,202,683",
+    "kind": "test"
+   },
+   {
+    "text": "שורה 75: זהויות טלסקופיות A_gap rank 6, ΣG=36, ΣS=31, y−Q – על כל S11 וכל Δ",
+    "kind": "test"
+   },
+   {
+    "text": "שורה 79: E_supp 6×37 – 222 תאים, סכומי שורה 2,324,784, סכומי עמודה 376,992=C(36,5)",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 85–90: חסמים ב־Δ, מינ/מקס ב־S11, ממוצע/סטיית תקן של סכום שורה, Q>23=C(14,6)=3,003, y<11=C(10,6)=210, דוגמאות נגד ב־S11 (6 שורות נכשלות, 1,743 עוברות)",
+    "kind": "test"
+   },
+   {
+    "text": "שורה 94: מבחני העברה (חצאים, זוגיות, שלישים) – תואמים; שני כללי אינדוקס זוגיות",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 100–103: שוליים, צפיפות (Q,W) 262/666, (Q,W,E) 1,102/7,770; ערכים לא נצפים W:{29,30,31}, T:{8}, y:{12,14}",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 109–111: ביג׳קציה rank/z/unrank על כל D – 0 אי־התאמות; שורה 8316 מחוץ ל־Δ",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 117–123: מדדי מעבר dz ב־S11: ממוצע, סטיית תקן, ‖dx‖, Corr(z,dz)=−0.694170, Corr(dz_t,dz_t+1)=−0.484153 (S11) / −0.4728 (W328), Corr(z−z̄,d²z)=−0.8061, אנרגיה בתדר גבוה 79.4173%",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 129–134: סימטריה μ_x(x)=38−x הפוך – אינבולוציה על Δ; חבורה Z2×Z2 הנוצרת; סימטריות Δ מכילות S7; rank_colex(μ_x(x))=2,324,783−rank_lex(x); 39−x נשאר ב־[1,37] ב־1,441/1,749",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 140–148: ערכי אנטרופיה בדיוק 50 ספרות: log2 C(37,6)=21.14866525 וכו׳; הערות מושגיות על קולמוגורוב ורוחב 39 ביט",
+    "kind": "test"
+   },
+   {
+    "text": "שורה 152: rank(X_coord)=7, det של 7 שורות ראשונות=41,688, rank(M_inc)=37, ערכים סינגולריים, rank(M_full)=43",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 159–161: סריג דיסטריבוטיבי חסום גובה 186; נוסחת מוביוס נכשלת ב־50/1,866; |[x,y]|=Π(y_k−x_k+1) 1,170/1,170",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 167–172: D2, שחזור מ־z, מחזור T(z), 0 z חוזרים ב־S11",
+    "kind": "test"
+   },
+   {
+    "text": "שורה 176: הפרעות ±1: 20,988; 3,383 (16.1%) יוצאות מ־Δ; קיזוז הפוך 17,605/17,605",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 186–193: השוואת מדדי dz למודל iid (2,000 תמורות): p=0.124, 0.361, 0.146, 0.047; ACF של z בפיגורים 1–10 בתוך ±0.0478; Ljung–Box Q(10)=16.70",
+    "kind": "test"
+   },
+   {
+    "text": "שורות 195–204: מסקנת הדוח: מדדי dz נכונים מספרית אך אינם מבחינים בין דינמיקה להיעדרה; אין טענה שהנתונים אקראיים; אי־דחייה אינה הוכחת אי־תלות; ייתכן מבנה שהמדדים לא רגישים אליו",
+    "kind": "interpretation"
+   },
+   {
+    "text": "שורות 210–226: טבלת ערכים מתוקנים",
+    "kind": "measurement"
+   },
+   {
+    "text": "שורה 238: הרצה חוזרת של run_all.sh – 19/19 פלטים זהים ברמת הבייט",
+    "kind": "test"
+   }
+  ],
+  "HANDOFF.md": [
+   {
+    "text": "שורה 10: investigation3 – חקירות 3,4,5 הושלמו; לפי ההערה, חקירה 3 מדדה זמן במספר רשומה ולא במספר יום",
+    "kind": "claim"
+   },
+   {
+    "text": "שורה 11: investigation6 – 'לא תקף' בגלל סטיות מפרוטוקול (פירוט ב־examiner_review/PROTOCOL_CHECKLIST.md)",
+    "kind": "claim"
+   },
+   {
+    "text": "שורות 12–22: investigation7 – מפרט חתום SHA-256, 53 בדיקות יחידה עוברות, ריצת ניסיון S11 150 רשומות: שלבים 0–1, 2.1–2.6, 2.9, 2.7 חלקי; לא בוצעו: ריצה מלאה, שלבים 3–10",
+    "kind": "claim"
+   },
+   {
+    "text": "שורות 37–43: כללי עבודה: מפרט כחוזה, אין קיצורים, נקודות ייחוס מוקפאות, הפרדה בין תוצאה לפרשנות, שגיאה עוצרת ריצה, אין מודלים הסתברותיים ואין ערבוב",
+    "kind": "method"
+   }
+  ],
+  "MANIFEST.txt": [
+   {
+    "text": "בדיקת קיום: 424/424 נתיבים במניפסט קיימים במאגר (בדיקה שלי, פייתון)",
+    "kind": "test"
+   },
+   {
+    "text": "פילוח לפי קומיט: 23 קומיטים; investigation3 70 קבצים, investigation6 144, investigation7 152, examiner_review 7 (+ שורה 427 inputs)",
+    "kind": "data"
+   },
+   {
+    "text": "נושאי קומיטים מציינים: חקירה 3 'checked report (1452 numbers, 0 errors)'; חקירה 6 'runs stopped; outputs not final'; חקירה 7 'run stopped for handoff; resumable'",
+    "kind": "claim"
+   }
+  ],
+  "MOR_complete_export_all_scripts_and_outputs.zip": [
+   {
+    "text": "השוואה בגיבוב: 1,077 חברים; 493 זהים לקבצים פרוסים; 584 ללא עותק (רשימה: mapping/archives/MOR_complete_export_all_scripts_and_outputs.zip.json)",
+    "kind": "test"
+   },
+   {
+    "text": "4 קבצים בחלק B שונים מהפרוסים: diff מראה שהגרסה הפרוסה חדשה יותר (נוספו חלק ו בצ׳קליסט, טבלת ביקורת ב־REGISTRY, תבנית R\\d+ ב־mark.py, Q.6 ב־check_coverage.py)",
+    "kind": "test"
+   },
+   {
+    "text": "חלק A: 572 קבצים, 902,371 בתים – תמליל השיחה הקודמת כולל פלטי מכונה מלאים של 225 פקודות; בתור לקריאה",
+    "kind": "data"
+   },
+   {
+    "text": "חלק C: 7 קבצי scratchpad (prof, export_transcript.py, t2test.json, t45.json, rt/agg.json, work/perm.py, work/audit.py); בתור לקריאה",
+    "kind": "data"
+   }
+  ],
+  "MOR_handoff_all_scripts_and_outputs.zip": [
+   {
+    "text": "השוואה בגיבוב: 485 חברים; 481 זהים לקבצים פרוסים; 4 ללא עותק פרוס, זהים בגיבוב לחברי חלק B בארכיון #5 – ייקראו פעם אחת ויסומנו בשני התורים",
+    "kind": "test"
+   }
+  ],
+  "investigation7_interim.zip": [
+   {
+    "text": "השוואה בגיבוב: 135 חברים; 133 זהים; 2 ייחודיים נקראו",
+    "kind": "test"
+   },
+   {
+    "text": "outputs_subset150_log.txt בארכיון (136 שורות) הוא רישא מדויקת של הקובץ הפרוס (155 שורות)",
+    "kind": "test"
+   },
+   {
+    "text": "לוג שורות 89–136: ספירת אוטומטים שנמנו בשלב 2.7, למשל C1 בסיס 2 גודל 5: 160,675; בסיס 3 גודל 4: 2,128,064; בסיס 5 גודל 3: 6,903,873; בסיס 6 גודל 3: 190,505,196 (3,770 שניות)",
+    "kind": "measurement"
+   }
+  ],
+  "R1/AGENT_INSTRUCTIONS.md": [
+   {
+    "text": "שורות 3–26: כללי עיוורון וביצוע (סקריפט לכל בדיקה, פלט לא נערך ביד, MANIFEST.sha256, ללא פרשנות)",
+    "kind": "method"
+   },
+   {
+    "text": "שורה 32: מוקד S11; חלון 328 = מזהים 3649–3976",
+    "kind": "method"
+   },
+   {
+    "text": "A.1–A.9: חתימה z, ביג׳קציה, צימוד מודולרי, Phi_Total, זהויות טלסקופיות, מרחב חתימות חוקי",
+    "kind": "test"
+   },
+   {
+    "text": "01.1–01.11: Δ, K, D, נפח, N_A לפי מקטע, ספירות שורות",
+    "kind": "test"
+   },
+   {
+    "text": "02.1–02.9: פונקציית סינון E1–E7 ו־Phi_Total",
+    "kind": "test"
+   },
+   {
+    "text": "03.1–03.12: מנייה מדויקת על D, מעבר לכל מסנן, Δ_eff, D_eff, יחסי מדגם",
+    "kind": "test"
+   },
+   {
+    "text": "04.1–04.10: A_gap, דרגה, וקטור אפס שמאלי, b_gap, b_slack, G, S, זהויות טלסקופיות",
+    "kind": "test"
+   },
+   {
+    "text": "05.1–05.4: E_supp 6×37",
+    "kind": "test"
+   },
+   {
+    "text": "06.1–06.9: חסמי קואורדינטות וסכום, אי־גרירה E4/E5, דוגמאות נגד ב־S11",
+    "kind": "test"
+   },
+   {
+    "text": "07.1–07.7: מבחני העברה (חצאים, זוגיות, שלישים)",
+    "kind": "test"
+   },
+   {
+    "text": "08.1–08.6: שוליים, ממוצעים תאורטיים, צפיפות תאים מסדר 2 ו־3",
+    "kind": "test"
+   },
+   {
+    "text": "09.1–09.9: colex rank, z, unrank, שגיאות מקסימליות, ייחודיות z ב־S11",
+    "kind": "test"
+   },
+   {
+    "text": "10.1–10.19: dz, dx, dG, מדדי מעבר, מתאמים, אסימטריית זוגיות, אנרגיית Nyquist (S11 וחלון 328)",
+    "kind": "test"
+   },
+   {
+    "text": "11.1–11.8: Aut(Δ×K), J_rev, μ_x, דואליות מרווח/סלאק/דירוג, μ_K",
+    "kind": "test"
+   },
+   {
+    "text": "12.1–12.5: אנטרופיה וחסמי דחיסה",
+    "kind": "test"
+   },
+   {
+    "text": "13.1–13.8: דרגה, דטרמיננטה, ערכים סינגולריים, תלויות ב־M_full",
+    "kind": "test"
+   },
+   {
+    "text": "14.1–14.8: סוג הסריג, גובה, meet/join, 0̂, 1̂, מוביוס, ספירת קטעים",
+    "kind": "test"
+   },
+   {
+    "text": "15.1–15.7: D2, מספר אילוצים מינימלי לנעילה, מסלולי T_can, z חוזרים",
+    "kind": "test"
+   },
+   {
+    "text": "B1–B7: גושי טקסט (סינון, העברה, מעברים, סימטריה עם (N_A+2)−x ו־(N_A+1)−x, רגישות, סריג, מטרואיד, אינדוקס)",
+    "kind": "test"
+   },
+   {
+    "text": "F.1–F.13: גוש נוסחאות",
+    "kind": "test"
+   }
+  ],
+  "R1/data/jspreadsheet.xlsx": [
+   {
+    "text": "מבנה: 4,558 רשומות + כותרת; סוגי תאים: 14 מספריות, 5 מעורבות, 4,539 מחרוזות; עמודות 10–11 ריקות בכל השורות",
+    "kind": "data"
+   },
+   {
+    "text": "טווח: 1968-09-03 עד 2026-11-07; id 1035–9934; x בטווח 1–49; Abc בטווח 1–49 (כמה משטרים)",
+    "kind": "data"
+   },
+   {
+    "text": "סדר הקובץ: כרונולוגי יורד ממש (אין תאריך כפול); 33 קפיצות ב־id",
+    "kind": "data"
+   },
+   {
+    "text": "ספירת ימי שבוע: Tue 2,881; Sat 1,282; Thu 251; Wed 62; Sun 47; Fri 19; Mon 16",
+    "kind": "measurement"
+   },
+   {
+    "text": "שבת מופיעה לראשונה ב־2000-07-08 (id 1080); 1968–1999 כמעט כולן שלישי",
+    "kind": "measurement"
+   },
+   {
+    "text": "מעברים בין רשומות עוקבות (כרונולוגית): Tue→Tue 1,547; Sat→Tue 1,215; Tue→Sat 1,032; Tue→Thu 222; Thu→Sat 196; Sat→Sat 2",
+    "kind": "measurement"
+   },
+   {
+    "text": "מ־2000-07-08 ואילך (2,903 רשומות): Tue 1,294; Sat 1,282; Sat→Tue 1,215; Tue→Sat 1,031",
+    "kind": "measurement"
+   },
+   {
+    "text": "פערי ימים בין רשומות עוקבות: 2:449, 3:1,279, 4:1,092, 5:99, 6:21, 7:1,560, 8:20, 9:25, ומעט ערכים גדולים (11,12,13,14×5,21×2,33,39)",
+    "kind": "measurement"
+   },
+   {
+    "text": "שורה 3800 (id 8316, 1983-04-19): x=[6,12,13,31,34,33] אינו עולה ממש – זהה לממצא בדוח הבחינה",
+    "kind": "test"
+   }
+  ],
+  "R1/data/stage2_colex_formal.csv": [
+   {
+    "text": "68 עמודות: date,id,segment,N_A,K,Q..y,Abc,c1..c6,C(ci,i),rank,C(N_A,6),d,z,z_mod_K,Abc_back,z_div_K,u6..u1 (rem_before,c,C,rem_after),dec_Q..dec_Abc, ודגלים order_ok,c1>=0,x6<=N_A,d_in_0..K-1,rem_0,equals_sorted_input",
+    "kind": "data"
+   },
+   {
+    "text": "השוואה לגולמי: 4,558/4,558 שורות זהות (תאריך, id, x בסדר המקורי, Abc) – חישוב שלי",
+    "kind": "test"
+   },
+   {
+    "text": "חישוב חוזר של c_i, C(c_i,i), rank, C(N_A,6), d, z, z_mod_K, Abc_back, z_div_K: 0 אי־התאמות בכל 4,558 השורות",
+    "kind": "test"
+   },
+   {
+    "text": "חישוב חוזר של פענוח u6..u1 ו־dec_*: 0 אי־התאמות; דגלים c1>=0, x6<=N_A, d_in_0..K-1, rem_0 שווים 1 בכל השורות",
+    "kind": "test"
+   },
+   {
+    "text": "הדגל order_ok: בשורה id 8316 הקובץ רושם 1, החישוב נותן 0 (x אינו עולה ממש) – תואם את דוח הבחינה שורה 34",
+    "kind": "test"
+   },
+   {
+    "text": "מקטעים: S1 170 (N_A=39,K=39, 1968-09-03..1971-11-30); S2 3 (36,8); S3 521 (39,39); S4 230 (40,40); S5 230 (42,42); S6 147 (45,45); S7 354 (49,49, עד 2000-07-04); S8 384 (45,45, 2000-07-08..2004-03-09); S9 549 (34,10); S10 221 (37,8); S11 1,749 (37,7, 2011-03-05..2026-11-07)",
+    "kind": "measurement"
+   },
+   {
+    "text": "ימי שבוע לפי מקטע: S1–S7 כמעט כולם שלישי; S8 Sat 177/Tue 187; S9 Sat 246/Tue 246; S10 Sat 102/Tue 101; S11 Sat 757/Tue 760/Thu 164/Sun 37/Wed 21/Mon 9/Fri 1",
+    "kind": "measurement"
+   },
+   {
+    "text": "סדר הקובץ: עולה לפי תאריך",
+    "kind": "data"
+   }
+  ]
+ },
+ "done": [
+  ".gitignore",
+  "AUDIT_REPORT_blind_audit.md",
+  "HANDOFF.md",
+  "MANIFEST.txt",
+  "MOR_complete_export_all_scripts_and_outputs.zip",
+  "MOR_handoff_all_scripts_and_outputs.zip",
+  "investigation7_interim.zip",
+  "R1/AGENT_INSTRUCTIONS.md",
+  "R1/data/jspreadsheet.xlsx",
+  "R1/data/stage2_colex_formal.csv"
+ ],
+ "opened": [
+  ".gitignore",
+  "AUDIT_REPORT_blind_audit.md",
+  "HANDOFF.md",
+  "MANIFEST.txt",
+  "MOR_complete_export_all_scripts_and_outputs.zip",
+  "MOR_handoff_all_scripts_and_outputs.zip",
+  "investigation7_interim.zip",
+  "R1/AGENT_INSTRUCTIONS.md",
+  "R1/data/jspreadsheet.xlsx",
+  "R1/data/stage2_colex_formal.csv"
+ ],
+ "findings": [
+  {
+   "id": "F0001",
+   "src": "AUDIT_REPORT_blind_audit.md:45",
+   "quote": "|Δ| = 2,324,784 (מנייה = C(37,6)); |K|=7; |D|=16,273,488",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מרחב המצבים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0002",
+   "src": "AUDIT_REPORT_blind_audit.md:32",
+   "quote": "שורות לפי מקטע S1=170 ... S11=1,749. סכום 4,558",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: הנתונים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0003",
+   "src": "AUDIT_REPORT_blind_audit.md:34",
+   "quote": "id 8316, S4, 1983-04-19 הוא [6,12,13,31,34,33] – אינו עולה ממש; דגלי ה־CSV אינם מזהים",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: איכות נתונים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0004",
+   "src": "AUDIT_REPORT_blind_audit.md:47",
+   "quote": "Vol(31^6/6!) = 887,503,681/720 = 1,232,644.001388; הנפח הרציף של {1≤x1≤…≤x6≤37} הוא 36^6/6! = 3,023,308.8",
+   "domain": "geometry",
+   "kind": "measurement",
+   "topic": "המערכת כולה: נפח הסימפלקס",
+   "status": "documented",
+   "related": "analysis_scripts/blind_audit/submitted_findings (ערך שהוגש 108,211.779)",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0005",
+   "src": "AUDIT_REPORT_blind_audit.md:66",
+   "quote": "E7 נדחו 31,164; מעבר 99.808498% (16,242,324/16,273,488)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מסננים",
+   "status": "documented",
+   "related": "submitted_findings: הוגש 99.808504%",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0006",
+   "src": "AUDIT_REPORT_blind_audit.md:69",
+   "quote": "|Δ_eff| = 2,318,040 (נדחו 6,744); |D_eff| = 16,202,683 (נדחו 70,805)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מסננים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0007",
+   "src": "AUDIT_REPORT_blind_audit.md:75",
+   "quote": "A_gap rank=6, 1ᵀA_gap=0, ΣG=36, ΣS=31 בכל 2,324,784 השישיות – זהויות שמתקיימות לכל x",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: זהויות",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0008",
+   "src": "AUDIT_REPORT_blind_audit.md:79",
+   "quote": "E_supp 6×37: סכומי שורות 2,324,784, סכומי עמודות 376,992 = C(36,5); L(31)=C(37,6)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: תומך קואורדינטות",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0009",
+   "src": "AUDIT_REPORT_blind_audit.md:88",
+   "quote": "Q>23 ב־Δ = C(14,6) = 3,003 (21,021 מצבים)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: חסמים",
+   "status": "documented",
+   "related": "submitted_findings: הוגש C(13,6)=1,716",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0010",
+   "src": "AUDIT_REPORT_blind_audit.md:87",
+   "quote": "S11: ממוצע סכום שורה 114.1412; σ=24.4683 (ddof=0), 24.4753 (ddof=1)",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: S11",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0011",
+   "src": "AUDIT_REPORT_blind_audit.md:90",
+   "quote": "ב־S11 יש 6 שורות שנכשלות בלפחות מסנן אחד, ו־1,743 שורות עוברות את Φ_Total",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: S11",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0012",
+   "src": "AUDIT_REPORT_blind_audit.md:102",
+   "quote": "ערכים שלא נצפו בטווח [min,max]: W: 29,30,31; T: 8; y: 12,14",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: שוליים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0013",
+   "src": "AUDIT_REPORT_blind_audit.md:109",
+   "quote": "rank, z, unrank: מנייה מלאה של D (16,273,488), 0 אי־התאמות",
+   "domain": "combinatorics",
+   "kind": "test",
+   "topic": "המערכת כולה: ביג׳קציה",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0014",
+   "src": "AUDIT_REPORT_blind_audit.md:119",
+   "quote": "Corr(z_t,dz_t) = −0.694170; W328: −0.697612",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מעברים בזמן",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0015",
+   "src": "AUDIT_REPORT_blind_audit.md:120",
+   "quote": "Corr(dz_t,dz_{t+1}) = −0.484153 ב־S11; −0.4728 שייך ל־W328",
+   "domain": "none",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מעברים בזמן",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0016",
+   "src": "AUDIT_REPORT_blind_audit.md:129",
+   "quote": "μ_x(x) = −J_rev·x + 38·1 ממפה את Δ ל־Δ, אינבולוציה, G(μx)=J7 G(x), S(μx)=J7 S(x) (0 כשלים על כל Δ)",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: סימטריה",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0017",
+   "src": "AUDIT_REPORT_blind_audit.md:131",
+   "quote": "ב־slack Δ שקול ל־{s∈ℤ₊⁷ : Σs=31}; כל תמורה של 7 קואורדינטות slack היא סימטריה; חבורת הסימטריות מכילה S7 (סדר 5,040); μ_x הופך סדר (אנטי־אוטומורפיזם)",
+   "domain": "algebra",
+   "kind": "claim",
+   "topic": "המערכת כולה: חבורת סימטריות",
+   "status": "documented",
+   "related": "submitted_findings: Aut(Δ×K)≅Z2×Z2",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0018",
+   "src": "AUDIT_REPORT_blind_audit.md:132",
+   "quote": "rank_colex(μ_x(x)) = 2,324,783 − rank_lex(x) (אומת על כל 2,324,784)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: דואליות דירוג",
+   "status": "documented",
+   "related": "submitted_findings: rank(μx)=2,324,783−rank(x) מתקיים ב־4 בלבד",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0019",
+   "src": "AUDIT_REPORT_blind_audit.md:134",
+   "quote": "39−x: רק 1,441/1,749 שורות S11 (Q≥2) נשארות ב־[1,37]",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: סימטריה",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0020",
+   "src": "AUDIT_REPORT_blind_audit.md:140",
+   "quote": "log2 C(37,6)=21.14866525; log2|D|=23.95602017; 6·log2 37=31.25672019; סכום 34.06407512; הפרש 10.10805495; רוחב קבוע בפועל 39 ביט",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: אורך תיאור",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0021",
+   "src": "AUDIT_REPORT_blind_audit.md:152",
+   "quote": "rank(X_coord)=7, det(7 שורות ראשונות)=41,688, rank(M_inc)=37, σ עליונים [41.32,17.67,17.53,17.40,17.08], σ_min=13.6006, rank(M_full)=43",
+   "domain": "algebra",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מטריצות S11",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0022",
+   "src": "AUDIT_REPORT_blind_audit.md:159",
+   "quote": "סריג דיסטריבוטיבי חסום, גובה 186, 0̂=[1..6], 1̂=[32..37]; סגירות meet/join, 0 כשלים",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: מבנה סריג",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0023",
+   "src": "AUDIT_REPORT_blind_audit.md:160",
+   "quote": "μ_Möbius=(−1)^k רק אם [x,y] בוליאני, אחרת 0; לדוגמה x=[1..6], y=[1,2,3,4,6,7] שרשרת בת 3 איברים, μ=0",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: פונקציית מוביוס",
+   "status": "documented",
+   "related": "submitted_findings: נוסחה נכשלת ב־50/1,866",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0024",
+   "src": "AUDIT_REPORT_blind_audit.md:161",
+   "quote": "|[x,y]| = Π(y_k−x_k+1) כאשר x_{k+1}>y_k (1,170/1,170, נכון הוכחתית)",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: גודל קטע",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0025",
+   "src": "AUDIT_REPORT_blind_audit.md:176",
+   "quote": "מתוך 20,988 הפרעות ±1, 3,383 (16.1%) יוצאות מ־Δ; קיזוז הפוך ב־17,605/17,605",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "המערכת כולה: הפרעות",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0026",
+   "src": "AUDIT_REPORT_blind_audit.md:188",
+   "quote": "השוואה ל־iid: Corr(z,dz) צפוי −0.7071, נצפה −0.6942, p=0.124; Corr(dz,dz+1) צפוי −0.5, נצפה −0.4842, p=0.361; Corr(z−z̄,d²z) צפוי −0.8165, נצפה −0.8061, p=0.146; אנרגיה f>0.25 צפוי 0.8183, נצפה 0.7942, p=0.047",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: מעברים בזמן",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0027",
+   "src": "AUDIT_REPORT_blind_audit.md:199",
+   "quote": "אי־דחייה של השערת האפס אינה הוכחה לאי־תלות... ייתכן שקיים מבנה שמדדים אלה פשוט אינם רגישים אליו",
+   "domain": "none",
+   "kind": "interpretation",
+   "topic": "המערכת כולה: היקף בדיקות הזמן",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0028",
+   "src": "AUDIT_REPORT_blind_audit.md:238",
+   "quote": "run_all.sh בעותק נקי: 19/19 קובצי הפלט זהים ברמת הבייט",
+   "domain": "none",
+   "kind": "test",
+   "topic": "המערכת כולה: שחזוריות",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:00:21Z"
+  },
+  {
+   "id": "F0029",
+   "src": "HANDOFF.md:11",
+   "quote": "investigation6: ניסיון ראשון לבצע את פרוטוקול גרסה ב – לא תקף. היו סטיות מהפרוטוקול",
+   "domain": "none",
+   "kind": "claim",
+   "topic": "מצב חקירות",
+   "status": "documented",
+   "related": "examiner_review/PROTOCOL_CHECKLIST.md",
+   "t": "2026-11-23 21:00:30Z"
+  },
+  {
+   "id": "F0030",
+   "src": "HANDOFF.md:16",
+   "quote": "ריצת ניסיון: outputs/S11_subset150/ על 150 הרשומות הראשונות של S11",
+   "domain": "none",
+   "kind": "claim",
+   "topic": "מצב חקירות: חקירה 7",
+   "status": "documented",
+   "related": "investigation7/outputs/S11_subset150",
+   "t": "2026-11-23 21:00:30Z"
+  },
+  {
+   "id": "F0031",
+   "src": "R1/data/jspreadsheet.xlsx:1",
+   "quote": "4,558 רשומות; 1968-09-03 עד 2026-11-07; עמודות: מספר מזהה, תאריך, Q,W,E,R,T,y, Abc",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: הנתונים הגולמיים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0032",
+   "src": "R1/data/jspreadsheet.xlsx:1",
+   "quote": "ימי שבוע: שלישי 2,881, שבת 1,282, חמישי 251, רביעי 62, ראשון 47, שישי 19, שני 16 (קריאה מלאה, mapping/reads/jspreadsheet.xlsx.json)",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: נוכחות בנתונים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0033",
+   "src": "R1/data/jspreadsheet.xlsx:1",
+   "quote": "שבת מופיעה לראשונה ב־2000-07-08 (id 1080); עד אז כמעט כל הרשומות ביום שלישי",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: תחילת הזוג",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0034",
+   "src": "R1/data/jspreadsheet.xlsx:1",
+   "quote": "מעברים בין רשומות עוקבות בזמן: שבת→שלישי 1,215; שלישי→שבת 1,032; שלישי→שלישי 1,547; שבת→שבת 2",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי→שבת ושבת→שלישי: ספירת מעברים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0035",
+   "src": "R1/data/jspreadsheet.xlsx:1",
+   "quote": "מ־2000-07-08 ואילך: 2,903 רשומות; שלישי 1,294, שבת 1,282; שבת→שלישי 1,215; שלישי→שבת 1,031",
+   "domain": "combinatorics",
+   "kind": "measurement",
+   "topic": "שלישי→שבת ושבת→שלישי: ספירת מעברים מאז 2000",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0036",
+   "src": "R1/data/jspreadsheet.xlsx:2",
+   "quote": "סדר הקובץ כרונולוגי יורד ממש (2026-11-07 ראשון, 1968-09-03 אחרון), בלי תאריכים כפולים; ב־id יש 33 קפיצות",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: סדר הנתונים",
+   "status": "clarify",
+   "related": "AUDIT_REPORT_blind_audit.md:35 כותב 'סדר הקובץ אינו כרונולוגי' – ייתכן שהכוונה לסדר id או לקובץ ה־CSV; ייבדק כשנגיע ל־CSV",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0037",
+   "src": "R1/data/jspreadsheet.xlsx:3800",
+   "quote": "id 8316, 1983-04-19: [6,12,13,31,34,33] אינו עולה ממש",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: איכות נתונים",
+   "status": "reproduced",
+   "related": "AUDIT_REPORT_blind_audit.md:34",
+   "t": "2026-11-23 21:03:30Z"
+  },
+  {
+   "id": "F0038",
+   "src": "R1/data/stage2_colex_formal.csv:1",
+   "quote": "11 מקטעים; בכל מקטע N_A ו־K קבועים: S1(39,39) S2(36,8) S3(39,39) S4(40,40) S5(42,42) S6(45,45) S7(49,49) S8(45,45) S9(34,10) S10(37,8) S11(37,7)",
+   "domain": "combinatorics",
+   "kind": "data",
+   "topic": "המערכת כולה: משטרים",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:04:20Z"
+  },
+  {
+   "id": "F0039",
+   "src": "R1/data/stage2_colex_formal.csv:1",
+   "quote": "z = K·rank + (Abc−1), rank = Σ C(c_i,i) עם c_i = x_(i)−1 (colex); כל העמודות שוחזרו ב־4,558 שורות",
+   "domain": "combinatorics",
+   "kind": "definition",
+   "topic": "המערכת כולה: קידוד colex",
+   "status": "reproduced",
+   "related": "",
+   "t": "2026-11-23 21:04:20Z"
+  },
+  {
+   "id": "F0040",
+   "src": "R1/data/stage2_colex_formal.csv:761",
+   "quote": "id 8316: order_ok=1 ו־equals_sorted_input=1 בקובץ, אף ש־x=[6,12,13,31,34,33] אינו עולה ממש",
+   "domain": "none",
+   "kind": "data",
+   "topic": "המערכת כולה: איכות נתונים",
+   "status": "reproduced",
+   "related": "AUDIT_REPORT_blind_audit.md:34",
+   "t": "2026-11-23 21:04:20Z"
+  },
+  {
+   "id": "F0041",
+   "src": "R1/data/stage2_colex_formal.csv:1657",
+   "quote": "מקטע S8 מתחיל ב־2000-07-08, שהוא תאריך השבת הראשונה בנתונים; S7 מסתיים ב־2000-07-04 (שלישי)",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: גבול המשטר S7→S8",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:04:20Z"
+  },
+  {
+   "id": "F0042",
+   "src": "R1/data/stage2_colex_formal.csv:2811",
+   "quote": "S11 (N_A=37, K=7, 1,749 רשומות): שבת 757, שלישי 760, חמישי 164, ראשון 37, רביעי 21, שני 9, שישי 1",
+   "domain": "none",
+   "kind": "data",
+   "topic": "שלישי ושבת: ב־S11",
+   "status": "documented",
+   "related": "",
+   "t": "2026-11-23 21:04:20Z"
+  }
+ ],
+ "archive_done": [
+  "investigation7_interim.zip::README_INTERIM.txt",
+  "investigation7_interim.zip::investigation7/outputs_subset150_log.txt"
+ ]
+}

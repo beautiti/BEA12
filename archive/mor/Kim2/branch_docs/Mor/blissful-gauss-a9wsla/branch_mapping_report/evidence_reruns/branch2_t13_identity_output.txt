@@ -1,0 +1,5 @@
+lag1 r1=0.0360 lag2 r2=0.0051
+pred Corr(z,dz)  = -sqrt((1-r1)/2) = -0.6943  | observed -0.6942
+pred Corr(dz,dz+)= (2r1-1-r2)/(2(1-r1)) = -0.4840 | observed -0.4842
+pred Corr(z,d2z) = -(1-r1)/sqrt((1-r1)*... ) approx -sqrt(2/3)= -0.8165 | observed -0.8061
+HF share of differencing filter under flat spectrum = 0.8183 | observed 0.7942

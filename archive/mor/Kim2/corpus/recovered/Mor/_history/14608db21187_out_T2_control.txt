@@ -1,0 +1,8 @@
+distinct expressions (by train values): size1 23, size3 1799, size5 216994   (12s)
+train rows 1398, test rows 348
+
+target                         best train  its test  #ties  expression (first among ties)
+planted (z_t + Delta) mod 7      1398/1398   348/348      1  ((z_t + Delta) mod 7)
+planted (x_t3 xor phi_t) - 2     1398/1398   348/348      1  ((x_t3 xor phi_t) - 2)
+
+elapsed 15s

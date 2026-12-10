@@ -1,0 +1,11 @@
+ACCEPTED
+selftest fault "new label": rejected ['C1 new label in record B1-70c3d326e2d5: חוק־חדש']
+selftest fault "missing item 5": rejected ['C2 inventory items [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14] != 1..14']
+selftest fault "computed law without source": rejected ['C3 computed B1-70c3d326e2d5 without computational_source']
+selftest fault "formal law with a tag that is not in its line": rejected ['C3 formal B1-selftest473 tag not in raw/curated_quotes.tsv:473']
+selftest fault "S9 record moved into TRUTH.md": rejected ['C4 record B1-d8651a15fe40 (POP-S9) in TRUTH.md']
+selftest fault "same id, another value": rejected ['C5 contradiction on B1-c448bf0ddc15']
+selftest fault "accounting row deleted": rejected ['C6 accounting: in 2425 out 2424 distinct 2424']
+selftest fault "computed value changed": rejected ['C3 B1-3661f9ccf280 value 0/1 != output 1749']
+selftest fault "formal law carrying a script": rejected ['C3 formal B1-selftest473 carries a script']
+selftest positive control (formal law [הגדרה] of D1.time_law, real line, no script): accepted []

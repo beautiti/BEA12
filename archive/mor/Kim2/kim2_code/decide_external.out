@@ -1,0 +1,41 @@
+D000 | PASS | input sha256 pinned | got fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e | want fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e
+D001 | PASS | records | got 4558 | want 4558
+D002 | PASS | regimes | got 11 | want 11
+--- [A 2.2] Gamma_r = (im gamma_r, {s_n -> s_n+1})
+D01S1 | REPORT | S1 |V|/|E|/loops/nontrivial-SCC | 170/169/0/0
+D01S2 | REPORT | S2 |V|/|E|/loops/nontrivial-SCC | 3/2/0/0
+D01S3 | REPORT | S3 |V|/|E|/loops/nontrivial-SCC | 520/520/1/0
+D01S4 | REPORT | S4 |V|/|E|/loops/nontrivial-SCC | 230/229/0/0
+D01S5 | REPORT | S5 |V|/|E|/loops/nontrivial-SCC | 230/229/0/0
+D01S6 | REPORT | S6 |V|/|E|/loops/nontrivial-SCC | 147/146/0/0
+D01S7 | REPORT | S7 |V|/|E|/loops/nontrivial-SCC | 354/353/0/0
+D01S8 | REPORT | S8 |V|/|E|/loops/nontrivial-SCC | 384/383/0/0
+D01S9 | REPORT | S9 |V|/|E|/loops/nontrivial-SCC | 549/548/0/0
+D01S10 | REPORT | S10 |V|/|E|/loops/nontrivial-SCC | 221/220/0/0
+D01S11 | REPORT | S11 |V|/|E|/loops/nontrivial-SCC | 1749/1748/0/0
+D020 | PASS | [A 2.2] no cycle of length >= 2 in any regime | got 0 | want 0
+D021 | PASS | [A 2.2] therefore <=_Theta is a PARTIAL ORDER in all 11 | got True | want True
+D022 | PASS | the single loop is S3 (the branching state of 4.5) | got {'S3': 1} | want {'S3': 1}
+--- [A 2.4] Alexandrov
+D030 | PASS | [A 2.4] <=_Theta is a chain on im gamma_r, for all 11 | got True | want True
+D031 | REPORT | cl(s_n) in that topology | {s_0, ..., s_n} - the whole past of s_n
+--- [A 3.6] V = partition into locally closed sets = intervals = A1a blocks
+D04S1 | REPORT | S1 threshold h>=14 blocks | 1 [170]
+D04S2 | REPORT | S2 threshold h>=14 blocks | 1 [3]
+D04S3 | REPORT | S3 threshold h>=14 blocks | 3 [102, 260, 159]
+D04S4 | REPORT | S4 threshold h>=14 blocks | 2 [207, 23]
+D04S5 | REPORT | S5 threshold h>=14 blocks | 1 [230]
+D04S6 | REPORT | S6 threshold h>=14 blocks | 2 [9, 138]
+D04S7 | REPORT | S7 threshold h>=14 blocks | 2 [107, 247]
+D04S8 | REPORT | S8 threshold h>=7 blocks | 2 [358, 26]
+D04S9 | REPORT | S9 threshold h>=7 blocks | 3 [160, 139, 250]
+D04S10 | REPORT | S10 threshold h>=7 blocks | 1 [221]
+D04S11 | REPORT | S11 threshold h>=7 blocks | 8 [1001, 1, 48, 345, 191, 1, 82, 80]
+D050 | PASS | S11 block lengths match the corpus verbatim | got [1001, 1, 48, 345, 191, 1, 82, 80] | want [1001, 1, 48, 345, 191, 1, 82, 80]
+D051 | PASS | blocks over all regimes (no cross-regime space is formed) | got 26 | want 26
+D060 | PASS | [A 3.6] critical multivectors = one per regime (the opening block) | got 11 | want 11
+D061 | PASS | [A 3.6] regular multivectors | got 15 | want 15
+--- [B] applicability
+D070 | PASS | [B] needs f single-valued: regimes with a branching state | got ['S3'] | want ['S3']
+D071 | PASS | [B] (S,f) with f: S -> S exists | got False | want False
+SUMMARY | failures | 0

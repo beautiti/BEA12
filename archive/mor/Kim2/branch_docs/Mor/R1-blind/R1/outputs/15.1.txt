@@ -1,0 +1,10 @@
+CHECK 15.1
+TASK: 15.1 לבנות את Second_Difference_Operator_Matrix D2.
+
+=== Definition ===
+(D2 x)_i = x_{i+2} - 2 x_{i+1} + x_i, i=1..4 ; equals g_{i+2} - g_{i+1} for gaps g
+[[ 1 -2  1  0  0  0]
+ [ 0  1 -2  1  0  0]
+ [ 0  0  1 -2  1  0]
+ [ 0  0  0  1 -2  1]]
+check D2 x == diff of internal gaps on S11: True

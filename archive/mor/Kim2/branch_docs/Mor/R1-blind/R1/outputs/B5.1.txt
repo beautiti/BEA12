@@ -1,0 +1,8 @@
+CHECK B5.1
+TASK: B5.1 רגישות להפרעה מינימלית (±1 בקואורדינטה).
+
+=== Definition ===
+perturb one coordinate by +1 or -1 (12 perturbations per row); record validity in Delta, change in rank and z
+perturbations: 20988 ; still in Delta: 17605 (83.8813%) ; valid and passing E4..E7: 17598
+|dz| for valid perturbations: min 7 max 2272424 mean 244522.470 median 1617.0
+closed form: rank(x + e_k) - rank(x) = C(x_k - 1, k - 1)

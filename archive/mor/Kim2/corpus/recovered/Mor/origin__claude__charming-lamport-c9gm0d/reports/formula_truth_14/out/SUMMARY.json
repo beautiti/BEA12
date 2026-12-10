@@ -1,0 +1,174 @@
+{
+ "built": "2026-12-07T07:48:30Z",
+ "inputs": {
+  "truth_v2_all.zip": {
+   "sha256": "d047f1d70be282f42257cdccd1d80a09a775ae44a30d88fba1a33c20f959c6bf",
+   "bytes": 2048401
+  },
+  "input_from_raw_S.csv": {
+   "sha256": "a826c27bce2f8683b452c40a6dab5dc01d2580119510904131dd7de550d73e04",
+   "bytes": 204948
+  },
+  "jspreadsheet.xlsx": {
+   "sha256": "92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a",
+   "bytes": 236785
+  },
+  "06_LAWS_DEFINITIONS_S.md": {
+   "sha256": "07f988548e6245f55ffb8a06bb1e4d508c68c98ebbb9d2f13dedd01efea8acf0",
+   "bytes": 104893
+  },
+  "formal/SYSTEM_MAP_FORMAL.md": {
+   "sha256": "8b222e0ef784f46310ddb194a1bd8d765f64b9cb81386879ea129f410439dc4a",
+   "bytes": 209471
+  },
+  "formal/angel33_package.zip": {
+   "sha256": "5c3cd21fc4ce0f90072d1c489c4c301b8537b8bd9f5a4d9824e36966cb3b88c3",
+   "bytes": 649511
+  },
+  "scripts/formulas.json": {
+   "sha256": "6df78cc27bb792898bcb45ca50eb6a2775dc5cee3343000f7d42e7283c7a5912"
+  }
+ },
+ "availability_29": {
+  "found": 0,
+  "total": 30
+ },
+ "raw": {
+  "rows": 4558,
+  "xlsx_mismatch": 0,
+  "seg_mismatch": 0
+ },
+ "populations": {
+  "POP-ALL": {
+   "kind": "main",
+   "predicate": "כל השורות של input_from_raw_S.csv (משטרים S1..S11)",
+   "n": 4558
+  },
+  "POP-S1": {
+   "kind": "main",
+   "predicate": "segment == S1 (תאריך ב-[1968-09-03, 1971-11-30], N_A=39, K=39; 06 §3.2 שורה 422)",
+   "n": 170
+  },
+  "POP-S2": {
+   "kind": "main",
+   "predicate": "segment == S2 (תאריך ב-[1971-12-07, 1971-12-21], N_A=36, K=8; 06 §3.2 שורה 423)",
+   "n": 3
+  },
+  "POP-S3": {
+   "kind": "main",
+   "predicate": "segment == S3 (תאריך ב-[1972-01-04, 1982-01-12], N_A=39, K=39; 06 §3.2 שורה 424)",
+   "n": 521
+  },
+  "POP-S4": {
+   "kind": "main",
+   "predicate": "segment == S4 (תאריך ב-[1982-01-19, 1986-06-10], N_A=40, K=40; 06 §3.2 שורה 425)",
+   "n": 230
+  },
+  "POP-S5": {
+   "kind": "main",
+   "predicate": "segment == S5 (תאריך ב-[1986-06-17, 1990-11-06], N_A=42, K=42; 06 §3.2 שורה 426)",
+   "n": 230
+  },
+  "POP-S6": {
+   "kind": "main",
+   "predicate": "segment == S6 (תאריך ב-[1990-11-13, 1993-09-07], N_A=45, K=45; 06 §3.2 שורה 427)",
+   "n": 147
+  },
+  "POP-S7": {
+   "kind": "main",
+   "predicate": "segment == S7 (תאריך ב-[1993-09-14, 2000-07-04], N_A=49, K=49; 06 §3.2 שורה 428)",
+   "n": 354
+  },
+  "POP-S8": {
+   "kind": "main",
+   "predicate": "segment == S8 (תאריך ב-[2000-07-08, 2004-03-09], N_A=45, K=45; 06 §3.2 שורה 429)",
+   "n": 384
+  },
+  "POP-S9": {
+   "kind": "main",
+   "predicate": "segment == S9 (תאריך ב-[2004-03-12, 2009-02-24], N_A=34, K=10; 06 §3.2 שורה 430)",
+   "n": 549
+  },
+  "POP-S10": {
+   "kind": "main",
+   "predicate": "segment == S10 (תאריך ב-[2009-02-28, 2011-03-01], N_A=37, K=8; 06 §3.2 שורה 431)",
+   "n": 221
+  },
+  "POP-S11": {
+   "kind": "main",
+   "predicate": "segment == S11 (תאריך ב-[2011-03-05, 2026-11-07], N_A=37, K=7; 06 §3.2 שורה 432)",
+   "n": 1749
+  },
+  "POP-Z1966": {
+   "kind": "separate",
+   "predicate": "z mod 7 = C − 1, z = K_r·colex(sorted x) + (C − 1), על כל 4,558",
+   "n": 1966
+  },
+  "GRP-S9-S7-S2": {
+   "kind": "separate",
+   "predicate": "segment ∈ {S9, S7, S2}",
+   "n": 906
+  }
+ },
+ "unions_1966": [],
+ "z1966_by_regime": {
+  "S1": 7,
+  "S3": 14,
+  "S4": 7,
+  "S5": 39,
+  "S6": 3,
+  "S7": 49,
+  "S8": 6,
+  "S9": 61,
+  "S10": 31,
+  "S11": 1749
+ },
+ "n_formulas": 14,
+ "bit_identical_groups": [
+  [
+   "F02",
+   "F13"
+  ],
+  [
+   "F03",
+   "F14"
+  ],
+  [
+   "F04",
+   "F05",
+   "F06"
+  ]
+ ],
+ "n_found": 78,
+ "found_by_formula": {
+  "F01": 7,
+  "F04": 7,
+  "F05": 7,
+  "F06": 7,
+  "F07": 4,
+  "F08": 6,
+  "F09": 5,
+  "F10": 4,
+  "F11": 24,
+  "F12": 7
+ },
+ "label_overrides": [],
+ "label_rule_changed_all_mea": [],
+ "n_tests": 196,
+ "n_tests_equal": 196,
+ "n_truth_rows": 287,
+ "n_partial_rows": 85,
+ "n_separate_rows": 62,
+ "n_not_equal": 0,
+ "n_formal_rows": 5,
+ "real_contradictions": 0,
+ "n_inventory_in": 2396,
+ "n_ledger": 2410,
+ "label_enum": [
+  "חוק",
+  "אילוץ",
+  "אסימון",
+  "דטרמיניסטיות",
+  "לא מסווג"
+ ]
+}

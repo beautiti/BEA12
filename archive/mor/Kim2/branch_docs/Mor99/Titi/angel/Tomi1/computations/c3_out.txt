@@ -1,0 +1,33 @@
+== (a) LCG gcd per segment: segment, records, #determinants, gcd(z), gcd(rank)
+S1 170 167 1 1
+S2 3 0 0 0
+S3 521 518 1 1
+S4 230 227 1 1
+S5 230 227 1 1
+S6 147 144 1 1
+S7 354 351 1 1
+S8 384 381 1 1
+S9 549 546 1 1
+S10 221 218 1 1
+S11 1749 1746 1 1
+== (a') LCG gcd per S11 E_valid block (C003): start,end,records,#det,gcd(z),gcd(rank)
+2011-03-05 2020-03-17 1001 998 1 1
+2020-04-25 2020-04-25 1 0 n/a n/a
+2020-05-02 2020-09-17 48 45 1 1
+2020-10-20 2023-10-03 345 342 1 1
+2023-10-24 2025-06-12 191 188 1 1
+2025-06-21 2025-06-21 1 0 n/a n/a
+2025-06-28 2026-02-24 82 79 1 1
+2026-03-07 2026-11-07 80 77 1 1
+== (b) Berlekamp-Massey over GF(7) on C-1: segment/block, length, linear complexity L
+S11 whole 1749 875
+block 2011-03-05 1001 501
+block 2020-05-02 48 24
+block 2020-10-20 345 173
+block 2023-10-24 191 96
+block 2025-06-28 82 41
+block 2026-03-07 80 41
+control planted order-3 recurrence, L = 2
+control planted order-3 recurrence, L = 2
+control2 planted s_n=3s_{n-3} over GF(7) (x^3-3 irreducible), L = 3
+control LCG mod 1000003: gcd = 1000003 divisible: True

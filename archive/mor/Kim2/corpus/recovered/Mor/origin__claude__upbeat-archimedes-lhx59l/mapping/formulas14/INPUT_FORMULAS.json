@@ -1,0 +1,223 @@
+{
+ "source": "the 14 items exactly as written in the request; key = sha256(UTF-8 text)",
+ "items": [
+  {
+   "n": 1,
+   "text": "\\(x_{t+1} = F(x_t, u_t)\\) או \\(s' = \\delta(s, \\sigma)\\)",
+   "key": "97609f92d874a469ed3e315ebcf10181036eb2d2b7015fc1c97363e4df4f9142",
+   "same_key_as": [],
+   "signatures": [
+    {
+     "name": "F(x,u): next = Fun(state, input)",
+     "regex": "[A-Za-zα-ωΑ-Ω𝒳𝒟𝓢φ][\\w′']{0,4}_\\(?(?:n|t)\\s*\\+\\s*1\\)?\\s*=\\s*[A-Za-zΓΦΨΘδ][\\w]{0,3}(?:_[A-Za-z]\\w*)?\\s*\\(\\s*[^(),]{1,40}?,\\s*[^()]{1,80}\\)"
+    },
+    {
+     "name": "F(x,u) = x + u (additive update, no mod)",
+     "regex": "[A-Za-zα-ωΑ-Ω𝒳𝒟𝓢φ][\\w′']{0,4}_\\(?(?:n|t)\\s*\\+\\s*1\\)?\\s*=\\s*[A-Za-zα-ωφ]\\w{0,3}_(?:n|t)\\s*\\+\\s*[A-Za-zα-ω]\\w{0,3}(?:_\\(?\\w+(?:\\s*[+-]\\s*1)?\\)?)?\\s*(?:$|[`|,;.)]|\\s(?!mod|\\(mod))"
+    },
+    {
+     "name": "s' = δ(s, σ)",
+     "regex": "\\bs\\s*['′]\\s*=\\s*δ\\s*\\(|δ_?\\w*\\s*\\(\\s*[sSqQ]\\w*\\s*,\\s*(?:σ|u_?\\w*)\\s*\\)"
+    },
+    {
+     "name": "F(x_n, u_n): function of state and input (no left-hand side)",
+     "regex": "(?<![\\w])[FfΓδTg]\\w{0,2}\\s*\\(\\s*[xsSXzmC]\\w{0,2}_(?:n|t)\\s*,\\s*[^()]{1,60}\\)"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "text": "\\(\\frac{dx}{dt} = f(x(t)), \\quad x(t_0) = x_0\\)",
+   "key": "3d0934e2a544720ad622b7ef7c6408a7d78fc98c3af22c4749e61e73525f833d",
+   "same_key_as": [
+    13
+   ],
+   "signatures": [
+    {
+     "name": "dx/dt / ODE",
+     "regex": "\\bd\\s*[a-zA-Z]\\s*/\\s*d\\s*t\\b|\\\\frac\\s*\\{?\\s*d|ẋ|\\bODE\\b|differential equation|משווא\\S*\\s+דיפרנציאלי"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "text": "\\(x_{t+1} = \\arg\\min_{c \\in M_t} \\Phi(c, x_t, t)\\)",
+   "key": "17cd911ed41a1d544627e47e003e25c176e4119781f2b11e576dbe108872d80c",
+   "same_key_as": [
+    14
+   ],
+   "signatures": [
+    {
+     "name": "argmin",
+     "regex": "arg\\s*min"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "text": "\\(s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K\\)",
+   "key": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+   "same_key_as": [
+    5,
+    6
+   ],
+   "signatures": [
+    {
+     "name": "s_{t+1} = (s_t + Δ) mod K",
+     "regex": "(?:_(?:n|t)\\s*\\+\\s*1\\)?|[′'])\\s*(?:=|≡)\\s*\\(?\\s*[^=≡]{0,60}\\+[^=≡]{0,60}\\)?\\s*(?:\\bmod\\b|\\(\\s*mod|%\\s*\\w)|[A-Za-zα-ωΑ-Ω𝒳𝒟𝓢φ][\\w′']{0,4}_\\(?(?:n|t)\\s*\\+\\s*1\\)?\\s*≡\\s*[^=≡]{1,60}\\+"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "text": "\\(s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K\\)",
+   "key": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+   "same_key_as": [
+    4,
+    6
+   ],
+   "signatures": [
+    {
+     "name": "s_{t+1} = (s_t + Δ) mod K",
+     "regex": "(?:_(?:n|t)\\s*\\+\\s*1\\)?|[′'])\\s*(?:=|≡)\\s*\\(?\\s*[^=≡]{0,60}\\+[^=≡]{0,60}\\)?\\s*(?:\\bmod\\b|\\(\\s*mod|%\\s*\\w)|[A-Za-zα-ωΑ-Ω𝒳𝒟𝓢φ][\\w′']{0,4}_\\(?(?:n|t)\\s*\\+\\s*1\\)?\\s*≡\\s*[^=≡]{1,60}\\+"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "text": "\\(s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K\\)",
+   "key": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+   "same_key_as": [
+    4,
+    5
+   ],
+   "signatures": [
+    {
+     "name": "s_{t+1} = (s_t + Δ) mod K",
+     "regex": "(?:_(?:n|t)\\s*\\+\\s*1\\)?|[′'])\\s*(?:=|≡)\\s*\\(?\\s*[^=≡]{0,60}\\+[^=≡]{0,60}\\)?\\s*(?:\\bmod\\b|\\(\\s*mod|%\\s*\\w)|[A-Za-zα-ωΑ-Ω𝒳𝒟𝓢φ][\\w′']{0,4}_\\(?(?:n|t)\\s*\\+\\s*1\\)?\\s*≡\\s*[^=≡]{1,60}\\+"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "text": "\\(g(s, c) = \\begin{cases} g_1(s) & \\text{if } P(s, c) \\\\ g_2(s) & \\text{if } \\neg P(s, c) \\end{cases}\\)",
+   "key": "d2ee6e55ef70ebe8712f644ab441bca365b085285557dc647c73abddbf27c056",
+   "same_key_as": [],
+   "signatures": [
+    {
+     "name": "piecewise / cases",
+     "regex": "\\\\begin\\{cases\\}|\\bpiecewise\\b|למקוטעין|\\bif\\b[^;]{0,160}\\b(?:otherwise|else)\\b|(?<![\\w])אם\\b[^;]{0,160}[;,]\\s*אחרת\\b|[⇒⟹][^;]{0,100};\\s*אחרת\\b"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "text": "\\(\\forall x \\in X, \\forall y_1, y_2 \\in Y : \\big(y_1 = f(x) \\land y_2 = f(x)\\big) \\implies y_1 = y_2\\)",
+   "key": "e4c759e0775e9435f28b53f636e362b9eaad8595eabe68da9b26798f7a6dbf56",
+   "same_key_as": [],
+   "signatures": [
+    {
+     "name": "∀x: y1=f(x) ∧ y2=f(x) ⇒ y1=y2",
+     "regex": "y_?1\\s*=\\s*f\\s*\\(\\s*x\\s*\\).{0,40}y_?2|∀\\s*x.{0,60}f\\s*\\(\\s*x\\s*\\).{0,60}(?:⟹|⇒|→)"
+    },
+    {
+     "name": "determinism / single-valuedness wording",
+     "regex": "דטרמיניסט|determinis|(?<!חד[-־])חד[-־]ערכי|single-valued|אינו פונקציה|אינה פונקציה|is not a function|not a function of|multi-valued|רב[-־]ערכי"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "text": "\\(\\delta : S \\times \\Sigma \\to S, \\quad s' = \\delta(s, \\sigma)\\)",
+   "key": "55145b4bffd08dd2806b3156d2d53f3bbfacde6bc4318e9c7053b89ead62e2e4",
+   "same_key_as": [],
+   "signatures": [
+    {
+     "name": "δ: S×Σ→S / automaton",
+     "regex": "[A-Za-zδΓFΨΦΘ][\\w]{0,3}\\s*:\\s*[^:→\\n]{1,40}×[^:→\\n]{1,40}→\\s*\\S+|\\bDFA\\b|finite[- ]state|finite automat|אוטומט סופי|\\bMealy\\b|\\bMoore machine"
+    },
+    {
+     "name": "s' = δ(s, σ)",
+     "regex": "\\bs\\s*['′]\\s*=\\s*δ\\s*\\(|δ_?\\w*\\s*\\(\\s*[sSqQ]\\w*\\s*,\\s*(?:σ|u_?\\w*)\\s*\\)"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "text": "\\(\\delta : S \\times \\Sigma \\to \\mathcal{P}(S)\\) / \\(P(s' \\mid s) = \\mathbb{P}(S_{t+1} = s' \\mid S_t = s)\\)",
+   "key": "cea26b1687229f348a577f6bba7fdfed63a6eb383e00c689ab656e0a261cbb53",
+   "same_key_as": [],
+   "signatures": [
+    {
+     "name": "δ: S×Σ→𝒫(S) / P(s'|s) / Markov",
+     "regex": "→\\s*(?:𝒫|2\\^)|\\bP\\s*\\(\\s*[\\w′']+\\s*\\|\\s*[\\w,\\s…−\\-]+\\)|Markov|מרקוב|stochastic|סטוכסטי|transition matrix|מטריצת מעבר|∈\\s*[fF]\\s*\\(\\s*x_n\\s*\\)|רב[-־]ערכית|multi-valued"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "text": "\\(y = f(x)\\)",
+   "key": "95179649da7609d60c338fc9f599da963470a0581ede7dd26647eb6e126cf3d3",
+   "same_key_as": [],
+   "signatures": [
+    {
+     "name": "y = f(x), one argument",
+     "regex": "(?<![\\w(])[A-Za-z]\\w{0,3}(?:_\\(?[\\w+]{1,4}\\)?)?\\s*=\\s*[fFgG]\\w{0,2}\\s*\\(\\s*[A-Za-z]\\w{0,3}(?:_\\(?[\\w+]{1,4}\\)?)?\\s*\\)"
+    },
+    {
+     "name": "F(x_n): function of the state alone (no left-hand side)",
+     "regex": "(?<![\\w])[FfΓTg]\\w{0,2}\\s*\\(\\s*[xsSXzmC]\\w{0,2}_(?:n|t)\\s*\\)"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "text": "\\(x_{t+1} = F(x_t, u_t)\\)",
+   "key": "0c7c23aae23a2e0e008729ad80e77b55f0e88ad7a1b8adcdb7c694a5deeb9c59",
+   "same_key_as": [],
+   "signatures": [
+    {
+     "name": "F(x,u): next = Fun(state, input)",
+     "regex": "[A-Za-zα-ωΑ-Ω𝒳𝒟𝓢φ][\\w′']{0,4}_\\(?(?:n|t)\\s*\\+\\s*1\\)?\\s*=\\s*[A-Za-zΓΦΨΘδ][\\w]{0,3}(?:_[A-Za-z]\\w*)?\\s*\\(\\s*[^(),]{1,40}?,\\s*[^()]{1,80}\\)"
+    },
+    {
+     "name": "F(x,u) = x + u (additive update, no mod)",
+     "regex": "[A-Za-zα-ωΑ-Ω𝒳𝒟𝓢φ][\\w′']{0,4}_\\(?(?:n|t)\\s*\\+\\s*1\\)?\\s*=\\s*[A-Za-zα-ωφ]\\w{0,3}_(?:n|t)\\s*\\+\\s*[A-Za-zα-ω]\\w{0,3}(?:_\\(?\\w+(?:\\s*[+-]\\s*1)?\\)?)?\\s*(?:$|[`|,;.)]|\\s(?!mod|\\(mod))"
+    },
+    {
+     "name": "F(x_n, u_n): function of state and input (no left-hand side)",
+     "regex": "(?<![\\w])[FfΓδTg]\\w{0,2}\\s*\\(\\s*[xsSXzmC]\\w{0,2}_(?:n|t)\\s*,\\s*[^()]{1,60}\\)"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "text": "\\(\\frac{dx}{dt} = f(x(t)), \\quad x(t_0) = x_0\\)",
+   "key": "3d0934e2a544720ad622b7ef7c6408a7d78fc98c3af22c4749e61e73525f833d",
+   "same_key_as": [
+    2
+   ],
+   "signatures": [
+    {
+     "name": "dx/dt / ODE",
+     "regex": "\\bd\\s*[a-zA-Z]\\s*/\\s*d\\s*t\\b|\\\\frac\\s*\\{?\\s*d|ẋ|\\bODE\\b|differential equation|משווא\\S*\\s+דיפרנציאלי"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "text": "\\(x_{t+1} = \\arg\\min_{c \\in M_t} \\Phi(c, x_t, t)\\)",
+   "key": "17cd911ed41a1d544627e47e003e25c176e4119781f2b11e576dbe108872d80c",
+   "same_key_as": [
+    3
+   ],
+   "signatures": [
+    {
+     "name": "argmin",
+     "regex": "arg\\s*min"
+    }
+   ]
+  }
+ ],
+ "distinct_keys": 10
+}

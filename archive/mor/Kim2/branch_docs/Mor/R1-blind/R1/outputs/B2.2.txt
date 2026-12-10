@@ -1,0 +1,7 @@
+CHECK B2.2
+TASK: B2.2 זוגי מול אי־זוגי לפי הטקסט: זהות המרווחים וממוצע rank בכל חלק.
+Definition: S11 rows in chronological order, 0-based index i=0..1748.
+Halves: np.array_split(idx,2) (H1 = first ceil(n/2) rows); Parity: even/odd 0-based index; Thirds: np.array_split(idx,3).
+Metrics: sum(G) and sum(S) = totals over all rows and gap/slack entries; z_mean; z_std (ddof=0); sum_mean = mean row sum.
+Even_Idx: rows 875 ; gap-sum identity holds on 875 rows (values [38]) ; mean rank = 1160508.354286
+Odd_Idx: rows 874 ; gap-sum identity holds on 874 rows (values [38]) ; mean rank = 1172609.893593

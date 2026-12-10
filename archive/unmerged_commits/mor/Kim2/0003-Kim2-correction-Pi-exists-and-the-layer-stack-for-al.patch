@@ -1,0 +1,282 @@
+From 8c9010e9dd81d68037c4e1bfacd797e89dec38b3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 10 Dec 2026 17:23:26 +0000
+Subject: [PATCH 3/5] Kim2: correction - Pi exists; and the layer stack for all
+ eleven regimes, not S11 alone
+
+Two defects in my own earlier work, both found by the owner, both corrected
+against the raw sources rather than against any summary.
+
+1. Coverage. Most of the layer arithmetic had been carried out on S11 only, and
+   S11-only figures were then spoken of as if they described the system. This is
+   the regime-mixing error class. kim2_code/layers_all_regimes.py now computes,
+   for every one of S1..S11, |X_r| = C(N_A,6), |D_r| = |X_r|*K, |D_r| after M4,
+   |X_r| under M1 and M2, and |Omega_r|, by dynamic programming over the
+   coordinates in O(N_A*k), enumerating no space at all. N_A and K are read from
+   the declared columns of the raw file, not inferred and not copied from a table.
+   M4 is applied per regime in its own form: C not in x for S1 and S3..S8,
+   C <= x2 for S2, C <= x5 for S9, C <= x4 for S10 and S11.
+   The method is validated by the five S11 figures it reproduces exactly
+   (2,324,784 / 16,273,488 / 16,263,286 / 2,317,180 / 16,211,398).
+   Recorded as DEFINITIONS_KIM2.md section 6a, with two rules: no cross-regime sum
+   is an object, and the M1-and-M2 column is an empirical envelope, not an axiom -
+   in S2, where n = 3, it degenerates to |X| = 100 and |Omega| = 800, which is a
+   bound on a three-record sample and no law at all.
+
+2. Pi. I wrote that Pi "does not exist as a set" and that Theta is therefore not
+   an algorithm. That was wrong, and section 14 records it. In
+   4_time_layer_v6.txt sections 4.10 and 4.11 every object is written out
+   explicitly: each H_k as an integer half-space <a,m> <= b with a in Z^7 and b in
+   Z (118 such hyperplanes verbatim; the source's own count is 117 lattice
+   constraints and 0 order-only constraints); each C_k as a pointed polyhedral
+   cone in H-representation (20, 28, 7 and 7 inequalities, no equations); E_k as
+   217 forbidden carrier faces, target facets and fibre sizes. For every time
+   class the source reports the candidate count for m_{n+1} and that the true
+   successor is always among them. Pi(b,s) is therefore total, explicit and
+   computable, and is a multivalued map in the exact sense of source [A] 3.5,
+   which does not ask for single-valuedness.
+   What is actually missing is the selection functional Psi_Theta (w_k, lambda),
+   that is single-valuedness - and by section 4.5 no calibration of it can yield a
+   function of the state alone, since S3 holds a state with two distinct
+   successors. Single-valuedness is available only on the skew product.
+   Consequences: [A] 3.6 onward is blocked by the missing T0 topology alone, not
+   by Pi; and the pseudo-Boolean exactly-one encoding is not blocked at all, since
+   the candidate set is the solution set of an explicit integer inequality system.
+   Directive 8.5 is the task, not an obstruction.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbMwnCrcPTa96gxNCUG
+---
+ DEFINITIONS_KIM2.md              | 96 +++++++++++++++++++++++++++++++-
+ kim2_code/layers_all_regimes.out | 15 +++++
+ kim2_code/layers_all_regimes.py  | 73 ++++++++++++++++++++++++
+ 3 files changed, 181 insertions(+), 3 deletions(-)
+ create mode 100644 kim2_code/layers_all_regimes.out
+ create mode 100644 kim2_code/layers_all_regimes.py
+
+diff --git a/DEFINITIONS_KIM2.md b/DEFINITIONS_KIM2.md
+index 2aa38a0..ff1ef68 100644
+--- a/DEFINITIONS_KIM2.md
++++ b/DEFINITIONS_KIM2.md
+@@ -145,6 +145,32 @@
+ 
+ ---
+ 
++### 6א. מחסנית השכבות לכל אחד-עשר המשטרים ‏[חושב כאן, DP, בלי מניית אף מרחב]
++
++‏`N_A` ו-`K` נקראים מהעמודות המוצהרות בקובץ הגלם, לא מוסקים ולא מועתקים מטבלה. הספירה בתכנון דינמי על הקואורדינטות: ‏O(N_A·k), ואף מרחב אינו מנוי.
++
++| משטר | n | N_A | K | ‏L0 = \|𝒳_r\| = C(N_A,6) | ‏L2 = \|D_r\| = \|𝒳_r\|·K | ‏L2 אחרי M4 | ‏\|𝒳_r\| תחת M1∧M2 | ‏L3 = \|Ω_r\| | M4 |
++|---|---|---|---|---|---|---|---|---|---|
++| S1 | 170 | 39 | 39 | 3,262,623 | 127,242,297 | 107,666,559 | 2,903,123 | 95,803,059 | C ∉ x |
++| S2 | 3 | 36 | 8 | 1,947,792 | 15,582,336 | 13,669,224 | **100** | **800** | C ≤ x₂ |
++| S3 | 521 | 39 | 39 | 3,262,623 | 127,242,297 | 107,666,559 | 3,201,354 | 105,644,682 | C ∉ x |
++| S4 | 230 | 40 | 40 | 3,838,380 | 153,535,200 | 130,504,920 | 3,548,111 | 120,635,774 | C ∉ x |
++| S5 | 230 | 42 | 42 | 5,245,786 | 220,323,012 | 188,848,296 | 4,981,157 | 179,321,652 | C ∉ x |
++| S6 | 147 | 45 | 45 | 8,145,060 | 366,527,700 | 317,657,340 | 6,829,009 | 266,331,351 | C ∉ x |
++| S7 | 354 | 49 | 49 | 13,983,816 | 685,206,984 | 601,304,088 | 13,274,577 | 570,806,811 | C ∉ x |
++| S8 | 384 | 45 | 45 | 8,145,060 | 366,527,700 | 317,657,340 | 7,648,593 | 298,295,127 | C ∉ x |
++| S9 | 549 | 34 | 10 | 1,344,904 | 13,449,040 | 13,443,550 | 1,309,981 | 13,098,970 | C ≤ x₅ |
++| S10 | 221 | 37 | 8 | 2,324,784 | 18,598,272 | 18,572,208 | 2,201,170 | 17,604,078 | C ≤ x₄ |
++| S11 | 1749 | 37 | 7 | 2,324,784 | 16,273,488 | 16,263,286 | 2,317,180 | 16,211,398 | C ≤ x₄ |
++
++**אימות השיטה:** חמשת מספרי ‏S11 שהוכחו בנפרד — ‏2,324,784 / 16,273,488 / 16,263,286 / 2,317,180 / 16,211,398 — משוחזרים כולם מה-DP הכללי, ללא התאמה ידנית.
++
++> **כלל 6א.1 — אין סכום חוצה-משטרים.** אין בטבלה שורת "סך הכול", ואין לגזור אחת. סכום של 11 תחומים עם רדיקסים שונים אינו אובייקט.
++>
++> **כלל 6א.2 — M2 הוא מעטפת אמפירית, לא אקסיומה.** עמודת "M1∧M2" נגזרת מהערכים **הנצפים** בלבד. ב-**S2 (n = 3)** היא מחזירה ‏\|𝒳\| = 100 ו-\|Ω\| = 800 — חסם של מדגם בן שלוש רשומות, לא חוק. זה בדיוק מחלקת השגיאה "מדגם מול אקסיומה". לכל משטר שבו ‏n קטן מהותית מ-\|𝒳_r\| העמודה הזאת היא **מעטפת תצפית**, ובה לבד אין לבסס אף אילוץ מבני. העמודות ‏L0, ‏L2 ו-L2-אחרי-M4 חופשיות מהבעיה: הן נגזרות מ-M1 ומ-M3–M4 בלבד, שאינם אמפיריים.
++
++---
++
+ ## 7. מה שעוד אינו מוגדר, ולכן חוסם ‏[A §3.6 והלאה]
+ 
+ כל אלה מוגדרים ב-[A] אחרי ‏Π ואחרי הטופולוגיה, ולכן **אינם זמינים כרגע**:
+@@ -162,7 +188,7 @@
+ | סדר קדם קביל, ‏G_ℳ, מודל קונלי | פירוק |
+ | משפט האיחוד ‏(4.13) | פירוק |
+ 
+-> **הכרעה 7.1.** ‏`Θ` אינו אלגוריתם עד שיינתן ‏Π(b,s) כקבוצה לכל ‏(b,s). הרכיב ‏`FLT.closed` ("הנוסחה הסגורה של ‏𝓗ₖ, 𝓒ₖ, 𝓔ₖ") רשום במפרט כנדרש ואינו קיים. זה הפער החוסם היחיד.
++> **הכרעה 7.1 [מתוקנת, §14].** ‏Π **כן קיים** כאובייקט, מפורש, שלם וחישובי. מה שחסר הוא **פונקציונל הבחירה** `Ψ_Θ`, כלומר החד-ערכיות — ולא ‏Π. ‏[A §3.5] אינו דורש חד-ערכיות, ולכן ‏Π כשלעצמו אובייקט קביל של ‏[A]. את ‏[A §3.6 והלאה] חוסמת **הטופולוגיה בלבד** (§3), ושורות "‏Π" בטבלה למעלה מתוקנות ל-"‏𝒱 / טופולוגיה". הפירוט ב-§14.
+ 
+ ---
+ 
+@@ -244,10 +270,74 @@
+ 
+ ## 13. פערים חוסמים
+ 
+-1. **‏Π אינו קיים** (הכרעה 7.1). עד שיינתן — אין מערכת דינמית, יש יחס. כל ‏[A §3.6+] חסום.
++1. ~~**‏Π אינו קיים**~~ — **בוטל, §14.** ‏Π קיים, שלם ומפורש. הפער האמיתי: **`Ψ_Θ` (w_k, λ) אינו מכויל**, ולכן ‏Π רב-ערכי. זה אינו חוסם את ‏[A], שמוגדר על מפות רב-ערכיות; הוא חוסם רק את **הטענה** שהמערכת דטרמיניסטית.
+ 2. **טופולוגיה ‏T₀ לא נבחרה** (§3). חוסם ‏𝒱, בידוד, מורס, קונלי.
+ 3. **‏Φ(Ω_r) לא חושבה** (10.1).
+ 4. ‏**D_eff**: שני סטי ספים, אין הכרעה בין ‏x₁ ≤ 23 ל-‏x₁ ≤ 24; השכבה אינה ברשימת הרכיבים הסגורה של ‏`TASK_SPEC §4ב`.
+-5. **‏Ω_r חושבה ל-GMR11 בלבד.** עשרה משטרים בלי ‏|Ω_r|.
++5. ~~**‏Ω_r חושבה ל-GMR11 בלבד**~~ — **נסגר, §6א.** כל 11 המשטרים מחושבים.
+ 6. **‏polysemy_assignments.tsv** נדרש ב-`TASK_SPEC §5.2` ואינו במאגר.
+ 7. ‏**45 הרכיבים של `TASK_SPEC §4י`** אותרו ולא חושבו מחדש.
++
++---
++
++## 14. תיקון: ‏Π קיים. מה שחסר הוא החד-ערכיות
++
++הטענה שלי "‏Π אינה קיימת כקבוצה" הייתה **שגויה**. להלן האובייקט עצמו, מתוך המקור הגולמי ‏`branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt` §4.10–§4.11, ולא מתוך שום דוח.
++
++### 14.1 ‏𝓗ₖ — חצי-מרחב. אובייקט: אי-שוויון ליניארי שלם מפורש
++
++כל ‏𝓗ₖ נתון במקור **בכתיב מלא**, עם מקדמים שלמים:
++
++```
++a = [3163708, -3905772, -2578398, -3964272, -4848334, -667538, -2518182],  b = -65876127
++a = [114759, 64460, 25714, -30137, -70147, 239921, 154070],                b = -1337262
++a = [-4998, -81483, -45697, -108650, -30618, -26249, -22163],              b = -450782
++```
++
++האובייקט: ‏𝓗ₖ = {m ∈ ℤ⁷ : ⟨a, m⟩ ≤ b}, עם ‏a ∈ ℤ⁷ ו-b ∈ ℤ. המקור מסמן כל אחד ‏`[lattice (m / v, integer hyperplane)]`. ‏**118 על-מישורים שלמים כתובים במפורש**, ‏106 מהם מסוג `separation steps` ו-7 מסוג `separation states`. ספירת המקור עצמו: ‏`lattice constraints (m, v, P_128, hulls): 117`, ‏`order-only constraints (j, f, C in x): 0`.
++
++### 14.2 ‏𝓒ₖ — קונוס. אובייקט: מערכת אי-שוויונות על ‏v ∈ V₀
++
++```
++cone  Mon->Sat,w=0   M= 9  [lattice (v in V_0)]  20 inequalities, 0 equations ; violated by 1723 other steps
++cone  Thu->Tue,w=0   M= 9  [lattice (v in V_0)]  28 inequalities, 0 equations ; violated by 1734 other steps
++cone  Sat->Mon,w=0   M= 9  [lattice (v in V_0)]   7 inequalities, 0 equations ; violated by  987 other steps
++cone  Sat->Thu,w=0   M=12  [lattice (v in V_0)]   7 inequalities, 0 equations ; violated by  857 other steps
++```
++
++האובייקט: ‏𝓒ₖ = {v ∈ V₀ ∩ ℤ⁸ : A_c·v ≥ 0}, מערכת של ‏20 / 28 / 7 / 7 אי-שוויונות, אפס משוואות. **קונוס פולידרלי מחודד, נתון ב-H-ייצוג.**
++
++### 14.3 ‏𝓔ₖ — הדרה. אובייקט: רשימה סופית של פאות וגדלי סיב אסורים
++
++‏217 הדרות: פאות נושאות או פאות יעד אסורות — ‏(126, 127), ‏(0, 127), ‏(127,), ‏(48,) — וגדלי סיב אסורים, למשל ‏f ∈ {3, 4}, לפי מחלקת הזמן ולפי ‏φ. מקור: ‏§4.10 שורות 1664–1685, ‏`4_time_layer_v6.py` 519–540.
++
++### 14.4 ‏Π עצמו, ובכתיב של ‏[A §3.5]
++
++המקור מדווח, לכל מחלקת זמן, את **מספר המועמדים ל-m_{n+1}** ואת העובדה שהעוקב האמיתי בתוכם:
++
++```
++[4.10] Theta reduction half-space (Sun->Thu,w=0 | Sat->Thu,w=0)
++         class Sat->Thu,w=0  transitions 12 : candidates for m_n+1 2361222 .. 10889238 of 10898616 (actual m_n+1 always among them)
++[4.10] Theta reduction cone   class Mon->Sat,w=0  transitions  9 : candidates for m_n+1      80 .. 628272 of 10898616 (actual m_n+1 always among them)
++[4.10] DECISION: NOT CASE A - Theta reduces the candidates for m_n+1 beyond L1-L4
++```
++
++לפיכך, בכתיב של ‏[A §3.5], ועם ‏b = (φ_n, φ_{n+1}, ⌊h_n/7⌋) ו-c = c(b):
++
++> ‏**Π(b, s) = { s′ ∈ Ω_{r(t_{n+1})} : Φ(s′) ∈ 𝓗_c ∩ 𝓒_c ∩ 𝓔_c, ‏M1–M4 מתקיימים, ‏s′ ∉ H_n }**
++
++וזו **מפה רב-ערכית ‏Π: B × Ω ⊸ Ω** במובן המדויק של ‏[A §3.5]: השמה שמחזירה קבוצה. ארבע הקביעות שנובעות מכאן:
++
++1. **‏Π שלם, לא חלקי.** הוא מוגדר לכל ‏(b, s). ב-22 מחלקות הזמן נושאות-האילוצים הקבוצה קטנה (מינימום ‏**80** מועמדים); בשאר המחלקות ‏𝓗 ו-𝓒 טריוויאליים והקבוצה היא כל ‏A(H_n, t_{n+1}) — כ-10.9 מיליון. קבוצה גדולה היא קבוצה.
++2. **‏Π מכיל את העוקב האמיתי** בכל 1,748 המעברים של ‏S11 — זאת בדיקה שהמקור הריץ, ולא טענה.
++3. **‏[A §3.5] אינו דורש חד-ערכיות.** ‏Π: X ⊸ X הוא רב-ערכי **בהגדרה**. לכן ‏Π כשלעצמו אינו פער, ואינו חוסם דבר ב-[A].
++4. **מה שחסר הוא ‏`Ψ_Θ`** — צירוף המרחקים עם ‏w_k ו-λ, שהיה בוחר איבר אחד מ-Π(b,s). זה בדיוק ההבדל בין מפה רב-ערכית לפונקציה. ועל כך §4.5 כבר הכריע: ב-S3 יש מצב עם שני עוקבים שונים, ולכן **לא קיימת** ‏f חד-ערכית על המצב לבדו, ושום כיול של ‏Ψ_Θ לא ייצר אותה. חד-ערכיות אפשרית רק על המכפלה המוטה ‏B × Ω (§5).
++
++### 14.5 מה שתוקן בעקבות זאת
++
++| טענה קודמת שלי | הסטטוס |
++|---|---|
++| "‏Π אינה קיימת כקבוצה" | **שגוי.** קיימת, מפורשת, שלמה, חישובית |
++| "‏FLT.closed חסר ולכן ‏Θ אינו אלגוריתם" | **שגוי בניסוח.** חסרה **נוסחה סגורה אחידה** כפונקציה של ‏H_n ו-t_{n+1}; האובייקטים נתונים **אקסטנסיונלית** לכל מחלקה, וזה די והותר להרצה. חוסר ניסוח סגור ≠ אי-קיום |
++| "כל ‏[A §3.6+] חסום בגלל ‏Π" | **שגוי.** חסום בגלל **הטופולוגיה T₀** (§3) בלבד |
++| "אין מה לקודד ל-SAT, רשימת המועמדים אינה מוגדרת" | **שגוי.** רשימת המועמדים היא קבוצת הפתרונות של מערכת אי-שוויונות שלמה מפורשת. קידוד PB-SAT של "בדיוק-אחד" **אפשרי**, והשאלה שהוא מכריע היא בדיוק השאלה הנכונה: האם קיימת בחירה חד-ערכית שעקבית עם כל 1,748 הצעדים. הנחיה 8.5 אינה חסומה — היא המשימה |
+diff --git a/kim2_code/layers_all_regimes.out b/kim2_code/layers_all_regimes.out
+new file mode 100644
+index 0000000..d2136a4
+--- /dev/null
++++ b/kim2_code/layers_all_regimes.out
+@@ -0,0 +1,15 @@
++משטר     n  N_A   K   |X_r|=C(N_A,6)      |D_r|=|X|*K   |D_r after M4|    |X| M1&M2        |Omega_r|
++S1     170   39  39        3,262,623      127,242,297      107,666,559    2,903,123       95,803,059
++S2       3   36   8        1,947,792       15,582,336       13,669,224          100              800
++S3     521   39  39        3,262,623      127,242,297      107,666,559    3,201,354      105,644,682
++S4     230   40  40        3,838,380      153,535,200      130,504,920    3,548,111      120,635,774
++S5     230   42  42        5,245,786      220,323,012      188,848,296    4,981,157      179,321,652
++S6     147   45  45        8,145,060      366,527,700      317,657,340    6,829,009      266,331,351
++S7     354   49  49       13,983,816      685,206,984      601,304,088   13,274,577      570,806,811
++S8     384   45  45        8,145,060      366,527,700      317,657,340    7,648,593      298,295,127
++S9     549   34  10        1,344,904       13,449,040       13,443,550    1,309,981       13,098,970
++S10    221   37   8        2,324,784       18,598,272       18,572,208    2,201,170       17,604,078
++S11   1749   37   7        2,324,784       16,273,488       16,263,286    2,317,180       16,211,398
++
++בדיקות שפיות מול מספרים שהוכחו בעבר ב-S11:
++  |X|=2,324,784  True | |D|=16,273,488  True | D after M4=16,263,286  True | X M1&M2=2,317,180  True | Omega=16,211,398  True
+diff --git a/kim2_code/layers_all_regimes.py b/kim2_code/layers_all_regimes.py
+new file mode 100644
+index 0000000..901e3e7
+--- /dev/null
++++ b/kim2_code/layers_all_regimes.py
+@@ -0,0 +1,73 @@
++# |X_r|, |D_r|, |D_r after M4|, |Omega_r| for ALL 11 regimes, by DP. No enumeration.
++import csv, collections
++from functools import lru_cache
++RAW='analysis_scripts/stage2_formal/stage2_colex_formal.csv'
++X6=('Q','W','E','R','T','y')
++rows=list(csv.DictReader(open(RAW,encoding='utf-8')))
++reg=collections.OrderedDict()
++for r in rows:
++    s=r['segment']
++    reg.setdefault(s,{'N_A':int(r['N_A']),'K':int(r['K']),'recs':[]})
++    reg[s]['recs'].append((tuple(int(r[c]) for c in X6),int(r['Abc'])))
++
++@lru_cache(None)
++def binom(n,k):
++    if k<0 or k>n or n<0: return 0
++    r=1
++    for i in range(min(k,n-k)): r=r*(n-i)//(i+1)
++    return r
++
++def layer(A,N_A,k=6):
++    """f[j][v] = # valid j-prefixes with x_j = v, given allowed sets A[j]."""
++    f=[[0]*(N_A+2) for _ in range(k+1)]
++    for v in range(1,N_A+1): f[1][v]= 1 if v in A[0] else 0
++    for j in range(2,k+1):
++        pref=0
++        for v in range(1,N_A+1):
++            pref+=f[j-1][v-1]
++            f[j][v]= pref if v in A[j-1] else 0
++    return f
++
++def counts(A,N_A,K,m4):
++    f=layer(A,N_A)
++    tot=sum(f[6][v] for v in range(1,N_A+1))
++    if m4=='notin':
++        # need dist of |x ∩ [1,K]|; for K=N_A it is always 6
++        assert K==N_A
++        om=tot*(K-6)
++    else:
++        jj={'x2':2,'x4':4,'x5':5}[m4]
++        # H[p][v] = # ways to choose x_p<...<x_6, each x_q in A[q-1], all > v
++        H=[[0]*(N_A+2) for _ in range(8)]
++        for v in range(N_A+1): H[7][v]=1
++        for p in range(6,jj,-1):
++            acc=0
++            for v in range(N_A,-1,-1):
++                w=v+1
++                if w<=N_A and w in A[p-1]: acc+=H[p+1][w]
++                H[p][v]=acc
++        om=0
++        for v in range(1,N_A+1):
++            if f[jj][v]: om+= f[jj][v]*H[jj+1][v]*min(v,K)
++    return tot,om
++
++M4={'S1':'notin','S2':'x2','S3':'notin','S4':'notin','S5':'notin','S6':'notin',
++    'S7':'notin','S8':'notin','S9':'x5','S10':'x4','S11':'x4'}
++print(f'{"משטר":<5}{"n":>5} {"N_A":>4}{"K":>4} {"|X_r|=C(N_A,6)":>16} {"|D_r|=|X|*K":>16} {"|D_r after M4|":>16} {"|X| M1&M2":>12} {"|Omega_r|":>16}')
++tot_rows=[]
++for s,d in reg.items():
++    N_A,K,recs=d['N_A'],d['K'],d['recs']
++    law=[set(range(k+1,N_A-6+k+2)) for k in range(6)]     # M1: x_k in [k, N_A-6+k]
++    obs=[set(x[k] for x,_ in recs) for k in range(6)]      # M2: observed values only
++    emp=[set(range(min(o),max(o)+1))-(set(range(min(o),max(o)+1))-o) for o in obs]
++    emp=[law[k]&emp[k] for k in range(6)]
++    tX,tO=counts(law,N_A,K,M4[s])
++    eX,eO=counts(emp,N_A,K,M4[s])
++    print(f'{s:<5}{len(recs):>5} {N_A:>4}{K:>4} {binom(N_A,6):>16,} {binom(N_A,6)*K:>16,} {tO:>16,} {eX:>12,} {eO:>16,}')
++    tot_rows.append((s,len(recs),N_A,K,binom(N_A,6),binom(N_A,6)*K,tO,eX,eO))
++print()
++print('בדיקות שפיות מול מספרים שהוכחו בעבר ב-S11:')
++s=[r for r in tot_rows if r[0]=='S11'][0]
++print('  |X|=2,324,784 ', s[4]==2324784, '| |D|=16,273,488 ',s[5]==16273488,
++      '| D after M4=16,263,286 ',s[6]==16263286, '| X M1&M2=2,317,180 ',s[7]==2317180,
++      '| Omega=16,211,398 ',s[8]==16211398)
+-- 
+2.43.0
+
