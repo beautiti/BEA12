@@ -1,0 +1,23 @@
+C000 | PASS | input sha256 pinned | fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e
+C001 | PASS | records = 4558 | 4558
+C002 | PASS | regimes = 11 | 11
+C003 | REPORT | radix per regime (N_A,K) read from data | S1:39,39 S2:36,8 S3:39,39 S4:40,40 S5:42,42 S6:45,45 S7:49,49 S8:45,45 S9:34,10 S10:37,8 S11:37,7
+C010 | PASS | binom(37,6) = 2,324,784 | 2324784
+C011 | PASS | binom edge cases zero
+C012 | PASS | Pascal identity on 0<=k<=n<=40
+C0212 | PASS | rank_colex bijective and unrank exact on C(12,6)=924 | bad=0
+C0210 | PASS | rank_colex bijective and unrank exact on C(10,4)=210 | bad=0
+C029 | PASS | rank_colex bijective and unrank exact on C(9,3)=84 | bad=0
+C030 | PASS | rank_colex is monotone in colex order (reversed tuples)
+C100 | PASS | z roundtrip exact on every in-domain record | 4557 records, bad=0
+C101 | PASS | law S4  z mod K = C-1  holds by construction
+C102 | PASS | all in-domain records strictly ascending
+C103 | REPORT | records refused by L0 (stored unsorted, NOT sorted away) | 1 [('S4', (6, 12, 13, 31, 34, 33))]
+C110 | PASS | dz = K*drank + dC  and  dz = dC (mod K)  on every transition | bad=0
+C200 | PASS | |D_S11| = 16,273,488 (DOMAIN layer, not Omega) | 16273488
+C201 | PASS | z is ONTO D_r: endpoints decode
+C202 | PASS | z refuses a value outside [0,|D_r|)
+C203 | PASS | M3 refused at the encoder: C>K raises
+C204 | PASS | rank_colex refuses a non-ascending tuple
+C300 | REPORT | max j per regime | S1:6 S2:1 S3:6 S4:6 S5:6 S6:6 S7:6 S8:6 S9:4 S10:3 S11:3
+SUMMARY | failures | 0
