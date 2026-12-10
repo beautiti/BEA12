@@ -1,0 +1,35 @@
+x1: best class 2.7_automatic_c1 rule base_6 raw gain 15187.719
+x2: best class 2.7_automatic_c1 rule base_zeck raw gain 17378.850
+x4: best class 2.7_automatic_c1 rule base_6 raw gain 20074.459
+x3: best class 2.7_automatic_c1 rule base_6 raw gain 19945.214
+S2: best class 2.7_automatic_c1 rule base_6 raw gain 15798.993
+S1: best class 2.7_automatic_c1 rule base_6 raw gain 15187.719
+x5: best class 2.7_automatic_c1 rule base_6 raw gain 19987.669
+x6: best class 2.7_automatic_c1 rule base_zeck raw gain 16464.460
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/home/user/Mor/investigation6/t_stage2.py", line 132, in work
+    n = len(v); base = baseline(v, asize); res = {}; tried = collections.Counter()
+                       ~~~~~~~~^^^^^^^^^^
+  File "/home/user/Mor/investigation6/t_lib.py", line 96, in baseline
+    Lc, Le = code_lengths(vals, np.zeros(len(vals), dtype=np.int64), asize)
+             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Mor/investigation6/t_lib.py", line 85, in code_lengths
+    cnt = np.bincount(inv * asize + v, minlength=G * asize).reshape(G, asize)
+          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 'list' argument must have no negative elements
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/Mor/investigation6/t_stage2.py", line 204, in <module>
+    for name, r in pool.imap_unordered(work, jobs):
+                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+ValueError: 'list' argument must have no negative elements

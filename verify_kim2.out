@@ -1,0 +1,61 @@
+K000 | input sha256 | got fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e | want fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e | PASS
+K001 | records in RAW | got 4558 | want 4558 | PASS
+K002 | regimes | got 11 | want 11 | PASS
+K003 | per-regime (N_A,K) unique in RAW | got True | want True | PASS
+K004 | (N_A,K,n) per regime | S1:39,39,170 S2:36,8,3 S3:39,39,521 S4:40,40,230 S5:42,42,230 S6:45,45,147 S7:49,49,354 S8:45,45,384 S9:34,10,549 S10:37,8,221 S11:37,7,1749 | REPORT
+--- Sec 4.5 distinctness per regime (no mixing)
+K010 | S1 n/x_distinct/state_distinct | 170/170/170 | REPORT
+K011 | S2 n/x_distinct/state_distinct | 3/3/3 | REPORT
+K012 | S3 n/x_distinct/state_distinct | 521/520/520 | REPORT
+K013 | S4 n/x_distinct/state_distinct | 230/230/230 | REPORT
+K014 | S5 n/x_distinct/state_distinct | 230/230/230 | REPORT
+K015 | S6 n/x_distinct/state_distinct | 147/147/147 | REPORT
+K016 | S7 n/x_distinct/state_distinct | 354/354/354 | REPORT
+K017 | S8 n/x_distinct/state_distinct | 384/384/384 | REPORT
+K018 | S9 n/x_distinct/state_distinct | 549/548/549 | REPORT
+K019 | S10 n/x_distinct/state_distinct | 221/220/221 | REPORT
+K0110 | S11 n/x_distinct/state_distinct | 1749/1749/1749 | REPORT
+K030 | regimes where some state has >1 successor | got ['S3'] | want ['S3'] | PASS
+K031 | the branching state | got ((4, 7, 19, 28, 31, 32), 18) | want ((4, 7, 19, 28, 31, 32), 18) | PASS
+K032 | number of distinct successors | got 2 | want 2 | PASS
+K033 | single-valued f: Omega->Omega exists | got False | want False | PASS
+--- Sec 6 layers
+K100 | L0 |X_r| = binom(37,6) | got 2324784 | want 2324784 | PASS
+K101 | L0 == 2,324,784 | got 2324784 | want 2324784 | PASS
+K102 | L0' M1 is vacuous on chains (|L1| == |L0|) | got 2324784 | want 2324784 | PASS
+K110 | L1 |D_r| = |X_r|*K | got 16273488 | want 16273488 | PASS
+K120 | L2 |Omega_r| after M4 (C<=x4) | got 16263286 | want 16263286 | PASS
+K130 | L3 chains after M1+M2 (sample envelope) | got 2317180 | want 2317180 | PASS
+K131 | L3 |E_r| = sum min(x4,K) over M2-chains | got 16211398 | want 16211398 | PASS
+K132 | L3 |E_r| without the x6 holes | got 16222857 | want 16222857 | PASS
+K140 | L5 |im gamma| for GMR11 | got 1749 | want 1749 | PASS
+--- Sec 6 L3' D_eff
+K150 | D_eff R1 thresholds | got 16242723 | want 16242723 | PASS
+K151 | D_eff S1 thresholds | got 16202683 | want 16202683 | PASS
+--- Sec 6 rule 6.3
+K200 | rank_colex is a bijection onto {0..binom-1} | got True | want True | PASS
+K201 | N factorisation | got {2: 4, 3: 1, 7: 2, 11: 1, 17: 1, 37: 1} | want {2: 4, 3: 1, 7: 2, 11: 1, 17: 1, 37: 1} | PASS
+K202 | CRT claim Z16 x Z3 x Z49 x Z11 x Z17 x Z37 == N | got 16273488 | want 16273488 | PASS
+K203 | CRT factors pairwise coprime | got True | want True | PASS
+K204 | z onto on D_r but not on Omega_r | got True | want True | PASS
+--- Sec 10
+K300 | C in x (coincidence) per regime | got {'S1': 0, 'S2': 1, 'S3': 0, 'S4': 0, 'S5': 0, 'S6': 0, 'S7': 0, 'S8': 0, 'S9': 95, 'S10': 54, 'S11': 294} | want {'S1': 0, 'S2': 1, 'S3': 0, 'S4': 0, 'S5': 0, 'S6': 0, 'S7': 0, 'S8': 0, 'S9': 95, 'S10': 54, 'S11': 294} | PASS
+K301 | type I records with C not in x | got 2036 | want 2036 | PASS
+K302 | type I C not in x holds | got True | want True | PASS
+K315_S9 | S9: C <= x5 | got (549, 549) | want (549, 549) | PASS
+K314_S10 | S10: C <= x4 | got (221, 221) | want (221, 221) | PASS
+K314_S11 | S11: C <= x4 | got (1749, 1749) | want (1749, 1749) | PASS
+K320 | S9: C <= x4 is NOT a law | got (547, 549) | want (547, 549) | PASS
+K321 | S11: C == x4 count | got 2 | want 2 | PASS
+K322 | D_dup before M4 = 7*binom(36,5) | got 2638944 | want 2638944 | PASS
+K323 | D_dup after M4 | got 2638300 | want 2638300 | PASS
+K324 | ImPhi before M2,M4 | got 10898616 | want 10898616 | PASS
+--- Sec 11
+K400 | all four phi conversions on GMR11 | got {} | want {} | PASS
+K401 | Thursday count in GMR11 (label-free) | got 164 | want 164 | PASS
+K402 | nominal phases, Tue=0 encoding | got [0, 4] | want [0, 4] | PASS
+--- Sec 5.2, 10.5
+K500 | log2|E_r| to 4dp | got 23.9505 | want 23.9505 | PASS
+K501 | 1741*log2|E_r| rounded | got 41698 | want 41698 | PASS
+K502 | 1741*log2 K | got 4888 | want 4888 | PASS
+SUMMARY | failures | 0

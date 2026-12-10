@@ -1,0 +1,13 @@
+LABELS.json: PASS
+INVENTORY.tsv: PASS
+REGISTRY.tsv: PASS
+TRUTH.json: PASS
+INVENTORY: 2372 required ids in schema, 2372 present → N in = N out
+TRUTH: 2372 in, 2372 out → N in = N out
+--- selftest: each mutation must be rejected ---
+new label "משפט": REJECTED (ok)
+one required id dropped: REJECTED (ok)
+unknown id added: REJECTED (ok)
+included law without law_basis: REJECTED (ok)
+[מחושב] law without computational_source: REJECTED (ok)
+[נקבע] law without formal_source: REJECTED (ok)

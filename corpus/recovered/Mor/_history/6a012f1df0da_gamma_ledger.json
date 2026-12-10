@@ -1,0 +1,1262 @@
+[
+ {
+  "id": "Γ-01",
+  "node": "Γ.1 הגדרה, קלט ופלט",
+  "tree": "1",
+  "type": "הגדרה",
+  "status": "נקבע",
+  "claim": "s_{n+1} = Γ(H_n, t_{n+1}) ∈ Ω_{r(t_{n+1})}. הצורה המפורשת של Γ לא נקבעה; החוקים §3–§9 הם הגבולות שבתוכם היא פועלת.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 646,
+    "quote": "הצורה המפורשת של Γ לא נקבעה",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 379,
+    "quote": "הצורה המפורשת של Θ (חוק המעבר)",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-02",
+  "node": "Γ.1 הגדרה, קלט ופלט",
+  "tree": "1",
+  "type": "הגדרה",
+  "status": "נקבע",
+  "claim": "הפלט הוא s_{n+1} = (x_{n+1}, C_{n+1}) יחד. הקלט: H_n (1 עד 1,001 רשומות ב-S11) ו-t_{n+1}, ודרכו φ, h, משבצת, מחלקה, hd_{n+1}, week, r. פירוק אפשרי לאוטומט: q_{n+1} = δ_A(q_n, σ^A_n), s_{n+1} = λ_A(q_n, σ^A_n), עם q מתאפס ב-A1a.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 655,
+    "quote": "פירוק אפשרי לאוטומט",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 651,
+    "quote": "H_n: כל הרשומות של הבלוק עד n",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-03",
+  "node": "Γ.2 מה אינו Γ: זהויות ומבנה סטטי",
+  "tree": "1",
+  "type": "עובדה (שלילית-מתודולוגית)",
+  "status": "מחושב",
+  "claim": "L1–L4, ‏ΔC ≡ Δz (mod 7), ‏j ≤ 3, שביל פשוט/β₁ = 0, ‏P₁₂₈, A₇, קונוסים, הדרה ו-SNF הם זהויות של הקידוד או מבנה סטטי של Ω_r. הם לא מצמצמים את קבוצת המועמדים (כל 10,898,616 הנקודות נשארות), ואסור להציג אותם כממצא על Γ.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 671,
+    "quote": "L1–L4 do not reduce the candidate set",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "תואם §13 בדיקה Γ (מבנה סטטי כמחולל)",
+  "note": ""
+ },
+ {
+  "id": "Γ-04",
+  "node": "Γ.2 מה אינו Γ: זהויות ומבנה סטטי",
+  "tree": "1",
+  "type": "עובדה (שלילית-מתודולוגית)",
+  "status": "מחושב",
+  "claim": "חוקי השימור SH1–SH4, גודל הקובץ הדחוס (985 בתים), המתאמים −0.47/−0.70 בהפרשים, וסימטריית סכומי השורות נובעים מהגדרת הקידודים ומ-D, ואינם מידע על המנוע הדינמי.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 716,
+    "quote": "פסילת מונה מחזורי קבוע",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 713,
+    "quote": "985",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 714,
+    "quote": "-0.4728",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": "הציטוט מסמן את סוף הרשימה בסעיף §17.2; הרשימה המלאה בשורות שלפניו"
+ },
+ {
+  "id": "Γ-05",
+  "node": "Γ.3 אי-אוטונומיות ותלות בזיכרון",
+  "tree": "1",
+  "type": "עובדה",
+  "status": "מחושב",
+  "claim": "5 ערכי x חוזרים בקובץ, וכל החמישה עם המשך שונה. לכן אין העתקה f: D → D ואין העתקה אוטונומית מסדר ראשון על x; חוק המעבר לא-אוטונומי או בעל זיכרון.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 18,
+    "quote": "| N05 |",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 19,
+    "quote": "| N06 |",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 673,
+    "quote": "אין העתקה f: D → D",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "עצמאי ממוסכמות הזמן: טענה על חזרות x בלבד",
+  "note": ""
+ },
+ {
+  "id": "Γ-06",
+  "node": "Γ.4 משפחות העתקה שנשללו",
+  "tree": "1",
+  "type": "נשלל",
+  "status": "מחושב",
+  "claim": "תשע משפחות נשללו (DEFINITIONS §10): תמורת ערכים לפי מפתח (C_n, h_n, slot, id mod 7); אותו דבר על x ∪ {C}; תמורת פערים π ∈ Sym₇; ‏g_{n+1} = A·g_n + b מעל ℚ; ‏C_{n+1} ≡ aC_n + ch_n + e (mod K); רקורסיה ליניארית מעל GF(p); ‏y ≡ at + b (mod M); ‏y = F(N_A, t mod m); ‏C_{n+1} = f(C_n, h_n, slot).",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 688,
+    "quote": "מה לא נבדק:** הומומורפיזמים",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/DEFINITIONS_AND_FORMULAS.md",
+    "line": 217,
+    "quote": "| 9 | ‏`C_{n+1} = f(C_n, h_n, slot)`",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-07",
+  "node": "Γ.4 משפחות העתקה שנשללו",
+  "tree": "1",
+  "type": "נשלל",
+  "status": "מחושב",
+  "claim": "עם איפוס בכל פער: בכל 6 הבלוקים של S11 עם ≥ 6 רשומות, ובכל המערכת: 20 מתוך 23 המקטעים עם ≥ 6 רשומות, מתוך 26 המקטעים המשולבים (משטר + הפסקה) של S1–S11 — אין LCG, אין QCG (M > 2), אין אפינית מעל GF(2), אין אפינית על m מעל ℚ/GF(7)/GF(37), והסיבוכיות הליניארית של C היא ⌈n/2⌉. כוח הזיהוי הוכח בבקרות שתולות.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md",
+    "line": 221,
+    "quote": "| P171 |",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 45,
+    "quote": "| N20 |",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md",
+    "line": 235,
+    "quote": "| P185 |",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "עומד ב-A1a (חיתוך בלוקים); עומד ב-R (לפי משטר); אוכלוסיות: S11 = 6 מתוך 8 בלוקי זיכרון (אלה עם ≥ 6 רשומות); מערכת = 23 מתוך 26 מקטעים משולבים",
+  "note": ""
+ },
+ {
+  "id": "Γ-08",
+  "node": "Γ.4 משפחות העתקה שנשללו",
+  "tree": "1",
+  "type": "נשלל",
+  "status": "מחושב",
+  "claim": "מכפלות מעוותות ומערכות פונקציות איטרטיביות: לכל מחלקת זמן b = (יום, יום, ⌊h/7⌋), לכל cls ולכל C_n — אין תמורה של [37] על x, אין אפינית על m, אין תמורת קואורדינטות של m; ‏C_{n+1} = F^{h_n}(C_n) עם F ∈ S₇ מסביר לכל היותר 293/1,748; ‏j_{n+1} אינו פונקציה של (j_n, לוח) או (j_n, C_n, לוח).",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md",
+    "line": 226,
+    "quote": "| P176 |",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md",
+    "line": 234,
+    "quote": "| P184 |",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "נבדק על S11 כולו בלי חיתוך בלוקים (Tomi1 3ב); לא נבדק מחדש בתוך בלוקים",
+  "note": "שלילה של פונקציה חסרת זיכרון לא תלויה באיפוס (N22), ולכן עומדת גם תחת A1a"
+ },
+ {
+  "id": "Γ-09",
+  "node": "Γ.4 משפחות העתקה שנשללו",
+  "tree": "1",
+  "type": "נשלל",
+  "status": "מחושב",
+  "claim": "אופרטורים אוטונומיים על 𝒳: ‏Rowmotion, ‏Promotion, ‏Dih₃₇ (0/1,748), ‏Sym₇ ושיקופי A₆ (מקסימום 1/1,748), יחסים ליניאריים מעל F_p ל-16 ראשוניים, מחזוריות טהורה (0 זוגות לכל lag ≤ 1,748); ‏295,724 חוקים אוטונומיים והיטלים בלי אף אחד ללא סתירה.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 791,
+    "quote": "Rowmotion ו-Promotion",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 793,
+    "quote": "יחסים ליניאריים מעל",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 795,
+    "quote": "מחזוריות טהורה",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md",
+    "line": 240,
+    "quote": "| P190 |",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 692,
+    "quote": "אופרטורים אוטונומיים",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "נבדק על 1,748 המעברים כולל 7 חוצי-בלוק; תוצאה של 0 התאמות נשארת 0 גם בתוך בלוקים",
+  "note": "כל אופרטור אוטונומי נפסל מראש כי D1 דורש קלט זמן"
+ },
+ {
+  "id": "Γ-10",
+  "node": "Γ.4 משפחות העתקה שנשללו",
+  "tree": "1",
+  "type": "נשלל",
+  "status": "מוכח",
+  "claim": "ההעתקות חסרות הזיכרון (תועלת argmax על N_J1, 12 כללי בחירה בסיב, מפתחות לוח מחזוריים, id mod q) נשללות גם במודל עם איפוס בפערים, כי איפוס לא משנה פונקציה חסרת זיכרון.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 47,
+    "quote": "| N22 |",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-11",
+  "node": "Γ.4 משפחות העתקה שנשללו",
+  "tree": "1",
+  "type": "משפט",
+  "status": "מוכח",
+  "claim": "משפט הצמצום (N23): שלילה של משפחה על S11 שוללת כל חוק על S1–S11 שהפרמטרים שלו קבועים בתוך S11, גם אם הם משתנים בין משטרים. מחליף את הנוסח המחמיר של Tomi1 (V01).",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 48,
+    "quote": "| N23 |",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 690,
+    "quote": "משפט הצמצום (N23)",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-12",
+  "node": "Γ.5 אוטומטים ומכונות Mealy",
+  "tree": "1",
+  "type": "נשלל (בהסתייגות)",
+  "status": "פותר (k ≤ 16 בשני הקלטים; k = 17 רק ב-v2), עם הסתייגות ביקורת",
+  "claim": "אין מתמר Mealy על C שמתחיל כל בלוק (8 בלוקים, h ≥ 7) במצב שרירותי עם k ≤ 16 מצבים, בקלט (φ, h) ובקלט לוח B. ‏k ≤ 13 עם תעודות DRAT; 14–17 על ידי הפותר; ‏k = 17 בקלט (φ, h) לא הוכרע.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 43,
+    "quote": "| N18 |",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 765,
+    "quote": "N17:",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "AUDIT_77: t2_c1b_mealy_freestart.py = חלקי (Z3: hd_{n+1} חסר בקלט; CLS: מחלקה לפי comp1; Ω: הפלט C מנותק מ-x)",
+  "note": "ראו Γ-29 (הסתירה בין §10.8 ל-AUDIT_77) ו-Γ-30 (מה השלילה כן מוכיחה)"
+ },
+ {
+  "id": "Γ-13",
+  "node": "Γ.5 אוטומטים ומכונות Mealy",
+  "tree": "1",
+  "type": "נשלל",
+  "status": "מוכח",
+  "claim": "מתמר שמחליף טבלה בגבול משטר: אינו קיים עם k ≤ 13 מצבים ב-S11 (תעודת DRAT בלי שבירת סימטריה מכסה כל מצב התחלה).",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 44,
+    "quote": "| N19 |",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "אותו קלט כמו Γ-12; אותה הסתייגות Z3/CLS",
+  "note": ""
+ },
+ {
+  "id": "Γ-14",
+  "node": "Γ.5 אוטומטים ומכונות Mealy",
+  "tree": "1",
+  "type": "החלטה",
+  "status": "הכרעה",
+  "claim": "קו ה-Mealy נסגר ב-k ≥ 19: מכונה עם k = 17 וקלט של 15 סמלים היא 1,758 ביט, k = 18 היא 1,884 ביט, ו-k ≥ 19 חורג מ-L_max. הרצה חוזרת של k = 17 עם התחלה חופשית מותרת.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 770,
+    "quote": "116,590.6",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 768,
+    "quote": "1,758 ביט",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": "הציטוט מסמן את סוף טבלת §10.8; שורת אורך התיאור בטבלה שמעליו"
+ },
+ {
+  "id": "Γ-15",
+  "node": "Γ.5 אוטומטים ומכונות Mealy",
+  "tree": "1",
+  "type": "עובדה",
+  "status": "הוכח",
+  "claim": "הצפנה: התצורה 'מצב = מונה id, פלט = E_k(id)' מתיישבת עם כל הנתונים ואי אפשר להפריך אותה בלי האלגוריתם.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md",
+    "line": 92,
+    "quote": "התצורה \"מצב = מונה id",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor/serene-meitner-ufbwlj/unified_units/18_SUMMARY_EPISTEMIC.md",
+    "line": 61,
+    "quote": "4,907",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": "גבול אפיסטמי: מגדיר מה אינו ניתן להכרעה מהנתונים"
+ },
+ {
+  "id": "Γ-16",
+  "node": "Γ.6 מגבלת אורך התיאור",
+  "tree": "1",
+  "type": "החלטה",
+  "status": "הכרעה",
+  "claim": "אין חזרה על מצב, ולכן כל טבלת חיפוש 'מסבירה'. ‏L_max = 2,000 ביט לתיאור מודל, כולל כל פרמטר. ‏log₂|Ω_S11| = 23.9505 ביט לרשומה, ‏41,698 ביט ל-1,741 המעברים. קריטריון: L(M) + L(נתונים|M) < L(נתונים) − δ, עם δ מכיול הזזות מעגליות.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 697,
+    "quote": "L_max = 2,000 ביט",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 696,
+    "quote": "23.9505",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-17",
+  "node": "Γ.6 מגבלת אורך התיאור",
+  "tree": "1",
+  "type": "עובדה",
+  "status": "מחושב",
+  "claim": "מספרי הבסיס לאורך התיאור לכל המערכת: Σ log₂|Ω_n| = 116,590.6 ביט, ‏Σ log₂ K = 18,426.1 ביט.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 770,
+    "quote": "116,590.6",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-18",
+  "node": "Γ.7 הנוסחה המועמדת",
+  "tree": "1",
+  "type": "השערה",
+  "status": "מועמדת, לא נבדקה",
+  "claim": "x_{n+1} = I_{j_n}(x_n) אם j נשמר; אחרת arg extr של Ψ_Θ על מרחקי L₁ ו-|Δrank| להיסטוריה, בתוך A(H_n, t_{n+1}). ל-I_{j_n} ול-Ψ_Θ אין במאגר הגדרה סגורה; w_k, λ ו-extr פתוחים לכיול.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 724,
+    "quote": "אין במאגר נוסחה סגורה לנקודה יחידה",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-19",
+  "node": "Γ.7 הנוסחה המועמדת",
+  "tree": "1",
+  "type": "סתירה פתוחה",
+  "status": "פתוח (P9)",
+  "claim": "בתנאי (rank(x) mod K_r) + 1 ≤ x₄ של A(H_n, t): עם z הוא בדיוק M4 ומתקיים ב-1,749/1,749; עם rank, כפי שנכתב, הוא מתקיים רק ב-1,747/1,749 ואינו M4. ‏ΣΔg = 0 ו-ΣΔm = 0 בנוסחה הן זהויות ולא מצמצמות.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 727,
+    "quote": "הערה [פתוח, P9]",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 1043,
+    "quote": "1,747/1,749",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-20",
+  "node": "Γ.7 הנוסחה המועמדת",
+  "tree": "1",
+  "type": "עובדה",
+  "status": "מחושב",
+  "claim": "תחת כיול של 1,748 הזזות מעגליות, האילוצים של Θ (217 הדרות, 4 קונוסים, 2 הפרדות) לא עוברים את קו הבסיס המבני.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 733,
+    "quote": "האילוצים של Θ (‏217 הדרות",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/final_decisions/STATUS.md",
+    "line": 27,
+    "quote": "**686 מתוך 1,748**",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/final_decisions/STATUS.md",
+    "line": 28,
+    "quote": "**204 מתוך 1,748**",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "מחלקות 𝓗/𝓒/𝓔 כוללות 7 מעברי איפוס (T1) — ראו Γ-31",
+  "note": ""
+ },
+ {
+  "id": "Γ-21",
+  "node": "Γ.7 הנוסחה המועמדת",
+  "tree": "1",
+  "type": "תוכנית",
+  "status": "הכרעת בעלים",
+  "claim": "שתי חלופות לסגירת המשקולות: לקסיקוגרפית בלי פרמטרים (j מותנה → נורמת צעד למחלקה ומרחק לפאות → אין חזרה ב-H_n → z מינימלי), או LP. סדר: קודם לקסיקוגרפית בתוך 6 הבלוקים הלא-טריוויאליים של S11; המדד הוא דירוג המצב האמיתי בין המועמדים.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 735,
+    "quote": "תיקון נדרש",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": "הציטוט מסמן את הפסקה שלפני החלופות"
+ },
+ {
+  "id": "Γ-22",
+  "node": "Γ.8 צמצום קבוצת המועמדים",
+  "tree": "1",
+  "type": "עובדה",
+  "status": "מחושב (מאגר)",
+  "claim": "ב-1,709 מתוך 1,748 המעברים אין צמצום מעבר ל-ImΦ (10,898,616); הצמצום חל רק על 39 מעברים, והמינימום הוא 80 מועמדים (קונוס Mon→Sat). במחלקות הזמן הגדולות אין הפרדה, קונוס אמיתי או פאה אוניברסלית — קונוס הצעדים הוא כל V₀.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 55,
+    "quote": "| N26 |",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 53,
+    "quote": "| N24 |",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "האוכלוסייה היא ImΦ לפני M4 ו-M2 (הערת §10.3); חישוב כולל 7 מעברי איפוס",
+  "note": ""
+ },
+ {
+  "id": "Γ-23",
+  "node": "Γ.8 צמצום קבוצת המועמדים",
+  "tree": "1",
+  "type": "עובדה",
+  "status": "מחושב",
+  "claim": "גרף j בתוך הבלוקים: הקשת 3→3 חסרה (15 קשתות, לא משתנה בחיתוך בלוקים). זו תכונה אמפירית של המסלול, לא נגזרת מ-M4, ולכן אילוץ אפשרי על Γ.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 814,
+    "quote": "הקשת 3→3 חסרה",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 514,
+    "quote": "j_n = 3 \\implies j_{n+1} \\neq 3",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": "ההבחנה 'לא נגזרת מ-M4' היא הסקה שלי [C]: M4 נותן j ≤ 3 בלבד"
+ },
+ {
+  "id": "Γ-24",
+  "node": "מ.4 טענות שהוצגו בחוזקה יתרה",
+  "tree": "2",
+  "type": "הופרך",
+  "status": "הופרך (E7, E23)",
+  "claim": "'דחייה גאומטרית' כמנגנון של Γ (cos ממוצע −0.459 בין צעדים עוקבים). הקוסינוס לא תלוי ברציפות: הייחוס המבני למצבים בלתי תלויים הוא −0.5 בדיוק, ובין רשומות רחוקות (L = 200) הוא −0.4696, כמעט כמו ב-L = 1 (−0.4659). אי-ההתרחבות ב-L₁ היא זהות. הפרשנות הורדה מהסינתזה (D-4).",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 393,
+    "quote": "\\overline{\\cos} = -0.459",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/reset/computations/r2_reset_dynamics_out.txt",
+    "line": 12,
+    "quote": "mean cos = -0.5 exactly",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/reset/computations/r2b_reference_out.txt",
+    "line": 1,
+    "quote": "mean cos=-0.4659",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/reset/computations/r2b_reference_out.txt",
+    "line": 4,
+    "quote": "mean cos=-0.4696",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 1006,
+    "quote": "| E7 |",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 1027,
+    "quote": "| E23 |",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "נכשל בבדיקה Γ (זהות או מבנה סטטי מוצגים כמחולל)",
+  "note": ""
+ },
+ {
+  "id": "Γ-25",
+  "node": "Γ.9 סטטיסטיקות היסטוריה (העבודה הבאה)",
+  "tree": "1",
+  "type": "תוכנית",
+  "status": "הכרעה",
+  "claim": "לא בודקים שוב העתקה מ-n ל-n+1 (נשללה; Q-A, 317,682 מפתחות). בודקים S(H_n) מ-beg(n): מצבים שבוקרו, 233 מוני שימוש, סכומי Δg, מרחקי L₁ ו-|Δrank|, חיתוכים. פרוטוקול walk-forward בתוך בלוק, בקרות מבלוק אחר ו-LAG = 400; קודם S11, אחר כך S9–S10, אחר כך סוג I.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 748,
+    "quote": "לא בודקים",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 751,
+    "quote": "233 מונים",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 756,
+    "quote": "walk-forward בתוך כל בלוק",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": "ראו Γ-41: גרסה ראשונה של המבחן (כללי סף על חלונות, walk-forward לפי אינדקס) כבר בוצעה, והתוצאה שלילית"
+ },
+ {
+  "id": "Γ-26",
+  "node": "Γ.10 מה עדיין לא נבדק",
+  "tree": "1",
+  "type": "שאלה פתוחה",
+  "status": "פתוח",
+  "claim": "לא נבדקו: הומומורפיזמים לא-אפיניים (פולינומיים); פעולת חבורה כללית על הסימפלקס; אפימורפיזם של המצב כולו למנה; העתקות בין משטרים (Ω_{S_i} → Ω_{S_j}).",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/DEFINITIONS_AND_FORMULAS.md",
+    "line": 220,
+    "quote": "### מה לא נבדק",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 688,
+    "quote": "מה לא נבדק:** הומומורפיזמים",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-27",
+  "node": "Γ.10 מה עדיין לא נבדק",
+  "tree": "1",
+  "type": "שאלה פתוחה",
+  "status": "פתוח",
+  "claim": "Mealy עם קלט זמן מלא (כולל hd_{n+1} ומחלקת השבוע העברי הקנונית) לא נבדק. כל ריצות ה-SAT השתמשו בקלט (φ, h) או בלוח B.",
+  "evidence": [
+   {
+    "file": "robot/audit77/audit_matrix.tsv",
+    "line": 11,
+    "quote": "t2_c1b_mealy_freestart.py",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": "נגזר מ-AUDIT_77 (בדיקות Z3 ו-CLS נכשלו); ההסקה שזה הפער היחיד שנשאר היא שלי [C], ראו Γ-30"
+ },
+ {
+  "id": "Γ-28",
+  "node": "Γ.10 מה עדיין לא נבדק",
+  "tree": "1",
+  "type": "שאלה פתוחה",
+  "status": "פתוח",
+  "claim": "הגודל המינימלי המדויק של מצב חבוי לא חושב (רק חסמים תחתונים, ראו Γ-33). מתמר Mealy עם k = 17 בקלט (φ, h) לא הוכרע.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 43,
+    "quote": "| N18 |",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-29",
+  "node": "Γ.5 אוטומטים ומכונות Mealy",
+  "tree": "1",
+  "type": "סתירה פתוחה",
+  "status": "—",
+  "claim": "מסמך החוקים §10.8 מציג את N17/N18 כ-[מחושב] בלי הסתייגות, ואילו AUDIT_77 פוסל את החישובים שמאחוריהם: t2_c1_mealy_reset.py ו-t2_c1c_mealy_all.py = פסול; t2_c1b_mealy_freestart.py ו-t2_c1d (k 14–17) = חלקי. הסיבות: hd_{n+1} חסר בקלט (Z3), מחלקה לפי comp1 ולא הכלל הקנוני (CLS), איפוס ל-q₀ יחיד מתעלם מ-ρ_beg ∈ H_n (A1), והפלט C מנותק מ-x (Ω).",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 765,
+    "quote": "N17:",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/audit77/audit_matrix.tsv",
+    "line": 10,
+    "quote": "t2_c1_mealy_reset.py",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/audit77/audit_matrix.tsv",
+    "line": 11,
+    "quote": "t2_c1b_mealy_freestart.py",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 761,
+    "quote": "### 10.8 אוטומטים ומכונות Mealy",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": "שורש הסתירה (בדיקה מול הקוד ב-Mor99 6f40dd0): N17 הוא משפט נכון על מודל שסותר את A1a. ארבע תחילות בלוק עם אותו קלט (6, 3) נותנות C = 3, 1, 6, 6, ולכן המודל UNSAT לכל k (גם k = 30, ב-1 שנייה). N18 הוא חיפוש אמיתי (A1 = PASS במטריצה), אבל על קלט מצומצם. ראו Γ-46 ו-Γ-47"
+ },
+ {
+  "id": "Γ-30",
+  "node": "Γ.5 אוטומטים ומכונות Mealy",
+  "tree": "1",
+  "type": "הסקה",
+  "status": "C (הסקה שלי, טעונה אישור)",
+  "claim": "שתי הסתייגויות של AUDIT_77 על N18 אינן מבטלות את השלילה: (א) 'C מנותק מ-x': מכונה עם k מצבים שמפיקה את (x, C) מפיקה גם את ההטלה C באותו קלט; (ב) constr = off: זו הקלה (פחות אילוצים), ו-UNSAT של הבעיה המוקלת גורר UNSAT של הבעיה המלאה. לכן N18 שולל מכונה על s המלא, באותו קלט. מה שלא עובר: קלט עשיר יותר (hd_{n+1}, מחלקה קנונית) יכול להפוך את הבעיה ל-SAT, ולכן N18 לא שולל מכונה בקלט המלא (Γ-27). N17 לא שולל כלום על Γ, כי איפוס ל-q₀ סותר את ρ_beg ∈ H_n.",
+  "evidence": [
+   {
+    "file": "robot/audit77/AUDIT_77.md",
+    "line": 48,
+    "quote": "| 4 | ניתוק C מ-x",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": "זו ההסקה היחידה בענף שאינה ציטוט; מסומנת לבדיקתך"
+ },
+ {
+  "id": "Γ-31",
+  "node": "מ.1 חישובים שדורשים חישוב מחדש",
+  "tree": "2",
+  "type": "הוחלף חלקית",
+  "status": "שגוי חלקית (T1)",
+  "claim": "המחלקות של 𝓗, ‏𝓒, ‏𝓔 ב-4_time_layer_v6 §4.10 כוללות את 7 מעברי האיפוס של S11. ההגדרות תקינות; המספרים (1,043,821…10,590,561; מינימום 80; 217 הדרות) צריכים חישוב מחדש בלי המעברים האלה.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 735,
+    "quote": "תיקון נדרש",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 729,
+    "quote": "𝓗_k (חצי-מרחב)",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 733,
+    "quote": "האילוצים של Θ (‏217 הדרות",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "נכשל בבדיקה A1 של §13",
+  "note": ""
+ },
+ {
+  "id": "Γ-32",
+  "node": "מ.2 מודלים שסותרים את A1a",
+  "tree": "2",
+  "type": "הוחלף",
+  "status": "שגוי לפי A1a",
+  "claim": "Path₁₇₄₉ כמסלול אחד (β₀ = 1) — שגוי. לפי A1a ‏β₀ = 8: שישה שבילים ושני צמתים בודדים.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 823,
+    "quote": "זה שגוי לפי A1a",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "נכשל בבדיקה A1",
+  "note": ""
+ },
+ {
+  "id": "Γ-33",
+  "node": "מ.2 מודלים שסותרים את A1a",
+  "tree": "2",
+  "type": "הוחלף",
+  "status": "תקף רק למודל שנבדק",
+  "claim": "חסם תחתון של 519 מצבים (פלט C) ו-760 (פלט מלא) למכונת Mealy על כל 4,558 הרשומות כרצף אחד. המודל לא חותך בלוקים ומערבב 11 משטרים, ולכן החסם אינו חל על Γ כפי שהיא מוגדרת היום.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md",
+    "line": 76,
+    "quote": "חסם תחתון של **519 מצבים**",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md",
+    "line": 78,
+    "quote": "כשהפלט הוא הרשומה המלאה",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md",
+    "line": 74,
+    "quote": "4,558 הרשומות כרצף אחד",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "נכשל ב-A1 וב-R",
+  "note": ""
+ },
+ {
+  "id": "Γ-34",
+  "node": "מ.2 מודלים שסותרים את A1a",
+  "tree": "2",
+  "type": "הוחלף",
+  "status": "פסול (AUDIT_77)",
+  "claim": "מכונה שמתאפסת למצב התחלה יחיד בכל בלוק 'מופרכת לכל מספר מצבים' (N17; גם LIMIT run2 עם הדוגמה 1972-01-04 / 1979-01-02). ההפרכה נכונה למודל, אבל המודל מתעלם מ-ρ_beg ∈ H_n, ולכן אינו שולל את Γ.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 42,
+    "quote": "| N17 |",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md",
+    "line": 80,
+    "quote": "מופרכת לכל מספר מצבים",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/audit77/audit_matrix.tsv",
+    "line": 10,
+    "quote": "t2_c1_mealy_reset.py",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt",
+    "line": 3,
+    "quote": "reset to one fixed initial state",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "נכשל ב-A1 (הגדרה 9.1)",
+  "note": ""
+ },
+ {
+  "id": "Γ-35",
+  "node": "מ.2 מודלים שסותרים את A1a",
+  "tree": "2",
+  "type": "ערבוב אוכלוסיות",
+  "status": "שגוי לאוכלוסייה שצוינה (B: חושב מחדש)",
+  "claim": "שורה 391 (§12, ממצאי הבעלים שהועתקו מילה במילה) קובעת שכל הפסקה של h ≥ 7 'מחלקת את S_{11} ל-16 בלוקים'. שורה 394 חוזרת על '16 הבלוקים'. האוכלוסייה שצוינה היא S11. עליה כל כלל נותן 7 הפסקות ו-8 בלוקים. המספר 16 נכון רק לאוכלוסייה אחרת: כל המערכת (4,558 רשומות), עם סף שתלוי במשטר (h ≥ 14 ב-S1–S7, h ≥ 7 ב-S8–S11). שם יש 15 הפסקות בתוך משטרים ולכן 16 בלוקי זמן, ועם 10 חילופי המשטר 26 מקטעים משולבים. לכן אין כאן שתי טענות נכונות על אוכלוסיות שונות: המספר של המערכת הוצמד ל-S11. titi2 כבר תיקן את זה בהערה (שורה 147).",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 391,
+    "quote": "ל-16 בלוקים",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 394,
+    "quote": "16 הבלוקים",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 147,
+    "quote": "8 בלוקים ולא 16",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 630,
+    "quote": "בכל המערכת | **16**",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 631,
+    "quote": "S11: 8",
+    "verified": "exact-line"
+   },
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 632,
+    "quote": "בלוקי זיכרון ב-S11",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "חישוב חוזר שלי מ-titi2 angel33/claude/out/records.csv: בכלל A1a, מערכת = 15 הפסקות בתוך משטר (16 בלוקים), 26 מקטעים משולבים, S11 = 7 הפסקות (8 בלוקים). בכלל אחיד h ≥ 7 על כל המערכת: 1,611 הפסקות, כי ב-S1–S7 מרווח של 7 ימים הוא שגרה. גם בכלל הזה S11 = 8",
+  "note": "§12 הוא טקסט של הבעלים. נתונים גולמיים קודמים לו בסדר הסמכות, ו-06 §9.3 (גם הוא בניסוח הבעלים) מבחין בעצמו בין 16 למערכת לבין 8 ל-S11"
+ },
+ {
+  "id": "Γ-36",
+  "node": "מ.3 קבצים שנפסלו בביקורת",
+  "tree": "2",
+  "type": "פסול",
+  "status": "פסול (AUDIT_77)",
+  "claim": "c8_mealy.py של Tomi1: מכונה אחת ל-11 משטרים (R), איפוס רק בחילוף משטר (A1), קלט בלי hd ובלי מחלקה (Z3, CLS), ו-C מנותק מ-x. גם 50 מתוך 63 קובצי האוטומטים בקורפוס three_agents נפסלו (עיוורון לציר הזמן, רציפות בלי איפוס, ניתוק C מ-x).",
+  "evidence": [
+   {
+    "file": "robot/audit77/audit_matrix.tsv",
+    "line": 4,
+    "quote": "c8_mealy.py",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "נכשל ב-Z3, CLS, R, A1, Ω",
+  "note": ""
+ },
+ {
+  "id": "Γ-37",
+  "node": "מ.4 טענות שהוצגו בחוזקה יתרה",
+  "tree": "2",
+  "type": "הוחלש",
+  "status": "תוקן",
+  "claim": "'C ≤ x₄ ב-1,749/1,749' כממצא חזק: ב-1,743 רשומות זה מתקיים אוטומטית (x₄ ≥ 7 ≥ C); החסם נושא מידע רק ב-6 רשומות ב-S11 ומוציא 0.06% מ-Ω.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md",
+    "line": 158,
+    "quote": "\"‏C ≤ x₄ ב-1,749/1,749\"",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-38",
+  "node": "מ.4 טענות שהוצגו בחוזקה יתרה",
+  "tree": "2",
+  "type": "תוקן",
+  "status": "תוקן",
+  "claim": "המספרים 23.955 ביט ו-41,706 ביט (robot 04 ג.1) חושבו על D_S11 אחרי M4 ולא על Ω_S11. הערכים הנכונים 23.9505 ו-41,698; ההחלטה L_max = 2,000 לא משתנה.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 696,
+    "quote": "23.9505",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-39",
+  "node": "מ.5 החלטות שסגרו כיוון",
+  "tree": "2",
+  "type": "נסגר",
+  "status": "הכרעה",
+  "claim": "d_P (מרחק בגרף הצלעות של P₁₂₈) לא מריצים על S11: קוטר 3, ו-1,669 מתוך 1,748 מעברים במרחק 0.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 803,
+    "quote": "בגלל קוטר 3",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-40",
+  "node": "Γ.9 סטטיסטיקות היסטוריה (העבודה הבאה)",
+  "tree": "1",
+  "type": "עובדה (שלילית)",
+  "status": "מחושב",
+  "claim": "בתוך המרחב החוקי F(m_n) (גודל 16,057,545–16,222,857), מרחק הצעד L₁(m_{n+1}, m_n) והמרחק ממרכז הכובד של F מתפלגים אחיד בעשירונים ([182, 180, 165, 166, 179, 168, 165, 178, 173, 192] מול 174.8). התנהגות השפה ניטרלית: מתוך 929 צעדים שנוגעים בפאה, 711 חוזרים פנימה, מול 718.8 בייחוס הנפחי. כלומר אורך הצעד ונגיעה בפאות לא מבחינים בין המצב האמיתי למצב אקראי מ-F.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f1_f4_out.txt",
+    "line": 24,
+    "quote": "all steps: [182, 180, 165",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f1_f4_out.txt",
+    "line": 33,
+    "quote": "929",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 507,
+    "quote": "התפלגות מרחקים אחידה",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+    "line": 531,
+    "quote": "718.8",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f1_f4_out.txt",
+    "line": 18,
+    "quote": "16057545",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f1_f4_out.txt",
+    "line": 23,
+    "quote": "174.8",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "F נבנה עם מעטפת שנקראה מאותן 1,749 רשומות (in-sample, כפי שהפלט עצמו מציין בשורה 19); 1,748 הצעדים כוללים 7 מעברי איפוס",
+  "note": ""
+ },
+ {
+  "id": "Γ-41",
+  "node": "Γ.9 סטטיסטיקות היסטוריה (העבודה הבאה)",
+  "tree": "1",
+  "type": "עובדה (שלילית)",
+  "status": "מחושב",
+  "claim": "מבחן walk-forward ראשון על סטטיסטיקות היסטוריה כבר בוצע (titi2, f5): 669 תכונות חלון (W1–W50, U10–U100) על 10 יעדים; 29,979 כללים מועמדים, 15,510 עברו את שליש הבדיקה. בבקרה עם LAG = 400 (תכונות מרשומה i−400) עברו 15,528 מתוך 29,761. לכן הכללים האלה לא נושאים מידע על הרשומה הבאה.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f5_out.txt",
+    "line": 5,
+    "quote": "15510",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f5_control_lag400_out.txt",
+    "line": 6,
+    "quote": "15528",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f5_control_lag400_out.txt",
+    "line": 3,
+    "quote": "CONTROL RUN",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_reports/3_titi2/REPORT.md",
+    "line": 52,
+    "quote": "הכללים אינם נושאים מידע",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f5_out.txt",
+    "line": 3,
+    "quote": "features: 669",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f5_out.txt",
+    "line": 22,
+    "quote": "U100_u7",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "החלוקה לאימון ובדיקה לפי אינדקס (50–1164 / 1165–1747), לא לפי בלוקי A1a; בקרת LAG = 400 כמו בפרוטוקול §10.9",
+  "note": "חשוב למניעת כפילות מחקר: Γ-25 (סטטיסטיקות S(H_n)) כבר נוסה בצורת כללי סף על חלונות, והתוצאה שלילית. מה שעוד לא נוסה: walk-forward בתוך כל בלוק, וסטטיסטיקות מ-beg(n) ולא מחלון קבוע"
+ },
+ {
+  "id": "Γ-42",
+  "node": "Γ.3 אי-אוטונומיות ותלות בזיכרון",
+  "tree": "1",
+  "type": "עובדה",
+  "status": "מחושב",
+  "claim": "מספר ערכי x שעוברים מרשומה לרשומה (|x_n ∩ x_{n+1}|) קרוב לייחוס של המרחב (Σ 36/N_A) בכל סוגי המעברים: 'none' 1,538 מול 1,491.7; 'W' 2,738 מול 2,689.1; 'Y' 29 מול 23.1; 'G' 11 מול 14.0; 'B' 8 מול 9.0.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt",
+    "line": 15,
+    "quote": "none: transitions=1542",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt",
+    "line": 16,
+    "quote": "W: transitions=2963",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt",
+    "line": 17,
+    "quote": "Y: transitions=27",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt",
+    "line": 18,
+    "quote": "G: transitions=15",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt",
+    "line": 19,
+    "quote": "B: transitions=10",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "על S1–S11 כולם",
+  "note": "ההגדרות בסקריפט r1_reset_tests.py (Mor99 33479fe, שורות 2, 11–18): B = חילוף משטר; G = מרווח ארוך (h ≥ 14 ב-S1–S7, h ≥ 7 ב-S8–S11); Y = 1 בינואר לפני 1999-08-31; W = תחילת שבוע עברי בגרסה B (השבוע מתחיל בשבת). כל מעבר מקבל את הסוג הראשון שמתקיים, בסדר B, G, Y, W. תיקון: בגרסה הקודמת כתבתי שהסקריפט חסר. הוא חסר רק בעותק שב-titi3"
+ },
+ {
+  "id": "Γ-43",
+  "node": "מ.2 מודלים שסותרים את A1a",
+  "tree": "2",
+  "type": "הוחלף",
+  "status": "הוחלף",
+  "claim": "מבחני serene-meitner (T4 = Mealy, ‏LCG, ‏QCG, ‏GF(2), ‏P2) רצו ברצף אחד על 1,748 המעברים, בלי חלוקה לבלוקים ובלי אתחול בכל בלוק. הוחלפו במבחנים בכל בלוק (Tomi1 3א.1 / P171) ובמתמר בבלוקים (Tomi2 N18).",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor/serene-meitner-ufbwlj/unified_units/18_SUMMARY_EPISTEMIC.md",
+    "line": 73,
+    "quote": "אף מבחן לא חולק",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md",
+    "line": 44,
+    "quote": "כל המבחנים רצו ברצף אחד",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor/serene-meitner-ufbwlj/unified_units/18_SUMMARY_EPISTEMIC.md",
+    "line": 43,
+    "quote": "מתמר סופי עם k ≤ 13",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md",
+    "line": 221,
+    "quote": "| P171 |",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "נכשל ב-A1",
+  "note": "תעודת k ≤ 13 של serene-meitner עצמה נשארת תקפה כשלילה על הרצף המלא, ותואמת את N18"
+ },
+ {
+  "id": "Γ-44",
+  "node": "מ.2 מודלים שסותרים את A1a",
+  "tree": "2",
+  "type": "תוקן",
+  "status": "תוקן",
+  "claim": "'בדיוק 5 פערים' ב-S11. יש 7 מעברי איפוס (h ≥ 7) ו-8 בלוקים: 1,001 / 1 / 48 / 345 / 191 / 1 / 82 / 80. ה-5 הם המעברים עם h > 7 בלבד.",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md",
+    "line": 43,
+    "quote": "בדיוק 5 פערים",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": ""
+ },
+ {
+  "id": "Γ-45",
+  "node": "מ.4 טענות שהוצגו בחוזקה יתרה",
+  "tree": "2",
+  "type": "הוחלש",
+  "status": "לא מתועד / לא עבר כיול",
+  "claim": "הכרעות הצימוד לזמן Θ (A / B / C / NOT A, ‏investigation8 v2–v6, ‏MASTER, ‏comparison) נשענות על כללי ספירה מול ערבוב או הזזות, ולפי Tomi1 אינן מתועדות. v6 עצמו מסייג: ההכרעה 'C' נכונה רק ביחס לכלל כפי שנוסח, שלא מבחין בין הדרה שנכפית מגודל המדגם לבין הגבלה מבנית. מה שנשאר: 4 קונוסים ו-2 הפרדות בתעודת LP, אבל בכיול של final_decisions גם הם לא חורגים מקו הבסיס (Γ-20).",
+  "evidence": [
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md",
+    "line": 78,
+    "quote": "הכרעות הצימוד לזמן Θ",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/investigation8_v6/REPORT.md",
+    "line": 61,
+    "quote": "ההכרעה \"C\" נכונה רק ביחס לכלל כפי שנוסח",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": "הקישור בין סייג v6 לבין תוצאת הכיול הוא הסקה שלי [C]: הכיול נעשה על 217 ההדרות של 4_time_layer_v6, לא על 326 האילוצים של v6"
+ },
+ {
+  "id": "Γ-46",
+  "node": "מ.4 טענות שהוצגו בחוזקה יתרה",
+  "tree": "2",
+  "type": "שגיאת העתקה",
+  "status": "שגוי (06 §10.8)",
+  "claim": "ב-06 §10.8 מעמד השלילה של N18 שודרג בהעתקה. (1) 'k ≤ 13 הופרך עם תעודות DRAT': ב-Tomi2 לא הופקו תעודות DRAT לריצות האלה. תעודת ה-DRAT ל-k ≤ 13 שייכת למתמר על הרצף הרציף בלי בלוקים (U08, ‏serene-meitner T4), והיא לא מכסה התחלה חופשית בכל בלוק. (2) '14–17 הופרכו על ידי הפותר': k = 17 הופרך רק בקלט לוח B (v2); בקלט (φ, h) הוא לא הוכרע. (3) N17 [מוכח] ו-N18 [פותר] אוחדו תחת כותרת אחת '[מחושב]', וההבחנה של Tomi2 בין המעמדות אבדה.",
+  "evidence": [
+   {
+    "file": "robot/06_LAWS_DEFINITIONS_S.md",
+    "line": 765,
+    "quote": "k ≤ 13 הופרך עם תעודות DRAT",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_RUN_RECORD.md",
+    "line": 29,
+    "quote": "לא הופקו תעודות DRAT",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 42,
+    "quote": "[מוכח]",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 43,
+    "quote": "[פותר]",
+    "verified": "exact-line"
+   },
+   {
+    "file": "branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md",
+    "line": 44,
+    "quote": "תעודת DRAT בלי שבירת סימטריה",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": "מקור הבלבול, לפי הסקה שלי [C]: N19 בשורה 44 משתמש בצדק בתעודת U08. 06 כנראה העביר את התעודה הזו גם ל-N18"
+ },
+ {
+  "id": "Γ-47",
+  "node": "Γ.5 אוטומטים ומכונות Mealy",
+  "tree": "1",
+  "type": "עובדה (היסטוריה)",
+  "status": "מתועד",
+  "claim": "06 נכתב (7add95c, ‏2026-12-03 20:17) כשעתיים וחצי אחרי AUDIT_77 (8de8d24, 17:43), ולא שילב את פסקי הביקורת. ניסיון לצמצם את N17 לקלט שנבדק (5062a24) בוטל אחרי 5 דקות (7527854). לפי 06_LOG הסיבה הייתה תהליכית, 'בוצע בלי אימות ובלי אישורך', ולא דחייה של התוכן.",
+  "evidence": [
+   {
+    "file": "robot/06_LOG.md",
+    "line": 35,
+    "quote": "בוצע בלי אימות ובלי אישורך",
+    "verified": "exact-line"
+   }
+  ],
+  "check": "",
+  "note": "תאריכי הקומיטים מתוך git log של titi3"
+ }
+]

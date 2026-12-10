@@ -1,0 +1,47 @@
+id	type	pop	stated	can_state	notready	proved	can_prove	fully_proved	refuted	conditional_on	open_outside_population	checks	source	title
+T	definition	ALL	yes	yes	no	no	yes	yes	no				robot/06_LAWS_DEFINITIONS_S.md:253	זמן t (ordinal)
+PHI	definition	ALL	yes	yes	no	no	yes	yes	no			V010,V012,V017	robot/06_LAWS_DEFINITIONS_S.md:260	היום בשבוע φ = t mod 7
+Z1	result	ALL	yes	yes	no	yes	yes	yes	no			V014,V015	robot/06_LAWS_DEFINITIONS_S.md:270	Z1: משוואת היום בשבוע
+P2	open	ALL	no	no	yes	no	yes	no	no				robot/06_LAWS_DEFINITIONS_S.md:1036	P2: השלכות φ הקנוני
+Z2	result	ALL	yes	no	no	no	no	no	no	P2			robot/06_LAWS_DEFINITIONS_S.md:275	Z2: משבצות נומינליות
+SHIFT	result	ALL	yes	no	no	yes	no	no	no	P2		V020,V021,V022	robot/06_LAWS_DEFINITIONS_S.md:283	מעבר נומינלי / מוזז
+Z3	result	S6-S11	yes	yes	no	yes	yes	yes	no			V027	robot/06_LAWS_DEFINITIONS_S.md:302	Z3: הלוח העברי
+WEEK	result	ALL	yes	no	no	yes	no	no	no	P2		V028,V029,V030	robot/06_LAWS_DEFINITIONS_S.md:309	השבוע העברי (מתחיל בשבת)
+P3	open	ALL	no	no	yes	no	yes	no	no				robot/06_LAWS_DEFINITIONS_S.md:1037	P3: נוסח הגדרה 2.6
+CLS	definition	ALL	yes	no	no	no	no	no	no	P2,P3		V032,V033,V034	robot/06_LAWS_DEFINITIONS_S.md:319	מחלקת הרשומה (כלל הסמיכות)
+Z4	definition	ALL	yes	yes	no	no	yes	yes	no				robot/06_LAWS_DEFINITIONS_S.md:349	Z4: מונה הרשומות
+REG	definition	ALL	yes	yes	no	no	yes	yes	no			V003,V004,V005	robot/06_LAWS_DEFINITIONS_S.md:417	המשטר r(t)
+STATE	definition	ALL	yes	yes	no	no	yes	yes	no				robot/06_LAWS_DEFINITIONS_S.md:444	מצב s = (x, C)
+M1	definition	ALL	yes	yes	no	no	yes	yes	no			V070	robot/06_LAWS_DEFINITIONS_S.md:448	M1: שרשרת וטווח
+P6	open	S1-S8	no	no	yes	no	yes	no	no				robot/06_LAWS_DEFINITIONS_S.md:1040	P6: טווחים וחורים של S2 ומשטרים מוקדמים
+M2	definition	ALL	yes	no	no	no	no	no	no	P6		V072	robot/06_LAWS_DEFINITIONS_S.md:451	M2: טווח נצפה וחורים
+M3	definition	ALL	yes	yes	no	no	yes	yes	no			V071	robot/06_LAWS_DEFINITIONS_S.md:513	M3: רכיב C
+M4	definition	ALL	yes	yes	no	no	yes	yes	no			V076,V077	robot/06_LAWS_DEFINITIONS_S.md:515	M4: C קובע את x
+OMEGA	definition	ALL	yes	yes	no	no	yes	no	no	P6		V084	robot/06_LAWS_DEFINITIONS_S.md:532	המרחב Ω_r
+S3	result	ALL	yes	yes	no	yes	yes	yes	no			V103	robot/06_LAWS_DEFINITIONS_S.md:584	S3: שימור (זהות קידוד)
+S4	result	ALL	yes	yes	no	yes	yes	yes	no			V104,V105	robot/06_LAWS_DEFINITIONS_S.md:585	S4: z mod K = C − 1 (זהות)
+Y2	result	ALL	yes	yes	no	yes	yes	yes	no			V107	robot/06_LAWS_DEFINITIONS_S.md:597	Y2: גבול משטר
+A1	definition	ALL	yes	yes	no	no	yes	no	no	P2		V050,V051,V052	robot/06_LAWS_DEFINITIONS_S.md:604	A1: אירועי האיפוס
+DEC_D1	definition	ALL	yes	yes	no	no	yes	yes	no				robot/04_DECISIONS.md:11	D-1: רק משטר+הפסקה מאפסים זיכרון
+P1	open	S1-S7	no	no	yes	no	yes	no	no				robot/06_LAWS_DEFINITIONS_S.md:1035	P1: 1 בינואר — A1a או A1b
+A1a	definition	ALL	yes	no	no	no	no	no	no	P1			robot/06_LAWS_DEFINITIONS_S.md:618	A1a: איפוס זיכרון beg(n)
+A1b	definition	ALL	yes	no	no	no	no	no	no	P1,P2			robot/06_LAWS_DEFINITIONS_S.md:619	A1b: איפוס מונה
+BLK16	result	ALL	yes	yes	no	yes	yes	yes	no			V052,V053	robot/06_LAWS_DEFINITIONS_S.md:630	16 בלוקי זמן לפי הפסקות (כל המערכת)
+SEG26	result	ALL	yes	yes	no	yes	yes	no	no	P1		V054,V055	robot/06_LAWS_DEFINITIONS_S.md:631	26 מקטעים משולבים (§9.3)
+MEMS11	result	S11	yes	yes	no	yes	yes	no	no	P1		V056,V057,V058	robot/06_LAWS_DEFINITIONS_S.md:632	8 בלוקי זיכרון ב-S11
+HN	definition	ALL	yes	yes	no	no	yes	no	no	P1			robot/06_LAWS_DEFINITIONS_S.md:644	H_n: ההיסטוריה מאז beg(n)
+D1	definition	ALL	yes	yes	no	no	yes	no	no	P1,P2,P3,P6			robot/06_LAWS_DEFINITIONS_S.md:645	D1: s_{n+1} = Γ(H_n, t_{n+1})
+L2	result	S11	yes	yes	no	yes	yes	yes	no			V110	robot/06_LAWS_DEFINITIONS_S.md:663	L2: אי-התרחבות (זהות)
+L3	result	S11	yes	yes	no	yes	yes	yes	no			V111,V112	robot/06_LAWS_DEFINITIONS_S.md:664	L3: איזומטריה כש-j נשמר (זהות)
+NEG	result	S11	yes	yes	no	no	yes	no	no	P1,P2,P3,P6			robot/06_LAWS_DEFINITIONS_S.md:675	9 משפחות העתקה שנשללו
+N23	result	ALL	yes	yes	no	no	yes	no	no	P1,P2,P3,P6			robot/06_LAWS_DEFINITIONS_S.md:690	משפט הצמצום: שלילה ב-S11 חלה על הכול
+LMAX	definition	S11	yes	yes	no	no	yes	no	no	P6		V091	robot/06_LAWS_DEFINITIONS_S.md:697	L_max = 2,000 ביט
+P5	open	S11	no	no	yes	no	yes	no	no				robot/06_LAWS_DEFINITIONS_S.md:1039	P5: משקולות w_k, λ
+P9	open	S11	no	no	yes	no	yes	no	no			V120	robot/06_LAWS_DEFINITIONS_S.md:1043	P9: (rank mod K)+1 ≤ x₄ — פוסל 2 רשומות
+P10	open	S11	no	no	yes	no	yes	no	no				robot/06_LAWS_DEFINITIONS_S.md:1044	P10: I_j כפונקציה דטרמיניסטית
+P11	open	S11	no	no	yes	no	yes	no	no				robot/06_LAWS_DEFINITIONS_S.md:1045	P11: תיקוני ג.0 (𝓗/𝓒/𝓔 בלי מעברי איפוס)
+CAND	result	S11	yes	no	no	no	no	no	no	P1,P10,P11,P5,P6,P9			robot/06_LAWS_DEFINITIONS_S.md:700	הנוסחה המועמדת ל-x_{n+1} (לא נבדקה)
+HIST	definition	S11	yes	yes	no	no	yes	no	no	P1,P6			robot/06_LAWS_DEFINITIONS_S.md:749	פרוטוקול סטטיסטיקות היסטוריה (walk-forward)
+N17	result	S11	yes	yes	no	no	yes	no	no	P1			robot/06_LAWS_DEFINITIONS_S.md:765	N17: אין Mealy שמתאפסת ל-q₀ בכל בלוק
+N18	result	S11	yes	yes	no	no	yes	no	no	P1			robot/06_LAWS_DEFINITIONS_S.md:765	N18: אין Mealy עם k ≤ 16 (התחלה חופשית)
+MCLOSE	result	S11	yes	yes	no	no	yes	no	no	P1,P6			robot/06_LAWS_DEFINITIONS_S.md:768	קו ה-Mealy נסגר ב-k ≥ 19

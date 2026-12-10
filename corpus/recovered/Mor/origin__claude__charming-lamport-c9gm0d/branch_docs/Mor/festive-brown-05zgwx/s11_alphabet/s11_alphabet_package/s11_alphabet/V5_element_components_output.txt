@@ -1,0 +1,7 @@
+columns of the file: id, date, Q, W, E, R, T, y, Abc
+s0 = Q-1 ; s1 = W-Q-1 ; s2 = E-W-1 ; s3 = R-E-1 ; s4 = T-R-1 ; s5 = y-T-1 ; s6 = 37-y   (7 components, sum 31)
+C = Abc (1 component) ; phi = (date - Tuesday 2011-03-01) mod 7 (1 component) ; h = date - date of previous record in the file (1 component)
+id 6801 date 1968-09-03 QWERTY [3, 14, 18, 22, 25, 33] Abc 2 -> s = (2, 10, 3, 3, 2, 7, 4) (sum 31) ; C = 2 ; phi = 0 ; h = None -> X has 10 coordinates
+id 6805 date 1968-10-01 QWERTY [1, 7, 8, 9, 11, 30] Abc 4 -> s = (0, 5, 0, 0, 1, 18, 7) (sum 31) ; C = 4 ; phi = 0 ; h = 7 -> X has 10 coordinates
+id 6806 date 1968-10-08 QWERTY [7, 9, 10, 17, 23, 34] Abc 4 -> s = (6, 1, 0, 6, 5, 10, 3) (sum 31) ; C = 4 ; phi = 0 ; h = 7 -> X has 10 coordinates
+id 3982 date 2026-11-07 QWERTY [2, 27, 28, 32, 35, 36] Abc 3 -> s = (1, 24, 0, 3, 2, 0, 1) (sum 31) ; C = 3 ; phi = 4 ; h = 4 -> X has 10 coordinates
