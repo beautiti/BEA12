@@ -30,10 +30,10 @@ K131 | L3 |E_r| = sum min(x4,K) over M2-chains | got 16211398 | want 16211398 | 
 K132 | L3 |E_r| without the x6 holes | got 16222857 | want 16222857 | PASS
 K140 | L5 |im gamma| for GMR11 | got 1749 | want 1749 | PASS
 --- Sec 6 L3' D_eff
-K150 | D_eff R1 thresholds | got 16242723 | want 16242723 | PASS
-K151 | D_eff S1 thresholds | got 16202683 | want 16202683 | PASS
+K150 | D_eff R1 chain, strictly decreasing | got [16273488, 16261476, 16260006, 16259873, 16251977, 16251578, 16242723] | want [16273488, 16261476, 16260006, 16259873, 16251977, 16251578, 16242723] | PASS
+K151 | D_eff compute_all thresholds | got 16202683 | want 16202683 | PASS
 --- Sec 6 rule 6.3
-K200 | rank_colex is a bijection onto {0..binom-1} | got True | want True | PASS
+K200 | rank_colex endpoints and exact inversion (no enumeration; exhaustive bijectivity is proved in kim2_code/test_combinadics.py) | got True | want True | PASS
 K201 | N factorisation | got {2: 4, 3: 1, 7: 2, 11: 1, 17: 1, 37: 1} | want {2: 4, 3: 1, 7: 2, 11: 1, 17: 1, 37: 1} | PASS
 K202 | CRT claim Z16 x Z3 x Z49 x Z11 x Z17 x Z37 == N | got 16273488 | want 16273488 | PASS
 K203 | CRT factors pairwise coprime | got True | want True | PASS

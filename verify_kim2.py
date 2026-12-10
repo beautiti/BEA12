@@ -5,9 +5,11 @@ Input (sha256 pinned):
   analysis_scripts/stage2_formal/stage2_colex_formal.csv   fd6e00da...
 Run from the repository root:  python3 -I verify_kim2.py > verify_kim2.out
 """
-import csv, collections, hashlib, itertools, sys, datetime as dt
+import csv, collections, hashlib, os, sys, datetime as dt
 from math import comb, gcd, log2
-import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kim2_code'))
+from dp_count import count_weighted as cw
+from combinadics import rank_colex, unrank_colex
 
 RAW = 'analysis_scripts/stage2_formal/stage2_colex_formal.csv'
 SHA = 'fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e'
@@ -63,52 +65,65 @@ chk('K033', 'single-valued f: Omega->Omega exists', len(multi) == 0, False)
 # ---- Sec 6  layer cardinalities, from definitions only ----
 print('--- Sec 6 layers')
 NA, K = par['S11']
-Xc = np.array(list(itertools.combinations(range(1, NA + 1), 6)), dtype=np.int32)
-chk('K100', 'L0 |X_r| = binom(37,6)', len(Xc), comb(37, 6))
-chk('K101', 'L0 == 2,324,784', len(Xc), 2324784)
-m1 = np.ones(len(Xc), bool)
-for k in range(6): m1 &= (Xc[:, k] >= k + 1) & (Xc[:, k] <= NA - 6 + k + 1)
-chk('K102', "L0' M1 is vacuous on chains (|L1| == |L0|)", int(m1.sum()), len(Xc))
-chk('K110', 'L1 |D_r| = |X_r|*K', len(Xc) * K, 16273488)
-m4 = int(np.minimum(Xc[:, 3], K).sum())
-chk('K120', 'L2 |Omega_r| after M4 (C<=x4)', m4, 16263286)
+LAW = [set(range(k + 1, NA - 6 + k + 2)) for k in range(6)]
 M2 = [(1, 24, set()), (2, 32, {29, 30, 31}), (3, 34, set()),
       (4, 35, set()), (7, 36, {8}), (11, 37, {12, 14})]
-e = np.ones(len(Xc), bool)
-for k, (lo, hi, hol) in enumerate(M2):
-    e &= (Xc[:, k] >= lo) & (Xc[:, k] <= hi)
-    for hv in hol: e &= Xc[:, k] != hv
-chk('K130', 'L3 chains after M1+M2 (sample envelope)', int(e.sum()), 2317180)
-chk('K131', 'L3 |E_r| = sum min(x4,K) over M2-chains', int(np.minimum(Xc[e, 3], K).sum()), 16211398)
-e2 = np.ones(len(Xc), bool)
-for k, (lo, hi, hol) in enumerate(M2):
-    e2 &= (Xc[:, k] >= lo) & (Xc[:, k] <= hi)
-    if k != 5:
-        for hv in hol: e2 &= Xc[:, k] != hv
-chk('K132', 'L3 |E_r| without the x6 holes', int(np.minimum(Xc[e2, 3], K).sum()), 16222857)
+EMP = [set(range(lo, hi + 1)) - hol for lo, hi, hol in M2]
+EMP6 = [set(range(lo, hi + 1)) - (hol if k != 5 else set())
+        for k, (lo, hi, hol) in enumerate(M2)]
+ALL = [set(range(1, NA + 1)) for _ in range(6)]
+wC = {4: lambda v: min(v, K)}                      # M3 and M4 of S10-S11: C <= x4
+
+chk('K100', 'L0 |X_r| = binom(37,6)', cw(NA, ALL), comb(37, 6))
+chk('K101', 'L0 == 2,324,784', cw(NA, ALL), 2324784)
+chk('K102', "L0' M1 is vacuous on chains (|L1| == |L0|)", cw(NA, LAW), cw(NA, ALL))
+chk('K110', 'L1 |D_r| = |X_r|*K', cw(NA, ALL) * K, 16273488)
+chk('K120', 'L2 |Omega_r| after M4 (C<=x4)', cw(NA, ALL, w=wC), 16263286)
+chk('K130', 'L3 chains after M1+M2 (sample envelope)', cw(NA, EMP), 2317180)
+chk('K131', 'L3 |E_r| = sum min(x4,K) over M2-chains', cw(NA, EMP, w=wC), 16211398)
+chk('K132', 'L3 |E_r| without the x6 holes', cw(NA, EMP6, w=wC), 16222857)
 chk('K140', 'L5 |im gamma| for GMR11', len({state(r) for r in seg['S11']}), 1749)
 
-# ---- L3' D_eff, both threshold sets ----
+# ---- L3' D_eff, both threshold sets. Still no enumeration. ----
 print("--- Sec 6 L3' D_eff")
-Q, W, E_, Rr, T, y = [Xc[:, i] for i in range(6)]
-a7 = np.arange(1, K + 1)[None, :]
-d = np.diff(Xc, axis=1) == 1
-run = np.ones(len(Xc), np.int32); cur = np.ones(len(Xc), np.int32)
-for k in range(5): cur = np.where(d[:, k], cur + 1, 1); run = np.maximum(run, cur)
-E2r = ~(Xc[:, 4:, None] == a7[:, None, :]).any(1)
-E3r = (1 + (Xc[:, :, None] < a7[:, None, :]).sum(1)) <= 4
-r1 = ((Q <= 24) & (y >= 11) & (run <= 5) & (Xc.sum(1) >= 39) & (Xc.sum(1) <= 187))[:, None] & E2r & E3r
-chk('K150', "D_eff R1 thresholds", int(r1.sum()), 16242723)
-E2s = ~(Xc[:, 3:, None] == a7[:, None, :]).any(1); E3s = Xc[:, 3:4] >= a7
-s1 = ((Q <= 23) & (y >= 11) & (T - Q > 4) & (y - W > 4) & (Xc.sum(1) >= 41) & (Xc.sum(1) <= 182))[:, None] & E2s & E3s
-chk('K151', "D_eff S1 thresholds", int(s1.sum()), 16202683)
+# R1 (AGENT_INSTRUCTIONS 02.3-02.8): E4 x1<=24, E5 x6>=11, E6 maxrun<=5,
+# E7 39<=sum<=187, E2 C not in {x5,x6}, E3 C<=x4.  Given E3, C<=x4<x5 so E2 is
+# implied: the weight is exactly min(x4,K).
+AR1 = [ALL[0] & set(range(1, 25))] + ALL[1:5] + [ALL[5] & set(range(11, NA + 1))]
+kw1 = dict(maxrun=5, lo=39, hi=187)
+chain = [cw(NA, ALL) * K,
+         cw(NA, AR1[:1] + ALL[1:]) * K,
+         cw(NA, AR1) * K,
+         cw(NA, AR1, maxrun=5) * K,
+         cw(NA, AR1, **kw1) * K,
+         cw(NA, AR1, w={5: lambda v: 6 if v <= K else K,
+                        6: lambda v: 0 if v <= K else 1}, **kw1)
+         + cw(NA, AR1, w={5: lambda v: 5 if v <= K else 6,
+                          6: lambda v: 1 if v <= K else 0}, **kw1),
+         cw(NA, AR1, w=wC, **kw1)]
+chk('K150', 'D_eff R1 chain, strictly decreasing',
+    chain, [16273488, 16261476, 16260006, 16259873, 16251977, 16251578, 16242723])
+# compute_all.py:47-50: E4 x1<=23, E5 x6>=11, E6 (x5-x1>4)&(x6-x2>4),
+# E7 41<=sum<=182, E2 C not in {x4,x5,x6}, E3 x4>=C  ==>  C < x4, weight min(x4-1,K).
+tot = 0
+for x1 in range(1, 24):
+    for x2 in range(x1 + 1, NA + 1):
+        tot += cw(NA, [{x1}, {x2}, ALL[2], ALL[3],
+                       set(range(x1 + 5, NA + 1)),
+                       set(range(max(11, x2 + 5), NA + 1))],
+                  lo=41, hi=182, w={4: lambda v: min(v - 1, K)})
+chk('K151', 'D_eff compute_all thresholds', tot, 16202683)
 
 # ---- Sec 6 rule 6.3 : z, CRT ----
 print('--- Sec 6 rule 6.3')
-B = np.array([[comb(v - 1, k) for v in range(1, NA + 1)] for k in range(7)], dtype=np.int64)
-rank = sum(B[k][Xc[:, k - 1] - 1] for k in range(1, 7))
-chk('K200', 'rank_colex is a bijection onto {0..binom-1}', (len(set(rank.tolist())) == len(Xc)) and int(rank.min()) == 0 and int(rank.max()) == len(Xc) - 1, True)
-N = len(Xc) * K
+NTOT = comb(NA, 6)
+chk('K200', 'rank_colex endpoints and exact inversion (no enumeration; '
+            'exhaustive bijectivity is proved in kim2_code/test_combinadics.py)',
+    (rank_colex((1, 2, 3, 4, 5, 6)) == 0
+     and rank_colex((32, 33, 34, 35, 36, 37)) == NTOT - 1
+     and all(rank_colex(unrank_colex(r, 6)) == r
+             for r in (0, 1, 7, 2324783, NTOT - 2, 1936132, 652687))), True)
+N = comb(NA, 6) * K
 fac = {}; n = N; dd = 2
 while dd * dd <= n:
     while n % dd == 0: fac[dd] = fac.get(dd, 0) + 1; n //= dd
@@ -119,7 +134,7 @@ cl = [16, 3, 49, 11, 17, 37]; pr = 1
 for c in cl: pr *= c
 chk('K202', 'CRT claim Z16 x Z3 x Z49 x Z11 x Z17 x Z37 == N', pr, N)
 chk('K203', 'CRT factors pairwise coprime', all(gcd(a, b) == 1 for i, a in enumerate(cl) for b in cl[i + 1:]), True)
-chk('K204', 'z onto on D_r but not on Omega_r', m4 < N, True)
+chk('K204', 'z onto on D_r but not on Omega_r', cw(NA, ALL, w=wC) < N, True)
 
 # ---- Sec 10 coincidence and M4 per regime ----
 print('--- Sec 10')
