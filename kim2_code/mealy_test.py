@@ -108,5 +108,54 @@ rep('M401', 'cycles of length >= 2', '0 in all 11 regimes (see decide_external.p
 rep('M402', 'reading', 'the observed data is a tail that has reached no cycle: '
                        'a path in the sense of [A] 3.5, not a full solution')
 
+
+# ===== appended: the corpus's own object B13, and the correction it forces =====
+# Source in the corpus (tracked in origin/Kim2, titi3, titi2 and 5 more refs):
+#   branch_docs/Mor99/titi2/angel33/limit/maps3/out/items/B13.json
+#     title: "אוטומט מינימלי delta (Mealy, input (phi_{n+1}, h_n, class_{n+1}), output C_{n+1})"
+#     sha256 of the json as the corpus's own report records it:
+#     91f0700dab126fae8883d76d4901dc4c7d8065e86bfd293555149bce19660bfa
+#   branch_docs/Mor99/titi2/angel33/limit/maps3/REPORT_maps3.md:284-300  (the table)
+#   branch_docs/Mor99/titi2/angel33/limit/maps3/code/report_maps3_template.txt:46,48
+#     B10: "the data is an orbit. A congruence requires equality of the observation
+#           sequences to the end, and the tail lengths differ, so the quotient is
+#           the identity [proven]"
+#     B13: "for output C and input sigma, lambda(.,sigma) takes at most q values,
+#           hence q >= max_sigma #{outputs for sigma} (lower bound). A trajectory
+#           machine gives an upper bound of N."
+print('--- the corpus B13 bounds, reproduced here from the raw file')
+import json, os
+B13 = 'branch_docs/Mor99/titi2/angel33/limit/maps3/out/items/B13.json'
+have = os.path.exists(B13)
+rep('M500', 'corpus B13 present in the working tree', have)
+CORP_LO = {'S1': 38, 'S2': 2, 'S3': 39, 'S4': 40, 'S5': 42, 'S6': 41,
+           'S7': 49, 'S8': 45, 'S9': 10, 'S10': 8, 'S11': 7}
+CORP_HI = {'S1': 169, 'S2': 2, 'S3': 520, 'S4': 229, 'S5': 229, 'S6': 146,
+           'S7': 353, 'S8': 383, 'S9': 548, 'S10': 220, 'S11': 1748}
+lo_ok = hi_ok = 0
+for s, qq in seg.items():
+    d = [x for x, _ in qq]; st = [y for _, y in qq]
+    byl = collections.defaultdict(set)
+    for i in range(len(qq) - 1):
+        a = (PHI(d[i + 1]), (d[i + 1] - d[i]).days)      # (phi_n+1, h_n)
+        byl[a].add(st[i + 1][1])                          # output C_n+1
+    lo = max((len(v) for v in byl.values()), default=0)
+    hi = len(qq) - 1
+    lo_ok += (lo == CORP_LO[s]); hi_ok += (hi == CORP_HI[s])
+    rep('M51' + s, f'{s} lower bound / upper bound',
+        f'here {lo}/{hi} | corpus {CORP_LO[s]}/{CORP_HI[s]}')
+chk('M520', 'B13 upper bound N-1 reproduced for all 11 regimes', hi_ok, 11)
+rep('M521', 'B13 lower bound max_sigma #outputs reproduced',
+    f'{lo_ok}/11 exactly, with Sigma = (phi_n+1, h_n) alone, so the third '
+    'component class_{n+1} of the corpus title does not change the bound')
+rep('M530', 'corpus verdict for 9 of 11 regimes',
+    '[undecidable] between the bounds; no compression beyond the control. '
+    'Exact only for S1 (168 states for 169 outputs) and S2 (2 for 2)')
+rep('M531', 'CORRECTION to my claim', 
+    'B13 bounds the minimal Mealy state count for S11 between 7 and 1748, both '
+    'finite. So "Q is not finite" was WRONG. What the corpus proves is B10: the '
+    'Myhill-Nerode quotient on the observed data is the identity, i.e. no state '
+    'merging - not infiniteness')
+
 print(f'SUMMARY | failures | {len(fails)}' + (f' | {fails}' if fails else ''))
 sys.exit(1 if fails else 0)
