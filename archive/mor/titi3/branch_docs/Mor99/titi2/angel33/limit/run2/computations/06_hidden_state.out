@@ -1,0 +1,19 @@
+records 4558 blocks 26
+input (seg,φ_{n+1}) | output C_{n+1}: distinct inputs=45 distinct outputs=49 | incompatible pairs=925735 | clique lower bound on #states = 519 (verified=True) | upper bound = 4557 (counter)
+    reset-at-each-block variant: incompatible pairs among the 25 block starts = 21 -> NO machine of ANY size with this input resets at every block [('1972-01-04', '1974-01-01'), ('1972-01-04', '1979-01-02'), ('1974-01-01', '1979-01-02')]
+input (seg,φ_{n+1}) | output (x,C)_{n+1}: distinct inputs=45 distinct outputs=4556 | incompatible pairs=951236 | clique lower bound on #states = 760 (verified=True) | upper bound = 4557 (counter)
+    reset-at-each-block variant: incompatible pairs among the 25 block starts = 22 -> NO machine of ANY size with this input resets at every block [('1972-01-04', '1974-01-01'), ('1972-01-04', '1979-01-02'), ('1974-01-01', '1979-01-02')]
+input (seg,φ_{n+1},h_n) | output C_{n+1}: distinct inputs=108 distinct outputs=49 | incompatible pairs=752220 | clique lower bound on #states = 504 (verified=True) | upper bound = 4557 (counter)
+    reset-at-each-block variant: incompatible pairs among the 25 block starts = 3 -> NO machine of ANY size with this input resets at every block [('1972-01-04', '1979-01-02'), ('2005-09-27', '2006-12-12'), ('2020-05-02', '2025-06-28')]
+input (seg,φ_{n+1},h_n) | output (x,C)_{n+1}: distinct inputs=108 distinct outputs=4556 | incompatible pairs=772579 | clique lower bound on #states = 712 (verified=True) | upper bound = 4557 (counter)
+    reset-at-each-block variant: incompatible pairs among the 25 block starts = 3 -> NO machine of ANY size with this input resets at every block [('1972-01-04', '1979-01-02'), ('2005-09-27', '2006-12-12'), ('2020-05-02', '2025-06-28')]
+input (seg,φ_{n+1},h_n,cls_{n+1}) | output C_{n+1}: distinct inputs=112 distinct outputs=49 | incompatible pairs=751120 | clique lower bound on #states = 504 (verified=True) | upper bound = 4557 (counter)
+    reset-at-each-block variant: incompatible pairs among the 25 block starts = 3 -> NO machine of ANY size with this input resets at every block [('1972-01-04', '1979-01-02'), ('2005-09-27', '2006-12-12'), ('2020-05-02', '2025-06-28')]
+input (seg,φ_{n+1},h_n,cls_{n+1}) | output (x,C)_{n+1}: distinct inputs=112 distinct outputs=4556 | incompatible pairs=771342 | clique lower bound on #states = 712 (verified=True) | upper bound = 4557 (counter)
+    reset-at-each-block variant: incompatible pairs among the 25 block starts = 3 -> NO machine of ANY size with this input resets at every block [('1972-01-04', '1979-01-02'), ('2005-09-27', '2006-12-12'), ('2020-05-02', '2025-06-28')]
+
+=== description length: what a keyed generator would have to reproduce ===
+Σ log2 K over 4558 records = 18426.1 bits;  Σ log2 |Ω_n| = 116590.6 bits
+A generator with a fixed algorithm and a b-bit key yields at most 2^b sequences; for b < these totals most sequences are not in its image,
+but deciding whether THIS sequence is in the image requires the algorithm itself (and 2^b work). [הוכח, ספירה]
+DONE exit=0

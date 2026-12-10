@@ -1,0 +1,107 @@
+From 22168715a2a69a8b2d95c6e3e1779c4e92f68f3d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 20:40:42 +0000
+Subject: [PATCH 09/77] Mark limit runs interrupted by machine restart
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel33/SUPERVISOR_LOG.md                        | 1 +
+ angel33/limit/computations/05_mealy_S1.out       | 2 ++
+ angel33/limit/computations/05_mealy_S10.out      | 2 ++
+ angel33/limit/computations/05_mealy_S7.out       | 1 +
+ angel33/limit/computations/05_mealy_S8.out       | 1 +
+ angel33/limit/computations/05_mealy_S9.out       | 1 +
+ angel33/limit/computations/05b_mealy_ext_S10.out | 1 +
+ angel33/limit/computations/05b_mealy_ext_S7.out  | 1 +
+ angel33/limit/computations/05b_mealy_ext_S8.out  | 1 +
+ angel33/limit/computations/05b_mealy_ext_S9.out  | 1 +
+ 10 files changed, 12 insertions(+)
+
+diff --git a/angel33/SUPERVISOR_LOG.md b/angel33/SUPERVISOR_LOG.md
+index 96b9376..1f4022a 100644
+--- a/angel33/SUPERVISOR_LOG.md
++++ b/angel33/SUPERVISOR_LOG.md
+@@ -9,3 +9,4 @@
+ | 2026-12-01 20:22 | Claude: מיפוי שיטתי של המערכת (system_map/SYSTEM_MAP.md + m1_map). הריצה הסתיימה (DONE). |
+ | 2026-12-01 20:23 | תיקון: נמצאו 9 ריצות Mealy מנותקות של limit שעדיין רצות (05_mealy S1,S7,S8,S9,S10 ו-05b S7–S10), אף שקודם נרשם שאין תהליכים פעילים. לא נעצרו. |
+ | 2026-12-01 20:25 | לבקשת המשתמשת הוסרו הנחות סמויות מהניסוח ('הגרלה', 'מאגר', 'נלקח', 'שגיאת רישום'). הן הוחלפו במונחים של הנתונים עצמם: רשומה, תחום, ערך. המספרים לא השתנו. |
++| 2026-12-01 20:40 | המכונה הופעלה מחדש. 9 ריצות Mealy של limit נעצרו באמצע. הפלטים שלהן סומנו INTERRUPTED. |
+diff --git a/angel33/limit/computations/05_mealy_S1.out b/angel33/limit/computations/05_mealy_S1.out
+index 877a7b9..7120c7b 100644
+--- a/angel33/limit/computations/05_mealy_S1.out
++++ b/angel33/limit/computations/05_mealy_S1.out
+@@ -12,3 +12,5 @@ segment S1: blocks 1, output steps 169, inputs 1, output alphabet 38
+   k=11: UNSAT  vars=2398 clauses=40001  time=7.1s
+   k=12: UNSAT  vars=2628 clauses=46784  time=28.1s
+   k=13: UNSAT  vars=2860 clauses=54107  time=126.2s
++  k=14: UNSAT  vars=3094 clauses=61973  time=698.8s
++INTERRUPTED: התהליך נעצר בהפעלה מחדש של המכונה (נמצא 2026-12-01 20:40 UTC). הפלט חלקי ואינו תוצאה סופית.
+diff --git a/angel33/limit/computations/05_mealy_S10.out b/angel33/limit/computations/05_mealy_S10.out
+index f8ad5c1..3aa3263 100644
+--- a/angel33/limit/computations/05_mealy_S10.out
++++ b/angel33/limit/computations/05_mealy_S10.out
+@@ -11,3 +11,5 @@ segment S10: blocks 1, output steps 220, inputs 8, output alphabet 8
+   k=10: UNSAT  vars=3640 clauses=40141  time=2.0s
+   k=11: UNSAT  vars=4092 clauses=48632  time=7.6s
+   k=12: UNSAT  vars=4560 clauses=58037  time=45.2s
++  k=13: UNSAT  vars=5044 clauses=68380  time=700.8s
++INTERRUPTED: התהליך נעצר בהפעלה מחדש של המכונה (נמצא 2026-12-01 20:40 UTC). הפלט חלקי ואינו תוצאה סופית.
+diff --git a/angel33/limit/computations/05_mealy_S7.out b/angel33/limit/computations/05_mealy_S7.out
+index 2083aa1..b26b2f6 100644
+--- a/angel33/limit/computations/05_mealy_S7.out
++++ b/angel33/limit/computations/05_mealy_S7.out
+@@ -12,3 +12,4 @@ segment S7: blocks 3, output steps 351, inputs 10, output alphabet 49
+   k=11: UNSAT  vars=10461 clauses=201148  time=11.5s
+   k=12: UNSAT  vars=11532 clauses=227004  time=39.1s
+   k=13: UNSAT  vars=12623 clauses=254257  time=186.2s
++INTERRUPTED: התהליך נעצר בהפעלה מחדש של המכונה (נמצא 2026-12-01 20:40 UTC). הפלט חלקי ואינו תוצאה סופית.
+diff --git a/angel33/limit/computations/05_mealy_S8.out b/angel33/limit/computations/05_mealy_S8.out
+index e020b21..a1e67f2 100644
+--- a/angel33/limit/computations/05_mealy_S8.out
++++ b/angel33/limit/computations/05_mealy_S8.out
+@@ -10,3 +10,4 @@ segment S8: blocks 2, output steps 382, inputs 10, output alphabet 45
+   k=9: UNSAT  vars=8298 clauses=140784  time=9.3s
+   k=10: UNSAT  vars=9320 clauses=162994  time=28.4s
+   k=11: UNSAT  vars=10362 clauses=186636  time=363.4s
++INTERRUPTED: התהליך נעצר בהפעלה מחדש של המכונה (נמצא 2026-12-01 20:40 UTC). הפלט חלקי ואינו תוצאה סופית.
+diff --git a/angel33/limit/computations/05_mealy_S9.out b/angel33/limit/computations/05_mealy_S9.out
+index 499ff06..e7fd303 100644
+--- a/angel33/limit/computations/05_mealy_S9.out
++++ b/angel33/limit/computations/05_mealy_S9.out
+@@ -11,3 +11,4 @@ segment S9: blocks 3, output steps 546, inputs 13, output alphabet 10
+   k=10: UNSAT  vars=8060 clauses=96709  time=24.9s
+   k=11: UNSAT  vars=9009 clauses=116731  time=6.0s
+   k=12: UNSAT  vars=9984 clauses=138801  time=235.3s
++INTERRUPTED: התהליך נעצר בהפעלה מחדש של המכונה (נמצא 2026-12-01 20:40 UTC). הפלט חלקי ואינו תוצאה סופית.
+diff --git a/angel33/limit/computations/05b_mealy_ext_S10.out b/angel33/limit/computations/05b_mealy_ext_S10.out
+index d454a88..027794f 100644
+--- a/angel33/limit/computations/05b_mealy_ext_S10.out
++++ b/angel33/limit/computations/05b_mealy_ext_S10.out
+@@ -1 +1,2 @@
+ segment S10: blocks 1, output steps 220, inputs 8, output alphabet 8
++INTERRUPTED: התהליך נעצר בהפעלה מחדש של המכונה (נמצא 2026-12-01 20:40 UTC). הפלט חלקי ואינו תוצאה סופית.
+diff --git a/angel33/limit/computations/05b_mealy_ext_S7.out b/angel33/limit/computations/05b_mealy_ext_S7.out
+index 050e7a2..e1e75f5 100644
+--- a/angel33/limit/computations/05b_mealy_ext_S7.out
++++ b/angel33/limit/computations/05b_mealy_ext_S7.out
+@@ -1 +1,2 @@
+ segment S7: blocks 3, output steps 351, inputs 10, output alphabet 49
++INTERRUPTED: התהליך נעצר בהפעלה מחדש של המכונה (נמצא 2026-12-01 20:40 UTC). הפלט חלקי ואינו תוצאה סופית.
+diff --git a/angel33/limit/computations/05b_mealy_ext_S8.out b/angel33/limit/computations/05b_mealy_ext_S8.out
+index 9b1ed63..231f099 100644
+--- a/angel33/limit/computations/05b_mealy_ext_S8.out
++++ b/angel33/limit/computations/05b_mealy_ext_S8.out
+@@ -1 +1,2 @@
+ segment S8: blocks 2, output steps 382, inputs 10, output alphabet 45
++INTERRUPTED: התהליך נעצר בהפעלה מחדש של המכונה (נמצא 2026-12-01 20:40 UTC). הפלט חלקי ואינו תוצאה סופית.
+diff --git a/angel33/limit/computations/05b_mealy_ext_S9.out b/angel33/limit/computations/05b_mealy_ext_S9.out
+index 76be150..87b3e83 100644
+--- a/angel33/limit/computations/05b_mealy_ext_S9.out
++++ b/angel33/limit/computations/05b_mealy_ext_S9.out
+@@ -1 +1,2 @@
+ segment S9: blocks 3, output steps 546, inputs 13, output alphabet 10
++INTERRUPTED: התהליך נעצר בהפעלה מחדש של המכונה (נמצא 2026-12-01 20:40 UTC). הפלט חלקי ואינו תוצאה סופית.
+-- 
+2.43.0
+

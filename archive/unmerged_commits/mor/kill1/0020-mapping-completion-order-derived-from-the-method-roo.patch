@@ -1,0 +1,98 @@
+From d3a67b9df6bfc302442cb47514cdea40169e8fe1 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 11:21:41 +0000
+Subject: [PATCH 20/64] =?UTF-8?q?mapping:=20completion=20order=20derived?=
+ =?UTF-8?q?=20from=20the=20method=20(roots=20first,=20no=20placeholders)?=
+ =?UTF-8?q?=20+=20deterministic=20=C2=A7-reference=20extractor?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/ORDER.md                 | 35 ++++++++++++++++++++++++++++++++
+ mapping/depgraph/section_refs.py | 29 ++++++++++++++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 mapping/ORDER.md
+ create mode 100644 mapping/depgraph/section_refs.py
+
+diff --git a/mapping/ORDER.md b/mapping/ORDER.md
+new file mode 100644
+index 0000000..c298ca8
+--- /dev/null
++++ b/mapping/ORDER.md
+@@ -0,0 +1,35 @@
++# סדר ההשלמה: מה נשאר, ובאיזה סדר (לפי השיטות שנבחרו)
++
++**הבסיס לכל הקביעות כאן:**
++- **`depgraph/section_refs.py`:** חילוץ דטרמיניסטי של הפניות § בתוך 06 (titi3 ‏e8b84db). זו המקבילה לכלל D2 של KnowTeX, שאושר בטבלה כעזר.
++- **`depgraph/nodes.tsv`:** מה כבר בגרף.
++- **מיקום המזהים ב-06:** לפי grep.
++
++## עקרון הקדימות (נגזר מהשיטה)
++ב-Blueprint, פריט "ניתן לניסוח" (can_state) רק כשכל התלויות שלו קיימות. בנוסף, הכלל שלך הוא: **בלי ממלאי מקום**. לכן ממפים **מהשורשים לעלים**. סעיף נכנס לגרף רק אחרי כל הסעיפים שהוא נשען עליהם.
++- **תיקון:** הסדר שהצעתי קודם (§6 → §11 → §0–§2) הפוך לעיקרון הזה. הוא לא תקף.
++
++## הסדר
++
++| שלב | מה | למה דווקא עכשיו (ההפניות שנמצאו) | מזהים שנכנסים בשלב הזה |
++|---|---|---|---|
++| **0** | **ההכרעה שלך:** האם פריטים עם התג [נקבע] הם החלטות שדורשות הוכחה | משפיע על הסוג של §1–§2 ושל פריטים שכבר בגרף (M1–M4, ‏A1, ‏D1). בלי ההכרעה, המיפוי יידרש מחדש | — |
++| **1** | הכרעות פתוחות שהסעיף שלהן כבר בגרף | אין להן תלות בסעיף חסר | ‏P12 (§10.7), ‏P15 (§10.6–§10.7), ‏P13 (בלי סעיף), ‏N05 ו-N06 (שורה 673, ‏§10.3) |
++| **2** | שורשים: §2, ‏§0, ‏§1.1, ‏§1.1א, ‏§1.2א | אין בהם הפניה לסעיף חסר | — |
++| **3** | ‏§1.2 | מפנה ל-§0 | — |
++| **4** | ‏§3.6, ‏§3.10, ‏§5.3א, ‏§10.2 | אין בהם הפניה לסעיף חסר | ‏P4 (‏Bas, ‏§3.10), ‏N1 (שורה 506) |
++| **5** | ‏§6 | מגדיר את Φ, ‏m, ‏μ, ‏rank, ‏z, ‏P_r. ‏§6.14 מפנה ל-§11 | התלויות של E1, ‏E2 (μ, ‏rank) |
++| **6** | ‏§11 | משתמש ב-Φ (3 מופעים) וב-P₁₂₈ (9) מ-§6. לכן אחרי §6 | ‏P7, ‏P14, והתלות של E4 |
++| **7** | ‏§1.3, ואחריו §1.4 | ‏§1.3 מפנה ל-§3.10 ול-§6; ‏§1.4 מפנה ל-§1.3 | ‏P8 (§1.4) |
++| **8** | ‏§12 | אין בו הפניות. [C] הכותרת שלו היא "סיכום", ולכן הוא נשען בפועל על הסעיפים הקודמים | — |
++| **9** | ‏§13.1–§13.4, ‏§13.6 | אין בהם הפניה לסעיף חסר | ‏N1, ‏N2 (שורות 945–946) |
++| **10** | ‏§11.1 ו-§13.5 **יחד** | מפנים זה לזה (הפניה הדדית) | ‏D-2, ‏D-3, ‏D-4, ‏D-5 (שורות 955–958); ‏N05, ‏N06 (שורה 966); התלות של P11 |
++| **11** | ‏§3.12 | מפנה ל-§13.5 | ‏D-3 (שורה 366) |
++| **12** | ‏§15.1 (הנוסח שלך) | אין בו הפניות. מצטרף לצמתי P1–P6 | — |
++| **13** | **שיטה 2:** הצמדת מושגי ה-FCA של audit_matrix לצמתים | אפשרי רק אחרי שלב 9, כי עשר הבדיקות של §13.1 הן מה שמחבר בין הטבלה לגרף | — |
++| **14** | **אחרי שהמיפוי מסתיים** (הנחיה שלך): חילוץ תכונות מהקוד, ‏FCA על הקטלוג, בדיקות בלתי תלויות, הסוקרת, וטיפול ב-44 הפערים (ובפערים שיתווספו) | — | — |
++
++## מגבלות החילוץ (נבדקו ידנית)
++- **החמצה:** ב-E4 יש הפניה ל-"§11" אחרי "AUDIT_77; ", והחילוץ דילג עליה בטעות. התלות נכונה, והיא מופיעה בשלב 6.
++- **הפניה מדומה:** ב-E7 וב-E23, "titi2 §12–§13" זוהתה כהפניה פנימית ל-§13, אבל זו הפניה למסמך חיצוני. התעלמתי ממנה.
++- **החילוץ מוצא רק הפניות מפורשות.** תלות במושג שהוגדר במקום אחר נבדקת לפי מופעי הסימן, כמו Φ ו-P₁₂₈ ב-§11. זו בדיוק המגבלה ש-KnowTeX מציין לגבי D2.
+diff --git a/mapping/depgraph/section_refs.py b/mapping/depgraph/section_refs.py
+new file mode 100644
+index 0000000..391f027
+--- /dev/null
++++ b/mapping/depgraph/section_refs.py
+@@ -0,0 +1,29 @@
++#!/usr/bin/env python3
++"""Deterministic §-reference extraction (KnowTeX rule D2 analogue, the optional aid in the method table).
++Prints, for every 06 section not yet in the graph, the internal § references it contains.
++Known limits: refs preceded by an external document name are skipped by a regex; a § right after
++"AUDIT_77; " is skipped wrongly (E4 -> §11), and "titi2 §12–§13" yields a false internal §13.
++usage: run from mapping/: section_refs.py <titi3 worktree>"""
++import re,csv,sys
++W=sys.argv[1]
++doc=open(W+'/robot/06_LAWS_DEFINITIONS_S.md',encoding='utf-8').read().split('\n')
++H=[(i+1,l) for i,l in enumerate(doc) if re.match(r'^#{2,3} ',l)]
++key=lambda h:(re.match(r'^#{2,3} (\d+(?:\.\d+)?א?)',h) or [None,None])[1]
++secs=[(key(h),ln,(H[k+1][0]-1 if k+1<len(H) else len(doc))) for k,(ln,h) in enumerate(H)]
++keys={s[0] for s in secs}
++EXT=re.compile(r'(titi2|DEFINITIONS|robot|REPORT|profile|time_layer|v6|FINAL|ממצאים|SYSTEM_MAP|limit|AUDIT|Tomi|`)[^§|]{0,12}$')
++def refs(text,own):
++    out=set()
++    for m in re.finditer(r'§(\d+(?:\.\d+)?א?)',text):
++        if EXT.search(text[max(0,m.start()-25):m.start()]): continue
++        r=m.group(1); r=r if r in keys else r.split('.')[0]
++        if r in keys and r!=own: out.add(r)
++    return sorted(out)
++nodes=list(csv.DictReader(open('depgraph/nodes.tsv',encoding='utf-8'),delimiter='\t'))
++nl=[int(n['line']) for n in nodes if n['file']=='06']
++unc=[s for s in secs if not any(s[1]<=x<=s[2] for x in nl) and s[0] not in('16','16.1')]
++uk={s[0] for s in unc}
++for s in unc:
++    r=refs('\n'.join(doc[s[1]:s[2]]),s[0])
++    print(f"§{s[0]:5} internal refs={r}  -> to uncovered={sorted(set(r)&uk)}")
++print('mapped nodes -> uncovered (internal only):',{n['id']:sorted(set(refs(doc[int(n['line'])-1],''))&uk) for n in nodes if n['file']=='06' and set(refs(doc[int(n['line'])-1],''))&uk})
+-- 
+2.43.0
+

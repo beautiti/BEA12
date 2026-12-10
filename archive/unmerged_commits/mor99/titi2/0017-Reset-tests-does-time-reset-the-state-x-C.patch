@@ -1,0 +1,108 @@
+From 537df1f1ba1c60234f40cd3f73acef071d7c2f1b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 21:56:46 +0000
+Subject: [PATCH 17/77] Reset tests: does time reset the state (x,C)?
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel33/SUPERVISOR_LOG.md                     |   1 +
+ angel33/exports/angel33_package.zip           | Bin 562997 -> 566099 bytes
+ angel33/reset/computations/r1_reset_tests.py  |  45 ++++++++++++++++++
+ .../reset/computations/r1_reset_tests_out.txt |  20 ++++++++
+ 4 files changed, 66 insertions(+)
+ create mode 100644 angel33/reset/computations/r1_reset_tests.py
+ create mode 100644 angel33/reset/computations/r1_reset_tests_out.txt
+
+diff --git a/angel33/SUPERVISOR_LOG.md b/angel33/SUPERVISOR_LOG.md
+index d75abd3..966315e 100644
+--- a/angel33/SUPERVISOR_LOG.md
++++ b/angel33/SUPERVISOR_LOG.md
+@@ -17,3 +17,4 @@
+ | 2026-12-01 21:23 | transfer/t1: ספירה של מה שמופיע בפועל ברשומה n+1 מתוך רשומה n. הריצה הסתיימה (DONE). |
+ | 2026-12-01 21:25 | transfer/DECISIONS_FROM_TRANSFER.md: ההחלטות ה1–ה10. החבילה נארזה מחדש. |
+ | 2026-12-01 21:50 | influence/i1: השפעת id mod q, היום בשבוע ו-x על C, על כל S1–S11, כולל ביקורת (id של הרשומה הבאה). הריצה הסתיימה (DONE). |
++| 2026-12-01 21:56 | reset/r1: בדיקה אם הזמן מאפס את (x, C), על כל S1–S11. הריצה הסתיימה (DONE). |
+diff --git a/angel33/exports/angel33_package.zip b/angel33/exports/angel33_package.zip
+index c87c7d9..3e03f64 100644
+Binary files a/angel33/exports/angel33_package.zip and b/angel33/exports/angel33_package.zip differ
+diff --git a/angel33/reset/computations/r1_reset_tests.py b/angel33/reset/computations/r1_reset_tests.py
+new file mode 100644
+index 0000000..444920b
+--- /dev/null
++++ b/angel33/reset/computations/r1_reset_tests.py
+@@ -0,0 +1,45 @@
++# Does time RESET the state (x,C)? Whole system S1-S11. Three exact tests.
++# Reset points: (B) regime boundary, (G) long interval (h>=14 weekly / h>=7 two-slot), (Y) 1 January (yearly id era), (W) start of Hebrew week (version B).
++import csv,sys,datetime as dt,collections as co
++from math import comb
++R=list(csv.DictReader(open(sys.argv[1]))); N=len(R)
++D=[dt.date.fromisoformat(r['date']) for r in R]; T=[d.toordinal() for d in D]; PH=[d.weekday() for d in D]
++X=[tuple(sorted(int(r[k]) for k in ('Q','W','E','R','T','y'))) for r in R]
++C=[int(r['Abc']) for r in R]; NA=[int(r['N_A']) for r in R]; K=[int(r['K']) for r in R]; S=[r['segment'] for r in R]
++J=[sum(v<C[n] for v in X[n]) for n in range(N)]
++WEEKLY={'S1','S2','S3','S4','S5','S6','S7'}
++def kind(n):   # kind of transition n -> n+1
++    h=T[n+1]-T[n]
++    if S[n]!=S[n+1]: return 'B'
++    if (S[n] in WEEKLY and h>=14) or (S[n] not in WEEKLY and h>=7): return 'G'
++    if D[n+1].year!=D[n].year and D[n+1]<dt.date(1999,8,31): return 'Y'
++    wk=lambda d:d-dt.timedelta(days=(d.weekday()+2)%7)
++    if wk(D[n+1])!=wk(D[n]): return 'W'
++    return 'none'
++K_=[kind(n) for n in range(N-1)]
++P=print
++P('transition kinds:',dict(co.Counter(K_)))
++# ---- TEST 1: reset to a FIXED initial state. If time resets (x,C) to one state q0 and the next state is a deterministic function of (q0, first input),
++# then reset points with the same first input (phi_{n+1}, h_n) and the same space must produce the same record n+1.
++P('\nTEST 1 — reset to one fixed initial state, deterministic in the first input (φ_{n+1}, h_n), same space (N_A,K):')
++for kd in ('B','G','Y','W'):
++    grp=co.defaultdict(set)
++    for n in range(N-1):
++        if K_[n]==kd: grp[(NA[n+1],K[n+1],PH[n+1],T[n+1]-T[n])].add((X[n+1],C[n+1]))
++    pairs=sum(1 for v in grp.values() if len(v)>1)
++    P(f"  {kd}: reset points={sum(1 for k in K_ if k==kd)} groups with same input={sum(1 for v in grp.values())} groups with DIFFERENT outputs={pairs} -> {'REFUTED' if pairs else 'not refuted (no group with 2 points)' }")
++# ---- TEST 2: are first records after a reset identical or share anything beyond other records?
++P('\nTEST 2 — first records after resets: identical states / identical C / identical j among them')
++for kd in ('B','G','Y'):
++    firsts=[n+1 for n in range(N-1) if K_[n]==kd]
++    P(f"  {kd}: n={len(firsts)} distinct x={len({X[m] for m in firsts})} distinct C={len({C[m] for m in firsts})} C values={sorted(C[m] for m in firsts)}")
++# ---- TEST 3: carry-over across reset transitions vs ordinary transitions (exact counts) + combinatorial reference 36/N_A
++P('\nTEST 3 — carry-over |x_n ∩ x_{n+1}|, C kept, j kept: by transition kind (counts)')
++for kd in ('none','W','Y','G','B'):
++    ns=[n for n in range(N-1) if K_[n]==kd]
++    if not ns: continue
++    ov=co.Counter(len(set(X[n])&set(X[n+1])) for n in ns)
++    tot=sum(len(set(X[n])&set(X[n+1])) for n in ns)
++    ref=sum(36/NA[n+1] for n in ns)   # exact average overlap of x_n with ALL 6-subsets of [1..N_A] = 36/N_A, summed
++    P(f"  {kd}: transitions={len(ns)} overlap counts={dict(sorted(ov.items()))} total shared values={tot} | space reference (Σ 36/N_A)={ref:.1f} | C kept={sum(C[n]==C[n+1] for n in ns if S[n]==S[n+1])} j kept={sum(J[n]==J[n+1] for n in ns if S[n]==S[n+1])}")
++P('DONE')
+diff --git a/angel33/reset/computations/r1_reset_tests_out.txt b/angel33/reset/computations/r1_reset_tests_out.txt
+new file mode 100644
+index 0000000..905fbfb
+--- /dev/null
++++ b/angel33/reset/computations/r1_reset_tests_out.txt
+@@ -0,0 +1,20 @@
++transition kinds: {'W': 2963, 'Y': 27, 'B': 10, 'G': 15, 'none': 1542}
++
++TEST 1 — reset to one fixed initial state, deterministic in the first input (φ_{n+1}, h_n), same space (N_A,K):
++  B: reset points=10 groups with same input=10 groups with DIFFERENT outputs=0 -> not refuted (no group with 2 points)
++  G: reset points=15 groups with same input=13 groups with DIFFERENT outputs=2 -> REFUTED
++  Y: reset points=27 groups with same input=5 groups with DIFFERENT outputs=5 -> REFUTED
++  W: reset points=2963 groups with same input=69 groups with DIFFERENT outputs=44 -> REFUTED
++
++TEST 2 — first records after resets: identical states / identical C / identical j among them
++  B: n=10 distinct x=10 distinct C=9 C values=[2, 6, 8, 8, 10, 12, 17, 19, 35, 46]
++  G: n=15 distinct x=15 distinct C=11 C values=[1, 2, 2, 3, 4, 4, 5, 6, 6, 7, 7, 10, 13, 22, 26]
++  Y: n=27 distinct x=27 distinct C=17 C values=[1, 1, 3, 3, 4, 6, 8, 19, 21, 21, 21, 22, 28, 30, 30, 31, 32, 32, 36, 37, 37, 37, 38, 38, 40, 40, 41]
++
++TEST 3 — carry-over |x_n ∩ x_{n+1}|, C kept, j kept: by transition kind (counts)
++  none: transitions=1542 overlap counts={0: 476, 1: 683, 2: 300, 3: 77, 4: 6} total shared values=1538 | space reference (Σ 36/N_A)=1491.7 | C kept=176 j kept=619
++  W: transitions=2963 overlap counts={0: 998, 1: 1320, 2: 526, 3: 112, 4: 6, 6: 1} total shared values=2738 | space reference (Σ 36/N_A)=2689.1 | C kept=175 j kept=781
++  Y: transitions=27 overlap counts={0: 8, 1: 10, 2: 8, 3: 1} total shared values=29 | space reference (Σ 36/N_A)=23.1 | C kept=0 j kept=3
++  G: transitions=15 overlap counts={0: 6, 1: 7, 2: 2} total shared values=11 | space reference (Σ 36/N_A)=14.0 | C kept=2 j kept=4
++  B: transitions=10 overlap counts={0: 5, 1: 3, 2: 1, 3: 1} total shared values=8 | space reference (Σ 36/N_A)=9.0 | C kept=0 j kept=0
++DONE
+-- 
+2.43.0
+

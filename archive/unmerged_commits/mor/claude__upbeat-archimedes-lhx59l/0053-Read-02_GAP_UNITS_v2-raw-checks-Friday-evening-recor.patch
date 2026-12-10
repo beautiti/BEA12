@@ -1,0 +1,135 @@
+From ff6cb0e69c35c1005d5c067525cd8743d03e789b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 10:36:28 +0000
+Subject: [PATCH 53/72] Read 02_GAP_UNITS_v2; raw checks (Friday-evening
+ record, Q=24, next-step Hebrew date)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/sources_inventory/FULL_LIST.tsv          |  5 +++++
+ mapping/sources_inventory/FULL_LIST.tsv.sig      |  2 +-
+ mapping/sources_inventory/build_full_list.py     |  2 ++
+ mapping/sources_inventory/build_full_list.py.sig |  2 +-
+ mapping/sources_inventory/check_gap_units_v2.py  | 16 ++++++++++++++++
+ .../sources_inventory/check_gap_units_v2.py.sig  |  1 +
+ .../sources_inventory/check_gap_units_v2_out.txt |  4 ++++
+ .../check_gap_units_v2_out.txt.sig               |  1 +
+ mapping/sources_inventory/gap_units_v2_items.tsv |  6 ++++++
+ .../sources_inventory/gap_units_v2_items.tsv.sig |  1 +
+ 10 files changed, 38 insertions(+), 2 deletions(-)
+ create mode 100644 mapping/sources_inventory/check_gap_units_v2.py
+ create mode 100644 mapping/sources_inventory/check_gap_units_v2.py.sig
+ create mode 100644 mapping/sources_inventory/check_gap_units_v2_out.txt
+ create mode 100644 mapping/sources_inventory/check_gap_units_v2_out.txt.sig
+ create mode 100644 mapping/sources_inventory/gap_units_v2_items.tsv
+ create mode 100644 mapping/sources_inventory/gap_units_v2_items.tsv.sig
+
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv b/mapping/sources_inventory/FULL_LIST.tsv
+index 160b90f..01160f0 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv
++++ b/mapping/sources_inventory/FULL_LIST.tsv
+@@ -21708,3 +21708,8 @@ M2-0	maps2_items.tsv (read; checked on raw)	C__REPORT_maps2.md §0	definitions a
+ M2-S	maps2_items.tsv (read; checked on raw)	C__REPORT_maps2.md summary table	as written (status per map × regime)	S1–S11	M1 (face projection / boundary restriction): (a) m^x_n → m^x_{n+1} refuted in S3, S9, S10, undecidable elsewhere (all keys distinct); (b) no face π_G (255 for m, 127 for m^x, with/without (φ,h,class)) determines π_G(m_{n+1}) beyond control in any regime (proved 0 of 764); (c) between regimes: coordinate maps A·m + c impossible when S′ < S (S1→S2, S7→S8, S8→S9), exist but non-injective at S2→S3 (126) and S3→S4 (96), refuted elsewhere; constant affine map always exists (trivial). M2 (adjacent transposition / order isomorphism on x ∪ {C}): refuted in all regimes except S2; generated subgroup S₇ in type I, order 120 in S9, 24 in S10/S11, 2 in S2 — equivalent to static bounds j ≤ 4 / j ≤ 3 / j ≤ 1. M3 (non-expansive selector f_h): refuted in every regime except S2 (L₁ violations S1 6,670/14,196 L = 23/3 … S11 246,882/509,039 L = 35/2; Lipschitz 6.3–35)	M1a distinct keys: S3 519/520, S9 547/548, S10 219/220, all others distinct; |Δj| > 1 transitions S1 105 … S11 194, S2 0; M3 S1 6,670/14,196 L = 23/3; S11 246,882/509,039 L = 35/2 (state = m type I, (m^x, C) type II, L₁) → REPRODUCED (M1a keys, M2 Δj, M3 S1 and S11 exactly); "largest violation" example differs because I report max ratio (S1 6926→6927 vs 7143→7144, 6→46) while the source reports another pair (6912/6933, 10→60)
+ M2-LEM	maps2_items.tsv (read; checked on raw)	C__REPORT_maps2.md M2 lemma	[הוכחה] as written	S1–S11	since x is sorted the order pattern of y is fixed by j; w_n = g_{n+1}g_n⁻¹ is the cycle moving C from place j_n+1 to j_{n+1}+1: identity ⇔ Δj = 0, adjacent transposition ⇔ |Δj| = 1, else cycle of length |Δj|+1; the only order isomorphism between two 7-chains is the rank map, preserving Cs place ⇔ Δj = 0. Example S1 6801→6802: j 0→6, w a 7-cycle; (d) key (j=0, φ=2, h=7, R) → j_{n+1} = 6 (6801→6802) and 2 (6806→6807)	S1 6801→6802 j 0→6; 6806→6807 j 0→2; 6801 is a Tuesday (φ=2 in Sunday=0) → REPRODUCED
+ M2-THM	maps2_items.tsv (read; checked on raw)	C__REPORT_maps2.md M3 theorem	[הוכחה] as written	S1–S11	a non-expansive selector f_h: D_h → Ω with f_h(s_n) = s_{n+1} exists iff for all n, n′ with h_n = h_{n′} = h: d(s_{n+1}, s_{n′+1}) ≤ d(s_n, s_{n′}); every violating pair refutes every selector on a larger domain; F_h(m_n) = Ω (no proved law links next state to h or m_n; j bounds in type II are not laws, equivalent to control); |F_h| = C(N_A,7) type I (S1 15,380,937), C(N_A,6)·K type II	theorem is elementary (restriction argument) → RECORDED (proof checked by reading). Note: here type-I |Ω| = C(N_A,7) (unmarked), as maps3, vs LIMIT marked
++GU-1	gap_units_v2_items.tsv (read; checked on raw)	C__02_GAP_UNITS_v2.md §1	[פתוח] (gap units, as written)	S11	central gap: closed form of the x-component of T not formulated (T exists only extensionally, 1,748 pairs); selection operator inside 𝒞_{n+1} not found; next step f(z₁₇₄₈) undetermined: 𝒞₁₇₄₉ = 16,244,296 of 16,273,488 (factor 1.0018), best cone reduces only in Mon→Sat (9 transitions); determinism not corroborated (no state repeats ⇒ "0 contradictions" vacuous; f as a table is a tautology)	𝒞₁₇₄₉ not recomputed → OPEN (as written)
++GU-6	gap_units_v2_items.tsv (read; checked on raw)	C__02_GAP_UNITS_v2.md §6	[סתירה] (as written)	S11 / pasted texts	unresolved: two threshold systems for E2–E7 (spec |D_eff| 16,202,683 with 1,743 S11 records passing vs R1 16,242,723 with 1,749 — R1 defined at S11 extremes); contract "Abc ∉ x" vs 294 records; Ω_S = 14,821,216 without source; 51,965 unknown; time-coupling decisions differ by version (v2 Σ_N; v3–v5 B/C; v5 audit A; v6 mechanical C; v6 gate A; v6 other NOT A (117); v6 new NOT A (223); MASTER NOT A (6); comparison B) — no meta-rule; pasted texts use statistical models (regression, normal ε, "Lyapunov −0.636"), toolbox numbers vs repo (z range 1,270–45,600, counts 2,045/851/1,662, future date 2026-12-05); base space {Tue, Sat} only rejected (232 other days); φ convention (Sunday = 0 vs Tuesday = 0 vs days from 2011-03-01; s11.json in old convention); obsolete findings still in old files (reverse-time directional findings, "deterministic: yes", "ΔRank mod 7", "Aut ≅ ℤ₂×ℤ₂", attractor/restoring force/oscillator)	294 and 232 reproduced; 2,045/851/1,662 DO match raw by calendar periods (TG-8.3); |D_eff| values not recomputed (threshold definitions not in this file) → PARTLY REPRODUCED — note the toolbox counts match by period boundaries
++GU-7	gap_units_v2_items.tsv (read; checked on raw)	C__02_GAP_UNITS_v2.md §7	[מגבלת שיטה] / [תלוי פרשנות]	S11	hidden assumptions and limits: H1 x as unordered set; H2 all C(37,6) possible with 37 = observed maximum; H3 label symmetry, 37 ≡ 1 (mod 37, AGL); H4 coverage/sampling framing; H5–H7 general position, comparison to uniform frequencies, product Ω assuming independence; D with K = 7 inferred from observed range, not given a priori; A1 (v4) lattice structure on values 1..37 (differences meaningful) — all geometry (m, P₁₂₈, norms, ρ) rests on it; regime model dependence (6 of 10 breaks incl. S11 start model-dependent; π given from segment column, not derived); shuffle comparisons (investigation 3) excluded by owner rule, time measured by record number in inv 2–3; statistical dynamics tests have no discriminating power; full ω unique per date; step1749 deviations from pre-registration (mask bug lex instead of colex invalidated 4 T3 overlap scores and 1B neighbourhoods)	methodological → RECORDED AS WRITTEN — constitutive caveats on what every result depends on
++GU-8	gap_units_v2_items.tsv (read; checked on raw)	C__02_GAP_UNITS_v2.md §8–§9	[פתוח]	S11	open on data/time: hour of the event (before/after sunset) unknown ⇒ two Hebrew-date versions; the 7 Δ ≥ 7 transitions (1001, 1002, 1050, 1395, 1586, 1587, 1669) treated as ordinary — missing records not checked; number of recording errors tolerated (U12) undecided; id 6801 one string not decided chronologically; step-size bounds (‖v‖₁ ∈ [6,60]) are sample extremes, broken in 2026; "56 sizes" (49+7 vs 27+29) open in SYSTEM_MODEL; owner questions U1–U14 status table (U1 partly: no single metric, d_L1x preferred; U2 no in tested classes; U3–U14 open; U13 only μ ≥ 1,749; U14 𝒞₁₇₄₉ = 16,244,296)	break indices 1001, 1002, 1050, 1395, 1586, 1587, 1669 = first index after each cut (check_root_causes) → REPRODUCED (indices); OPEN
++GU-B	gap_units_v2_items.tsv (read; checked on raw)	C__02_GAP_UNITS_v2.md part B (v2: new information N1–N6, new gaps NG1–NG8)	as written	S11	new gaps: NG1 time law not verified as a law (T0: 1,748/1,748 predicted from date + Hebrew calendar + Tue/Sat/Thu schedule); NG2 Thursday alternation rule (2012: 16, 2013–2016: 0, from 2017 12–17/yr); NG3 holiday shifts not a rule (rough check: 21 of 68 non-Tue/Sat/Thu records have no special calendar day at the nearby nominal day); NG4 the only version-B Saturday record: Friday 2012-07-27 23:00 — exception or data error unknown; NG5 232 vs 232 only 22 overlap; NG6 id checks F2–F5, insertion/replacement counters (233), 78/49 not in repo; NG7 owner observed-bounds table computed on window 328, not S11; S11 exceeds it (Q = 24 on 2015-07-28); NG8 degrees of freedom not tested as movement structure (each actual step ≥ 4 dof-steps, mean 35). Impact table: 142 units checked, 52 affected (N1 bounds, N2 dof, N3 time law, N4 hour, N5 id as clock, N6 id events/counters); next-step input known: Tuesday 23:00, 1 Kislev, Rosh Chodesh	NG2 Thursday counts reproduced (TG-2.2); NG3: 68 records; with my Israel-Yom-Tov list and ±2 days 22 (E18-SHIFT; source here says 21 by a rough check); NG4: the only S11 record whose version-B day is Shabbat is 2012-07-27 (Fri); NG7: Q = 24 only on 2015-07-28; next slot 2026-11-10 (Tue), version-B Hebrew date 1 Kislev 5787 (civil date = 30 Cheshvan; both Rosh Chodesh) → REPRODUCED (NG2, NG4, NG7, next-step calendar); NG3 21 vs 22 depends on the window/list — both kept
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv.sig b/mapping/sources_inventory/FULL_LIST.tsv.sig
+index 6bbbd7a..e5a298d 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv.sig
++++ b/mapping/sources_inventory/FULL_LIST.tsv.sig
+@@ -1 +1 @@
+-2ae709386fad4bf84368ae38aea56c148c5069cc868de4b573845d8bb0de8c371426668294ae733c8e5eb681a6fa83190bdc6f8ba07e7b03cbd2ba24e266f903
++b5171982ccb0bbaec91dda732d2db324e6101568d56354840a3de604fc7d25e6dd25ebde376610d5f235e5ac05183b4cceb3619b84b89aefcbb367e7a9943b0a
+diff --git a/mapping/sources_inventory/build_full_list.py b/mapping/sources_inventory/build_full_list.py
+index 4804df5..397ae02 100644
+--- a/mapping/sources_inventory/build_full_list.py
++++ b/mapping/sources_inventory/build_full_list.py
+@@ -97,6 +97,8 @@ for r in csv.DictReader(open('briefs_items.tsv'),delimiter='\t',quoting=csv.QUOT
+     add(item=r['item'],origin_table='briefs_items.tsv (read; checked where numeric)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ for r in csv.DictReader(open('maps2_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
+     add(item=r['item'],origin_table='maps2_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
++for r in csv.DictReader(open('gap_units_v2_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
++    add(item=r['item'],origin_table='gap_units_v2_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
+ with open('FULL_LIST.tsv','w') as f:
+     f.write('\t'.join(cols)+'\n')
+diff --git a/mapping/sources_inventory/build_full_list.py.sig b/mapping/sources_inventory/build_full_list.py.sig
+index 0ce5c3b..3287bbc 100644
+--- a/mapping/sources_inventory/build_full_list.py.sig
++++ b/mapping/sources_inventory/build_full_list.py.sig
+@@ -1 +1 @@
+-c6ae0c417a5aa7b7981f04b3f2e5ca063cc8b7910a31e418af063aecda2a9039bfce492b7c6bfede12772d4998b4a04ab767b34c481faddec63cfc327cef550a
++b9b617e9d051ef68312dfc18536727fcea0b392ca2f95a1476af0693078e96439cddedcbb26b70937b7105916a6f980169b0e3e850dde6bc570f1a246a3e5906
+diff --git a/mapping/sources_inventory/check_gap_units_v2.py b/mapping/sources_inventory/check_gap_units_v2.py
+new file mode 100644
+index 0000000..f6c6faf
+--- /dev/null
++++ b/mapping/sources_inventory/check_gap_units_v2.py
+@@ -0,0 +1,16 @@
++"""C__02_GAP_UNITS_v2.md checkable claims on raw. Hebrew calendar from check_audit77.py; 'version B' = civil date + 1 (owner wording O35)."""
++import csv, datetime as dt, collections as co
++src=open('check_audit77.py').read(); exec(src[src.index('EPOCH='):src.index('# sanity')])
++def heb(o):
++    y=dt.date.fromordinal(o).year+3760
++    while newyear(y+1)<=o: y+=1
++    while newyear(y)>o: y-=1
++    for m in list(range(7,months(y)+1))+list(range(1,7)):
++        if fixed(y,m,1)<=o<fixed(y,m,1)+mlen(y,m): return (y,m,o-fixed(y,m,1)+1)
++R=list(csv.DictReader(open('../decisions/input_from_raw_S.csv'))); S=[r for r in R if r['segment']=='S11']
++for r in S: r['d']=dt.date.fromisoformat(r['date'])
++sab=[(r['date'],r['d'].strftime('%a')) for r in S if (r['d']+dt.timedelta(1)).weekday()==5]
++print('NG4 S11 records whose version-B day is Shabbat (civil Friday):',sab)
++q24=[r['date'] for r in S if int(r['Q'])==24]; print('NG7 S11 records with Q=24:',q24)
++nxt=dt.date(2026,11,10); print('G003 next nominal slot after 2026-11-07:',nxt,nxt.strftime('%a'),'| version-B Hebrew date (y,m,d) [m 9 = Kislev]:',heb(nxt.toordinal()+1),'| civil-date Hebrew:',heb(nxt.toordinal()))
++print('NG3 non-Tue/Sat/Thu S11 records:',sum(r['d'].weekday() not in (1,3,5) for r in S))
+diff --git a/mapping/sources_inventory/check_gap_units_v2.py.sig b/mapping/sources_inventory/check_gap_units_v2.py.sig
+new file mode 100644
+index 0000000..0c3304d
+--- /dev/null
++++ b/mapping/sources_inventory/check_gap_units_v2.py.sig
+@@ -0,0 +1 @@
++153883151ad3e589b60c3cb2465fd3cfcf4acfab809a2fd793b8cc6ff7435401e59f7041bf9116527b4b29247ecbdaaa84f331f2adb190abdbd89a529298e400
+diff --git a/mapping/sources_inventory/check_gap_units_v2_out.txt b/mapping/sources_inventory/check_gap_units_v2_out.txt
+new file mode 100644
+index 0000000..cf55553
+--- /dev/null
++++ b/mapping/sources_inventory/check_gap_units_v2_out.txt
+@@ -0,0 +1,4 @@
++NG4 S11 records whose version-B day is Shabbat (civil Friday): [('2012-07-27', 'Fri')]
++NG7 S11 records with Q=24: ['2015-07-28']
++G003 next nominal slot after 2026-11-07: 2026-11-10 Tue | version-B Hebrew date (y,m,d) [m 9 = Kislev]: (5787, 9, 1) | civil-date Hebrew: (5787, 8, 30)
++NG3 non-Tue/Sat/Thu S11 records: 68
+diff --git a/mapping/sources_inventory/check_gap_units_v2_out.txt.sig b/mapping/sources_inventory/check_gap_units_v2_out.txt.sig
+new file mode 100644
+index 0000000..bcebcac
+--- /dev/null
++++ b/mapping/sources_inventory/check_gap_units_v2_out.txt.sig
+@@ -0,0 +1 @@
++fca076cdabd61e92e1571970e529f90d27234e246ad86d4e00dcc282f6313bd55653f8596abb0c5f78055fa7aeee2f0a80a59c089c8aa3dd1a450fd126d8a008
+diff --git a/mapping/sources_inventory/gap_units_v2_items.tsv b/mapping/sources_inventory/gap_units_v2_items.tsv
+new file mode 100644
+index 0000000..e9d57b5
+--- /dev/null
++++ b/mapping/sources_inventory/gap_units_v2_items.tsv
+@@ -0,0 +1,6 @@
++item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
++GU-1	C__02_GAP_UNITS_v2.md §1	[פתוח] (gap units, as written)	S11	central gap: closed form of the x-component of T not formulated (T exists only extensionally, 1,748 pairs); selection operator inside 𝒞_{n+1} not found; next step f(z₁₇₄₈) undetermined: 𝒞₁₇₄₉ = 16,244,296 of 16,273,488 (factor 1.0018), best cone reduces only in Mon→Sat (9 transitions); determinism not corroborated (no state repeats ⇒ "0 contradictions" vacuous; f as a table is a tautology)	𝒞₁₇₄₉ not recomputed	OPEN (as written)
++GU-6	C__02_GAP_UNITS_v2.md §6	[סתירה] (as written)	S11 / pasted texts	unresolved: two threshold systems for E2–E7 (spec |D_eff| 16,202,683 with 1,743 S11 records passing vs R1 16,242,723 with 1,749 — R1 defined at S11 extremes); contract "Abc ∉ x" vs 294 records; Ω_S = 14,821,216 without source; 51,965 unknown; time-coupling decisions differ by version (v2 Σ_N; v3–v5 B/C; v5 audit A; v6 mechanical C; v6 gate A; v6 other NOT A (117); v6 new NOT A (223); MASTER NOT A (6); comparison B) — no meta-rule; pasted texts use statistical models (regression, normal ε, "Lyapunov −0.636"), toolbox numbers vs repo (z range 1,270–45,600, counts 2,045/851/1,662, future date 2026-12-05); base space {Tue, Sat} only rejected (232 other days); φ convention (Sunday = 0 vs Tuesday = 0 vs days from 2011-03-01; s11.json in old convention); obsolete findings still in old files (reverse-time directional findings, "deterministic: yes", "ΔRank mod 7", "Aut ≅ ℤ₂×ℤ₂", attractor/restoring force/oscillator)	294 and 232 reproduced; 2,045/851/1,662 DO match raw by calendar periods (TG-8.3); |D_eff| values not recomputed (threshold definitions not in this file)	PARTLY REPRODUCED — note the toolbox counts match by period boundaries
++GU-7	C__02_GAP_UNITS_v2.md §7	[מגבלת שיטה] / [תלוי פרשנות]	S11	hidden assumptions and limits: H1 x as unordered set; H2 all C(37,6) possible with 37 = observed maximum; H3 label symmetry, 37 ≡ 1 (mod 37, AGL); H4 coverage/sampling framing; H5–H7 general position, comparison to uniform frequencies, product Ω assuming independence; D with K = 7 inferred from observed range, not given a priori; A1 (v4) lattice structure on values 1..37 (differences meaningful) — all geometry (m, P₁₂₈, norms, ρ) rests on it; regime model dependence (6 of 10 breaks incl. S11 start model-dependent; π given from segment column, not derived); shuffle comparisons (investigation 3) excluded by owner rule, time measured by record number in inv 2–3; statistical dynamics tests have no discriminating power; full ω unique per date; step1749 deviations from pre-registration (mask bug lex instead of colex invalidated 4 T3 overlap scores and 1B neighbourhoods)	methodological	RECORDED AS WRITTEN — constitutive caveats on what every result depends on
++GU-8	C__02_GAP_UNITS_v2.md §8–§9	[פתוח]	S11	open on data/time: hour of the event (before/after sunset) unknown ⇒ two Hebrew-date versions; the 7 Δ ≥ 7 transitions (1001, 1002, 1050, 1395, 1586, 1587, 1669) treated as ordinary — missing records not checked; number of recording errors tolerated (U12) undecided; id 6801 one string not decided chronologically; step-size bounds (‖v‖₁ ∈ [6,60]) are sample extremes, broken in 2026; "56 sizes" (49+7 vs 27+29) open in SYSTEM_MODEL; owner questions U1–U14 status table (U1 partly: no single metric, d_L1x preferred; U2 no in tested classes; U3–U14 open; U13 only μ ≥ 1,749; U14 𝒞₁₇₄₉ = 16,244,296)	break indices 1001, 1002, 1050, 1395, 1586, 1587, 1669 = first index after each cut (check_root_causes)	REPRODUCED (indices); OPEN
++GU-B	C__02_GAP_UNITS_v2.md part B (v2: new information N1–N6, new gaps NG1–NG8)	as written	S11	new gaps: NG1 time law not verified as a law (T0: 1,748/1,748 predicted from date + Hebrew calendar + Tue/Sat/Thu schedule); NG2 Thursday alternation rule (2012: 16, 2013–2016: 0, from 2017 12–17/yr); NG3 holiday shifts not a rule (rough check: 21 of 68 non-Tue/Sat/Thu records have no special calendar day at the nearby nominal day); NG4 the only version-B Saturday record: Friday 2012-07-27 23:00 — exception or data error unknown; NG5 232 vs 232 only 22 overlap; NG6 id checks F2–F5, insertion/replacement counters (233), 78/49 not in repo; NG7 owner observed-bounds table computed on window 328, not S11; S11 exceeds it (Q = 24 on 2015-07-28); NG8 degrees of freedom not tested as movement structure (each actual step ≥ 4 dof-steps, mean 35). Impact table: 142 units checked, 52 affected (N1 bounds, N2 dof, N3 time law, N4 hour, N5 id as clock, N6 id events/counters); next-step input known: Tuesday 23:00, 1 Kislev, Rosh Chodesh	NG2 Thursday counts reproduced (TG-2.2); NG3: 68 records; with my Israel-Yom-Tov list and ±2 days 22 (E18-SHIFT; source here says 21 by a rough check); NG4: the only S11 record whose version-B day is Shabbat is 2012-07-27 (Fri); NG7: Q = 24 only on 2015-07-28; next slot 2026-11-10 (Tue), version-B Hebrew date 1 Kislev 5787 (civil date = 30 Cheshvan; both Rosh Chodesh)	REPRODUCED (NG2, NG4, NG7, next-step calendar); NG3 21 vs 22 depends on the window/list — both kept
+diff --git a/mapping/sources_inventory/gap_units_v2_items.tsv.sig b/mapping/sources_inventory/gap_units_v2_items.tsv.sig
+new file mode 100644
+index 0000000..57f68ab
+--- /dev/null
++++ b/mapping/sources_inventory/gap_units_v2_items.tsv.sig
+@@ -0,0 +1 @@
++f486dbcb9cdadaeb64878f21564ff7d0318f45b22328ac9a09817aef742fb55afba850248b74cfb8af7d589d58326a83218f3d3d0be860c5d62d1d7036ea2602
+-- 
+2.43.0
+

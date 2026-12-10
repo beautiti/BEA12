@@ -1,0 +1,76 @@
+From ef0ec7959d76f611dcfd4ecee5e9a9604eea5d2b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Dec 2026 22:44:39 +0000
+Subject: [PATCH 02/75] dedup: record move of bit-identical files to branch
+ 'copies' (stage 2)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ dedup/MOVE_TO_COPIES.tsv | 35 +++++++++++++++++++++++++++++++++++
+ dedup/README.md          | 10 ++++++++++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 dedup/MOVE_TO_COPIES.tsv
+
+diff --git a/dedup/MOVE_TO_COPIES.tsv b/dedup/MOVE_TO_COPIES.tsv
+new file mode 100644
+index 0000000..6c16a64
+--- /dev/null
++++ b/dedup/MOVE_TO_COPIES.tsv
+@@ -0,0 +1,35 @@
++repo	branch	files_moved_to_copies	files_kept	result
++Mor	claude/R1-blind	521	1	updated
++Mor	claude/admiring-babbage-6frgmj	781	0	EMPTY - to delete (blocked from this session)
++Mor	claude/blissful-gauss-a9wsla	806	0	EMPTY - to delete (blocked from this session)
++Mor	claude/branch2-scientific-protocol-6m3gms	798	7	updated
++Mor	claude/brave-brown-zobtpd	178	0	EMPTY - to delete (blocked from this session)
++Mor	claude/dazzling-edison-5c0ijv	901	27	updated
++Mor	claude/determined-hamilton-qg6l05	859	1	updated
++Mor	claude/epic-gauss-vc5clg	767	3	updated
++Mor	claude/fervent-knuth-gd0wpk	761	0	EMPTY - default branch, not deleted
++Mor	claude/festive-brown-05zgwx	841	36	updated
++Mor	claude/fix-dynamic-system-state-1749-lbkkhg	882	0	EMPTY - to delete (blocked from this session)
++Mor	claude/focused-ramanujan-rznyro	609	0	EMPTY - to delete (blocked from this session)
++Mor	claude/github-documentation-system-29xco7	790	0	EMPTY - to delete (blocked from this session)
++Mor	claude/github-documentation-system-pm8w4q	1020	5	updated
++Mor	claude/hopeful-darwin-6rj5pd	162	0	EMPTY - to delete (blocked from this session)
++Mor	claude/mathematical-spaces-dynamics-22ca8g	776	8	updated
++Mor	claude/merge-combinatorial-topological-identities-9u7csw	764	2	updated
++Mor	claude/nice-pasteur-w3a30u	251	0	EMPTY - to delete (blocked from this session)
++Mor	claude/serene-meitner-ufbwlj	905	22	updated
++Mor	claude/simplex-merge-identity-iilny6	861	2	updated
++Mor	claude/statistical-order-file-y5yu17	803	0	EMPTY - to delete (blocked from this session)
++Mor	claude/stoic-cannon-9xo0uh	937	6	updated
++Mor	claude/upbeat-brown-osjnq5	803	0	EMPTY - to delete (blocked from this session)
++Mor	claude/upbeat-davinci-lmgylr	766	6	updated
++Mor	claude/vigilant-einstein-4kjf2y	761	0	EMPTY - to delete (blocked from this session)
++Mor	claude/youthful-lamport-vkt3vv	770	6	updated
++Mor	limor	1289	2	updated
++Mor	simplx	891	5	updated
++mor99	Titi	647	42	updated
++mor99	claude/fervent-bell-fnpcy4	288	19	updated
++mor99	claude/three-agents-system-analysis-23x08h	1517	52	updated
++mor99	claude/vigilant-einstein-4kjf2y	289	19	updated
++mor99	pm8w4q	288	19	updated
++mor99	titi2	2187	793	updated
+diff --git a/dedup/README.md b/dedup/README.md
+index 8c4c784..651f482 100644
+--- a/dedup/README.md
++++ b/dedup/README.md
+@@ -33,3 +33,13 @@
+ - `CROSS_REPO_SUMMARY.tsv`: לכל ענף בשני המאגרים (34 ענפים), כמה מהקבצים שלו כבר קיימים בענף הזה ביט-בביט.
+ - `ONLY_ELSEWHERE.tsv`: 1,208 רשומות (974 תכנים ייחודיים) שקיימים **רק** מחוץ לענף הזה, בעיקר ב-Mor99/titi2.
+   לפני מחיקה כלשהי בענפים האחרים, התכנים האלה הם מקורות שאסור לאבד.
++
++# שלב 2: העברה לענף `copies`
++- בכל מאגר (Mor ו-Mor99) נוצר ענף `copies`. כל קובץ בענפים האחרים שתוכנו זהה ביט-בביט לקובץ בענף הזה **הועבר** אליו, כלומר נמחק מהענף המקורי ונשמר ב-`copies/<ענף-מקור>/<נתיב מקורי>`.
++  ב-`copies` יש `MOVE_LOG.tsv` שמפרט לכל קובץ את נתיב המקור שלו בענף הזה.
++- Mor: הועברו 21,253 קבצים. Mor99: הועברו 5,216 קבצים. בסך הכול 26,469 קבצים.
++  (המספר 69,175 משלב 1 כלל גם קבצים בתוך קובצי ZIP. קובץ ZIP שכל תוכנו קיים כאן הועבר כקובץ אחד.)
++- קובץ ריק הועבר רק אם קיים כאן קובץ ריק **באותו נתיב**.
++- לקומיט של `copies` יש כהורים את קצות כל ענפי המקור לפני ההעברה, ולכן אף קומיט היסטורי לא אבד, גם אחרי מחיקת ענף.
++- הבדיקה: כל אחד מ-27,552 הקבצים נמצא אחרי ההעברה במקום אחד בדיוק, ב-`copies` או בענף המקורי. התוצאה: PASS.
++- `MOVE_TO_COPIES.tsv`: המצב לכל ענף. 12 ענפים ב-Mor התרוקנו. את מחיקתם הסשן הזה לא הורשה לבצע, ו-`claude/fervent-knuth-gd0wpk` הוא ענף ברירת המחדל.
+-- 
+2.43.0
+

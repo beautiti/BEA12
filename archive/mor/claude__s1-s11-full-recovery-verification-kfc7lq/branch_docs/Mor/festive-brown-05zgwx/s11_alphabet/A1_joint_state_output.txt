@@ -1,0 +1,43 @@
+/usr/local/lib/python3.13/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+events: 1749 ; one clock = event index t = 1..1749
+
+=== 1. COLLISIONS: distinct joint points under each state definition ===
+  (S,C,p)  [S kept]          distinct  1749 of 1749 ; events sharing a point with another event: 0 ; largest class: 1
+  (S)      [S alone]         distinct  1749 of 1749 ; events sharing a point with another event: 0 ; largest class: 1
+  (C,h,p)  [S dropped]       distinct    89 of 1749 ; events sharing a point with another event: 1726 ; largest class: 112
+  (C,p)    [S dropped]       distinct    42 of 1749 ; events sharing a point with another event: 1743 ; largest class: 127
+  (C)      [S dropped]       distinct     7 of 1749 ; events sharing a point with another event: 1749 ; largest class: 265
+
+=== 2. REDUNDANCY inside h: gap vs phase ===
+  identity p_t = p_{t-1} + gap_t (mod 7) holds on 1748 of 1748 transitions
+  gaps >= 7 (where p does not determine gap): [(datetime.date(2020, 4, 25), 39), (datetime.date(2020, 5, 2), 7), (datetime.date(2020, 10, 20), 33), (datetime.date(2023, 10, 24), 21), (datetime.date(2025, 6, 21), 9), (datetime.date(2025, 6, 28), 7), (datetime.date(2026, 3, 7), 11)]
+  -> gap_t is a label of the EDGE t-1 -> t (difference of two vertex phases), not an independent vertex coordinate;
+     putting both gap_t and p_t on the vertex counts the same information twice on all but 7 edges
+
+=== 3. JOINT TRANSITION GRAPH with S included: vertices (S,C,p), edges t -> t+1 ===
+  vertices: 1749 ; directed edges (distinct): 1748 ; max edge multiplicity: 1
+  max out-degree: 1 ; max in-degree: 1
+  -> the observed joint dynamics is a single directed simple path P_1749: no repeated state, no cycle,
+     path homology / Betti numbers of this graph are those of a path (b0=1, b1=0) by construction, not by finding
+
+=== 4. WEEKLY VECTOR v_k in {0..7}^7 (Tuesday-anchored) - the critique's macro-state ===
+  weeks: 819 ; events per week: {0: 10, 1: 18, 2: 642, 3: 149}
+  distinct v_k: 251 of 819 ; weeks sharing a vector with another week: 650
+  max |sum of C| variation: sums observed [0, 1, 2, 3, 4] ... [18, 19, 20]
+  distinct supports (day patterns): 13
+      [0, 4] 565
+      [0, 2, 4] 137
+      [0, 5] 34
+      [1, 4] 18
+      [4] 15
+      [2, 4] 13
+      [0, 2] 11
+      [] 10
+      [0, 4, 6] 6
+      [1, 4, 6] 3
+      [0, 2, 5] 3
+      [0] 3
+      [0, 3] 1
+  downward closure: faces of observed supports that are NOT observed: [(0, 6), (1,), (1, 6), (2,), (2, 5), (3,), (4, 6), (5,), (6,)]
+  weekly vectors carry S? no: the 1749 S-values are absent from v_k

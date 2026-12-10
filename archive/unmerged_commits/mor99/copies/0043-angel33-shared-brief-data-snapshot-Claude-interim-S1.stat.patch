@@ -1,0 +1,78 @@
+From a22d6f797be1ed152136a99cc107a49bd9f79523 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 23:12:29 +0000
+Subject: [PATCH] angel33: shared brief, data snapshot, Claude interim S1-S11
+ outputs (scan in progress)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa4Uw6PSd9FwstGsaHr
+
+ angel33/BRIEF.md                          |   47 ++
+ angel33/claude/code/derive.py             |   37 ++
+ angel33/claude/code/engine.py             |   16 +
+ angel33/claude/code/hebcal.py             |   38 ++
+ angel33/claude/code/lib.py                |   21 +
+ angel33/claude/code/qa_scan.py            |   37 ++
+ angel33/claude/code/qa_summary.py         |   28 +
+ angel33/claude/code/qb.py                 |   78 +++
+ angel33/claude/code/qc_order.py           |   20 +
+ angel33/claude/code/rules.py              |   60 ++
+ angel33/claude/code/t1_bounds.py          |   33 ++
+ angel33/claude/code/t2_t3.py              |   34 ++
+ angel33/claude/code/t3_keys.py            |   16 +
+ angel33/claude/out/hebcal_slot_table.json |   92 +++
+ angel33/claude/out/hebcal_yomtov.json     |  577 +++++++++++++++++++
+ angel33/claude/out/qa_S1.json             |    1 +
+ angel33/claude/out/qa_S2.json             |    1 +
+ angel33/claude/out/qa_S3.json             |    1 +
+ angel33/claude/out/qa_S4.json             |    1 +
+ angel33/claude/out/qa_S5.json             |    1 +
+ angel33/claude/out/qa_S6.json             |    1 +
+ angel33/claude/out/qa_scan.log            |    6 +
+ angel33/claude/out/qa_scan_S11.log        |    0
+ angel33/claude/out/qa_scan_S9.log         |    0
+ angel33/claude/out/qb.json                |  794 ++++++++++++++++++++++++++
+ angel33/claude/out/qc_order.json          | 4423 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/claude/out/records.csv            | 4559 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/claude/out/t1_bounds.json         | 1254 +++++++++++++++++++++++++++++++++++++++++
+ angel33/claude/out/t2_t3.json             | 2703 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/claude/out/t3_keys.json           |  618 +++++++++++++++++++++
+ angel33/data/SHA256SUMS                   |    2 +
+ angel33/data/jspreadsheet.xlsx            |  Bin 0 -> 236785 bytes
+ angel33/data/stage2_colex_formal.csv      | 4559 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 33 files changed, 20058 insertions(+)
+ create mode 100644 angel33/BRIEF.md
+ create mode 100644 angel33/claude/code/derive.py
+ create mode 100644 angel33/claude/code/engine.py
+ create mode 100644 angel33/claude/code/hebcal.py
+ create mode 100644 angel33/claude/code/lib.py
+ create mode 100644 angel33/claude/code/qa_scan.py
+ create mode 100644 angel33/claude/code/qa_summary.py
+ create mode 100644 angel33/claude/code/qb.py
+ create mode 100644 angel33/claude/code/qc_order.py
+ create mode 100644 angel33/claude/code/rules.py
+ create mode 100644 angel33/claude/code/t1_bounds.py
+ create mode 100644 angel33/claude/code/t2_t3.py
+ create mode 100644 angel33/claude/code/t3_keys.py
+ create mode 100644 angel33/claude/out/hebcal_slot_table.json
+ create mode 100644 angel33/claude/out/hebcal_yomtov.json
+ create mode 100644 angel33/claude/out/qa_S1.json
+ create mode 100644 angel33/claude/out/qa_S2.json
+ create mode 100644 angel33/claude/out/qa_S3.json
+ create mode 100644 angel33/claude/out/qa_S4.json
+ create mode 100644 angel33/claude/out/qa_S5.json
+ create mode 100644 angel33/claude/out/qa_S6.json
+ create mode 100644 angel33/claude/out/qa_scan.log
+ create mode 100644 angel33/claude/out/qa_scan_S11.log
+ create mode 100644 angel33/claude/out/qa_scan_S9.log
+ create mode 100644 angel33/claude/out/qb.json
+ create mode 100644 angel33/claude/out/qc_order.json
+ create mode 100644 angel33/claude/out/records.csv
+ create mode 100644 angel33/claude/out/t1_bounds.json
+ create mode 100644 angel33/claude/out/t2_t3.json
+ create mode 100644 angel33/claude/out/t3_keys.json
+ create mode 100644 angel33/data/SHA256SUMS
+ create mode 100644 angel33/data/jspreadsheet.xlsx
+ create mode 100644 angel33/data/stage2_colex_formal.csv
+
+[Kim3 archive note] Full diff omitted: patch exceeded 2 MB (7279656 bytes). Commit a22d6f797be1ed152136a99cc107a49bd9f79523 remains reachable on its live remote branch; recover with: git format-patch -1 a22d6f797be1ed152136a99cc107a49bd9f79523

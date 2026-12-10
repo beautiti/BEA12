@@ -1,0 +1,40 @@
+a72c552 | 2026-11-22 08:22:27 +0000 | Claude | master_synthesis: extended S11 file coverage (722 result files and 450 code files across 18 branches), digest tool, registry review statuses, master section 12, checklist section W
+
+M	master_synthesis/01_REGISTRY_ALL_FILES.tsv
+M	master_synthesis/02_CHECKLIST.md
+A	master_synthesis/05_S11_FILE_COVERAGE.md
+M	master_synthesis/MASTER_SYNTHESIS.md
+M	master_synthesis/README.md
+M	master_synthesis/SHA256SUMS
+M	master_synthesis/outputs/check_master_output.txt
+M	master_synthesis/tools/check_master.py
+A	master_synthesis/tools/s11_digest.py
+3b7a7af | 2026-11-22 06:56:01 +0000 | Claude | master_synthesis: systematic branch-by-branch report of all 20 branches (owner attribution, findings with sources, status, layer mapping, cross-branch synthesis, automaton components); per-file review status in registry; master section 11; checklist section V
+
+M	master_synthesis/01_REGISTRY_ALL_FILES.tsv
+M	master_synthesis/02_CHECKLIST.md
+A	master_synthesis/04_BRANCH_BY_BRANCH.md
+M	master_synthesis/MASTER_SYNTHESIS.md
+M	master_synthesis/README.md
+M	master_synthesis/SHA256SUMS
+M	master_synthesis/outputs/check_master_output.txt
+M	master_synthesis/tools/check_master.py
+468b0f7 | 2026-11-22 01:39:17 +0000 | Claude | master_synthesis: registry of all files across 20 branches and zips, methodology checklist, sources map, independent recomputation (S11, space, Aut, cells), 41-identity closure ledger, master synthesis document with automatic source checker
+
+A	master_synthesis/01_REGISTRY_ALL_FILES.tsv
+A	master_synthesis/02_CHECKLIST.md
+A	master_synthesis/03_SOURCES_MAP.md
+A	master_synthesis/MASTER_SYNTHESIS.md
+A	master_synthesis/README.md
+A	master_synthesis/SHA256SUMS
+A	master_synthesis/outputs/aut_p128_output.txt
+A	master_synthesis/outputs/cells_affine_output.txt
+A	master_synthesis/outputs/check_master_output.txt
+A	master_synthesis/outputs/recompute_S11_output.txt
+A	master_synthesis/outputs/registry_stats.txt
+A	master_synthesis/outputs/space_closure_output.txt
+A	master_synthesis/tools/aut_p128.py
+A	master_synthesis/tools/cells_affine.py
+A	master_synthesis/tools/check_master.py
+A	master_synthesis/tools/recompute_S11.py
+A	master_synthesis/tools/space_closure.py

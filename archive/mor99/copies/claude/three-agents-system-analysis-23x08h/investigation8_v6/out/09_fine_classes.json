@@ -1,0 +1,72 @@
+{
+ "classes_meeting_threshold": {
+  "Mon->Sat|0": 9,
+  "Sat->Mon|0": 9,
+  "Sat->Thu|0": 12,
+  "Sat->Tue|0": 712,
+  "Sat->Wed|0": 21,
+  "Sun->Tue|0": 36,
+  "Thu->Sat|0": 150,
+  "Thu->Tue|0": 9,
+  "Tue->Sat|0": 571,
+  "Tue->Sun|0": 34,
+  "Tue->Thu|0": 151,
+  "Wed->Sat|0": 21
+ },
+ "separations": [
+  {
+   "what": "steps v_n",
+   "pair": "Mon->Sat|0 | Thu->Tue|0",
+   "n": [
+    9,
+    9
+   ],
+   "a": [
+    3034860,
+    -1876334,
+    1225614,
+    -241562,
+    1964346,
+    1518558,
+    2965628
+   ],
+   "b": 5891557
+  },
+  {
+   "what": "steps v_n",
+   "pair": "Sat->Mon|0 | Thu->Tue|0",
+   "n": [
+    9,
+    9
+   ],
+   "a": [
+    3289962,
+    665020,
+    656030,
+    1415528,
+    1114854,
+    2392702,
+    2327100
+   ],
+   "b": 7871187
+  }
+ ],
+ "proper_cones": [
+  {
+   "cls": "Mon->Sat|0",
+   "n": 9
+  },
+  {
+   "cls": "Sat->Mon|0",
+   "n": 9
+  },
+  {
+   "cls": "Sat->Thu|0",
+   "n": 12
+  },
+  {
+   "cls": "Thu->Tue|0",
+   "n": 9
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+From a4a52c87df7df8dbd8d665c68c2e02b4d8020623 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 16:02:57 +0000
+Subject: [PATCH 083/100] =?UTF-8?q?Link=20=CE=93=20formula=20to=20its=20or?=
+ =?UTF-8?q?iginal=20source=20(SYSTEM=5FMAP=5FFORMAL.md,=20law=20D1,=20bran?=
+ =?UTF-8?q?ch=20titi2)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa3afqUVZpSTTCkAQ8C
+---
+ master_synthesis/MASTER_SYNTHESIS.md | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/master_synthesis/MASTER_SYNTHESIS.md b/master_synthesis/MASTER_SYNTHESIS.md
+index 4f4644e..ee1b5ec 100644
+--- a/master_synthesis/MASTER_SYNTHESIS.md
++++ b/master_synthesis/MASTER_SYNTHESIS.md
+@@ -424,20 +424,26 @@
+ **אופרטור הבחירה עצמו:** הכלל שבוחר m_{n+1} בתוך 𝒞_{n+1} **לא נמצא** [פתוח]. היחס אינו פונקציה של אף מנה גסה (E11). לכן אין כרגע בסיס מאומת ל"דירוג" נקודות. מה שניתן הוא קבוצת המועמדים המותרת וגודלה.
+ 
+ <a id="gamma-operator"></a>
+-**הניסוח הפורמלי של אופרטור הבחירה** [פתוח, סימון בלבד]:
++**הניסוח הפורמלי של אופרטור הבחירה** (חוק D1, מובא כלשונו מהמקור):
+ 
+-s_{n+1} = Γ(H_n, t_{n+1})
++s_{n+1} = Γ(H_n, t_{n+1}),  s_{n+1} ∈ Ω_{r(t_{n+1})}
++
++**המקור:** ענף `titi2` במאגר Mor99, קובץ `angel33/formal_map/SYSTEM_MAP_FORMAL.md`, קומיט 3aaf4a2 מ-2026-12-02.
++- [§9, חוק D1 והגדרה 9.1 (שורות 203–212)](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/formal_map/SYSTEM_MAP_FORMAL.md?plain=1#L203-L212)
++- [§10, סיכום המערכת 𝓢, שורה Γ (שורה 225)](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/formal_map/SYSTEM_MAP_FORMAL.md?plain=1#L215-L227)
++- [הקובץ המלא, בתצוגה מעוצבת](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/formal_map/SYSTEM_MAP_FORMAL.md)
++- [הקובץ בענף `titi2`, הגרסה העדכנית](https://github.com/beautiti/Mor99/blob/titi2/angel33/formal_map/SYSTEM_MAP_FORMAL.md)
+ 
+ | סמל | משמעות | קישור |
+ |---|---|---|
+-| s_n | המצב ברגע n: הנקודה m_n = Φ(x_n, C_n), ובשחזור מלא גם j_n | [§1.4](#14-הגדרת-הסדרה-הנצפית-והאינדקסים-הגדרות-בלבד-התוכן-בשכבה-iii); ‏[§11.2](#112-שחזור-הצירוף) |
+-| H_n | ההיסטוריה עד n: ‏((t_k, m_k))_{k ≤ n} | [§1.4](#14-הגדרת-הסדרה-הנצפית-והאינדקסים-הגדרות-בלבד-התוכן-בשכבה-iii) |
++| s_n | המצב ברגע n. במקור: s ∈ Ω_r, זוג (x, C) במרחב של המשטר r(t) (§4 שם). כאן: m_n = Φ(x_n, C_n), ובשחזור מלא גם j_n | [§1.4](#14-הגדרת-הסדרה-הנצפית-והאינדקסים-הגדרות-בלבד-התוכן-בשכבה-iii); ‏[§11.2](#112-שחזור-הצירוף) |
++| H_n | ההיסטוריה מאז האיפוס האחרון: ‏(ρ_{b(n)}, …, ρ_n). ‏b(n) היא הרשומה הראשונה אחרי אירוע האיפוס האחרון שקדם ל-n (חוק A1). זו הגדרה 9.1 במקור | [הגדרה 9.1](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/formal_map/SYSTEM_MAP_FORMAL.md?plain=1#L205) |
+ | t_{n+1} | זמן הרשומה הבאה. דרכו נקבעים φ_{n+1}, ‏h_{n+1} ומחלקת הזמן c_n | [§1.4](#14-הגדרת-הסדרה-הנצפית-והאינדקסים-הגדרות-בלבד-התוכן-בשכבה-iii); ‏[§11.1](#111-מרחב-המועמדים-הנוסחה-המפורשת) |
+-| Γ | אופרטור הבחירה. חייב לקיים Γ(H_n, t_{n+1}) ∈ 𝒞_{n+1} | [§11.1](#111-מרחב-המועמדים-הנוסחה-המפורשת); ‏[§11.3](#113-גודל-מרחב-המועמדים-אחרי-כל-אילוץ-מאומת-נמסר-4_time_layer_v6-410-actual-m_n1-תמיד-בפנים) |
++| Γ | אופרטור הבחירה. במקור: הצורה המפורשת של Γ לא נקבעה, והחוקים בסעיפים 2–8 שם הם הגבולות שלו. כאן: חייב לקיים Γ(H_n, t_{n+1}) ∈ 𝒞_{n+1} | [§11.1](#111-מרחב-המועמדים-הנוסחה-המפורשת); ‏[§11.3](#113-גודל-מרחב-המועמדים-אחרי-כל-אילוץ-מאומת-נמסר-4_time_layer_v6-410-actual-m_n1-תמיד-בפנים) |
+ 
+ - **מה ידוע על Γ:** רק התחום שלו. הוא מציית ל-L1–L4 ([§2](#2-שכבה-ii-אילוצי-שיכון-וחוקי-שימור-של-התנועה-kinematic-constraints)), ולאילוצים המותנים על 39 המעברים ([§8](#8-מילון-האילוצים-על-הצעד-הבא-constraint-dictionary)).
+ - **מה לא ידוע:** Γ עצמו, כולל אורך הזיכרון שלו בתוך H_n ([§4.3](#43-גבול-הידע-צק-ליסט-n4)).
+-- **במאגר Mor:** אותו אובייקט מופיע ככלל המעבר f או δ, פריטים U5, ‏U6, ‏U9 ו-U11 ב-[`examiner_review/KNOWLEDGE_MAP.md`](https://github.com/beautiti/Mor/blob/HEAD/examiner_review/KNOWLEDGE_MAP.md).
++- **במאגר Mor:** אותו אובייקט מופיע ככלל המעבר f או δ, פריטים U5, ‏U6, ‏U9 ו-U11 ב-[`examiner_review/KNOWLEDGE_MAP.md`](https://github.com/beautiti/Mor/blob/claude/vigilant-einstein-4kjf2y/examiner_review/KNOWLEDGE_MAP.md).
+ 
+ ---
+ 
+-- 
+2.43.0
+

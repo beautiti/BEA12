@@ -1,0 +1,135 @@
+From 744144ca5fcd0284e7fd8223cb29d5b5932fb63b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 7 Dec 2026 10:12:52 +0000
+Subject: [PATCH] short2: verify the 14 requested formulas against the 29
+ mapping/duplicates files and the raw xlsx
+
+Adds short2/ only: byte-identical copies of the 30 inputs (27199f9 mapping/duplicates,
+e7abe80 jspreadsheet.xlsx), the closed schema, scripts 00-06, all outputs, and TRUTH.md.
+None of the 14 formulas appears verbatim in the inputs; the R1-R9 regime table is
+checked cell by cell on the raw file (52/54 cells match); checker accepts truth.json.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbKPTCoWAURrUavhYMs
+
+ short2/README.md                                            |     9 +
+ short2/TRUTH.md                                             |   431 +
+ short2/inputs/analysis_scripts/raw/jspreadsheet.xlsx        |   Bin 0 -> 236785 bytes
+ short2/inputs/mapping/duplicates/DUPLICATES.md              |  3305 ++++++
+ short2/inputs/mapping/duplicates/METHOD.md                  |    64 +
+ short2/inputs/mapping/duplicates/aliases.tsv                |   245 +
+ short2/inputs/mapping/duplicates/labels_meanings.tsv        |  6384 ++++++++++++
+ short2/inputs/mapping/duplicates/raw/alias_groups.tsv       |    96 +
+ short2/inputs/mapping/duplicates/raw/alias_pairs.tsv        |  2006 ++++
+ short2/inputs/mapping/duplicates/raw/auto_meanings.tsv      | 11519 +++++++++++++++++++++
+ short2/inputs/mapping/duplicates/raw/auto_multiplicity.tsv  | 12053 ++++++++++++++++++++++
+ short2/inputs/mapping/duplicates/raw/auto_quotes.tsv        | 17164 +++++++++++++++++++++++++++++++
+ short2/inputs/mapping/duplicates/raw/blob_index.tsv.gz      |   Bin 0 -> 3070244 bytes
+ short2/inputs/mapping/duplicates/raw/curated_meanings.tsv   |   482 +
+ short2/inputs/mapping/duplicates/raw/curated_quotes.tsv     |  4409 ++++++++
+ short2/inputs/mapping/duplicates/raw/dump1.txt              |   560 ++
+ short2/inputs/mapping/duplicates/raw/dump2.txt              |   832 ++
+ short2/inputs/mapping/duplicates/raw/strings_scanned.tsv    | 71906 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ short2/inputs/mapping/duplicates/raw/strong_defs.tsv.gz     |   Bin 0 -> 4988262 bytes
+ short2/inputs/mapping/duplicates/raw/weak_usage.tsv         |  9151 +++++++++++++++++
+ short2/inputs/mapping/duplicates/scripts/01_build_corpus.py |   125 +
+ short2/inputs/mapping/duplicates/scripts/02_extract.py      |   227 +
+ short2/inputs/mapping/duplicates/scripts/03_group.py        |   189 +
+ short2/inputs/mapping/duplicates/scripts/04_curated.py      |   106 +
+ short2/inputs/mapping/duplicates/scripts/05_aliases.py      |    81 +
+ short2/inputs/mapping/duplicates/scripts/06_report.py       |   213 +
+ short2/inputs/mapping/duplicates/scripts/ctx.sh             |     5 +
+ short2/inputs/mapping/duplicates/scripts/dump.sh            |     4 +
+ short2/inputs/mapping/duplicates/scripts/show.py            |    15 +
+ short2/inputs/mapping/duplicates/scripts/spec.py            |   675 ++
+ short2/inputs/mapping/duplicates/tokens_meanings.tsv        |  1380 +++
+ short2/inputs/mapping/duplicates/totals.json                |    95 +
+ short2/outputs/00_inputs_manifest.json                      |   279 +
+ short2/outputs/01_inventory.json                            |  1094 ++
+ short2/outputs/02_regimes.json                              |  1360 +++
+ short2/outputs/03_formula_tests.json                        |  1656 +++
+ short2/outputs/03_markov_R1.tsv                             |    40 +
+ short2/outputs/03_markov_R2.tsv                             |    41 +
+ short2/outputs/03_markov_R3.tsv                             |    43 +
+ short2/outputs/03_markov_R4.tsv                             |    46 +
+ short2/outputs/03_markov_R5.tsv                             |    50 +
+ short2/outputs/03_markov_R6.tsv                             |    46 +
+ short2/outputs/03_markov_R7.tsv                             |    11 +
+ short2/outputs/03_markov_R8.tsv                             |     9 +
+ short2/outputs/03_markov_R9.tsv                             |     8 +
+ short2/outputs/04_source_search.json                        |  1738 ++++
+ short2/outputs/06_checker_report.txt                        |     5 +
+ short2/outputs/run_log.txt                                  |   142 +
+ short2/outputs/truth.json                                   |  8216 +++++++++++++++
+ short2/run_all.sh                                           |    15 +
+ short2/schema/schema.json                                   |   146 +
+ short2/scripts/00_verify_inputs.py                          |    69 +
+ short2/scripts/01_inventory.py                              |    83 +
+ short2/scripts/02_raw_regimes.py                            |   175 +
+ short2/scripts/03_formula_tests.py                          |   112 +
+ short2/scripts/04_source_search.py                          |   119 +
+ short2/scripts/05_build_truth.py                            |   271 +
+ short2/scripts/06_check.py                                  |   122 +
+ short2/scripts/common.py                                    |    49 +
+ 59 files changed, 159676 insertions(+)
+ create mode 100644 short2/README.md
+ create mode 100644 short2/TRUTH.md
+ create mode 100644 short2/inputs/analysis_scripts/raw/jspreadsheet.xlsx
+ create mode 100644 short2/inputs/mapping/duplicates/DUPLICATES.md
+ create mode 100644 short2/inputs/mapping/duplicates/METHOD.md
+ create mode 100644 short2/inputs/mapping/duplicates/aliases.tsv
+ create mode 100644 short2/inputs/mapping/duplicates/labels_meanings.tsv
+ create mode 100644 short2/inputs/mapping/duplicates/raw/alias_groups.tsv
+ create mode 100644 short2/inputs/mapping/duplicates/raw/alias_pairs.tsv
+ create mode 100644 short2/inputs/mapping/duplicates/raw/auto_meanings.tsv
+ create mode 100644 short2/inputs/mapping/duplicates/raw/auto_multiplicity.tsv
+ create mode 100644 short2/inputs/mapping/duplicates/raw/auto_quotes.tsv
+ create mode 100644 short2/inputs/mapping/duplicates/raw/blob_index.tsv.gz
+ create mode 100644 short2/inputs/mapping/duplicates/raw/curated_meanings.tsv
+ create mode 100644 short2/inputs/mapping/duplicates/raw/curated_quotes.tsv
+ create mode 100644 short2/inputs/mapping/duplicates/raw/dump1.txt
+ create mode 100644 short2/inputs/mapping/duplicates/raw/dump2.txt
+ create mode 100644 short2/inputs/mapping/duplicates/raw/strings_scanned.tsv
+ create mode 100644 short2/inputs/mapping/duplicates/raw/strong_defs.tsv.gz
+ create mode 100644 short2/inputs/mapping/duplicates/raw/weak_usage.tsv
+ create mode 100644 short2/inputs/mapping/duplicates/scripts/01_build_corpus.py
+ create mode 100644 short2/inputs/mapping/duplicates/scripts/02_extract.py
+ create mode 100644 short2/inputs/mapping/duplicates/scripts/03_group.py
+ create mode 100644 short2/inputs/mapping/duplicates/scripts/04_curated.py
+ create mode 100644 short2/inputs/mapping/duplicates/scripts/05_aliases.py
+ create mode 100644 short2/inputs/mapping/duplicates/scripts/06_report.py
+ create mode 100755 short2/inputs/mapping/duplicates/scripts/ctx.sh
+ create mode 100755 short2/inputs/mapping/duplicates/scripts/dump.sh
+ create mode 100644 short2/inputs/mapping/duplicates/scripts/show.py
+ create mode 100644 short2/inputs/mapping/duplicates/scripts/spec.py
+ create mode 100644 short2/inputs/mapping/duplicates/tokens_meanings.tsv
+ create mode 100644 short2/inputs/mapping/duplicates/totals.json
+ create mode 100644 short2/outputs/00_inputs_manifest.json
+ create mode 100644 short2/outputs/01_inventory.json
+ create mode 100644 short2/outputs/02_regimes.json
+ create mode 100644 short2/outputs/03_formula_tests.json
+ create mode 100644 short2/outputs/03_markov_R1.tsv
+ create mode 100644 short2/outputs/03_markov_R2.tsv
+ create mode 100644 short2/outputs/03_markov_R3.tsv
+ create mode 100644 short2/outputs/03_markov_R4.tsv
+ create mode 100644 short2/outputs/03_markov_R5.tsv
+ create mode 100644 short2/outputs/03_markov_R6.tsv
+ create mode 100644 short2/outputs/03_markov_R7.tsv
+ create mode 100644 short2/outputs/03_markov_R8.tsv
+ create mode 100644 short2/outputs/03_markov_R9.tsv
+ create mode 100644 short2/outputs/04_source_search.json
+ create mode 100644 short2/outputs/06_checker_report.txt
+ create mode 100644 short2/outputs/run_log.txt
+ create mode 100644 short2/outputs/truth.json
+ create mode 100755 short2/run_all.sh
+ create mode 100644 short2/schema/schema.json
+ create mode 100644 short2/scripts/00_verify_inputs.py
+ create mode 100644 short2/scripts/01_inventory.py
+ create mode 100644 short2/scripts/02_raw_regimes.py
+ create mode 100644 short2/scripts/03_formula_tests.py
+ create mode 100644 short2/scripts/04_source_search.py
+ create mode 100644 short2/scripts/05_build_truth.py
+ create mode 100644 short2/scripts/06_check.py
+ create mode 100644 short2/scripts/common.py
+
+[Kim3 archive note] Full diff omitted: patch exceeded 2 MB (27623690 bytes). Commit 744144ca5fcd0284e7fd8223cb29d5b5932fb63b remains reachable on its live remote branch; recover with: git format-patch -1 744144ca5fcd0284e7fd8223cb29d5b5932fb63b

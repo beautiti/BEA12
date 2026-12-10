@@ -1,0 +1,60 @@
+S11 records 1749; training steps i in [50,1164] (1115), walk-forward test steps i in [1165,1747] (583)
+|F0| = 16222857
+features: 669  targets: 10
+candidate rules tighter than the unconditional training bound: 29979
+accepted by walk-forward (0 violations on the test third, >=1 triggered test step, removes states from F0): 15510
+unconditional training bounds (control) and their walk-forward violations on the test third:
+  m0: [0,6] violations on test = 0
+  m1: [0,20] violations on test = 0
+  m2: [0,25] violations on test = 0
+  m3: [0,26] violations on test = 0
+  m4: [0,24] violations on test = 0
+  m5: [1,25] violations on test = 1
+  m6: [1,22] violations on test = 0
+  m7: [0,24] violations on test = 1
+  C: [1,7] violations on test = 0
+  j: [0,3] violations on test = 0
+top accepted rules by number of F0 states removed (removed, feature, cond, θ, target, side, bound, train support, test triggered):
+   (587777, 'W45_m2', 'ge', 253.0, 'm1', 'upper', 11, 113, 9)
+   (587777, 'W44_m2', 'ge', 247.0, 'm1', 'upper', 11, 114, 8)
+   (587777, 'W43_m2', 'ge', 242.0, 'm1', 'upper', 11, 113, 5)
+   (519544, 'W48_m7', 'ge', 255.60000000000002, 'm5', 'upper', 15, 112, 11)
+   (519544, 'U100_u7', 'ge', 0.14044444444444026, 'm5', 'upper', 15, 112, 2)
+   (515547, 'W50_m7', 'ge', 266.0, 'm4', 'upper', 15, 113, 10)
+   (515547, 'W49_m7', 'ge', 259.0, 'm4', 'upper', 15, 115, 14)
+   (515547, 'W31_m7', 'ge', 171.0, 'm4', 'upper', 15, 119, 30)
+   (515547, 'W27_m7', 'ge', 150.0, 'm4', 'upper', 15, 113, 34)
+   (515547, 'W26_edge', 'ge', 6.600000000000023, 'm4', 'upper', 15, 112, 71)
+   (515547, 'W22_m6', 'ge', 146.0, 'm4', 'upper', 15, 121, 42)
+   (515547, 'W18_m6', 'ge', 123.0, 'm4', 'upper', 15, 113, 36)
+   (515547, 'W17_m6', 'ge', 116.0, 'm4', 'upper', 15, 119, 39)
+   (515547, 'W16_m6', 'ge', 110.0, 'm4', 'upper', 15, 116, 39)
+   (515547, 'W15_m6', 'ge', 103.0, 'm4', 'upper', 15, 119, 46)
+   (515547, 'W14_m6', 'ge', 97.0, 'm4', 'upper', 15, 118, 41)
+   (515547, 'W13_m6', 'ge', 90.0, 'm4', 'upper', 15, 121, 56)
+   (515547, 'U50_u7', 'ge', 0.14777777777777443, 'm4', 'upper', 15, 112, 10)
+   (515547, 'U100_u7', 'ge', 0.14044444444444026, 'm4', 'upper', 15, 112, 2)
+   (491976, 'U10_u4', 'ge', 0.20000000000000567, 'm2', 'upper', 14, 113, 44)
+   (430088, 'W50_m2', 'ge', 278.0, 'm1', 'upper', 12, 115, 10)
+   (430088, 'W49_m2', 'ge', 272.0, 'm1', 'upper', 12, 115, 11)
+   (430088, 'W48_m2', 'ge', 268.0, 'm1', 'upper', 12, 113, 10)
+   (430088, 'W47_m2', 'ge', 262.0, 'm1', 'upper', 12, 119, 10)
+   (430088, 'W46_m2', 'ge', 257.0, 'm1', 'upper', 12, 115, 8)
+   (430088, 'W42_m2', 'ge', 236.0, 'm1', 'upper', 12, 113, 7)
+   (430088, 'W41_m2', 'ge', 231.0, 'm1', 'upper', 12, 116, 3)
+   (430088, 'W23_m7', 'le', 73.0, 'm1', 'upper', 12, 115, 54)
+   (430088, 'W20_m7', 'le', 62.400000000000006, 'm1', 'upper', 12, 112, 56)
+   (430088, 'W19_m7', 'le', 59.0, 'm1', 'upper', 12, 119, 57)
+   (430088, 'W18_m7', 'le', 55.0, 'm1', 'upper', 12, 116, 52)
+   (430088, 'U50_u2', 'ge', 0.1544444444444389, 'm1', 'upper', 12, 113, 10)
+   (377430, 'W47_m7', 'ge', 250.0, 'm5', 'upper', 16, 113, 11)
+   (377430, 'W46_m7', 'ge', 245.60000000000002, 'm5', 'upper', 16, 112, 9)
+   (374094, 'W35_m5', 'le', 157.0, 'm6', 'upper', 16, 113, 71)
+   (374094, 'W34_m5', 'le', 153.0, 'm6', 'upper', 16, 129, 77)
+   (373944, 'W3_m3', 'le', 7.0, 'm4', 'upper', 16, 116, 65)
+   (373944, 'W2_m2', 'ge', 18.0, 'm4', 'upper', 16, 131, 60)
+   (373944, 'W29_m2', 'ge', 166.60000000000002, 'm4', 'upper', 16, 112, 35)
+   (373944, 'W28_m2', 'ge', 161.60000000000002, 'm4', 'upper', 16, 112, 35)
+accepted rules per target: {'m1': 1649, 'm5': 1856, 'm4': 3863, 'm2': 3015, 'm6': 1860, 'm7': 1667, 'm3': 1459, 'j': 141}
+DONE
+DONE exit=0

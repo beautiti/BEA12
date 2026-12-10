@@ -1,0 +1,149 @@
+========== MAIN RUN (default thresholds: G weekly h>=14 / two-slot h>=7 ; Y civil 1-Jan before 1999-08-31 ; W Hebrew week B) ==========
+class sizes: {'none': 1542, 'W': 2963, 'Y': 27, 'G': 15, 'B': 10}
+
+-- class none (conditioning: (regime, φ_{n+1}, h_n))
+   n_eff=1536 strata=19 permutations=999
+   M1 shared values             obs=   1533.0000 null_mean=   1480.2392 z= +1.64 p=0.1010 holm=1.0000
+   M2 C kept                    obs=    175.0000 null_mean=    178.9449 z= -0.32 p=0.7690 holm=1.0000
+   M3 j kept                    obs=    618.0000 null_mean=    616.7568 z= +0.08 p=0.9320 holm=1.0000
+   M4 cell(j,edge) kept         obs=    439.0000 null_mean=    441.4344 z= -0.16 p=0.8900 holm=1.0000
+   M5 positions kept            obs=    604.0000 null_mean=    592.7978 z= +0.47 p=0.6570 holm=1.0000
+   M6 distance |Δu|             obs=    630.1898 null_mean=    631.6336 z= -0.41 p=0.7070 holm=1.0000
+   M7 cos(Δu_{n-1},Δu_n)        obs=   -702.7952 null_mean=   -712.1335 z= +0.90 p=0.3830 holm=1.0000
+   M8 dCor(u_n,u_{n+1})         obs=      0.0144 null_mean=      0.0141 z= +0.29 p=0.7570 holm=1.0000
+   M9 MI(C_n;C_{n+1})           obs=      0.4996 null_mean=      0.5043 z= -0.59 p=0.5540 holm=1.0000
+   M10 MI(j_n;j_{n+1})          obs=      0.0915 null_mean=      0.0974 z= -0.78 p=0.4420 holm=1.0000
+
+-- class W (conditioning: (regime, φ_{n+1}, h_n))
+   n_eff=2938 strata=45 permutations=999
+   M1 shared values             obs=   2718.0000 null_mean=   2692.9800 z= +0.54 p=0.5940 holm=1.0000 | power z_expected(if same dependence as 'none')=2.18 LOW
+   M2 C kept                    obs=    174.0000 null_mean=    199.2743 z= -1.93 p=0.0660 holm=0.6600 | power z_expected(if same dependence as 'none')=0.57 LOW
+   M3 j kept                    obs=    777.0000 null_mean=    768.0611 z= +0.43 p=0.6560 holm=1.0000 | power z_expected(if same dependence as 'none')=0.11 LOW
+   M4 cell(j,edge) kept         obs=    616.0000 null_mean=    618.4324 z= -0.12 p=0.9160 holm=1.0000 | power z_expected(if same dependence as 'none')=0.23 LOW
+   M5 positions kept            obs=   1127.0000 null_mean=   1093.5706 z= +0.92 p=0.3540 holm=1.0000 | power z_expected(if same dependence as 'none')=0.59 LOW
+   M6 distance |Δu|             obs=   1193.4380 null_mean=   1191.8148 z= +0.33 p=0.7290 holm=1.0000 | power z_expected(if same dependence as 'none')=0.57 LOW
+   M7 cos(Δu_{n-1},Δu_n)        obs=  -1377.6315 null_mean=  -1382.9951 z= +0.40 p=0.6720 holm=1.0000 | power z_expected(if same dependence as 'none')=1.35 LOW
+   M8 dCor(u_n,u_{n+1})         obs=      0.0090 null_mean=      0.0089 z= +0.20 p=0.8390 holm=1.0000 | power z_expected(if same dependence as 'none')=0.86 LOW
+   M9 MI(C_n;C_{n+1})           obs=      0.5949 null_mean=      0.6031 z= -0.79 p=0.4230 holm=1.0000 | power z_expected(if same dependence as 'none')=0.86 LOW
+   M10 MI(j_n;j_{n+1})          obs=      0.0834 null_mean=      0.0879 z= -0.83 p=0.3950 holm=1.0000 | power z_expected(if same dependence as 'none')=2.05 LOW
+
+-- class Y (conditioning: (regime))
+   n_eff=27 strata=6 permutations=999
+   M1 shared values             obs=     29.0000 null_mean=     20.9960 z= +2.48 p=0.0120 holm=0.1200 | power z_expected(if same dependence as 'none')=0.29 LOW
+   M2 C kept                    obs=      0.0000 null_mean=      0.5175 z= -0.86 p=0.5930 holm=1.0000 | power z_expected(if same dependence as 'none')=0.12 LOW
+   M3 j kept                    obs=      3.0000 null_mean=      2.8939 z= +0.07 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.01 LOW
+   M4 cell(j,edge) kept         obs=      3.0000 null_mean=      2.8939 z= +0.07 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.03 LOW
+   M5 positions kept            obs=     13.0000 null_mean=      6.8859 z= +2.59 p=0.0140 holm=0.1260 | power z_expected(if same dependence as 'none')=0.08 LOW
+   M6 distance |Δu|             obs=      9.9818 null_mean=      9.6479 z= +0.92 p=0.3510 holm=1.0000 | power z_expected(if same dependence as 'none')=0.07 LOW
+   M7 cos(Δu_{n-1},Δu_n)        obs=    -10.5807 null_mean=    -10.9606 z= +0.37 p=0.7040 holm=1.0000 | power z_expected(if same dependence as 'none')=0.16 LOW
+   M8 dCor(u_n,u_{n+1})         obs=      0.4570 null_mean=      0.4681 z= -0.48 p=0.6420 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+   M9 MI(C_n;C_{n+1})           obs=      2.4162 null_mean=      2.4418 z= -0.82 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+   M10 MI(j_n;j_{n+1})          obs=      0.6026 null_mean=      0.6850 z= -0.98 p=0.4190 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+
+-- class G (conditioning: (regime))
+   n_eff=11 strata=3 permutations=999
+   M1 shared values             obs=      9.0000 null_mean=     11.5766 z= -0.74 p=0.5260 holm=1.0000 | power z_expected(if same dependence as 'none')=0.11 LOW
+   M2 C kept                    obs=      2.0000 null_mean=      1.6376 z= +0.33 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.03 LOW
+   M3 j kept                    obs=      2.0000 null_mean=      3.4434 z= -1.21 p=0.4160 holm=1.0000 | power z_expected(if same dependence as 'none')=0.01 LOW
+   M4 cell(j,edge) kept         obs=      1.0000 null_mean=      2.4444 z= -1.21 p=0.4190 holm=1.0000 | power z_expected(if same dependence as 'none')=0.01 LOW
+   M5 positions kept            obs=      3.0000 null_mean=      5.1291 z= -0.64 p=0.6080 holm=1.0000 | power z_expected(if same dependence as 'none')=0.02 LOW
+   M6 distance |Δu|             obs=      4.2914 null_mean=      4.0825 z= +0.64 p=0.5440 holm=1.0000 | power z_expected(if same dependence as 'none')=0.03 LOW
+   M7 cos(Δu_{n-1},Δu_n)        obs=     -5.9034 null_mean=     -5.5450 z= -0.51 p=0.6230 holm=1.0000 | power z_expected(if same dependence as 'none')=0.10 LOW
+   M8 dCor(u_n,u_{n+1})         obs=      0.5967 null_mean=      0.6283 z= -0.64 p=0.5390 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+   M9 MI(C_n;C_{n+1})           obs=      1.5157 null_mean=      1.5509 z= -0.52 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+   M10 MI(j_n;j_{n+1})          obs=      0.7429 null_mean=      0.6088 z= +1.13 p=0.2080 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+
+-- class B (conditioning: none possible: every B joins a different pair of regimes)
+   n_eff=10 strata=1 permutations=999
+   M1 shared values             obs=      8.0000 null_mean=      8.3423 z= -0.14 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.14 LOW
+   M2 C kept                    obs=      0.0000 null_mean=      0.5245 z= -0.76 p=0.6720 holm=1.0000 | power z_expected(if same dependence as 'none')=0.04 LOW
+   M3 j kept                    obs=      1.0000 null_mean=      1.3734 z= -0.46 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.01 LOW
+   M4 cell(j,edge) kept         obs=      1.0000 null_mean=      0.7628 z= +0.32 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.02 LOW
+   M5 positions kept            obs=      4.0000 null_mean=      4.0661 z= -0.03 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.03 LOW
+   M6 distance |Δu|             obs=      3.9840 null_mean=      3.9351 z= +0.24 p=0.8260 holm=1.0000 | power z_expected(if same dependence as 'none')=0.05 LOW
+   M7 cos(Δu_{n-1},Δu_n)        obs=     -4.1290 null_mean=     -4.4728 z= +0.46 p=0.6400 holm=1.0000 | power z_expected(if same dependence as 'none')=0.08 LOW
+   M8 dCor(u_n,u_{n+1})         obs=      0.7292 null_mean=      0.7192 z= +0.25 p=0.8130 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+   M9 MI(C_n;C_{n+1})           obs=      1.8867 null_mean=      1.8920 z= -0.20 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+   M10 MI(j_n;j_{n+1})          obs=      0.4751 null_mean=      0.5750 z= -0.71 p=0.7380 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+
+========== SENSITIVITY TO THRESHOLDS (P=999) ==========
+
+-- G weekly h>=8 / two-slot h>=5: class G size=137
+   n_eff=137 strata=9 permutations=999
+   M1 shared values             obs=    117.0000 null_mean=    124.5946 z= -0.85 p=0.4070 holm=1.0000 | power z_expected(if same dependence as 'none')=0.53 LOW
+   M2 C kept                    obs=      8.0000 null_mean=     12.5606 z= -1.43 p=0.1730 holm=1.0000 | power z_expected(if same dependence as 'none')=0.11 LOW
+   M3 j kept                    obs=     41.0000 null_mean=     44.5676 z= -0.83 p=0.4180 holm=1.0000 | power z_expected(if same dependence as 'none')=0.03 LOW
+   M4 cell(j,edge) kept         obs=     34.0000 null_mean=     33.7728 z= +0.06 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.05 LOW
+   M5 positions kept            obs=     47.0000 null_mean=     47.9399 z= -0.14 p=0.9430 holm=1.0000 | power z_expected(if same dependence as 'none')=0.15 LOW
+   M6 distance |Δu|             obs=     55.0275 null_mean=     55.3206 z= -0.30 p=0.7540 holm=1.0000 | power z_expected(if same dependence as 'none')=0.13 LOW
+   M7 cos(Δu_{n-1},Δu_n)        obs=    -56.0967 null_mean=    -63.6849 z= +2.74 p=0.0090 holm=0.0900 | power z_expected(if same dependence as 'none')=0.30 LOW
+   M8 dCor(u_n,u_{n+1})         obs=      0.1358 null_mean=      0.1404 z= -0.52 p=0.5940 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+   M9 MI(C_n;C_{n+1})           obs=      1.5761 null_mean=      1.5277 z= +1.30 p=0.1900 holm=1.0000 | power z_expected(if same dependence as 'none')=0.01 LOW
+   M10 MI(j_n;j_{n+1})          obs=      0.1931 null_mean=      0.2232 z= -0.88 p=0.3900 holm=1.0000 | power z_expected(if same dependence as 'none')=0.02 LOW
+
+-- G weekly h>=9 / two-slot h>=6: class G size=41
+   n_eff=40 strata=7 permutations=999
+   M1 shared values             obs=     28.0000 null_mean=     33.4765 z= -0.96 p=0.3870 holm=1.0000 | power z_expected(if same dependence as 'none')=0.24 LOW
+   M2 C kept                    obs=      3.0000 null_mean=      2.4074 z= +0.43 p=0.7280 holm=1.0000 | power z_expected(if same dependence as 'none')=0.07 LOW
+   M3 j kept                    obs=      9.0000 null_mean=      7.6827 z= +0.63 p=0.6360 holm=1.0000 | power z_expected(if same dependence as 'none')=0.02 LOW
+   M4 cell(j,edge) kept         obs=      8.0000 null_mean=      6.6647 z= +0.63 p=0.6460 holm=1.0000 | power z_expected(if same dependence as 'none')=0.03 LOW
+   M5 positions kept            obs=      9.0000 null_mean=     14.5055 z= -1.15 p=0.2470 holm=1.0000 | power z_expected(if same dependence as 'none')=0.06 LOW
+   M6 distance |Δu|             obs=     15.2583 null_mean=     15.4728 z= -0.40 p=0.7020 holm=1.0000 | power z_expected(if same dependence as 'none')=0.07 LOW
+   M7 cos(Δu_{n-1},Δu_n)        obs=    -16.7690 null_mean=    -18.7817 z= +1.49 p=0.1330 holm=1.0000 | power z_expected(if same dependence as 'none')=0.18 LOW
+   M8 dCor(u_n,u_{n+1})         obs=      0.3471 null_mean=      0.3661 z= -0.86 p=0.3680 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+   M9 MI(C_n;C_{n+1})           obs=      2.5275 null_mean=      2.5405 z= -0.65 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.01 LOW
+   M10 MI(j_n;j_{n+1})          obs=      0.5335 null_mean=      0.5275 z= +0.08 p=0.9580 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+
+-- G weekly h>=21 / two-slot h>=9: class G size=6
+   n_eff=5 strata=1 permutations=999
+   M1 shared values             obs=      3.0000 null_mean=      5.6066 z= -1.08 p=0.3630 holm=1.0000 | power z_expected(if same dependence as 'none')=0.07 LOW
+   M2 C kept                    obs=      1.0000 null_mean=      0.4124 z= +1.19 p=0.4130 holm=1.0000 | power z_expected(if same dependence as 'none')=0.03 LOW
+   M3 j kept                    obs=      1.0000 null_mean=      2.2172 z= -1.25 p=0.3920 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+   M4 cell(j,edge) kept         obs=      0.0000 null_mean=      0.7928 z= -1.08 p=0.5820 holm=1.0000 | power z_expected(if same dependence as 'none')=0.01 LOW
+   M5 positions kept            obs=      2.0000 null_mean=      2.6116 z= -0.46 p=0.7400 holm=1.0000 | power z_expected(if same dependence as 'none')=0.03 LOW
+   M6 distance |Δu|             obs=      1.8055 null_mean=      1.8451 z= -0.19 p=0.8650 holm=1.0000 | power z_expected(if same dependence as 'none')=0.02 LOW
+   M7 cos(Δu_{n-1},Δu_n)        obs=     -3.4006 null_mean=     -3.3705 z= -0.09 p=0.9410 holm=1.0000 | power z_expected(if same dependence as 'none')=0.09 LOW
+   M8 dCor(u_n,u_{n+1})         obs=      0.7776 null_mean=      0.8138 z= -0.57 p=0.6500 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+   M9 MI(C_n;C_{n+1})           obs=      0.7777 null_mean=      0.8268 z= -0.46 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+   M10 MI(j_n;j_{n+1})          obs=      0.2231 null_mean=      0.1595 z= +1.25 p=0.3920 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+
+-- Y = Hebrew new year (version B): class Y size=58
+   n_eff=58 strata=10 permutations=999
+   M1 shared values             obs=     48.0000 null_mean=     48.4725 z= -0.08 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.34 LOW
+   M2 C kept                    obs=      3.0000 null_mean=      3.9680 z= -0.54 p=0.7860 holm=1.0000 | power z_expected(if same dependence as 'none')=0.08 LOW
+   M3 j kept                    obs=     13.0000 null_mean=     13.5215 z= -0.19 p=0.8560 holm=1.0000 | power z_expected(if same dependence as 'none')=0.02 LOW
+   M4 cell(j,edge) kept         obs=     10.0000 null_mean=      9.8098 z= +0.07 p=1.0000 holm=1.0000 | power z_expected(if same dependence as 'none')=0.03 LOW
+   M5 positions kept            obs=     18.0000 null_mean=     19.0931 z= -0.30 p=0.7740 holm=1.0000 | power z_expected(if same dependence as 'none')=0.12 LOW
+   M6 distance |Δu|             obs=     23.8943 null_mean=     24.2152 z= -0.54 p=0.6010 holm=1.0000 | power z_expected(if same dependence as 'none')=0.09 LOW
+   M7 cos(Δu_{n-1},Δu_n)        obs=    -20.9563 null_mean=    -23.6083 z= +1.40 p=0.1650 holm=1.0000 | power z_expected(if same dependence as 'none')=0.19 LOW
+   M8 dCor(u_n,u_{n+1})         obs=      0.2801 null_mean=      0.2912 z= -0.63 p=0.5350 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+   M9 MI(C_n;C_{n+1})           obs=      2.3226 null_mean=      2.2971 z= +0.72 p=0.4500 holm=1.0000 | power z_expected(if same dependence as 'none')=0.01 LOW
+   M10 MI(j_n;j_{n+1})          obs=      0.3979 null_mean=      0.4021 z= -0.07 p=0.9440 holm=1.0000 | power z_expected(if same dependence as 'none')=0.00 LOW
+
+-- W = civil week starting Sunday: class W size=2968
+   n_eff=2944 strata=43 permutations=999
+   M1 shared values             obs=   2732.0000 null_mean=   2697.7858 z= +0.74 p=0.4590 holm=1.0000 | power z_expected(if same dependence as 'none')=2.19 LOW
+   M2 C kept                    obs=    190.0000 null_mean=    201.5546 z= -0.88 p=0.3870 holm=1.0000 | power z_expected(if same dependence as 'none')=0.57 LOW
+   M3 j kept                    obs=    758.0000 null_mean=    768.8278 z= -0.52 p=0.6100 holm=1.0000 | power z_expected(if same dependence as 'none')=0.11 LOW
+   M4 cell(j,edge) kept         obs=    612.0000 null_mean=    621.4184 z= -0.47 p=0.6450 holm=1.0000 | power z_expected(if same dependence as 'none')=0.23 LOW
+   M5 positions kept            obs=   1104.0000 null_mean=   1098.5596 z= +0.15 p=0.8840 holm=1.0000 | power z_expected(if same dependence as 'none')=0.60 LOW
+   M6 distance |Δu|             obs=   1199.3448 null_mean=   1195.1348 z= +0.88 p=0.3650 holm=1.0000 | power z_expected(if same dependence as 'none')=0.58 LOW
+   M7 cos(Δu_{n-1},Δu_n)        obs=  -1355.5502 null_mean=  -1372.1684 z= +1.19 p=0.2360 holm=1.0000 | power z_expected(if same dependence as 'none')=1.28 LOW
+   M8 dCor(u_n,u_{n+1})         obs=      0.0089 null_mean=      0.0088 z= +0.19 p=0.8340 holm=1.0000 | power z_expected(if same dependence as 'none')=0.89 LOW
+   M9 MI(C_n;C_{n+1})           obs=      0.5949 null_mean=      0.6032 z= -0.79 p=0.4250 holm=1.0000 | power z_expected(if same dependence as 'none')=0.86 LOW
+   M10 MI(j_n;j_{n+1})          obs=      0.0797 null_mean=      0.0889 z= -1.69 p=0.1000 holm=1.0000 | power z_expected(if same dependence as 'none')=2.07 LOW
+
+-- W = civil week starting Monday: class W size=2968
+   n_eff=2943 strata=42 permutations=999
+   M1 shared values             obs=   2744.0000 null_mean=   2693.5245 z= +1.14 p=0.2730 holm=1.0000 | power z_expected(if same dependence as 'none')=2.28 LOW
+   M2 C kept                    obs=    193.0000 null_mean=    201.1802 z= -0.62 p=0.5530 holm=1.0000 | power z_expected(if same dependence as 'none')=0.57 LOW
+   M3 j kept                    obs=    761.0000 null_mean=    766.2903 z= -0.25 p=0.8070 holm=1.0000 | power z_expected(if same dependence as 'none')=0.11 LOW
+   M4 cell(j,edge) kept         obs=    612.0000 null_mean=    619.1051 z= -0.35 p=0.7140 holm=1.0000 | power z_expected(if same dependence as 'none')=0.23 LOW
+   M5 positions kept            obs=   1112.0000 null_mean=   1100.8118 z= +0.32 p=0.7550 holm=1.0000 | power z_expected(if same dependence as 'none')=0.62 LOW
+   M6 distance |Δu|             obs=   1198.8004 null_mean=   1194.4373 z= +0.91 p=0.3680 holm=1.0000 | power z_expected(if same dependence as 'none')=0.58 LOW
+   M7 cos(Δu_{n-1},Δu_n)        obs=  -1356.7453 null_mean=  -1371.5162 z= +1.07 p=0.2780 holm=1.0000 | power z_expected(if same dependence as 'none')=1.30 LOW
+   M8 dCor(u_n,u_{n+1})         obs=      0.0091 null_mean=      0.0089 z= +0.37 p=0.6940 holm=1.0000 | power z_expected(if same dependence as 'none')=0.86 LOW
+   M9 MI(C_n;C_{n+1})           obs=      0.5971 null_mean=      0.6031 z= -0.58 p=0.5480 holm=1.0000 | power z_expected(if same dependence as 'none')=0.89 LOW
+   M10 MI(j_n;j_{n+1})          obs=      0.0806 null_mean=      0.0886 z= -1.50 p=0.1230 holm=1.0000 | power z_expected(if same dependence as 'none')=2.12 LOW
+DONE
+DONE exit=0

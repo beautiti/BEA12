@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>simplex_identity_review__S11_REPORT</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1 id="דוח-s11-הטענות-המשפטים-והלוגיקה-שחלים-על-אוכלוסיית-s11">דוח S11:
+הטענות, המשפטים והלוגיקה שחלים על אוכלוסיית S11</h1>
+<p><strong>מקור</strong>: הקודים האחרונים, כלומר יחידות U1–U4 בתיקייה
+הזו (<code>hull_convS.py</code>, <code>convS_certificate.json</code>,
+פלט המאמת, וסעיף E של 2,505 הרשומות). ערכים מספריים על S11 עצמו לקוחים
+מפלטים קודמים ומאומתים, והמקור מצוין ליד כל אחד.</p>
+<p><strong>סימוני מעמד</strong>: - <strong>[מוכח]</strong>: הוכחה או
+תעודה מדויקת. - <strong>[שוחזר]</strong>: חושב כאן ותאם. -
+<strong>[נמסר]</strong>: פלט שהורץ אצל בעלת המחקר. -
+<strong>[ירושה]</strong>: נגזר מטענה על 2,505 הרשומות, כי הטענה עוברת
+לכל תת-קבוצה. - <strong>[פתוח]</strong>: חסר מידע.</p>
+<p>השפה כאן דטרמיניסטית בלבד: מנייה, תעודה, הוכחה.</p>
+<hr />
+<h2 id="האוכלוסייה">0. האוכלוסייה</h2>
+<ul>
+<li><strong>S11</strong> = הבלוק הרציף בתאריכים מ-2011-03-05 ועד סוף
+הקובץ: N = 1,749 רשומות, עד 2026-11-07.</li>
+<li><strong>R₂₅₀₅</strong> = כל השורות בקובץ שמקיימות max(x) ≤ 37 ו-C ≤
+7 (בדיקה E1).</li>
+<li><strong>למה: S11 ⊂ R₂₅₀₅.</strong> בדיקה E2
+ב-<code>3_space_identity.txt</code> מראה שכל 1,749 רשומות S11 עומדות
+בתנאי (max(x) ≤ 37 ו-C ≤ 7). ⇒ כל רשומה של S11 היא רשומה של R₂₅₀₅.
+<strong>[נמסר]</strong></li>
+<li><strong>השלמת התנאי התחתון עבור S11:</strong>
+<code>01_states.py</code> (בגרסה v4) מבצע
+<code>assert X.min() &gt;= 1</code>, ו-<code>4_time_layer.py</code> מבצע
+<code>require(X.min() &gt;= xl)</code>. שניהם עברו על S11. ⇒
+<strong>הפער min(x) ≥ 1 שמצאתי בקטע E סגור עבור S11.</strong>
+<strong>[נמסר]</strong></li>
+</ul>
+<h2 id="הגדרות">1. הגדרות</h2>
+<ul>
+<li>X = {x ⊂ [37] : |x| = 6}, ‏D = X × [7], ולכן |D| = 16,273,488.</li>
+<li>y = sort(x ∪ {C}), ‏m = Φ(x, C) = (y₁−1, y₂−y₁, …, y₇−y₆, 37−y₇) ∈ Q
+∩ Λ, כאשר Q = 36Δ₇.</li>
+<li>S = Φ(D), ‏P₁₂₈ = conv(S).</li>
+<li>לכל רשומה n ב-S11: ‏m_n = Φ(x_n, C_n), ו-y_n = sort(x_n ∪
+{C_n}).</li>
+</ul>
+<h2 id="אקסיומות-והחלטות">2. אקסיומות והחלטות</h2>
+<ul>
+<li><strong>A0</strong>: ZFC ואריתמטיקה של שלמים ורציונליים. מנייה ממצה
+של קבוצה סופית היא הוכחה.</li>
+<li><strong>A1 (עדות מגוונת)</strong>: מנועים מדויקים שמבוססים על
+אלגוריתמים שונים (cddlib, ‏lrs, ‏Normaliz) הם עדים בלתי תלויים זה בזה. זו
+הנחה אפיסטמית.</li>
+<li><strong>A2 (שלמות קבצים)</strong>: ‏sha256 מזהה קובץ.</li>
+<li><strong>D1 (החלטה)</strong>: S11 מוגדר לפי בלוק תאריכים. ‏R₂₅₀₅ מוגדר
+לפי תנאי ערכים.</li>
+</ul>
+<hr />
+<h2 id="משפטים-על-המרחב.-חלים-על-s11-כי-הם-חלים-על-כל-d">3. משפטים על
+המרחב. חלים על S11 כי הם חלים על כל D</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>משפט</th>
+<th>בסיס</th>
+<th>מעמד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1</td>
+<td>‏P₁₂₈ = {m : 128 אי-השוויונות}, כל אחד מהם פאה, בלי עודפים</td>
+<td>U1 (H1–H4), ‏U3 (A3)</td>
+<td>[מוכח] + [נמסר]</td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td>ל-P₁₂₈ יש בדיוק 79 קודקודים, כולם שלמים וכולם ב-S</td>
+<td>U1 (V0–V2), ‏U3 (A4, ‏B1–B2, ‏C5 + בלינסקי)</td>
+<td>[מוכח] + [נמסר]</td>
+</tr>
+<tr class="odd">
+<td>T3</td>
+<td>‏conv(S) ∩ ℤ⁸ = S</td>
+<td>U1 (L1), ‏U3 (L1, ‏N1)</td>
+<td>[נמסר], מנייה ממצה</td>
+</tr>
+<tr class="even">
+<td>T4</td>
+<td>‏f = (79, 465, 1224, 1775, 1476, 665, 128), ‏χ = 2</td>
+<td>U1 (F3), ‏U3 (B3)</td>
+<td>[נמסר]</td>
+</tr>
+<tr class="odd">
+<td>T5</td>
+<td>‏7!·Vol(P₁₂₈) = 33,693,524,850</td>
+<td>U1 (W1), ‏U3 (T4, ‏N1)</td>
+<td>[נמסר]</td>
+</tr>
+<tr class="even">
+<td>T6</td>
+<td>‏h* של ארהרט; 4,688,720 נקודות סריג פנימיות</td>
+<td>U3 (N2)</td>
+<td>[נמסר]</td>
+</tr>
+<tr class="odd">
+<td>T7</td>
+<td><strong>אי-הרחבה של המיזוג:</strong> ‏‖y − y’‖₁ ≤ ‖x − u‖₁ + |C − d|
+לכל (x, C), (u, d) ∈ D</td>
+<td>הוכחה 2 ב-<code>SUMMARY.md</code></td>
+<td>[מוכח]</td>
+</tr>
+<tr class="even">
+<td>T8</td>
+<td>‏Φ אינה אפינית על D (אבל אפינית בתוך כל תא j)</td>
+<td>הוכחה 3 ב-<code>SUMMARY.md</code></td>
+<td>[מוכח]</td>
+</tr>
+<tr class="odd">
+<td>T9</td>
+<td><strong>הפרכה:</strong> ‏P ≠ conv(S). ל-P יש 199 קודקודים לא
+שלמים</td>
+<td>U1 (P2)</td>
+<td>[נמסר]</td>
+</tr>
+<tr class="even">
+<td>T10</td>
+<td>התוכן המתמטי של התעודה <code>6138ff19…</code> זהה לתעודה
+<code>955447…</code></td>
+<td>U2</td>
+<td>[שוחזר]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מסקנות-על-s11-שנגזרות-מהמשפטים">4. מסקנות על S11 שנגזרות
+מהמשפטים</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>טענה על S11</th>
+<th>גזירה</th>
+<th>מעמד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>כל 1,749 ערכי m_n של S11 נמצאים ב-S</td>
+<td>‏(x_n, C_n) ∈ D (סעיף 0) ⇒ Φ(x_n, C_n) ∈ Φ(D) = S</td>
+<td>[מוכח] + [ירושה מ-E3] + [נמסר ישירות, <code>3_space_identity</code>
+E3]</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>כל m_n נמצא ב-P₁₂₈, ומקיים את כל 128 אי-השוויונות</td>
+<td>‏S ⊂ conv(S) = P₁₂₈ (T1)</td>
+<td>[מוכח]. גם נבדק ישירות ב-<code>4_time_layer</code> [1]</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>‏conv({m_n : n ∈ S11}) ∩ ℤ⁸ ⊆ S</td>
+<td>‏conv(S11) ⊆ conv(S), ‏ו-T3</td>
+<td>[מוכח]</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td><strong>על כל 1,528,626 זוגות הרשומות של S11:</strong> ‏‖y_n − y_k‖₁
+≤ ‖x_n − x_k‖₁ + |C_n − C_k|</td>
+<td>מופע של T7</td>
+<td>[מוכח]. לא דורש ריצה</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td><strong>בפרט, על 1,748 המעברים העוקבים:</strong> ‏ρ_n ≤ 1 ו-Δ_n ≥ 0
+(במדד L1)</td>
+<td>מופע של T7</td>
+<td>[מוכח]. <strong>תואם</strong> את הממצא של <code>4_time_layer</code>
+(סעיף 3C: ‏ρ ≤ 1 בכל 1,748 המעברים)</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>‏Φ אינה אפינית גם כשמגבילים אותה למה שרלוונטי לרשומות</td>
+<td>העד של T8 תלוי רק ב-D</td>
+<td>[מוכח]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>הערה ל-S5:</strong> ‏<code>4_time_layer</code> דיווח על ρ ≤ 1
+בכל המעברים כממצא אמפירי. לפי T7 זו <strong>חובה מתמטית</strong>, לא
+ממצא. בגרסה v4 ‏(<code>13_cells_fibers_rho</code>), ‏ρ חושב ב-L2 ונמצא עד
+1.85. זה לא סותר את T7, שעוסק ב-L1 בלבד.</p>
+<h2 id="טענות-כלליות-על-הרשומות-עוברות-ל-s11-בירושה">5. טענות כלליות על
+הרשומות: עוברות ל-S11 בירושה</h2>
+<p><strong>הלוגיקה:</strong> אם לכל רשומה r ב-R₂₅₀₅ מתקיים P(r), ו-S11 ⊂
+R₂₅₀₅, אז לכל רשומה ב-S11 מתקיים P(r).</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>טענה על R₂₅₀₅</th>
+<th>המסקנה על S11</th>
+<th>מקור ישיר נוסף</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E2</td>
+<td>‏x עולה ממש בכל רשומה</td>
+<td>גם בכל רשומה של S11</td>
+<td><code>3_space_identity</code> E3, <code>01_states.py</code>
+(assert)</td>
+</tr>
+<tr class="even">
+<td>E3</td>
+<td>כל הרשומות ב-S</td>
+<td>‏S1</td>
+<td><code>3_space_identity</code> E3</td>
+</tr>
+<tr class="odd">
+<td>E4</td>
+<td>כל ערכי m שונים זה מזה (2,505)</td>
+<td><strong>כל 1,749 ערכי m של S11 שונים זה מזה</strong></td>
+<td><code>3_space_identity</code> E3: ‏“distinct m: 1749”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[פתוח]:</strong> את הפלט של סעיף E על R₂₅₀₅ לא קיבלתי. הירושה
+מותנית בכך ש-E2–E4 עברו שם. עבור S11 יש לכל שלוש הטענות גם אימות ישיר
+מהפלטים הקודמים, ולכן הן מבוססות גם בלי הירושה.</p>
+<h2 id="ספירות-לא-עוברות-בירושה-והערכים-של-s11-נמדדו-בנפרד">6. ספירות:
+לא עוברות בירושה, והערכים של S11 נמדדו בנפרד</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>גודל</th>
+<th>‏S11</th>
+<th>‏R₂₅₀₅ ∖ S11 (‏756)</th>
+<th>‏R₂₅₀₅</th>
+<th>‏D (מנייה ממצה)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>‏C ∈ x (‏m על פאה m_k = 0, ‏1 ≤ k ≤ 6)</td>
+<td><strong>294</strong> מתוך 1,749</td>
+<td>111 מתוך 756</td>
+<td>405 מתוך 2,505</td>
+<td>2,638,944 מתוך 16,273,488 = <strong>6/37</strong> בדיוק</td>
+</tr>
+<tr class="even">
+<td>קואורדינטה אפס כלשהי ב-m</td>
+<td><strong>880</strong> מתוך 1,749</td>
+<td>331 מתוך 756</td>
+<td>1,211 מתוך 2,505</td>
+<td>8,204,064 מתוך 16,273,488 = <strong>914/1813</strong> בדיוק</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>מקור הערכים של S11: <code>3_space_identity.txt</code> E3
+<strong>[נמסר]</strong>.</li>
+<li>מקור הערכים של R₂₅₀₅: הערכים שקבועים בקוד של E5 ו-E6 <strong>[פתוח,
+הפלט לא נמסר]</strong>.</li>
+<li>‏756 הרשומות הנוספות = ההפרש.</li>
+<li>ערכי D חושבו כאן במנייה ממצה <strong>[שוחזר]</strong>.</li>
+<li><strong>מעמד:</strong> אלה ספירות בלבד. ההשוואה בין העמודות היא
+עובדה. הקביעה אם הפער “משמעותי” היא היסק שדורש אמת מידה (למשל מנייה על D
+או על מסלול Σ_N), ולא הכרעתי בה.</li>
+</ul>
+<h2 id="מה-אינו-נובע-מהקודים-האלה-לגבי-s11">7. מה <strong>אינו</strong>
+נובע מהקודים האלה לגבי S11</h2>
+<ul>
+<li><strong>שום טענה על זמן</strong> (φ, ‏h, מעברים, צימוד, מקרים
+א’/ב’/ג’). היחידות U1–U4 עוסקות בזהות המרחב בלבד.</li>
+<li><strong>שום טענה על התפלגות</strong> של S11 בתוך P₁₂₈ (פאות, ממדים,
+תאים j, סיבים f). אלה מופיעים בקודים אחרים (<code>4_time_layer</code>,
+‏v4).</li>
+<li><strong>אי אפשר לגזור טענות על S11 מספירות של R₂₅₀₅</strong>, וגם לא
+את ההפך.</li>
+</ul>
+<h2 id="מסקנה-פורמלית">8. מסקנה פורמלית</h2>
+<ol type="1">
+<li><strong>על המרחב (T1–T10):</strong> ‏P₁₂₈ מוכח ומאומת. ‏Φ אינה מרחיבה
+L1 ואינה אפינית. ‏P ≠ conv(S). כל אלה נכונים ל-S11 כי הם נכונים לכל D,
+בלי תלות בגודל האוכלוסייה או באופן בחירתה.</li>
+<li><strong>על S11 כקבוצת נקודות (S1–S6, ‏E2–E4):</strong> כל 1,749
+הרשומות חוקיות, נמצאות ב-S וב-P₁₂₈, ושונות זו מזו. המיזוג לא מרחיב L1 על
+כל 1,528,626 הזוגות, ובפרט ρ ≤ 1 על כל 1,748 המעברים. זה
+<strong>משפט</strong>, לא ממצא אמפירי.</li>
+<li><strong>על S11 כמדגם (סעיף 6):</strong> ‏294 רשומות עם C ∈ x ו-880 עם
+קואורדינטה אפס. אלה ספירות מדויקות לצד ערכי הייחוס של D (‏6/37
+ו-914/1813). פירוש ההשוואה דורש הכרעה נפרדת על אמת מידה.</li>
+<li><strong>ההרחבה ל-2,505 רשומות לא משנה דבר בטענות על S11</strong>
+שבסעיפים 3–5. היא רלוונטית רק לספירות, ושם הערכים של S11 נמדדו
+בנפרד.</li>
+</ol>
+</body>
+</html>

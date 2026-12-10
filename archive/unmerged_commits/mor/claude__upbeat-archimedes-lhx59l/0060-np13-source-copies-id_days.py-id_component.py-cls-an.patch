@@ -1,0 +1,308 @@
+From a8ddc9b4a312d40664969934c096faad428ec62c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 14:28:54 +0000
+Subject: [PATCH 60/72] np13: source copies id_days.py, id_component.py (cls
+ and phase definitions)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/np13/source_id_component.py | 176 ++++++++++++++++++++++++++++
+ mapping/np13/source_id_days.py      | 102 ++++++++++++++++
+ 2 files changed, 278 insertions(+)
+ create mode 100644 mapping/np13/source_id_component.py
+ create mode 100644 mapping/np13/source_id_days.py
+
+diff --git a/mapping/np13/source_id_component.py b/mapping/np13/source_id_component.py
+new file mode 100644
+index 0000000..e0c70dd
+--- /dev/null
++++ b/mapping/np13/source_id_component.py
+@@ -0,0 +1,176 @@
++"""id (transaction number) as a component of the system. Runs exactly the items of SPEC.md.
++usage: python3 -I id_component/id_component.py <jspreadsheet.xlsx> <1_hull_certificate.json>"""
++import sys, json, hashlib, datetime, warnings
++from math import comb
++from collections import Counter, defaultdict
++import numpy as np
++import openpyxl
++warnings.filterwarnings('ignore')
++XLSX, CERT = sys.argv[1], sys.argv[2]
++for p in (XLSX, CERT):
++    print('input', p, 'sha256', hashlib.sha256(open(p, 'rb').read()).hexdigest())
++
++# ---------- data: S11 ----------
++ws = openpyxl.load_workbook(XLSX, read_only=True, data_only=True).worksheets[0]
++R = []
++for r in list(ws.iter_rows(values_only=True))[1:]:
++    d = r[1]
++    if isinstance(d, str): d = datetime.datetime.strptime(d.strip(), '%d/%m/%Y')
++    R.append((int(r[0]), d.date(), sorted(int(v) for v in r[2:8]), int(r[8])))
++R.sort(key=lambda t: t[1])
++i = len(R)
++while i > 0 and R[i - 1][3] <= 7: i -= 1
++S = R[i:]
++N = len(S)
++ID = [r[0] for r in S]; D = [r[1] for r in S]; X = [r[2] for r in S]; C = [r[3] for r in S]
++print('S11 records', N, D[0], D[-1])
++
++# ---------- atlas ----------
++def rank(x): return sum(comb(x[k] - 1, k + 1) for k in range(6))
++def unrank_x(r):
++    x = [0] * 6
++    for k in range(6, 0, -1):
++        c = k - 1
++        while comb(c + 1, k) <= r: c += 1
++        x[k - 1] = c + 1; r -= comb(c, k)
++    return x
++def unrank_z(z): return unrank_x(z // 7), z % 7 + 1
++def phi(x, c):
++    y = sorted(x + [c]); return [y[0] - 1] + [y[t] - y[t - 1] for t in range(1, 7)] + [37 - y[6]]
++def jj(x, c): return sum(v < c for v in x)
++assert all(unrank_x(rank(x)) == x for x in X)
++
++cert = json.load(open(CERT))
++A = np.array([f['a'] for f in cert['inequalities_a_dot_m_le_b']], dtype=np.int64)
++B = np.array([f['b'] for f in cert['inequalities_a_dot_m_le_b']], dtype=np.int64)
++V = [tuple(v) for v in cert['vertices']]; Vset = set(V); Varr = np.array(V)
++ONE = np.ones(8, dtype=np.int64)
++def tight(m):
++    s = A @ np.array(m); assert (s <= B).all(); return tuple(np.nonzero(s == B)[0])
++def dimF(T):
++    if not T: return 7
++    return 7 - (np.linalg.matrix_rank(np.vstack([A[list(T)], ONE]).astype(float)) - 1)
++def nearest_vertex(m):
++    d = np.abs(Varr - np.array(m)).sum(1) // 2; k = int(d.argmin()); return k, int(d[k])
++
++M = [phi(x, c) for x, c in zip(X, C)]
++T = [tight(m) for m in M]
++DIM = [dimF(t) for t in T]
++
++def section(s): print('\n==== ' + s)
++
++def divisors(n): return {d for d in range(2, 875) if n % d == 0}
++QS = sorted(divisors(16273488) | divisors(10898616))
++def functional(values, label):
++    """is `values` a function of id mod q ? report contradictory residues / occupied residues"""
++    out = []
++    for q in QS:
++        cls = defaultdict(set)
++        for a, v in zip(ID, values): cls[a % q].add(v)
++        bad = sum(1 for s in cls.values() if len(s) > 1)
++        out.append(f'q={q}:{bad}/{len(cls)}')
++    funcs = [o for o in out if o.split(':')[1].split('/')[0] == '0']
++    print(f'{label}: function of id mod q for q in {funcs if funcs else "none"}')
++    print('   contradictory/occupied residues:', ' '.join(out))
++
++# ---------- A ----------
++section('A1 id as an object in S11')
++st = Counter(ID[k + 1] - ID[k] for k in range(N - 1))
++print('min', min(ID), 'max', max(ID), 'distinct', len(set(ID)), 'steps', dict(st))
++w = [ (ID[k + 1] - 1) - (ID[k - 1] + 1) for k in range(1, N - 1)]
++print('local window id(n-1)+1 <= id(n) <= id(n+1)-1 : free values', dict(Counter(w)), '-> unit moves allowed: 0')
++section('A2 id = 2234 + n')
++print('holds for all n:', all(a == 2234 + n for n, a in enumerate(ID)))
++
++# ---------- B ----------
++for lab, Z in (('B1 R1: z := id', ID), ('B2 R0: z := n = id - 2234', [a - 2234 for a in ID])):
++    section(lab)
++    pts = [unrank_z(z) for z in Z]
++    rk = [z // 7 for z in Z]
++    print('rank range', min(rk), max(rk), '; C\' = z mod 7 + 1 :', dict(sorted(Counter(c for _, c in pts).items())))
++    xs = [x for x, _ in pts]
++    print('x\' value range per coordinate:', [(min(x[k] for x in xs), max(x[k] for x in xs)) for k in range(6)])
++    Mp = [tuple(phi(x, c)) for x, c in pts]
++    Tp = [tight(m) for m in Mp]
++    print('distinct m\'', len(set(Mp)), '; j\' ', dict(sorted(Counter(jj(x, c) for x, c in pts).items())))
++    print('number of tight facets:', dict(sorted(Counter(len(t) for t in Tp).items())))
++    print('dim of minimal face:', dict(sorted(Counter(dimF(t) for t in set(Tp)).items())), '(over distinct tight sets)')
++    hitv = sorted({V.index(m) for m in Mp if m in Vset})
++    print('points that are vertices of P128:', sum(m in Vset for m in Mp), '; vertex indices', hitv,
++          '; vertices', [V[k] for k in hitv])
++    fac = Counter(f for t in Tp for f in t)
++    print('facets touched by the representation:', len(fac), 'of 128 ; overlap with facets hit by S11 states:',
++          len(set(fac) & {f for t in T for f in t}))
++    print('representation point equal to an actual S11 state m_n:', len(set(Mp) & set(map(tuple, M))))
++
++# ---------- C ----------
++section('C1 ABC: C_n against C\'(id) = id mod 7 + 1')
++print('C_n == id mod 7 + 1 :', sum(c == a % 7 + 1 for a, c in zip(ID, C)), 'of', N)
++print('(C_n - id) mod 7 :', dict(sorted(Counter((c - a) % 7 for a, c in zip(ID, C)).items())))
++functional(C, 'C_n')
++section('C2 time')
++phis = [d.toordinal() % 7 for d in D]  # Monday-based ordinal; label only
++wd = [d.weekday() for d in D]
++print('distinct (id mod 7, weekday) pairs:', len(Counter(zip([a % 7 for a in ID], wd))), 'of 49')
++functional(wd, 'weekday')
++nominal = [k for k in range(N) if wd[k] in (1, 5)]
++phase = {k: (ID[k] + (wd[k] == 5)) % 2 for k in nominal}
++flips = []
++for a, b in zip(nominal, nominal[1:]):
++    if phase[a] != phase[b]:
++        between = [k for k in range(a + 1, b)]
++        gap = (D[b] - D[a]).days
++        flips.append((a, b, between, gap))
++print('Tue/Sat records', len(nominal), '; phase changes between consecutive Tue/Sat records:', len(flips))
++cause = Counter()
++for a, b, btw, gap in flips:
++    if btw: cause['non-Tue/Sat record(s) in between: count ' + str(len(btw))] += 1
++    else: cause['no record in between, days ' + str(gap)] += 1
++print('what lies at each phase change:', dict(cause))
++nonflip_with_insert = sum(1 for a, b in zip(nominal, nominal[1:]) if phase[a] == phase[b] and b - a > 1)
++print('runs with record(s) in between but NO phase change:', nonflip_with_insert)
++print('phase-0 runs/phase-1 runs record counts:', dict(Counter(phase.values())))
++section('C3 QWERTY')
++functional([rank(x) % 7 for x in X], 'rank(x_n) mod 7')
++functional([x[0] for x in X], 'Q_n')
++functional([x[5] for x in X], 'Y_n')
++functional([sum(x) % 7 for x in X], 'sum x_n mod 7')
++
++# ---------- D ----------
++section('D1 faces along id')
++fac_first, fac_last, fac_cnt = {}, {}, Counter()
++for a, t in zip(ID, T):
++    for f in t:
++        fac_first.setdefault(f, a); fac_last[f] = a; fac_cnt[f] += 1
++print('facets hit:', len(fac_cnt), 'of 128 ; dim F distribution:', dict(sorted(Counter(DIM).items())))
++print('facet : first id, last id, hits')
++for f in sorted(fac_cnt, key=lambda f: fac_first[f]):
++    print(f'  F{f:03d} a={list(A[f])} b={B[f]} : {fac_first[f]} {fac_last[f]} {fac_cnt[f]}')
++seen = set(); curve = []
++for k, (a, t) in enumerate(zip(ID, T)):
++    seen |= set(t)
++    if (k + 1) % 125 == 0 or k == N - 1: curve.append((a, len(seen)))
++print('coverage curve (id, distinct facets hit so far):', curve)
++section('D2 face position as a function of id mod q')
++functional([len(t) > 0 for t in T], 'boundary (vs interior)')
++functional(DIM, 'dim F(m_n)')
++section('D3 vertices')
++print('states that are vertices:', sum(tuple(m) in Vset for m in M))
++NV = [nearest_vertex(m) for m in M]
++print('distance d_M to nearest vertex:', dict(sorted(Counter(d for _, d in NV).items())))
++print('distinct nearest vertices used:', len(set(k for k, _ in NV)))
++functional([k for k, _ in NV], 'nearest vertex')
++
++# ---------- C2b (added for reading C2): which in-between records change the phase ----------
++section('C2b in-between records: phase change (record added) vs no change (day replaced)')
++dn = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
++grp = {True: Counter(), False: Counter()}; yrs = {True: Counter(), False: Counter()}
++for a, b in zip(nominal, nominal[1:]):
++    if b - a > 1:
++        ch = phase[a] != phase[b]
++        key = dn[wd[a]] + '->' + '+'.join(dn[wd[k]] for k in range(a + 1, b)) + '->' + dn[wd[b]]
++        grp[ch][key] += 1
++        yrs[ch][D[a + 1].year] += 1
++for ch in (True, False):
++    print('phase change' if ch else 'no phase change', sum(grp[ch].values()), dict(grp[ch].most_common()))
++    print('   by year of the in-between record:', dict(sorted(yrs[ch].items())))
+diff --git a/mapping/np13/source_id_days.py b/mapping/np13/source_id_days.py
+new file mode 100644
+index 0000000..11f52da
+--- /dev/null
++++ b/mapping/np13/source_id_days.py
+@@ -0,0 +1,102 @@
++"""Section E (added to answer the questions of 2026-11-30): id by day class (Tue, Sat, added, replaced) and against the Hebrew calendar.
++usage: python3 -I id_component/id_days.py <xlsx> <cert.json> <hebrew_timeline_S11.csv> <hebrew_holidays_verified.csv>"""
++import sys, io, csv, contextlib, runpy, datetime, hashlib
++from collections import Counter, defaultdict
++XLSX, CERT, TL, HOL = sys.argv[1:5]
++for p in (TL, HOL): print('input', p, 'sha256', hashlib.sha256(open(p,'rb').read()).hexdigest())
++sys.argv = ['id_component.py', XLSX, CERT]
++with contextlib.redirect_stdout(io.StringIO()):
++    g = runpy.run_path('id_component/id_component.py')
++ID, D, X, C, M, T, DIM, wd, phase, nominal = (g[k] for k in ('ID','D','X','C','M','T','DIM','wd','phase','nominal'))
++N = len(ID); jj = g['jj']; NV = g['NV']
++dn = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
++hol = defaultdict(list)
++for r in csv.DictReader(open(HOL, encoding='utf-8-sig')):
++    hol[datetime.date.fromisoformat(r['civil_date'])].append(r['hdate_type'] + ':' + r['holiday_pyluach'])
++tl = list(csv.DictReader(open(TL, encoding='utf-8-sig')))
++assert len(tl) == N and all(tl[k]['civil_date'] == D[k].isoformat() for k in range(N))
++
++# class of every record
++cls = {}
++for k in range(N):
++    if wd[k] == 1: cls[k] = 'Tue'
++    elif wd[k] == 5: cls[k] = 'Sat'
++for a, b in zip(nominal, nominal[1:]):
++    if b - a > 1:
++        kind = 'added' if phase[a] != phase[b] else 'replaced'
++        for k in range(a + 1, b): cls[k] = kind
++for k in range(N): cls.setdefault(k, 'other')
++print('classes:', dict(Counter(cls.values())))
++
++def sec(s): print('\n==== ' + s)
++def table(name, f):
++    rows = defaultdict(lambda: Counter())
++    for k in range(N): rows[(cls[k], ID[k] % 2)][f(k)] += 1
++    print(name)
++    for c in ('Tue', 'Sat', 'added', 'replaced', 'other'):
++        for p in (0, 1):
++            if (c, p) in rows: print(f'   {c:8s} id {"even" if p==0 else "odd ":4s} n={sum(rows[(c,p)].values()):4d}', dict(sorted(rows[(c,p)].items())))
++
++sec('E1 id parity and phase by class')
++table('id parity counts (value = phase for Tue/Sat, 0/1)', lambda k: phase.get(k, '-'))
++sec('E2 components by class and id parity')
++table('C (ABC)', lambda k: C[k])
++table('j (cell)', lambda k: jj(X[k], C[k]))
++table('C in x', lambda k: C[k] in X[k])
++table('boundary of P128', lambda k: len(T[k]) > 0)
++table('dim F', lambda k: int(DIM[k]))
++sec('E3 functional checks inside each class: is the component a function of id mod q ?')
++QS = g['QS']
++def fcheck(label, vals, idx):
++    ok = []
++    for q in QS:
++        cl = defaultdict(set)
++        for k in idx: cl[ID[k] % q].add(vals[k])
++        if len(cl) * 2 <= len(idx) and all(len(s) == 1 for s in cl.values()): ok.append(q)
++    print(f'   {label}: q with a function (and >=2 records per residue on average): {ok if ok else "none"}')
++for c in ('Tue', 'Sat', 'added', 'replaced'):
++    idx = [k for k in range(N) if cls[k] == c]
++    print(c, len(idx))
++    for lab, vals in (('C', C), ('j', [jj(X[k], C[k]) for k in range(N)]), ('boundary', [len(t) > 0 for t in T]),
++                      ('dimF', [int(v) for v in DIM]), ('nearest vertex', [v for v, _ in NV])):
++        fcheck(lab, vals, idx)
++sec('E4 Hebrew calendar: replaced records -> the nominal day they replaced')
++res = Counter(); offs = Counter(); names = Counter()
++for a, b in zip(nominal, nominal[1:]):
++    if b - a == 2 and cls[a + 1] == 'replaced':
++        k = a + 1
++        nominal_wd = 5 if wd[a] == 1 else 1                     # the day between two equal nominal days
++        skipped = D[a] + datetime.timedelta(days=(nominal_wd - wd[a]) % 7)
++        h = hol.get(skipped, [])
++        res['skipped nominal day is a holiday-calendar day' if h else 'skipped nominal day: no calendar entry'] += 1
++        offs[(D[k] - skipped).days] += 1
++        for x in h: names[x] += 1
++print(dict(res)); print('offset of the record from the skipped nominal day (days):', dict(sorted(offs.items())))
++print('calendar entries on the skipped days:', dict(names.most_common()))
++sec('E5 Hebrew calendar: added records (Thursday between Tue and Sat)')
++r2 = Counter(); n2 = Counter(); mon = Counter()
++for k in range(N):
++    if cls[k] == 'added':
++        h = hol.get(D[k], [])
++        r2['added record on a holiday-calendar day' if h else 'added record: no calendar entry'] += 1
++        for x in h: n2[x] += 1
++        mon[tl[k]['B_heb_month']] += 1
++print(dict(r2)); print('entries:', dict(n2.most_common())); print('Hebrew month (variant B):', dict(mon.most_common()))
++sec('E6 records whose own date is a holiday-calendar day, by class')
++c6 = Counter((cls[k], bool(hol.get(D[k]))) for k in range(N)); print(dict(sorted(c6.items())))
++sec('E7 slot accounting: Tue/Sat slots after the first record, and how the records cover them')
++d0 = D[0]
++allslots = [d0 + datetime.timedelta(t) for t in range(1, (D[-1] - d0).days + 1) if (d0 + datetime.timedelta(t)).weekday() in (1, 5)]
++recdays = set(D)
++replaced_slot = set()
++for a, b in zip(nominal, nominal[1:]):
++    if any(cls[k] == 'replaced' for k in range(a + 1, b)):
++        nominal_wd = 5 if wd[a] == 1 else 1
++        replaced_slot.add(D[a] + datetime.timedelta(days=(nominal_wd - wd[a]) % 7))
++covered = [s for s in allslots if s in recdays]
++empty = [s for s in allslots if s not in recdays and s not in replaced_slot]
++cnt = Counter(cls[k] for k in range(1, N))
++print('slots', len(allslots), '; with a Tue/Sat record', len(covered), '; replaced slots', len(replaced_slot), '; empty slots', len(empty))
++print('records after the first:', N - 1, '=', dict(cnt))
++print('check: covered + replaced slots + empty =', len(covered) + len(replaced_slot) + len(empty))
++print('empty slots:', [s.isoformat() for s in empty])
+-- 
+2.43.0
+

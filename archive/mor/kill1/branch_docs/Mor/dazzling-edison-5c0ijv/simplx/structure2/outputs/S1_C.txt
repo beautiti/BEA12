@@ -1,0 +1,13 @@
+D-C1 (chain {1..7}, integer order)
+  [ALG] min/max closed on all 49 pairs: True ; distributive on all 343 triples: True ; + closed: False ; order automorphisms: 1 ; order-reversing bijections: 1
+  [GEO] complex: 7 vertices, edges [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7)]; b0 = 1, b1 = 0 (connected, no hole)
+  [SHAPE] a segment (path of 6 edges) = the lattice points of the 1-simplex 6*Delta_1 via c -> (c-1, 7-c); a 1-simplex is a segment
+D-C2 (cycle Z/7)
+  [ALG] (Z/7,+) closed on all 49 pairs: True ; associative on all 343 triples: True ; identity 1 (=0): True ; inverses: True ; group automorphisms: 6 ; symmetries of the cycle (dihedral): 14
+  [GEO] complex: 7 vertices, edges [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 1)]; b0 = 1, b1 = 1 (connected, one hole)
+  [SHAPE] a circle (heptagon)
+DYNAMICS on C (1749 elements): relation R has 49 of 49 ordered pairs; R = C x C: True
+  strongly connected components (Morse sets): 1 -> one Morse set = all of C
+  R invariant under ALL 5040 bijections of C: True
+CONCLUSION: the relation R is preserved by every bijection, so it preserves both D-C1 and D-C2 and selects neither;
+            the choice between the segment (b1=0) and the circle (b1=1) is a declaration, not a consequence of the data.

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/user/Mor/investigation3/i3_space.py", line 159, in <module>
+    t0 = time.time(); first = stats(np.arange(n)); put("W0_seconds_per_permutation_estimate", round(time.time() - t0, 3))
+  File "/home/user/Mor/investigation3/i3_space.py", line 110, in stats
+  File "/home/user/Mor/investigation3/i3_space.py", line 78, in xcorr
+IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed

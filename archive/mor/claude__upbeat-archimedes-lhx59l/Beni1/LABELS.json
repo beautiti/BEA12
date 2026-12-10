@@ -1,0 +1,127 @@
+{
+ "closed": true,
+ "labels": [
+  "חוק",
+  "אילוץ",
+  "אסימון",
+  "דטרמיניסטיות",
+  "לא מסווג"
+ ],
+ "policy": "אסור להמציא תווית. פריט שלא מתאים מסומן \"לא מסווג\" ולא מקבל שם חדש. ההגדרות מצוטטות מילה במילה.",
+ "definitions": {
+  "חוק": [
+   {
+    "defined_string": "חוק",
+    "quote_verbatim": "| **חוק** | מנוע ההתקדמות והשימור בין רשומות עוקבות לאורך id. מצמצם את המעבר לקבוצת המועמדים 𝒞_{n+1} | חוק הזמן, ‏L1–L4, ‏Θ |",
+    "source_location": "Mor:Titi:branch_docs/Mor/serene-meitner-ufbwlj/unified_units/04_REVIEWER_INTEGRATION_FULL.md:22",
+    "row_in_29": "raw/strong_defs.tsv.gz:140376"
+   },
+   {
+    "defined_string": "חוק",
+    "quote_verbatim": "- **חוק** הוא טענה **סינתטית**: האמת שלה תלויה במה שקורה במערכת.",
+    "source_location": "Mor:Titi:branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/LAW_DEFINITION.md:21",
+    "row_in_29": "raw/strong_defs.tsv.gz:140377"
+   },
+   {
+    "defined_string": "חוק",
+    "quote_verbatim": "- **\"חוק\":** אפס חריגות, והצירוף ניתן להכרעה.",
+    "source_location": "Mor:Titi:branch_docs/Mor/branch2-scientific-protocol-6m3gms/s11_corrected/PROTOCOL_ORDERED.md:55",
+    "row_in_29": "raw/strong_defs.tsv.gz:140378"
+   }
+  ],
+  "אילוץ": [
+   {
+    "defined_string": "אילוץ",
+    "quote_verbatim": "| אילוץ | ‏s_{n+1} ∈ Ω_{r(t_{n+1})}: ‏M1–M4 של המשטר הבא, ו-Y1 |",
+    "source_location": "Mor:@183396ce0c:robot/06_LAWS_DEFINITIONS_S.md:646",
+    "row_in_29": "raw/strong_defs.tsv.gz:138968"
+   },
+   {
+    "defined_string": "אילוץ",
+    "quote_verbatim": "| **אילוץ** | הכלוב הסטטי. פועל על מצב בודד (x, C) או m, ומגדיר את P_bounded. אין לו הפרות (0 מתוך 1,749). אינו מייצר מעבר | חסמים, ‏P₁₂₈, ‏j ≤ 3, ‏E3, ‏E5 |",
+    "source_location": "Mor:Titi:branch_docs/Mor/serene-meitner-ufbwlj/unified_units/04_REVIEWER_INTEGRATION_FULL.md:21",
+    "row_in_29": "raw/strong_defs.tsv.gz:138975"
+   }
+  ],
+  "אסימון": [
+   {
+    "defined_string": "אסימון",
+    "quote_verbatim": "- **אסימון:** אות יוונית, אות מתמטית (𝒟, ‏𝒯, ‏𝓢…) או אות לטינית אחת, אולי עם אינדקס `_x` ו/או חזקה `^y`. לפני הסריקה כל שורה עוברת נרמול: אינדקסים ב-Unicode הופכים ל-`_`, ‏`\\Gamma` הופך ל-Γ, ‏`\\mathcal{D}` הופך ל-𝒟, ‏`X_{n}` הופך ל-`X_n`, ‏ϕ הופך ל-φ. אות לטינית בודדת בלי אינדקס נספרת רק בהקשר מתמטי: צמוד ל-`` ` ``, ל-`$` או לאופרטור.",
+    "source_location": "METHOD.md:25",
+    "row_in_29": "METHOD.md:25",
+    "note": "הגדרה של המבקר הקודם (METHOD.md §2), לא של הקורפוס; אין הגדרה אחרת של \"אסימון\" ב-strong_defs"
+   }
+  ],
+  "דטרמיניסטיות": [
+   {
+    "defined_string": "דטרמיניסטית",
+    "quote_verbatim": "| דטרמיניסטית | המצב הבא נקבע על ידי פונקציה של המצב (או ההיסטוריה), בלי רכיב הסתברותי | הנחת יסוד של המסגרת. פונקציית המעבר עדיין לא זוהתה (סעיף 4) | **מסגרת** |",
+    "source_location": "Mor:Titi:discrete_combinatorial_system/FRAMEWORK.md:19",
+    "row_in_29": "raw/strong_defs.tsv.gz:139431"
+   },
+   {
+    "defined_string": "עקביות דטרמיניסטית",
+    "quote_verbatim": "| **עקביות דטרמיניסטית** | φ(d) = φ(d′) ⇒ φ(d+h) = φ(d′+h) | הגדרת מערכת דטרמיניסטית. נבדקת רק במקומות שבהם יש חזרה |",
+    "source_location": "Mor:Titi:MOR_handoff_all_scripts_and_outputs.zip :: examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:119",
+    "row_in_29": "raw/strong_defs.tsv.gz:142352"
+   }
+  ]
+ },
+ "assignment_rules": [
+  {
+   "label": "חוק",
+   "rule": "a:start",
+   "regex": "^[\\s\\-*#>|∣\"“…]*חוק(?:\\s|\\*|\"|:|$)"
+  },
+  {
+   "label": "חוק",
+   "rule": "b:prefix",
+   "regex": "^[^:]+:\\s*\\**\\s*חוק(?:\\s|\\*|:|$)"
+  },
+  {
+   "label": "חוק",
+   "rule": "c:cell",
+   "regex": "(?:סוג|מעמד|kind|type)\\s*[:=]\\s*\\**\\s*חוק|[|∣]\\s*\\**\\s*חוק(?:\\s|\\*|:|[|∣])"
+  },
+  {
+   "label": "אילוץ",
+   "rule": "a:start",
+   "regex": "^[\\s\\-*#>|∣\"“…]*אילוץ"
+  },
+  {
+   "label": "אילוץ",
+   "rule": "b:prefix",
+   "regex": "^[^:]+:\\s*\\**\\s*אילוץ"
+  },
+  {
+   "label": "אילוץ",
+   "rule": "c:cell",
+   "regex": "(?:סוג|מעמד|kind|type)\\s*[:=]\\s*\\**\\s*אילוץ|[|∣]\\s*\\**\\s*אילוץ(?:\\s|\\*|:|[|∣])"
+  },
+  {
+   "label": "דטרמיניסטיות",
+   "rule": "b:prefix",
+   "regex": "^[^:]+:\\s*\\**\\s*דטרמיניסט"
+  },
+  {
+   "label": "דטרמיניסטיות",
+   "rule": "d:word",
+   "regex": "דטרמיניסט|\\bdeterministic|\\bdeterminism"
+  },
+  {
+   "label": "אסימון",
+   "rule": "e:token-row",
+   "regex": "kind == token (TSV row of a token) and no rule above fired"
+  },
+  {
+   "label": "לא מסווג",
+   "rule": "none",
+   "regex": "nothing above fired"
+  }
+ ],
+ "basis_rule": {
+  "[מחושב]": "computational_source = {script, output_file, locator} חובה",
+  "[נקבע]": "formal_source = {file_in_29, line, tag_verbatim} חובה; אין סקריפט",
+  "[הגדרה]": "formal_source = {file_in_29, line, tag_verbatim} חובה; אין סקריפט"
+ }
+}

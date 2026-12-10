@@ -1,0 +1,49 @@
+inputs: R1/data/jspreadsheet.xlsx sha256 92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a ; geometric_study/1_hull_certificate.json sha256 955447d6546d6f0d91fe473a7fd27b26e2d39708f5ce89bd14c3355d530c48d8
+
+================ LAYER I - the space (independent of S11) ================
+[I1] faces of P_128 that carry points of S (distinct tight-facet sets T(m) over all 10898616 points): 954 ; the interior (T empty) is one of them
+[I1] points of S by dimension of the carrier face dim F(m): {0: 79, 1: 3273, 2: 47119, 3: 307199, 4: 985695, 5: 1718866, 6: 3147665, 7: 4688720} ; sum = 10898616
+[I1] carrier faces by dimension: {0: 79, 1: 218, 2: 285, 3: 223, 4: 110, 5: 32, 6: 6, 7: 1}
+[I1] points of S by |T(m)| (number of tight facets): {0: 4688720, 1: 3147665, 2: 1718866, 3: 492656, 4: 528572, 5: 150680, 6: 27452, 7: 4353, 8: 101250, 9: 20285, 10: 3607, 11: 366, 12: 1699, 13: 301, 14: 8, 15: 2, 16: 10120, 17: 1100, 18: 206, 19: 9, 20: 119, 21: 8, 24: 67, 25: 7, 32: 463, 33: 18, 34: 4, 36: 3, 40: 2, 48: 1, 64: 7}
+[I1] the f-vector of P_128 is [79, 465, 1224, 1775, 1476, 665, 128] (all faces) ; faces carrying lattice points of S: 954 of 5812 proper faces + interior
+[I2] colour refinement on the vertex-facet incidence of P_128: 207 colour classes for 207 elements ; discrete: True -> the combinatorial automorphism group is trivial, hence Aut(P_128) (affine lattice automorphisms) = {id}
+[I3] diameter of S in d(m, m') = (1/2)||m - m'||_1: 32 (attained at vertices [0, 0, 1, 1, 1, 1, 1, 31] and [0, 1, 0, 1, 1, 1, 32, 0])
+[I4] |S_dup| = 2638944 = 7*C(36,5) = 2638944 ; every m in S_dup has f = 1 and lies on the boundary of P_128 (|T(m)| >= 1): True ; S_dup points with a zero coordinate m_k (1<=k<=6): 2638944
+[I5] in each cell D_j the map u = (x, C) -> m is affine, m = A_j u + e_j with A_j = Dif * P_j (P_j a permutation) ; characteristic polynomials of A_j^T A_j equal for all 7 cells: True -> identical singular values (exact)
+[I5] characteristic polynomial coefficients of A_j^T A_j: ['1', '-14', '78', '-220', '330', '-252', '84', '-8']
+
+================ LAYER II / III - the series S11 ================
+[III1] N = 1749 states, all distinct: True ; 1,748 steps
+[III2] facets of P_128 tight at >= 1 state of S11: 77 of 128 ; facets never hit: 51
+[III3] distinct carrier faces among the 1,749 states: 133 ; distinct carrier faces among sources and targets of the 1,748 steps: 133 ; distinct face-transition pairs: 424
+[III3] distinct (face, j, f) triples: 173 ; distinct (j, f): 14 ; distinct (face, f): 150
+[III4] states that are vertices of P_128: 0 ; per phi class: see code 4
+[II1] L2 lemma on all 1528626 = C(1749,2) pairs of S11: violations ||dy||_1 > ||dx||_1 + |dC|: 0 ; pairs in the same cell j: 721354, of them with equality: 721354
+[II2] consecutive steps with j_n = j_n+1: 829 of 1748 ; of them with equality (L3): 829
+[II3] ratio ||dm||_2^2 / ||(dx, dC)||_2^2 over all pairs of S11: maximum 94/25 (ratio of norms = sqrt = 1.9391) ; pairs with ratio of norms > 1: 605253
+[II3] in y coordinates (sorted values): pairs with ||dy||_2 > ||(dx, dC)||_2: 0 (sorting is non-expansive)
+[III5] alternative fibre members (x', C') of a state whose x' equals the x of another record: 1 ; list (n, other record, C'): [(755, 455, 6)]
+[III6] DEFINITION (mine): B = state x facet incidence (1749 x 128), G = B^T B. Row sums sum = 1681 ; column sums sum = 1681 ; trace(G) = 1681 ; sum of all entries of G = 5059 = sum_n |T(m_n)|^2 = 5059
+
+================ CLOSURE LEDGER (each identity computed on both sides here) ================
+[Z01] |D| = 7 C(37,6) = sum_{m in S} f(m)                                        16273488 = 16273488 : HOLDS
+[Z02] |D| = sum_j |D_j|                                                          16273488 = 16273488 : HOLDS
+[Z03] |S| = C(37,7) - C(30,7) + 7 C(36,5) = number of distinct m                 10898616 = 10898616 : HOLDS
+[Z04] |S| = sum over carrier faces of the points on them                         10898616 = 10898616 : HOLDS
+[Z05] |S| = sum over fibre sizes r of |S_r|                                      10898616 = 10898616 : HOLDS
+[Z06] |S_dup| = 7 C(36,5) = number of pairs with C in x                          2638944 = 2638944 : HOLDS
+[Z07] |D| - |S_dup| = sum of f over S_dist                                       13634544 = 13634544 : HOLDS
+[Z08] Euler-Poincare: f0 - f1 + f2 - ... + f6 = 2                                2 = 2 : HOLDS
+[Z09] |S11| = 1749 = sum over phi classes                                        1749 = 1749 : HOLDS
+[Z10] N - 1 = 1748 = sum over transition classes (phi_n, phi_n+1, floor(h/7))    1748 = 1748 : HOLDS
+[Z11] sum_n v_n = m_1748 - m_0 (telescoping)                                     (0, -3, 13, -1, 2, -2, -4, -5) = (0, -3, 13, -1, 2, -2, -4, -5) : HOLDS
+[Z12] coordinate sum of every v_n = 0 (v_n in A_7): number of steps              1748 = 1748 : HOLDS
+[Z13] number of pairs of S11 = C(1749, 2)                                        1528626 = 1528626 : HOLDS
+[Z14] sum_n |T(m_n)| = sum of column sums of B = trace(G)                        1681 = 1681 : HOLDS
+[Z15] sum_n |T(m_n)|^2 = sum of all entries of G                                 5059 = 5059 : HOLDS
+[Z16] |S11| + |pre| = 1749 + 756 = 2505 (records with max(x) <= 37, C <= 7)      2505 = 2505 : HOLDS
+[Z17] sum_j #{n : j_n = j} = 1749                                                1749 = 1749 : HOLDS
+[Z18] sum_f #{n : f_n = f} = 1749                                                1749 = 1749 : HOLDS
+[Z19] |S11 cap S_dup| = #{n : C_n in x_n}                                        294 = 294 : HOLDS
+[Z] identities: 19 ; holding: 19 ; failing: 0
+total time 35s

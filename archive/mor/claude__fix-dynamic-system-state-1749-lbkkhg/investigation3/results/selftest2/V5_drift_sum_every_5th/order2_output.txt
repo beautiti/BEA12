@@ -1,0 +1,15 @@
+V0_prereg = {'permutations': 2000, 'seed': 20261114, 'alpha': '1/20', 'lags': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'blocks': 8, 'weekdays_present': [0, 1, 2, 3, 4, 5, 6], 'gap_categories': ['2', '3', '4', '>=5'], 'null': 'records permuted over time positions; dates/weekdays/gaps/positions fixed', 'corrections': 'Westfall-Young maxT over all statistics; omnibus per family + Holm'}
+V0_weekday_counts = {'0': 9, '1': 760, '2': 21, '3': 164, '4': 1, '5': 757, '6': 37}
+V0_gap_category_counts = {'2': 346, '3': 737, '4': 594, '>=5': 71}
+V1_families = 82
+V1_statistics_total = 21247
+  pass 1: 2000 (20s)
+V1_statistics_with_zero_permutation_variance_excluded = 0
+  pass 2: 2000 (38s)
+V2_family_results = {'PP_lag1': {'statistics': 1369, 'omnibus_p_exact': '1/667', 'omnibus_p_6dp': '0.001499', 'max_abs_z_3dp': '4.193', 'min_maxT_adjusted_p_6dp': '0.485257', 'min_maxT_adjusted_p_exact': '971/2001', 'holm_threshold_exact': '1/1420', 'holm_reject': False, 'maxT_reject_any': False}, 'AA_lag1': {'statistics': 49, 'omnibus_p_exact': '358/667', 'omnibus_p_6dp': '0.536732', 'max_abs_z_3dp': '2.252', 'min_m ...
+V2_min_attainable_p_exact = 1/2001
+V2_min_p_below_first_holm_threshold = True
+V2_families_rejected_holm = ['MD_lag10', 'MD_lag5', 'PT', 'SB', 'SS_lag10', 'SS_lag5', 'ST', 'XB', 'XT', 'XX_lag10', 'XX_lag5']
+V2_families_with_maxT_rejection = ['XX_lag5', 'MD_lag5', 'XX_lag10', 'MD_lag10', 'SB', 'XB', 'XT']
+V2_statistics_rejected_maxT = 53
+V2_global_min_maxT_adjusted_p_exact = 1/2001

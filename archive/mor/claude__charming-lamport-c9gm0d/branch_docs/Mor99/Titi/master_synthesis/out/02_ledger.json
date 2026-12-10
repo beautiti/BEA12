@@ -1,0 +1,483 @@
+{
+ "all_hold": true,
+ "n": 45,
+ "ledger": [
+  {
+   "id": 1,
+   "identity": "|Q∩Λ| = C(43,7) = Σ_q C(8,q)C(35,q-1)",
+   "lhs": 32224114,
+   "rhs": 32224114,
+   "holds": true,
+   "source": "system_report 01",
+   "status": "exhaustive"
+  },
+  {
+   "id": 2,
+   "identity": "|D| = 7·C(37,6)",
+   "lhs": 16273488,
+   "rhs": 16273488,
+   "holds": true,
+   "source": "01",
+   "status": "exhaustive"
+  },
+  {
+   "id": 3,
+   "identity": "Σ_{m∈S} f(m) = |D|",
+   "lhs": 16273488,
+   "rhs": 16273488,
+   "holds": true,
+   "source": "01",
+   "status": "exhaustive"
+  },
+  {
+   "id": 4,
+   "identity": "G'(1) = Σ_f f·n_f = |D| (generating function)",
+   "lhs": 16273488,
+   "rhs": 16273488,
+   "holds": true,
+   "source": "01",
+   "status": "exhaustive"
+  },
+  {
+   "id": 5,
+   "identity": "Σ_j |D_j| = |D|",
+   "lhs": 16273488,
+   "rhs": 16273488,
+   "holds": true,
+   "source": "01",
+   "status": "exhaustive"
+  },
+  {
+   "id": 6,
+   "identity": "Σ_a M_aa = |D| (cell overlap matrix trace)",
+   "lhs": 16273488,
+   "rhs": 16273488,
+   "holds": true,
+   "source": "01",
+   "status": "exhaustive"
+  },
+  {
+   "id": 7,
+   "identity": "|D_j| = Σ_C C(C-1,j)·C(38-C,6-j) for every j (C may lie in x: Pascal C(37-C,6-j)+C(37-C,5-j))",
+   "lhs": [
+    9990681,
+    4836714,
+    1268583,
+    167308,
+    9983,
+    218,
+    1
+   ],
+   "rhs": [
+    9990681,
+    4836714,
+    1268583,
+    167308,
+    9983,
+    218,
+    1
+   ],
+   "holds": true,
+   "source": "01",
+   "status": "proof+exhaustive"
+  },
+  {
+   "id": 8,
+   "identity": "|S| = C(37,7) - C(30,7) + 7·C(36,5)",
+   "lhs": 10898616,
+   "rhs": 10898616,
+   "holds": true,
+   "source": "01",
+   "status": "exhaustive"
+  },
+  {
+   "id": 9,
+   "identity": "|S_dup| = 7·C(36,5)",
+   "lhs": 2638944,
+   "rhs": 2638944,
+   "holds": true,
+   "source": "01",
+   "status": "exhaustive"
+  },
+  {
+   "id": 10,
+   "identity": "Σ_{r≥1} |S_r| = C(37,7) - C(30,7)",
+   "lhs": 8259672,
+   "rhs": 8259672,
+   "holds": true,
+   "source": "01",
+   "status": "exhaustive"
+  },
+  {
+   "id": 11,
+   "identity": "|S_r| = C(7,r)·C(30,7-r), r = 1..7",
+   "lhs": [
+    4156425,
+    2992626,
+    959175,
+    142100,
+    9135,
+    210,
+    1
+   ],
+   "rhs": [
+    4156425,
+    2992626,
+    959175,
+    142100,
+    9135,
+    210,
+    1
+   ],
+   "holds": true,
+   "source": "01",
+   "status": "proof+exhaustive"
+  },
+  {
+   "id": 12,
+   "identity": "|S_dup| + Σ r|S_r| = |D|",
+   "lhs": 16273488,
+   "rhs": 16273488,
+   "holds": true,
+   "source": "01",
+   "status": "exhaustive"
+  },
+  {
+   "id": 13,
+   "identity": "Σ r·C(7,r)·C(30,7-r) = 7·C(36,6)",
+   "lhs": 13634544,
+   "rhs": 13634544,
+   "holds": true,
+   "source": "closed formula",
+   "status": "proof"
+  },
+  {
+   "id": 14,
+   "identity": "#{C∈x}·37 = |D|·6",
+   "lhs": 97640928,
+   "rhs": 97640928,
+   "holds": true,
+   "source": "closed formula",
+   "status": "proof"
+  },
+  {
+   "id": 15,
+   "identity": "Σ_v (facets at v) = Σ_F (vertices on F)",
+   "lhs": 2245,
+   "rhs": 2245,
+   "holds": true,
+   "source": "02",
+   "status": "exhaustive"
+  },
+  {
+   "id": 16,
+   "identity": "Σ deg = 2|E|",
+   "lhs": 930,
+   "rhs": 930,
+   "holds": true,
+   "source": "02",
+   "status": "exhaustive"
+  },
+  {
+   "id": 17,
+   "identity": "Σ simplex participation = 8·|T|",
+   "lhs": 23320,
+   "rhs": 23320,
+   "holds": true,
+   "source": "02",
+   "status": "exhaustive"
+  },
+  {
+   "id": 18,
+   "identity": "Σ (-1)^i f_i = 2 (Euler-Poincaré, 7-polytope)",
+   "lhs": 2,
+   "rhs": 2,
+   "holds": true,
+   "source": "02",
+   "status": "exhaustive"
+  },
+  {
+   "id": 19,
+   "identity": "Σ_{m∈S} |T(m)| = Σ_F |S∩F|",
+   "lhs": 12388400,
+   "rhs": 12388400,
+   "holds": true,
+   "source": "03",
+   "status": "exhaustive"
+  },
+  {
+   "id": 20,
+   "identity": "Σ_d (S points of min-face dim d) = |S|",
+   "lhs": 10898616,
+   "rhs": 10898616,
+   "holds": true,
+   "source": "03",
+   "status": "exhaustive"
+  },
+  {
+   "id": 21,
+   "identity": "#{m : |T(m)| = 0} = h*_7 (Ehrhart, interior points)",
+   "lhs": 4688720,
+   "rhs": 4688720,
+   "holds": true,
+   "source": "03 + geometric_study 2",
+   "status": "exhaustive+certificate"
+  },
+  {
+   "id": 22,
+   "identity": "#{m : dim F(m) = 0} = #vertices",
+   "lhs": 79,
+   "rhs": 79,
+   "holds": true,
+   "source": "03",
+   "status": "exhaustive"
+  },
+  {
+   "id": 23,
+   "identity": "Σ h*_i = 7!·Vol",
+   "lhs": 33693524850,
+   "rhs": 33693524850,
+   "holds": true,
+   "source": "geometric_study 2",
+   "status": "certificate"
+  },
+  {
+   "id": 24,
+   "identity": "h*_1 = L(1) - 8",
+   "lhs": 10898608,
+   "rhs": 10898608,
+   "holds": true,
+   "source": "geometric_study 2",
+   "status": "certificate"
+  },
+  {
+   "id": 25,
+   "identity": "Σ_n f_n = |fibre rows of S11|",
+   "lhs": 3175,
+   "rhs": 3175,
+   "holds": true,
+   "source": "04 (04_fibres.csv rows)",
+   "status": "data"
+  },
+  {
+   "id": 26,
+   "identity": "Σ_n |T(m_n)| = Σ_F freq_S11(F)",
+   "lhs": 1681,
+   "rhs": 1681,
+   "holds": true,
+   "source": "04 + v4 05",
+   "status": "data"
+  },
+  {
+   "id": "26b",
+   "identity": "same, as stored by system_report 04 (total vs sum_by_facets)",
+   "lhs": 1681,
+   "rhs": 1681,
+   "holds": true,
+   "source": "04",
+   "status": "data"
+  },
+  {
+   "id": 27,
+   "identity": "Σ (states per minimal face) = N",
+   "lhs": 1749,
+   "rhs": 1749,
+   "holds": true,
+   "source": "v4 05",
+   "status": "data"
+  },
+  {
+   "id": 28,
+   "identity": "Σ (S11 strata) = N",
+   "lhs": 1749,
+   "rhs": 1749,
+   "holds": true,
+   "source": "04",
+   "status": "data"
+  },
+  {
+   "id": 29,
+   "identity": "each column family of B sums to N",
+   "lhs": [
+    1749
+   ],
+   "rhs": [
+    1749
+   ],
+   "holds": true,
+   "source": "05",
+   "status": "data"
+  },
+  {
+   "id": 30,
+   "identity": "Σ B = trace(BᵀB) (total incidences, rows = columns)",
+   "lhs": 10581,
+   "rhs": 10581,
+   "holds": true,
+   "source": "05",
+   "status": "data"
+  },
+  {
+   "id": 31,
+   "identity": "Σ (records per point of S) = N (Φ injective on S11)",
+   "lhs": 1749,
+   "rhs": 1749,
+   "holds": true,
+   "source": "04",
+   "status": "data"
+  },
+  {
+   "id": 32,
+   "identity": "regular steps + other steps = N - 1",
+   "lhs": 1748,
+   "rhs": 1748,
+   "holds": true,
+   "source": "04",
+   "status": "data"
+  },
+  {
+   "id": 33,
+   "identity": "Σ (j transition matrix) = N - 1",
+   "lhs": 1748,
+   "rhs": 1748,
+   "holds": true,
+   "source": "v4 13",
+   "status": "data"
+  },
+  {
+   "id": 34,
+   "identity": "|S11| + 756 = |R_2505|",
+   "lhs": 2505,
+   "rhs": 2505,
+   "holds": true,
+   "source": "simplex_identity_review (owner's output, not re-run)",
+   "status": "data (delivered)"
+  },
+  {
+   "id": 35,
+   "identity": "Σ_n v_n = m_1748 - m_0 (telescoping; NOT 0: all states distinct)",
+   "lhs": [
+    0,
+    -3,
+    13,
+    -1,
+    2,
+    -2,
+    -4,
+    -5
+   ],
+   "rhs": [
+    0,
+    -3,
+    13,
+    -1,
+    2,
+    -2,
+    -4,
+    -5
+   ],
+   "holds": true,
+   "source": "master 01",
+   "status": "data"
+  },
+  {
+   "id": 36,
+   "identity": "#pairs of S11 = C(N,2) (L2 checked on all)",
+   "lhs": 1528626,
+   "rhs": 1528626,
+   "holds": true,
+   "source": "master 01",
+   "status": "data"
+  },
+  {
+   "id": 37,
+   "identity": "steps with j_n = j_n+1 (L3 equality) + steps with j change = N - 1",
+   "lhs": 1748,
+   "rhs": 1748,
+   "holds": true,
+   "source": "master 01",
+   "status": "data"
+  },
+  {
+   "id": 38,
+   "identity": "Σ_φ |E_φ| = N",
+   "lhs": 1749,
+   "rhs": 1749,
+   "holds": true,
+   "source": "v6 01",
+   "status": "data"
+  },
+  {
+   "id": 39,
+   "identity": "Σ over the 22 time classes (φ_n, φ_n+1, ⌊h/7⌋) = N - 1",
+   "lhs": 1748,
+   "rhs": 1748,
+   "holds": true,
+   "source": "v6 01",
+   "status": "data"
+  },
+  {
+   "id": 40,
+   "identity": "Σ_h #(h) = N - 1 and t_1748 - t_0 = Σ h",
+   "lhs": [
+    1748,
+    5726
+   ],
+   "rhs": [
+    1748,
+    5726
+   ],
+   "holds": true,
+   "source": "v6 01",
+   "status": "data"
+  },
+  {
+   "id": 41,
+   "identity": "Σ_f n_f(S11) = N and Σ f·n_f = Σ_n f_n",
+   "lhs": [
+    1749,
+    3175
+   ],
+   "rhs": [
+    1749,
+    3175
+   ],
+   "holds": true,
+   "source": "master 01",
+   "status": "data"
+  },
+  {
+   "id": 42,
+   "identity": "interior + boundary = N (820 + 929); every S_dup state on the boundary",
+   "lhs": [
+    1749,
+    true
+   ],
+   "rhs": [
+    1749,
+    true
+   ],
+   "holds": true,
+   "source": "v4 05",
+   "status": "data"
+  },
+  {
+   "id": 43,
+   "identity": "Σ v_n,i = 0 for every step (v_n ∈ A_7)",
+   "lhs": 0,
+   "rhs": 0,
+   "holds": true,
+   "source": "master 01",
+   "status": "data"
+  },
+  {
+   "id": 44,
+   "identity": "face-transition graph: Σ over distinct pairs of their multiplicity = N - 1 (424 pairs, 133 nodes)",
+   "lhs": 1748,
+   "rhs": 1748,
+   "holds": true,
+   "source": "v4 05",
+   "status": "data"
+  }
+ ]
+}

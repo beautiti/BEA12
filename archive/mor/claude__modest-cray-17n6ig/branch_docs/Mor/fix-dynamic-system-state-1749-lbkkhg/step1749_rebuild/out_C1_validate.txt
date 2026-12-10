@@ -1,0 +1,63 @@
+train transitions 0..1499 (1500) ; test 1500..1747 (248)
+bounds learned on train only: {'l1': (8, 60), 'linf': (2, 25), 'nnz': (4, 8), 'drank': (472, 2312724), 'dz': (3300, 16189066), 'dC': (-6, 6), 'j': (0, 3)}
+resumed 0 transitions from checkpoint; computing 1748
+  progress 100/1748  131s
+  progress 200/1748  258s
+  progress 300/1748  385s
+  progress 400/1748  514s
+  progress 500/1748  643s
+  progress 600/1748  770s
+  progress 700/1748  894s
+  progress 800/1748  1017s
+  progress 900/1748  1145s
+  progress 1000/1748  1271s
+  progress 1100/1748  1399s
+  progress 1200/1748  1527s
+  progress 1300/1748  1659s
+  progress 1400/1748  1791s
+  progress 1500/1748  1923s
+  progress 1600/1748  2059s
+  progress 1700/1748  2204s
+computed 1748 transitions in 2268s
+
+=== (1) coverage and size of C_(n+1) with train-learned bounds
+  train: true next state kept in 1500 of 1500 ; |C| min 13,608,344  median 16,240,876  max 16,248,962
+  test : true next state kept in 245 of 248 ; |C| min 13,598,719  median 16,240,468  max 16,248,081
+  test transitions whose true next state violates a train bound: [1677, 1685, 1691]
+
+=== (2) rule sigma: position of the true next state inside C_(n+1)
+  'below' = surviving candidates with a strictly smaller score; 'first(min)' = below 0 and tie 1; 'first(max)' = above 0 and tie 1
+  score                    part  first(min) first(max)  median below/|C|  median above/|C|
+  ||v||_1                  train      0/1500      0/1500            0.4499            0.4592
+  ||v||_1                  test       0/245       0/245             0.5045            0.3999
+  ||v||_2^2                train      0/1500      0/1500            0.4905            0.5023
+  ||v||_2^2                test       0/245       0/245             0.5748            0.4175
+  ||v||_inf                train      0/1500      0/1500            0.4311            0.4329
+  ||v||_inf                test       0/245       0/245             0.4567            0.4020
+  nnz(v)                   train      0/1500      0/1500            0.2349            0.3544
+  nnz(v)                   test       0/245       0/245             0.2375            0.3520
+  |dz|                     train      1/1500      1/1500            0.4785            0.5215
+  |dz|                     test       0/245       0/245             0.4980            0.5020
+  |drank|                  train      0/1500      0/1500            0.4785            0.5215
+  |drank|                  test       0/245       0/245             0.4980            0.5020
+  min slack(m')            train      0/1500      0/1500            0.0000            0.4665
+  min slack(m')            test       0/245       0/245             0.0000            0.4665
+  #active facets(m')       train      0/1500      0/1500            0.4665            0.2095
+  #active facets(m')       test       0/245       0/245             0.4666            0.2095
+  dist^2(m', centroid S)   train      0/1500      0/1500            0.4928            0.5072
+  dist^2(m', centroid S)   test       0/245       0/245             0.5654            0.4346
+  lex(v)                   train      0/1500      0/1500            0.5036            0.4964
+  lex(v)                   test       0/245       0/245             0.4879            0.5121
+
+  selected on train: min min slack(m')  (train median fraction of better-scoring candidates 0.0000)
+  on test: truth first in 0 of 245 ; median fraction of better-scoring candidates 0.0000
+
+=== (3) active facets of m_(n+1): function of what?
+  distinct active-facet sets over the 1,749 states: 133
+  key                        contexts recurring contradict test seen test right
+  omega=(phi_n, Delta_n+1)         22        14         14         1          0
+  A(m_n)                          133        60         55         9          2
+  (A(m_n), omega)                 272        96         87        13          4
+
+elapsed 2268s
+exit=0

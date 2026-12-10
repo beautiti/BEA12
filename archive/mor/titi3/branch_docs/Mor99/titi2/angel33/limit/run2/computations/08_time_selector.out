@@ -1,0 +1,13 @@
+seg == interval-lookup(t) with 10 cut points: 4558 /4558
+cut points (first t of S2..S11): [719868, 719896, 723564, 725174, 726784, 727820, 730309, 731652, 733466, 734201]
+(N_A,K,type) constant inside each regime: True
+φ == (t−1) mod 7: 4558 /4558
+regular ⇔ φ ∈ nominal(seg(t)) [closed form in t_n alone]: 4558 /4558
+non-regular records: 395 ; (seg,φ) -> added/replaced : (keys, contradicting, shared) = (30, 5, 23)
+  => added/replaced is NOT a function of t_n through (seg,φ); it needs the other t in the same hebrew week (definition, §3)
+t injective => every field is a lookup-table function of t (vacuous); only closed-form selections count as information transfer
+h_n from (seg,φ_n): (45, 24, 38) -> h needs t_{n+1}
+
+S6 first block 1990-11-13 .. 1991-01-08 len 9
+LCG mod 2 on z in this block: solutions (a,c) = [(0, 1)]  z mod 2 sequence: [0, 1, 1, 1, 1, 1, 1, 1, 1]
+DONE exit=0

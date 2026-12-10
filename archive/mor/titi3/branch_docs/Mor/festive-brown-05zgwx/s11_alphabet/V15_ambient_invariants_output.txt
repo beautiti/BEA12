@@ -1,0 +1,13 @@
+Delta_6: f-vector [7, 21, 35, 35, 21, 7, 1] ; Euler characteristic of the closed simplex 1 ; of its boundary 0 (sphere S^5 has 0)
+Delta_7: f-vector [8, 28, 56, 70, 56, 28, 8, 1] ; Euler characteristic of the closed simplex 1 ; of its boundary 2 (sphere S^6 has 2)
+check Delta_2, t=5: enumerated 21 = C(t+d,d) 21 ; interior enumerated 6 = C(t-1,d) 6
+check Delta_3, t=6: enumerated 84 = C(t+d,d) 84 ; interior enumerated 10 = C(t-1,d) 10
+check Delta_6, t=4: enumerated 210 = C(t+d,d) 210 ; interior enumerated 0 = C(t-1,d) 0
+31*Delta_6: lattice points L(31) = 2324784 ; interior C(30,6) = 593775 ; boundary 1731009
+36*Delta_7: lattice points L(36) = 32224114 ; interior C(35,7) = 6724520 ; boundary 25499594
+h*-vector of Delta_6: [1, 0, 0, 0, 0, 0, 0] (unimodular simplex: (1,0,...,0))
+h*-vector of Delta_7: [1, 0, 0, 0, 0, 0, 0, 0] (unimodular simplex: (1,0,...,0))
+31*Delta_6 lattice points in the relative interior of faces, by face dimension: {0: 7, 1: 630, 2: 15225, 3: 142100, 4: 575505, 5: 997542, 6: 593775} ; total 2324784
+projection to (s1..s6) restricted to the lattice A6: determinant on the basis e_i - e_{i+1} = 1 -> lattice isomorphism A6 -> Z^6: True
+corner simplex 31*conv(0,e1..e6) lattice points C(37,6) = 2324784 = L(31) of 31*Delta_6: True
+prism Delta_6 x segment: f-vector [14, 49, 91, 105, 77, 35, 9, 1] ; Euler characteristic 1 ; lattice points of 31*Delta_6 x {1..7}: 16273488

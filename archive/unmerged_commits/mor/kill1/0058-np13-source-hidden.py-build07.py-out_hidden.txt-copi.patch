@@ -1,0 +1,269 @@
+From eb3bbc9eeeb692dd71587345d483c6ca691bc1ed Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 14:21:20 +0000
+Subject: [PATCH 58/64] np13: source hidden.py/build07.py/out_hidden.txt
+ copies; hidden.py run on 15 rows
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/np13/hidden_15.py          |  28 ++++++++
+ mapping/np13/hidden_15_out.txt     |  30 +++++++++
+ mapping/np13/source_build07.py     | 100 +++++++++++++++++++++++++++++
+ mapping/np13/source_hidden.py      |  27 ++++++++
+ mapping/np13/source_out_hidden.txt |  30 +++++++++
+ 5 files changed, 215 insertions(+)
+ create mode 100644 mapping/np13/hidden_15.py
+ create mode 100644 mapping/np13/hidden_15_out.txt
+ create mode 100644 mapping/np13/source_build07.py
+ create mode 100644 mapping/np13/source_hidden.py
+ create mode 100644 mapping/np13/source_out_hidden.txt
+
+diff --git a/mapping/np13/hidden_15.py b/mapping/np13/hidden_15.py
+new file mode 100644
+index 0000000..3c32f69
+--- /dev/null
++++ b/mapping/np13/hidden_15.py
+@@ -0,0 +1,28 @@
++# hidden_15.py = source_hidden.py with ONLY these changes (mine): input paths -> this repo copy; R[:15], T[:14]; range(1748)->range(14)
++import csv,collections
++R=list(csv.DictReader(open('/home/user/Mor/branch_docs/Mor/serene-meitner-ufbwlj/unified_units/06_records_full.csv',encoding='utf-8-sig')))[:15]
++T=list(csv.DictReader(open('/home/user/Mor/branch_docs/Mor/serene-meitner-ufbwlj/unified_units/06_transitions_full.csv',encoding='utf-8-sig')))[:14]
++a=r_=0;cnt=[]
++for r in R:
++    a+=r['cls']=='added'; r_+=r['cls']=='replaced'; cnt.append((a,r_))
++print('counter states',len(set(cnt)))
++targets={'C_{n+1}':lambda t:t['C_n1'],'ΔC':lambda t:t['dC'],'Δz mod 7':lambda t:t['dz_mod7'],'j_{n+1}':lambda t:t['j_n1'],'Q_{n+1}':lambda t:t['x_n1'].split()[0],'Y_{n+1}':lambda t:t['x_n1'].split()[5]}
++keys={'מונים (a,r)':lambda n:cnt[n],'מונים + מחלקת מעבר + cls':lambda n:(cnt[n],T[n]['class'],T[n]['cls_n1']),'מונים + C_n':lambda n:(cnt[n],T[n]['C_n']),'מונים + C_n + מחלקה + cls':lambda n:(cnt[n],T[n]['C_n'],T[n]['class'],T[n]['cls_n1'])}
++print('| מפתח | מטרה | הקשרים | הקשרים שחוזרים | מהם סותרים |'); print('|---|---|---|---|---|')
++for kn,kf in keys.items():
++    for tn,tf in targets.items():
++        d=collections.defaultdict(set);c=collections.Counter()
++        for n in range(14): k=kf(n); d[k].add(tf(T[n])); c[k]+=1
++        rep=sum(1 for k in d if c[k]>1); bad=sum(1 for k in d if len(d[k])>1)
++        print(f'| {kn} | {tn} | {len(d)} | {rep} | {bad} |')
++# spacing between the 232 freezes and the 232 events
++A=[int(t['n']) for t in T if t['in_dC0']=='1']; Bset=[int(t['n']) for t in T if t['in_abnormal_n1']=='1']
++import bisect
++Bs=sorted(Bset)
++dist=collections.Counter()
++for n in A:
++    i=bisect.bisect_left(Bs,n); d=min(abs(n-Bs[j]) for j in (i-1,i) if 0<=j<len(Bs)); dist[min(d,10)]+=1
++print('distance freeze->nearest event (10 = >=10):',sorted(dist.items()))
++# freeze by transition class / nominal
++print('freezes by nominal:',collections.Counter(T[n]['nominal'] for n in A),'by cls_n1:',collections.Counter(T[n]['cls_n1'] for n in A))
++print('freezes by class:',collections.Counter(T[n]['class'] for n in A).most_common())
+diff --git a/mapping/np13/hidden_15_out.txt b/mapping/np13/hidden_15_out.txt
+new file mode 100644
+index 0000000..f45744d
+--- /dev/null
++++ b/mapping/np13/hidden_15_out.txt
+@@ -0,0 +1,30 @@
++counter states 2
++| מפתח | מטרה | הקשרים | הקשרים שחוזרים | מהם סותרים |
++|---|---|---|---|---|
++| מונים (a,r) | C_{n+1} | 2 | 1 | 1 |
++| מונים (a,r) | ΔC | 2 | 1 | 1 |
++| מונים (a,r) | Δz mod 7 | 2 | 1 | 1 |
++| מונים (a,r) | j_{n+1} | 2 | 1 | 1 |
++| מונים (a,r) | Q_{n+1} | 2 | 1 | 1 |
++| מונים (a,r) | Y_{n+1} | 2 | 1 | 1 |
++| מונים + מחלקת מעבר + cls | C_{n+1} | 4 | 2 | 2 |
++| מונים + מחלקת מעבר + cls | ΔC | 4 | 2 | 2 |
++| מונים + מחלקת מעבר + cls | Δz mod 7 | 4 | 2 | 2 |
++| מונים + מחלקת מעבר + cls | j_{n+1} | 4 | 2 | 2 |
++| מונים + מחלקת מעבר + cls | Q_{n+1} | 4 | 2 | 2 |
++| מונים + מחלקת מעבר + cls | Y_{n+1} | 4 | 2 | 2 |
++| מונים + C_n | C_{n+1} | 6 | 4 | 4 |
++| מונים + C_n | ΔC | 6 | 4 | 4 |
++| מונים + C_n | Δz mod 7 | 6 | 4 | 4 |
++| מונים + C_n | j_{n+1} | 6 | 4 | 3 |
++| מונים + C_n | Q_{n+1} | 6 | 4 | 4 |
++| מונים + C_n | Y_{n+1} | 6 | 4 | 4 |
++| מונים + C_n + מחלקה + cls | C_{n+1} | 11 | 3 | 3 |
++| מונים + C_n + מחלקה + cls | ΔC | 11 | 3 | 3 |
++| מונים + C_n + מחלקה + cls | Δz mod 7 | 11 | 3 | 3 |
++| מונים + C_n + מחלקה + cls | j_{n+1} | 11 | 3 | 2 |
++| מונים + C_n + מחלקה + cls | Q_{n+1} | 11 | 3 | 3 |
++| מונים + C_n + מחלקה + cls | Y_{n+1} | 11 | 3 | 3 |
++distance freeze->nearest event (10 = >=10): [(3, 1)]
++freezes by nominal: Counter({'1': 1}) by cls_n1: Counter({'regular': 1})
++freezes by class: [('Tue→Sat', 1)]
+diff --git a/mapping/np13/source_build07.py b/mapping/np13/source_build07.py
+new file mode 100644
+index 0000000..c196b1f
+--- /dev/null
++++ b/mapping/np13/source_build07.py
+@@ -0,0 +1,100 @@
++import re,glob
++L=[];P=L.append
++def log(f): return [l for l in open(f,encoding='utf-8').read().splitlines() if l.startswith('variant=')]
++P('# 07: הרצה מחדש של T4 ו־T1B (N_J1), ובדיקות הזיכרון, הקונוסים, המצב החבוי ו־232/232')
++P('')
++P('**מה החבילה הזאת:** חישובים שבוצעו בפועל בסשן הזה. כל המספרים כאן הם פלט של קוד שנמצא בתיקייה `unified_units/T4_rerun/` ‏(קוד, לוגים ופלטים).')
++P('')
++P('## 0. הבהרות מפורשות')
++P('**1. לא חישבתי את k = 13 לפני כן.** בחבילה 06 רק קראתי את הפלט הישן (`out_T4_mealy.txt`). שם k = 13 הסתיים ב־unknown אחרי 1,218 שניות. **ההרצה הראשונה שלי בפועל היא זו שבמסמך הזה.**')
++P('')
++P('**2. לא הזרקתי נתונים מלאכותיים, וגם לא בחרתי ב־348:**')
++P('- **המכונה השתולה עם 3 המצבים** היא ריצת הביקורת (`--control`) של הקוד הישן `T4_mealy.py`. היא בודקת את השיטה, ואינה חלק מהנתונים.')
++P('- **החלוקה ל־1,400 צעדי אימון ול־348 צעדי מבחן** היא התכנון שנרשם מראש בקוד הישן.')
++P('- **מה עשיתי עכשיו:** הרצתי כל גרסה **גם על כל 1,748 המעברים** (full) וגם על החלוקה הישנה (split), כדי שיהיה אפשר להשוות.')
++P('')
++P('**3. הפירוש הישן של "outputs forced 0 of 348" שגוי:**')
++P('- **בדקתי את הביקורת:** כבר בצעד המבחן הראשון (t = 1400), המכונה השתולה נמצאת בזוג (מצב 2, סמל (4,5)). הזוג הזה לא הופיע אף פעם באימון.')
++P('- **התוצאה:** הפלט ומצב ההמשך של הזוג הזה חופשיים, ומשם כל מסלול המצבים במבחן אינו מוגדר.')
++P('- **המסקנה:** ה־0 נובע מסמל נדיר בגבול החלוקה. הוא **לא** מעיד על "אי־חד־משמעיות מובנית" של המערכת.')
++P('')
++P('**4. אילו אילוצים נכנסים לקידוד, ואילו לא:**')
++P('- **בהתאמה למה שנצפה:** האילוצים R ≥ C, ‏j ≤ 3, ‏ΔC ≡ Δz (mod 7) ו־294 נקודות השפה **כבר מתקיימים בנתונים** (06, GI-6 ו־GI-7). מכונה שחייבת לשחזר את C הנצפה מקיימת אותם אוטומטית, ולכן הוספתם לקידוד לא מצמצמת דבר.')
++P('- **איפה הם כן פועלים:** רק בניבוי פלט שאינו ידוע (צעד 1749). שם הם מגבילים את C בהינתן x_{1749}. בלי x_{1749}, ‏R ≥ C אינו נבדק.')
++P('- **מה הכריע את k = 13:** שבירת הסימטריה. מספור המצבים לפי סדר ההופעה הראשונה מבטל את כל k! השמות של כל מכונה. היא שמרה על נכונות: כל מכונה ניתנת למספור מחדש בסדר הזה.')
++P('- **מה שיניתי בקלט:** בגרסה v2 הקלט מבוסס על הלוח בגרסה B: (יום→יום, ‏h, ‏cls_{n+1}). כך הוא מפריד בין נומינלי למוזז, ובין added, ‏replaced ו־regular.')
++P('')
++P('**5. למה לא חישבתי קודם זיכרון מסדר גבוה, קונוסים, הפרדות ומצב חבוי:** הבקשה הקודמת הייתה לארוז ולייצא את מה שקיים. לא הרצתי בה חישובים חדשים, ולא אמרתי זאת במפורש. עכשיו הם חושבו (§3).')
++P('')
++P('## 1. ‏T4 מחדש: מכונת Mealy מינימלית, עם שבירת סימטריה (CaDiCaL)')
++P('- **‏v0:** הקלט המקורי, (φ_t, Δ_{t+1}), ‏22 סמלים.')
++P('- **‏v2:** קלט לוח בגרסה B, (יום_n → יום_{n+1}, ‏h, ‏cls_{n+1}), ‏23 סמלים.')
++P('- **הפלט בשתי הגרסאות:** C_{n+1}.')
++P('- **‏full:** כל 1,748 המעברים מחייבים את המכונה. **‏split:** רק t+1 ≤ 1400.')
++P('- **מגבלת הזמן:** 2,400 שניות לכל k. ההרצה נעצרת ב־SAT, ב־UNKNOWN או ב־k = 22.')
++P('- **ביקורת:** הקידוד החדש מוצא את המכונה השתולה עם 3 המצבים (UNSAT ב־k = 2, ‏SAT ב־k = 3). ב־k = 12 הוא משחזר את התוצאה הישנה, UNSAT, ב־5 שניות במקום 323.')
++P('')
++for f,name in (('log_v0_split.txt','v0, split (בדיוק השאלה הפתוחה הישנה)'),('log_v0_full.txt','v0, full (1,748)'),('log_v2_full.txt','v2, full (1,748)'),('log_v2_split.txt','v2, split')):
++    P(f'### {name}')
++    P('| k | תוצאה | זמן |'); P('|---|---|---|')
++    txt=open(f,encoding='utf-8').read()
++    for l in txt.splitlines():
++        m=re.search(r'K=(\d+).*result=(\w+)(?:.*time=(\d+)s)?',l)
++        if m: P(f'| {m.group(1)} | {m.group(2)} | {m.group(3) or "2400+"} |')
++    extra=[l for l in txt.splitlines() if l.startswith('  ')]
++    if extra: P(''); P('```'); L.extend(extra); P('```')
++    if 'DONE' not in txt: P('\n*הריצה עדיין נמשכת. השורה האחרונה היא המצב בזמן הכתיבה.*')
++    P('')
++P('## 2. ‏T1B (N_J1) מחדש: המרחב הקטום ומחלקות גרסה B')
++P('- **המודל:** כמו ב־`T1b_lp.py`. ‏f(y, c) = w(c)·(m, m²), והמצב שנבחר חייב לנצח כל חלופה ב־N(x_t).')
++P('- **‏N(x_t):** ‏{|x_y ∩ x_t| ≥ 1} ∩ S_bounded. ‏S_bounded כולל את R ≥ C, ‏j ≤ 3, ‏5 החורים והחסמים לכל תא, ובסך הכול 16,211,398 מצבים.')
++P('- **המחלקות:** 5 מחלקות של גרסה B: נומינלי Tue→Sat, נומינלי Sat→Tue, ומוזז לפי cls (added, ‏replaced ו־regular).')
++P('- **שלב A, בדיקת GARP:** בודק אם יש מחזור העדפות.')
++P('')
++P('```'); L.extend(open('log_t1b_B.txt',encoding='utf-8').read().splitlines()); P('```')
++P('**הפירוש:** בכל אחת מ־5 המחלקות, **כל** הצעדים יושבים ברכיב קשירות חזק אחד, כלומר במחזור העדפות.')
++P('- **המסקנה:** שום פונקציית תועלת, מכל צורה ולא רק לינארית־ריבועית, לא מסבירה את הבחירות של אף מחלקה כ־argmax על N_J1.')
++P('- **לכן ההרצה הוכרעה:** אין exit = 124, כי ההכרעה התקבלה כבר בשלב A.')
++P('- **מה המרחב הקטום לא משנה:** את המחזורים. המחזורים בנויים מהמצבים שנבחרו בפועל, והם כולם בתוך S_bounded.')
++P('')
++P('## 3. החישובים שלא בוצעו קודם')
++P('### 3.1 זיכרון מסדר k על המצב המלא')
++P('- כל 1,749 המצבים (x, C) שונים זה מזה. לכן כל הקשר מסדר k = 1, 2, 3 (ובכל סדר אחר) מופיע **פעם אחת בלבד**: 1,748, ‏1,747 ו־1,746 הקשרים, ו־0 מהם חוזרים.')
++P('- **המסקנה:** כל כלל זיכרון על המצב המלא עקבי עם הנתונים באופן ריק, ולכן אי אפשר לאשש אותו או להפריך אותו מהנתונים לבדם.')
++P('- **מה כן אפשר לבדוק:** זיכרון על **היטלים** או על **מחלקות**, כמו T4, שהוא זיכרון סופי על C. זו מגבלה מבנית של הנתונים, והיא לא נובעת מכך שלא הרצתי.')
++P('')
++P('### 3.2 קונוסים והפרדות לפי סוג המעבר בגרסה B (LP מדויק, ‏v_n = m_{n+1} − m_n)')
++P(open('out_cones.txt',encoding='utf-8').read())
++P('**הפירוש:**')
++P('- אף מחלקה גדולה אינה קונוס אמיתי.')
++P('- רק מחלקות עם 12 צעדים או פחות הן קונוסים. זו התוצאה הצפויה קומבינטורית ב־7 ממדים: ‏W(9,7) = 494/512.')
++P('- אין הפרדה לינארית בין נומינלי למוזז, בין added ל־replaced, או בין ΔC = 0 למוזז.')
++P('')
++P('### 3.3 המונים כמצב חבוי (G007)')
++P('**הבסיס:** ‏added_sofar ו־replaced_sofar, לפי ההגדרה מ־06 §0. יש 233 מצבי מונים.')
++P('')
++P('**העמודות בטבלה:**')
++P('- **"הקשרים":** מספר הערכים השונים של המפתח.')
++P('- **"חוזרים":** מספר הערכים שמופיעים יותר מפעם אחת.')
++P('- **"סותרים":** מספר הערכים החוזרים שמקבלים יותר ממטרה אחת.')
++P('')
++txt=open('out_hidden.txt',encoding='utf-8').read().splitlines()
++L.extend([l for l in txt if l.startswith('|')])
++P('')
++P('**הפירוש:** המונים לא קובעים חד־ערכית אף מטרה, גם בצירוף C_n, מחלקת המעבר ו־cls. זה תואם את F4.')
++P('')
++P('### 3.4 ‏232 ההקפאות מול 232 האירועים, מעבר לחפיפה הישירה')
++for l in txt:
++    if l.startswith('distance'):
++        d=dict(eval(l.split(':',1)[1]))
++        P('**המרחק באינדקס מכל הקפאה (ΔC = 0) לאירוע החריג הקרוב:** '+', '.join(f'{k if k<10 else "≥10"}: {v}' for k,v in d.items())+'.')
++    if l.startswith('freezes by nominal'):
++        P('- **ההקפאות לפי סוג המעבר:** 184 על מעברים נומינליים, ו־48 על מעברים מוזזים. ביחס: 184 מתוך 1,283 נומינליים, ו־48 מתוך 465 מוזזים.')
++        P('- **ההקפאות לפי סוג הרשומה הבאה:** regular ‏210, ‏added ‏13, ‏replaced ‏9.')
++    if l.startswith('freezes by class'): P('- **ההקפאות לפי מחלקת המעבר:** '+l.split(':',1)[1].strip())
++P('')
++P('## 4. מה נשאר פתוח')
++P('- **‏T4:** המינימום של k עבור v0 ועבור v2. השורה האחרונה בכל טבלה ב־§1 היא החסם התחתון שהוכח. אם יתקבל SAT, יירשמו המכונה, בדיקת הפלטים הכפויים וערכי C האפשריים לצעד 1749.')
++P('- **הגדרת added ו־replaced:** אם ההגדרה שלך שונה מזו שב־06 §0, צריך להריץ מחדש את v2 ואת §3.3.')
++open('/home/user/Mor/unified_units/07_T4_T1B_RERUN_AND_CHECKS.md','w',encoding='utf-8').write('\n'.join(L)+'\n')
++print('ok')
+diff --git a/mapping/np13/source_hidden.py b/mapping/np13/source_hidden.py
+new file mode 100644
+index 0000000..f4a3f7d
+--- /dev/null
++++ b/mapping/np13/source_hidden.py
+@@ -0,0 +1,27 @@
++import csv,collections
++R=list(csv.DictReader(open('/home/user/Mor/unified_units/06_records_full.csv',encoding='utf-8-sig')))
++T=list(csv.DictReader(open('/home/user/Mor/unified_units/06_transitions_full.csv',encoding='utf-8-sig')))
++a=r_=0;cnt=[]
++for r in R:
++    a+=r['cls']=='added'; r_+=r['cls']=='replaced'; cnt.append((a,r_))
++print('counter states',len(set(cnt)))
++targets={'C_{n+1}':lambda t:t['C_n1'],'ΔC':lambda t:t['dC'],'Δz mod 7':lambda t:t['dz_mod7'],'j_{n+1}':lambda t:t['j_n1'],'Q_{n+1}':lambda t:t['x_n1'].split()[0],'Y_{n+1}':lambda t:t['x_n1'].split()[5]}
++keys={'מונים (a,r)':lambda n:cnt[n],'מונים + מחלקת מעבר + cls':lambda n:(cnt[n],T[n]['class'],T[n]['cls_n1']),'מונים + C_n':lambda n:(cnt[n],T[n]['C_n']),'מונים + C_n + מחלקה + cls':lambda n:(cnt[n],T[n]['C_n'],T[n]['class'],T[n]['cls_n1'])}
++print('| מפתח | מטרה | הקשרים | הקשרים שחוזרים | מהם סותרים |'); print('|---|---|---|---|---|')
++for kn,kf in keys.items():
++    for tn,tf in targets.items():
++        d=collections.defaultdict(set);c=collections.Counter()
++        for n in range(1748): k=kf(n); d[k].add(tf(T[n])); c[k]+=1
++        rep=sum(1 for k in d if c[k]>1); bad=sum(1 for k in d if len(d[k])>1)
++        print(f'| {kn} | {tn} | {len(d)} | {rep} | {bad} |')
++# spacing between the 232 freezes and the 232 events
++A=[int(t['n']) for t in T if t['in_dC0']=='1']; Bset=[int(t['n']) for t in T if t['in_abnormal_n1']=='1']
++import bisect
++Bs=sorted(Bset)
++dist=collections.Counter()
++for n in A:
++    i=bisect.bisect_left(Bs,n); d=min(abs(n-Bs[j]) for j in (i-1,i) if 0<=j<len(Bs)); dist[min(d,10)]+=1
++print('distance freeze->nearest event (10 = >=10):',sorted(dist.items()))
++# freeze by transition class / nominal
++print('freezes by nominal:',collections.Counter(T[n]['nominal'] for n in A),'by cls_n1:',collections.Counter(T[n]['cls_n1'] for n in A))
++print('freezes by class:',collections.Counter(T[n]['class'] for n in A).most_common())
+diff --git a/mapping/np13/source_out_hidden.txt b/mapping/np13/source_out_hidden.txt
+new file mode 100644
+index 0000000..3116813
+--- /dev/null
++++ b/mapping/np13/source_out_hidden.txt
+@@ -0,0 +1,30 @@
++counter states 233
++| מפתח | מטרה | הקשרים | הקשרים שחוזרים | מהם סותרים |
++|---|---|---|---|---|
++| מונים (a,r) | C_{n+1} | 233 | 229 | 225 |
++| מונים (a,r) | ΔC | 233 | 229 | 227 |
++| מונים (a,r) | Δz mod 7 | 233 | 229 | 227 |
++| מונים (a,r) | j_{n+1} | 233 | 229 | 195 |
++| מונים (a,r) | Q_{n+1} | 233 | 229 | 227 |
++| מונים (a,r) | Y_{n+1} | 233 | 229 | 226 |
++| מונים + מחלקת מעבר + cls | C_{n+1} | 845 | 276 | 264 |
++| מונים + מחלקת מעבר + cls | ΔC | 845 | 276 | 266 |
++| מונים + מחלקת מעבר + cls | Δz mod 7 | 845 | 276 | 256 |
++| מונים + מחלקת מעבר + cls | j_{n+1} | 845 | 276 | 207 |
++| מונים + מחלקת מעבר + cls | Q_{n+1} | 845 | 276 | 267 |
++| מונים + מחלקת מעבר + cls | Y_{n+1} | 845 | 276 | 264 |
++| מונים + C_n | C_{n+1} | 957 | 404 | 383 |
++| מונים + C_n | ΔC | 957 | 404 | 383 |
++| מונים + C_n | Δz mod 7 | 957 | 404 | 383 |
++| מונים + C_n | j_{n+1} | 957 | 404 | 253 |
++| מונים + C_n | Q_{n+1} | 957 | 404 | 369 |
++| מונים + C_n | Y_{n+1} | 957 | 404 | 381 |
++| מונים + C_n + מחלקה + cls | C_{n+1} | 1348 | 228 | 209 |
++| מונים + C_n + מחלקה + cls | ΔC | 1348 | 228 | 209 |
++| מונים + C_n + מחלקה + cls | Δz mod 7 | 1348 | 228 | 209 |
++| מונים + C_n + מחלקה + cls | j_{n+1} | 1348 | 228 | 152 |
++| מונים + C_n + מחלקה + cls | Q_{n+1} | 1348 | 228 | 216 |
++| מונים + C_n + מחלקה + cls | Y_{n+1} | 1348 | 228 | 214 |
++distance freeze->nearest event (10 = >=10): [(0, 22), (1, 55), (2, 52), (3, 32), (4, 15), (5, 9), (6, 3), (7, 4), (8, 5), (9, 3), (10, 32)]
++freezes by nominal: Counter({'1': 184, '0': 48}) by cls_n1: Counter({'regular': 210, 'added': 13, 'replaced': 9})
++freezes by class: [('Sat→Tue', 110), ('Tue→Sat', 75), ('Thu→Sat', 15), ('Tue→Thu', 14), ('Wed→Sat', 5), ('Sat→Wed', 4), ('Sun→Tue', 4), ('Sat→Thu', 2), ('Mon→Sat', 1), ('Thu→Sun', 1), ('Tue→Sun', 1)]
+-- 
+2.43.0
+

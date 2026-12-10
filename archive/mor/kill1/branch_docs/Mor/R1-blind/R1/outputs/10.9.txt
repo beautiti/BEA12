@@ -1,0 +1,7 @@
+CHECK 10.9
+TASK: 10.9 לחשב את L1_Step_Norm: ממוצע, מינימום, מקסימום.
+Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
+
+=== Definition ===
+L1_Step_Norm_t = sum_k |x_{t+1,k} - x_{t,k}|
+mean = 35.431350 ; min = 4 ; max = 115

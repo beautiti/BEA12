@@ -1,0 +1,12 @@
+CHECK 03.10
+TASK: 03.10 לחשב את Effective_Legal_Phase_Space |D_eff(E2..E7)|: ספירה, אחוז, נדחים.
+Empirical envelope derived from S11 rows (used as the empirical filter thresholds):
+  E4: Q <= 24   (max Q observed in S11)
+  E5: y >= 11   (min y observed in S11)
+  E6: longest run of consecutive integers in x <= 5   (max observed in S11)
+  E7: 39 <= sum(x) <= 187   (min/max row sum observed in S11)
+  E2: Abc not in {T, y}   (observed coincidences Abc==T: 0, Abc==y: 0)
+  E3: #{x_k < Abc} <= 3, i.e. Abc occupies one of the first 4 places of sorted(x U {Abc}); equivalent: Abc <= R (x_4)
+
+=== Computation on D ===
+Effective_Legal_Phase_Space |D_eff(E2..E7)|: passed = 16242723 of 16273488 ; share = 99.810950% ; rejected = 30765

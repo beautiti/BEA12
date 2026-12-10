@@ -1,0 +1,58 @@
+rows 4558
+LAW2 violations of k<=x_k<=N_A-6+k : 0
+strictly increasing chain all rows: True
+rows where raw order != sorted order: 1 [[Timestamp('1983-04-19 00:00:00'), 6, 12, 13, 31, 34, 33]]
+LAW3 violations of 1<=C<=K : 0
+
+seg rows first last N_A K |Delta(N)|=C(N,6) |D|=K*C(N,6) obsRange x1..x6 | C range | C in X count | span x6-x1 range
+S1 170 1968-09-03 1971-11-30 39 39 3262623 127242297 | 1-24 2-28 5-31 7-37 11-38 17-39 | C 1 - 39 | CinX 0 | span 11 - 38
+S2 3 1971-12-07 1971-12-21 36 8 1947792 15582336 | 2-22 16-23 21-28 24-32 28-34 34-36 | C 1 - 8 | CinX 1 | span 12 - 34
+S3 521 1972-01-04 1982-01-12 39 39 3262623 127242297 | 1-22 2-32 3-33 6-37 10-38 16-39 | C 1 - 39 | CinX 0 | span 10 - 38
+S4 230 1982-01-19 1986-06-10 40 40 3838380 153535200 | 1-25 2-33 5-36 10-38 12-39 21-40 | C 1 - 40 | CinX 0 | span 13 - 39
+S5 230 1986-06-17 1990-11-06 42 42 5245786 220323012 | 1-31 3-33 4-36 7-40 13-41 16-42 | C 1 - 42 | CinX 0 | span 11 - 41
+S6 147 1990-11-13 1993-09-07 45 45 8145060 366527700 | 1-22 3-29 4-37 9-43 12-44 17-45 | C 1 - 45 | CinX 0 | span 9 - 44
+S7 354 1993-09-14 2000-07-04 49 49 13983816 685206984 | 1-29 2-37 4-44 7-46 15-48 20-49 | C 1 - 49 | CinX 0 | span 10 - 48
+S8 384 2000-07-08 2004-03-09 45 45 8145060 366527700 | 1-25 2-37 3-38 8-40 10-44 16-45 | C 1 - 45 | CinX 0 | span 12 - 44
+S9 549 2004-03-12 2009-02-24 34 10 1344904 13449040 | 1-20 2-28 3-29 5-32 7-33 13-34 | C 1 - 10 | CinX 95 | span 11 - 33
+S10 221 2009-02-28 2011-03-01 37 8 2324784 18598272 | 1-21 2-27 4-31 7-35 10-36 14-37 | C 1 - 8 | CinX 54 | span 12 - 36
+S11 1749 2011-03-05 2026-11-07 37 7 2324784 16273488 | 1-24 2-32 3-34 4-35 7-36 11-37 | C 1 - 7 | CinX 294 | span 7 - 36
+
+identity N=34: C(N,6)=1344904  sum_s (N-s)C(s-1,4)=1344904 equal=True
+identity N=36: C(N,6)=1947792  sum_s (N-s)C(s-1,4)=1947792 equal=True
+identity N=37: C(N,6)=2324784  sum_s (N-s)C(s-1,4)=2324784 equal=True
+identity N=39: C(N,6)=3262623  sum_s (N-s)C(s-1,4)=3262623 equal=True
+identity N=40: C(N,6)=3838380  sum_s (N-s)C(s-1,4)=3838380 equal=True
+identity N=42: C(N,6)=5245786  sum_s (N-s)C(s-1,4)=5245786 equal=True
+identity N=45: C(N,6)=8145060  sum_s (N-s)C(s-1,4)=8145060 equal=True
+identity N=49: C(N,6)=13983816  sum_s (N-s)C(s-1,4)=13983816 equal=True
+distinct 5-gap shapes overall 4523 of rows 4558
+shapes observed in a regime that would be inadmissible in the smallest regime N=34 (span>33): 1034
+number of regimes in which a shape occurs -> #shapes: {1: 4501, 2: 22}
+X (6-set) occurring more than once in whole system: 5
+   (np.int64(1), np.int64(11), np.int64(15), np.int64(16), np.int64(23), np.int64(32)) [['1978-04-25', 'S3', '28'], ['2014-01-18', 'S11', '5']]
+   (np.int64(4), np.int64(7), np.int64(19), np.int64(28), np.int64(31), np.int64(32)) [['1981-12-22', 'S3', '18'], ['1981-12-29', 'S3', '18']]
+   (np.int64(10), np.int64(21), np.int64(28), np.int64(30), np.int64(31), np.int64(35)) [['2002-06-25', 'S8', '19'], ['2014-04-08', 'S11', '6']]
+   (np.int64(5), np.int64(14), np.int64(15), np.int64(23), np.int64(25), np.int64(34)) [['2005-11-15', 'S9', '7'], ['2008-12-02', 'S9', '1']]
+   (np.int64(13), np.int64(14), np.int64(26), np.int64(32), np.int64(33), np.int64(36)) [['2010-09-21', 'S10', '1'], ['2010-10-16', 'S10', '2']]
+recomputed rank == file rank: True  rank<C(N_A,6): True
+z==K*rank+C-1 all rows: True
+S1: K=N_A=39; space of (X,C) with C notin X = C(N,6)*(N-6) = 7*C(N,7) = 107666559 107666559
+S3: K=N_A=39; space of (X,C) with C notin X = C(N,6)*(N-6) = 7*C(N,7) = 107666559 107666559
+S4: K=N_A=40; space of (X,C) with C notin X = C(N,6)*(N-6) = 7*C(N,7) = 130504920 130504920
+S5: K=N_A=42; space of (X,C) with C notin X = C(N,6)*(N-6) = 7*C(N,7) = 188848296 188848296
+S6: K=N_A=45; space of (X,C) with C notin X = C(N,6)*(N-6) = 7*C(N,7) = 317657340 317657340
+S7: K=N_A=49; space of (X,C) with C notin X = C(N,6)*(N-6) = 7*C(N,7) = 601304088 601304088
+S8: K=N_A=45; space of (X,C) with C notin X = C(N,6)*(N-6) = 7*C(N,7) = 317657340 317657340
+S1 j values {0: 20, 1: 26, 2: 27, 3: 21, 4: 27, 5: 32, 6: 17}
+S2 j values {0: 2, 1: 1}
+S3 j values {0: 85, 1: 73, 2: 80, 3: 64, 4: 62, 5: 85, 6: 72}
+S4 j values {0: 28, 1: 30, 2: 30, 3: 33, 4: 42, 5: 35, 6: 32}
+S5 j values {0: 40, 1: 28, 2: 25, 3: 35, 4: 34, 5: 39, 6: 29}
+S6 j values {0: 22, 1: 16, 2: 17, 3: 26, 4: 16, 5: 25, 6: 25}
+S7 j values {0: 42, 1: 55, 2: 58, 3: 48, 4: 50, 5: 43, 6: 58}
+S8 j values {0: 51, 1: 42, 2: 53, 3: 68, 4: 58, 5: 54, 6: 58}
+S9 j values {0: 232, 1: 179, 2: 108, 3: 28, 4: 2}
+S10 j values {0: 134, 1: 69, 2: 17, 3: 1}
+S11 j values {0: 1073, 1: 526, 2: 126, 3: 24}
+wrote unified_table.csv
+DONE exit=0

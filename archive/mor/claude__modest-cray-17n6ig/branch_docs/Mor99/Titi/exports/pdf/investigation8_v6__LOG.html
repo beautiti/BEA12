@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>investigation8_v6__LOG</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1
+id="יומן-רישום-ומעקב-investigation8_v6-הכרעה-גאומטרית-אלגברית-טהורה-תחום-xi">יומן
+רישום ומעקב: investigation8_v6 (הכרעה גאומטרית-אלגברית טהורה, תחום
+XI)</h1>
+<p><strong>ההחלטה שעליה v6 נבנית:</strong> ב-2026-11-21 בחרה בעלת המחקר
+ב<strong>הוראה החדשה</strong>: Σ_N מחוץ להכרעה, וההכרעה לפי אילוצים
+גאומטריים-אלגבריים מדויקים, עם ספי מנייה מדויקים (אפשרות ב’
+ב-<code>investigation8_v5_audit/SPEC_CONFLICT.md</code>).</p>
+<p><strong>קלטים</strong> (לא שונו):
+<code>investigation8_v4/out/01_states.csv</code>,
+<code>03_P128.json</code>, <code>05_state_geometry.json</code>. אומתו
+מול <code>18_MANIFEST.json</code>, וזהים ל-v5.</p>
+<p><strong>סביבה</strong>: numpy; cddlib עם GMP (‏pycddlib 3, התקנה דרך
+apt: ‏libcdd-dev ו-libgmp-dev). כל ההחלטות בשלמים, בשברים, או בתכנות
+לינארי מדויק.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>תאריך</th>
+<th>פעולה</th>
+<th>תוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2026-11-21</td>
+<td>התקנתי cddlib ו-GMP כדי לבצע תכנות לינארי מדויק (הפרדות, שייכות
+לקליפה, חרוטים)</td>
+<td>פועל. הפונקציות נבדקו על דוגמאות</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2026-11-21</td>
+<td>נכתב <code>config_v6.json</code>: היקפים (B_state, ‏B_arrival,
+‏B_step, ‏B_theta, ‏C_feedback, ‏A_operator), סוגי אילוצים, חסמי מנייה, כלל
+הכרעה, ‏ε = 1/1000 לכל משפחה</td>
+<td><strong>ε היא הכרעה של בעלת המחקר</strong>. הערך כאן הוא ברירת
+מחדל</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2026-11-21</td>
+<td><code>01_time.py</code>: הזהות על h, ‏22 מחלקות מעבר, בידוד 7 המעברים
+עם h ≥ 7, ובדיקה ש-h נקבע על ידי (φ_n, φ_{n+1}) כש-h &lt; 7</td>
+<td>✔ כל הבדיקות עברו</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2026-11-21</td>
+<td><code>02_supports.py</code>: תומכים, פאה אוניברסלית, ערך אוניברסלי,
+ופריטים בלעדיים (עם בדיקת בלוקים) ב-4 היקפים</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>2026-11-21</td>
+<td><code>03_separation_hulls.py</code>: הפרדה מדויקת בעל-מישור עם
+מקדמים שלמים, ומצב החיתוך בין הקליפות (שקול להיעדר הפרדה). הכלה מדויקת.
+חסמי Cover</td>
+<td>בריצה</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>2026-11-21</td>
+<td><code>04_cones.py</code>: חרוטים מדויקים לכל מחלקת מעבר.
+<strong>מנייה מדויקת על 2ⁿ האוריינטציות</strong></td>
+<td>4 חרוטים אמיתיים במחלקות שיש בהן 9–12 צעדים. המנייה המדויקת נתנה
+<strong>בדיוק</strong> 247/256 ו-743/1024, כמו נוסחת Wendel</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>2026-11-21</td>
+<td><code>05_theta_trans.py</code>: ‏Θ בהקשר (j_n, d_n) ומחלקת זמן, עם
+חסם היפרגיאומטרי מדויק. ‏TRANS (בלי זמן): נוסחאות סידור מדויקות</td>
+<td>‏1,867 מופעי Θ, מהם 819 מתקיימים. ‏85 מופעי TRANS, מהם 18
+מתקיימים</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>2026-11-21</td>
+<td><strong>התקבלו החלטות מחייבות מבעלת המחקר</strong>: רק חלוקות
+המושרות מהזמן (63 חלוקות של ימי השבוע; 4 מחלקות עיקריות + בידוד
+⌊h/7⌋≥1); ספים M≥9 להפרדה ו-M≥8 לקונוס; האילוץ מתקיים ב-100% ובכל
+תת-קטע; מקדמים שלמים; לא נובע מ-L1–L4; בלי ספירה על 2^{N−1} או על Σ_N;
+קריטריוני צמצום של Θ</td>
+<td>נרשם. <strong>טעות הקלדה בהודעה:</strong> W(12,7) = 2,972/4,096 =
+743/1024, ולא 3,962. ‏W(9,7) = 494/512 נכון</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>2026-11-21</td>
+<td><code>config_v6.json</code> עודכן. ‏ε וחסמי המנייה הוסרו מההכרעה.
+הפלטים של העיצוב הקודם הועברו ל-<code>out/superseded_*</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>2026-11-21</td>
+<td><code>02_supports.py</code> נכתב מחדש: מחלקות זמן, סף 9, ועקביות על
+9 תתי-קטעים</td>
+<td>326 אילוצים עקביים מעל הסף, וכולם הדרות או פריטים בלעדיים</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>2026-11-21</td>
+<td><code>03_separation_hulls.py</code> נכתב מחדש: 63+31+3 חלוקות, ו-42
+בדיקות הכלה. <strong>הסף חל על כל צד</strong> (פרשנות שלי, ראי REPORT
+§0)</td>
+<td>אין הפרדה מעל הסף (ההפרדה היחידה היא {Fri} עם נקודה אחת). אין
+הכלה</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>2026-11-21</td>
+<td><code>04_cones.py</code>: קונוסים ל-6 חלקי הזמן</td>
+<td>בכל 5 החלקים שמעל הסף הקונוס הוא V₀ כולו, גם בכל תת-קטע</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>2026-11-21</td>
+<td><code>05_theta.py</code>: הדרות בהקשר (חלק, j_n), בתוספת עקביות על
+תתי-קטעים</td>
+<td>80 עקביים: 74 סריג, 6 סדר</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>2026-11-21</td>
+<td><code>06_decision.py</code>: הכרעה בלי חסמים</td>
+<td><strong>C, מכנית.</strong> אין הפרדה ואין קונוס שנכנסים</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>2026-11-21</td>
+<td><code>07_pigeonhole.py</code>: ביקורת עוצמה דטרמיניסטית</td>
+<td>307 עובדות שונות (19 כפולות). <strong>בכל אחת מהן הקיום כפוי לפי
+עקרון שובך היונים.</strong> נדרשת החלטה של בעלת המחקר אם הדרה בלי תעודה
+נכנסת להכרעה (אם לא: A)</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>2026-11-21</td>
+<td>נכתב <code>REPORT.md</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>2026-11-22</td>
+<td><strong>התקבל כלל שער מבעלת המחקר:</strong> הדרה נכנסת להכרעה רק עם
+אילוץ גאומטרי סגור (G1), או אם היא חורגת ממה שמחייבים גדלי המחלקות:
+מחלקה גדולה (M_C ≫ K), פריט שכיח, ועקביות כרונולוגית (G2)</td>
+<td>נרשם</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>2026-11-22</td>
+<td><code>08_gate.py</code>. ‏G2 פורש כשלושה תנאים: (a) לא כפוי מעוצמה,
+(b) M_C ≥ K_type, (c) פריט שכיח</td>
+<td>‏G1=0, ‏G2a=0. <strong>ההכרעה A.</strong> שתי עובדות עוברות את (b)
+ו-(c) אבל לא את (a): Tue→Sat מדיר את פֶּאָה 28, עם 9/9 תתי-קטעים. ראי
+REPORT §5</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>2026-11-22</td>
+<td>תיקון באג ב-08: פריטים הותאמו לפי תחילית, כך ש-“12” תאם גם ל-120 עד
+127. עברתי להתאמה מדויקת</td>
+<td>מספר העובדות שעוברות את (c) ירד מ-48 ל-32, ואת (b) ו-(c) יחד מ-3
+ל-2. ההכרעה לא השתנתה</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>2026-11-22</td>
+<td><code>09_fine_classes.py</code>: בדיקת רגישות לרזולוציית החלוקה (22
+מחלקות, סף לכל צד), בעקבות ההשוואה
+ל-geometric_study/4_time_layer_v6</td>
+<td>4 קונוסים (Mon→Sat, ‏Sat→Mon, ‏Thu→Tue: ‏9 כל אחד; ‏Sat→Thu: ‏12) ו-2
+הפרדות צעדים 9|9. <strong>ברזולוציה המלאה ההכרעה היא B ולא A.</strong>
+ראי comparison_v6/COMPARISON.md</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>2026-11-22</td>
+<td><code>10_functional.py</code>: האם המצב הבא הוא פונקציה של המצב
+הנוכחי במנה גסה (פאה, j, ‏f, שכבה), עם מחלקת הזמן כקלט או בלעדיה? נבדק
+בעקבות שאלה על אוטומט ודטרמיניזם</td>
+<td>כל 1,749 המצבים שונים זה מזה. <strong>אף יחס אינו פונקציה.</strong>
+פאה→פאה: מתוך 60 מקורות שחוזרים, ל-5 בלבד יעד יחיד. (פאה, זמן)→פאה: ‏9
+מתוך 96. ‏j→j: ‏0 מתוך 4. ‏(j, זמן)→j: ‏5 מתוך 35. ‏(j, f, inner, זמן)→(j, f,
+inner): ‏1 מתוך 77</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

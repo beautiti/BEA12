@@ -1,0 +1,29 @@
+=== A. invariants on the step vector v_n = m_(n+1) - m_n, over all 1,748 steps
+steps: 1748
+  Sigma v = 0                 : True
+  v != 0                      : True
+  ||v||_1  range              : 6 .. 60
+  ||v||_inf range             : 2 .. 26
+  nonzero coords distribution : {np.int64(4): 13, np.int64(5): 63, np.int64(6): 322, np.int64(7): 702, np.int64(8): 648}
+
+=== B. global step cone over all 1,748 steps
+  affine rank in V_0 : 7 of 7
+  random integer half-spaces tested: 4000
+  half-spaces with all steps on one side: 0
+  => the step cone spans all of V_0: True
+
+=== C. exceptionless congruences on v,  m = 2..37
+  found: 0
+
+=== D. exceptionless bounds on the derived quantities
+  dz    in [-16,189,066 , 15,706,594]   |dz|    >= 2,009
+  drank in [-2,312,724 , 2,243,800]   |drank| >= 287
+  dC    in [-6 , 6]
+  dz = dC (mod 7) on every step : True
+  j <= 3 on every state         : True
+  j_n = j_(n+1) steps: 829 ; of them with ||v||_1 == L1(x)+|dC| : 26
+
+=== D-corrected. L2 and L3 with the correct y = sort(x U {C})
+  L2: ||dy||_1 <= ||dx||_1 + |dC|   holds on 1748 of 1748
+  steps with j_n = j_(n+1)         : 829
+  L3: of them, exact equality      : 829 of 829

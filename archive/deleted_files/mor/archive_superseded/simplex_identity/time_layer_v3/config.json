@@ -1,0 +1,99 @@
+{
+  "spec": "Owner specification 'אובייקטים מתמטיים ומרחבים', sections 1-4, executed with exact algebraic/geometric tools only (no statistics, no sampling, no p-values, no distribution distances).",
+  "section_1": {
+    "data_path": "R1/data/jspreadsheet.xlsx",
+    "observations": {
+      "regime_first_date": "2011-03-05",
+      "expected_N": 1749,
+      "definition": "O = contiguous date block from regime_first_date to the end of the file (A0_alphabet.py)"
+    },
+    "D": {
+      "x_values": [
+        1,
+        37
+      ],
+      "x_size": 6,
+      "C_values": [
+        1,
+        7
+      ]
+    },
+    "Phi": "y = sorted(x + [C]) ; m = (y1-1, y2-y1, ..., y7-y6, 37-y7) in Q ∩ Lambda",
+    "Psi": "(x, C) -> (m, j), j = index of the first occurrence of C in y",
+    "P128": {
+      "certificate": "simplex_identity/certificates/convS_certificate.json",
+      "certificate_sha256_file": "simplex_identity/certificates/convS_certificate.json.sha256",
+      "definition": "P_128 = conv(S) = {m : a.m <= b for the 128 certificate inequalities}, S = Phi(D)",
+      "expected": {
+        "vertices": 79,
+        "facets": 128,
+        "edges": 465,
+        "simplices": 2915
+      }
+    },
+    "pi": {
+      "definition": "pi^{-1}(m) = {(x, C) in D : Phi(x, C) = m} ; f = |pi^{-1}(m)|",
+      "expected_range": [
+        1,
+        5
+      ]
+    },
+    "time": {
+      "t_n": "proleptic Gregorian day number of the date",
+      "h_n+1": "t_{n+1} - t_n",
+      "phi_n": "t_n mod 7"
+    }
+  },
+  "section_3": {
+    "B_skeleton": {
+      "mapping": "nearest vertices of P_128 in L1 distance on y = cumulative coordinates of m (ties: all nearest)",
+      "graph": "the 465 edges of P_128 (certificate)",
+      "distance": "minimal edge-path length between the vertex sets of consecutive states"
+    },
+    "B_lags_k": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "B_D1": {
+      "max_k": 30,
+      "min_pairs_per_dt": 30
+    },
+    "B_h_groups_direct_comparison": [
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        7,
+        9,
+        11,
+        21,
+        33,
+        39
+      ]
+    ],
+    "C_contraction": {
+      "rho": "||y_{n+1}-y_n||_1 / (||x_{n+1}-x_n||_1 + |C_{n+1}-C_n|)",
+      "Delta": "(||x_{n+1}-x_n||_1 + |C_{n+1}-C_n|) - ||y_{n+1}-y_n||_1"
+    }
+  },
+  "section_4": {
+    "Sigma_N": "the symmetric group S_N acting on the state index n (dates fixed). Treated algebraically: each section-3 quantity is classified as Sigma_N-invariant (a function of the set {m_n} only) or pairing-dependent; non-invariance is shown by one exact counterexample (the reversal permutation n -> N-1-n).",
+    "time_coordinates": "(phi_n, phi_n+1, w_n+1) with w_n+1 = floor(h_n+1 / 7); identity h_n+1 = (phi_n+1 - phi_n) mod 7 + 7 w_n+1 is checked for every n",
+    "time_classes_states": "E_phi = {m_n : phi_n = phi}",
+    "time_classes_steps": "steps v_n grouped by h_n+1, and by (phi_n, phi_n+1)",
+    "admissible_class": "a class is admissible iff its points have full affine dimension (7 in Q for states, 7 in V_0 for steps); lower-dimensional classes lie in a proper affine subspace by necessity and are reported but not used in the decision",
+    "decision_rule": "Case B/C (time-coupled) is indicated iff (i) two admissible classes are strictly separable by a hyperplane (exact rational LP), or (ii) all points of an admissible state class lie on a common facet of P_128. Case A (decoupled) in the geometric sense iff neither occurs.",
+    "exact_LP": "pycddlib with GMP rationals; separability LP: find (a, b) with a.p - b <= -1 for p in A and a.q - b >= 1 for q in B; feasible <=> strictly separable"
+  }
+}

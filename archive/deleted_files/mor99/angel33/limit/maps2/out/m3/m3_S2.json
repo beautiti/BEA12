@@ -1,0 +1,369 @@
+{
+ "regime": "S2",
+ "type": "II",
+ "state": "(m^x, C)",
+ "|F_h|=|Omega|": 15582336,
+ "transitions": 2,
+ "tests": {
+  "all|L1": {
+   "pairs": 1,
+   "violations": 0,
+   "inconsistent": 0,
+   "largest_violation": null,
+   "L_data": "45/53",
+   "L_float": 0.8490566037735849,
+   "L_attained_by": {
+    "group": "0",
+    "n": [
+     7149,
+     7150
+    ],
+    "n'": [
+     7150,
+     7151
+    ],
+    "d_in": 53,
+    "d_out": 45
+   },
+   "verdict": "holds on all 1 pairs",
+   "groups": {
+    "0": {
+     "transitions": 2,
+     "pairs": 1,
+     "violations": 0,
+     "inconsistent(d_in=0<d_out)": 0
+    }
+   }
+  },
+  "all|Linf": {
+   "pairs": 1,
+   "violations": 0,
+   "inconsistent": 0,
+   "largest_violation": null,
+   "L_data": "4/5",
+   "L_float": 0.8,
+   "L_attained_by": {
+    "group": "0",
+    "n": [
+     7149,
+     7150
+    ],
+    "n'": [
+     7150,
+     7151
+    ],
+    "d_in": 20,
+    "d_out": 16
+   },
+   "verdict": "holds on all 1 pairs",
+   "groups": {
+    "0": {
+     "transitions": 2,
+     "pairs": 1,
+     "violations": 0,
+     "inconsistent(d_in=0<d_out)": 0
+    }
+   }
+  },
+  "all|L2sq": {
+   "pairs": 1,
+   "violations": 0,
+   "inconsistent": 0,
+   "largest_violation": null,
+   "L_data": "L^2 = 451/691",
+   "L_float": 0.8078844467529713,
+   "L_attained_by": {
+    "group": "0",
+    "n": [
+     7149,
+     7150
+    ],
+    "n'": [
+     7150,
+     7151
+    ],
+    "d_in": 691,
+    "d_out": 451
+   },
+   "verdict": "holds on all 1 pairs",
+   "groups": {
+    "0": {
+     "transitions": 2,
+     "pairs": 1,
+     "violations": 0,
+     "inconsistent(d_in=0<d_out)": 0
+    }
+   }
+  },
+  "h|L1": {
+   "pairs": 1,
+   "violations": 0,
+   "inconsistent": 0,
+   "largest_violation": null,
+   "L_data": "45/53",
+   "L_float": 0.8490566037735849,
+   "L_attained_by": {
+    "group": "7",
+    "n": [
+     7149,
+     7150
+    ],
+    "n'": [
+     7150,
+     7151
+    ],
+    "d_in": 53,
+    "d_out": 45
+   },
+   "verdict": "holds on all 1 pairs",
+   "groups": {
+    "7": {
+     "transitions": 2,
+     "pairs": 1,
+     "violations": 0,
+     "inconsistent(d_in=0<d_out)": 0
+    }
+   }
+  },
+  "h|Linf": {
+   "pairs": 1,
+   "violations": 0,
+   "inconsistent": 0,
+   "largest_violation": null,
+   "L_data": "4/5",
+   "L_float": 0.8,
+   "L_attained_by": {
+    "group": "7",
+    "n": [
+     7149,
+     7150
+    ],
+    "n'": [
+     7150,
+     7151
+    ],
+    "d_in": 20,
+    "d_out": 16
+   },
+   "verdict": "holds on all 1 pairs",
+   "groups": {
+    "7": {
+     "transitions": 2,
+     "pairs": 1,
+     "violations": 0,
+     "inconsistent(d_in=0<d_out)": 0
+    }
+   }
+  },
+  "h|L2sq": {
+   "pairs": 1,
+   "violations": 0,
+   "inconsistent": 0,
+   "largest_violation": null,
+   "L_data": "L^2 = 451/691",
+   "L_float": 0.8078844467529713,
+   "L_attained_by": {
+    "group": "7",
+    "n": [
+     7149,
+     7150
+    ],
+    "n'": [
+     7150,
+     7151
+    ],
+    "d_in": 691,
+    "d_out": 451
+   },
+   "verdict": "holds on all 1 pairs",
+   "groups": {
+    "7": {
+     "transitions": 2,
+     "pairs": 1,
+     "violations": 0,
+     "inconsistent(d_in=0<d_out)": 0
+    }
+   }
+  },
+  "(h,cls_n)|L1": {
+   "pairs": 1,
+   "violations": 0,
+   "inconsistent": 0,
+   "largest_violation": null,
+   "L_data": "45/53",
+   "L_float": 0.8490566037735849,
+   "L_attained_by": {
+    "group": "(7, 'R')",
+    "n": [
+     7149,
+     7150
+    ],
+    "n'": [
+     7150,
+     7151
+    ],
+    "d_in": 53,
+    "d_out": 45
+   },
+   "verdict": "holds on all 1 pairs",
+   "groups": {
+    "(7, 'R')": {
+     "transitions": 2,
+     "pairs": 1,
+     "violations": 0,
+     "inconsistent(d_in=0<d_out)": 0
+    }
+   }
+  },
+  "(h,cls_n)|Linf": {
+   "pairs": 1,
+   "violations": 0,
+   "inconsistent": 0,
+   "largest_violation": null,
+   "L_data": "4/5",
+   "L_float": 0.8,
+   "L_attained_by": {
+    "group": "(7, 'R')",
+    "n": [
+     7149,
+     7150
+    ],
+    "n'": [
+     7150,
+     7151
+    ],
+    "d_in": 20,
+    "d_out": 16
+   },
+   "verdict": "holds on all 1 pairs",
+   "groups": {
+    "(7, 'R')": {
+     "transitions": 2,
+     "pairs": 1,
+     "violations": 0,
+     "inconsistent(d_in=0<d_out)": 0
+    }
+   }
+  },
+  "(h,cls_n)|L2sq": {
+   "pairs": 1,
+   "violations": 0,
+   "inconsistent": 0,
+   "largest_violation": null,
+   "L_data": "L^2 = 451/691",
+   "L_float": 0.8078844467529713,
+   "L_attained_by": {
+    "group": "(7, 'R')",
+    "n": [
+     7149,
+     7150
+    ],
+    "n'": [
+     7150,
+     7151
+    ],
+    "d_in": 691,
+    "d_out": 451
+   },
+   "verdict": "holds on all 1 pairs",
+   "groups": {
+    "(7, 'R')": {
+     "transitions": 2,
+     "pairs": 1,
+     "violations": 0,
+     "inconsistent(d_in=0<d_out)": 0
+    }
+   }
+  },
+  "(h,phi_n)|L1": {
+   "pairs": 1,
+   "violations": 0,
+   "inconsistent": 0,
+   "largest_violation": null,
+   "L_data": "45/53",
+   "L_float": 0.8490566037735849,
+   "L_attained_by": {
+    "group": "(7, 2)",
+    "n": [
+     7149,
+     7150
+    ],
+    "n'": [
+     7150,
+     7151
+    ],
+    "d_in": 53,
+    "d_out": 45
+   },
+   "verdict": "holds on all 1 pairs",
+   "groups": {
+    "(7, 2)": {
+     "transitions": 2,
+     "pairs": 1,
+     "violations": 0,
+     "inconsistent(d_in=0<d_out)": 0
+    }
+   }
+  },
+  "(h,phi_n)|Linf": {
+   "pairs": 1,
+   "violations": 0,
+   "inconsistent": 0,
+   "largest_violation": null,
+   "L_data": "4/5",
+   "L_float": 0.8,
+   "L_attained_by": {
+    "group": "(7, 2)",
+    "n": [
+     7149,
+     7150
+    ],
+    "n'": [
+     7150,
+     7151
+    ],
+    "d_in": 20,
+    "d_out": 16
+   },
+   "verdict": "holds on all 1 pairs",
+   "groups": {
+    "(7, 2)": {
+     "transitions": 2,
+     "pairs": 1,
+     "violations": 0,
+     "inconsistent(d_in=0<d_out)": 0
+    }
+   }
+  },
+  "(h,phi_n)|L2sq": {
+   "pairs": 1,
+   "violations": 0,
+   "inconsistent": 0,
+   "largest_violation": null,
+   "L_data": "L^2 = 451/691",
+   "L_float": 0.8078844467529713,
+   "L_attained_by": {
+    "group": "(7, 2)",
+    "n": [
+     7149,
+     7150
+    ],
+    "n'": [
+     7150,
+     7151
+    ],
+    "d_in": 691,
+    "d_out": 451
+   },
+   "verdict": "holds on all 1 pairs",
+   "groups": {
+    "(7, 2)": {
+     "transitions": 2,
+     "pairs": 1,
+     "violations": 0,
+     "inconsistent(d_in=0<d_out)": 0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,6 @@
+CHECK 10.7
+TASK: 10.7 לחשב את Min(dz).
+Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
+
+=== Result ===
+Min(dz) = -16189066 at step t=580 (ids 2814->2815)

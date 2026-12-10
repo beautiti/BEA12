@@ -1,0 +1,18 @@
+# `final_decisions/run/geometric_study` (12 קבצים)
+
+[חזרה למפה](../FILES_MAP.md)
+
+| # | קובץ | סוג | גודל | commit אחרון |
+|---|---|---|---|---|
+| 1 | [1_hull_certificate.delivered.json](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/final_decisions/run/geometric_study/1_hull_certificate.delivered.json) | פלט/נתונים | 97.1 KB | 2026-11-22 ‏`96578ac` final_decisions: rerun setup on the raw data (xlsx sha 92ef2eb4...), documented  |
+| 2 | [1_hull_certificate.json](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/final_decisions/run/geometric_study/1_hull_certificate.json) | פלט/נתונים | 97.1 KB | 2026-11-22 ‏`96578ac` final_decisions: rerun setup on the raw data (xlsx sha 92ef2eb4...), documented  |
+| 3 | [1_hull_certificate.py](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/final_decisions/run/geometric_study/1_hull_certificate.py) | קוד | 15.9 KB | 2026-11-22 ‏`96578ac` final_decisions: rerun setup on the raw data (xlsx sha 92ef2eb4...), documented  |
+| 4 | [2_verify_certificate.py](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/final_decisions/run/geometric_study/2_verify_certificate.py) | קוד | 15.9 KB | 2026-11-22 ‏`96578ac` final_decisions: rerun setup on the raw data (xlsx sha 92ef2eb4...), documented  |
+| 5 | [2_verify_certificate.txt](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/final_decisions/run/geometric_study/2_verify_certificate.txt) | טקסט/פלט | 2.2 KB | 2026-11-22 ‏`5b384f1` final_decisions: status report (codes 3, 6 rerun on raw data identical; calibrat |
+| 6 | [3_space_identity.py](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/final_decisions/run/geometric_study/3_space_identity.py) | קוד | 9.2 KB | 2026-11-22 ‏`96578ac` final_decisions: rerun setup on the raw data (xlsx sha 92ef2eb4...), documented  |
+| 7 | [3_space_identity.txt](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/final_decisions/run/geometric_study/3_space_identity.txt) | טקסט/פלט | 2.2 KB | 2026-11-22 ‏`5b384f1` final_decisions: status report (codes 3, 6 rerun on raw data identical; calibrat |
+| 8 | [4_time_layer_v6.patched.py](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/final_decisions/run/geometric_study/4_time_layer_v6.patched.py) | קוד | 55.2 KB | 2026-11-22 ‏`96578ac` final_decisions: rerun setup on the raw data (xlsx sha 92ef2eb4...), documented  |
+| 9 | [4_time_layer_v6.py](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/final_decisions/run/geometric_study/4_time_layer_v6.py) | קוד | 55.0 KB | 2026-11-22 ‏`96578ac` final_decisions: rerun setup on the raw data (xlsx sha 92ef2eb4...), documented  |
+| 10 | [6_layer_checks.py](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/final_decisions/run/geometric_study/6_layer_checks.py) | קוד | 15.0 KB | 2026-11-22 ‏`96578ac` final_decisions: rerun setup on the raw data (xlsx sha 92ef2eb4...), documented  |
+| 11 | [6_layer_checks.txt](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/final_decisions/run/geometric_study/6_layer_checks.txt) | טקסט/פלט | 5.5 KB | 2026-11-22 ‏`5b384f1` final_decisions: status report (codes 3, 6 rerun on raw data identical; calibrat |
+| 12 | [config.json](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/final_decisions/run/geometric_study/config.json) | פלט/נתונים | 8.0 KB | 2026-11-22 ‏`96578ac` final_decisions: rerun setup on the raw data (xlsx sha 92ef2eb4...), documented  |

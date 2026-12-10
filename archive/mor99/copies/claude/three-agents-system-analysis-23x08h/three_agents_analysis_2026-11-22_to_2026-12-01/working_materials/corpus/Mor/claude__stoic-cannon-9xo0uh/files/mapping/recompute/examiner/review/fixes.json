@@ -1,0 +1,167 @@
+{
+ "R_control_multiplier": 7919,
+ "R_control_multiplier_coprime_to_N": true,
+ "R_control_distinct": true,
+ "R_control_reencodes_exactly": true,
+ "R_control_all_in_Delta": true,
+ "R1.1_degenerate_relations_per_modulus": {
+  "mod_N": {
+   "degenerate_in_bound16": 0,
+   "hold_on_data": 0,
+   "hold_on_control": 0
+  },
+  "mod_16": {
+   "degenerate_in_bound16": 26,
+   "hold_on_data": 26,
+   "hold_on_control": 26
+  },
+  "mod_3": {
+   "degenerate_in_bound16": 1330,
+   "hold_on_data": 1330,
+   "hold_on_control": 1330
+  },
+  "mod_49": {
+   "degenerate_in_bound16": 0,
+   "hold_on_data": 0,
+   "hold_on_control": 0
+  },
+  "mod_11": {
+   "degenerate_in_bound16": 26,
+   "hold_on_data": 26,
+   "hold_on_control": 26
+  },
+  "mod_17": {
+   "degenerate_in_bound16": 0,
+   "hold_on_data": 0,
+   "hold_on_control": 0
+  },
+  "mod_37": {
+   "degenerate_in_bound16": 0,
+   "hold_on_data": 0,
+   "hold_on_control": 0
+  }
+ },
+ "R1.1_every_degenerate_holds_on_both_data_and_control": true,
+ "R1.1_total_degenerate_counted_in_first_run": 1382,
+ "R1.2_rank_cubes": 4,
+ "R1.2_rank_progression": 2,
+ "R1.2_old_check_on_cubes_(rank<4 or True)": true,
+ "R1.2_new_check_cubes_rank_equals_4": true,
+ "R1.2_new_check_progression_rank_below_4": true,
+ "R2.1_kt_probabilities_sum_to_1": true,
+ "R2.1_constant_S_bits": "404.72297161679501306251807706621126928212288865622621",
+ "R2.1_constant_S_baseline": 11000,
+ "R2.1_constant_S_below_baseline": true,
+ "R2.1_cyclic_Abc_order1_bits": "136.38733922892303338476232968750456440143919858560173",
+ "R2.1_cyclic_Abc_baseline_3bits": 2100,
+ "R2.1_cyclic_Abc_order1_below_baseline": true,
+ "R2.2_Abc_order0_bits": "4936.16488927770950259136242640036958063213183899696320",
+ "R2.2_Abc_order1_bits": "5013.79542444792809448521016164159485338118022843631911",
+ "R2.2_Abc_fixed_baseline_bits": 5247,
+ "R2.2_S_bits": "38144.91917592882078681966242989731025367528439688047208",
+ "R2.2_S_fixed_baseline_bits": 38478,
+ "R2.2_z_total_bits_(S + best Abc model)": "43081.08406520653028941102485629767983430741623587743529",
+ "R2.2_z_fixed_baseline_bits": 41976,
+ "R2.2_z_bits_per_record": "24.63183765878017740961179237066762712081613278209115",
+ "R2.2_S_bits_per_record": "21.80955927726061794558013861057593496493726952365950",
+ "R2.2_compression_found_z_below_24n": false,
+ "R2.2_compression_found_S_below_22n": true,
+ "R2.2_compression_found_Abc_below_3n": true,
+ "R2.2_note_bits_per_record_reference_log2D": "23.95602017035295084264891081356085093851779143732353",
+ "R2.2_enumerative_code_S_bits_(n*log2 C(37,6))": "36989.01551926856143987694067707945620715446165506409024",
+ "R2.2_enumerative_code_Abc_bits_(n*log2 7)": "4910.06375867874958391600433583847208431315556881478023",
+ "R2.2_enumerative_code_z_bits_(n*log2 |D|)": "41899.07927794731102379294501291792829146761722387887047",
+ "R2.2_S_adaptive_minus_enumerative_bits": "1155.90365666025934694272175281785404652082274181638184",
+ "R2.2_Abc_adaptive_minus_enumerative_bits": "26.10113059895991867535809056189749631897627018218297",
+ "R2.2_z_adaptive_minus_enumerative_bits": "1182.00478725921926561807984337975154283979901199856482",
+ "R2.2_S_below_enumerative_code": false,
+ "R2.2_Abc_below_enumerative_code": false,
+ "R2.2_z_below_enumerative_code": false,
+ "R2.2_fixed22_minus_enumerative_S_bits": "1488.98448073143856012305932292054379284553834493590975",
+ "R2.2_fixed3_minus_enumerative_Abc_bits": "336.93624132125041608399566416152791568684443118521976",
+ "R3.1_claims_on_data": {
+  "sumG_eq_36_all": true,
+  "sumS_eq_31_all": true,
+  "span_identity_all": true,
+  "one_T_dG_zero_all_steps": true,
+  "G_ge_gmin_all": true,
+  "addresses_distinct_(f_exists)": true,
+  "perturbation_two_adjacent_gaps": true,
+  "Q_max": 24,
+  "y_min": 11,
+  "rowsum_min": 39,
+  "rowsum_max": 187,
+  "E4_Q_le_23_count": 1748,
+  "E7_count": 1746
+ },
+ "R3.1_claims_on_control": {
+  "sumG_eq_36_all": true,
+  "sumS_eq_31_all": true,
+  "span_identity_all": true,
+  "one_T_dG_zero_all_steps": true,
+  "G_ge_gmin_all": true,
+  "addresses_distinct_(f_exists)": true,
+  "perturbation_two_adjacent_gaps": true,
+  "Q_max": 27,
+  "y_min": 13,
+  "rowsum_min": 38,
+  "rowsum_max": 187,
+  "E4_Q_le_23_count": 1747,
+  "E7_count": 1746
+ },
+ "R3.1_classified_as_space_property": [
+  "sumG_eq_36_all",
+  "sumS_eq_31_all",
+  "span_identity_all",
+  "one_T_dG_zero_all_steps",
+  "G_ge_gmin_all",
+  "addresses_distinct_(f_exists)",
+  "perturbation_two_adjacent_gaps"
+ ],
+ "R3.1_classified_as_data_property": [
+  "Q_max",
+  "y_min",
+  "rowsum_min",
+  "E4_Q_le_23_count"
+ ],
+ "R3.1_equal_value_on_both_not_classified": [
+  "rowsum_max",
+  "E7_count"
+ ],
+ "R3.2_control_order1_per_prime_power": {
+  "16": {
+   "train_solutions": 1,
+   "contains_true": true,
+   "passing_test": 1
+  },
+  "3": {
+   "train_solutions": 1,
+   "contains_true": true,
+   "passing_test": 1
+  },
+  "49": {
+   "train_solutions": 1,
+   "contains_true": true,
+   "passing_test": 1
+  },
+  "11": {
+   "train_solutions": 1,
+   "contains_true": true,
+   "passing_test": 1
+  },
+  "17": {
+   "train_solutions": 1,
+   "contains_true": true,
+   "passing_test": 1
+  },
+  "37": {
+   "train_solutions": 1,
+   "contains_true": true,
+   "passing_test": 1
+  }
+ },
+ "R3.2_control_formula_found_and_passes_test": true,
+ "R3.2_control_next_step_by_formula": 2145657,
+ "R3.2_control_next_step_true": 2145657,
+ "R3.2_control_next_step_correct": true
+}

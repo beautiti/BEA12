@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Discrete system report</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  body{direction:rtl;font-family:"Noto Sans Hebrew","DejaVu Sans","Arial",sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;line-height:1.55;color:#1b1b1b;background:#fff;font-size:14px}
+  h1{font-size:24px;border-bottom:2px solid #333;padding-bottom:6px}h2{font-size:19px;margin-top:28px;border-bottom:1px solid #bbb}h3{font-size:16px}
+  table{border-collapse:collapse;margin:10px 0;font-size:12.5px;width:100%}th,td{border:1px solid #bbb;padding:4px 6px;vertical-align:top}th{background:#eee}
+  code{direction:ltr;unicode-bidi:embed;background:#f3f3f3;padding:0 3px;border-radius:3px;font-size:12px}
+  @media print{body{max-width:none;margin:0;font-size:10.5px}h2{page-break-after:avoid}tr{page-break-inside:avoid}}
+  </style>
+</head>
+<body>
+<h1 id="המערכת-הדיסקרטית-דוח-פורמלי-מקצה-לקצה">המערכת הדיסקרטית: דוח
+פורמלי מקצה לקצה</h1>
+<h3
+id="מרחב-נקודות-השריג-של-36δ₇-הקבוצה-s-הפוליטופ-p₁₂₈-ההעתקה-ψ-והשכבה-s11">מרחב
+נקודות השריג של 36Δ₇, הקבוצה S, הפוליטופ P₁₂₈, ההעתקה Ψ, והשכבה S11</h3>
+<p><strong>תאריך</strong>: 2026-11-21 · <strong>ענף</strong>:
+<code>claude/fervent-bell-fnpcy4</code> · <strong>תיקייה</strong>:
+<code>system_report/</code></p>
+<p><strong>שפת הדוח</strong>: דטרמיניסטית בלבד. כל טענה נשענת על אחד
+מאלה: הוכחה, מנייה ממצה, או תעודה מדויקת. אין בדוח שום טענה הסתברותית.
+במקומות שבהם מופיע שבר, הוא יחס בין שתי עוצמות של קבוצות סופיות.</p>
+<p><strong>סימוני מעמד</strong>:</p>
+<ul>
+<li><strong>[מוכח]</strong>: הוכחה כתובה בדוח.</li>
+<li><strong>[ממצה]</strong>: מנייה מלאה בקוד של התיקייה הזו.</li>
+<li><strong>[תעודה]</strong>: תעודה מדויקת שאומתה בשלושה מנועים
+(<code>geometric_study/</code>,
+<code>simplex_identity_review/</code>).</li>
+<li><strong>[נתון]</strong>: ספירה על רשומות S11.</li>
+<li><strong>[פתוח]</strong>: לא הוכרע.</li>
+</ul>
+<p><strong>מקורות</strong>: הקודים 01–05 בתיקייה הזו (קוד ← פלט, ראו
+סעיף 11), ובנוסף הפלטים המאומתים של <code>geometric_study/</code>,
+<code>investigation8_v4/</code>
+ו-<code>simplex_identity_review/</code>.</p>
+<hr />
+<h2 id="תקציר">תקציר</h2>
+<p>המערכת נבנית משלוש שכבות.</p>
+<p><strong>השכבה הסטטית.</strong> מרחב הקלט D (‏16,273,488 זוגות) מועתק
+לקבוצת המצבים S (‏10,898,616 נקודות) על ידי Φ. ‏S יושבת בתוך נקודות השריג
+של הסימפלקס 36Δ₇ (‏32,224,114 נקודות). ‏P₁₂₈ = conv(S) הוא 7-פוליטופ עם 79
+קודקודים ו-128 פאות. כל השכבה הזו מתוארת כאן במלואה, בנוסחאות סגורות
+ובמנייה ממצה:</p>
+<ul>
+<li><strong>משפט הסיבים</strong>: f(m) = 1 אם ב-y יש ערך כפול. אחרת f(m)
+= r(m), כאשר r(m) הוא מספר ערכי y שקטנים או שווים ל-7.</li>
+<li>הריבוד של S לשכבות S_dup ו-S_r.</li>
+<li>מטריצת החפיפה בין התאים.</li>
+<li>ריבוד מלא של S לפי סריג הפאות של P₁₂₈: יש 954 פאות שבפנים היחסי שלהן
+נמצאות נקודות של S.</li>
+<li><strong>חבורת הסימטריות האפיניות של S טריוויאלית.</strong></li>
+</ul>
+<p><strong>השכבה הנצפית.</strong> הרשומות של S11 (‏N = 1,749) הן תת-קבוצה
+של S. היא מתוארת כאן דרך שרשרת הכיסוי, הסיבים, מטריצות חלות, רכיבים
+ומסלולים.</p>
+<p><strong>שכבת ההכרעה (צימוד לזמן).</strong> ההכרעה <strong>לא
+בוצעה</strong> לפי הקריטריון של המפרט (Σ_N), ולכן היא
+<strong>[פתוח]</strong>.</p>
+<p>כל זהויות הספירה הכפולה, 34 במספר, נסגרות (סעיף 8).</p>
+<hr />
+<h2 id="1-מפת-תחומי-החקירה">1. מפת תחומי החקירה</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>תחום</th>
+<th>אובייקטים</th>
+<th>שאלות מרכזיות</th>
+<th>מעמד</th>
+<th>מקור</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I</td>
+<td>קומבינטוריקה של המרחב</td>
+<td>Q ∩ Λ, ‏D, ‏S, תאים D_j, שכבות</td>
+<td>עוצמות, נוסחאות סגורות, פונקציות יוצרות</td>
+<td><strong>סגור</strong> [מוכח]+[ממצה]</td>
+<td>01; ‏geometric_study 3</td>
+</tr>
+<tr class="even">
+<td>II</td>
+<td>אלגברה של ההעתקה</td>
+<td>Φ, ‏Ψ, ‏A_j, ‏τ, ‏π₇</td>
+<td>חד-חד-ערכיות, הופכי, אפיניות בתוך תא, אי-הרחבה</td>
+<td><strong>סגור</strong> [מוכח]</td>
+<td>01, 04; ‏v4 13</td>
+</tr>
+<tr class="odd">
+<td>III</td>
+<td>מבנה הסיבים</td>
+<td>π⁻¹(m), ‏f, דפוס j</td>
+<td>נוסחת f, דפוס הסיב, חפיפות בין תאים</td>
+<td><strong>סגור</strong> [מוכח]+[ממצה]</td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td>IV</td>
+<td>גאומטריה פוליהדרלית</td>
+<td>P₁₂₈, סריג הפאות, P</td>
+<td>ייצוגי V ו-H, ‏f-וקטור, משפחות פאות, P ≠ conv(S)</td>
+<td><strong>סגור</strong> [תעודה]</td>
+<td>geometric_study 1, 2</td>
+</tr>
+<tr class="odd">
+<td>V</td>
+<td>נקודות שריג וארהרט</td>
+<td>conv(S) ∩ ℤ⁸, ‏L(t), ‏h*</td>
+<td>קמירות שריגית, נפח, נקודות פנימיות</td>
+<td><strong>סגור</strong> [תעודה]</td>
+<td>geometric_study 2</td>
+</tr>
+<tr class="even">
+<td>VI</td>
+<td>ריבוד S לפי פאות</td>
+<td>T(m), ‏F(m), ‏dim</td>
+<td>התפלגות על כל S</td>
+<td><strong>סגור</strong> [ממצה]</td>
+<td>03</td>
+</tr>
+<tr class="odd">
+<td>VII</td>
+<td>סימטריה ושימור מבנה</td>
+<td>Aut(P₁₂₈), ‏Stab(S)</td>
+<td>אילו סימטריות נשמרות</td>
+<td><strong>סגור</strong> [מוכח]</td>
+<td>02; ‏geometric_study 3</td>
+</tr>
+<tr class="even">
+<td>VIII</td>
+<td>טופולוגיה וגרפים</td>
+<td>גרף הצלעות, ‏∂P₁₂₈, גרפי סף, גרפי מעבר</td>
+<td>קשירות, קוטר, דרגת מעגלים, רכיבים</td>
+<td><strong>סגור</strong> [ממצה]</td>
+<td>02, 04</td>
+</tr>
+<tr class="odd">
+<td>IX</td>
+<td>שיכון הנתונים S11</td>
+<td>m_n, שרשרת כיסוי, סיבים</td>
+<td>חוקיות, חד-חד-ערכיות, ספירות מול המרחב</td>
+<td><strong>סגור</strong> [נתון]</td>
+<td>04, 05; ‏v4 01–05</td>
+</tr>
+<tr class="even">
+<td>X</td>
+<td>מסלולים ודינמיקה</td>
+<td>v_n, מעברים, ציר הזמן</td>
+<td>למות צעד, פירוק לריצות, גרפי מעבר</td>
+<td><strong>סגור כתיאור</strong> [נתון]+[מוכח]</td>
+<td>04; ‏v4 10–13</td>
+</tr>
+<tr class="odd">
+<td>XI</td>
+<td>צימוד לזמן (מקרים א'/ב'/ג')</td>
+<td>E_φ, מחלקות מעבר, Σ_N</td>
+<td>הכרעה לפי סעיף 4 במפרט</td>
+<td><strong>[פתוח]</strong>: הקריטריון לא בוצע</td>
+<td>investigation8_v4/SUMMARY</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-הגדרות-פורמליות">2. הגדרות פורמליות</h2>
+<h3 id="21-מרחב-הנקודות-וקודקודי-הסימפלקס">2.1 מרחב הנקודות וקודקודי
+הסימפלקס</h3>
+<ul>
+<li><strong>Λ</strong> = {m ∈ ℤ⁸ : Σᵢ mᵢ = 36}: שריג אפיני מדרגה 7.</li>
+<li><strong>Q</strong> = 36Δ₇ = {m ∈ ℝ⁸ : m ≥ 0, ‏Σm = 36}. קודקודי
+הסימפלקס הם 36e₀, …, 36e₇.</li>
+<li><strong>Q ∩ Λ</strong>: נקודות השריג של הסימפלקס.</li>
+<li><strong>הפאה של הסימפלקס שנפרשת על קבוצת קודקודים I</strong> (‏|I| =
+q): ‏Q_I = {m ∈ Q : mᵢ = 0 לכל i ∉ I}. הפנים היחסי שלה הוא {mᵢ &gt; 0 ⇔ i
+∈ I}.</li>
+</ul>
+<h3 id="22-העתקות-לינאריות-ותתי-מרחבים">2.2 העתקות לינאריות
+ותתי-מרחבים</h3>
+<ul>
+<li><strong>V₀</strong> = {v ∈ ℝ⁸ : Σv = 0}: מרחב הכיוונים של Λ.
+<ul>
+<li>‏V₀ ∩ ℤ⁸ = <strong>שריג השורשים A₇</strong>. השורשים שלו הם 56
+הווקטורים e_a − e_b.</li>
+<li>וקטורי הצעד v_n = m_{n+1} − m_n נמצאים ב-A₇.</li>
+</ul></li>
+<li><strong>מטריקת התנועה</strong>: d(m, m') = ½‖m − m'‖₁. זה מספר
+הצעדים המינימלי מהצורה e_a − e_b שמוביל מ-m ל-m'.</li>
+<li><strong>π₇</strong>: Λ → ℤ⁷, ‏m ↦ (m₀, …, m₆). איזומורפיזם שריגים,
+וההופכי שלו נותן m₇ = 36 − Σ. כל החישובים הפוליהדרליים נעשים ב-ℤ⁷.</li>
+<li><strong>τ</strong>: m ↦ y, עם y_k = 1 + Σ_{i&lt;k} mᵢ (‏k = 1..7). זו
+התאמה אפינית אוניומודולרית בין Q ∩ Λ לבין המולטי-קבוצות 1 ≤ y₁ ≤ … ≤ y₇
+≤ 37. ההופכי: m = (y₁ − 1, y₂ − y₁, …, 37 − y₇).</li>
+</ul>
+<h3 id="23-מרחב-הקלט-וההעתקה">2.3 מרחב הקלט וההעתקה</h3>
+<ul>
+<li><strong>X</strong> = {x ⊂ {1..37} : |x| = 6}, ‏<strong>D</strong> = X
+× {1..7}.</li>
+<li><strong>Φ</strong>(x, C) = τ⁻¹(sort(x ∪ {C})).</li>
+<li><strong>j</strong>(x, C) = #{xᵢ &lt; C}: מיקום ההופעה הראשונה של C
+ב-y.</li>
+<li><strong>Ψ</strong> = (Φ, j): ‏D → S × {0..6}.</li>
+<li><strong>תא</strong>: D_j = {(x, C) : j(x, C) = j}. ‏u = (x₁..x₆, C) ∈
+ℤ⁷.</li>
+<li><strong>הסיב</strong>: π⁻¹(m) = {(x, C) ∈ D : Φ(x, C) = m}, ‏f(m) =
+|π⁻¹(m)|.</li>
+</ul>
+<h3 id="24-קבוצת-המצבים-והפוליטופ">2.4 קבוצת המצבים והפוליטופ</h3>
+<ul>
+<li><strong>S</strong> = Φ(D).</li>
+<li><strong>S_dup</strong>: נקודות של S שב-y שלהן יש ערך כפול (‏⇔ קיים k
+∈ {1..6} עם m_k = 0). ‏<strong>S_dist</strong> = S ∖ S_dup.</li>
+<li><strong>r(m)</strong> = #{k : y_k ≤ 7}. ‏<strong>S_r</strong> = {m ∈
+S_dist : r(m) = r}.</li>
+<li><strong>P</strong> = מערכת אי-השוויונות של "משפט 4".
+‏<strong>P₁₂₈</strong> = conv(S).</li>
+<li><strong>T(m)</strong> = קבוצת הפאות של P₁₂₈ שהדוקות ב-m.
+‏<strong>F(m)</strong> = הפאה המינימלית שמכילה את m. ‏<strong>dim
+F(m)</strong> = 7 − rank(A_{T(m)}).</li>
+<li><strong>טריאנגולציה</strong>: pulling, עם 2,915 סימפלקסים
+(תעודה).</li>
+</ul>
+<h3 id="25-השכבה-הנצפית-הגדרות-בלבד">2.5 השכבה הנצפית (הגדרות בלבד)</h3>
+<ul>
+<li><strong>O</strong> = {(t_n, x_n, C_n)}, עם n = 0..1748 (S11,
+‏2011-03-05 עד 2026-11-07).</li>
+<li>m_n = Φ(x_n, C_n). ‏h_{n+1} = t_{n+1} − t_n. ‏φ_n = t_n mod 7.</li>
+<li>כאן t נמדד בימים מאז 1970-01-01, ולכן: 0 = חמישי, 1 = שישי, 2 = שבת,
+3 = ראשון, 4 = שני, 5 = שלישי, 6 = רביעי.</li>
+</ul>
+<hr />
+<h2 id="3-גדלים-ותתי-מבנים-של-המרחב-תחומים-iiii">3. גדלים ותתי-מבנים של
+המרחב (תחומים I–III)</h2>
+<p><strong>משפט 3.1</strong> [מוכח]+[ממצה]. ‏|Q ∩ Λ| = C(43, 7) =
+32,224,114. מספר הנקודות בפנים היחסי של פאות עם q קודקודים הוא C(8,
+q)·C(35, q−1). לכן Σ_q C(8, q)·C(35, q−1) = C(43, 7). <em>הוכחה.</em>
+כוכבים ומחיצות: פיזור של 36 יחידות ל-8 תאים, וכשכל תא ב-I חיובי, C(35,
+q−1). הסכום הוא זהות ונדרמונדה. ∎</p>
+<p><strong>משפט 3.2</strong> [מוכח]. ‏Ψ חד-חד-ערכית. <em>הוכחה.</em>
+מ-(m, j) משחזרים את y = τ(m), ואז C = y_j ו-x = y ∖ {y_j}. ∎ (אומת גם
+במנייה ממצה על 16,273,488 זוגות.)</p>
+<p><strong>משפט 3.3 (שכבות)</strong> [מוכח]+[ממצה].</p>
+<ul>
+<li>‏|S_dup| = 7·C(36, 5) = 2,638,944.</li>
+<li>‏|S_r| = C(7, r)·C(30, 7−r) עבור r = 1..7. הערכים: 4,156,425;
+‏2,992,626; ‏959,175; ‏142,100; ‏9,135; ‏210; ‏1.</li>
+<li>‏|S| = C(37, 7) − C(30, 7) + 7·C(36, 5) = 10,898,616.</li>
+</ul>
+<p><em>הוכחה.</em></p>
+<ul>
+<li><strong>S_dist</strong>: ‏7 ערכים שונים, ומהם r בדיוק בתחום {1..7}.
+השאר, 7 − r, בתחום {8..37}. ‏r ≥ 1, כי C ≤ 7 מופיע ב-y. הסכום על r נותן
+C(37, 7) − C(30, 7) (ונדרמונדה, בלי r = 0).</li>
+<li><strong>S_dup</strong>: הערך הכפול v חייב להיות C ≤ 7, כי x ללא
+חזרות. יש 7 בחירות של v, ו-5 ערכים נוספים מתוך 36. ∎</li>
+</ul>
+<p><strong>משפט 3.4 (משפט הסיבים)</strong> [מוכח]+[ממצה]. לכל m ∈ S:</p>
+<ul>
+<li>אם m ∈ S_dup: ‏f(m) = 1, וקבוצת ערכי j בסיב היא {k−1}, כאשר k הוא
+מיקום ההופעה הראשונה של הערך הכפול.</li>
+<li>אם m ∈ S_r: ‏f(m) = r, וקבוצת ערכי j בסיב היא <strong>הקטע
+ההתחלתי</strong> {0, 1, …, r−1}.</li>
+</ul>
+<p><em>הוכחה.</em> איבר בסיב נקבע לפי בחירה של מיקום k שבו y_k = C ≤ 7,
+ו-x = y בלי y_k.</p>
+<ul>
+<li>ב-S_dist כל אחד מ-r המיקומים הראשונים כשר: הסרה משאירה 6 ערכים
+שונים. מתקבל j = k − 1.</li>
+<li>ב-S_dup הסרה של כל ערך אחר משאירה כפילות ב-x. לכן רק C = v כשר, ו-j
+= מיקום ההופעה הראשונה. ∎</li>
+</ul>
+<p><strong>מסקנה 3.5 (פונקציה יוצרת)</strong>. ‏G(t) = Σ_{m∈S} t^{f(m)} =
+6,795,369t + 2,992,626t² + 959,175t³ + 142,100t⁴ + 9,135t⁵ + 210t⁶ +
+t⁷.</p>
+<ul>
+<li>‏G(1) = |S|.</li>
+<li>‏G'(1) = |D|. <strong>זו הספירה הכפולה של D לפי הסיבים.</strong></li>
+</ul>
+<p><strong>משפט 3.6 (תאים)</strong> [מוכח]+[ממצה]. ‏|D_j| = Σ_{C=1}^{7}
+C(C−1, j)·C(38−C, 6−j). הערכים לפי j = 0..6: ‏9,990,681; ‏4,836,714;
+‏1,268,583; ‏167,308; ‏9,983; ‏218; ‏1. <em>הוכחה.</em> j ערכים מתוך
+{1..C−1}, ו-6 − j ערכים מתוך {C..37}. ∎</p>
+<p><strong>משפט 3.7 (מטריצת החפיפה בין התאים)</strong> [מוכח]+[ממצה].
+נגדיר M_{ab} = |Φ(D_a) ∩ Φ(D_b)|. ממשפט 3.4:</p>
+<p>M_{ab} = Σ_{r &gt; max(a,b)} |S_r| + δ_{ab}·|S_dup,a|</p>
+<p>כאשר |S_dup,a| = #{m ∈ S_dup : j = a}. הערכים: 1,731,009; ‏733,467;
+‏157,962; ‏15,862; ‏637; ‏7; ‏0.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>j=0</th>
+<th>j=1</th>
+<th>j=2</th>
+<th>j=3</th>
+<th>j=4</th>
+<th>j=5</th>
+<th>j=6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>j=0</strong></td>
+<td>9,990,681</td>
+<td>4,103,247</td>
+<td>1,110,621</td>
+<td>151,446</td>
+<td>9,346</td>
+<td>211</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><strong>j=1</strong></td>
+<td>4,103,247</td>
+<td>4,836,714</td>
+<td>1,110,621</td>
+<td>151,446</td>
+<td>9,346</td>
+<td>211</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>j=2</strong></td>
+<td>1,110,621</td>
+<td>1,110,621</td>
+<td>1,268,583</td>
+<td>151,446</td>
+<td>9,346</td>
+<td>211</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><strong>j=3</strong></td>
+<td>151,446</td>
+<td>151,446</td>
+<td>151,446</td>
+<td>167,308</td>
+<td>9,346</td>
+<td>211</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>j=4</strong></td>
+<td>9,346</td>
+<td>9,346</td>
+<td>9,346</td>
+<td>9,346</td>
+<td>9,983</td>
+<td>211</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><strong>j=5</strong></td>
+<td>211</td>
+<td>211</td>
+<td>211</td>
+<td>211</td>
+<td>211</td>
+<td>218</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>j=6</strong></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>מבנה המטריצה:</strong> מתחת לאלכסון, כל שורה קבועה. הסיבה:
+דפוסי הסיבים הם קטעים התחלתיים, ולכן חפיפה בין a &lt; b תלויה רק
+ב-b.</p>
+<p><strong>ספירה כפולה:</strong> ‏Σ_a M_{aa} = |D|, כי Φ חד-חד-ערכית על
+כל תא.</p>
+<p><strong>משפט 3.8</strong> [מוכח]+[ממצה].</p>
+<ul>
+<li>(א) ‏C ∈ x ⇔ Φ(x, C) ∈ S_dup, ואז f = 1.</li>
+<li>(ב) אם C ∉ x, אז f(Φ(x, C)) ≥ j + 1.</li>
+<li>(ג) ‏#{(x, C) : C ∈ x} / |D| = 6/37 בדיוק.</li>
+</ul>
+<p><em>הוכחות.</em></p>
+<ul>
+<li>(א) כמשפט 3.4.</li>
+<li>(ב) ‏C = y_{j+1} ≤ 7, ולכן r ≥ j + 1.</li>
+<li>(ג) לכל C קבוע, C(36, 5)/C(37, 6) = 6/37. ∎</li>
+</ul>
+<hr />
+<h2 id="4-הפוליטופ-p₁₂₈-תחומים-ivviii">4. הפוליטופ P₁₂₈ (תחומים
+IV–VIII)</h2>
+<h3 id="41-מבנה-ותעודה-תעודה">4.1 מבנה ותעודה [תעודה]</h3>
+<ul>
+<li>79 קודקודים, 128 פאות, 465 צלעות.</li>
+<li>‏f-וקטור (79, 465, 1224, 1775, 1476, 665, 128), ‏χ = 2. זה χ(∂P) של
+6-ספירה.</li>
+<li>‏7!·Vol = 33,693,524,850. היחס לנפח של 36Δ₇ הוא
+5,615,587,475/13,060,694,016.</li>
+<li><strong>ארהרט</strong>: ‏h* = [1, 10898608, 991805948, 8681559833,
+16064609220, 7275006200, 664956320, 4688720]. ‏L(1) = |S|, ‏L(2) =
+1,078,994,848, ו-h*₇ = 4,688,720 נקודות פנימיות.</li>
+<li><strong>קמירות שריגית</strong> [ממצה]: ‏conv(S) ∩ ℤ⁸ = S.</li>
+<li><strong>הפרכה R1</strong>: ‏P ≠ conv(S). ל-P יש 276 קודקודים, ו-199
+מהם לא שלמים. ‏P מגדיר את S נכון כקבוצת נקודות שלמות, אבל אינו המעטפת
+השלמה שלה.</li>
+</ul>
+<h3 id="42-מטריצת-החלות-בין-קודקודים-לפאות-ממצה">4.2 מטריצת החלות בין
+קודקודים לפאות [ממצה]</h3>
+<p>‏I ∈ {0,1}^{79×128}, קובץ:
+<code>out/02_vertex_facet_incidence.csv</code>.</p>
+<ul>
+<li>סך החלויות: <strong>2,245</strong>. הסכום לפי שורות שווה לסכום לפי
+עמודות (ספירה כפולה).</li>
+<li><strong>פאות לכל קודקוד</strong>: בין 11 ל-64. לשבעה קודקודים 64
+פאות. <strong>אין קודקוד פשוט</strong> (בדיוק 7 פאות).</li>
+<li><strong>קודקודים לכל פאה</strong>: בין 7 ל-57. <strong>7 פאות
+סימפליציאליות</strong>: פאה בממד 6 עם 7 קודקודים היא 6-סימפלקס. שאר 121
+הפאות אינן סימפלקסים, ולכן P₁₂₈ אינו סימפליציאלי. בנוסף, אין בו אף
+קודקוד פשוט, ולכן הוא גם לא פשוט.</li>
+<li><strong>משפחות הפאות</strong> (מסווג אוטומטי, 0 לא מסווגות):</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>משפחה</th>
+<th>תיאור</th>
+<th>מספר</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F1</td>
+<td>m_i ≥ 0</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>F2</td>
+<td>m₀ ≤ 6</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>F3</td>
+<td>Σ_{i∈I} m_i ≥ |I| − 1, ‏I ⊆ {1..6}, ‏|I| = 2, 3, 4</td>
+<td>50 (15 + 20 + 15)</td>
+</tr>
+<tr class="even">
+<td>F4</td>
+<td>m₀ − Σ_{i∈J}(i−1)m_i ≤ 6 − Σ_J(i−1)</td>
+<td>31</td>
+</tr>
+<tr class="odd">
+<td>F5</td>
+<td>m₀ [+ m_k] + m₇ ≤ 31 [32]</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>F6</td>
+<td>משפחת הקידומות</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>F7</td>
+<td>משפחת הסיומות</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>סוגי הקודקודים</strong>: 77 ב-S_dup (הערך הכפול v = 1..7,
+ומהם 56 עם v = 7), ו-2 ב-S_dist.</li>
+</ul>
+<h3 id="43-טופולוגיה-וגרפים-ממצה">4.3 טופולוגיה וגרפים [ממצה]</h3>
+<ul>
+<li><strong>גרף הצלעות</strong>: קשיר. דרגה מינימלית 9 (משפט בלינסקי
+דורש לפחות 7). ‏Σ deg = 930 = 2·465. קוטר 3, רדיוס 2. <strong>דרגת
+המעגלים</strong> (E − V + C): ‏387.</li>
+<li><strong>הטריאנגולציה</strong>: ‏Σ (מספר הסימפלקסים שבהם קודקוד משתתף)
+= 23,320 = 8·2,915. קודקוד אחד, ה-apex של ה-pulling, משתתף בכל 2,915
+הסימפלקסים. כל קודקוד משתתף לפחות ב-16.</li>
+<li><strong>השפה ∂P₁₂₈</strong>: מתחם פאות של 6-ספירה, ו-Σ_{i=0}^{6}
+(−1)^i f_i = 2.</li>
+</ul>
+<h3 id="44-משפט-הסימטריה-מוכחממצה">4.4 משפט הסימטריה [מוכח]+[ממצה]</h3>
+<p><strong>משפט 4.1.</strong> חבורת האוטומורפיזמים של מבנה החלות (79
+קודקודים, 128 פאות) טריוויאלית. כתוצאה, <strong>כל העתקה אפינית ששולחת
+את S על עצמה היא הזהות</strong>.</p>
+<p><em>הוכחה.</em></p>
+<ol type="1">
+<li>עידון צבעים (color refinement) על הגרף הדו-צדדי, עם צבע התחלתי (סוג,
+דרגה), מתייצב אחרי 3 סבבים על <strong>207 מחלקות בגודל 1</strong>.
+אוטומורפיזם שומר את הצביעה היציבה, ולכן קובע כל קודקוד וכל פאה.</li>
+<li>העתקה אפינית g עם g(S) = S שומרת את conv(S), ולכן מעבירה קודקודים
+לקודקודים ופאות לפאות, תוך שמירה על חלות. מכאן ש-g מקבעת את 79
+הקודקודים.</li>
+<li>79 הקודקודים פורשים אפינית את המרחב בממד 7, ולכן g = id. ∎</li>
+</ol>
+<p><em>מסקנה:</em> זה מכליל את התוצאה הקודמת, שלפיה מבין 8! תמורות
+הקואורדינטות רק הזהות משמרת את S (‏geometric_study 3, ‏C1). <strong>כל
+הסימטריה S₈ של הסימפלקס נשברת לגמרי ב-S.</strong></p>
+<h3 id="45-ריבוד-של-כל-s-לפי-סריג-הפאות-ממצה-out03_s_stratajson">4.5
+ריבוד של כל S לפי סריג הפאות [ממצה,
+<code>out/03_S_strata.json</code>]</h3>
+<table>
+<thead>
+<tr class="header">
+<th>dim F(m)</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7 (פנים)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>נקודות S</td>
+<td>79</td>
+<td>3,273</td>
+<td>47,119</td>
+<td>307,199</td>
+<td>985,695</td>
+<td>1,718,866</td>
+<td>3,147,665</td>
+<td><strong>4,688,720</strong></td>
+</tr>
+<tr class="even">
+<td>פאות שבפנים היחסי שלהן יש נקודות S</td>
+<td>79</td>
+<td>218 (מתוך 465)</td>
+<td>285</td>
+<td>223</td>
+<td>110</td>
+<td>32</td>
+<td><strong>6 (מתוך 128)</strong></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>בדיקה צולבת</strong>: מספר הנקודות הפנימיות, 4,688,720, שווה
+בדיוק ל-h*₇ של ארהרט. זו ספירה כפולה בין המנייה הממצה לבין ההדדיות של
+ארהרט.</li>
+<li><strong>954 פאות</strong> מתוך 5,813 (כולל P₁₂₈ עצמו) נושאות נקודות
+של S בפנים היחסי שלהן. מבין 128 הפאות <strong>רק 6</strong> כאלה. ל-122
+האחרות אין נקודת שריג של S בפנים היחסי.</li>
+<li><strong>ספירה כפולה</strong>: ‏Σ_m |T(m)| = Σ_F |S ∩ F| =
+12,388,400.</li>
+<li><strong>משפט 4.2</strong> [מוכח]+[ממצה]: ‏S_dup ⊂ ∂P₁₂₈.
+<em>הוכחה:</em> ‏m_k = 0 עבור k ∈ {1..6}, ו-m_k ≥ 0 היא פאה (F1). ∎
+בטבלה: אין אף נקודה של S_dup בממד 7.</li>
+</ul>
+<hr />
+<h2 id="5-שימור-מבנה-תחום-vii">5. שימור מבנה (תחום VII)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>מבנה</th>
+<th>מה נשמר</th>
+<th>מה לא נשמר</th>
+<th>מעמד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>סימטריית הסימפלקס</strong> S₈</td>
+<td>Q ו-Λ אינווריאנטיים תחת S₈</td>
+<td>‏S ו-P₁₂₈ שוברים את S₈ לגמרי. חבורת הסימטריות האפיניות של S
+טריוויאלית (משפט 4.1)</td>
+<td>[מוכח]</td>
+</tr>
+<tr class="even">
+<td><strong>יחסים אלגבריים</strong></td>
+<td>‏Σm = 36 ו-v ∈ V₀ ∩ ℤ⁸ = A₇. ‏Ψ⁻¹ מפורש (משפט 3.2). ‏τ ו-π₇
+אוניומודולריים</td>
+<td>—</td>
+<td>[מוכח]</td>
+</tr>
+<tr class="odd">
+<td><strong>אפיניות</strong></td>
+<td>בתוך כל תא: m = A_j·u + b_j, עם ערכים סינגולריים σ(A_j) = 2
+sin(kπ/16), ‏k = 1..7, זהים לכל j</td>
+<td>גלובלית Φ אינה אפינית (R2: עד שחוצה תאים j = 0, 0, 1)</td>
+<td>[מוכח]</td>
+</tr>
+<tr class="even">
+<td><strong>מטריקה L1</strong></td>
+<td>‏‖y − y'‖₁ ≤ ‖x − u‖₁ + |C − d| על D × D (משפט 7). <strong>בתוך אותו
+תא, שוויון</strong> (משפט 5.1)</td>
+<td>במטריקה L2 היחס מגיע עד 1.85 (‏v4 13), ולכן "כיווץ" תלוי בנורמה</td>
+<td>[מוכח]</td>
+</tr>
+<tr class="odd">
+<td><strong>חלות</strong></td>
+<td>‏T(m) ↔︎ F(m) (פאה = חיתוך הפאות ההדוקות). קודקוד ∈ פאה ⇔ ‏I = 1. ‏S_dup
+⊂ ∂P₁₂₈</td>
+<td>—</td>
+<td>[ממצה]</td>
+</tr>
+<tr class="even">
+<td><strong>סדר בלבד</strong></td>
+<td>‏j, ‏f ו-[C ∈ x] אינווריאנטיים תחת כל העתקה עולה ממש של הערכים (‏v4 14,
+נבדק עם g(v) = v²)</td>
+<td>‏m, ‏P₁₂₈, נורמות: תלויים במבנה השריג של הערכים</td>
+<td>[ממצה]/[מוכח]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>משפט 5.1 (איזומטריה בתוך תא)</strong> [מוכח]. אם j(x, C) =
+j(u, d), אז ‖y − y'‖₁ = ‖x − u‖₁ + |C − d|. <em>הוכחה.</em> בשני הקלטים
+C נכנס למיקום j, ולכן y = (x₁..x_j, C, x_{j+1}..x₆) ו-y' = (u₁..u_j, d,
+u_{j+1}..u₆) בהתאמה. לכן y − y' הוא סידור מחדש של (x − u, C − d). ∎
+‏(ב-S11: ‏829 מתוך 829 צעדים באותו תא, בלי חריגה.)</p>
+<hr />
+<h2 id="6-שכבת-s11-שיכון-כיסוי-וחד-חד-ערכיות-תחום-ix">6. שכבת S11:
+שיכון, כיסוי וחד-חד-ערכיות (תחום IX)</h2>
+<h3 id="61-שרשרת-הכיסוי-נתון-out04_datajson">6.1 שרשרת הכיסוי [נתון],
+<code>out/04_data.json</code></h3>
+<p>רשומה n ↦ (x_n, C_n) ↦ m_n = Φ(x_n, C_n) ↦ (m_n, j_n) = Ψ(x_n, C_n) ↦
+T(m_n) ↦ F(m_n)</p>
+<table>
+<thead>
+<tr class="header">
+<th>שלב</th>
+<th>עוצמה</th>
+<th>חד-חד-ערכי?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>רשומות</td>
+<td>1,749</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>(x, C) שונים</td>
+<td>1,749</td>
+<td>✔</td>
+</tr>
+<tr class="odd">
+<td>קבוצות x שונות</td>
+<td>1,749 (אף שתי רשומות לא חולקות x)</td>
+<td>✔</td>
+</tr>
+<tr class="even">
+<td>m שונים</td>
+<td>1,749</td>
+<td>✔ (‏Φ חד-חד-ערכית על רשומות S11)</td>
+</tr>
+<tr class="odd">
+<td>(m, j) שונים</td>
+<td>1,749</td>
+<td>✔ (משפט 3.2)</td>
+</tr>
+<tr class="even">
+<td>פאות מינימליות F(m) שונות</td>
+<td>133</td>
+<td>✘. היפוך: 820 מצבים ב-P₁₂₈ עצמו, 341 בפאה אחת, 143 בפאה אחרת, ו-73
+פאות עם מצב יחיד</td>
+</tr>
+<tr class="odd">
+<td>פאות נושאות שונות (טריאנגולציה)</td>
+<td>361</td>
+<td>✘</td>
+</tr>
+</tbody>
+</table>
+<p><strong>התנאי החד-חד-ערכי לכל נקודה:</strong> לכל רשומה n, ‏Ψ⁻¹(m_n,
+j_n) = (x_n, C_n) (אומת על כל ה-1,749). ‏m_n קובע את הרשומה ביחידות בתוך
+S11.</p>
+<h3 id="62-סיבים-נתוןמוכח-out04_fibrescsv">6.2 סיבים [נתון]+[מוכח],
+<code>out/04_fibres.csv</code></h3>
+<ul>
+<li>‏Σ_n f_n = <strong>3,175</strong> איברי סיב. זה מספר השורות בקובץ
+(ספירה כפולה).</li>
+<li>נוסחת משפט 3.4 מתקיימת על כל 1,749 הרשומות.</li>
+<li><strong>השכבות ב-S11</strong>: dup 294 · r=1 452 · r=2 638 · r=3 308
+· r=4 56 · r=5 1 · ‏r=6, 7: ‏0. ‏(f_n = r_n, פרט ל-294 רשומות dup שבהן f =
+1.)</li>
+<li><strong>נקודות משותפות</strong>: אף שתי רשומות לא חולקות x.
+<strong>איבר סיב חלופי אחד בלבד</strong> מתלכד עם רשומה אחרת: לרשומה 755
+(‏2018-02-20) יש חלופה בסיב שבה x' = {2, 5, 10, 12, 18, 26} ו-C' = 6.
+אותו x' הוא ה-x של רשומה 455 (‏2015-05-26), שם C = 4. זו עובדה
+דטרמיניסטית ולא טענה על קשר.</li>
+</ul>
+<h3 id="63-s11-לצד-ערכי-הייחוס-של-המרחב-ספירות-בלבד-בלי-היסק">6.3 S11
+לצד ערכי הייחוס של המרחב (ספירות בלבד, בלי היסק)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>גודל</th>
+<th>S11 (מתוך 1,749)</th>
+<th>S (מתוך 10,898,616)</th>
+<th>D (מתוך 16,273,488)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C ∈ x (‏= S_dup)</td>
+<td>294</td>
+<td>2,638,944</td>
+<td>2,638,944 (‏= 6/37)</td>
+</tr>
+<tr class="even">
+<td>קואורדינטה אפס ב-m</td>
+<td>880</td>
+<td>5,734,876</td>
+<td>8,204,064 (‏= 914/1813)</td>
+</tr>
+<tr class="odd">
+<td>בפנים של P₁₂₈</td>
+<td>820</td>
+<td>4,688,720</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>dim F = 6 / 5 / 4 / 3 / 2</td>
+<td>554 / 212 / 117 / 40 / 6</td>
+<td>3,147,665 / 1,718,866 / 985,695 / 307,199 / 47,119</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>פאות שנפגעו</td>
+<td>77 מתוך 128</td>
+<td>128 מתוך 128</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><em>הערה:</em> ההשוואה בין העמודות היא עובדה. השאלה אם פער כלשהו
+"משמעותי" דורשת הכרעה על אמת מידה, למשל מנייה על D או על המסלול של Σ_N.
+לא הכרעתי בה.</p>
+<h3
+id="64-מטריצת-החלות-בין-נקודות-לממצאים-ומטריצת-היחסים-נתון-out05_incidence_bcsv-out05_relation_gcsv">6.4
+מטריצת החלות בין נקודות לממצאים, ומטריצת היחסים [נתון],
+<code>out/05_incidence_B.csv</code>,
+<code>out/05_relation_G.csv</code></h3>
+<ul>
+<li><strong>B</strong> ∈ {0,1}^{1749×35}. העמודות: מחלקה (3), j (4), f
+(5), φ (7), ממד (6), בלוק (4), ושייכות לממצאי v4 (4 חרוטים, שורת TRANS
+והעוקבים שלה).</li>
+<li><strong>G = Bᵀ·B</strong>: מטריצת <strong>משקלים</strong> 35×35.
+האלכסון = גודל התומך של כל עמודה. מחוץ לאלכסון = מספר המצבים
+המשותפים.</li>
+<li>כל משפחת עמודות מחלקת את 1,749 המצבים (בדיקה). ‏Σ B = trace G (ספירה
+כפולה).</li>
+</ul>
+<p><strong>ליבת G</strong> (מחלקה × j × f):</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>inter.</th>
+<th>bound.</th>
+<th>inner</th>
+<th>j0</th>
+<th>j1</th>
+<th>j2</th>
+<th>j3</th>
+<th>f1</th>
+<th>f2</th>
+<th>f3</th>
+<th>f4</th>
+<th>f5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>interior</strong></td>
+<td>820</td>
+<td>0</td>
+<td>0</td>
+<td>521</td>
+<td>244</td>
+<td>47</td>
+<td>8</td>
+<td>267</td>
+<td>376</td>
+<td>159</td>
+<td>18</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>boundary</strong></td>
+<td>0</td>
+<td>635</td>
+<td>0</td>
+<td>363</td>
+<td>198</td>
+<td>60</td>
+<td>14</td>
+<td>185</td>
+<td>262</td>
+<td>149</td>
+<td>38</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>inner</strong></td>
+<td>0</td>
+<td>0</td>
+<td>294</td>
+<td>189</td>
+<td>84</td>
+<td>19</td>
+<td>2</td>
+<td><strong>294</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>j=2</strong></td>
+<td>47</td>
+<td>60</td>
+<td>19</td>
+<td>0</td>
+<td>0</td>
+<td>126</td>
+<td>0</td>
+<td>19</td>
+<td><strong>0</strong></td>
+<td>97</td>
+<td>10</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><strong>j=3</strong></td>
+<td>8</td>
+<td>14</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>24</td>
+<td>2</td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td>22</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>האפסים המודגשים הם משפטים, לא ממצאים:</strong></p>
+<ul>
+<li>inner ⇒ f = 1 (משפט 3.8א).</li>
+<li>לא inner ו-j ⇒ f ≥ j + 1 (משפט 3.8ב): j = 2 שולל f = 2, ו-j = 3 שולל
+f = 2, 3.</li>
+</ul>
+<hr />
+<h2 id="7-טופולוגיה-רכיבים-מסלולים-ודינמיקה-תחומים-viii-x">7. טופולוגיה,
+רכיבים, מסלולים ודינמיקה (תחומים VIII, X)</h2>
+<h3 id="71-פירוק-קבוצת-המצבים-לרכיבים-לפי-מטריקת-התנועה-ממצה">7.1 פירוק
+קבוצת המצבים לרכיבים, לפי מטריקת התנועה [ממצה]</h3>
+<ul>
+<li>המרחק המינימלי בין שני מצבים הוא 1 (עשרה זוגות). קוטר הקבוצה:
+32.</li>
+<li><strong>השכן הקרוב</strong>: d = 1: 20 · 2: 176 · 3: 641 · 4: 692 ·
+5: 204 · 6: 16.</li>
+<li><strong>גרפי סף</strong> G_ρ = {(m, m') : d ≤ ρ}:</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>ρ</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>רכיבים</td>
+<td>1,739</td>
+<td>1,645</td>
+<td>1,175</td>
+<td>277</td>
+<td>21</td>
+<td>2</td>
+<td><strong>1</strong></td>
+</tr>
+<tr class="even">
+<td>קשתות</td>
+<td>10</td>
+<td>106</td>
+<td>619</td>
+<td>2,434</td>
+<td>7,268</td>
+<td>17,109</td>
+<td>35,573</td>
+</tr>
+<tr class="odd">
+<td>דרגת מעגלים</td>
+<td>0</td>
+<td>2</td>
+<td>45</td>
+<td>962</td>
+<td>5,540</td>
+<td>15,362</td>
+<td>33,825</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-המסלול-הדטרמיניסטי-לאורך-הסדרה-נתון">7.2 המסלול הדטרמיניסטי
+לאורך הסדרה [נתון]</h3>
+<ul>
+<li><strong>מרחקים בין מצבים עוקבים</strong>: בין 3 ל-30, רוב הערכים בין
+10 ל-20 (ההתפלגות המלאה ב-<code>04_data.json</code>).</li>
+<li><strong>פירוק ציר הזמן</strong>:
+<ul>
+<li>1,283 צעדים "רגולריים" (שבת→שלישי ושלישי→שבת) ו-465 צעדים
+אחרים.</li>
+<li><strong>466 ריצות רגולריות מקסימליות</strong>. אורכן בין 0 ל-61,
+מתוכן 261 ריצות באורך 0.</li>
+<li>הצעדים האחרים: חמישי→שבת 150, שלישי→חמישי 151, ראשון↔︎שלישי 36 ו-34,
+שבת↔︎רביעי 21 ו-21, ועוד מחלקות קטנות.</li>
+</ul></li>
+<li><strong>ימים בשבוע לפי שנה</strong>: יום חמישי <strong>נעדר</strong>
+ב-2011 וב-2013–2016, ומופיע ב-2012 וב-2017–2026, בין 12 ל-17 פעמים בשנה.
+זה תיאור דטרמיניסטי של לוח הזמנים, לא טענה על המנגנון.</li>
+</ul>
+<h3 id="73-גרפי-מעבר-נתון">7.3 גרפי מעבר [נתון]</h3>
+<table>
+<thead>
+<tr class="header">
+<th>גרף</th>
+<th>צמתים</th>
+<th>קשתות מכוונות שונות</th>
+<th>לולאות עצמיות</th>
+<th>רכיבים חלשים</th>
+<th>רכיבים קשירים היטב</th>
+<th>דרגת מעגלים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>j</td>
+<td>4</td>
+<td>15 מתוך 16 (חסר 3→3)</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>פנים / שפה / שפה פנימית</td>
+<td>3</td>
+<td>9 מתוך 9</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>f</td>
+<td>5</td>
+<td>17</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>פאה מינימלית</td>
+<td>133</td>
+<td>424</td>
+<td>5</td>
+<td>1</td>
+<td><strong>1</strong> (כל פאה ניתנת להשגה מכל פאה)</td>
+<td>175</td>
+</tr>
+</tbody>
+</table>
+<h3 id="74-למות-צעד-מוכח-אומתו-על-s11-נתון">7.4 למות צעד [מוכח] (אומתו
+על S11 [נתון])</h3>
+<table>
+<thead>
+<tr class="header">
+<th>למה</th>
+<th>הטענה</th>
+<th>אימות על S11</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L1</td>
+<td>‏Σ v_n = 0, ו-v_n ∈ A₇</td>
+<td>1,748/1,748</td>
+</tr>
+<tr class="even">
+<td>L2 (משפט 7)</td>
+<td>‏‖Δy‖₁ ≤ ‖Δx‖₁ + |ΔC|</td>
+<td>1,748 צעדים עוקבים, וכל 1,528,626 הזוגות: 0 חריגות</td>
+</tr>
+<tr class="odd">
+<td>L3 (משפט 5.1)</td>
+<td>j_n = j_{n+1} ⇒ שוויון</td>
+<td>829/829</td>
+</tr>
+<tr class="even">
+<td>L4 (משפט 3.8)</td>
+<td>inner ⇒ f = 1; לא inner ⇒ f ≥ j + 1</td>
+<td>0 חריגות</td>
+</tr>
+</tbody>
+</table>
+<p><em>מעמד:</em> "ρ ≤ 1 בכל 1,748 המעברים", שדווח
+ב-<code>4_time_layer</code> כממצא, הוא <strong>חובה מתמטית</strong> (למה
+L2), לא ממצא.</p>
+<hr />
+<h2 id="8-ספירה-כפולה-ואיזון-כל-הזהויות-נסגרות">8. ספירה כפולה ואיזון:
+כל הזהויות נסגרות</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>זהות</th>
+<th>ערך</th>
+<th>מקור</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>|Q ∩ Λ| = C(43, 7) = Σ_q C(8, q)·C(35, q−1)</td>
+<td>32,224,114</td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>|D| = 7·C(37, 6)</td>
+<td>16,273,488</td>
+<td>01</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Σ_{m∈S} f(m) = |D|</td>
+<td>16,273,488</td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>G'(1) = Σ_f f·n_f = |D|</td>
+<td>16,273,488</td>
+<td>01</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Σ_j |D_j| = |D|</td>
+<td>16,273,488</td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Σ_j |Φ(D_j)| = Σ_a M_{aa} = |D|</td>
+<td>16,273,488</td>
+<td>01</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>|D_j| = Σ_C C(C−1, j)·C(38−C, 6−j) (לכל j)</td>
+<td>ראו 3.6</td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>|S| = C(37, 7) − C(30, 7) + 7·C(36, 5)</td>
+<td>10,898,616</td>
+<td>01</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>|S_dup| = 7·C(36, 5) = #{C ∈ x}</td>
+<td>2,638,944</td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Σ_{r≥1} |S_r| = C(37, 7) − C(30, 7)</td>
+<td>8,259,672</td>
+<td>01</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>|S_r| = C(7, r)·C(30, 7−r) (לכל r)</td>
+<td>ראו 3.3</td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>|S_dup| + Σ r·|S_r| = |D|</td>
+<td>16,273,488</td>
+<td>01</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Σ r·C(7, r)·C(30, 7−r) = 7·C(36, 6)</td>
+<td>13,634,544</td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>#{C ∈ x}·37 = |D|·6</td>
+<td>97,640,928</td>
+<td>01</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Σ_v (פאות של v) = Σ_F (קודקודים של F)</td>
+<td>2,245</td>
+<td>02</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Σ deg = 2·|E|</td>
+<td>930</td>
+<td>02</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Σ (השתתפות בסימפלקסים) = 8·|T|</td>
+<td>23,320</td>
+<td>02</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Σ (−1)^i f_i = 2</td>
+<td>2</td>
+<td>02</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Σ_{m∈S} |T(m)| = Σ_F |S ∩ F|</td>
+<td>12,388,400</td>
+<td>03</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Σ_d (נקודות S בממד d) = |S|</td>
+<td>10,898,616</td>
+<td>03</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>#{m : |T(m)| = 0} = h*₇ (ארהרט)</td>
+<td>4,688,720</td>
+<td>03 + geometric_study</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>#{m : dim = 0} = מספר הקודקודים</td>
+<td>79</td>
+<td>03</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Σ h*_i = 7!·Vol</td>
+<td>33,693,524,850</td>
+<td>geometric_study 2</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>h*₁ = L(1) − 8</td>
+<td>10,898,608</td>
+<td>geometric_study 2</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Σ_n f_n = |סיבי S11|</td>
+<td>3,175</td>
+<td>04</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Σ_n |T(m_n)| = Σ_F freq(F)</td>
+<td>1,681</td>
+<td>04</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Σ (מצבים לכל פאה מינימלית) = N</td>
+<td>1,749</td>
+<td>04</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Σ (שכבות ב-S11) = N</td>
+<td>1,749</td>
+<td>04</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>כל משפחת עמודות ב-B מחלקת את N</td>
+<td>1,749 ×6</td>
+<td>05</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Σ B = trace(Bᵀ·B)</td>
+<td>ראו <code>05_findings.json</code></td>
+<td>05</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Σ (רשומות ב-S) = N (מאחר ש-Φ חד-חד-ערכית על S11)</td>
+<td>1,749</td>
+<td>04</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>צעדים רגולריים + אחרים = N − 1</td>
+<td>1,748</td>
+<td>04</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Σ (מטריצת מעבר j) = N − 1</td>
+<td>1,748</td>
+<td>‏v4 13</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>|S11| + 756 = |R₂₅₀₅|</td>
+<td>2,505</td>
+<td>simplex_identity_review</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-מפת-ההתאמה-נקודה--ממצא-בשני-הכיוונים">9. מפת ההתאמה: נקודה ↔︎
+ממצא (בשני הכיוונים)</h2>
+<h3 id="91-רישום-הממצאים-קובץ-מלא-out05_findingsjson-השדה-registry">9.1
+רישום הממצאים (קובץ מלא: <code>out/05_findings.json</code>, השדה
+<code>registry</code>)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>מזהה</th>
+<th>ממצא</th>
+<th>תחום ההגדרה</th>
+<th>סוג</th>
+<th>תומך</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1–T6</td>
+<td>Ψ חד-חד-ערכית; ‏|S|; משפט הסיבים; דפוס הסיבים; C ∈ x ⇔ dup;
+‏|D_j|</td>
+<td>D / S</td>
+<td>משפט</td>
+<td>כל D / כל S</td>
+</tr>
+<tr class="even">
+<td>T7–T11</td>
+<td>ייצוג H; ‏79 קודקודים; קמירות שריגית; ‏f-וקטור; נפח וארהרט</td>
+<td>P₁₂₈ / Q ∩ Λ</td>
+<td>משפט (תעודה)</td>
+<td>79 / 128 / ‏10,898,616</td>
+</tr>
+<tr class="odd">
+<td>T12</td>
+<td>954 פאות נושאות נקודות של S</td>
+<td>S</td>
+<td>משפט (ממצה)</td>
+<td>כל S</td>
+</tr>
+<tr class="even">
+<td>T13</td>
+<td>חבורת הסימטריות האפיניות של S טריוויאלית</td>
+<td>P₁₂₈</td>
+<td>משפט</td>
+<td>207</td>
+</tr>
+<tr class="odd">
+<td>T14–T17</td>
+<td>אי-הרחבה ב-L1; איזומטריה בתוך תא; ‏f ≥ j + 1; אפיניות לכל תא</td>
+<td>D × D, ‏D</td>
+<td>משפט</td>
+<td>הכול</td>
+</tr>
+<tr class="even">
+<td>R1, R2</td>
+<td>‏P ≠ conv(S); ‏Φ אינה אפינית</td>
+<td>P, D</td>
+<td>הפרכה</td>
+<td>199 / עד של 3 נקודות</td>
+</tr>
+<tr class="odd">
+<td>E1–E3</td>
+<td>‏S11 ⊂ S ∩ P₁₂₈; כל המצבים שונים; ספירות</td>
+<td>מצבי S11</td>
+<td>עובדה / ספירה</td>
+<td>1,749</td>
+</tr>
+<tr class="even">
+<td>E4–E6</td>
+<td>אין הפרדה, יש חיתוך, אין פאה אוניברסלית</td>
+<td>מצבי S11 לפי φ</td>
+<td>הפרכת אילוץ</td>
+<td>1,749</td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td>4 חרוטי צעד אמיתיים (n = 9, 12, 9, 9)</td>
+<td>צעדי S11</td>
+<td>ספירה</td>
+<td>39 צעדים</td>
+</tr>
+<tr class="even">
+<td>E8</td>
+<td>המעבר 3→3 נעדר</td>
+<td>צעדי S11</td>
+<td>ספירה</td>
+<td>24</td>
+</tr>
+<tr class="odd">
+<td>E9</td>
+<td>‏cos בפיגור 1 = −0.459; ‏D₁ קבוע</td>
+<td>צעדי S11</td>
+<td>ספירה</td>
+<td>1,748</td>
+</tr>
+<tr class="even">
+<td>E10</td>
+<td>‏Σ_N: כל הערכים בתוך [min, max]</td>
+<td>מצבי S11</td>
+<td>ספירה תיאורית</td>
+<td>1,749</td>
+</tr>
+<tr class="odd">
+<td>D1</td>
+<td>הכרעת v4: "לא A"</td>
+<td>הכרעה</td>
+<td><strong>לא לפי הקריטריון שנקבע</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="92-הכיוון-ההפוך-מסוג-נקודה-לממצאים-שחלים-עליה">9.2 הכיוון ההפוך:
+מסוג נקודה לממצאים שחלים עליה</h3>
+<table>
+<thead>
+<tr class="header">
+<th>סוג נקודה</th>
+<th>הממצאים שחלים עליה</th>
+<th>כיסוי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>נקודה ב-Q ∩ Λ (‏32,224,114)</td>
+<td>T9 (שייכות ל-S נקבעת בדיוק), משפט 3.1</td>
+<td>מלא: הפרדיקט "m ∈ S" מוגדר ומחושב לכל נקודה</td>
+</tr>
+<tr class="even">
+<td>זוג (x, C) ∈ D</td>
+<td>T1, T5, T6, T14–T17, R2, משפט 3.8</td>
+<td>מלא</td>
+</tr>
+<tr class="odd">
+<td>נקודה m ∈ S</td>
+<td>T2–T4, T12; השכבה (dup / r); ‏f; דפוס j; ‏T(m); ‏dim F(m)</td>
+<td><strong>מלא</strong>: כל הפונקציות האלה חושבו על כל 10,898,616
+הנקודות (01, 03)</td>
+</tr>
+<tr class="even">
+<td>קודקוד של P₁₂₈ (‏79)</td>
+<td>T8, T13; שורה ב-I; סוג (dup v / distinct); דרגה בגרף</td>
+<td>מלא</td>
+</tr>
+<tr class="odd">
+<td>פאה של P₁₂₈ (‏128)</td>
+<td>T7; משפחה F1–F7; עמודה ב-I; ‏|S ∩ F|; ‏freq ב-S11</td>
+<td>מלא</td>
+</tr>
+<tr class="even">
+<td>מצב m_n ב-S11</td>
+<td>E1–E3; שורה ב-B; סיב; ‏T, ‏F, ‏dim; ‏j, ‏f; מחלקה; ‏φ; בלוק</td>
+<td>מלא (1,749/1,749)</td>
+</tr>
+<tr class="odd">
+<td>צעד v_n ב-S11</td>
+<td>L1–L4, E7–E9; מחלקת מעבר</td>
+<td>מלא (1,748/1,748)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-מה-ידוע-ומה-לא-גבולות-הדוח">10. מה ידוע ומה לא: גבולות
+הדוח</h2>
+<p><strong>ידוע וסגור</strong> (תחומים I–X): כל המבנה הסטטי, הפוליטופ,
+הסימטריה, הריבוד, השיכון של S11 והתיאור הדטרמיניסטי של המסלול.</p>
+<p><strong>[פתוח]</strong>:</p>
+<ol type="1">
+<li><strong>צימוד לזמן (תחום XI)</strong>: ההכרעה בין מקרים א', ב' ו-ג'
+<strong>לא בוצעה</strong> לפי סעיף 4 במפרט (אי-חריגה מהמסלול של Σ_N על
+כל גדלי סעיף 3, כולל התניה על (m_n, j_n) לשם מקרה ב'). ההכרעה "לא A" של
+v4 נשענת על קריטריון אחר (פירוט
+ב-<code>investigation8_v4/SUMMARY.md</code> ובניתוח הפער). <strong>אין
+בדוח הזה שום טענה על צימוד.</strong></li>
+<li><strong>756 הרשומות שמחוץ ל-S11</strong> (‏R₂₅₀₅): המקור והכללים שלהן
+לא ידועים.</li>
+<li><strong>סף "החלק של המסלול"</strong> שממנו ממצא ייחשב חריג מול Σ_N:
+הכרעה מתודולוגית של בעלת המחקר.</li>
+<li><strong>קוד המאמת של <code>simplex_identity</code></strong> לא נמסר.
+התוצאות שלו תואמות שורה אחר שורה את
+<code>2_verify_certificate</code>.</li>
+</ol>
+<hr />
+<h2 id="11-שחזור-קוד--פלט">11. שחזור: קוד ← פלט</h2>
+<table>
+<thead>
+<tr class="header">
+<th>קוד</th>
+<th>פלט</th>
+<th>זמן ריצה</th>
+<th>sha256 (פלט)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>code/01_space.py</code></td>
+<td><code>out/01_space.json</code></td>
+<td>42 ש'</td>
+<td><code>999b202f…</code></td>
+</tr>
+<tr class="even">
+<td><code>code/02_polytope.py</code></td>
+<td><code>out/02_polytope.json</code>,
+<code>out/02_vertex_facet_incidence.csv</code></td>
+<td>&lt; 1 ש'</td>
+<td><code>22048a2a…</code>, <code>07cf7adf…</code></td>
+</tr>
+<tr class="odd">
+<td><code>code/03_S_strata.py</code></td>
+<td><code>out/03_S_strata.json</code></td>
+<td>43 ש'</td>
+<td><code>7abfc396…</code></td>
+</tr>
+<tr class="even">
+<td><code>code/04_data.py</code></td>
+<td><code>out/04_data.json</code>, <code>out/04_fibres.csv</code>,
+<code>out/04_state_facet_incidence.csv</code></td>
+<td>1 ש'</td>
+<td><code>ffdd7681…</code>, <code>8118b289…</code>,
+<code>a2b8b019…</code></td>
+</tr>
+<tr class="odd">
+<td><code>code/05_findings.py</code></td>
+<td><code>out/05_findings.json</code>,
+<code>out/05_incidence_B.csv</code>,
+<code>out/05_relation_G.csv</code></td>
+<td>&lt; 1 ש'</td>
+<td><code>e20255e4…</code>, <code>057d23a1…</code>,
+<code>6118a12e…</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>הרצה מתיקיית השורש</strong>:
+<code>python3 -I system_report/code/0N_*.py</code>, לפי הסדר 01→05.
+הקודים נשענים רק על numpy ועל חשבון שלמים.</p>
+<p><strong>קלטים</strong>:
+<code>investigation8_v4/out/{01_states.csv, 03_P128.json, 04_time_classes.json, 05_state_geometry.json, 16_decision.json}</code>.
+מאומתים מול <code>18_MANIFEST.json</code>, ו-<code>03_P128.json</code>
+זהה לתעודה המאומתת.</p>
+</body>
+</html>

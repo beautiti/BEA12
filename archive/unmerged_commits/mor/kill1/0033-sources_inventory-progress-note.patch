@@ -1,0 +1,60 @@
+From 4038007b56da79e203a3cc57a74add9cafaf7b45 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 09:26:58 +0000
+Subject: [PATCH 33/64] sources_inventory: progress note
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/sources_inventory/PROGRESS.md | 39 +++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 mapping/sources_inventory/PROGRESS.md
+
+diff --git a/mapping/sources_inventory/PROGRESS.md b/mapping/sources_inventory/PROGRESS.md
+new file mode 100644
+index 0000000..8b41d00
+--- /dev/null
++++ b/mapping/sources_inventory/PROGRESS.md
+@@ -0,0 +1,39 @@
++# התקדמות הקריאה (2026-12-06)
++
++## מה הושלם
++- **אינדקס חדש של שני המאגרים:**
++  - Mor: ‏19 ענפים. ‏mor99: ‏8 ענפים. כל קובץ בכל ענף, כולל קבצים בתוך ZIP.
++  - 23,147 רשומות. ‏5,502 תכנים ייחודיים, מהם 4,561 טקסט.
++  - לא נכלל: התיקייה mapping/ בענף שלי. אלה הפלטים שלי בשיחה הזו.
++- **סריקת מילים:** ‏1,611 קבצים מכילים מילה של חוק, הגדרה או אילוץ. בסך הכול 34,614 שורות כאלה.
++- **יחידות:** ‏10,588 יחידות הוצאו מ-452 קבצים: שורת טבלה שנפתחת במזהה, כותרת עם מילת חוק, או שורה שנפתחת במזהה. אחרי איחוד העתקים זהים נשארו 8,572 ניסוחים שונים.
++- **משפחות מסמכים:** ‏384 משפחות, מסווגות לפי הכותרת שכתובה בכל מסמך:
++  - 46 מסמכי חוקים והגדרות;
++  - 21 מפרטים;
++  - 219 דוחות;
++  - 98 פלטים בלי כותרת.
++
++## מקורות בקול שלך: נקראו במלואם
++- **74 ההודעות שלך** מיצוא השיחה שבמאגר (`complete_export/.../user_messages`).
++- **הטקסט שסימנת "המידע הכי חשוב והכי רלוונטי מעל כל הקבצים"** (`pasted_KEY_piecewise_model_toolbox_outputs.md`). המספרים שלו אומתו מול הגולמי:
++  - 2,045 רשומות עד 2004-03-31;
++  - 851 רשומות ב-2004–2011;
++  - 1,662 רשומות מ-2012;
++  - הערך המרבי בתקופה הראשונה 49/49, ובתקופה האחרונה 37/7.
++- **`pasted_4558_regimes_k1_generator.md`.** בתוכו המשפט שלך: "אני בחרתי להגביל לכן יצרתי חלון של 328".
++- **`contract_2026/spec_frozen.json`** (2026.1-LOCKED).
++- **`FRAMEWORK.md`**, שבו כתוב "מקור ההגדרה: המשתמשת (2026-11-12) ... מחייבת".
++- הפריטים מרוכזים ב-owner_items.tsv. ‏FRAMEWORK עוד לא הוכנס אליו.
++
++## ממצא על החלוקות למשטרים
++במקורות יש שלוש חלוקות. מוצגות זו לצד זו, לא הוכרעו:
++- **S1–S11:** ‏BIC, ‏structural_breaks.py.
++- **R1–R9:** ‏stage1, ושם כתוב "הגדרת המשתמש".
++- **שלוש תקופות:** מהטקסט שהדבקת (עד 2004-03, ‏2004–2011, מ-2012).
++
++## עוד לא נקרא
++- **9 טקסטים מודבקים** מתוך 11 ב-`full_4558/`.
++- **`investigation7/spec_frozen.json`.**
++- **מסמכי החוקים:** מתוך 46 נקראו 7 (06, ‏SYSTEM_MAP_FORMAL, ‏LAWS_SEPARATION, ‏19_LAWS_TAXONOMY, ‏MY_SYSTEM_FOUNDATION…, ‏FRAMEWORK, ‏DEFINITIONS_AND_FORMULAS). מ-SYSTEM_MAP_FORMAL נקראו רק §0, §10 ו-§12–18; מ-DEFINITIONS_AND_FORMULAS רק תוכן העניינים.
++- **מפרטים ודוחות:** ‏21 מפרטים ו-219 דוחות, ובהם 6,000 ניסוחים שונים בערך.
++- **קבצי tsv/json/py:** יש בהם מילות חוק (registry, ‏findings, ‏verify), אבל טרם הוצאו מהם יחידות.
+-- 
+2.43.0
+

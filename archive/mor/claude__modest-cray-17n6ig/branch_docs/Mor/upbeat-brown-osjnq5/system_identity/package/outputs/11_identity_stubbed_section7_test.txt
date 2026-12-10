@@ -1,0 +1,252 @@
+/usr/local/lib/python3.13/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+
+====================================================================================================
+0. CENSUS OF ALL 4,558 ROWS UNDER THE STATED DEFINITIONS  s in 31Δ6 ∩ Z^7 (s_i >= 0),  C in {1..7}
+====================================================================================================
+rows: 4558 | sum s = 31 on all rows (identity of the encoding): True
+s_i >= 0 for all i (point lies in 31Δ6): 3478 | fails: 1080  (y > 37: 1079 , some gap < 0 i.e. non-increasing row: 1 )
+C in {1..7}: 2667 | fails: 1891 (max Abc = 49 )
+both (X_t in the stated space): 2505
+         size   sum  N_A   K       first        last
+segment                                             
+S1        170    22   39  39  1968-09-03  1971-11-30
+S2          3     2   36   8  1971-12-07  1971-12-21
+S3        521    74   39  39  1972-01-04  1982-01-12
+S4        230    23   40  40  1982-01-19  1986-06-10
+S5        230    22   42  42  1986-06-17  1990-11-06
+S6        147    11   45  45  1990-11-13  1993-09-07
+S7        354     8   49  49  1993-09-14  2000-07-04
+S8        384    16   45  45  2000-07-08  2004-03-09
+S9        549   379   34  10  2004-03-12  2009-02-24
+S10       221   199   37   8  2009-02-28  2011-03-01
+S11      1749  1749   37   7  2011-03-05  2026-11-07
+h over all 4,558 (predecessor = previous row): {2: 449, 3: 1279, 4: 1092, 5: 99, 6: 21, 7: 1560, 8: 20, 9: 25, 11: 1, 12: 1, 13: 1, 14: 5, 21: 2, 33: 1, 39: 1}
+distinct (s,C) over 4,558: 4557
+duplicate rows:        id       date  Q  W   E   R   T   y  Abc segment
+690  8151 1981-12-22  4  7  19  28  31  32   18      S3
+691  8152 1981-12-29  4  7  19  28  31  32   18      S3
+
+====================================================================================================
+1. THE MEMBER AND THE SPACES  (the 1,749 rows on which every stated definition holds: segment S11, 2011-03-05 .. 2026-11-07)
+====================================================================================================
+h_1 of the first member is measured to the previous row of the file (2011-03-01): 4
+T = H = set of observed steps: [2, 3, 4, 5, 7, 9, 11, 21, 33, 39] | |H| = 10
+all s_t >= 0, sum 31: True | C in 1..7: True
+|31Δ6 ∩ Z^7| = C(37,6) = 2324784 | |F| = |31Δ6 ∩ Z^7 x [7]| = 16273488
+|B| = |Z/7 x H| = 70 | |X| = |B| x |F| = 1139144160
+base law d_t = d_{t-1}+h_t and phi_t ≡ phi_{t-1}+h_t (mod 7) holds on all 1748 internal steps: True
+occupied base cells (phi,h): 22 of 70
+h     2    3    4   5   7   9   11  21  33  39
+phi                                           
+0     36  712    1   9   0   0   0   1   1   0
+1      0    0   21   0   0   0   0   0   0   0
+2    151    0    1  12   0   0   0   0   0   0
+3      0    1    0   0   0   0   0   0   0   0
+4    150   21  572   9   2   1   1   0   0   1
+5      0    3    0  34   0   0   0   0   0   0
+6      9    0    0   0   0   0   0   0   0   0
+distinct X_t: 1749 | distinct (s_t,C_t): 1749 | distinct s_t: 1749 of 1749
+fill ratio of X: 1749 / 1139144160 = 1.535e-06 ;  of F: 1749 / 16273488 = 1.075e-04
+trajectory graph: 1749 vertices, 1748 edges, in/out-degree max 1, b0 = 1, b1 = 0 (a simple path) — follows from distinctness
+
+====================================================================================================
+2. THE STATIC CLOUD {p_i} (row index ignored): affine span, strata, hull, pairwise geometry
+====================================================================================================
+affine rank of the cloud in the 10 integer coordinates (s0..s6,C,phi,h): 9 (max possible 9 because Σs = 31)
+affine rank of s alone: 6 (max 6)
+affine rank in structure-preserving coordinates (s | one-hot C | one-hot phi | one-hot h): 27 (max 6+6+6+9 = 27)
+NOTE: a value of 14 for the structure-preserving rank is not reproduced by any embedding defined here.
+
+Stratum = number of zero coordinates k (point lies in the relative interior of a (6-k)-face).
+lattice count in 31Δ6 with exactly k zeros = C(7,k)·C(30, 6-k)
+ k zeros  cloud  cloud frac  lattice  lattice frac
+       0    445      0.2544   593775        0.2554
+       1    755      0.4317   997542        0.4291
+       2    427      0.2441   575505        0.2476
+       3    108      0.0617   142100        0.0611
+       4     13      0.0074    15225        0.0065
+       5      1      0.0006      630        0.0003
+       6      0      0.0000        7        0.0000
+layer = min_i s_i (L1-depth from the boundary): cloud {0: 1304, 1: 370, 2: 67, 3: 8}
+lattice points with min_i s_i >= m is C(31-7m+6, 6): {0: 2324784, 1: 593775, 2: 100947, 3: 8008, 4: 84}
+max coordinate per point: cloud range 6 .. 29
+centroid of the cloud: [4.4803, 4.4431, 4.3842, 4.3476, 4.4957, 4.4728, 4.3762] | barycenter 31/7 = 4.4286
+coordinate ranges: [(0, 23), (0, 26), (0, 29), (0, 24), (0, 26), (0, 21), (0, 26)]
+
+convex hull of the s-cloud (affine coords s0..s5): vertices 328, facets 19075, volume 1185131.2, volume of 31Δ6 = 1232644.0, ratio 0.9615
+lattice points of 31Δ6 inside conv(cloud): 0 of 10 (0.0000)
+
+pairwise L1 distance over 19900 pairs: min 6, max 60, mean 31.817, median 32
+distance histogram (L1, all pairs): {6: 14, 8: 40, 10: 106, 12: 170} ...
+nearest-neighbour L1 distance per point: {6: 27, 8: 56, 10: 71, 12: 31, 14: 11, 16: 4}
+pairs at L1 = 2 (adjacent lattice points): 0, of which same C: 0
+mean L1 between points with same C: 31.675 ; different C: 31.841
+C counts: {1: 242, 2: 248, 3: 257, 4: 236, 5: 262, 6: 265, 7: 239}
+mean s by C:
+      s0     s1     s2     s3     s4     s5     s6
+1  3.950  4.388  4.331  4.227  4.665  4.707  4.731
+2  4.254  4.532  4.492  4.415  4.060  4.786  4.460
+3  5.066  4.774  4.385  3.883  4.661  4.121  4.109
+4  4.699  4.119  4.496  4.280  4.653  4.093  4.661
+5  4.473  4.569  4.240  4.240  4.405  4.760  4.313
+6  4.381  4.774  4.419  4.249  4.691  4.245  4.242
+7  4.523  3.866  4.335  5.192  4.326  4.603  4.155
+pos(C) distribution: {1: 1073, 2: 526, 3: 126, 4: 24} | C ∈ {Q..y} (coincidence): 294
+
+====================================================================================================
+3. REGIME PARTITION OF THE BASE B = Z/7 x H  (a rule on (phi_t,h_t) only; one system, three cells of B)
+====================================================================================================
+R1 = {(0,3),(4,4)} ; R2 = {(phi,2)} ; R3 = all other occupied cells
+cells: {1: [(0, 3), (4, 4)], 2: [(0, 2), (2, 2), (4, 2), (6, 2)], 3: [(0, 4), (0, 5), (0, 21), (0, 33), (1, 4), (2, 4), (2, 5), (3, 3), (4, 3), (4, 5), (4, 7), (4, 9), (4, 11), (4, 39), (5, 3), (5, 5)]}
+members per regime: {1: 1284, 2: 346, 3: 119}
+cross-check with the calendar week (events per Tue-anchored week) — regime x events-in-week:
+events in week   1     2    3
+regime                       
+1                4  1135  145
+2                0    54  292
+3               14    95   10
+weeks by number of events: {0: 10, 1: 18, 2: 642, 3: 149}
+weekly phase compositions: {'(0, 4)': 565, '(0, 2, 4)': 137, '(0, 5)': 34, '(1, 4)': 18, '(4,)': 15, '(2, 4)': 13, '(0, 2)': 11, '(0, 4, 6)': 6, '(1, 4, 6)': 3, '(0, 2, 5)': 3, '(0,)': 3, '(0, 3)': 1}
+
+sub-cloud of each regime in 31Δ6: hull, and fraction of other regimes' points inside it
+  R1: n=1284 vertices=284 volume ratio to 31Δ6=0.9399 centroid=[4.431, 4.44, 4.447, 4.269, 4.567, 4.415, 4.431]
+  R2: n=346 vertices=164 volume ratio to 31Δ6=0.7588 centroid=[4.734, 4.41, 4.306, 4.448, 4.286, 4.529, 4.286]
+  R3: n=119 vertices=86 volume ratio to 31Δ6=0.4863 centroid=[4.277, 4.571, 3.933, 4.899, 4.336, 4.933, 4.05]
+  points of R1 inside conv(R1), conv(R2), conv(R3): [0.9977, 0.5156, 0.2671]
+  points of R2 inside conv(R1), conv(R2), conv(R3): [0.7775, 1.0, 0.2832]
+  points of R3 inside conv(R1), conv(R2), conv(R3): [0.7227, 0.5042, 1.0]
+strata (k zeros) by regime:
+k zeros    0    1    2   3  4  5
+regime                          
+1        319  572  302  81  9  1
+2         87  147   91  18  3  0
+3         39   36   34   9  1  0
+C by regime:
+C         1    2    3    4    5    6    7
+regime                                   
+1       171  179  194  165  194  211  170
+2        55   53   49   51   51   39   48
+3        16   16   14   20   17   15   21
+
+====================================================================================================
+4. ALGEBRAIC LAYER: step vectors δs_t = s_t − s_{t−1} in A6 = {v in Z^7 : Σv = 0}, regime of the step = regime of the arrival point
+====================================================================================================
+steps: 1748 | per regime: {1: 1283, 2: 346, 3: 119}
+(a) S7 action: s_t is a coordinate permutation of s_{t-1}: 3 of 1748 | per regime: {1: 2, 2: 1, 3: 0}
+    cyclic shift (Z/7 ⊂ S7): 0 | reversal: 0
+(b) distinct step vectors: 1748 of 1748 | max multiplicity of a step vector: 1
+(c) δs as function of (r, C_{t-1}): groups 21, groups where δs is single-valued 0, total conflict-free steps 0 of 1748; max distinct δs within a group 195
+(c) δs as function of (r, C_{t-1}, C_t): groups 141, groups where δs is single-valued 9, total conflict-free steps 9 of 1748; max distinct δs within a group 34
+(c) δs as function of (r, C_{t-1}, C_t, phi_t, h_t): groups 321, groups where δs is single-valued 116, total conflict-free steps 116 of 1748; max distinct δs within a group 23
+(d) lattice generated by δs (all regimes): rank 6, Smith invariants [1, 1, 1, 1, 1, 1] -> index in A6 = 1
+(d) lattice generated by δs (R1, first ≤400 steps): rank 6, Smith invariants [1, 1, 1, 1, 1, 1] -> index in A6 = 1
+(d) lattice generated by δs (R2, first ≤400 steps): rank 6, Smith invariants [1, 1, 1, 1, 1, 1] -> index in A6 = 1
+(d) lattice generated by δs (R3, first ≤400 steps): rank 6, Smith invariants [1, 1, 1, 1, 1, 1] -> index in A6 = 1
+(e) number of coordinates changed per step, by regime:
+#coords moved  3   4    5    6    7
+regime                             
+1              3  23  150  484  623
+2              0   9   43  137  157
+3              0   0   13   47   59
+    L1 length of step (= 2 x number of unit moves e_i-e_j): mean by regime {1: 31.794, 2: 31.069, 3: 32.286} min/max 6 60
+    steps with exactly one unit move (L1 = 2): 0 | zero steps: 0
+    mean δs by regime (drift):
+      d0     d1     d2     d3     d4     d5     d6
+1 -0.050  0.086  0.049 -0.112  0.143 -0.124  0.009
+2  0.465 -0.280 -0.179  0.107 -0.538  0.280  0.145
+3 -0.815 -0.025 -0.017  0.916  0.008  0.487 -0.555
+
+====================================================================================================
+5. GEOMETRIC LAYER: step polytopes conv{δs_t : r_t = k} ⊂ A6 ⊗ R
+====================================================================================================
+  ALL: n=1748 affine dim=6 vertices=328 facets=21987 volume=103611273.1 origin inside=True max L1=60
+  R1: n=1283 affine dim=6 vertices=274 facets=18003 volume=92572562.5 origin inside=True max L1=60
+  R2: n=346 affine dim=6 vertices=152 facets=7953 volume=29994731.8 origin inside=True max L1=56
+  R3: n=119 affine dim=6 vertices=78 facets=3189 volume=12624864.3 origin inside=True max L1=52
+  steps of R1 inside step polytope of R1, R2, R3: [1.0, 0.544, 0.3609]
+  steps of R2 inside step polytope of R1, R2, R3: [0.8266, 1.0, 0.3728]
+  steps of R3 inside step polytope of R1, R2, R3: [0.7983, 0.521, 1.0]
+  depth transition min(s_{t-1}) -> min(s_t) (counts):
+depth t      0    1   2  3
+depth t-1                 
+0          968  280  49  6
+1          278   74  16  2
+2           51   14   2  0
+3            7    1   0  0
+  reference: in 31Δ6 a step can have L1 up to 62 (vertex to vertex). Observed max: 60
+
+====================================================================================================
+6. COMBINATORIAL LAYER: the regime word and the base word as a subshift
+====================================================================================================
+regime word length 1749 alphabet ['1', '2', '3']
+  k=1: distinct 1-blocks 3 of 3 possible {'1': np.int64(1284), '2': np.int64(346), '3': np.int64(119)}
+  k=2: distinct 2-blocks 9 of 9 possible {'11': np.int64(1079), '21': np.int64(173), '12': np.int64(147), '22': np.int64(139), '32': np.int64(60), '13': np.int64(57), '23': np.int64(34), '31': np.int64(31), '33': np.int64(28)}
+  k=3: distinct 3-blocks 25 of 27 possible {'111': np.int64(901), '211': np.int64(155), '122': np.int64(134), '221': np.int64(134), '112': np.int64(131), '113': np.int64(46), '321': np.int64(39), '132': np.int64(36), '311': np.int64(22), '133': np.int64(20), '323': np.int64(18), '232': np.int64(18)}
+  k=4: distinct 4-blocks 58 of 81 possible 
+  k=5: distinct 5-blocks 97 of 243 possible 
+  k=6: distinct 6-blocks 147 of 729 possible 
+  k=7: distinct 7-blocks 211 of 2187 possible 
+minimal forbidden words (length ≤ 7): 123 ['121', '313', '1131', '1222', '1311', '2222', '2223', '2231', '2322', '2333', '3123', '3223', '3233', '12323', '12332', '13221', '13231', '13331', '21123', '21223', '21232', '21233', '21322', '21333', '22112', '22123', '22133', '22212', '22213', '22323', '23113', '23213', '23321', '23322', '31113', '31123', '31132', '31223', '32131', '32132', '32212', '32213', '32312', '33112', '33212', '33213', '33222', '33232', '33312', '33322', '33323', '33332', '33333', '113321', '123212', '123311', '133113', '211223', '211322', '211331']
+  SFT of order 2 (vertices = allowed 1-blocks, 3 vertices): spectral radius λ = 3.000000, entropy log λ = 1.098612 nats (1.584963 bits), char.poly x**2*(x - 3)
+    zeta function ζ(z) = 1/det(I - zA) = -1/(3*z - 1) | A = [[1, 1, 1], [1, 1, 1], [1, 1, 1]]
+    periodic points p_n = tr(A^n), n=1..8: [3, 9, 27, 81, 243, 729, 2187, 6561]
+  SFT of order 3 (vertices = allowed 2-blocks, 9 vertices): spectral radius λ = 2.769292, entropy log λ = 1.018592 nats (1.469517 bits), char.poly x**4*(x**2 + 1)*(x**3 - 3*x**2 + x - 1)
+  SFT of order 4 (vertices = allowed 3-blocks, 25 vertices): spectral radius λ = 2.383673, entropy log λ = 0.868643 nats (1.253187 bits)
+  SFT of order 5 (vertices = allowed 4-blocks, 58 vertices): spectral radius λ = 1.956432, entropy log λ = 0.671122 nats (0.968225 bits)
+  SFT of order 6 (vertices = allowed 5-blocks, 97 vertices): spectral radius λ = 1.810190, entropy log λ = 0.593432 nats (0.856141 bits)
+  complexity p_w(k) = #distinct k-blocks of the observed word, k=1..12: [3, 9, 25, 58, 97, 147, 211, 283, 359, 443, 521, 601]
+
+base transition graph on occupied cells (phi,h): 22 vertices, 44 directed edges used
+    (np.int64(0), np.int64(2)) -> {(np.int64(2), np.int64(2)): 2, (np.int64(4), np.int64(4)): 28, (np.int64(5), np.int64(5)): 6}
+    (np.int64(0), np.int64(3)) -> {(np.int64(0), np.int64(21)): 1, (np.int64(2), np.int64(2)): 141, (np.int64(3), np.int64(3)): 1, (np.int64(4), np.int64(4)): 539, (np.int64(4), np.int64(11)): 1, (np.int64(4), np.int64(39)): 1, (np.int64(5), np.int64(5)): 28}
+    (np.int64(0), np.int64(4)) -> {(np.int64(2), np.int64(2)): 1}
+    (np.int64(0), np.int64(5)) -> {(np.int64(2), np.int64(2)): 6, (np.int64(4), np.int64(4)): 3}
+    (np.int64(0), np.int64(21)) -> {(np.int64(2), np.int64(2)): 1}
+    (np.int64(0), np.int64(33)) -> {(np.int64(4), np.int64(4)): 1}
+    (np.int64(1), np.int64(4)) -> {(np.int64(4), np.int64(3)): 21}
+    (np.int64(2), np.int64(2)) -> {(np.int64(0), np.int64(5)): 9, (np.int64(0), np.int64(33)): 1, (np.int64(4), np.int64(2)): 137, (np.int64(4), np.int64(9)): 1, (np.int64(5), np.int64(3)): 3}
+    (np.int64(2), np.int64(4)) -> {(np.int64(4), np.int64(2)): 1}
+    (np.int64(2), np.int64(5)) -> {(np.int64(4), np.int64(2)): 12}
+    (np.int64(3), np.int64(3)) -> {(np.int64(0), np.int64(4)): 1}
+    (np.int64(4), np.int64(2)) -> {(np.int64(0), np.int64(3)): 145, (np.int64(1), np.int64(4)): 2, (np.int64(2), np.int64(5)): 3}
+    (np.int64(4), np.int64(3)) -> {(np.int64(0), np.int64(3)): 15, (np.int64(1), np.int64(4)): 2, (np.int64(2), np.int64(5)): 1, (np.int64(6), np.int64(2)): 3}
+    (np.int64(4), np.int64(4)) -> {(np.int64(0), np.int64(3)): 540, (np.int64(1), np.int64(4)): 17, (np.int64(2), np.int64(5)): 8, (np.int64(6), np.int64(2)): 6}
+    (np.int64(4), np.int64(5)) -> {(np.int64(0), np.int64(3)): 9}
+    (np.int64(4), np.int64(7)) -> {(np.int64(0), np.int64(3)): 2}
+    (np.int64(4), np.int64(9)) -> {(np.int64(4), np.int64(7)): 1}
+    (np.int64(4), np.int64(11)) -> {(np.int64(0), np.int64(3)): 1}
+    (np.int64(4), np.int64(39)) -> {(np.int64(4), np.int64(7)): 1}
+    (np.int64(5), np.int64(3)) -> {(np.int64(0), np.int64(2)): 3}
+    (np.int64(5), np.int64(5)) -> {(np.int64(0), np.int64(2)): 33, (np.int64(2), np.int64(4)): 1}
+    (np.int64(6), np.int64(2)) -> {(np.int64(4), np.int64(5)): 9}
+  edge-shift entropy of the base graph (0/1 adjacency): λ = 2.562017, log λ = 0.940795 nats
+
+regime digraph (loops dropped for path homology): edges [(1, 2), (1, 3), (2, 1), (2, 3), (3, 1), (3, 2)]
+  GLMY path homology over Q: dim H0, H1, H2 = [1, 0, 0] | dim Ω_k = {0: 3, 1: 6, 2: 12, 3: 24}
+base digraph on 22 occupied cells, 44 edges: GLMY dim H0, H1 = [1, 15] | dim Ω_k = {0: 22, 1: 44, 2: 14}
+  (undirected cycle rank of the base digraph = E - V + components = 23 )
+
+weekly macro-word over 819 weeks; alphabet of weekly compositions (phase sets): 13 symbols
+  distinct weekly 1-blocks: 13
+  distinct weekly 2-blocks: 48
+  distinct weekly 3-blocks: 99
+  distinct weekly 4-blocks: 166
+
+DONE
+
+====================================================================================================
+7. FORBIDDEN REGIME WORDS: forced by the base law φ_t ≡ φ_{t-1}+h_t (mod 7), or only absent from this realisation?
+====================================================================================================
+note on 4(c): all 1,748 step vectors are distinct, so every group of size ≥ 2 is multi-valued; single-valued groups are exactly singletons.
+   (r,C_{t-1}): groups of size >= 2: 21, of which single-valued: 0 ; singletons: 0
+   (r,C_{t-1},C_t): groups of size >= 2: 132, of which single-valued: 0 ; singletons: 9
+   (r,C_{t-1},C_t,phi_t,h_t): groups of size >= 2: 205, of which single-valued: 0 ; singletons: 116
+minimal forbidden words (≤7) that are IMPOSSIBLE in the full base Z/7 x H under the base law: ['121']
+minimal forbidden words (≤7) that are IMPOSSIBLE on the 22 occupied cells under the base law: 1 ['121']
+the remaining 122 minimal forbidden words are realisable by the base law and are absent from this realisation only
+base-cell pairs (a,b) on occupied cells allowed by the law: 104 ; used: 44 ; allowed but unused: 60 ; used but not allowed: 0
+allowed-but-unused pairs: [((0, 2), (0, 21)), ((0, 2), (3, 3)), ((0, 2), (4, 11)), ((0, 2), (4, 39)), ((0, 4), (0, 21)), ((0, 4), (3, 3)), ((0, 4), (4, 4)), ((0, 4), (4, 11)), ((0, 4), (4, 39)), ((0, 4), (5, 5)), ((0, 5), (0, 21)), ((0, 5), (3, 3)), ((0, 5), (4, 11)), ((0, 5), (4, 39)), ((0, 5), (5, 5)), ((0, 21), (0, 21)), ((0, 21), (3, 3)), ((0, 21), (4, 4)), ((0, 21), (4, 11)), ((0, 21), (4, 39)), ((0, 21), (5, 5)), ((0, 33), (0, 21)), ((0, 33), (2, 2)), ((0, 33), (3, 3)), ((0, 33), (4, 11)), ((0, 33), (4, 39)), ((0, 33), (5, 5)), ((2, 4), (0, 5)), ((2, 4), (0, 33)), ((2, 4), (4, 9)), ((2, 4), (5, 3)), ((2, 5), (0, 5)), ((2, 5), (0, 33)), ((2, 5), (4, 9)), ((2, 5), (5, 3)), ((4, 2), (4, 7)), ((4, 2), (6, 2)), ((4, 3), (4, 7)), ((4, 4), (4, 7)), ((4, 5), (1, 4)), ((4, 5), (2, 5)), ((4, 5), (4, 7)), ((4, 5), (6, 2)), ((4, 7), (1, 4)), ((4, 7), (2, 5)), ((4, 7), (4, 7)), ((4, 7), (6, 2)), ((4, 9), (0, 3)), ((4, 9), (1, 4)), ((4, 9), (2, 5)), ((4, 9), (6, 2)), ((4, 11), (1, 4)), ((4, 11), (2, 5)), ((4, 11), (4, 7)), ((4, 11), (6, 2)), ((4, 39), (0, 3)), ((4, 39), (1, 4)), ((4, 39), (2, 5)), ((4, 39), (6, 2)), ((5, 3), (2, 4))]
+
+DONE-7
+exit=0

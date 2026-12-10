@@ -1,0 +1,329 @@
+From a1b848062791627d7670c399a3a5a873c919dbd2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 10:22:20 +0000
+Subject: [PATCH 46/64] Read ROOT_CAUSES and
+ TOMI1_GAPS_DECISIONS_CONTRADICTIONS; raw checks (P1 26/53 blocks, id mod q
+ keys, owner period counts)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/sources_inventory/FULL_LIST.tsv       | 37 +++++++++++++++++++
+ mapping/sources_inventory/FULL_LIST.tsv.sig   |  2 +-
+ mapping/sources_inventory/build_full_list.py  |  4 ++
+ .../sources_inventory/build_full_list.py.sig  |  2 +-
+ .../sources_inventory/check_root_causes.py    | 33 +++++++++++++++++
+ .../check_root_causes.py.sig                  |  1 +
+ .../check_root_causes_out.txt                 | 22 +++++++++++
+ .../check_root_causes_out.txt.sig             |  1 +
+ mapping/sources_inventory/check_tomi1_gaps.py | 21 +++++++++++
+ .../sources_inventory/check_tomi1_gaps.py.sig |  1 +
+ .../check_tomi1_gaps_out.txt                  | 19 ++++++++++
+ .../check_tomi1_gaps_out.txt.sig              |  1 +
+ .../sources_inventory/root_causes_items.tsv   | 12 ++++++
+ .../root_causes_items.tsv.sig                 |  1 +
+ .../sources_inventory/tomi1_gaps_items.tsv    | 27 ++++++++++++++
+ .../tomi1_gaps_items.tsv.sig                  |  1 +
+ 16 files changed, 183 insertions(+), 2 deletions(-)
+ create mode 100644 mapping/sources_inventory/check_root_causes.py
+ create mode 100644 mapping/sources_inventory/check_root_causes.py.sig
+ create mode 100644 mapping/sources_inventory/check_root_causes_out.txt
+ create mode 100644 mapping/sources_inventory/check_root_causes_out.txt.sig
+ create mode 100644 mapping/sources_inventory/check_tomi1_gaps.py
+ create mode 100644 mapping/sources_inventory/check_tomi1_gaps.py.sig
+ create mode 100644 mapping/sources_inventory/check_tomi1_gaps_out.txt
+ create mode 100644 mapping/sources_inventory/check_tomi1_gaps_out.txt.sig
+ create mode 100644 mapping/sources_inventory/root_causes_items.tsv
+ create mode 100644 mapping/sources_inventory/root_causes_items.tsv.sig
+ create mode 100644 mapping/sources_inventory/tomi1_gaps_items.tsv
+ create mode 100644 mapping/sources_inventory/tomi1_gaps_items.tsv.sig
+
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv b/mapping/sources_inventory/FULL_LIST.tsv
+index d9d813b..c75448a 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv
++++ b/mapping/sources_inventory/FULL_LIST.tsv
+@@ -21592,3 +21592,40 @@ A77-5	audit77_items.tsv (read; checked on raw)	C__AUDIT_77.md §4 (E6, E5, 232)
+ A77-6	audit77_items.tsv (read; checked on raw)	C__AUDIT_77.md §5	as written (verdicts)	77 automaton files (Mor99 Titi, B01/B02)	verdicts: invalid 55, partial 6, valid 16; failure categories: 1 time-axis blindness 137 findings / 60 files; 2 regime mixing 1/1; 3 Markov/continuity without reset 63/55; 4 C detached from x, D_r instead of Ω_r, decomposing x 66/53; 5 static structure as generator of Θ 3/3	meta-result on files, not on raw → RECORDED AS WRITTEN (not recomputed)
+ A77-7	audit77_items.tsv (read; checked on raw)	C__AUDIT_77.md §6 N1	as written (spec note)	S11	x₆ = 12 and x₆ = 14 never occur in S11 (range 11–37): holes Hol_{x₆} = {12,14} by M2, missing from titi2 which lists holes only for x₂ and x₅; |Ω_S11| = 16,211,398 with these holes, 16,222,857 without	raw holes S11: x₂ {29,30,31}, x₅ {8}, x₆ {12,14}, none for x₁,x₃,x₄. |Ω| = coordinate ranges ∧ j ≤ 3 ∧ holes x₂,x₅ = 16,222,857; adding x₆ holes = 16,211,398. Unconstrained C(37,6)·7 = 16,273,488 (maps3 value) → REPRODUCED — three Ω_S11 definitions side by side (maps3 16,273,488 / titi2 16,222,857 / with x₆ holes 16,211,398); which Ω is the system Ω is not decided by me
+ A77-8	audit77_items.tsv (read; checked on raw)	C__AUDIT_77.md §6 N2 (ZT3) + C__REPORT_maps3.md Q8(7)	[holds in data] (ZT3: no record on Yom Tov, 0/3,404); maps3: from S6 no draw on eve of Yom Tov	S6–S11 (3,404 records)	ZT3: no record on Yom Tov in S6–S11 (0/3,404); maps3: from S6 there is no draw on the eve of Yom Tov	Own Hebrew-calendar arithmetic (checked on 4 known dates). Yom Tov list Israel (1–2,10,15,22 Tishrei; 15,21 Nisan; 6 Sivan). Civil date of record = eve of YT (equivalently, evening draw falls on Hebrew YT day): S6–S11 0/3,404; S1–S5 19/1,154, last 1990-05-29; S6 starts 1990-11-13. Records on the civil YT date itself: 60 in S6–S11 (evening after YT). Diaspora list: 39/3,404 → does not hold → REPRODUCED with Israel holiday list and evening/eve reading; both doc formulations (ZT3 "on YT" and maps3 "eve of YT") describe the same 0/3,404 under the evening convention. Holiday list and day-boundary convention are my reading — stated
++RC-1	root_causes_items.tsv (read; checked on raw)	C__ROOT_CAUSES.md §1	method as written (5 questions)	all contradictions	contradiction test ה1 same population? ה2 same object (definition)? ה3 same version of the law? ה4 both sides match raw? ה5 does the test have discriminating power? A real contradiction passes all five; a derived contradiction is a symptom of one root	method → METHOD AS WRITTEN — classification scheme for contradictions; kept as an option, not adopted by me
++RC-2	root_causes_items.tsv (read; checked on raw)	C__ROOT_CAUSES.md §2	as written (finding)	Γ node	Γ-29, Γ-35, Γ-19 are not real contradictions; five roots ש1–ש5; one real contradiction left in all of Γ: January-1 assignment (P1), no effect on S11; the second reported one is a wrong label in verify.py V053; deeper root = ordering in time: computations 2026-12-01 before formal definitions 2026-12-02/03	meta → RECORDED AS WRITTEN
++RC-3	root_causes_items.tsv (read; checked on raw)	C__ROOT_CAUSES.md §3 ש1	root as written	S11 (contract C003) / whole system	reset/block law was not one formal object until 2026-12-03. C003 (owner, 2026-11-30): memory/state resets at start of every continuous block; population S11 indices t = 1000…1668, Δ ≤ 6 inside a block. Sub-roots: ש1א meaning (reset window H_n vs reset state to q₀), ש1ב threshold h>7 vs h≥7, ש1ג population whole system vs S11 ("16 blocks in S11"), ש1ד cut in computation (one sequence vs blocks)	S11 0-based block cuts at indices 1001, 1002, 1050, 1395, 1586, 1587, 1669 (blocks 0–1000, 1001, 1002–1049, 1050–1394, 1395–1585, 1586, 1587–1668, 1669–1748); i.e. all cuts lie in t = 1001…1669; the range 1000…1668 does not have Δ ≤ 6 throughout (max h 39) → PARTLY REPRODUCED — the index range is the region where the breaks are, not a single block; reading of "t = 1000…1668" left open
++RC-4	root_causes_items.tsv (read; checked on raw)	C__ROOT_CAUSES.md §3 ש1א	as written	S11	06 §9.2 "reset does not return the state to a fixed origin"; reset review "time does not reset state to fixed q₀"; N17 proves it: four block starts with the same input give C_{n+1} = 3, 1, 6, 6 ⇒ A1a is memory reset (H_n), not state reset	outputs 3,1,6,6 reproduced (A77-4) → REPRODUCED
++RC-5	root_causes_items.tsv (read; checked on raw)	C__ROOT_CAUSES.md §3 ש2	root as written; law D1 (s = (x,C))	all; S11 1,749	C detached from x (computing on D_r instead of Ω_r). C = (z mod K)+1 in all records (S11 1,749/1,749; S1 170/170; S9 549/549), z = K·rank + C−1; (rank mod K)+1 = C only 245/1,749 ≈ 1/7 ⇒ rank(x) carries no information on C. M4 by population: S1–S8 C∉x, S9 C ≤ x₅, S10–S11 C ≤ x₄; corrected form (x,C) ∈ Ω_r holds 1,749/1,749 and reduces nothing beyond Ω	C=(z mod K)+1: 170/170, 549/549, 1749/1749 (identity by definition of z); (rank mod K)+1=C: S1 5/170, S9 53/549, S11 245/1749. M4: C∉x all of S1,S3–S8; S9 C≤x₅ 549/549 (C≤x₄ 547/549); S10 C≤x₄ 221/221; S11 C≤x₄ 1749/1749 → REPRODUCED (note mine: C=(z mod K)+1 is true by construction of z, not an empirical law)
++RC-6	root_causes_items.tsv (read; checked on raw)	C__ROOT_CAUSES.md §3 ש3	root as written	S11	time input formally defined after the computations: defs 2.4/2.6 (input with hd_{n+1}, canonical class) written 2026-12-02 15:15; Tomi1/Tomi2 runs 2026-12-01 with (φ,h) and comp1 class ⇒ real open gap Γ-27: Mealy with full input not tested; affected S11: 465 shifted transitions without hd, 22 records with different class	465 and 22 reproduced earlier → REPRODUCED (numbers); gap Γ-27 stays OPEN
++RC-7	root_causes_items.tsv (read; checked on raw)	C__ROOT_CAUSES.md §3 ש4	as written	S11 (8 blocks, 1,741 transitions)	faulty copying in 06 §10.8 only: "k ≤ 13 refuted with DRAT certificates" vs Tomi2 "no DRAT certificates produced"; "14–17 refuted" (actually k=17 only in v2); merging [מוכח] and [פותר] under [מחושב]	not raw-checkable → RECORDED AS WRITTEN — copy error, no system meaning
++RC-8	root_causes_items.tsv (read; checked on raw)	C__ROOT_CAUSES.md §3 ש5	as written	Y, G tests (n=27)	test without discriminating power read as finding: "no memory erasure in Y and G" cannot see erasure since no residual dependence exists in ordinary transitions either; also "geometric rejection" from cos −0.459 (structural reference −0.5) and Θ decisions of investigation8 without calibration	not recomputed → RECORDED AS WRITTEN
++RC-9	root_causes_items.tsv (read; checked on raw)	C__ROOT_CAUSES.md §4.1	[הכרעה פתוחה] P1 (owner decision 2026-12-04)	S1–S7 (annual period to 1999-08-24)	January 1: D-1 (04_DECISIONS 15:33) says it resets only ord of id (A1b); owner decision 20:02 lists it under A1a (regime change; long break; calendar-year change in annual period only, "for resetting ord_n"); the placement and the stated reason do not agree; data cannot decide. Impact: 31 Jan-1 transitions in S1, S3–S7; 4 are also breaks (1972-01-04, 1974-01-01, 1979-01-02, 1986-01-07), one of them (1971-12-21→1972-01-04) also regime change S2→S3; 27 are Jan-1 only; memory blocks in whole system 26 if A1b, 53 if A1a; S11 unaffected	31 Jan-1 transitions (S1 3, S3 11, S4 4, S5 4, S6 3, S7 6 — S2→S3 counted under S3); 4 also breaks exactly as listed; blocks regime+breaks = 26, adding Jan-1 = 53 → REPRODUCED — P1 stays OPEN (owner decision)
++RC-10	root_causes_items.tsv (read; checked on raw)	C__ROOT_CAUSES.md §4.2	as written (label error)	whole system	"16 time blocks by breaks only" (verify.py V053 → robot/03 → 06 §9.3) is a label error: 16 transitions above threshold, exactly one (S2→S3) is also a regime change; breaks-only = 16 breaks / 17 blocks; within-regime = 15 breaks / 16 blocks; 26 combined segments (V054) correct both ways	16 above threshold, one = S2→S3; 17 vs 16 blocks; 26 combined → REPRODUCED
++RC-11	root_causes_items.tsv (read; checked on raw)	C__ROOT_CAUSES.md §5	as written (timeline)	—	timeline: 11-30 C003; 12-01 Tomi2/Tomi1 c8/r1/LIMIT run2 with (φ,h)/comp1; 12-02 12:04 reset review (no q₀); 12-02 15:15 SYSTEM_MAP_FORMAL defs 2.4, 2.6; 12-02 16:54 §12 "16 blocks" + fix §12.1; 12-03 owner split A1→A1a/A1b; 12-03 17:43 AUDIT_77; 12-03 20:17 06 written without AUDIT_77; 22:09/22:14 fix 5062a24 reverted (7527854)	git timeline, not raw → RECORDED AS WRITTEN
++TG-A	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md part A	decision rules as written (Tomi1)	all	source precedence: owner words → owner contracts → summary docs → investigation reports; exact computation (integer/rational, finite fields, exhaustive, no sampling) with a planted positive control per test; restriction theorem (one global law F ⇒ its restriction to S11 is a law; does not apply to regime-varying parameters or laws that reset at gaps); monotonicity theorem (functional-dependence contradiction survives any extension); statistical/probabilistic decisions excluded	method → METHOD AS WRITTEN — precedence order and exclusion of statistics are Tomi1 rules, kept as written
++TG-1.1	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.1	[אופס] (decision as written)	all	C separate from x (owner law 3) vs "Abc joins as 8th element" (FRAMEWORK): Ψ = (Φ, j) is injective on D, so D = Δ × [7] and (m, j) are two encodings of the same space; Φ alone (no j) is a lossy quotient; canonical state (x, C); tests on m alone are tests on a quotient	definition → DECISION AS WRITTEN (Tomi1) — not owner decision
++TG-1.2	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.2	[אופס בחישוב]	type I S1,S3–S8 / type II S2,S9,S10,S11	contract 2026.3 "Abc ∉ x" vs 294 S11 records with C ∈ x: C ∉ x in all 2,036 type-I records; type II C ∈ x 1/95/54/294; separation is a type-I law; in S11 C drawn from separate pool {1..7}, law R ≥ C	C∈x: S2 1, S9 95, S10 54, S11 294; type I 0 → REPRODUCED
++TG-1.3	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.3	[אופס] (C4)	type I / type II	"Aut ≅ ℤ₂×ℤ₂" vs Aut(Δ,≤) = {id}: ℤ₂×ℤ₂ = ⟨μx, μK⟩ (μx(x) = N+1−x reverses order, μK(C) = K+1−C) is not Aut of the order; type II: ℤ₂×ℤ₂ preserves the space; type I: only diagonal μx·μK preserves it (ℤ₂)	algebraic fact — type I: μx alone can put C into x? (not recomputed) → RECORDED AS WRITTEN (algebraic; not recomputed)
++TG-1.4	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.4	[אופס] (C5)	S1–S11	colex rank independent of N (C([N],6) is a prefix of colex) ⇒ uniform encoding of x across S1–S11; only z depends on K; colex is canonical encoding (atlas), not a feature	prefix property of colex is a known combinatorial fact → RECORDED (standard fact)
++TG-1.5	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.5	[אופס]	S11	36Δ₇ vs 31Δ₆ × {1..7}: two encodings of the same 16,273,488 points	C(37,6)·7 = 16,273,488 (check_maps3) → REPRODUCED (count)
++TG-1.6	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.6	[אופס] (C1)	S9,S10,S11	R ≥ C vs R > C: R ≥ C holds S11 1,749/1,749, S10 221/221, breaks in S9 547/549; equality R = C occurs in S11 ⇒ R ≥ C is the S10–S11 law	reproduced earlier (tomi1 check) → REPRODUCED — Tomi1 decision R ≥ C; FINAL_SYNTHESIS §9 lists this as an owner decision still open — kept side by side
++TG-1.7	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.7	decided by owner laws (as written)	S11	two threshold systems (spec / R1) for E2–E7: owner law 2 bounds k ≤ x_k ≤ 31+k define the space; observed ranges describe the path; E3, E5 empirical laws of S11 (type III, U19); E2, E4, E6, E7 thresholds	E3, E5 1,749/1,749 (agent1 check) → PARTLY REPRODUCED; classification is Tomi1 reading of owner law 2
++TG-2.1	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G2.1	[אופס]	all	φ convention: Sunday = 0 (S001) vs Tuesday = 0 / days from 2011-03-01 in old files: constant shift in ℤ/7, phase law invariant ⇒ S001	definition → DECISION AS WRITTEN — three φ conventions remain side by side in the list
++TG-2.2	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G2.2	[אופס חלקית]; open: exact alternation rule	S11	Thursdays: holiday shift (C002) vs "seasonal addition" (T001): owner law 1 "Thursday alternately" ⇒ Thursday is a schedule slot. Thursdays: 2012 16, 0 in 2013–2016, 12–17 each year 2017–2026	2012 16; none 2013–2016; 2017 12, 2018 14, 2019 15, 2020 13, 2021 16, 2022 16, 2023 16, 2024 15, 2025 17, 2026 14 → REPRODUCED; alternation rule OPEN
++TG-2.3	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G2.3	[אופס]	all	time as state component (D2) vs input (SYSTEM_MODEL §2.3): in a skew product Θ(b,x) = (θ(b), T_b(x)) both hold; by precedence D2 wins	definition → DECISION AS WRITTEN
++TG-3.1	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G3.1	[אופס בחישוב] (C2) per contract C003	S11	"exactly 5 gaps" vs C003: 7 gap transitions (t = 1000, 1001, 1049, 1394, 1585, 1586, 1668); two with h = 7 exactly; 8 blocks of 1,001/1/48/345/191/1/82/80 records; "5" = transitions with h > 7	blocks 1001/1/48/345/191/1/82/80 exactly (check_root_causes); t values = last index before each cut → REPRODUCED — also resolves RC-3 reading: t = 1000…1668 are the 7 pre-cut indices
++TG-3.3	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G3.3	פתוח	S11 blocks	Mealy transducer resetting to q₀ per block: not resolved (no SAT solver); k = 13 certificate on first 1,400 steps does not apply to block 1 alone	— → OPEN
++TG-3.4	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G3.4	עובדה	S11	two one-record blocks (2020-04-25, 2025-06-21): no transition, any reset law acts vacuously	blocks of size 1 at those dates (check_audit77 / check_root_causes) → REPRODUCED
++TG-3.5	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G3.5	פתוח (proposal)	S1–S7 vs S11	in S1–S7 h = 7 is the nominal interval (Tuesday only), so "gap = h ≥ 7" from C003 (S11) does not carry over; proposed uniform definition: h greater than the nominal interval of the regime	with "h > nominal": S1–S7 thresholds h ≥ 14 equals AP1 table → OPEN (proposal, not adopted) — AP1 already uses h ≥ 14 for S1–S7
++TG-4.1	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G4.1	[אופס]	S10/S11	R9 start 2011-03-03 vs first record 2011-03-05: label between records; record 2233 (2011-03-01) with C = 8 belongs to S10	last S10: 2011-03-01 id 2233 C 8; first S11: 2011-03-05 id 2234 → REPRODUCED
++TG-4.2	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G4.2	פתוח חלקית	S1–S11	segments = maximal runs of constant (N_A, K), 11 runs; open: derivation of (N_A, K) not from observed maximum	11 runs (agent1 check) → REPRODUCED; derivation OPEN
++TG-5.3	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G5.3	[אופס]	S11	"232 = 232" (freezes vs abnormal records): only 22 shared indices ⇒ equal by coincidence	22 freezes with abnormal target (check_final_synthesis) → REPRODUCED
++TG-5.4	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G5.4	פתוח	S11	time law as law (T0: next date from current + calendar): missing Thursday alternation rule and holiday shift rule (22 of 68 shifts without a nearby holiday date, U19 V.2)	"68 shifts" definition not located; not recomputed (Hebrew calendar now available in check_audit77.py) → OPEN — candidate for recomputation once "shift" definition is fixed by source
++TG-7.1	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G7.1, G7.2	פתוח	S11	Ω_S = 14,821,216 (contract 2026.2): no source in the repo; |{j ≤ 3}| = 16,263,286; M_t ≥ 51,965: unknown source	|{j ≤ 3}| = 16,263,286 reproduced (omega variants); 14,821,216 not obtained by any variant tried (all/j≤3/ranges/holes) → PARTLY REPRODUCED; 14,821,216 OPEN
++TG-8.1	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G8.1	[אופס]	S1–S11	spaces not nested over time: 5 expand, 4 shrink, 1 incomparable; time = ordered index of a sequence of spaces	(N_A,K) sequence: (39,39)→(36,8)→(39,39)→(40,40)→(42,42)→(45,45)→(49,49)→(45,45)→(34,10)→(37,8)→(37,7) → RECORDED (counts depend on comparison rule; not recomputed)
++TG-8.2	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G8.2	[אופס]	S7–S11	"K = 49 until 2004, 7 from 2012" (pasted text) vs segment table: K = 49 only S7 1993-09-14..2000-07-04; S8 45; S9 10; S10 8; S11 7 from 2011-03-05; table wins over pasted text	S7 K 49 1993-09-14..2000-07-04; S8 45 (2000-07-08..2004-03-09); S9 10; S10 8; S11 7 from 2011-03-05 → REPRODUCED — note: the owner pasted text marked "most important" (owner_items) says K 49 until 2004; Tomi1 resolves by data; both kept
++TG-8.3	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G8.3	[אופס]	—	toolbox text counts 2,045 / 851 / 1,662 and z range 1,270–45,600 do not match data (U02 §6)	raw: ≤2004-03-31 → 2,045; 2004-04-01..2011-12-31 → 851; ≥2012-01-01 → 1,662 — exact match with calendar-period boundaries (not segment boundaries); z range not rechecked → CONTRADICTS Tomi1 — the owner-text counts DO match raw under period boundaries; Tomi1 statement holds only if periods are read as segments
++TG-C	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md part C	as written	S1–S11	do S11 rejections carry to S1–S11: Mealy k ≤ 13 [certificate] → rejected for any global non-resetting transducer (not covered: resetting / regime-switching); LCG/QCG on z, rank: rejected per segment (gcd = 1, G₂ = 2; S2 undecidable); GF(2) affine on bits: 0 consistent bits; affine on m over ℚ, GF(7), GF(37): 0/8; utility argmax: rejected; 12 fibre rules: rejected; cyclic calendar keys: 225/360 conflicting; id mod q with C_n: 98/98, 143/147, 316/333, 539/620, 811/1,521; counters (233 states): rejected	id mod q with C_n (target C_{n+1}, within-segment transitions): 98/98, 143/147, 316/333, 539/620, 811/1521; alone: all keys conflicting. Other rows not recomputed → PARTLY REPRODUCED (row 8 exact)
++TG-D	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md part D	as written	S11 / S1–S11	recommendations executed: 3a.1 per-block LCG/QCG/GF(2)/affine/BM all rejected in 6 blocks ≥ 6 records; 3a.2 C separately: BM L = ⌈n/2⌉, no permutation of [N_A], no affine; 3a.3 F^{h}: max 293/1,748 (C, S₇), 0/1,748 (x, AGL(1,37)), no F ∈ S₃₇, gcd = 1 for h ∈ {2..5}; 3b.1–3b.4 skew product / T_{C_n} / unrank-permute-rank / two base regimes: none found; 3b.5 j_{n+1} not a function of (j_n, calendar): S11 30/47, 89/168; S1–S11 89/130, 368/743	293 reproduced earlier (check_report_explanatory); the rest not recomputed → PARTLY REPRODUCED
++TG-E	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md part E	פתוח (open gaps as written)	—	open: closed form of the x-component of T and selection rule g; Mealy with reset; Thursday alternation and holiday-shift rules; uniform gap definition; Ω_S = 14,821,216 and 51,965 without source; pure geometric-algebraic decision on Θ; untested families (order-3 memory with calendar input S004, degree 4–5 polynomials, lattice ops with parameter, z_n = G(id_n), Weyl sequence); calendar classes < 10 transitions; unpushed commits	— → OPEN — list kept as written
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv.sig b/mapping/sources_inventory/FULL_LIST.tsv.sig
+index b46c418..94a32e5 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv.sig
++++ b/mapping/sources_inventory/FULL_LIST.tsv.sig
+@@ -1 +1 @@
+-c1cb6c68113f3f210accde2bcda907d4c9657f02546c4ab2c0582aaafedb6d674997c066b039f6bfe1c7291ec20b0f9a7971d110fda052dbc93437ecdd845f04
++9910815ae9c6508f26f1ac581011fd06db66cf305978c136fa9f8584febca32c828ed27349ab9158094a3ab5eedb34c81afc2440f6402b686106cc861f33fa0f
+diff --git a/mapping/sources_inventory/build_full_list.py b/mapping/sources_inventory/build_full_list.py
+index 53ea3e0..cce9a42 100644
+--- a/mapping/sources_inventory/build_full_list.py
++++ b/mapping/sources_inventory/build_full_list.py
+@@ -77,6 +77,10 @@ for r in csv.DictReader(open('maps3_items.tsv'),delimiter='\t',quoting=csv.QUOTE
+     add(item=r['item'],origin_table='maps3_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ for r in csv.DictReader(open('audit77_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
+     add(item=r['item'],origin_table='audit77_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
++for r in csv.DictReader(open('root_causes_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
++    add(item=r['item'],origin_table='root_causes_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
++for r in csv.DictReader(open('tomi1_gaps_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
++    add(item=r['item'],origin_table='tomi1_gaps_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
+ with open('FULL_LIST.tsv','w') as f:
+     f.write('\t'.join(cols)+'\n')
+diff --git a/mapping/sources_inventory/build_full_list.py.sig b/mapping/sources_inventory/build_full_list.py.sig
+index bc0fa6b..b6055fd 100644
+--- a/mapping/sources_inventory/build_full_list.py.sig
++++ b/mapping/sources_inventory/build_full_list.py.sig
+@@ -1 +1 @@
+-23c70d3a19a6e4c2ba29d3eef4a66d23e27592fe977dbfeb2f7b226a0870b820ea449e88eeca66e0356a1146a40b81b0350bc5efd8a40f4f6c1be771d60c230a
++be6f8c12ca96a7aad24f1ebc88e90aea5a97caacdcc128172ed6ba7da615e59298af49e0dfba5d4aacf7116d083376fbc7a8bb7d293e97e5d9e739282992030b
+diff --git a/mapping/sources_inventory/check_root_causes.py b/mapping/sources_inventory/check_root_causes.py
+new file mode 100644
+index 0000000..3b9d8fe
+--- /dev/null
++++ b/mapping/sources_inventory/check_root_causes.py
+@@ -0,0 +1,33 @@
++"""C__ROOT_CAUSES.md numeric claims on raw input_from_raw_S.csv.
++rank = colex sum C(x_k-1,k) (k=1..6), z = K*rank + C-1 (definitions as in the sources; C=(z mod K)+1 is then an identity).
++Breaks: h>=7 (S8-S11), h>=14 (S1-S7) as written in AP1. Jan-1 transition (mine, stated): consecutive records n,n+1 with year(n+1)>year(n), date(n+1) <= 1999-08-24."""
++import csv, datetime as dt, collections as co, math
++R=list(csv.DictReader(open('../decisions/input_from_raw_S.csv')))
++for r in R:
++    r['d']=dt.date.fromisoformat(r['date']); r['C']=int(r['Abc']); r['x']=[int(r[c]) for c in 'Q W E R T y'.split()]; r['K']=int(r['K'])
++    r['rank']=sum(math.comb(v-1,k+1) for k,v in enumerate(r['x'])); r['z']=r['K']*r['rank']+r['C']-1
++for s in ('S1','S9','S11'):
++    L=[r for r in R if r['segment']==s]
++    print(s,'C=(z mod K)+1:',sum(r['z']%r['K']+1==r['C'] for r in L),'/',len(L),'| (rank mod K)+1=C:',sum(r['rank']%r['K']+1==r['C'] for r in L),'/',len(L))
++print('M4 per segment (max j, C<=x5, C<=x4, C notin x):')
++for s in dict.fromkeys(r['segment'] for r in R):
++    L=[r for r in R if r['segment']==s]
++    print(' ',s,max(sum(v<r['C'] for v in r['x']) for r in L),sum(r['C']<=r['x'][4] for r in L),sum(r['C']<=r['x'][3] for r in L),sum(r['C'] not in r['x'] for r in L),'/',len(L))
++th=lambda s:7 if s in ('S8','S9','S10','S11') else 14
++brk=[];jan=[]
++for i in range(1,len(R)):
++    a,b=R[i-1],R[i]; h=(b['d']-a['d']).days
++    if h>=th(b['segment']): brk.append((a['date'],b['date'],a['segment'],b['segment']))
++    if b['d'].year>a['d'].year and b['d']<=dt.date(1999,8,24): jan.append((a['date'],b['date'],a['segment'],b['segment'],h>=th(b['segment'])))
++print('transitions above threshold (whole file, incl. across segment):',len(brk),'| of which segment change:',[x for x in brk if x[2]!=x[3]])
++print('Jan-1 transitions:',len(jan),'segments',sorted(co.Counter(x[3] for x in jan).items()))
++print('  also breaks:',[(x[0],x[1],x[2],x[3]) for x in jan if x[4]])
++segchg=sum(1 for i in range(1,len(R)) if R[i]['segment']!=R[i-1]['segment'])
++cuts_b=set(i for i in range(1,len(R)) if R[i]['segment']!=R[i-1]['segment'] or (R[i]['d']-R[i-1]['d']).days>=th(R[i]['segment']))
++cuts_a=cuts_b|set(i for i in range(1,len(R)) if R[i]['d'].year>R[i-1]['d'].year and R[i]['d']<=dt.date(1999,8,24))
++print('memory blocks whole system: regime+breaks =',len(cuts_b)+1,'(doc: 26 if Jan-1 is A1b) ; +Jan-1 =',len(cuts_a)+1,'(doc: 53 if A1a)')
++print('breaks-only blocks:',len(brk)+1,'(doc 17); within-regime breaks + 1:',len([x for x in brk if x[2]==x[3]])+1,'(doc 16)')
++S=[r for r in R if r['segment']=='S11']
++print('S11 index 1000..1668 dates (C003 population, 0-based t):',S[1000]['date'],S[1668]['date'],'| max h inside:',max((S[i]['d']-S[i-1]['d']).days for i in range(1001,1669)))
++bl=[0]+[i for i in range(1,len(S)) if (S[i]['d']-S[i-1]['d']).days>=7]+[len(S)]
++print('S11 blocks (0-based start..end, n):',[(bl[k],bl[k+1]-1,bl[k+1]-bl[k]) for k in range(len(bl)-1)])
+diff --git a/mapping/sources_inventory/check_root_causes.py.sig b/mapping/sources_inventory/check_root_causes.py.sig
+new file mode 100644
+index 0000000..e9e7792
+--- /dev/null
++++ b/mapping/sources_inventory/check_root_causes.py.sig
+@@ -0,0 +1 @@
++c9bebd11a690e60dd3a51ba44a0e61a67b8acc1f3491e35507e5dad7b68ee040bcbcd10e88148c503d58f52a59f72fc0f3ade9b3cdb5925e7af85f0cd86b5f0a
+diff --git a/mapping/sources_inventory/check_root_causes_out.txt b/mapping/sources_inventory/check_root_causes_out.txt
+new file mode 100644
+index 0000000..8b23d3a
+--- /dev/null
++++ b/mapping/sources_inventory/check_root_causes_out.txt
+@@ -0,0 +1,22 @@
++S1 C=(z mod K)+1: 170 / 170 | (rank mod K)+1=C: 5 / 170
++S9 C=(z mod K)+1: 549 / 549 | (rank mod K)+1=C: 53 / 549
++S11 C=(z mod K)+1: 1749 / 1749 | (rank mod K)+1=C: 245 / 1749
++M4 per segment (max j, C<=x5, C<=x4, C notin x):
++  S1 6 121 94 170 / 170
++  S2 1 3 3 2 / 3
++  S3 6 364 302 521 / 521
++  S4 6 163 121 230 / 230
++  S5 6 162 128 230 / 230
++  S6 6 97 81 147 / 147
++  S7 6 253 203 354 / 354
++  S8 6 272 214 384 / 384
++  S9 4 549 547 454 / 549
++  S10 3 221 221 167 / 221
++  S11 3 1749 1749 1455 / 1749
++transitions above threshold (whole file, incl. across segment): 16 | of which segment change: [('1971-12-21', '1972-01-04', 'S2', 'S3')]
++Jan-1 transitions: 31 segments [('S1', 3), ('S3', 11), ('S4', 4), ('S5', 4), ('S6', 3), ('S7', 6)]
++  also breaks: [('1971-12-21', '1972-01-04', 'S2', 'S3'), ('1973-12-11', '1974-01-01', 'S3', 'S3'), ('1978-12-19', '1979-01-02', 'S3', 'S3'), ('1985-12-24', '1986-01-07', 'S4', 'S4')]
++memory blocks whole system: regime+breaks = 26 (doc: 26 if Jan-1 is A1b) ; +Jan-1 = 53 (doc: 53 if A1a)
++breaks-only blocks: 17 (doc 17); within-regime breaks + 1: 16 (doc 16)
++S11 index 1000..1668 dates (C003 population, 0-based t): 2020-03-17 2026-02-24 | max h inside: 39
++S11 blocks (0-based start..end, n): [(0, 1000, 1001), (1001, 1001, 1), (1002, 1049, 48), (1050, 1394, 345), (1395, 1585, 191), (1586, 1586, 1), (1587, 1668, 82), (1669, 1748, 80)]
+diff --git a/mapping/sources_inventory/check_root_causes_out.txt.sig b/mapping/sources_inventory/check_root_causes_out.txt.sig
+new file mode 100644
+index 0000000..1e2ff31
+--- /dev/null
++++ b/mapping/sources_inventory/check_root_causes_out.txt.sig
+@@ -0,0 +1 @@
++97f1629e71e7eb8e6fdca51b7714fecbcbac7cbb78db765ca426c26d29641539be3b9efe5d5719cf3b496de48a595fc0a527bdc9fe98132b16348af1fc7b5a0d
+diff --git a/mapping/sources_inventory/check_tomi1_gaps.py b/mapping/sources_inventory/check_tomi1_gaps.py
+new file mode 100644
+index 0000000..961c07b
+--- /dev/null
++++ b/mapping/sources_inventory/check_tomi1_gaps.py
+@@ -0,0 +1,21 @@
++"""C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md (Tomi1) numeric claims on raw input_from_raw_S.csv.
++Part C row 8 reading (mine, stated): transitions inside a segment; key = (id_n mod q, C_n); target = C_{n+1}; a key is
++'conflicting' if it has >1 distinct target. Count conflicting/total keys."""
++import csv, datetime as dt, collections as co
++R=list(csv.DictReader(open('../decisions/input_from_raw_S.csv')))
++for r in R: r['C']=int(r['Abc']); r['i']=int(r['id']); r['x']=[int(r[c]) for c in 'Q W E R T y'.split()]
++print('G1.2 C in x by segment:',{s:sum(r['C'] in r['x'] for r in R if r['segment']==s) for s in dict.fromkeys(r['segment'] for r in R)})
++s10=[r for r in R if r['segment']=='S10']; s11=[r for r in R if r['segment']=='S11']
++print('G4.1 last S10 record:',s10[-1]['date'],s10[-1]['id'],'C',s10[-1]['C'],'| first S11:',s11[0]['date'],s11[0]['id'])
++for s in ('S7','S8','S9','S10','S11'):
++    L=[r for r in R if r['segment']==s]; print('G8.2',s,'K',L[0]['K'],L[0]['date'],'..',L[-1]['date'])
++T=[(R[i-1],R[i]) for i in range(1,len(R)) if R[i]['segment']==R[i-1]['segment']]
++for q in (2,3,7,14,49):
++    for withC in (False,True):
++        d=co.defaultdict(set)
++        for a,b in T: d[(a['i']%q,a['C']) if withC else a['i']%q].add(b['C'])
++        print('row8 q=%d'%q,'with C_n' if withC else 'alone','conflicting keys %d/%d'%(sum(len(v)>1 for v in d.values()),len(d)))
++th=co.Counter(r['date'][:4] for r in s11 if dt.date.fromisoformat(r['date']).weekday()==3)
++print('G2.2 S11 Thursdays per year:',dict(sorted(th.items())))
++D=[r['date'] for r in R]
++print('G8.3 counts: <=2004-03-31',sum(d<='2004-03-31' for d in D),'| 2004-04-01..2011-12-31',sum('2004-04-01'<=d<='2011-12-31' for d in D),'| >=2012-01-01',sum(d>='2012-01-01' for d in D))
+diff --git a/mapping/sources_inventory/check_tomi1_gaps.py.sig b/mapping/sources_inventory/check_tomi1_gaps.py.sig
+new file mode 100644
+index 0000000..c62c686
+--- /dev/null
++++ b/mapping/sources_inventory/check_tomi1_gaps.py.sig
+@@ -0,0 +1 @@
++29a88594e0d2121b89de87e2b929941a63426db01b75c2233f4c8abe0e8638d5875bbe06d49afbac507706e9c07e0d562c5b4c5ba9bc7882f369f359d1d23b00
+diff --git a/mapping/sources_inventory/check_tomi1_gaps_out.txt b/mapping/sources_inventory/check_tomi1_gaps_out.txt
+new file mode 100644
+index 0000000..0a5f345
+--- /dev/null
++++ b/mapping/sources_inventory/check_tomi1_gaps_out.txt
+@@ -0,0 +1,19 @@
++G1.2 C in x by segment: {'S1': 0, 'S2': 1, 'S3': 0, 'S4': 0, 'S5': 0, 'S6': 0, 'S7': 0, 'S8': 0, 'S9': 95, 'S10': 54, 'S11': 294}
++G4.1 last S10 record: 2011-03-01 2233 C 8 | first S11: 2011-03-05 2234
++G8.2 S7 K 49 1993-09-14 .. 2000-07-04
++G8.2 S8 K 45 2000-07-08 .. 2004-03-09
++G8.2 S9 K 10 2004-03-12 .. 2009-02-24
++G8.2 S10 K 8 2009-02-28 .. 2011-03-01
++G8.2 S11 K 7 2011-03-05 .. 2026-11-07
++row8 q=2 alone conflicting keys 2/2
++row8 q=2 with C_n conflicting keys 98/98
++row8 q=3 alone conflicting keys 3/3
++row8 q=3 with C_n conflicting keys 143/147
++row8 q=7 alone conflicting keys 7/7
++row8 q=7 with C_n conflicting keys 316/333
++row8 q=14 alone conflicting keys 14/14
++row8 q=14 with C_n conflicting keys 539/620
++row8 q=49 alone conflicting keys 49/49
++row8 q=49 with C_n conflicting keys 811/1521
++G2.2 S11 Thursdays per year: {'2012': 16, '2017': 12, '2018': 14, '2019': 15, '2020': 13, '2021': 16, '2022': 16, '2023': 16, '2024': 15, '2025': 17, '2026': 14}
++G8.3 counts: <=2004-03-31 2045 | 2004-04-01..2011-12-31 851 | >=2012-01-01 1662
+diff --git a/mapping/sources_inventory/check_tomi1_gaps_out.txt.sig b/mapping/sources_inventory/check_tomi1_gaps_out.txt.sig
+new file mode 100644
+index 0000000..b11c31d
+--- /dev/null
++++ b/mapping/sources_inventory/check_tomi1_gaps_out.txt.sig
+@@ -0,0 +1 @@
++c2724243cd737dd68ebf8ffe0ed0302dd4c74e7c48d96fd817c2bbb7b9cd42735cc6b20ce629672b5155c1845935c753c2d788162315e8fbf3a66abe870beb00
+diff --git a/mapping/sources_inventory/root_causes_items.tsv b/mapping/sources_inventory/root_causes_items.tsv
+new file mode 100644
+index 0000000..9ffb127
+--- /dev/null
++++ b/mapping/sources_inventory/root_causes_items.tsv
+@@ -0,0 +1,12 @@
++item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
++RC-1	C__ROOT_CAUSES.md §1	method as written (5 questions)	all contradictions	contradiction test ה1 same population? ה2 same object (definition)? ה3 same version of the law? ה4 both sides match raw? ה5 does the test have discriminating power? A real contradiction passes all five; a derived contradiction is a symptom of one root	method	METHOD AS WRITTEN — classification scheme for contradictions; kept as an option, not adopted by me
++RC-2	C__ROOT_CAUSES.md §2	as written (finding)	Γ node	Γ-29, Γ-35, Γ-19 are not real contradictions; five roots ש1–ש5; one real contradiction left in all of Γ: January-1 assignment (P1), no effect on S11; the second reported one is a wrong label in verify.py V053; deeper root = ordering in time: computations 2026-12-01 before formal definitions 2026-12-02/03	meta	RECORDED AS WRITTEN
++RC-3	C__ROOT_CAUSES.md §3 ש1	root as written	S11 (contract C003) / whole system	reset/block law was not one formal object until 2026-12-03. C003 (owner, 2026-11-30): memory/state resets at start of every continuous block; population S11 indices t = 1000…1668, Δ ≤ 6 inside a block. Sub-roots: ש1א meaning (reset window H_n vs reset state to q₀), ש1ב threshold h>7 vs h≥7, ש1ג population whole system vs S11 ("16 blocks in S11"), ש1ד cut in computation (one sequence vs blocks)	S11 0-based block cuts at indices 1001, 1002, 1050, 1395, 1586, 1587, 1669 (blocks 0–1000, 1001, 1002–1049, 1050–1394, 1395–1585, 1586, 1587–1668, 1669–1748); i.e. all cuts lie in t = 1001…1669; the range 1000…1668 does not have Δ ≤ 6 throughout (max h 39)	PARTLY REPRODUCED — the index range is the region where the breaks are, not a single block; reading of "t = 1000…1668" left open
++RC-4	C__ROOT_CAUSES.md §3 ש1א	as written	S11	06 §9.2 "reset does not return the state to a fixed origin"; reset review "time does not reset state to fixed q₀"; N17 proves it: four block starts with the same input give C_{n+1} = 3, 1, 6, 6 ⇒ A1a is memory reset (H_n), not state reset	outputs 3,1,6,6 reproduced (A77-4)	REPRODUCED
++RC-5	C__ROOT_CAUSES.md §3 ש2	root as written; law D1 (s = (x,C))	all; S11 1,749	C detached from x (computing on D_r instead of Ω_r). C = (z mod K)+1 in all records (S11 1,749/1,749; S1 170/170; S9 549/549), z = K·rank + C−1; (rank mod K)+1 = C only 245/1,749 ≈ 1/7 ⇒ rank(x) carries no information on C. M4 by population: S1–S8 C∉x, S9 C ≤ x₅, S10–S11 C ≤ x₄; corrected form (x,C) ∈ Ω_r holds 1,749/1,749 and reduces nothing beyond Ω	C=(z mod K)+1: 170/170, 549/549, 1749/1749 (identity by definition of z); (rank mod K)+1=C: S1 5/170, S9 53/549, S11 245/1749. M4: C∉x all of S1,S3–S8; S9 C≤x₅ 549/549 (C≤x₄ 547/549); S10 C≤x₄ 221/221; S11 C≤x₄ 1749/1749	REPRODUCED (note mine: C=(z mod K)+1 is true by construction of z, not an empirical law)
++RC-6	C__ROOT_CAUSES.md §3 ש3	root as written	S11	time input formally defined after the computations: defs 2.4/2.6 (input with hd_{n+1}, canonical class) written 2026-12-02 15:15; Tomi1/Tomi2 runs 2026-12-01 with (φ,h) and comp1 class ⇒ real open gap Γ-27: Mealy with full input not tested; affected S11: 465 shifted transitions without hd, 22 records with different class	465 and 22 reproduced earlier	REPRODUCED (numbers); gap Γ-27 stays OPEN
++RC-7	C__ROOT_CAUSES.md §3 ש4	as written	S11 (8 blocks, 1,741 transitions)	faulty copying in 06 §10.8 only: "k ≤ 13 refuted with DRAT certificates" vs Tomi2 "no DRAT certificates produced"; "14–17 refuted" (actually k=17 only in v2); merging [מוכח] and [פותר] under [מחושב]	not raw-checkable	RECORDED AS WRITTEN — copy error, no system meaning
++RC-8	C__ROOT_CAUSES.md §3 ש5	as written	Y, G tests (n=27)	test without discriminating power read as finding: "no memory erasure in Y and G" cannot see erasure since no residual dependence exists in ordinary transitions either; also "geometric rejection" from cos −0.459 (structural reference −0.5) and Θ decisions of investigation8 without calibration	not recomputed	RECORDED AS WRITTEN
++RC-9	C__ROOT_CAUSES.md §4.1	[הכרעה פתוחה] P1 (owner decision 2026-12-04)	S1–S7 (annual period to 1999-08-24)	January 1: D-1 (04_DECISIONS 15:33) says it resets only ord of id (A1b); owner decision 20:02 lists it under A1a (regime change; long break; calendar-year change in annual period only, "for resetting ord_n"); the placement and the stated reason do not agree; data cannot decide. Impact: 31 Jan-1 transitions in S1, S3–S7; 4 are also breaks (1972-01-04, 1974-01-01, 1979-01-02, 1986-01-07), one of them (1971-12-21→1972-01-04) also regime change S2→S3; 27 are Jan-1 only; memory blocks in whole system 26 if A1b, 53 if A1a; S11 unaffected	31 Jan-1 transitions (S1 3, S3 11, S4 4, S5 4, S6 3, S7 6 — S2→S3 counted under S3); 4 also breaks exactly as listed; blocks regime+breaks = 26, adding Jan-1 = 53	REPRODUCED — P1 stays OPEN (owner decision)
++RC-10	C__ROOT_CAUSES.md §4.2	as written (label error)	whole system	"16 time blocks by breaks only" (verify.py V053 → robot/03 → 06 §9.3) is a label error: 16 transitions above threshold, exactly one (S2→S3) is also a regime change; breaks-only = 16 breaks / 17 blocks; within-regime = 15 breaks / 16 blocks; 26 combined segments (V054) correct both ways	16 above threshold, one = S2→S3; 17 vs 16 blocks; 26 combined	REPRODUCED
++RC-11	C__ROOT_CAUSES.md §5	as written (timeline)	—	timeline: 11-30 C003; 12-01 Tomi2/Tomi1 c8/r1/LIMIT run2 with (φ,h)/comp1; 12-02 12:04 reset review (no q₀); 12-02 15:15 SYSTEM_MAP_FORMAL defs 2.4, 2.6; 12-02 16:54 §12 "16 blocks" + fix §12.1; 12-03 owner split A1→A1a/A1b; 12-03 17:43 AUDIT_77; 12-03 20:17 06 written without AUDIT_77; 22:09/22:14 fix 5062a24 reverted (7527854)	git timeline, not raw	RECORDED AS WRITTEN
+diff --git a/mapping/sources_inventory/root_causes_items.tsv.sig b/mapping/sources_inventory/root_causes_items.tsv.sig
+new file mode 100644
+index 0000000..fcdf953
+--- /dev/null
++++ b/mapping/sources_inventory/root_causes_items.tsv.sig
+@@ -0,0 +1 @@
++1a445ffe57ffae08bef7987e264a57e00312811e0238e70165841ca24f9570892eba911d480cc05c5147d275860f26eb30515ca3b870a88823687122a44c6206
+diff --git a/mapping/sources_inventory/tomi1_gaps_items.tsv b/mapping/sources_inventory/tomi1_gaps_items.tsv
+new file mode 100644
+index 0000000..80bb1f1
+--- /dev/null
++++ b/mapping/sources_inventory/tomi1_gaps_items.tsv
+@@ -0,0 +1,27 @@
++item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
++TG-A	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md part A	decision rules as written (Tomi1)	all	source precedence: owner words → owner contracts → summary docs → investigation reports; exact computation (integer/rational, finite fields, exhaustive, no sampling) with a planted positive control per test; restriction theorem (one global law F ⇒ its restriction to S11 is a law; does not apply to regime-varying parameters or laws that reset at gaps); monotonicity theorem (functional-dependence contradiction survives any extension); statistical/probabilistic decisions excluded	method	METHOD AS WRITTEN — precedence order and exclusion of statistics are Tomi1 rules, kept as written
++TG-1.1	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.1	[אופס] (decision as written)	all	C separate from x (owner law 3) vs "Abc joins as 8th element" (FRAMEWORK): Ψ = (Φ, j) is injective on D, so D = Δ × [7] and (m, j) are two encodings of the same space; Φ alone (no j) is a lossy quotient; canonical state (x, C); tests on m alone are tests on a quotient	definition	DECISION AS WRITTEN (Tomi1) — not owner decision
++TG-1.2	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.2	[אופס בחישוב]	type I S1,S3–S8 / type II S2,S9,S10,S11	contract 2026.3 "Abc ∉ x" vs 294 S11 records with C ∈ x: C ∉ x in all 2,036 type-I records; type II C ∈ x 1/95/54/294; separation is a type-I law; in S11 C drawn from separate pool {1..7}, law R ≥ C	C∈x: S2 1, S9 95, S10 54, S11 294; type I 0	REPRODUCED
++TG-1.3	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.3	[אופס] (C4)	type I / type II	"Aut ≅ ℤ₂×ℤ₂" vs Aut(Δ,≤) = {id}: ℤ₂×ℤ₂ = ⟨μx, μK⟩ (μx(x) = N+1−x reverses order, μK(C) = K+1−C) is not Aut of the order; type II: ℤ₂×ℤ₂ preserves the space; type I: only diagonal μx·μK preserves it (ℤ₂)	algebraic fact — type I: μx alone can put C into x? (not recomputed)	RECORDED AS WRITTEN (algebraic; not recomputed)
++TG-1.4	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.4	[אופס] (C5)	S1–S11	colex rank independent of N (C([N],6) is a prefix of colex) ⇒ uniform encoding of x across S1–S11; only z depends on K; colex is canonical encoding (atlas), not a feature	prefix property of colex is a known combinatorial fact	RECORDED (standard fact)
++TG-1.5	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.5	[אופס]	S11	36Δ₇ vs 31Δ₆ × {1..7}: two encodings of the same 16,273,488 points	C(37,6)·7 = 16,273,488 (check_maps3)	REPRODUCED (count)
++TG-1.6	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.6	[אופס] (C1)	S9,S10,S11	R ≥ C vs R > C: R ≥ C holds S11 1,749/1,749, S10 221/221, breaks in S9 547/549; equality R = C occurs in S11 ⇒ R ≥ C is the S10–S11 law	reproduced earlier (tomi1 check)	REPRODUCED — Tomi1 decision R ≥ C; FINAL_SYNTHESIS §9 lists this as an owner decision still open — kept side by side
++TG-1.7	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G1.7	decided by owner laws (as written)	S11	two threshold systems (spec / R1) for E2–E7: owner law 2 bounds k ≤ x_k ≤ 31+k define the space; observed ranges describe the path; E3, E5 empirical laws of S11 (type III, U19); E2, E4, E6, E7 thresholds	E3, E5 1,749/1,749 (agent1 check)	PARTLY REPRODUCED; classification is Tomi1 reading of owner law 2
++TG-2.1	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G2.1	[אופס]	all	φ convention: Sunday = 0 (S001) vs Tuesday = 0 / days from 2011-03-01 in old files: constant shift in ℤ/7, phase law invariant ⇒ S001	definition	DECISION AS WRITTEN — three φ conventions remain side by side in the list
++TG-2.2	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G2.2	[אופס חלקית]; open: exact alternation rule	S11	Thursdays: holiday shift (C002) vs "seasonal addition" (T001): owner law 1 "Thursday alternately" ⇒ Thursday is a schedule slot. Thursdays: 2012 16, 0 in 2013–2016, 12–17 each year 2017–2026	2012 16; none 2013–2016; 2017 12, 2018 14, 2019 15, 2020 13, 2021 16, 2022 16, 2023 16, 2024 15, 2025 17, 2026 14	REPRODUCED; alternation rule OPEN
++TG-2.3	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G2.3	[אופס]	all	time as state component (D2) vs input (SYSTEM_MODEL §2.3): in a skew product Θ(b,x) = (θ(b), T_b(x)) both hold; by precedence D2 wins	definition	DECISION AS WRITTEN
++TG-3.1	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G3.1	[אופס בחישוב] (C2) per contract C003	S11	"exactly 5 gaps" vs C003: 7 gap transitions (t = 1000, 1001, 1049, 1394, 1585, 1586, 1668); two with h = 7 exactly; 8 blocks of 1,001/1/48/345/191/1/82/80 records; "5" = transitions with h > 7	blocks 1001/1/48/345/191/1/82/80 exactly (check_root_causes); t values = last index before each cut	REPRODUCED — also resolves RC-3 reading: t = 1000…1668 are the 7 pre-cut indices
++TG-3.3	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G3.3	פתוח	S11 blocks	Mealy transducer resetting to q₀ per block: not resolved (no SAT solver); k = 13 certificate on first 1,400 steps does not apply to block 1 alone	—	OPEN
++TG-3.4	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G3.4	עובדה	S11	two one-record blocks (2020-04-25, 2025-06-21): no transition, any reset law acts vacuously	blocks of size 1 at those dates (check_audit77 / check_root_causes)	REPRODUCED
++TG-3.5	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G3.5	פתוח (proposal)	S1–S7 vs S11	in S1–S7 h = 7 is the nominal interval (Tuesday only), so "gap = h ≥ 7" from C003 (S11) does not carry over; proposed uniform definition: h greater than the nominal interval of the regime	with "h > nominal": S1–S7 thresholds h ≥ 14 equals AP1 table	OPEN (proposal, not adopted) — AP1 already uses h ≥ 14 for S1–S7
++TG-4.1	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G4.1	[אופס]	S10/S11	R9 start 2011-03-03 vs first record 2011-03-05: label between records; record 2233 (2011-03-01) with C = 8 belongs to S10	last S10: 2011-03-01 id 2233 C 8; first S11: 2011-03-05 id 2234	REPRODUCED
++TG-4.2	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G4.2	פתוח חלקית	S1–S11	segments = maximal runs of constant (N_A, K), 11 runs; open: derivation of (N_A, K) not from observed maximum	11 runs (agent1 check)	REPRODUCED; derivation OPEN
++TG-5.3	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G5.3	[אופס]	S11	"232 = 232" (freezes vs abnormal records): only 22 shared indices ⇒ equal by coincidence	22 freezes with abnormal target (check_final_synthesis)	REPRODUCED
++TG-5.4	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G5.4	פתוח	S11	time law as law (T0: next date from current + calendar): missing Thursday alternation rule and holiday shift rule (22 of 68 shifts without a nearby holiday date, U19 V.2)	"68 shifts" definition not located; not recomputed (Hebrew calendar now available in check_audit77.py)	OPEN — candidate for recomputation once "shift" definition is fixed by source
++TG-7.1	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G7.1, G7.2	פתוח	S11	Ω_S = 14,821,216 (contract 2026.2): no source in the repo; |{j ≤ 3}| = 16,263,286; M_t ≥ 51,965: unknown source	|{j ≤ 3}| = 16,263,286 reproduced (omega variants); 14,821,216 not obtained by any variant tried (all/j≤3/ranges/holes)	PARTLY REPRODUCED; 14,821,216 OPEN
++TG-8.1	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G8.1	[אופס]	S1–S11	spaces not nested over time: 5 expand, 4 shrink, 1 incomparable; time = ordered index of a sequence of spaces	(N_A,K) sequence: (39,39)→(36,8)→(39,39)→(40,40)→(42,42)→(45,45)→(49,49)→(45,45)→(34,10)→(37,8)→(37,7)	RECORDED (counts depend on comparison rule; not recomputed)
++TG-8.2	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G8.2	[אופס]	S7–S11	"K = 49 until 2004, 7 from 2012" (pasted text) vs segment table: K = 49 only S7 1993-09-14..2000-07-04; S8 45; S9 10; S10 8; S11 7 from 2011-03-05; table wins over pasted text	S7 K 49 1993-09-14..2000-07-04; S8 45 (2000-07-08..2004-03-09); S9 10; S10 8; S11 7 from 2011-03-05	REPRODUCED — note: the owner pasted text marked "most important" (owner_items) says K 49 until 2004; Tomi1 resolves by data; both kept
++TG-8.3	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md G8.3	[אופס]	—	toolbox text counts 2,045 / 851 / 1,662 and z range 1,270–45,600 do not match data (U02 §6)	raw: ≤2004-03-31 → 2,045; 2004-04-01..2011-12-31 → 851; ≥2012-01-01 → 1,662 — exact match with calendar-period boundaries (not segment boundaries); z range not rechecked	CONTRADICTS Tomi1 — the owner-text counts DO match raw under period boundaries; Tomi1 statement holds only if periods are read as segments
++TG-C	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md part C	as written	S1–S11	do S11 rejections carry to S1–S11: Mealy k ≤ 13 [certificate] → rejected for any global non-resetting transducer (not covered: resetting / regime-switching); LCG/QCG on z, rank: rejected per segment (gcd = 1, G₂ = 2; S2 undecidable); GF(2) affine on bits: 0 consistent bits; affine on m over ℚ, GF(7), GF(37): 0/8; utility argmax: rejected; 12 fibre rules: rejected; cyclic calendar keys: 225/360 conflicting; id mod q with C_n: 98/98, 143/147, 316/333, 539/620, 811/1,521; counters (233 states): rejected	id mod q with C_n (target C_{n+1}, within-segment transitions): 98/98, 143/147, 316/333, 539/620, 811/1521; alone: all keys conflicting. Other rows not recomputed	PARTLY REPRODUCED (row 8 exact)
++TG-D	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md part D	as written	S11 / S1–S11	recommendations executed: 3a.1 per-block LCG/QCG/GF(2)/affine/BM all rejected in 6 blocks ≥ 6 records; 3a.2 C separately: BM L = ⌈n/2⌉, no permutation of [N_A], no affine; 3a.3 F^{h}: max 293/1,748 (C, S₇), 0/1,748 (x, AGL(1,37)), no F ∈ S₃₇, gcd = 1 for h ∈ {2..5}; 3b.1–3b.4 skew product / T_{C_n} / unrank-permute-rank / two base regimes: none found; 3b.5 j_{n+1} not a function of (j_n, calendar): S11 30/47, 89/168; S1–S11 89/130, 368/743	293 reproduced earlier (check_report_explanatory); the rest not recomputed	PARTLY REPRODUCED
++TG-E	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md part E	פתוח (open gaps as written)	—	open: closed form of the x-component of T and selection rule g; Mealy with reset; Thursday alternation and holiday-shift rules; uniform gap definition; Ω_S = 14,821,216 and 51,965 without source; pure geometric-algebraic decision on Θ; untested families (order-3 memory with calendar input S004, degree 4–5 polynomials, lattice ops with parameter, z_n = G(id_n), Weyl sequence); calendar classes < 10 transitions; unpushed commits	—	OPEN — list kept as written
+diff --git a/mapping/sources_inventory/tomi1_gaps_items.tsv.sig b/mapping/sources_inventory/tomi1_gaps_items.tsv.sig
+new file mode 100644
+index 0000000..1ab5454
+--- /dev/null
++++ b/mapping/sources_inventory/tomi1_gaps_items.tsv.sig
+@@ -0,0 +1 @@
++2701e5deb7d0190edbd7691248a9046bb18d71d8e422cad958246cf901284f051ca732ef3bacd9fe6e0a70a0473e1de533e660a327f0fb608aadb085c414d802
+-- 
+2.43.0
+

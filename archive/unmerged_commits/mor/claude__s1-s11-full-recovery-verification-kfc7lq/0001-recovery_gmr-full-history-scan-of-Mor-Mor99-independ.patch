@@ -1,0 +1,346 @@
+From 66903de04be76df25f8fe09364de1b1a856367f3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 15:50:56 +0000
+Subject: [PATCH 1/4] =?UTF-8?q?recovery=5Fgmr:=20full-history=20scan=20of?=
+ =?UTF-8?q?=20Mor+Mor99,=20independent=20re-run=20of=20core=20laws=20on=20?=
+ =?UTF-8?q?raw=20data,=20GMR1-GMR11=20regime=20naming,=20=CE=93=20status?=
+ =?UTF-8?q?=20with=20sources?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa1o4RTMdmWoLYvJswb
+---
+ recovery_gmr/GMR_SYSTEM_IDENTIFICATION.md | 200 ++++++++++++++++++++++
+ recovery_gmr/verify_core.out              |  31 ++++
+ recovery_gmr/verify_core.py               |  72 ++++++++
+ 3 files changed, 303 insertions(+)
+ create mode 100644 recovery_gmr/GMR_SYSTEM_IDENTIFICATION.md
+ create mode 100644 recovery_gmr/verify_core.out
+ create mode 100644 recovery_gmr/verify_core.py
+
+diff --git a/recovery_gmr/GMR_SYSTEM_IDENTIFICATION.md b/recovery_gmr/GMR_SYSTEM_IDENTIFICATION.md
+new file mode 100644
+index 0000000..2bdc398
+--- /dev/null
++++ b/recovery_gmr/GMR_SYSTEM_IDENTIFICATION.md
+@@ -0,0 +1,200 @@
++# זיהוי המערכת 𝓢 מתוך המקורות: מה קיים במאגר, מה אומת מחדש, ומה מוגדר במאגר כפתוח
++
++**שינוי שם גורף:** בכל המסמך הזה המשטרים S1–S11 נקראים **GMR1–GMR11**. ‏S1–S5 נשארים **חוקי השימור** בלבד.
++(בקבצי המקור עצמם שמות המשטרים לא שונו. כל ציטוט מקובץ נשאר כמו שהוא.)
++
++תגיות מעמד: **[מאגר]** = כתוב בקובץ שצוין. **[אומת כאן]** = הרצתי מחדש על הנתונים הגולמיים (`verify_core.py` → `verify_core.out`). **[מאגר: פתוח]** = המאגר עצמו מגדיר את זה כלא נקבע.
++
++---
++
++## 0. היקף הסריקה בפועל
++
++| | Mor | Mor99 |
++|---|---|---|
++| ענפים מרוחקים | 23 | 8 (כולל `copies`) |
++| commits (‏`git rev-list --all`) | 614 | 155 |
++| זוגות נתיב–blob טקסטואליים מכל ההיסטוריה (py, md, txt, json, tsv, csv, tex, log, yaml, ipynb) | 5,442 | 2,017 |
++| נתיבי קבצים שקיימים רק בהיסטוריה, באף קצה ענף | 1,996 | 3,582 |
++
++כל ה-blobs חולצו מכל ההיסטוריה, כולל קבצים שנמחקו או הועברו לענף `copies`, ונסרקו. מספר הקבצים התואמים לכל אסימון:
++
++| אסימון / בדיקה | Mor | Mor99 |
++|---|---|---|
++| ‏`s_{n+1} = Γ(…)` / ‏`Γ(H_n` | 137 | 12 |
++| ‏`GAMMA_LEDGER` | 44 | 0 |
++| ‏`mapping/gamma` | 41 | 0 |
++| ‏`D1.dyn` | 58 | 0 |
++| ‏`Th.filter` / ‏`Th.context`, ‏`13_theta_caseB` | 19 / 61 | 0 / 40 |
++| ‏`L1.law` | 28 | 0 |
++| ‏`Γ^pairs` / ‏`Γ^out` | 38 | 0 |
++| ‏`10_functional` | 72 | 46 |
++| ‏`06_LAWS_DEFINITIONS` | 175 | 0 |
++| ‏P-099 / P-126 / P-197 / P-205 | 17 / 15 / 23 / 15 | 3 / 3 / 7 / 3 |
++| ‏Skew-product | 247 | 81 |
++| ‏`(Q, Σ, Γ, δ, λ)` מילולית | **0** | **0** |
++| ‏`Γ̂` / ‏`Gamma_hat` | **0** | **0** |
++
++**מה לא בוצע:** לא קראתי כל אחד מ-7,459 הקבצים שורה אחר שורה. חיפשתי בכולם, וקראתי במלואם את מסמכי הליבה שבטבלה הבאה. קבצים בינאריים (zip, ‏pdf, ‏npy, ‏xlsx) לא נסרקו כטקסט, מלבד קובצי הנתונים הגולמיים.
++
++### מסמכי הליבה (מקור ראשי לכל טענה למטה)
++| קובץ | ענף | תוכן |
++|---|---|---|
++| ‏`robot/06_LAWS_DEFINITIONS_S.md` (1,104 שורות) | ‏Mor:titi3 (גם titi, ‏titi2 ועוד) | כל החוקים, האסימונים, §10 על D1/Γ |
++| ‏`mapping/gamma/{README, TREE_1_GAMMA_CURRENT, TREE_2_GAMMA_MILESTONES, ROOT_CAUSES, ORIGIN_OF_CONTRADICTIONS}.md`, ‏`GAMMA_LEDGER.tsv`, ‏`code/ledger.py`, ‏`code/numcheck.py` | ‏Mor:titi2 | מיפוי Γ: 32 ממצאים, 10 צמתים |
++| ‏`mapping/truth/TRUTH.md`, ‏`mapping/formulas14/TRUTH.md` | ‏Mor:titi2 | רישום D1.dyn, ‏Th.filter, ‏L1.law, ‏Γ^pairs |
++| ‏`Titi/investigation8_v6/code/10_functional.py` → `out/10_functional.json` | ‏Mor99:Titi (בהיסטוריה) | בדיקה אם המעבר הוא פונקציה |
++| ‏`Titi/final_decisions/calibration/{LOCKED_RULE.json, circular_shift.py, shift_results.json}` | ‏Mor99 (בהיסטוריה) | כיול הזזות מעגליות של אילוצי Θ |
++| ‏`step1749_rebuild/{README.md, C1_*.py, C2_algebraic.py, out_*.txt}` | ענף `fix-dynamic-system-state-1749-lbkkhg`, **שנמחק**. שוחזר מההיסטוריה ומ-`branch_docs/` | בניית צעד 1,749 |
++| ‏`analysis_scripts/stage2_formal/stage2_colex_formal.csv` | ‏Mor | **הנתונים הגולמיים**, sha256 ‏`fd6e00da…eb7e`, זהה לעוגן ב-06 §2 |
++
++---
++
++## 1. Γ: מה כתוב במאגר במפורש
++
++**שתי הקביעות הבאות מופיעות שתיהן במאגר, ואינן סותרות זו את זו:**
++
++1. **D1 ו-Γ מוגדרים במפורש** [מאגר: 06 §10.1]: ‏**s_{n+1} = Γ(H_n, t_{n+1}) ∈ Ω_{r(t_{n+1})}**, עם ‏H_n = (ρ_{beg(n)}, …, ρ_n).
++2. **הצורה הסגורה של Γ מוגדרת במפורש כלא נקבעה** [מאגר: 06 §10.1, מילולית]: *"הצורה המפורשת של Γ לא נקבעה. החוקים של §3–§9 הם הגבולות שבתוכם Γ פועלת."* וב-§10.6, על הענף האיזומטרי: *"אין במאגר נוסחה סגורה לנקודה יחידה."*
++
++לכן הניסוח הנכון הוא: **Γ קיימת כחוק מוגדר**, עם קלט, פלט, אילוצים, נוסחה מועמדת ורכיבים מחושבים. **מה שהמאגר עצמו מסמן כפתוח הוא בחירת הנקודה היחידה.** ניסוח כמו "Γ לא קיימת" שגוי. ניסוח כמו "Γ ידועה בצורה סגורה" שגוי גם הוא, כי הוא סותר את §10.1.
++
++### 1.1 רכיבי Γ [מאגר: 06 §10.2]
++| רכיב | תוכן |
++|---|---|
++| קלט: היסטוריה | ‏H_n: כל הרשומות של הבלוק עד n. אורך 1 עד 1,001 ב-GMR11 |
++| קלט: זמן | ‏t_{n+1} ודרכו φ_{n+1}, ‏h_n, משבצת, מחלקה (A1b), ‏hd_{n+1} (Z3), ‏week, ‏r(t_{n+1}) |
++| פלט | ‏s_{n+1} = (x_{n+1}, C_{n+1}), ‏x ו-C יחד |
++| אילוץ | ‏M1–M4 של המשטר הבא, ו-Y1 |
++| פירוק לאוטומט | ‏q_{n+1} = δ_A(q_n, σ^A_n), ‏s_{n+1} = λ_A(q_n, σ^A_n), ו-q מתאפס ב-A1a |
++
++**הערה על `(Q, Σ, Γ, δ, λ)`:** החמישייה הזו לא מופיעה מילולית במאגר (0 התאמות). הצורה שמופיעה היא δ_A, ‏λ_A שלמעלה, וגם ‏Θ(b, x) = (θ(b), T_b(x)) כמכפלה מוטה ששקולה למתמר Mealy [06 §10.8].
++**הערה על `Γ^pairs`:** זו הקבוצה של 1,748 זוגות המעבר שנצפו (`mapping/truth`, ‏`formulas14`). זו קבוצת זוגות, לא אותה פונקציה Γ של D1. לכן הביטוי "s_{n+1} ∈ Ω ⊆ Γ" מערבב בין שני אובייקטים.
++
++### 1.2 הנוסחה המועמדת [מאגר: 06 §10.6. נוסח הבעלים. מעמד במאגר: "מועמדת, לא נבדקה"]
++```
++x_{n+1} = I_{j_n}(x_n)                                       אם j_{n+1} = j_n
++        = arg extr_{x ∈ A(H_n,t_{n+1})} Ψ_Θ({‖x−x_k‖₁, |rank x − rank x_k|}_{k=b(n)}^{n})   אחרת
++A(H_n,t_{n+1}) = { x ∈ D_{r(t_{n+1})} \ ∪Hol : (rank(x) mod K)+1 ≤ x₄, ΣΔg=0, ΣΔm=0,
++                   x ∈ ∩_{k=b(n)}^{n} (𝓗_k ∩ 𝓒_k ∩ 𝓔_k) \ {x_k}_{k=b(n)}^{n} }
++```
++| רכיב | מעמד במאגר |
++|---|---|
++| ‏j, ‏rank, ‏b(n) | נקבע |
++| ‏I_{j_n} (ענף איזומטרי) | השחזור דרך Ψ⁻¹(m_{n+1}, j_n). **אין נוסחה סגורה לנקודה יחידה** |
++| ‏Ψ_Θ (שקלול w_k, ‏λ) | **אין הגדרה סגורה**. המשקולות לא קבועים |
++| ‏extr (max / min) | פתוח: כיול |
++| ‏𝓗_k: חצאי-מרחב | מחושב: 2 הפרדות, 9 מעברים, 1,043,821 עד 10,590,561 מועמדים |
++| ‏𝓒_k: קונוסים | מחושב: 4 קונוסים, Mon→Sat ‏(9), ‏Thu→Tue ‏(9), ‏Sat→Mon ‏(9), ‏Sat→Thu ‏(12). לפחות 80 מועמדים |
++| ‏𝓔_k: הדרות | מחושב: 217 הדרות, כ-10.0 עד 10.86 מיליון מועמדים |
++| התנאי ‏(rank mod K)+1 ≤ x₄ | ‏P9 פתוח: עם z זה בדיוק M4, ועם rank, כפי שנכתב, זה לא M4 |
++
++### 1.3 מה נבדק על Γ, ומה יצא (כל השורות: [מאגר], והמספרים נקראו מקובצי הפלט)
++| בדיקה | סקריפט → פלט | תוצאה |
++|---|---|---|
++| אילוצי Θ מול קו בסיס מבני | ‏`final_decisions/calibration/circular_shift.py` → `shift_results.json`, לפי כלל שננעל מראש ב-`LOCKED_RULE.json` | ‏T_geo = 6 (4 קונוסים + 2 הפרדות): ‏**r = 686/1748**. ‏T_excl = 217: ‏**r = 204/1748**. סף ההחלטה: ‏≤ 1/100. **לא ניתן להבחין מקו הבסיס המבני** |
++| האם המעבר הוא פונקציה של מאפיין מצב | ‏`investigation8_v6/code/10_functional.py` → `out/10_functional.json` | ‏face→face, ‏(face, time class)→face, ‏j→j, ‏(j, time class)→j, ‏(j, f, inner, time class)→(…), ‏time class→v: **is_function = false בכולן** |
++| צעד 1,749: קבוצת המועמדים | ‏`step1749_rebuild/C1_build.py` | ‏**‎\|𝒞₁₇₄₉\| = 16,244,296** מצבים, מתוך ‏\|D\| = 16,273,488. שלושה מהתנאים הם זהויות |
++| צעד 1,749: פולינום מעל ℤ_q | ‏`C2_algebraic.py` → `out_C2_algebraic.txt` | 270 צירופים. ‏q = 7 (הרכיב C), סדר 3: עדי סתירה מפורשים, 2→3 (2011-03-15) מול 46→47 (2011-08-16). ביקורות שתולות: PASS |
++| ‏Mealy SAT | ‏Tomi2 C1/C1b/C1c [06 §10.8] | ‏**N17:** אין מכונה שמתאפסת ל-q₀ בכל בלוק. **N18:** עם התחלה חופשית אין מכונה עם k ≤ 16. ‏k = 17 נקטע |
++| משפחות העתקה | 06 §10.4 | תשע משפחות נשללו: אוטומורפיזמים, אפיניות, BM מעל GF(p), ‏C_{n+1} = f(C_n, h, slot) |
++| מגבלת אורך התיאור | 06 §10.5 | אין חזרה על מצב, ולכן כל טבלת חיפוש "מסבירה" את הנתונים. ‏L_max = 2,000 ביט |
++
++**`Γ̂` על כל 4,557 המעברים:** אין במאגר הרצה כזו (0 התאמות ל-Γ̂). אין גם מה להריץ, כי לפי §10.6 ‏Ψ_Θ ו-extr לא קבועים. מה שכן קיים מפורט בטבלה שלמעלה.
++
++---
++
++## 2. אימות מחדש על הנתונים הגולמיים [אומת כאן]
++קלט: `stage2_colex_formal.csv`, ‏sha256 ‏`fd6e00da…`, ‏4,558 שורות. הפלט המלא ב-`verify_core.out`.
++
++| טענה | תוצאה |
++|---|---|
++| ‏Z1: ‏φ_{n+1} ≡ φ_n + h_n (mod 7) | **4,557/4,557** |
++| 11 משטרים רציפים וזרים, 10 מעברי גבול | **כן** (טבלה ב-§3) |
++| ‏M1 | ‏4,557/4,558. החריגה היא רשומה 8316 (1983-04-19, ‏GMR4): העמודות שמורות כ-31, ‏34, ‏33. המאגר מתעד זאת ב-06 §2 ("נלקח כקבוצה ממוינת") |
++| ‏M3, ‏S1, ‏S2, ‏S4 | ‏4,558/4,558 בכל אחד |
++| ‏M4 בסוג I: ‏C ∉ x | ‏**2,036/2,036** |
++| ‏M4 ב-GMR10 וב-GMR11: ‏C ≤ x₄ | ‏221/221, ‏1,749/1,749. ‏max j = 3 |
++| ‏M4 ב-GMR9: ‏C ≤ x₅ | ‏549/549. ‏C ≤ x₄ נכשל ב-2 רשומות, ‏max j = 4 |
++| ‏GMR11: מצבים שונים | ‏**1,749/1,749** |
++| ‏GMR11: התלכדות ‏C ∈ x | ‏**294** |
++| ‏GMR11: ‏j_{n+1} = j_n | ‏**829/1,748**. ‏j משתנה ב-919 |
++| אי-הרחבה ‏‖Δy‖₁ ≤ ‖Δx‖₁ + \|ΔC\| | ‏**0 חריגות / 1,748** |
++| איזומטריה כש-j נשמר | ‏**829/829 בשוויון** |
++| **דיוק נוסף:** שוויון כש-j **משתנה** | יש שוויון גם ב-407 צעדים שבהם j משתנה (1,236 שוויונות בסך הכול). לכן "שוויון ⇔ j נשמר" אינו נכון. נכון רק הכיוון "j נשמר ⇒ שוויון" |
++| בלוקי A1a ב-GMR11 | ‏**(1001, 1, 48, 345, 191, 1, 82, 80)** |
++| מעברים בתוך בלוקים ב-GMR11 / ‏j נשמר בהם | ‏**1,741 / 828** (תואם ל-06 §10.6: ‏828 ו-913) |
++| בלוקים בכל המערכת / הפסקות בתוך משטר | ‏26 / 15 |
++
++---
++
++## 3. מבנה המערכת לפי שכבות (המשטרים בשם GMR)
++
++‏**𝓢 = (T, r, {Ω_r}, {M1–M4}, {S1–S5}, A1, Γ)** [06 §0]
++
++### 3.1 ערכות המערכת: רשומות, מרחבים, קידודים (סטטיים)
++- **רשומה** ‏ρ_n = (t_n, id_n, r_n, x_n, C_n), ‏n = 0..4,557. **מצב** ‏s_n = (x_n, C_n). ‏x הוא אובייקט אחד בלתי-נפרד, Q < W < E < R < T < Y (הגדרה 1.3).
++- **מרחבים:** ‏B = ℤ/7 × H. ‏D_r: ב-GMR11 ‏\|D\| = 16,273,488, ואחרי M4 ‏16,263,286. ‏Ω_r ⊆ D_r: ב-GMR11 ‏\|Ω\| = 16,211,398 [06 §10.5]. ‏P₁₂₈ = conv(Φ(D_GMR11)): ‏79 קודקודים, 128 פאות ב-7 משפחות.
++- **קידודים (חד-חד-ערכיים, לא מחוללים):** ‏g ∈ (N_A−6)Δ⁶; ‏m = Φ(x, C) ∈ (N_A−1)Δ⁷; ‏j = #{x_k < C}; ‏Ψ = (Φ, j); ‏rank (colex) ו-unrank; ‏z = K·rank + C − 1 ו-z⁻¹.
++
++### 3.2 מנגנון הזמן (T), חוקים Z1–Z4
++φ = (t − 1) mod 7, שני = 0. ‏Z1 [אומת 4,557/4,557]. ‏Z2: משבצות. ‏Z3: אין רשומה ביום טוב ב-GMR6–GMR11. ‏Z4: מונה. ‏week(t) = t − ((φ + 2) mod 7).
++**שתי מוסכמות φ במאגר:** ב-§4.10 ובאילוצי Θ, ‏φ = t mod 7 עם ראשון = 0 [06 §11]. ב-`s11.json`, שלישי = 0. כל מספר שקשור ל-𝓗, ‏𝓒 או 𝓔 צריך להיקרא לפי המוסכמה של קובץ המקור שלו.
++
++### 3.3 מנגנון המסגרת (r): פונקטור המשטרים [אומת]
++| משטר | טווח | רשומות | N_A | K | סוג |
++|---|---|---|---|---|---|
++| GMR1 | 1968-09-03 – 1971-11-30 | 170 | 39 | 39 | I |
++| GMR2 | 1971-12-07 – 1971-12-21 | 3 | 36 | 8 | II |
++| GMR3 | 1972-01-04 – 1982-01-12 | 521 | 39 | 39 | I |
++| GMR4 | 1982-01-19 – 1986-06-10 | 230 | 40 | 40 | I |
++| GMR5 | 1986-06-17 – 1990-11-06 | 230 | 42 | 42 | I |
++| GMR6 | 1990-11-13 – 1993-09-07 | 147 | 45 | 45 | I |
++| GMR7 | 1993-09-14 – 2000-07-04 | 354 | 49 | 49 | I |
++| GMR8 | 2000-07-08 – 2004-03-09 | 384 | 45 | 45 | I |
++| GMR9 | 2004-03-12 – 2009-02-24 | 549 | 34 | 10 | II |
++| GMR10 | 2009-02-28 – 2011-03-01 | 221 | 37 | 8 | II |
++| GMR11 | 2011-03-05 – 2026-11-07 | 1,749 | 37 | 7 | II |
++
++### 3.4 מנגנון אילוץ המרחב: M1–M4
++‏M1 [נקבע]. ‏M2: טווחים נצפים וחורים H_{r,k} [06 §5.3א, מחושב לכל משטר]. ‏M3. ‏M4 [אומת: §2].
++**הפרדה קשיחה:** ‏H_n (היסטוריה פעילה) ≠ H_{r,k} / Hol (חורים אסורים).
++
++### 3.5 מנגנון השימור והיציבות: S1–S5, ‏Y1–Y2
++‏S1–S4 [אומת], ‏S5 [נקבע], ‏Y1, ו-Y2 (10/10). אי-הרחבה ‏L2 ואיזומטריה ‏L3 [אומת]. **06 §10.3 קובע:** ‏L1–L4 הן זהויות של הקידוד. *"L1–L4 do not reduce the candidate set"*: כל 10,898,616 הנקודות נשארות מועמדות.
++
++### 3.6 מנגנון האיפוס וההיסטוריה: A1, ‏H_n
++‏A1 מפוצל לשתי רמות [06 §9.2, הכרעת בעלים 2026-12-03]: **A1a** מאפס את הזיכרון (גבול בלוק: מעבר משטר, או h ≥ 7 ב-GMR8–GMR11 / ‏h ≥ 14 ב-GMR1–GMR7). **A1b** מאפס מונה משבצות ומחלקה (שבוע עברי, 1 בינואר בתקופה השנתית). בלוקי GMR11 [אומת]: ‏(1001, 1, 48, 345, 191, 1, 82, 80).
++
++### 3.7 המחולל: מכפלה מוטה
++- **בסיס:** ‏θ(φ, Δ) = (φ + Δ) mod 7, ‏(N_A, K) = reg(date). דטרמיניסטי וסגור [נקבע, אומת דרך Z1].
++- **סיב:** ‏Γ(H_n, t_{n+1}). החוק מוגדר, וצורתו הסגורה **[מאגר: פתוח]** (§1).
++
++### 3.8 הגבלות על j, סיבים והתלכדות
++‏j ≤ 3 ב-GMR10–GMR11 ו-j ≤ 4 ב-GMR9 [אומת]. ‏294 התלכדויות [אומת]. לפי המאגר הן כולן על שפת הסימפלקס עם f = 1, ומחוץ להתלכדות f ≥ j + 1 (משפט הסיבים P-126, ‏`system_report/out/04_fibres.csv`). את טענת הסיב לא הרצתי מחדש.
++
++---
++
++## 4. פרשנות אפיסטמית, מעוגנת במה שנמצא
++
++| ציר | מה המערכת מקודדת, לפי המקורות |
++|---|---|
++| **חוקיות (Validity)** | התחביר הוא Ω_r = {M1–M4}. "האמת" שנשמרת היא שימורי סכום וצעד (S1–S4, ‏Δm ∈ A₇), סדר השרשרת, וצימוד C ל-x (M4). בכל המשטרים, 0 הפרות על הנתונים, מלבד רשומת האחסון 8316 |
++| **הקשר והיסטוריה** | ‏H_n הוא "שרשרת ההנחות" מאז A1a. הנתונים תומכים בכך שהמעבר אינו פונקציה של המצב לבדו: ב-`10_functional`, ‏is_function = false לכל מאפיין. ב-§10.3, N05–N06: אותו x עם המשך שונה. כל 1,749 המצבים שונים, כלומר אין חזרה בתוך ההקשר |
++| **מסגרת חיצונית (Context-Switching)** | ‏r(t) מחליף אקסיומות (N_A, ‏K, ‏M4, משבצות). ‏Y2 (10/10): הרשומה הראשונה אחרי גבול כבר מצייתת לכללים החדשים |
++| **אופק מידע** | ‏A1a סוגר את ההקשר. הבדיקה הישירה של מכונה שמתאפסת ל-q₀ בכל בלוק נכשלה (N17). איפוס של **הזיכרון הפעיל** אינו איפוס של **מצב פנימי קבוע**: זה מה שהמאגר מבחין בו ב-06 §10.8 |
++| **ההכרעה עצמה** | **המאגר מגדיר אותה כפתוחה.** אילוצי ההכרעה התלויים בזמן (6 גאומטריים ו-217 הדרות) לא נבדלים מקו בסיס של הזזות מעגליות (686/1748, ‏204/1748). כלל הבחירה (Ψ_Θ, ‏extr) לא כויל |
++
++---
++
++## 5. היכן הטקסט שסופק לא תואם את המאגר
++| בטקסט | במאגר / באימות |
++|---|---|
++| "6 אילוצים גאומטריים תלויי-זמן **שעמדו** בתנאי הגודל ובעקביות" | עמדו בתנאי הגודל (M ≥ 8/9). בכיול ההזזות: **686/1748, לא מובחנים מקו הבסיס** |
++| "שוויון מדויק ב-829 צעדים **שבהם** j_{n+1} = j_n" | נכון: ‏829/829. אבל יש עוד 407 צעדי שוויון שבהם j משתנה |
++| "הרצת Γ̂ על כל 4,557 המעברים" | אין Γ̂ במאגר (0 התאמות). ‏§10.6: ‏Ψ_Θ ו-extr לא קבועים |
++| ‏"(Q, Σ, Γ, δ, λ)" | לא מופיע במאגר. מופיעים δ_A ו-λ_A |
++| ‏"s_{n+1} ∈ Ω ⊆ Γ" | ‏Γ היא פונקציה. ‏Γ^pairs היא קבוצת 1,748 הזוגות. אלה שני אובייקטים שונים |
++| "M4 ב-S9: ‏C ≤ T" | נכון (549/549). שימו לב: ‏C ≤ R נכשל שם ב-2 רשומות |
++
++---
++**קבצים בתיקייה:** `verify_core.py` (קוד), ‏`verify_core.out` (פלט). להרצה: ‏`python3 -I verify_core.py stage2_colex_formal.csv`.
+diff --git a/recovery_gmr/verify_core.out b/recovery_gmr/verify_core.out
+new file mode 100644
+index 0000000..27f28b5
+--- /dev/null
++++ b/recovery_gmr/verify_core.out
+@@ -0,0 +1,31 @@
++records 4558 transitions 4557
++Z1 phi_{n+1}=phi_n+h_n mod 7: 4557/4557
++regime segments 11 distinct 11
++   GMR1 1968-09-03 1971-11-30 170 39 39
++   GMR2 1971-12-07 1971-12-21 3 36 8
++   GMR3 1972-01-04 1982-01-12 521 39 39
++   GMR4 1982-01-19 1986-06-10 230 40 40
++   GMR5 1986-06-17 1990-11-06 230 42 42
++   GMR6 1990-11-13 1993-09-07 147 45 45
++   GMR7 1993-09-14 2000-07-04 354 49 49
++   GMR8 2000-07-08 2004-03-09 384 45 45
++   GMR9 2004-03-12 2009-02-24 549 34 10
++   GMR10 2009-02-28 2011-03-01 221 37 8
++   GMR11 2011-03-05 2026-11-07 1749 37 7
++boundary transitions 10
++M1: 4557/4558
++M3 1<=C<=K: 4558/4558
++S1 sum g = N_A-6: 4558/4558
++S2 sum m = N_A-1: 4558/4558
++S4 z mod K = C-1: 4558/4558
++GMR9: n=549 max j=4 C<=x4: 547 C<=x5: 549
++GMR10: n=221 max j=3 C<=x4: 221 C<=x5: 221
++GMR11: n=1749 max j=3 C<=x4: 1749 C<=x5: 1749
++Type I (K=N_A) C not in x: 2036/2036
++GMR11 records 1749 transitions 1748 distinct states 1749
++GMR11 C in x (collision): 294
++GMR11 j_{n+1}=j_n: 829/1748  j changes: 919
++GMR11 non-expansion ||dy||<=||dx||+|dC| violations: 0 / 1748  equality: 1236  equality & same j: 829 /829
++GMR11 block lengths: [1001, 1, 48, 345, 191, 1, 82, 80]
++GMR11 within-block transitions: 1741  j kept within blocks: 828
++all-regime blocks: 26  gaps (h>=thr, no regime change): 15
+diff --git a/recovery_gmr/verify_core.py b/recovery_gmr/verify_core.py
+new file mode 100644
+index 0000000..dbf1ed1
+--- /dev/null
++++ b/recovery_gmr/verify_core.py
+@@ -0,0 +1,72 @@
++"""Independent re-run of core S-system checks on the raw colex table.
++Regimes are renamed S1..S11 -> GMR1..GMR11. Input: stage2_colex_formal.csv (4,558 rows)."""
++import csv, sys, datetime as dt
++from math import comb
++rows = list(csv.DictReader(open(sys.argv[1])))
++G = lambda s: 'GMR' + s[1:]
++R = []
++for r in rows:
++    x = tuple(int(r[k]) for k in 'QWERTy'); C = int(r['Abc'])
++    R.append(dict(t=dt.date.fromisoformat(r['date']).toordinal(), d=r['date'], id=int(r['id']),
++                  g=G(r['segment']), NA=int(r['N_A']), K=int(r['K']), x=x, C=C))
++out = []; P = lambda *a: out.append(' '.join(str(v) for v in a))
++n = len(R); P('records', n, 'transitions', n - 1)
++# Z1
++phi = lambda t: (t - 1) % 7  # Monday=0 with proleptic ordinal (0001-01-01 is Monday -> ordinal 1)
++z1 = sum((phi(R[i+1]['t']) - phi(R[i]['t']) - (R[i+1]['t'] - R[i]['t'])) % 7 == 0 for i in range(n-1))
++P('Z1 phi_{n+1}=phi_n+h_n mod 7:', f'{z1}/{n-1}')
++# regimes contiguous
++segs = []
++for r in R:
++    if not segs or segs[-1][0] != r['g']: segs.append([r['g'], r['d'], r['d'], 0, r['NA'], r['K']])
++    segs[-1][2] = r['d']; segs[-1][3] += 1
++P('regime segments', len(segs), 'distinct', len({s[0] for s in segs}))
++for s in segs: P('  ', *s)
++P('boundary transitions', sum(R[i]['g'] != R[i+1]['g'] for i in range(n-1)))
++# M1, M3, S1/S2 sums
++def m_of(x, C, NA):
++    y = sorted(x + (C,)); return [y[0]-1] + [y[i]-y[i-1] for i in range(1, 7)] + [NA - y[6]]
++def g_of(x, NA): return [x[0]-1] + [x[i]-x[i-1]-1 for i in range(1, 6)] + [NA - x[5]]
++ok = sum(all(x < y for x, y in zip(r['x'], r['x'][1:])) and all(k+1 <= r['x'][k] <= r['NA']-6+k+1 for k in range(6)) for r in R)
++P('M1:', f'{ok}/{n}')
++P('M3 1<=C<=K:', f"{sum(1 <= r['C'] <= r['K'] for r in R)}/{n}")
++P('S1 sum g = N_A-6:', f"{sum(sum(g_of(r['x'], r['NA'])) == r['NA']-6 for r in R)}/{n}")
++P('S2 sum m = N_A-1:', f"{sum(sum(m_of(r['x'], r['C'], r['NA'])) == r['NA']-1 for r in R)}/{n}")
++rank = lambda x: sum(comb(x[k]-1, k+1) for k in range(6))
++P('S4 z mod K = C-1:', f"{sum((r['K']*rank(r['x'])+r['C']-1) % r['K'] == r['C']-1 for r in R)}/{n}")
++j = lambda r: sum(v < r['C'] for v in r['x'])
++# M4
++for g in ('GMR9', 'GMR10', 'GMR11'):
++    sub = [r for r in R if r['g'] == g]
++    P(f'{g}: n={len(sub)} max j={max(j(r) for r in sub)} C<=x4: {sum(r["C"] <= r["x"][3] for r in sub)} C<=x5: {sum(r["C"] <= r["x"][4] for r in sub)}')
++T1 = [r for r in R if r['K'] == r['NA']]
++P('Type I (K=N_A) C not in x:', f"{sum(r['C'] not in r['x'] for r in T1)}/{len(T1)}")
++# ---- GMR11 ----
++S = [r for r in R if r['g'] == 'GMR11']; m = len(S)
++P('GMR11 records', m, 'transitions', m-1, 'distinct states', len({(r['x'], r['C']) for r in S}))
++dup = [r for r in S if r['C'] in r['x']]; P('GMR11 C in x (collision):', len(dup))
++same = [i for i in range(m-1) if j(S[i]) == j(S[i+1])]
++P('GMR11 j_{n+1}=j_n:', f'{len(same)}/{m-1}', ' j changes:', m-1-len(same))
++L1 = lambda a, b: sum(abs(u-v) for u, v in zip(a, b))
++def ys(r): return sorted(r['x'] + (r['C'],))
++viol = eq = eq_same = 0
++for i in range(m-1):
++    a, b = S[i], S[i+1]
++    lhs = L1(ys(a), ys(b)); rhs = L1(a['x'], b['x']) + abs(a['C']-b['C'])
++    viol += lhs > rhs; eq += lhs == rhs; eq_same += (lhs == rhs and i in same)
++P('GMR11 non-expansion ||dy||<=||dx||+|dC| violations:', viol, f'/ {m-1}', ' equality:', eq, ' equality & same j:', eq_same, f'/{len(same)}')
++# blocks (A1a: regime change, or h>=7 in GMR8-11 / h>=14 in GMR1-7)
++def brk(i):
++    h = R[i+1]['t'] - R[i]['t']; g = R[i+1]['g']
++    return R[i]['g'] != g or h >= (7 if int(g[3:]) >= 8 else 14)
++starts = [0] + [i+1 for i in range(n-1) if brk(i)]
++lens = [b - a for a, b in zip(starts, starts[1:] + [n])]
++i0 = next(i for i, r in enumerate(R) if r['g'] == 'GMR11')
++P('GMR11 block lengths:', [L for s, L in zip(starts, lens) if s >= i0])
++bl = {}; 
++for k, (s, L) in enumerate(zip(starts, lens)):
++    for q in range(s, s+L): bl[q] = k
++inb = [q for q in range(i0, n-1) if bl[q] == bl[q+1]]
++P('GMR11 within-block transitions:', len(inb), ' j kept within blocks:', sum(j(R[q]) == j(R[q+1]) for q in inb))
++P('all-regime blocks:', len(lens), ' gaps (h>=thr, no regime change):', sum(1 for i in range(n-1) if brk(i) and R[i]['g'] == R[i+1]['g']))
++print('\n'.join(out))
+-- 
+2.43.0
+

@@ -1,0 +1,72 @@
+transitions 4547
+
+=== (A) exact relations between consecutive records (counts over all 4547) ===
+C_{n+1}==C_n        : {'S1': 1, 'S2': 0, 'S3': 16, 'S4': 5, 'S5': 5, 'S6': 4, 'S7': 5, 'S8': 4, 'S9': 51, 'S10': 30, 'S11': 232, 'ALL': 353}
+x_{n+1}==x_n        : {'S1': 0, 'S2': 0, 'S3': 1, 'S4': 0, 'S5': 0, 'S6': 0, 'S7': 0, 'S8': 0, 'S9': 0, 'S10': 0, 'S11': 0, 'ALL': 1}
+C_{n+1} in x_n      : {'S1': 28, 'S2': 0, 'S3': 77, 'S4': 34, 'S5': 48, 'S6': 19, 'S7': 46, 'S8': 45, 'S9': 108, 'S10': 40, 'S11': 292, 'ALL': 737}
+C_n in x_{n+1}      : {'S1': 26, 'S2': 0, 'S3': 81, 'S4': 38, 'S5': 32, 'S6': 33, 'S7': 37, 'S8': 54, 'S9': 90, 'S10': 30, 'S11': 298, 'ALL': 719}
+j_{n+1}==j_n        : {'S1': 29, 'S2': 1, 'S3': 79, 'S4': 38, 'S5': 25, 'S6': 22, 'S7': 43, 'S8': 44, 'S9': 175, 'S10': 122, 'S11': 829, 'ALL': 1407}
+overlap |x_n ∩ x_{n+1}| distribution (ALL): {0: 1488, 1: 2020, 2: 836, 3: 190, 4: 12, 6: 1}
+    S1 {0: 55, 1: 74, 2: 34, 3: 6}
+    S2 {1: 1, 3: 1}
+    S3 {0: 162, 1: 232, 2: 104, 3: 19, 4: 2, 6: 1}
+    S4 {0: 87, 1: 97, 2: 34, 3: 11}
+    S5 {0: 93, 1: 96, 2: 34, 3: 6}
+    S6 {0: 64, 1: 59, 2: 21, 3: 2}
+    S7 {0: 151, 1: 138, 2: 57, 3: 7}
+    S8 {0: 150, 1: 169, 2: 52, 3: 11, 4: 1}
+    S9 {0: 147, 1: 245, 2: 116, 3: 39, 4: 1}
+    S10 {0: 62, 1: 89, 2: 58, 3: 11}
+    S11 {0: 517, 1: 820, 2: 326, 3: 77, 4: 8}
+type I: |(x∪C)_n ∩ (x∪C)_{n+1}| distribution: {0: 507, 1: 863, 2: 487, 3: 151, 4: 18, 5: 2, 7: 1}
+identical full records (seg,x,C) occurring twice: [[(690, '1981-12-22'), (691, '1981-12-29')]]
+repeated x inside a regime: [(('S3', (4, 7, 19, 28, 31, 32)), [(690, '1981-12-22', 18), (691, '1981-12-29', 18)]), (('S9', (5, 14, 15, 23, 25, 34)), [(2214, '2005-11-15', 7), (2559, '2008-12-02', 1)]), (('S10', (13, 14, 26, 32, 33, 36)), [(2762, '2010-09-21', 1), (2769, '2010-10-16', 2)])]
+
+=== (D) repeated x_n (or (x_n,C_n)) -> successor ===
+   ('S3', (4, 7, 19, 28, 31, 32)) -> [((4, 7, 19, 28, 31, 32), 18), ((4, 7, 12, 15, 27, 29), 21)]  equal successors: False
+   ('S9', (5, 14, 15, 23, 25, 34)) -> [((1, 4, 15, 22, 24, 33), 3), ((4, 7, 18, 21, 28, 30), 5)]  equal successors: False
+   ('S10', (13, 14, 26, 32, 33, 36)) -> [((4, 15, 20, 21, 27, 32), 7), ((8, 9, 21, 28, 32, 33), 8)]  equal successors: False
+
+=== (E) time as a dynamic law ===
+(seg,φ_n)->(φ_{n+1},h) (45, 24, 38)
+(seg,φ_n,nominal?)->(φ_{n+1},h) (58, 22, 51)
+nominal only (seg,φ_n)->(φ_{n+1},h): (15, 0, 15)
+shifted transitions: 772  (seg,φ_n)->(φ_{n+1},h) on shifted: (43, 22, 36)
+h values on shifted transitions: {2: 449, 3: 63, 4: 62, 5: 99, 6: 21, 7: 22, 8: 20, 9: 25, 11: 1, 12: 1, 13: 1, 14: 4, 21: 2, 33: 1, 39: 1}
+segment_{n+1} at boundaries: the 10 regime changes happen at t = ['1971-12-07', '1972-01-04', '1982-01-19', '1986-06-17', '1990-11-13', '1993-09-14', '2000-07-08', '2004-03-12', '2009-02-28', '2011-03-05']
+
+=== (B) functional-dependency search: (seg, inputs of n) -> output of n+1 ===
+tested (input subset, output) combinations: 4147
+combinations with 0 contradicting keys: 0
+
+per output: fewest contradicting keys relative to shared keys (best subset):
+   C_n1: subset ('x1_n', 'x6_n', 'rank_modK') keys=3482 contradicting=518 shared=561
+   dC: subset ('x1_n', 'x6_n', 'rank_modK') keys=3482 contradicting=517 shared=561
+   j_n1: subset ('x1_n', 'x6_n', 'sumx_modK') keys=3478 contradicting=374 shared=578
+   edge_n1: subset ('sumx_modK',) keys=323 contradicting=25 shared=314
+   x1_n1: subset ('j_n', 'sumx_modK', 'nominal') keys=1496 contradicting=595 shared=635
+   x6_n1: subset ('C_n', 'x1_n', 'x6_n') keys=3490 contradicting=513 shared=549
+   sumx_n1_modK: subset ('C_n', 'x6_n', 'sumx_modK') keys=3232 contradicting=498 shared=536
+   C_n1_mod2: subset ('x1_n', 'x6_n', 'id7_n') keys=3227 contradicting=478 shared=763
+   overlap: subset ('j_n', 'rank_modK') keys=1336 contradicting=444 shared=609
+   C_n1_in_x_n: subset ('x1_n', 'x6_n', 'id7_n') keys=3227 contradicting=268 shared=763
+   sumx_n1_mod2: subset ('j_n', 'sumx_modK') keys=1330 contradicting=394 shared=636
+
+=== (C) permutation families x_{n+1}=σ_key(x_n): pairs violating |x_n∩x_m| = |x_{n+1}∩x_{m+1}| ===
+  family T_[none] on x (6-set): same-key pairs=2048061 violating=1355783 regimes refuted=11/11
+  family T_[none] on x∪{C} (7-set, type I): same-key pairs=347214 violating=239991 regimes refuted=7/7
+  family T_[C_n] on x (6-set): same-key pairs=243940 violating=161876 regimes refuted=10/11
+  family T_[C_n] on x∪{C} (7-set, type I): same-key pairs=8265 violating=6021 regimes refuted=7/7
+  family T_[h_n] on x (6-set): same-key pairs=859577 violating=566672 regimes refuted=11/11
+  family T_[h_n] on x∪{C} (7-set, type I): same-key pairs=283728 violating=196564 regimes refuted=7/7
+  family T_[slot] on x (6-set): same-key pairs=773597 violating=509845 regimes refuted=11/11
+  family T_[slot] on x∪{C} (7-set, type I): same-key pairs=275431 violating=190916 regimes refuted=7/7
+  family T_[(C_n,h_n)] on x (6-set): same-key pairs=86655 violating=57455 regimes refuted=10/11
+  family T_[(C_n,h_n)] on x∪{C} (7-set, type I): same-key pairs=6869 violating=5026 regimes refuted=7/7
+  family T_[id_n mod 7] on x (6-set): same-key pairs=290649 violating=192821 regimes refuted=10/11
+  family T_[id_n mod 7] on x∪{C} (7-set, type I): same-key pairs=48747 violating=33828 regimes refuted=7/7
+  family T_[cls_n1] on x (6-set): same-key pairs=1627400 violating=1076666 regimes refuted=11/11
+  family T_[cls_n1] on x∪{C} (7-set, type I): same-key pairs=322905 violating=223457 regimes refuted=7/7
+  family T_[j_n] on x (6-set): same-key pairs=830565 violating=553370 regimes refuted=10/11
+  family T_[j_n] on x∪{C} (7-set, type I): same-key pairs=49619 violating=34333 regimes refuted=7/7
+DONE exit=0

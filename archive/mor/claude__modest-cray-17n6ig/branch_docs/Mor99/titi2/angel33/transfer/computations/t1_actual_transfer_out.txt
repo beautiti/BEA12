@@ -1,0 +1,14 @@
+transitions inside regime: 4547  type I: 2029  type II: 2518
+1  shared values |x_n ∩ x_{n+1}|: {0: 1488, 1: 2020, 2: 836, 3: 190, 4: 12, 6: 1}
+1b transitions with >=1 shared value: 3059 | total shared values summed over all transitions: 4316
+2  same value at same position x_k^{n+1}=x_k^n, per k: [437, 262, 202, 193, 227, 436]
+2b number of positions kept per transition: {0: 3096, 1: 1179, 2: 243, 3: 26, 4: 2, 6: 1}
+3  C_{n+1}=C_n: type I 40 of 2029 | type II 313 of 2518
+4  C_{n+1} ∈ x_n (C takes a value of the previous six): 737
+5  C_n ∈ x_{n+1} (previous C appears in the next six): 719
+6  type I: |(x_n∪{C_n}) ∩ (x_{n+1}∪{C_{n+1}})| : {0: 507, 1: 863, 2: 487, 3: 151, 4: 18, 5: 2, 7: 1}
+7  same gap at same index g_i^{n+1}=g_i^n, per i: [437, 402, 435, 377, 404, 386, 436]
+8  j_{n+1}=j_n: type I 280 of 2029 | type II 1127 of 2518
+9  edge (C∈x) at n and at n+1, type II: 79 | edge at n: 443
+10 transitions where NOTHING of (x,C) re-appears (no shared value, C changed, C_{n+1}∉x_n, C_n∉x_{n+1}): 946
+DONE

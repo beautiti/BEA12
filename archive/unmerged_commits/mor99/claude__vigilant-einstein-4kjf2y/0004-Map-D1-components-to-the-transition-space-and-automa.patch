@@ -1,0 +1,36 @@
+From bbba6bd5b0ea692c5c46535ea82025df2d3ca927 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 16:16:01 +0000
+Subject: [PATCH 4/6] Map D1 components to the transition-space and automaton
+ research (angel33), with permalinks
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa3afqUVZpSTTCkAQ8C
+---
+ master_synthesis/MASTER_SYNTHESIS.md | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/master_synthesis/MASTER_SYNTHESIS.md b/master_synthesis/MASTER_SYNTHESIS.md
+index 3f156fd..122147e 100644
+--- a/master_synthesis/MASTER_SYNTHESIS.md
++++ b/master_synthesis/MASTER_SYNTHESIS.md
+@@ -457,6 +457,16 @@ s_{n+1} = Γ(H_n, t_{n+1}),  s_{n+1} ∈ Ω_{r(t_{n+1})}
+ - **Γ₁ לא קשורה לשתיהן:** זו קבוצת ערכי הפלט, ולא מעבר.
+ - **γ באות קטנה היא סמל אחר.** היא מופיעה כקצב דעיכה, כמקדם ברגרסיה וכקוד Elias gamma, ואין לה קשר ל-Γ.
+ 
++**הרכיבים של D1 והמחקר שבוצע בפועל על כל אחד מהם** (ענף `titi2`, תיקייה `angel33/`):
++
++| רכיב | ההצעה שלך (מקור) | המחקר שבוצע | התוצאה | קישור |
++|---|---|---|---|---|
++| ‏t_{n+1} → Ω_{r(t)} | "הזמן t בוחר את Ω_n" | ‏`claude/REPORT.md` ‏Q-C | **חוק [ממצה]:** t קובע את Ω_n (משטר, N_A, ‏K, סוג). φ_{n+1} = φ_n + h_n mod 7 בכל הרשומות | [הצעה](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/USER_BRIEF_run3b.md?plain=1#L10-30); ‏[Q-C](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/claude/REPORT.md?plain=1#L120-136); ‏[maps3 §1](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/limit/maps3/REPORT_maps3.md?plain=1#L14-40) |
++| ‏H_n והאיפוס (A1) | עיקרון 8 (C003): זיכרון ומצב מתאפסים בכל פער Δ ≥ 7 | ‏maps3 ‏B19 (band / איפוסים); סדר k = 1..8 ב-Q-C | סדר k מגיע ל-0 סתירות רק כמו בבקרה (פיצול מפתחות), כלומר **לא נמצא** זיכרון שמכריע | [הצעה](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/PREVIOUS_USER_BRIEF_run2.md?plain=1#L51); ‏[Q-C](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/claude/REPORT.md?plain=1#L120-136) |
++| מרחב המעברים F_h(m_n) | ‏F_h(m_n) והבורר ψ ‏(USER_MESSAGE_maps4) | ‏maps2 ‏M3: בורר לא-מתפשט f_h | ‏F_h(m_n) = כל Ω. ‏M3 **[מופרך]** בכל 11 המשטרים | [הצעה](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/USER_MESSAGE_maps4.md?plain=1#L11-41); ‏[M3](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/limit/maps2/REPORT_maps2.md?plain=1#L142-160); ‏[סיכום maps2](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/limit/maps2/REPORT_maps2.md?plain=1#L7-23) |
++| ‏Γ כאוטומט δ: Q × Σ → Q | ‏BRIEF_maps3 פריט 13, ופריט 15 (הומומורפיזם) | ‏maps3 ‏B13 (Mealy מינימלי), ‏B15 | ‏B13: ב-S3–S11 **לא ניתן להכרעה** (בין החסמים, ללא דחיסה מעבר לבקרה). ‏B15: **[מופרך]** בכל המשטרים | [הצעה](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/BRIEF_maps3.md?plain=1#L31-33); ‏[B13](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/limit/maps3/REPORT_maps3.md?plain=1#L284-300); ‏[B15](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/limit/maps3/REPORT_maps3.md?plain=1#L320-337) |
++| צמצום התוכן של n+1 | ‏21 העתקות (BRIEF_maps3) | ‏maps3 ‏A1–A6, ‏B7–B21 | **אין צמצום תוכן קדימה** באף העתקה. רק רכיבי הזמן נקבעים קדימה | [maps3 §1](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/limit/maps3/REPORT_maps3.md?plain=1#L14-40) |
++
+ ---
+ 
+ ## 12. עוגנים, עקיבות וגבולות (Known מול Open)
+-- 
+2.43.0
+

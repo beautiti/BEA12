@@ -1,0 +1,143 @@
+
+==== 1a base_slot = n - (added records so far)  [researcher's definition]; CAL = index of the Tue/Sat calendar slot of the record
+   base_slot: parity agrees with the Tue/Sat slot of the record in 1219 of 1605 (Tue, Sat, replaced records)
+   CAL: parity agrees with the Tue/Sat slot of the record in 1605 of 1605 (Tue, Sat, replaced records)
+   base_slot - CAL changes at 12 records; dates: ['2019-06-11', '2019-08-13', '2020-04-25', '2020-05-02', '2020-10-20', '2023-10-24', '2025-04-15', '2025-06-21', '2025-06-28', '2025-10-09', '2025-10-11', '2026-03-07']
+
+==== 1b F3 / F5 consistency re-run on base_slot mod 2, base_slot mod 7, CAL mod 2, CAL mod 7
+-- C (ABC)
+   F3: base_slot mod 2                                        keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (base_slot mod 2, weekday, Delta d)                    keys   36 | repeated   25 | consistent    1 | contradictory   24 -> not a function
+   F5: next from (base_slot mod 2, current)                   keys   14 | repeated   14 | consistent    0 | contradictory   14 -> not a function
+   F5: next from (base_slot mod 2, current, previous)         keys   98 | repeated   98 | consistent    0 | contradictory   98 -> not a function
+   F3: base_slot mod 7                                        keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (base_slot mod 7, weekday, Delta d)                    keys   93 | repeated   68 | consistent    1 | contradictory   67 -> not a function
+   F5: next from (base_slot mod 7, current)                   keys   49 | repeated   49 | consistent    0 | contradictory   49 -> not a function
+   F5: next from (base_slot mod 7, current, previous)         keys  341 | repeated  334 | consistent    2 | contradictory  332 -> not a function
+   F3: CAL mod 2                                              keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (CAL mod 2, weekday, Delta d)                          keys   23 | repeated   15 | consistent    0 | contradictory   15 -> not a function
+   F5: next from (CAL mod 2, current)                         keys   14 | repeated   14 | consistent    0 | contradictory   14 -> not a function
+   F5: next from (CAL mod 2, current, previous)               keys   98 | repeated   98 | consistent    0 | contradictory   98 -> not a function
+   F3: CAL mod 7                                              keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (CAL mod 7, weekday, Delta d)                          keys   95 | repeated   67 | consistent    1 | contradictory   66 -> not a function
+   F5: next from (CAL mod 7, current)                         keys   49 | repeated   49 | consistent    0 | contradictory   49 -> not a function
+   F5: next from (CAL mod 7, current, previous)               keys  341 | repeated  333 | consistent    1 | contradictory  332 -> not a function
+-- Q
+   F3: base_slot mod 2                                        keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (base_slot mod 2, weekday, Delta d)                    keys   36 | repeated   25 | consistent    0 | contradictory   25 -> not a function
+   F5: next from (base_slot mod 2, current)                   keys   46 | repeated   42 | consistent    0 | contradictory   42 -> not a function
+   F5: next from (base_slot mod 2, current, previous)         keys  443 | repeated  281 | consistent    9 | contradictory  272 -> not a function
+   F3: base_slot mod 7                                        keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (base_slot mod 7, weekday, Delta d)                    keys   93 | repeated   68 | consistent    2 | contradictory   66 -> not a function
+   F5: next from (base_slot mod 7, current)                   keys  138 | repeated  121 | consistent    2 | contradictory  119 -> not a function
+   F5: next from (base_slot mod 7, current, previous)         keys  887 | repeated  393 | consistent   23 | contradictory  370 -> not a function
+   F3: CAL mod 2                                              keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (CAL mod 2, weekday, Delta d)                          keys   23 | repeated   15 | consistent    0 | contradictory   15 -> not a function
+   F5: next from (CAL mod 2, current)                         keys   45 | repeated   42 | consistent    0 | contradictory   42 -> not a function
+   F5: next from (CAL mod 2, current, previous)               keys  440 | repeated  278 | consistent   10 | contradictory  268 -> not a function
+   F3: CAL mod 7                                              keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (CAL mod 7, weekday, Delta d)                          keys   95 | repeated   67 | consistent    1 | contradictory   66 -> not a function
+   F5: next from (CAL mod 7, current)                         keys  137 | repeated  118 | consistent    1 | contradictory  117 -> not a function
+   F5: next from (CAL mod 7, current, previous)               keys  867 | repeated  390 | consistent   23 | contradictory  367 -> not a function
+-- Y
+   F3: base_slot mod 2                                        keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (base_slot mod 2, weekday, Delta d)                    keys   36 | repeated   25 | consistent    2 | contradictory   23 -> not a function
+   F5: next from (base_slot mod 2, current)                   keys   48 | repeated   40 | consistent    0 | contradictory   40 -> not a function
+   F5: next from (base_slot mod 2, current, previous)         keys  428 | repeated  273 | consistent   11 | contradictory  262 -> not a function
+   F3: base_slot mod 7                                        keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (base_slot mod 7, weekday, Delta d)                    keys   93 | repeated   68 | consistent    0 | contradictory   68 -> not a function
+   F5: next from (base_slot mod 7, current)                   keys  134 | repeated  109 | consistent    0 | contradictory  109 -> not a function
+   F5: next from (base_slot mod 7, current, previous)         keys  861 | repeated  379 | consistent   14 | contradictory  365 -> not a function
+   F3: CAL mod 2                                              keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (CAL mod 2, weekday, Delta d)                          keys   23 | repeated   15 | consistent    0 | contradictory   15 -> not a function
+   F5: next from (CAL mod 2, current)                         keys   47 | repeated   42 | consistent    0 | contradictory   42 -> not a function
+   F5: next from (CAL mod 2, current, previous)               keys  420 | repeated  278 | consistent   10 | contradictory  268 -> not a function
+   F3: CAL mod 7                                              keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (CAL mod 7, weekday, Delta d)                          keys   95 | repeated   67 | consistent    1 | contradictory   66 -> not a function
+   F5: next from (CAL mod 7, current)                         keys  134 | repeated  114 | consistent    0 | contradictory  114 -> not a function
+   F5: next from (CAL mod 7, current, previous)               keys  858 | repeated  387 | consistent   16 | contradictory  371 -> not a function
+-- rank mod 7
+   F3: base_slot mod 2                                        keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (base_slot mod 2, weekday, Delta d)                    keys   36 | repeated   25 | consistent    1 | contradictory   24 -> not a function
+   F5: next from (base_slot mod 2, current)                   keys   14 | repeated   14 | consistent    0 | contradictory   14 -> not a function
+   F5: next from (base_slot mod 2, current, previous)         keys   98 | repeated   98 | consistent    0 | contradictory   98 -> not a function
+   F3: base_slot mod 7                                        keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (base_slot mod 7, weekday, Delta d)                    keys   93 | repeated   68 | consistent    0 | contradictory   68 -> not a function
+   F5: next from (base_slot mod 7, current)                   keys   49 | repeated   49 | consistent    0 | contradictory   49 -> not a function
+   F5: next from (base_slot mod 7, current, previous)         keys  343 | repeated  332 | consistent    1 | contradictory  331 -> not a function
+   F3: CAL mod 2                                              keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (CAL mod 2, weekday, Delta d)                          keys   23 | repeated   15 | consistent    0 | contradictory   15 -> not a function
+   F5: next from (CAL mod 2, current)                         keys   14 | repeated   14 | consistent    0 | contradictory   14 -> not a function
+   F5: next from (CAL mod 2, current, previous)               keys   98 | repeated   98 | consistent    0 | contradictory   98 -> not a function
+   F3: CAL mod 7                                              keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (CAL mod 7, weekday, Delta d)                          keys   95 | repeated   67 | consistent    2 | contradictory   65 -> not a function
+   F5: next from (CAL mod 7, current)                         keys   49 | repeated   49 | consistent    0 | contradictory   49 -> not a function
+   F5: next from (CAL mod 7, current, previous)               keys  339 | repeated  327 | consistent    3 | contradictory  324 -> not a function
+-- j
+   F3: base_slot mod 2                                        keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (base_slot mod 2, weekday, Delta d)                    keys   36 | repeated   25 | consistent    3 | contradictory   22 -> not a function
+   F5: next from (base_slot mod 2, current)                   keys    8 | repeated    8 | consistent    0 | contradictory    8 -> not a function
+   F5: next from (base_slot mod 2, current, previous)         keys   30 | repeated   26 | consistent    1 | contradictory   25 -> not a function
+   F3: base_slot mod 7                                        keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (base_slot mod 7, weekday, Delta d)                    keys   93 | repeated   68 | consistent    7 | contradictory   61 -> not a function
+   F5: next from (base_slot mod 7, current)                   keys   28 | repeated   27 | consistent    0 | contradictory   27 -> not a function
+   F5: next from (base_slot mod 7, current, previous)         keys   91 | repeated   76 | consistent   11 | contradictory   65 -> not a function
+   F3: CAL mod 2                                              keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (CAL mod 2, weekday, Delta d)                          keys   23 | repeated   15 | consistent    1 | contradictory   14 -> not a function
+   F5: next from (CAL mod 2, current)                         keys    8 | repeated    8 | consistent    0 | contradictory    8 -> not a function
+   F5: next from (CAL mod 2, current, previous)               keys   29 | repeated   27 | consistent    1 | contradictory   26 -> not a function
+   F3: CAL mod 7                                              keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (CAL mod 7, weekday, Delta d)                          keys   95 | repeated   67 | consistent    9 | contradictory   58 -> not a function
+   F5: next from (CAL mod 7, current)                         keys   28 | repeated   28 | consistent    1 | contradictory   27 -> not a function
+   F5: next from (CAL mod 7, current, previous)               keys   90 | repeated   74 | consistent   10 | contradictory   64 -> not a function
+-- C in x
+   F3: base_slot mod 2                                        keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (base_slot mod 2, weekday, Delta d)                    keys   36 | repeated   25 | consistent    4 | contradictory   21 -> not a function
+   F5: next from (base_slot mod 2, current)                   keys    4 | repeated    4 | consistent    0 | contradictory    4 -> not a function
+   F5: next from (base_slot mod 2, current, previous)         keys    8 | repeated    8 | consistent    0 | contradictory    8 -> not a function
+   F3: base_slot mod 7                                        keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (base_slot mod 7, weekday, Delta d)                    keys   93 | repeated   68 | consistent   24 | contradictory   44 -> not a function
+   F5: next from (base_slot mod 7, current)                   keys   14 | repeated   14 | consistent    0 | contradictory   14 -> not a function
+   F5: next from (base_slot mod 7, current, previous)         keys   28 | repeated   28 | consistent    2 | contradictory   26 -> not a function
+   F3: CAL mod 2                                              keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (CAL mod 2, weekday, Delta d)                          keys   23 | repeated   15 | consistent    1 | contradictory   14 -> not a function
+   F5: next from (CAL mod 2, current)                         keys    4 | repeated    4 | consistent    0 | contradictory    4 -> not a function
+   F5: next from (CAL mod 2, current, previous)               keys    8 | repeated    8 | consistent    0 | contradictory    8 -> not a function
+   F3: CAL mod 7                                              keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (CAL mod 7, weekday, Delta d)                          keys   95 | repeated   67 | consistent   24 | contradictory   43 -> not a function
+   F5: next from (CAL mod 7, current)                         keys   14 | repeated   14 | consistent    0 | contradictory   14 -> not a function
+   F5: next from (CAL mod 7, current, previous)               keys   28 | repeated   28 | consistent    2 | contradictory   26 -> not a function
+-- boundary
+   F3: base_slot mod 2                                        keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (base_slot mod 2, weekday, Delta d)                    keys   36 | repeated   25 | consistent    1 | contradictory   24 -> not a function
+   F5: next from (base_slot mod 2, current)                   keys    4 | repeated    4 | consistent    0 | contradictory    4 -> not a function
+   F5: next from (base_slot mod 2, current, previous)         keys    8 | repeated    8 | consistent    0 | contradictory    8 -> not a function
+   F3: base_slot mod 7                                        keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (base_slot mod 7, weekday, Delta d)                    keys   93 | repeated   68 | consistent    8 | contradictory   60 -> not a function
+   F5: next from (base_slot mod 7, current)                   keys   14 | repeated   14 | consistent    0 | contradictory   14 -> not a function
+   F5: next from (base_slot mod 7, current, previous)         keys   28 | repeated   28 | consistent    0 | contradictory   28 -> not a function
+   F3: CAL mod 2                                              keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (CAL mod 2, weekday, Delta d)                          keys   23 | repeated   15 | consistent    0 | contradictory   15 -> not a function
+   F5: next from (CAL mod 2, current)                         keys    4 | repeated    4 | consistent    0 | contradictory    4 -> not a function
+   F5: next from (CAL mod 2, current, previous)               keys    8 | repeated    8 | consistent    0 | contradictory    8 -> not a function
+   F3: CAL mod 7                                              keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (CAL mod 7, weekday, Delta d)                          keys   95 | repeated   67 | consistent   10 | contradictory   57 -> not a function
+   F5: next from (CAL mod 7, current)                         keys   14 | repeated   14 | consistent    0 | contradictory   14 -> not a function
+   F5: next from (CAL mod 7, current, previous)               keys   28 | repeated   28 | consistent    0 | contradictory   28 -> not a function
+-- dim F
+   F3: base_slot mod 2                                        keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (base_slot mod 2, weekday, Delta d)                    keys   36 | repeated   25 | consistent    0 | contradictory   25 -> not a function
+   F5: next from (base_slot mod 2, current)                   keys   12 | repeated   11 | consistent    0 | contradictory   11 -> not a function
+   F5: next from (base_slot mod 2, current, previous)         keys   52 | repeated   47 | consistent    3 | contradictory   44 -> not a function
+   F3: base_slot mod 7                                        keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (base_slot mod 7, weekday, Delta d)                    keys   93 | repeated   68 | consistent    5 | contradictory   63 -> not a function
+   F5: next from (base_slot mod 7, current)                   keys   40 | repeated   36 | consistent    2 | contradictory   34 -> not a function
+   F5: next from (base_slot mod 7, current, previous)         keys  148 | repeated  119 | consistent   10 | contradictory  109 -> not a function
+   F3: CAL mod 2                                              keys    2 | repeated    2 | consistent    0 | contradictory    2 -> not a function
+   F3: (CAL mod 2, weekday, Delta d)                          keys   23 | repeated   15 | consistent    0 | contradictory   15 -> not a function
+   F5: next from (CAL mod 2, current)                         keys   12 | repeated   11 | consistent    0 | contradictory   11 -> not a function
+   F5: next from (CAL mod 2, current, previous)               keys   50 | repeated   47 | consistent    2 | contradictory   45 -> not a function
+   F3: CAL mod 7                                              keys    7 | repeated    7 | consistent    0 | contradictory    7 -> not a function
+   F3: (CAL mod 7, weekday, Delta d)                          keys   95 | repeated   67 | consistent    5 | contradictory   62 -> not a function
+   F5: next from (CAL mod 7, current)                         keys   39 | repeated   37 | consistent    1 | contradictory   36 -> not a function
+   F5: next from (CAL mod 7, current, previous)               keys  151 | repeated  120 | consistent    9 | contradictory  111 -> not a function

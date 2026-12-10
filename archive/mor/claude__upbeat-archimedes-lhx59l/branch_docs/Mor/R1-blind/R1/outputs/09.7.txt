@@ -1,0 +1,12 @@
+CHECK 09.7
+TASK: 09.7 לחשב את Max_Error_rank על כל השורות בקובץ.
+Definition: for every row of the full file, recompute rank and z from the raw xlsx values (x, Abc) using the row's segment parameters (N_A, K);
+compare with the csv columns, and decode z back to (x, Abc).
+rows in csv: 4558 ; rows in xlsx: 4558 ; matched on (id,date): 4558
+raw (xlsx) values identical to csv values: True
+raw rows whose six values are not in strictly increasing order: 1 [[8316, '1983-04-19', 'S4', 6, 12, 13, 31, 34, 33]]
+x is taken as the sorted raw sextuple (canonical element of Delta).
+without sorting, max |rank(raw order) - csv rank| = 165416
+
+=== Result ===
+Max_Error_rank (recomputed rank vs csv rank) = 0 ; decode z div K vs rank = 0

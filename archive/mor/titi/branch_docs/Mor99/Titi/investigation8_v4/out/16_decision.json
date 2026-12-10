@@ -1,0 +1,143 @@
+{
+ "verdict": "not A",
+ "components": [
+  "(phi_n, phi_n+1): phi and h jointly (h < 7 determined by the pair) - not separable",
+  "TRANS: transition constraint in the cells of the map (operator F)"
+ ],
+ "n_time_constraints": 4,
+ "time_constraints": [
+  {
+   "source": "10 proper cone of steps",
+   "ctype": "transition_classes",
+   "cls": "0->5|0",
+   "detail": {
+    "n": 9,
+    "counted": true,
+    "cone_is_whole_V0": false,
+    "basis_directions_not_in_cone": [
+     "+(e0-e7)",
+     "-(e0-e7)",
+     "+(e1-e7)",
+     "-(e1-e7)",
+     "+(e2-e7)",
+     "-(e2-e7)",
+     "+(e3-e7)",
+     "-(e3-e7)",
+     "+(e4-e7)",
+     "-(e4-e7)",
+     "+(e5-e7)",
+     "-(e5-e7)",
+     "+(e6-e7)",
+     "-(e6-e7)"
+    ],
+    "n_other_steps_outside_cone": 1734
+   }
+  },
+  {
+   "source": "10 proper cone of steps",
+   "ctype": "transition_classes",
+   "cls": "2->0|0",
+   "detail": {
+    "n": 12,
+    "counted": true,
+    "cone_is_whole_V0": false,
+    "basis_directions_not_in_cone": [
+     "-(e0-e7)",
+     "+(e1-e7)",
+     "+(e2-e7)",
+     "+(e3-e7)",
+     "-(e4-e7)",
+     "+(e5-e7)",
+     "-(e6-e7)"
+    ],
+    "n_other_steps_outside_cone": 857
+   }
+  },
+  {
+   "source": "10 proper cone of steps",
+   "ctype": "transition_classes",
+   "cls": "2->4|0",
+   "detail": {
+    "n": 9,
+    "counted": true,
+    "cone_is_whole_V0": false,
+    "basis_directions_not_in_cone": [
+     "+(e0-e7)",
+     "+(e1-e7)",
+     "+(e2-e7)",
+     "-(e2-e7)",
+     "-(e3-e7)",
+     "-(e4-e7)",
+     "-(e5-e7)",
+     "-(e6-e7)"
+    ],
+    "n_other_steps_outside_cone": 987
+   }
+  },
+  {
+   "source": "10 proper cone of steps",
+   "ctype": "transition_classes",
+   "cls": "4->2|0",
+   "detail": {
+    "n": 9,
+    "counted": true,
+    "cone_is_whole_V0": false,
+    "basis_directions_not_in_cone": [
+     "+(e0-e7)",
+     "-(e0-e7)",
+     "+(e1-e7)",
+     "-(e1-e7)",
+     "+(e2-e7)",
+     "-(e2-e7)",
+     "+(e3-e7)",
+     "-(e3-e7)",
+     "+(e4-e7)",
+     "-(e4-e7)",
+     "+(e5-e7)",
+     "-(e5-e7)",
+     "+(e6-e7)",
+     "-(e6-e7)"
+    ],
+    "n_other_steps_outside_cone": 1723
+   }
+  }
+ ],
+ "trans_constraints": [
+  {
+   "source": "13 absent j-transition (time-free)",
+   "detail": {
+    "a": 3,
+    "b": 3,
+    "row_steps": 24,
+    "states_with_b": 24
+   }
+  }
+ ],
+ "classes_below_size_condition": {
+  "phi_classes": [
+   "1"
+  ],
+  "transition_classes": [
+   "0->2|1",
+   "0->3|0",
+   "0->5|4",
+   "1->5|0",
+   "2->2|1",
+   "3->0|0",
+   "5->1|0",
+   "5->2|1",
+   "5->2|5",
+   "5->5|3"
+  ]
+ },
+ "h_ge7_classes_all_below_condition": true,
+ "set_invariant_quantities_excluded": [
+  "overall: support j",
+  "overall: support f",
+  "overall: support facets",
+  "overall: #faces",
+  "overall: RR(eps=0)",
+  "overall: I(S_n;S_n+1) bits (all states distinct)"
+ ],
+ "case_C_note": "M = Z7 x P128 x {0..6} has no floor(h/7) coordinate; relevant only to the 7 steps with h >= 7 (all in classes below the size condition)"
+}

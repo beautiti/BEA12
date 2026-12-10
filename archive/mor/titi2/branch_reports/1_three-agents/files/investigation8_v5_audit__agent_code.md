@@ -1,0 +1,20 @@
+# `investigation8_v5_audit/agent_code` (14 קבצים)
+
+[חזרה למפה](../FILES_MAP.md)
+
+| # | קובץ | סוג | גודל | commit אחרון |
+|---|---|---|---|---|
+| 1 | [02_space_D.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/02_space_D.py) | קוד | 1.4 KB | 2026-11-21 ‏`14eaea0` investigation8_v5_audit: agent codes batch 3 (02,03,05-10,12), rerun comparison  |
+| 2 | [03_P128.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/03_P128.py) | קוד | 5.8 KB | 2026-11-21 ‏`14eaea0` investigation8_v5_audit: agent codes batch 3 (02,03,05-10,12), rerun comparison  |
+| 3 | [05_permutations.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/05_permutations.py) | קוד | 1.0 KB | 2026-11-21 ‏`14eaea0` investigation8_v5_audit: agent codes batch 3 (02,03,05-10,12), rerun comparison  |
+| 4 | [06_state_geometry.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/06_state_geometry.py) | קוד | 1.6 KB | 2026-11-21 ‏`14eaea0` investigation8_v5_audit: agent codes batch 3 (02,03,05-10,12), rerun comparison  |
+| 5 | [07_facets_boundary.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/07_facets_boundary.py) | קוד | 6.2 KB | 2026-11-21 ‏`14eaea0` investigation8_v5_audit: agent codes batch 3 (02,03,05-10,12), rerun comparison  |
+| 6 | [08_hulls_barycenter.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/08_hulls_barycenter.py) | קוד | 5.6 KB | 2026-11-21 ‏`14eaea0` investigation8_v5_audit: agent codes batch 3 (02,03,05-10,12), rerun comparison  |
+| 7 | [09_steps_lags.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/09_steps_lags.py) | קוד | 6.1 KB | 2026-11-21 ‏`14eaea0` investigation8_v5_audit: agent codes batch 3 (02,03,05-10,12), rerun comparison  |
+| 8 | [10_skeleton.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/10_skeleton.py) | קוד | 5.6 KB | 2026-11-21 ‏`14eaea0` investigation8_v5_audit: agent codes batch 3 (02,03,05-10,12), rerun comparison  |
+| 9 | [11_cells_fibers_rho.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/11_cells_fibers_rho.py) | קוד | 6.4 KB | 2026-11-22 ‏`aad8988` v6: owner's gate rule (08_gate, verdict A; 2 borderline items documented); v5 au |
+| 10 | [12_transition_operator.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/12_transition_operator.py) | קוד | 5.1 KB | 2026-11-21 ‏`14eaea0` investigation8_v5_audit: agent codes batch 3 (02,03,05-10,12), rerun comparison  |
+| 11 | [13_theta_caseB.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/13_theta_caseB.py) | קוד | 4.7 KB | 2026-11-21 ‏`24c04c6` investigation8_v5_audit: completion batch (config, codes 13-15, outputs 01-04, 0 |
+| 12 | [14_feedback_caseC.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/14_feedback_caseC.py) | קוד | 4.7 KB | 2026-11-21 ‏`24c04c6` investigation8_v5_audit: completion batch (config, codes 13-15, outputs 01-04, 0 |
+| 13 | [15_decision.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/15_decision.py) | קוד | 2.7 KB | 2026-11-21 ‏`24c04c6` investigation8_v5_audit: completion batch (config, codes 13-15, outputs 01-04, 0 |
+| 14 | [config_v5.json](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/investigation8_v5_audit/agent_code/config_v5.json) | פלט/נתונים | 2.0 KB | 2026-11-21 ‏`24c04c6` investigation8_v5_audit: completion batch (config, codes 13-15, outputs 01-04, 0 |

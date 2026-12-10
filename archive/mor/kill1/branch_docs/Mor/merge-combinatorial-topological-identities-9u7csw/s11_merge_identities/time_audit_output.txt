@@ -1,0 +1,21 @@
+all records: 4558, dates 1968-09-03 .. 2026-11-07
+last record failing the filter: 2011-03-01 (id 2233, max x = 35, C = 8)
+SYS = 2505 = 1749 contiguous records from 2011-03-05 + 756 earlier records whose values pass the filter
+
+value ranges by period (measured):
+  1968-01-01..2004-03-31: n=2045, max x=49, C 1..49, C in x: 3 ; passing filter: 183 (C in x: 3)
+  2004-04-01..2008-12-31: n=525, max x=34, C 1..10, C in x: 90 ; passing filter: 361 (C in x: 59)
+  2009-01-01..2011-03-04: n=239, max x=37, C 1..9, C in x: 57 ; passing filter: 212 (C in x: 49)
+  2011-03-05..2026-11-07: n=1749, max x=37, C 1..7, C in x: 294 ; passing filter: 1749 (C in x: 294)
+
+SYS (n=2505):
+  records with r_i > 0, i=1..6: [979, 219, 33, 1, 0, 0]
+  exact ranks over Q: rank[Z] = 8 ; rank[Z,r] = 12 ; rank[Z,m] = 12
+  j counts: {0: 1526, 1: 760, 2: 186, 3: 32, 4: 1}
+
+from 2011-03-05 (n=1749):
+  records with r_i > 0, i=1..6: [676, 150, 24, 0, 0, 0]
+  exact ranks over Q: rank[Z] = 8 ; rank[Z,r] = 11 ; rank[Z,m] = 11
+  j counts: {0: 1073, 1: 526, 2: 126, 3: 24}
+
+records with j = 4: [('1972-08-29', [1, 2, 4, 6, 34, 36], 7)]

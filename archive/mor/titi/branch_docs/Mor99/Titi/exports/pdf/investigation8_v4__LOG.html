@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>investigation8_v4__LOG</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1 id="יומן-רישום-ומעקב-investigation8_v4-חקירה-8-גרסה-4">יומן רישום
+ומעקב: investigation8_v4 (חקירה 8, גרסה 4)</h1>
+<p>המבנה של התיקייה תואם את מה שהקוד מצפה לו: - <code>code/</code>: 18
+הקודים. סקריפט 18 סורק את התיקייה הזו. - <code>out/</code>: 18 הפלטים,
+כלומר התיקייה שמשתנה הסביבה <code>$OUT</code> מצביע עליה. -
+<code>18_manifest.py</code> מחפש את הנתונים בנתיב
+<code>code/../../../R1/data/stage2_colex_formal.csv</code>.</p>
+<h2 id="מעקב-קבלה-36-קבצים">מעקב קבלה (36 קבצים)</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>קוד</th>
+<th>התקבל</th>
+<th>פלט</th>
+<th>התקבל</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01</td>
+<td>01_states.py</td>
+<td>☑ אצווה 2</td>
+<td>01_states.csv</td>
+<td>☑ אצווה 4</td>
+</tr>
+<tr class="even">
+<td>02</td>
+<td>02_space_D.py</td>
+<td>☑ אצווה 2</td>
+<td>02_space_D.json</td>
+<td>☑ אצווה 4</td>
+</tr>
+<tr class="odd">
+<td>03</td>
+<td>03_P128.py</td>
+<td>☑ אצווה 2</td>
+<td>03_P128.json</td>
+<td>☑ אצווה 4</td>
+</tr>
+<tr class="even">
+<td>04</td>
+<td>04_time_classes.py</td>
+<td>☑ אצווה 2</td>
+<td>04_time_classes.json</td>
+<td>☑ אצווה 4</td>
+</tr>
+<tr class="odd">
+<td>05</td>
+<td>05_state_geometry.py</td>
+<td>☑ אצווה 2</td>
+<td>05_state_geometry.json</td>
+<td>☑ אצווה 3</td>
+</tr>
+<tr class="even">
+<td>06</td>
+<td>06_support.py</td>
+<td>☑ אצווה 2</td>
+<td>06_support.json</td>
+<td>☑ אצווה 4</td>
+</tr>
+<tr class="odd">
+<td>07</td>
+<td>07_universal_faces.py</td>
+<td>☑ אצווה 2</td>
+<td>07_universal_faces.json</td>
+<td>☑ אצווה 4</td>
+</tr>
+<tr class="even">
+<td>08</td>
+<td>08_hulls.py</td>
+<td>☑ אצווה 1</td>
+<td>08_hulls.json</td>
+<td>☑ אצווה 3</td>
+</tr>
+<tr class="odd">
+<td>09</td>
+<td>09_separation.py</td>
+<td>☑ אצווה 2</td>
+<td>09_separation.json</td>
+<td>☑ אצווה 3</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>10_steps.py</td>
+<td>☑ אצווה 1</td>
+<td>10_steps.json</td>
+<td>☑ אצווה 3</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>11_lags.py</td>
+<td>☑ אצווה 1</td>
+<td>11_lags.json</td>
+<td>☑ אצווה 3</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>12_skeleton.py</td>
+<td>☑ אצווה 1</td>
+<td>12_skeleton.json</td>
+<td>☑ אצווה 3</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>13_cells_fibers_rho.py</td>
+<td>☑ אצווה 1</td>
+<td>13_cells_fibers_rho.json</td>
+<td>☑ אצווה 3</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>14_invariance.py</td>
+<td>☑ אצווה 1</td>
+<td>14_invariance.json</td>
+<td>☑ אצווה 3</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>15_sigmaN.py</td>
+<td>☑ אצווה 1</td>
+<td>15_sigmaN.json</td>
+<td>☑ אצווה 3</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>16_decision.py</td>
+<td>☑ אצווה 1</td>
+<td>16_decision.json</td>
+<td>☑ אצווה 2</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>17_report.py</td>
+<td>☑ אצווה 1</td>
+<td>17_REPORT_v4.md</td>
+<td>☑ אצווה 2</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>18_manifest.py</td>
+<td>☑ אצווה 1</td>
+<td>18_MANIFEST.json</td>
+<td>☑ אצווה 3</td>
+</tr>
+</tbody>
+</table>
+<p>סטטוס: <strong>הושלם. התקבלו 36 מתוך 36 קבצים (18 קודים ו-18
+פלטים).</strong></p>
+<h2 id="יומן-פעולות">יומן פעולות</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>תאריך</th>
+<th>פעולה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2026-11-21</td>
+<td>יצרתי את התיקייה <code>investigation8_v4/</code> ואת תתי-התיקיות
+<code>code/</code> ו-<code>out/</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2026-11-21</td>
+<td>אצווה 1: קיבלתי, קראתי והעתקתי 10 קודים (08, 10–18) בשמותיהם
+המקוריים</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2026-11-21</td>
+<td>אצווה 2: קיבלתי, קראתי והעתקתי 8 קודים (01–07, 09) ו-2 פלטים
+(<code>16_decision.json</code>, <code>17_REPORT_v4.md</code>).
+<strong>כל 18 הקודים התקבלו.</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2026-11-21</td>
+<td>אצווה 3: קיבלתי 10 פלטים (05, 08–15, 18). בדקתי את ה-hash מול
+<code>18_MANIFEST.json</code>: <strong>כל 18 הקודים ו-12 הפלטים שהתקבלו
+תואמים (OK)</strong>, בלי אף אי-התאמה</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>2026-11-21</td>
+<td>אצווה 4: קיבלתי 6 פלטים (01–04, 06, 07). <strong>כל 36 הקבצים תואמים
+את המניפסט.</strong></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>2026-11-21</td>
+<td>אימות צולב מול <code>geometric_study/</code>:
+<code>03_P128.json</code> זהה לתעודה המאומתת (קודקודים באותו סדר, 128
+פאות, 465 צלעות, 2,915 סימפלקסים), ו-<code>01_states.csv</code> זהה
+לטבלת המצבים של <code>4_time_layer.txt</code>, שורה אחר שורה (תאריך, m,
+j, f)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>2026-11-21</td>
+<td>נכתב <code>SUMMARY.md</code>: ניתוח לכל אחד מ-18 זוגות הקוד-פלט,
+וסיכום פורמלי (הגדרות, אקסיומות, משפטים T1–T10, טענות E1–E11,
+הכרעה)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="הערות-ביניים-מקריאת-הקוד-טרם-אומתו-מול-הפלטים">הערות ביניים
+מקריאת הקוד (טרם אומתו מול הפלטים)</h2>
+<p>אלה הערות לבדיקה בלבד. הניתוח הסופי ייעשה אחרי שכל הפלטים יגיעו.</p>
+<ol type="1">
+<li><strong>08_hulls</strong>: נקודה צפה (Qhull ו-linprog, עם סף 1e-9)
+משמשת להכרעות הכלה וחיתוך, בלי תעודה רציונלית. זו נסיגה לעומת
+<code>4_time_layer.py</code> מהסט הקודם, שם נבדקה נקודת עד מדויקת.
+בנוסף, <code>intersect</code> בודק חיתוך <strong>לא ריק</strong> ולא
+חיתוך <strong>מלא-ממד</strong>, וזה קריטריון חלש יותר.</li>
+<li><strong>10_steps</strong>: גם החרוטים מוכרעים ב-linprog
+וב-<code>matrix_rank</code> בנקודה צפה. תנאי הגודל עדיין n ≥ 8, ולכן
+בעיית Wendel שזוהתה בסט הקודם (P(חרוט אמיתי | n = 9, d = 7) = 247/256)
+עדיין רלוונטית.</li>
+<li><strong>13_cells_fibers_rho</strong>: ההגדרה של ρ השתנתה מ-L1 (בסט
+הקודם) ל-L2 (‖Δm‖₂/‖Δu‖₂). המעבר מבוקר בעזרת ערכים סינגולריים של מטריצות
+התא A_j, וזה עקבי. הקוד מגדיר את TRANS כמעברי j שלא מופיעים, בתנאי ≥ 8
+צעדים בשורה ו-≥ 8 מצבים ביעד.</li>
+<li><strong>16_decision, הערה מהותית</strong>:
+<code>verdict = "A"</code> רק אם <code>not cons and not trans</code>.
+TRANS מוגדר במפורש כ<strong>חסר זמן</strong> (time-free), ובכל זאת הוא
+מספיק כדי להכריע “לא A”. כלומר אילוץ שאינו תלוי בזמן יכול להכריע בשאלת
+הצימוד לזמן. זה כשל קטגוריאלי שצריך לבדוק מול
+<code>16_decision.json</code>.</li>
+<li><strong>15_sigmaN</strong>: מבוסס על 999 תמורות אקראיות (seed
+20261121), כלומר דגימה. הוא מסומן “descriptive only” ומחוץ להכרעה, וזה
+עקבי עם <code>16_decision.py</code>, שלא קורא אותו.</li>
+<li><strong>14_invariance</strong>: “set_invariant” מוגדר לפי שם המפתח
+(<code>overall:</code>) ומאומת על 3 סידורים. זה תנאי הכרחי ולא הוכחה של
+אינווריאנטיות לכל Σ_N, אבל עבור הגדלים האלה האינווריאנטיות נכונה לפי
+ההגדרה.</li>
+<li><strong>18_manifest</strong>: קובץ הנתונים הוא
+<code>R1/data/stage2_colex_formal.csv</code>, ולא
+<code>jspreadsheet.xlsx</code> מהסט הקודם. צריך לבדוק שזו אותה אוכלוסייה
+(S11, N = 1,749).</li>
+<li><strong>17_report</strong>: מייצר את הדוח רק מפלטים 01–16. בדוח, Σ_N
+מוצג רק עבור המחלקות “phi 2”, “phi 5”, “phi 0”, “tr 2-&gt;5|0” ו-“tr
+5-&gt;2|0”. נראה ש-φ כאן מוגדר במוסכמה אחרת מהסט הקודם (שם φ = 2 היה
+שלישי ו-φ = 6 שבת). צריך לאמת מול
+<code>04_time_classes.json</code>.</li>
+</ol>
+<h2 id="הערות-ביניים-מאצווה-2-מאומתות-מול-16-ו-17">הערות ביניים מאצווה 2
+(מאומתות מול 16 ו-17)</h2>
+<ol start="9" type="1">
+<li><strong>מוסכמת φ, אומת</strong>: בגרסה הזו t נמדד בימים מאז
+1970-01-01, שהיה יום חמישי. לכן φ: 0 = חמישי, 1 = שישי, 2 = שבת, 3 =
+ראשון, 4 = שני, 5 = שלישי, 6 = רביעי. גדלי המחלקות זהים לסט הקודם (Tue
+760, Sat 757, Thu 164, Sun 37, Wed 21, Mon 9, Fri 1), וכך גם ספירות j
+ו-f והתפלגויות הנורמות. ⇒ <strong>זו אותה אוכלוסייה (S11, N = 1,749)
+מקובץ מקור אחר.</strong></li>
+<li><strong>ההכרעה “לא A”</strong> נשענת על 4 חרוטי צעדים ועל אילוץ
+TRANS אחד:
+<ul>
+<li>החרוטים: <code>0-&gt;5|0</code> (Thu→Tue, n = 9),
+<code>2-&gt;0|0</code> (Sat→Thu, n = 12), <code>2-&gt;4|0</code>
+(Sat→Mon, n = 9) ו-<code>4-&gt;2|0</code> (Mon→Sat, n = 9). אלה בדיוק 4
+החרוטים מהסט הקודם.</li>
+<li>לפי Wendel, P(חרוט אמיתי) היא 247/256 עבור n = 9 ו-743/1024 עבור n =
+12. ההסתברות שכל ארבעתם יוצאו אמיתיים בלי שום צימוד היא ≈ 0.965³·0.726 ≈
+0.65. ⇒ הממצא צפוי.</li>
+<li>אצל <code>0-&gt;5|0</code> ו-<code>4-&gt;2|0</code> אף אחד מ-14
+כיווני הבסיס ±(e_i − e_7) אינו בחרוט. זה צפוי עבור 9 וקטורים ב-ℝ⁷.</li>
+</ul></li>
+<li><strong>אילוץ TRANS (3→3 לא מופיע) צפוי, וההכרעה עליו לוקה בכשל
+קטגוריאלי. אומת.</strong>
+<ul>
+<li>לשורה j = 3 יש 24 צעדים, ו-24 מצבים מקבלים j = 3. תחת אי-תלות, מספר
+המעברים 3→3 הצפוי הוא ≈ 24·24/1749 ≈ 0.33, ולכן P(0 מעברים) ≈ e^{−0.33}
+≈ 0.72. היעדרות היא התוצאה הסבירה.</li>
+<li>האילוץ מסומן במפורש “time-free”, ובכל זאת הוא לבדו מספיק ל”לא
+A”.</li>
+</ul></li>
+<li><strong>הפרדות</strong>: בגרסה הזו מחלקות המעבר מופרדות לפי
+<strong>מצבי ההגעה</strong> m_{n+1} ולא לפי וקטורי הצעד v_n. לכן יש 0
+הפרדות מתוך 66, לעומת 2 הפרדות צעדים בסט הקודם. ההבדל נובע מהגדרה, לא
+מנתונים.</li>
+<li><strong>09, עובדות הסימפלקס</strong>: הקוד בודק על נקודות אקראיות
+(seed 0) משפט כללי (רדון, והפרדה של 8 נקודות בלתי תלויות אפינית). זו
+המחשה ולא הוכחה. ההוכחה היא המשפט עצמו. נמצאה חלוקת רדון אחת בדיוק ([0,
+1, 3, 5]), וזה עקבי עם יחידות חלוקת רדון ל-d+2 נקודות במצב כללי. ובכל
+זאת, רדון לא מצדיק את תנאי הגודל (ראו את
+<code>geometric_study/SUMMARY.md</code>, סעיף ה’).</li>
+<li><strong>ρ ב-L2</strong>: הערך המקסימלי הוא 1.85 &gt; 1. כלומר
+“כיווץ” הוא תכונה שתלויה בנורמה: ב-L1 ρ ≤ 1 תמיד (סט קודם), וב-L2 לא.
+החסם על ידי ערכים סינגולריים בתוך תא אומת (True).</li>
+<li><strong>09, הפרדה</strong>: אם נמצא על-מישור, התעודה מדויקת
+(בשלמים). אבל “לא ניתן להפריד” נקבע לפי אי-היתכנות של LP בנקודה צפה
+(highs), בלי תעודה מדויקת (Farkas). בסט הקודם זה נעשה ב-cdd/GMP מדויק.
+כאן כל 81 הזוגות יצאו “לא”, והם נשענים על נקודה צפה.</li>
+<li><strong>08, חיתוכים</strong>: 30 מתוך 30 (φ) ו-132 מתוך 132 (מעברים)
+לא ריקים. “עקביים” רק 20 ו-56, כי זוג בלי אף בלוק שעומד בתנאי נספר כלא
+עקבי (<code>len(blk) &gt; 0</code>). זו לא סתירה אלא היעדר מידע.</li>
+</ol>
+<h2 id="הערות-מאצווה-3-פלטים">הערות מאצווה 3 (פלטים)</h2>
+<ol start="17" type="1">
+<li><strong>שרשרת משמורת</strong>: המניפסט מאשר שכל קוד ייצר פלט אחד
+בדיוק. כל ה-hash-ים של מה שהתקבל תואמים. קובץ הנתונים הוא
+<code>stage2_colex_formal.csv</code> עם sha256
+<code>fd6e00da…eb7e</code>.</li>
+<li><strong>05</strong>: 1,749 מצבים. התפלגות |T| ו-d זהה לסט הקודם (820
+פנימיים, 554 על פאה אחת, …). יש 133 פאות מינימליות שונות, ו-77 מתוך 128
+הפאות נפגעות לפחות פעם אחת. <strong>רק 91 מתוך 2,915 סימפלקסים</strong>
+משמשים “סימפלקס נושא”: כל נקודה משויכת לסימפלקס הראשון בסדר הלקסיקוגרפי
+שמכיל אותה, וזה מטה את השיוך לסימפלקסים שמכילים את הקודקוד המינימלי
+(תכונה של טריאנגולציית pulling, לא של הנתונים).</li>
+<li><strong>11, אומת</strong>: cos(lag 1) = −0.459, ובכל lag גדול מזה
+|cos| &lt; 0.02. גם לפי Δt: עבור dt ≤ 4 (צעדים עוקבים) הערכים הם −0.36
+עד −0.48, ועבור dt ≥ 6 הם ≈ 0. זו בדיוק החתימה של מצבים בלתי תלויים: E
+cos(v_n, v_{n+1}) ≈ −½. D₁ שטוח (≈ 32) לכל k ולכל Δt.</li>
+<li><strong>15 (Σ_N)</strong>: בכל המחלקות הערך הנצפה
+<strong>בתוך</strong> הטווח [min, max] של 999 התמורות. אף מחלקה לא
+חורגת. זה עקבי עם אי-תלות בזמן. (זה תיאורי בלבד ומחוץ להכרעה, לפי
+הקוד.)</li>
+<li><strong>14</strong>: 56 גדלים: 6 אינווריאנטיים לקבוצה, 27 של סדר
+בלבד ו-29 תלויי-סריג. j, f ו-[C ∈ x] אינווריאנטיים תחת g(v) = v²
+(True).</li>
+<li><strong>12</strong>: קוטר השלד הוא 3. d_P = {0: 1669, 1: 77, 2: 2},
+זהה לסט הקודם. d_T = {0: 1490, 1: 243, 2: 15}.</li>
+<li><strong>13</strong>: הערכים הסינגולריים של A_j זהים לכל j: σ ∈
+[0.390, 1.962] = 2 sin(kπ/16), k = 1..7 (מטריצת הפרשים). כל ρ בתוך תא
+נמצא בטווח הזה.</li>
+<li><strong>08</strong>: נקודות העד לחיתוך מעוגלות ל-6 ספרות ואינן
+מאומתות בחשבון מדויק. אף אחד מקודקודי P₁₂₈ אינו נקודה של E
+(<code>P_vertices_in_E</code> = 0 בכל המחלקות).</li>
+</ol>
+</body>
+</html>

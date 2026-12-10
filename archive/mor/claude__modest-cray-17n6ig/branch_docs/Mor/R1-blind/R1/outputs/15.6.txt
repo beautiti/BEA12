@@ -1,0 +1,11 @@
+CHECK 15.6
+TASK: 15.6 למצוא את מבנה המסלולים של Canonical Shift Operator T_can: מספר המסלולים ואורכם.
+
+=== Definition ===
+T_can(x, Abc) = (sort((x mod N_A) + 1), (Abc mod K) + 1): cyclic unit translation on Z_N_A for the values of x and on Z_K for Abc.
+T on Delta is a permutation: True
+T^37 = identity on Delta: True ; fixed points of T: 0
+orbits on Delta: 62832 ; orbit lengths: {37: 62832}
+orbit on K: one cycle of length 7
+orbit length on D = lcm(37, 7) = 259 for every state ; number of orbits on D = 16273488 / 259 = 62832
+additional: address shift z -> z+1 mod |D| has 1 orbit of length 16273488

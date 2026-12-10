@@ -1,0 +1,34 @@
+From 41e4814f37c5237b9e5a8dfb5b31b365a4689b38 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 20:23:10 +0000
+Subject: [PATCH 07/77] limit detached runs still active: snapshot outputs,
+ correct log
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel33/SUPERVISOR_LOG.md                  | 1 +
+ angel33/limit/computations/05_mealy_S9.out | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/angel33/SUPERVISOR_LOG.md b/angel33/SUPERVISOR_LOG.md
+index d31b9c1..52e103c 100644
+--- a/angel33/SUPERVISOR_LOG.md
++++ b/angel33/SUPERVISOR_LOG.md
+@@ -7,3 +7,4 @@
+ | 2026-12-01 20:19 | Claude: מבחן הזמן כקלט (cp4), בעקבות שאלת המשתמשת. הריצה הסתיימה (DONE). |
+ | 2026-12-01 20:20 | המשתמשת עצרה את הסוכן limit. נשמרו קבצי החישוב שלו (00–07). דוח LIMIT_REPORT ותיעוד הריצה לא נכתבו. לא נשארו תהליכים פעילים. |
+ | 2026-12-01 20:22 | Claude: מיפוי שיטתי של המערכת (system_map/SYSTEM_MAP.md + m1_map). הריצה הסתיימה (DONE). |
++| 2026-12-01 20:23 | תיקון: נמצאו 9 ריצות Mealy מנותקות של limit שעדיין רצות (05_mealy S1,S7,S8,S9,S10 ו-05b S7–S10), אף שקודם נרשם שאין תהליכים פעילים. לא נעצרו. |
+diff --git a/angel33/limit/computations/05_mealy_S9.out b/angel33/limit/computations/05_mealy_S9.out
+index a1c50e5..499ff06 100644
+--- a/angel33/limit/computations/05_mealy_S9.out
++++ b/angel33/limit/computations/05_mealy_S9.out
+@@ -10,3 +10,4 @@ segment S9: blocks 3, output steps 546, inputs 13, output alphabet 10
+   k=9: UNSAT  vars=7137 clauses=78696  time=32.3s
+   k=10: UNSAT  vars=8060 clauses=96709  time=24.9s
+   k=11: UNSAT  vars=9009 clauses=116731  time=6.0s
++  k=12: UNSAT  vars=9984 clauses=138801  time=235.3s
+-- 
+2.43.0
+

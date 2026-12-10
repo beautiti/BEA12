@@ -1,0 +1,42 @@
+[    1.0s] objects built
+[  117.7s] Sigma_N main done
+[  140.0s] rotations done
+[ 1522.8s] PHI_HULL done
+[ 1523.0s] inference done: A
+[ 1604.5s] power done
+/home/user/Mor/investigation8_time_coupling/run.py:132: RuntimeWarning: Mean of empty slice
+  o["H: mean||v||_1(h>=7) - mean||v||_1(h in {3,4})"] = L1[h >= 7].mean() - L1[(h == 3) | (h == 4)].mean()
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+[ 1690.6s] sensitivity done
+[ 1690.8s] VERDICT: A
+[ 1690.8s] {
+ "PHI": {
+  "n_stats": 16,
+  "min_p_WY": 0.2008,
+  "alpha_family": 0.0125,
+  "deviates": false,
+  "deviating": []
+ },
+ "PHI_HULL": {
+  "n_stats": 21,
+  "min_p_WY": 0.337,
+  "alpha_family": 0.0125,
+  "deviates": false,
+  "deviating": []
+ },
+ "H": {
+  "n_stats": 22,
+  "min_p_WY": 0.8322,
+  "alpha_family": 0.0125,
+  "deviates": false,
+  "deviating": []
+ },
+ "TRANS": {
+  "n_stats": 13,
+  "min_p_WY": 0.9126,
+  "alpha_family": 0.0125,
+  "deviates": false,
+  "deviating": []
+ }
+}

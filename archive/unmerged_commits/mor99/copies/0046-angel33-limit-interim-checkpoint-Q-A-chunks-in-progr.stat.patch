@@ -1,0 +1,2393 @@
+From 7e7aefa0a678087df67a95792479459e87a15d7c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 07:29:40 +0000
+Subject: [PATCH] angel33/limit: interim checkpoint (Q-A chunks in progress,
+ algebra complete)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa4Uw6PSd9FwstGsaHr
+
+ angel33/limit/LOG.md                           |   100 +
+ angel33/limit/code/engine.py                   |    14 +
+ angel33/limit/code/r04_qa.py                   |    21 +-
+ angel33/limit/code/r06_simplex.py              |   162 +
+ angel33/limit/code/r07_laws.py                 |    86 +
+ angel33/limit/code/r08_qa_summary.py           |    91 +
+ angel33/limit/code/r09_within.py               |    58 +
+ angel33/limit/code/r10_report.py               |   151 +
+ angel33/limit/code/report_template.txt         |   156 +
+ angel33/limit/out/algebra/algebra_S10.json     |   963 ++
+ angel33/limit/out/algebra/algebra_S11.json     |   985 ++
+ angel33/limit/out/algebra/algebra_S3.json      |   996 ++
+ angel33/limit/out/algebra/algebra_S4.json      |   941 ++
+ angel33/limit/out/algebra/algebra_S5.json      |   963 ++
+ angel33/limit/out/algebra/algebra_S6.json      |  1029 ++
+ angel33/limit/out/algebra/algebra_S7.json      |   974 ++
+ angel33/limit/out/algebra/algebra_S8.json      |   919 ++
+ angel33/limit/out/algebra/algebra_S9.json      |  1040 ++
+ angel33/limit/out/algebra/algebra_summary.json |   786 ++
+ angel33/limit/out/laws/laws_S1.json            |   220 +
+ angel33/limit/out/laws/laws_S10.json           |   269 +
+ angel33/limit/out/laws/laws_S11.json           |   285 +
+ angel33/limit/out/laws/laws_S2.json            |   107 +
+ angel33/limit/out/laws/laws_S3.json            |   246 +
+ angel33/limit/out/laws/laws_S4.json            |   310 +
+ angel33/limit/out/laws/laws_S5.json            |   305 +
+ angel33/limit/out/laws/laws_S6.json            |   282 +
+ angel33/limit/out/laws/laws_S7.json            |   332 +
+ angel33/limit/out/laws/laws_S8.json            |   260 +
+ angel33/limit/out/laws/laws_S9.json            |   235 +
+ angel33/limit/out/laws/laws_summary.json       |  1556 +++
+ angel33/limit/out/qa/S1/chunk056.agg.json      |   617 ++
+ angel33/limit/out/qa/S1/chunk056.csv.gz        |   Bin 0 -> 583498 bytes
+ angel33/limit/out/qa/S1/chunk056.done          |     1 +
+ angel33/limit/out/qa/S1/chunk057.agg.json      |   617 ++
+ angel33/limit/out/qa/S1/chunk057.csv.gz        |   Bin 0 -> 580413 bytes
+ angel33/limit/out/qa/S1/chunk057.done          |     1 +
+ angel33/limit/out/qa/S1/chunk058.agg.json      |   617 ++
+ angel33/limit/out/qa/S1/chunk058.csv.gz        |   Bin 0 -> 581707 bytes
+ angel33/limit/out/qa/S1/chunk058.done          |     1 +
+ angel33/limit/out/qa/S1/chunk059.agg.json      |   617 ++
+ angel33/limit/out/qa/S1/chunk059.csv.gz        |   Bin 0 -> 561078 bytes
+ angel33/limit/out/qa/S1/chunk059.done          |     1 +
+ angel33/limit/out/qa/S1/chunk060.agg.json      |   617 ++
+ angel33/limit/out/qa/S1/chunk060.csv.gz        |   Bin 0 -> 536741 bytes
+ angel33/limit/out/qa/S1/chunk060.done          |     1 +
+ angel33/limit/out/qa/S1/chunk061.agg.json      |   617 ++
+ angel33/limit/out/qa/S1/chunk061.csv.gz        |   Bin 0 -> 457138 bytes
+ angel33/limit/out/qa/S1/chunk061.done          |     1 +
+ angel33/limit/out/qa/S1/chunk062.agg.json      |   617 ++
+ angel33/limit/out/qa/S1/chunk062.csv.gz        |   Bin 0 -> 348265 bytes
+ angel33/limit/out/qa/S1/chunk062.done          |     1 +
+ angel33/limit/out/qa/S1/chunk063.agg.json      |   617 ++
+ angel33/limit/out/qa/S1/chunk063.csv.gz        |   Bin 0 -> 266081 bytes
+ angel33/limit/out/qa/S1/chunk063.done          |     1 +
+ angel33/limit/out/qa/S1/manifest.json          |    66 +
+ angel33/limit/out/qa/S1/qa_summary_S1.json     | 10061 ++++++++++++++++++
+ angel33/limit/out/qa/S11/chunk000.agg.json     |  1233 +++
+ angel33/limit/out/qa/S11/chunk000.csv.gz       |   Bin 0 -> 214802 bytes
+ angel33/limit/out/qa/S11/chunk000.done         |     1 +
+ angel33/limit/out/qa/S11/chunk001.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk001.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk001.done         |     1 +
+ angel33/limit/out/qa/S11/chunk002.agg.json     |   619 ++
+ angel33/limit/out/qa/S11/chunk002.csv.gz       |   Bin 0 -> 214649 bytes
+ angel33/limit/out/qa/S11/chunk002.done         |     1 +
+ angel33/limit/out/qa/S11/chunk003.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk003.csv.gz       |   Bin 0 -> 1156377 bytes
+ angel33/limit/out/qa/S11/chunk003.done         |     1 +
+ angel33/limit/out/qa/S11/chunk004.agg.json     |   619 ++
+ angel33/limit/out/qa/S11/chunk004.csv.gz       |   Bin 0 -> 901763 bytes
+ angel33/limit/out/qa/S11/chunk004.done         |     1 +
+ angel33/limit/out/qa/S11/chunk005.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk005.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk005.done         |     1 +
+ angel33/limit/out/qa/S11/chunk006.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk006.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk006.done         |     1 +
+ angel33/limit/out/qa/S11/chunk007.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk007.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk007.done         |     1 +
+ angel33/limit/out/qa/S11/chunk008.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk008.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk008.done         |     1 +
+ angel33/limit/out/qa/S11/chunk009.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk009.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk009.done         |     1 +
+ angel33/limit/out/qa/S11/chunk010.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk010.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk010.done         |     1 +
+ angel33/limit/out/qa/S11/chunk011.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk011.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk011.done         |     1 +
+ angel33/limit/out/qa/S11/chunk012.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk012.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk012.done         |     1 +
+ angel33/limit/out/qa/S11/chunk013.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk013.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk013.done         |     1 +
+ angel33/limit/out/qa/S11/chunk014.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk014.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk014.done         |     1 +
+ angel33/limit/out/qa/S11/chunk015.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk015.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk015.done         |     1 +
+ angel33/limit/out/qa/S11/chunk016.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk016.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk016.done         |     1 +
+ angel33/limit/out/qa/S11/chunk017.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk017.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk017.done         |     1 +
+ angel33/limit/out/qa/S11/chunk018.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk018.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk018.done         |     1 +
+ angel33/limit/out/qa/S11/chunk019.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk019.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk019.done         |     1 +
+ angel33/limit/out/qa/S11/chunk020.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk020.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk020.done         |     1 +
+ angel33/limit/out/qa/S11/chunk021.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk021.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk021.done         |     1 +
+ angel33/limit/out/qa/S11/chunk022.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk022.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk022.done         |     1 +
+ angel33/limit/out/qa/S11/chunk023.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk023.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk023.done         |     1 +
+ angel33/limit/out/qa/S11/chunk024.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk024.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk024.done         |     1 +
+ angel33/limit/out/qa/S11/chunk025.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk025.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk025.done         |     1 +
+ angel33/limit/out/qa/S11/chunk026.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk026.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk026.done         |     1 +
+ angel33/limit/out/qa/S11/chunk027.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk027.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk027.done         |     1 +
+ angel33/limit/out/qa/S11/chunk028.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk028.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk028.done         |     1 +
+ angel33/limit/out/qa/S11/chunk029.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk029.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk029.done         |     1 +
+ angel33/limit/out/qa/S11/chunk030.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk030.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk030.done         |     1 +
+ angel33/limit/out/qa/S11/chunk031.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk031.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk031.done         |     1 +
+ angel33/limit/out/qa/S11/chunk032.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk032.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk032.done         |     1 +
+ angel33/limit/out/qa/S11/chunk033.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk033.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk033.done         |     1 +
+ angel33/limit/out/qa/S11/chunk034.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk034.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk034.done         |     1 +
+ angel33/limit/out/qa/S11/chunk035.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk035.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk035.done         |     1 +
+ angel33/limit/out/qa/S11/chunk036.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk036.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk036.done         |     1 +
+ angel33/limit/out/qa/S11/chunk037.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk037.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk037.done         |     1 +
+ angel33/limit/out/qa/S11/chunk038.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk038.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk038.done         |     1 +
+ angel33/limit/out/qa/S11/chunk039.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk039.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk039.done         |     1 +
+ angel33/limit/out/qa/S11/chunk040.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk040.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk040.done         |     1 +
+ angel33/limit/out/qa/S11/chunk041.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk041.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk041.done         |     1 +
+ angel33/limit/out/qa/S11/chunk042.agg.json     |     6 +
+ angel33/limit/out/qa/S11/chunk042.csv.gz       |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S11/chunk042.done         |     1 +
+ angel33/limit/out/qa/S11/chunk043.agg.json     |   619 ++
+ angel33/limit/out/qa/S11/chunk043.csv.gz       |   Bin 0 -> 863059 bytes
+ angel33/limit/out/qa/S11/chunk043.done         |     1 +
+ angel33/limit/out/qa/S11/chunk044.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk044.csv.gz       |   Bin 0 -> 1046416 bytes
+ angel33/limit/out/qa/S11/chunk044.done         |     1 +
+ angel33/limit/out/qa/S11/chunk045.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk045.csv.gz       |   Bin 0 -> 1047173 bytes
+ angel33/limit/out/qa/S11/chunk045.done         |     1 +
+ angel33/limit/out/qa/S11/chunk046.agg.json     |   413 +
+ angel33/limit/out/qa/S11/chunk046.csv.gz       |   Bin 0 -> 925312 bytes
+ angel33/limit/out/qa/S11/chunk046.done         |     1 +
+ angel33/limit/out/qa/S11/chunk047.agg.json     |   413 +
+ angel33/limit/out/qa/S11/chunk047.csv.gz       |   Bin 0 -> 1002432 bytes
+ angel33/limit/out/qa/S11/chunk047.done         |     1 +
+ angel33/limit/out/qa/S11/chunk048.agg.json     |   413 +
+ angel33/limit/out/qa/S11/chunk048.csv.gz       |   Bin 0 -> 808222 bytes
+ angel33/limit/out/qa/S11/chunk048.done         |     1 +
+ angel33/limit/out/qa/S11/chunk049.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk049.csv.gz       |   Bin 0 -> 1093567 bytes
+ angel33/limit/out/qa/S11/chunk049.done         |     1 +
+ angel33/limit/out/qa/S11/chunk050.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk050.csv.gz       |   Bin 0 -> 1008650 bytes
+ angel33/limit/out/qa/S11/chunk050.done         |     1 +
+ angel33/limit/out/qa/S11/chunk051.agg.json     |   413 +
+ angel33/limit/out/qa/S11/chunk051.csv.gz       |   Bin 0 -> 906890 bytes
+ angel33/limit/out/qa/S11/chunk051.done         |     1 +
+ angel33/limit/out/qa/S11/chunk052.agg.json     |   209 +
+ angel33/limit/out/qa/S11/chunk052.csv.gz       |   Bin 0 -> 799935 bytes
+ angel33/limit/out/qa/S11/chunk052.done         |     1 +
+ angel33/limit/out/qa/S11/chunk053.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk053.csv.gz       |   Bin 0 -> 1025189 bytes
+ angel33/limit/out/qa/S11/chunk053.done         |     1 +
+ angel33/limit/out/qa/S11/chunk054.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk054.csv.gz       |   Bin 0 -> 942196 bytes
+ angel33/limit/out/qa/S11/chunk054.done         |     1 +
+ angel33/limit/out/qa/S11/chunk055.agg.json     |   413 +
+ angel33/limit/out/qa/S11/chunk055.csv.gz       |   Bin 0 -> 835133 bytes
+ angel33/limit/out/qa/S11/chunk055.done         |     1 +
+ angel33/limit/out/qa/S11/chunk056.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk056.csv.gz       |   Bin 0 -> 859536 bytes
+ angel33/limit/out/qa/S11/chunk056.done         |     1 +
+ angel33/limit/out/qa/S11/chunk057.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk057.csv.gz       |   Bin 0 -> 842617 bytes
+ angel33/limit/out/qa/S11/chunk057.done         |     1 +
+ angel33/limit/out/qa/S11/chunk058.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk058.csv.gz       |   Bin 0 -> 791786 bytes
+ angel33/limit/out/qa/S11/chunk058.done         |     1 +
+ angel33/limit/out/qa/S11/chunk059.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk059.csv.gz       |   Bin 0 -> 818510 bytes
+ angel33/limit/out/qa/S11/chunk059.done         |     1 +
+ angel33/limit/out/qa/S11/chunk060.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk060.csv.gz       |   Bin 0 -> 741091 bytes
+ angel33/limit/out/qa/S11/chunk060.done         |     1 +
+ angel33/limit/out/qa/S11/chunk061.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk061.csv.gz       |   Bin 0 -> 681306 bytes
+ angel33/limit/out/qa/S11/chunk061.done         |     1 +
+ angel33/limit/out/qa/S11/chunk062.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk062.csv.gz       |   Bin 0 -> 626920 bytes
+ angel33/limit/out/qa/S11/chunk062.done         |     1 +
+ angel33/limit/out/qa/S11/chunk063.agg.json     |   617 ++
+ angel33/limit/out/qa/S11/chunk063.csv.gz       |   Bin 0 -> 333024 bytes
+ angel33/limit/out/qa/S11/chunk063.done         |     1 +
+ angel33/limit/out/qa/S11/manifest.json         |    66 +
+ angel33/limit/out/qa/S11/meta.json             |   112 +
+ angel33/limit/out/qa/S3/chunk000.agg.json      |  1845 ++++
+ angel33/limit/out/qa/S3/chunk000.csv.gz        |   Bin 0 -> 282457 bytes
+ angel33/limit/out/qa/S3/chunk000.done          |     1 +
+ angel33/limit/out/qa/S3/chunk001.agg.json      |   619 ++
+ angel33/limit/out/qa/S3/chunk001.csv.gz        |   Bin 0 -> 87855 bytes
+ angel33/limit/out/qa/S3/chunk001.done          |     1 +
+ angel33/limit/out/qa/S3/chunk002.agg.json      |   619 ++
+ angel33/limit/out/qa/S3/chunk002.csv.gz        |   Bin 0 -> 137522 bytes
+ angel33/limit/out/qa/S3/chunk002.done          |     1 +
+ angel33/limit/out/qa/S3/chunk003.agg.json      |   617 ++
+ angel33/limit/out/qa/S3/chunk003.csv.gz        |   Bin 0 -> 947698 bytes
+ angel33/limit/out/qa/S3/chunk003.done          |     1 +
+ angel33/limit/out/qa/S3/chunk004.agg.json      |  1027 ++
+ angel33/limit/out/qa/S3/chunk004.csv.gz        |   Bin 0 -> 907221 bytes
+ angel33/limit/out/qa/S3/chunk004.done          |     1 +
+ angel33/limit/out/qa/S3/chunk005.agg.json      |   619 ++
+ angel33/limit/out/qa/S3/chunk005.csv.gz        |   Bin 0 -> 128173 bytes
+ angel33/limit/out/qa/S3/chunk005.done          |     1 +
+ angel33/limit/out/qa/S3/chunk006.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk006.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk006.done          |     1 +
+ angel33/limit/out/qa/S3/chunk007.agg.json      |   619 ++
+ angel33/limit/out/qa/S3/chunk007.csv.gz        |   Bin 0 -> 191437 bytes
+ angel33/limit/out/qa/S3/chunk007.done          |     1 +
+ angel33/limit/out/qa/S3/chunk008.agg.json      |   617 ++
+ angel33/limit/out/qa/S3/chunk008.csv.gz        |   Bin 0 -> 260525 bytes
+ angel33/limit/out/qa/S3/chunk008.done          |     1 +
+ angel33/limit/out/qa/S3/chunk009.agg.json      |   619 ++
+ angel33/limit/out/qa/S3/chunk009.csv.gz        |   Bin 0 -> 159371 bytes
+ angel33/limit/out/qa/S3/chunk009.done          |     1 +
+ angel33/limit/out/qa/S3/chunk010.agg.json      |   415 +
+ angel33/limit/out/qa/S3/chunk010.csv.gz        |   Bin 0 -> 26496 bytes
+ angel33/limit/out/qa/S3/chunk010.done          |     1 +
+ angel33/limit/out/qa/S3/chunk011.agg.json      |   415 +
+ angel33/limit/out/qa/S3/chunk011.csv.gz        |   Bin 0 -> 146615 bytes
+ angel33/limit/out/qa/S3/chunk011.done          |     1 +
+ angel33/limit/out/qa/S3/chunk012.agg.json      |   413 +
+ angel33/limit/out/qa/S3/chunk012.csv.gz        |   Bin 0 -> 266379 bytes
+ angel33/limit/out/qa/S3/chunk012.done          |     1 +
+ angel33/limit/out/qa/S3/chunk013.agg.json      |   415 +
+ angel33/limit/out/qa/S3/chunk013.csv.gz        |   Bin 0 -> 142596 bytes
+ angel33/limit/out/qa/S3/chunk013.done          |     1 +
+ angel33/limit/out/qa/S3/chunk014.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk014.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk014.done          |     1 +
+ angel33/limit/out/qa/S3/chunk015.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk015.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk015.done          |     1 +
+ angel33/limit/out/qa/S3/chunk016.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk016.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk016.done          |     1 +
+ angel33/limit/out/qa/S3/chunk017.agg.json      |   415 +
+ angel33/limit/out/qa/S3/chunk017.csv.gz        |   Bin 0 -> 40710 bytes
+ angel33/limit/out/qa/S3/chunk017.done          |     1 +
+ angel33/limit/out/qa/S3/chunk018.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk018.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk018.done          |     1 +
+ angel33/limit/out/qa/S3/chunk019.agg.json      |   619 ++
+ angel33/limit/out/qa/S3/chunk019.csv.gz        |   Bin 0 -> 252065 bytes
+ angel33/limit/out/qa/S3/chunk019.done          |     1 +
+ angel33/limit/out/qa/S3/chunk020.agg.json      |   617 ++
+ angel33/limit/out/qa/S3/chunk020.csv.gz        |   Bin 0 -> 258023 bytes
+ angel33/limit/out/qa/S3/chunk020.done          |     1 +
+ angel33/limit/out/qa/S3/chunk021.agg.json      |   619 ++
+ angel33/limit/out/qa/S3/chunk021.csv.gz        |   Bin 0 -> 41162 bytes
+ angel33/limit/out/qa/S3/chunk021.done          |     1 +
+ angel33/limit/out/qa/S3/chunk022.agg.json      |   415 +
+ angel33/limit/out/qa/S3/chunk022.csv.gz        |   Bin 0 -> 130406 bytes
+ angel33/limit/out/qa/S3/chunk022.done          |     1 +
+ angel33/limit/out/qa/S3/chunk023.agg.json      |   413 +
+ angel33/limit/out/qa/S3/chunk023.csv.gz        |   Bin 0 -> 266191 bytes
+ angel33/limit/out/qa/S3/chunk023.done          |     1 +
+ angel33/limit/out/qa/S3/chunk024.agg.json      |   415 +
+ angel33/limit/out/qa/S3/chunk024.csv.gz        |   Bin 0 -> 159364 bytes
+ angel33/limit/out/qa/S3/chunk024.done          |     1 +
+ angel33/limit/out/qa/S3/chunk025.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk025.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk025.done          |     1 +
+ angel33/limit/out/qa/S3/chunk026.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk026.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk026.done          |     1 +
+ angel33/limit/out/qa/S3/chunk027.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk027.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk027.done          |     1 +
+ angel33/limit/out/qa/S3/chunk028.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk028.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk028.done          |     1 +
+ angel33/limit/out/qa/S3/chunk029.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk029.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk029.done          |     1 +
+ angel33/limit/out/qa/S3/chunk030.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk030.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk030.done          |     1 +
+ angel33/limit/out/qa/S3/chunk031.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk031.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk031.done          |     1 +
+ angel33/limit/out/qa/S3/chunk032.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk032.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk032.done          |     1 +
+ angel33/limit/out/qa/S3/chunk033.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk033.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk033.done          |     1 +
+ angel33/limit/out/qa/S3/chunk034.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk034.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk034.done          |     1 +
+ angel33/limit/out/qa/S3/chunk035.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk035.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk035.done          |     1 +
+ angel33/limit/out/qa/S3/chunk036.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk036.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk036.done          |     1 +
+ angel33/limit/out/qa/S3/chunk037.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk037.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk037.done          |     1 +
+ angel33/limit/out/qa/S3/chunk038.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk038.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk038.done          |     1 +
+ angel33/limit/out/qa/S3/chunk039.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk039.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk039.done          |     1 +
+ angel33/limit/out/qa/S3/chunk040.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk040.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk040.done          |     1 +
+ angel33/limit/out/qa/S3/chunk041.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk041.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk041.done          |     1 +
+ angel33/limit/out/qa/S3/chunk042.agg.json      |     6 +
+ angel33/limit/out/qa/S3/chunk042.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S3/chunk042.done          |     1 +
+ angel33/limit/out/qa/S3/chunk043.agg.json      |   619 ++
+ angel33/limit/out/qa/S3/chunk043.csv.gz        |   Bin 0 -> 426499 bytes
+ angel33/limit/out/qa/S3/chunk043.done          |     1 +
+ angel33/limit/out/qa/S3/chunk044.agg.json      |   617 ++
+ angel33/limit/out/qa/S3/chunk044.csv.gz        |   Bin 0 -> 775712 bytes
+ angel33/limit/out/qa/S3/chunk044.done          |     1 +
+ angel33/limit/out/qa/S3/chunk045.agg.json      |   617 ++
+ angel33/limit/out/qa/S3/chunk045.csv.gz        |   Bin 0 -> 651560 bytes
+ angel33/limit/out/qa/S3/chunk045.done          |     1 +
+ angel33/limit/out/qa/S3/chunk046.agg.json      |   413 +
+ angel33/limit/out/qa/S3/chunk046.csv.gz        |   Bin 0 -> 702649 bytes
+ angel33/limit/out/qa/S3/chunk046.done          |     1 +
+ angel33/limit/out/qa/S3/chunk047.agg.json      |   413 +
+ angel33/limit/out/qa/S3/chunk047.csv.gz        |   Bin 0 -> 744742 bytes
+ angel33/limit/out/qa/S3/chunk047.done          |     1 +
+ angel33/limit/out/qa/S3/chunk048.agg.json      |   413 +
+ angel33/limit/out/qa/S3/chunk048.csv.gz        |   Bin 0 -> 663910 bytes
+ angel33/limit/out/qa/S3/chunk048.done          |     1 +
+ angel33/limit/out/qa/S3/chunk049.agg.json      |   617 ++
+ angel33/limit/out/qa/S3/chunk049.csv.gz        |   Bin 0 -> 971931 bytes
+ angel33/limit/out/qa/S3/chunk049.done          |     1 +
+ angel33/limit/out/qa/S3/chunk050.agg.json      |   617 ++
+ angel33/limit/out/qa/S3/chunk050.csv.gz        |   Bin 0 -> 876902 bytes
+ angel33/limit/out/qa/S3/chunk050.done          |     1 +
+ angel33/limit/out/qa/S3/chunk051.agg.json      |   413 +
+ angel33/limit/out/qa/S3/chunk051.csv.gz        |   Bin 0 -> 863345 bytes
+ angel33/limit/out/qa/S3/chunk051.done          |     1 +
+ angel33/limit/out/qa/S3/chunk052.agg.json      |   209 +
+ angel33/limit/out/qa/S3/chunk052.csv.gz        |   Bin 0 -> 840476 bytes
+ angel33/limit/out/qa/S3/chunk052.done          |     1 +
+ angel33/limit/out/qa/S3/chunk053.agg.json      |   617 ++
+ angel33/limit/out/qa/S3/chunk053.csv.gz        |   Bin 0 -> 981075 bytes
+ angel33/limit/out/qa/S3/chunk053.done          |     1 +
+ angel33/limit/out/qa/S3/chunk054.agg.json      |   617 ++
+ angel33/limit/out/qa/S3/chunk054.csv.gz        |   Bin 0 -> 963476 bytes
+ angel33/limit/out/qa/S3/chunk054.done          |     1 +
+ angel33/limit/out/qa/S3/chunk055.agg.json      |   413 +
+ angel33/limit/out/qa/S3/chunk055.csv.gz        |   Bin 0 -> 911931 bytes
+ angel33/limit/out/qa/S3/chunk055.done          |     1 +
+ angel33/limit/out/qa/S3/chunk056.agg.json      |   617 ++
+ angel33/limit/out/qa/S3/chunk056.csv.gz        |   Bin 0 -> 909558 bytes
+ angel33/limit/out/qa/S3/chunk056.done          |     1 +
+ angel33/limit/out/qa/S3/chunk057.agg.json      |   617 ++
+ angel33/limit/out/qa/S3/chunk057.csv.gz        |   Bin 0 -> 892183 bytes
+ angel33/limit/out/qa/S3/chunk057.done          |     1 +
+ angel33/limit/out/qa/S4/chunk000.agg.json      |  1233 +++
+ angel33/limit/out/qa/S4/chunk000.csv.gz        |   Bin 0 -> 170464 bytes
+ angel33/limit/out/qa/S4/chunk000.done          |     1 +
+ angel33/limit/out/qa/S4/chunk001.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk001.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk001.done          |     1 +
+ angel33/limit/out/qa/S4/chunk002.agg.json      |   619 ++
+ angel33/limit/out/qa/S4/chunk002.csv.gz        |   Bin 0 -> 111031 bytes
+ angel33/limit/out/qa/S4/chunk002.done          |     1 +
+ angel33/limit/out/qa/S4/chunk003.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk003.csv.gz        |   Bin 0 -> 842063 bytes
+ angel33/limit/out/qa/S4/chunk003.done          |     1 +
+ angel33/limit/out/qa/S4/chunk004.agg.json      |   619 ++
+ angel33/limit/out/qa/S4/chunk004.csv.gz        |   Bin 0 -> 752402 bytes
+ angel33/limit/out/qa/S4/chunk004.done          |     1 +
+ angel33/limit/out/qa/S4/chunk005.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk005.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk005.done          |     1 +
+ angel33/limit/out/qa/S4/chunk006.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk006.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk006.done          |     1 +
+ angel33/limit/out/qa/S4/chunk007.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk007.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk007.done          |     1 +
+ angel33/limit/out/qa/S4/chunk008.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk008.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk008.done          |     1 +
+ angel33/limit/out/qa/S4/chunk009.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk009.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk009.done          |     1 +
+ angel33/limit/out/qa/S4/chunk010.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk010.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk010.done          |     1 +
+ angel33/limit/out/qa/S4/chunk011.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk011.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk011.done          |     1 +
+ angel33/limit/out/qa/S4/chunk012.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk012.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk012.done          |     1 +
+ angel33/limit/out/qa/S4/chunk013.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk013.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk013.done          |     1 +
+ angel33/limit/out/qa/S4/chunk014.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk014.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk014.done          |     1 +
+ angel33/limit/out/qa/S4/chunk015.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk015.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk015.done          |     1 +
+ angel33/limit/out/qa/S4/chunk016.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk016.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk016.done          |     1 +
+ angel33/limit/out/qa/S4/chunk017.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk017.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk017.done          |     1 +
+ angel33/limit/out/qa/S4/chunk018.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk018.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk018.done          |     1 +
+ angel33/limit/out/qa/S4/chunk019.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk019.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk019.done          |     1 +
+ angel33/limit/out/qa/S4/chunk020.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk020.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk020.done          |     1 +
+ angel33/limit/out/qa/S4/chunk021.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk021.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk021.done          |     1 +
+ angel33/limit/out/qa/S4/chunk022.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk022.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk022.done          |     1 +
+ angel33/limit/out/qa/S4/chunk023.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk023.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk023.done          |     1 +
+ angel33/limit/out/qa/S4/chunk024.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk024.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk024.done          |     1 +
+ angel33/limit/out/qa/S4/chunk025.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk025.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk025.done          |     1 +
+ angel33/limit/out/qa/S4/chunk026.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk026.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk026.done          |     1 +
+ angel33/limit/out/qa/S4/chunk027.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk027.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk027.done          |     1 +
+ angel33/limit/out/qa/S4/chunk028.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk028.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk028.done          |     1 +
+ angel33/limit/out/qa/S4/chunk029.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk029.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk029.done          |     1 +
+ angel33/limit/out/qa/S4/chunk030.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk030.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk030.done          |     1 +
+ angel33/limit/out/qa/S4/chunk031.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk031.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk031.done          |     1 +
+ angel33/limit/out/qa/S4/chunk032.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk032.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk032.done          |     1 +
+ angel33/limit/out/qa/S4/chunk033.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk033.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk033.done          |     1 +
+ angel33/limit/out/qa/S4/chunk034.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk034.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk034.done          |     1 +
+ angel33/limit/out/qa/S4/chunk035.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk035.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk035.done          |     1 +
+ angel33/limit/out/qa/S4/chunk036.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk036.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk036.done          |     1 +
+ angel33/limit/out/qa/S4/chunk037.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk037.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk037.done          |     1 +
+ angel33/limit/out/qa/S4/chunk038.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk038.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk038.done          |     1 +
+ angel33/limit/out/qa/S4/chunk039.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk039.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk039.done          |     1 +
+ angel33/limit/out/qa/S4/chunk040.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk040.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk040.done          |     1 +
+ angel33/limit/out/qa/S4/chunk041.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk041.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk041.done          |     1 +
+ angel33/limit/out/qa/S4/chunk042.agg.json      |     6 +
+ angel33/limit/out/qa/S4/chunk042.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S4/chunk042.done          |     1 +
+ angel33/limit/out/qa/S4/chunk043.agg.json      |   619 ++
+ angel33/limit/out/qa/S4/chunk043.csv.gz        |   Bin 0 -> 332699 bytes
+ angel33/limit/out/qa/S4/chunk043.done          |     1 +
+ angel33/limit/out/qa/S4/chunk044.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk044.csv.gz        |   Bin 0 -> 559528 bytes
+ angel33/limit/out/qa/S4/chunk044.done          |     1 +
+ angel33/limit/out/qa/S4/chunk045.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk045.csv.gz        |   Bin 0 -> 484900 bytes
+ angel33/limit/out/qa/S4/chunk045.done          |     1 +
+ angel33/limit/out/qa/S4/chunk046.agg.json      |   413 +
+ angel33/limit/out/qa/S4/chunk046.csv.gz        |   Bin 0 -> 498934 bytes
+ angel33/limit/out/qa/S4/chunk046.done          |     1 +
+ angel33/limit/out/qa/S4/chunk047.agg.json      |   413 +
+ angel33/limit/out/qa/S4/chunk047.csv.gz        |   Bin 0 -> 535539 bytes
+ angel33/limit/out/qa/S4/chunk047.done          |     1 +
+ angel33/limit/out/qa/S4/chunk048.agg.json      |   413 +
+ angel33/limit/out/qa/S4/chunk048.csv.gz        |   Bin 0 -> 473791 bytes
+ angel33/limit/out/qa/S4/chunk048.done          |     1 +
+ angel33/limit/out/qa/S4/chunk049.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk049.csv.gz        |   Bin 0 -> 782983 bytes
+ angel33/limit/out/qa/S4/chunk049.done          |     1 +
+ angel33/limit/out/qa/S4/chunk050.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk050.csv.gz        |   Bin 0 -> 688737 bytes
+ angel33/limit/out/qa/S4/chunk050.done          |     1 +
+ angel33/limit/out/qa/S4/chunk051.agg.json      |   413 +
+ angel33/limit/out/qa/S4/chunk051.csv.gz        |   Bin 0 -> 663151 bytes
+ angel33/limit/out/qa/S4/chunk051.done          |     1 +
+ angel33/limit/out/qa/S4/chunk052.agg.json      |   209 +
+ angel33/limit/out/qa/S4/chunk052.csv.gz        |   Bin 0 -> 637601 bytes
+ angel33/limit/out/qa/S4/chunk052.done          |     1 +
+ angel33/limit/out/qa/S4/chunk053.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk053.csv.gz        |   Bin 0 -> 820994 bytes
+ angel33/limit/out/qa/S4/chunk053.done          |     1 +
+ angel33/limit/out/qa/S4/chunk054.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk054.csv.gz        |   Bin 0 -> 806219 bytes
+ angel33/limit/out/qa/S4/chunk054.done          |     1 +
+ angel33/limit/out/qa/S4/chunk055.agg.json      |   413 +
+ angel33/limit/out/qa/S4/chunk055.csv.gz        |   Bin 0 -> 741045 bytes
+ angel33/limit/out/qa/S4/chunk055.done          |     1 +
+ angel33/limit/out/qa/S4/chunk056.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk056.csv.gz        |   Bin 0 -> 716196 bytes
+ angel33/limit/out/qa/S4/chunk056.done          |     1 +
+ angel33/limit/out/qa/S4/chunk057.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk057.csv.gz        |   Bin 0 -> 672123 bytes
+ angel33/limit/out/qa/S4/chunk057.done          |     1 +
+ angel33/limit/out/qa/S4/chunk058.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk058.csv.gz        |   Bin 0 -> 703710 bytes
+ angel33/limit/out/qa/S4/chunk058.done          |     1 +
+ angel33/limit/out/qa/S4/chunk059.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk059.csv.gz        |   Bin 0 -> 669256 bytes
+ angel33/limit/out/qa/S4/chunk059.done          |     1 +
+ angel33/limit/out/qa/S4/chunk060.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk060.csv.gz        |   Bin 0 -> 646144 bytes
+ angel33/limit/out/qa/S4/chunk060.done          |     1 +
+ angel33/limit/out/qa/S4/chunk061.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk061.csv.gz        |   Bin 0 -> 509039 bytes
+ angel33/limit/out/qa/S4/chunk061.done          |     1 +
+ angel33/limit/out/qa/S4/chunk062.agg.json      |   617 ++
+ angel33/limit/out/qa/S4/chunk062.csv.gz        |   Bin 0 -> 386555 bytes
+ angel33/limit/out/qa/S4/chunk062.done          |     1 +
+ angel33/limit/out/qa/S4/meta.json              |   112 +
+ angel33/limit/out/qa/S7/chunk000.agg.json      |  1233 +++
+ angel33/limit/out/qa/S7/chunk000.csv.gz        |   Bin 0 -> 196021 bytes
+ angel33/limit/out/qa/S7/chunk000.done          |     1 +
+ angel33/limit/out/qa/S7/chunk001.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk001.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk001.done          |     1 +
+ angel33/limit/out/qa/S7/chunk002.agg.json      |   619 ++
+ angel33/limit/out/qa/S7/chunk002.csv.gz        |   Bin 0 -> 135854 bytes
+ angel33/limit/out/qa/S7/chunk002.done          |     1 +
+ angel33/limit/out/qa/S7/chunk003.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk003.csv.gz        |   Bin 0 -> 1030106 bytes
+ angel33/limit/out/qa/S7/chunk003.done          |     1 +
+ angel33/limit/out/qa/S7/chunk004.agg.json      |   619 ++
+ angel33/limit/out/qa/S7/chunk004.csv.gz        |   Bin 0 -> 949944 bytes
+ angel33/limit/out/qa/S7/chunk004.done          |     1 +
+ angel33/limit/out/qa/S7/chunk005.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk005.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk005.done          |     1 +
+ angel33/limit/out/qa/S7/chunk006.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk006.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk006.done          |     1 +
+ angel33/limit/out/qa/S7/chunk007.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk007.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk007.done          |     1 +
+ angel33/limit/out/qa/S7/chunk008.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk008.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk008.done          |     1 +
+ angel33/limit/out/qa/S7/chunk009.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk009.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk009.done          |     1 +
+ angel33/limit/out/qa/S7/chunk010.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk010.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk010.done          |     1 +
+ angel33/limit/out/qa/S7/chunk011.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk011.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk011.done          |     1 +
+ angel33/limit/out/qa/S7/chunk012.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk012.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk012.done          |     1 +
+ angel33/limit/out/qa/S7/chunk013.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk013.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk013.done          |     1 +
+ angel33/limit/out/qa/S7/chunk014.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk014.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk014.done          |     1 +
+ angel33/limit/out/qa/S7/chunk015.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk015.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk015.done          |     1 +
+ angel33/limit/out/qa/S7/chunk016.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk016.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk016.done          |     1 +
+ angel33/limit/out/qa/S7/chunk017.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk017.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk017.done          |     1 +
+ angel33/limit/out/qa/S7/chunk018.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk018.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk018.done          |     1 +
+ angel33/limit/out/qa/S7/chunk019.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk019.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk019.done          |     1 +
+ angel33/limit/out/qa/S7/chunk020.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk020.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk020.done          |     1 +
+ angel33/limit/out/qa/S7/chunk021.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk021.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk021.done          |     1 +
+ angel33/limit/out/qa/S7/chunk022.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk022.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk022.done          |     1 +
+ angel33/limit/out/qa/S7/chunk023.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk023.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk023.done          |     1 +
+ angel33/limit/out/qa/S7/chunk024.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk024.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk024.done          |     1 +
+ angel33/limit/out/qa/S7/chunk025.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk025.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk025.done          |     1 +
+ angel33/limit/out/qa/S7/chunk026.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk026.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk026.done          |     1 +
+ angel33/limit/out/qa/S7/chunk027.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk027.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk027.done          |     1 +
+ angel33/limit/out/qa/S7/chunk028.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk028.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk028.done          |     1 +
+ angel33/limit/out/qa/S7/chunk029.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk029.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk029.done          |     1 +
+ angel33/limit/out/qa/S7/chunk030.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk030.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk030.done          |     1 +
+ angel33/limit/out/qa/S7/chunk031.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk031.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk031.done          |     1 +
+ angel33/limit/out/qa/S7/chunk032.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk032.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk032.done          |     1 +
+ angel33/limit/out/qa/S7/chunk033.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk033.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk033.done          |     1 +
+ angel33/limit/out/qa/S7/chunk034.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk034.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk034.done          |     1 +
+ angel33/limit/out/qa/S7/chunk035.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk035.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk035.done          |     1 +
+ angel33/limit/out/qa/S7/chunk036.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk036.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk036.done          |     1 +
+ angel33/limit/out/qa/S7/chunk037.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk037.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk037.done          |     1 +
+ angel33/limit/out/qa/S7/chunk038.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk038.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk038.done          |     1 +
+ angel33/limit/out/qa/S7/chunk039.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk039.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk039.done          |     1 +
+ angel33/limit/out/qa/S7/chunk040.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk040.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk040.done          |     1 +
+ angel33/limit/out/qa/S7/chunk041.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk041.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk041.done          |     1 +
+ angel33/limit/out/qa/S7/chunk042.agg.json      |     6 +
+ angel33/limit/out/qa/S7/chunk042.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S7/chunk042.done          |     1 +
+ angel33/limit/out/qa/S7/chunk043.agg.json      |   619 ++
+ angel33/limit/out/qa/S7/chunk043.csv.gz        |   Bin 0 -> 386839 bytes
+ angel33/limit/out/qa/S7/chunk043.done          |     1 +
+ angel33/limit/out/qa/S7/chunk044.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk044.csv.gz        |   Bin 0 -> 698173 bytes
+ angel33/limit/out/qa/S7/chunk044.done          |     1 +
+ angel33/limit/out/qa/S7/chunk045.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk045.csv.gz        |   Bin 0 -> 586238 bytes
+ angel33/limit/out/qa/S7/chunk045.done          |     1 +
+ angel33/limit/out/qa/S7/chunk046.agg.json      |   413 +
+ angel33/limit/out/qa/S7/chunk046.csv.gz        |   Bin 0 -> 618364 bytes
+ angel33/limit/out/qa/S7/chunk046.done          |     1 +
+ angel33/limit/out/qa/S7/chunk047.agg.json      |   413 +
+ angel33/limit/out/qa/S7/chunk047.csv.gz        |   Bin 0 -> 687196 bytes
+ angel33/limit/out/qa/S7/chunk047.done          |     1 +
+ angel33/limit/out/qa/S7/chunk048.agg.json      |   413 +
+ angel33/limit/out/qa/S7/chunk048.csv.gz        |   Bin 0 -> 616382 bytes
+ angel33/limit/out/qa/S7/chunk048.done          |     1 +
+ angel33/limit/out/qa/S7/chunk049.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk049.csv.gz        |   Bin 0 -> 962004 bytes
+ angel33/limit/out/qa/S7/chunk049.done          |     1 +
+ angel33/limit/out/qa/S7/chunk050.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk050.csv.gz        |   Bin 0 -> 870369 bytes
+ angel33/limit/out/qa/S7/chunk050.done          |     1 +
+ angel33/limit/out/qa/S7/chunk051.agg.json      |   413 +
+ angel33/limit/out/qa/S7/chunk051.csv.gz        |   Bin 0 -> 857600 bytes
+ angel33/limit/out/qa/S7/chunk051.done          |     1 +
+ angel33/limit/out/qa/S7/chunk052.agg.json      |   209 +
+ angel33/limit/out/qa/S7/chunk052.csv.gz        |   Bin 0 -> 821259 bytes
+ angel33/limit/out/qa/S7/chunk052.done          |     1 +
+ angel33/limit/out/qa/S7/chunk053.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk053.csv.gz        |   Bin 0 -> 1039537 bytes
+ angel33/limit/out/qa/S7/chunk053.done          |     1 +
+ angel33/limit/out/qa/S7/chunk054.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk054.csv.gz        |   Bin 0 -> 1022804 bytes
+ angel33/limit/out/qa/S7/chunk054.done          |     1 +
+ angel33/limit/out/qa/S7/chunk055.agg.json      |   413 +
+ angel33/limit/out/qa/S7/chunk055.csv.gz        |   Bin 0 -> 957211 bytes
+ angel33/limit/out/qa/S7/chunk055.done          |     1 +
+ angel33/limit/out/qa/S7/chunk056.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk056.csv.gz        |   Bin 0 -> 905145 bytes
+ angel33/limit/out/qa/S7/chunk056.done          |     1 +
+ angel33/limit/out/qa/S7/chunk057.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk057.csv.gz        |   Bin 0 -> 889172 bytes
+ angel33/limit/out/qa/S7/chunk057.done          |     1 +
+ angel33/limit/out/qa/S7/chunk058.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk058.csv.gz        |   Bin 0 -> 945945 bytes
+ angel33/limit/out/qa/S7/chunk058.done          |     1 +
+ angel33/limit/out/qa/S7/chunk059.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk059.csv.gz        |   Bin 0 -> 871905 bytes
+ angel33/limit/out/qa/S7/chunk059.done          |     1 +
+ angel33/limit/out/qa/S7/chunk060.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk060.csv.gz        |   Bin 0 -> 859911 bytes
+ angel33/limit/out/qa/S7/chunk060.done          |     1 +
+ angel33/limit/out/qa/S7/chunk061.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk061.csv.gz        |   Bin 0 -> 695148 bytes
+ angel33/limit/out/qa/S7/chunk061.done          |     1 +
+ angel33/limit/out/qa/S7/chunk062.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk062.csv.gz        |   Bin 0 -> 470067 bytes
+ angel33/limit/out/qa/S7/chunk062.done          |     1 +
+ angel33/limit/out/qa/S7/chunk063.agg.json      |   617 ++
+ angel33/limit/out/qa/S7/chunk063.csv.gz        |   Bin 0 -> 485107 bytes
+ angel33/limit/out/qa/S7/chunk063.done          |     1 +
+ angel33/limit/out/qa/S7/manifest.json          |    66 +
+ angel33/limit/out/qa/S7/meta.json              |   112 +
+ angel33/limit/out/qa/S8/chunk000.agg.json      |  1233 +++
+ angel33/limit/out/qa/S8/chunk000.csv.gz        |   Bin 0 -> 178938 bytes
+ angel33/limit/out/qa/S8/chunk000.done          |     1 +
+ angel33/limit/out/qa/S8/chunk001.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk001.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk001.done          |     1 +
+ angel33/limit/out/qa/S8/chunk002.agg.json      |   619 ++
+ angel33/limit/out/qa/S8/chunk002.csv.gz        |   Bin 0 -> 129822 bytes
+ angel33/limit/out/qa/S8/chunk002.done          |     1 +
+ angel33/limit/out/qa/S8/chunk003.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk003.csv.gz        |   Bin 0 -> 835161 bytes
+ angel33/limit/out/qa/S8/chunk003.done          |     1 +
+ angel33/limit/out/qa/S8/chunk004.agg.json      |   619 ++
+ angel33/limit/out/qa/S8/chunk004.csv.gz        |   Bin 0 -> 680741 bytes
+ angel33/limit/out/qa/S8/chunk004.done          |     1 +
+ angel33/limit/out/qa/S8/chunk005.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk005.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk005.done          |     1 +
+ angel33/limit/out/qa/S8/chunk006.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk006.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk006.done          |     1 +
+ angel33/limit/out/qa/S8/chunk007.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk007.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk007.done          |     1 +
+ angel33/limit/out/qa/S8/chunk008.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk008.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk008.done          |     1 +
+ angel33/limit/out/qa/S8/chunk009.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk009.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk009.done          |     1 +
+ angel33/limit/out/qa/S8/chunk010.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk010.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk010.done          |     1 +
+ angel33/limit/out/qa/S8/chunk011.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk011.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk011.done          |     1 +
+ angel33/limit/out/qa/S8/chunk012.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk012.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk012.done          |     1 +
+ angel33/limit/out/qa/S8/chunk013.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk013.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk013.done          |     1 +
+ angel33/limit/out/qa/S8/chunk014.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk014.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk014.done          |     1 +
+ angel33/limit/out/qa/S8/chunk015.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk015.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk015.done          |     1 +
+ angel33/limit/out/qa/S8/chunk016.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk016.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk016.done          |     1 +
+ angel33/limit/out/qa/S8/chunk017.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk017.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk017.done          |     1 +
+ angel33/limit/out/qa/S8/chunk018.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk018.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk018.done          |     1 +
+ angel33/limit/out/qa/S8/chunk019.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk019.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk019.done          |     1 +
+ angel33/limit/out/qa/S8/chunk020.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk020.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk020.done          |     1 +
+ angel33/limit/out/qa/S8/chunk021.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk021.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk021.done          |     1 +
+ angel33/limit/out/qa/S8/chunk022.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk022.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk022.done          |     1 +
+ angel33/limit/out/qa/S8/chunk023.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk023.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk023.done          |     1 +
+ angel33/limit/out/qa/S8/chunk024.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk024.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk024.done          |     1 +
+ angel33/limit/out/qa/S8/chunk025.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk025.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk025.done          |     1 +
+ angel33/limit/out/qa/S8/chunk026.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk026.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk026.done          |     1 +
+ angel33/limit/out/qa/S8/chunk027.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk027.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk027.done          |     1 +
+ angel33/limit/out/qa/S8/chunk028.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk028.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk028.done          |     1 +
+ angel33/limit/out/qa/S8/chunk029.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk029.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk029.done          |     1 +
+ angel33/limit/out/qa/S8/chunk030.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk030.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk030.done          |     1 +
+ angel33/limit/out/qa/S8/chunk031.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk031.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk031.done          |     1 +
+ angel33/limit/out/qa/S8/chunk032.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk032.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk032.done          |     1 +
+ angel33/limit/out/qa/S8/chunk033.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk033.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk033.done          |     1 +
+ angel33/limit/out/qa/S8/chunk034.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk034.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk034.done          |     1 +
+ angel33/limit/out/qa/S8/chunk035.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk035.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk035.done          |     1 +
+ angel33/limit/out/qa/S8/chunk036.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk036.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk036.done          |     1 +
+ angel33/limit/out/qa/S8/chunk037.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk037.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk037.done          |     1 +
+ angel33/limit/out/qa/S8/chunk038.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk038.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk038.done          |     1 +
+ angel33/limit/out/qa/S8/chunk039.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk039.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk039.done          |     1 +
+ angel33/limit/out/qa/S8/chunk040.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk040.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk040.done          |     1 +
+ angel33/limit/out/qa/S8/chunk041.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk041.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk041.done          |     1 +
+ angel33/limit/out/qa/S8/chunk042.agg.json      |     6 +
+ angel33/limit/out/qa/S8/chunk042.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S8/chunk042.done          |     1 +
+ angel33/limit/out/qa/S8/chunk043.agg.json      |   619 ++
+ angel33/limit/out/qa/S8/chunk043.csv.gz        |   Bin 0 -> 375221 bytes
+ angel33/limit/out/qa/S8/chunk043.done          |     1 +
+ angel33/limit/out/qa/S8/chunk044.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk044.csv.gz        |   Bin 0 -> 558528 bytes
+ angel33/limit/out/qa/S8/chunk044.done          |     1 +
+ angel33/limit/out/qa/S8/chunk045.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk045.csv.gz        |   Bin 0 -> 518691 bytes
+ angel33/limit/out/qa/S8/chunk045.done          |     1 +
+ angel33/limit/out/qa/S8/chunk046.agg.json      |   413 +
+ angel33/limit/out/qa/S8/chunk046.csv.gz        |   Bin 0 -> 499556 bytes
+ angel33/limit/out/qa/S8/chunk046.done          |     1 +
+ angel33/limit/out/qa/S8/chunk047.agg.json      |   413 +
+ angel33/limit/out/qa/S8/chunk047.csv.gz        |   Bin 0 -> 535107 bytes
+ angel33/limit/out/qa/S8/chunk047.done          |     1 +
+ angel33/limit/out/qa/S8/chunk048.agg.json      |   413 +
+ angel33/limit/out/qa/S8/chunk048.csv.gz        |   Bin 0 -> 475875 bytes
+ angel33/limit/out/qa/S8/chunk048.done          |     1 +
+ angel33/limit/out/qa/S8/chunk049.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk049.csv.gz        |   Bin 0 -> 737636 bytes
+ angel33/limit/out/qa/S8/chunk049.done          |     1 +
+ angel33/limit/out/qa/S8/chunk050.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk050.csv.gz        |   Bin 0 -> 666323 bytes
+ angel33/limit/out/qa/S8/chunk050.done          |     1 +
+ angel33/limit/out/qa/S8/chunk051.agg.json      |   413 +
+ angel33/limit/out/qa/S8/chunk051.csv.gz        |   Bin 0 -> 603644 bytes
+ angel33/limit/out/qa/S8/chunk051.done          |     1 +
+ angel33/limit/out/qa/S8/chunk052.agg.json      |   209 +
+ angel33/limit/out/qa/S8/chunk052.csv.gz        |   Bin 0 -> 535329 bytes
+ angel33/limit/out/qa/S8/chunk052.done          |     1 +
+ angel33/limit/out/qa/S8/chunk053.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk053.csv.gz        |   Bin 0 -> 724209 bytes
+ angel33/limit/out/qa/S8/chunk053.done          |     1 +
+ angel33/limit/out/qa/S8/chunk054.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk054.csv.gz        |   Bin 0 -> 685705 bytes
+ angel33/limit/out/qa/S8/chunk054.done          |     1 +
+ angel33/limit/out/qa/S8/chunk055.agg.json      |   413 +
+ angel33/limit/out/qa/S8/chunk055.csv.gz        |   Bin 0 -> 588958 bytes
+ angel33/limit/out/qa/S8/chunk055.done          |     1 +
+ angel33/limit/out/qa/S8/chunk056.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk056.csv.gz        |   Bin 0 -> 600594 bytes
+ angel33/limit/out/qa/S8/chunk056.done          |     1 +
+ angel33/limit/out/qa/S8/chunk057.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk057.csv.gz        |   Bin 0 -> 605543 bytes
+ angel33/limit/out/qa/S8/chunk057.done          |     1 +
+ angel33/limit/out/qa/S8/chunk058.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk058.csv.gz        |   Bin 0 -> 585517 bytes
+ angel33/limit/out/qa/S8/chunk058.done          |     1 +
+ angel33/limit/out/qa/S8/chunk059.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk059.csv.gz        |   Bin 0 -> 581480 bytes
+ angel33/limit/out/qa/S8/chunk059.done          |     1 +
+ angel33/limit/out/qa/S8/chunk060.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk060.csv.gz        |   Bin 0 -> 527894 bytes
+ angel33/limit/out/qa/S8/chunk060.done          |     1 +
+ angel33/limit/out/qa/S8/chunk061.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk061.csv.gz        |   Bin 0 -> 447369 bytes
+ angel33/limit/out/qa/S8/chunk061.done          |     1 +
+ angel33/limit/out/qa/S8/chunk062.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk062.csv.gz        |   Bin 0 -> 383575 bytes
+ angel33/limit/out/qa/S8/chunk062.done          |     1 +
+ angel33/limit/out/qa/S8/chunk063.agg.json      |   617 ++
+ angel33/limit/out/qa/S8/chunk063.csv.gz        |   Bin 0 -> 264325 bytes
+ angel33/limit/out/qa/S8/chunk063.done          |     1 +
+ angel33/limit/out/qa/S8/manifest.json          |    66 +
+ angel33/limit/out/qa/S8/qa_summary_S8.json     | 83276 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/limit/out/qa/S9/chunk000.agg.json      |  1845 ++++
+ angel33/limit/out/qa/S9/chunk000.csv.gz        |   Bin 0 -> 352884 bytes
+ angel33/limit/out/qa/S9/chunk000.done          |     1 +
+ angel33/limit/out/qa/S9/chunk001.agg.json      |   619 ++
+ angel33/limit/out/qa/S9/chunk001.csv.gz        |   Bin 0 -> 146243 bytes
+ angel33/limit/out/qa/S9/chunk001.done          |     1 +
+ angel33/limit/out/qa/S9/chunk002.agg.json      |   619 ++
+ angel33/limit/out/qa/S9/chunk002.csv.gz        |   Bin 0 -> 182789 bytes
+ angel33/limit/out/qa/S9/chunk002.done          |     1 +
+ angel33/limit/out/qa/S9/chunk003.agg.json      |   617 ++
+ angel33/limit/out/qa/S9/chunk003.csv.gz        |   Bin 0 -> 1004288 bytes
+ angel33/limit/out/qa/S9/chunk003.done          |     1 +
+ angel33/limit/out/qa/S9/chunk004.agg.json      |  1027 ++
+ angel33/limit/out/qa/S9/chunk004.csv.gz        |   Bin 0 -> 788673 bytes
+ angel33/limit/out/qa/S9/chunk004.done          |     1 +
+ angel33/limit/out/qa/S9/chunk005.agg.json      |   619 ++
+ angel33/limit/out/qa/S9/chunk005.csv.gz        |   Bin 0 -> 183370 bytes
+ angel33/limit/out/qa/S9/chunk005.done          |     1 +
+ angel33/limit/out/qa/S9/chunk006.agg.json      |   211 +
+ angel33/limit/out/qa/S9/chunk006.csv.gz        |   Bin 0 -> 36013 bytes
+ angel33/limit/out/qa/S9/chunk006.done          |     1 +
+ angel33/limit/out/qa/S9/chunk007.agg.json      |   619 ++
+ angel33/limit/out/qa/S9/chunk007.csv.gz        |   Bin 0 -> 185248 bytes
+ angel33/limit/out/qa/S9/chunk007.done          |     1 +
+ angel33/limit/out/qa/S9/chunk008.agg.json      |   617 ++
+ angel33/limit/out/qa/S9/chunk008.csv.gz        |   Bin 0 -> 263530 bytes
+ angel33/limit/out/qa/S9/chunk008.done          |     1 +
+ angel33/limit/out/qa/S9/chunk009.agg.json      |   619 ++
+ angel33/limit/out/qa/S9/chunk009.csv.gz        |   Bin 0 -> 208292 bytes
+ angel33/limit/out/qa/S9/chunk009.done          |     1 +
+ angel33/limit/out/qa/S9/chunk010.agg.json      |   415 +
+ angel33/limit/out/qa/S9/chunk010.csv.gz        |   Bin 0 -> 65475 bytes
+ angel33/limit/out/qa/S9/chunk010.done          |     1 +
+ angel33/limit/out/qa/S9/chunk011.agg.json      |   415 +
+ angel33/limit/out/qa/S9/chunk011.csv.gz        |   Bin 0 -> 145617 bytes
+ angel33/limit/out/qa/S9/chunk011.done          |     1 +
+ angel33/limit/out/qa/S9/chunk012.agg.json      |   413 +
+ angel33/limit/out/qa/S9/chunk012.csv.gz        |   Bin 0 -> 254878 bytes
+ angel33/limit/out/qa/S9/chunk012.done          |     1 +
+ angel33/limit/out/qa/S9/chunk013.agg.json      |   415 +
+ angel33/limit/out/qa/S9/chunk013.csv.gz        |   Bin 0 -> 222916 bytes
+ angel33/limit/out/qa/S9/chunk013.done          |     1 +
+ angel33/limit/out/qa/S9/chunk014.agg.json      |   211 +
+ angel33/limit/out/qa/S9/chunk014.csv.gz        |   Bin 0 -> 46455 bytes
+ angel33/limit/out/qa/S9/chunk014.done          |     1 +
+ angel33/limit/out/qa/S9/chunk015.agg.json      |   211 +
+ angel33/limit/out/qa/S9/chunk015.csv.gz        |   Bin 0 -> 163167 bytes
+ angel33/limit/out/qa/S9/chunk015.done          |     1 +
+ angel33/limit/out/qa/S9/chunk016.agg.json      |   209 +
+ angel33/limit/out/qa/S9/chunk016.csv.gz        |   Bin 0 -> 251142 bytes
+ angel33/limit/out/qa/S9/chunk016.done          |     1 +
+ angel33/limit/out/qa/S9/chunk017.agg.json      |   415 +
+ angel33/limit/out/qa/S9/chunk017.csv.gz        |   Bin 0 -> 201164 bytes
+ angel33/limit/out/qa/S9/chunk017.done          |     1 +
+ angel33/limit/out/qa/S9/chunk018.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk018.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk018.done          |     1 +
+ angel33/limit/out/qa/S9/chunk019.agg.json      |   619 ++
+ angel33/limit/out/qa/S9/chunk019.csv.gz        |   Bin 0 -> 247493 bytes
+ angel33/limit/out/qa/S9/chunk019.done          |     1 +
+ angel33/limit/out/qa/S9/chunk020.agg.json      |   617 ++
+ angel33/limit/out/qa/S9/chunk020.csv.gz        |   Bin 0 -> 259636 bytes
+ angel33/limit/out/qa/S9/chunk020.done          |     1 +
+ angel33/limit/out/qa/S9/chunk021.agg.json      |   619 ++
+ angel33/limit/out/qa/S9/chunk021.csv.gz        |   Bin 0 -> 81214 bytes
+ angel33/limit/out/qa/S9/chunk021.done          |     1 +
+ angel33/limit/out/qa/S9/chunk022.agg.json      |   415 +
+ angel33/limit/out/qa/S9/chunk022.csv.gz        |   Bin 0 -> 128511 bytes
+ angel33/limit/out/qa/S9/chunk022.done          |     1 +
+ angel33/limit/out/qa/S9/chunk023.agg.json      |   413 +
+ angel33/limit/out/qa/S9/chunk023.csv.gz        |   Bin 0 -> 255359 bytes
+ angel33/limit/out/qa/S9/chunk023.done          |     1 +
+ angel33/limit/out/qa/S9/chunk024.agg.json      |   415 +
+ angel33/limit/out/qa/S9/chunk024.csv.gz        |   Bin 0 -> 158213 bytes
+ angel33/limit/out/qa/S9/chunk024.done          |     1 +
+ angel33/limit/out/qa/S9/chunk025.agg.json      |   211 +
+ angel33/limit/out/qa/S9/chunk025.csv.gz        |   Bin 0 -> 65181 bytes
+ angel33/limit/out/qa/S9/chunk025.done          |     1 +
+ angel33/limit/out/qa/S9/chunk026.agg.json      |   209 +
+ angel33/limit/out/qa/S9/chunk026.csv.gz        |   Bin 0 -> 250752 bytes
+ angel33/limit/out/qa/S9/chunk026.done          |     1 +
+ angel33/limit/out/qa/S9/chunk027.agg.json      |   211 +
+ angel33/limit/out/qa/S9/chunk027.csv.gz        |   Bin 0 -> 216404 bytes
+ angel33/limit/out/qa/S9/chunk027.done          |     1 +
+ angel33/limit/out/qa/S9/chunk028.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk028.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk028.done          |     1 +
+ angel33/limit/out/qa/S9/chunk029.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk029.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk029.done          |     1 +
+ angel33/limit/out/qa/S9/chunk030.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk030.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk030.done          |     1 +
+ angel33/limit/out/qa/S9/chunk031.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk031.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk031.done          |     1 +
+ angel33/limit/out/qa/S9/chunk032.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk032.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk032.done          |     1 +
+ angel33/limit/out/qa/S9/chunk033.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk033.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk033.done          |     1 +
+ angel33/limit/out/qa/S9/chunk034.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk034.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk034.done          |     1 +
+ angel33/limit/out/qa/S9/chunk035.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk035.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk035.done          |     1 +
+ angel33/limit/out/qa/S9/chunk036.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk036.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk036.done          |     1 +
+ angel33/limit/out/qa/S9/chunk037.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk037.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk037.done          |     1 +
+ angel33/limit/out/qa/S9/chunk038.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk038.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk038.done          |     1 +
+ angel33/limit/out/qa/S9/chunk039.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk039.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk039.done          |     1 +
+ angel33/limit/out/qa/S9/chunk040.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk040.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk040.done          |     1 +
+ angel33/limit/out/qa/S9/chunk041.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk041.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk041.done          |     1 +
+ angel33/limit/out/qa/S9/chunk042.agg.json      |     6 +
+ angel33/limit/out/qa/S9/chunk042.csv.gz        |   Bin 0 -> 131 bytes
+ angel33/limit/out/qa/S9/chunk042.done          |     1 +
+ angel33/limit/out/qa/S9/chunk043.agg.json      |   619 ++
+ angel33/limit/out/qa/S9/chunk043.csv.gz        |   Bin 0 -> 672040 bytes
+ angel33/limit/out/qa/S9/chunk043.done          |     1 +
+ angel33/limit/out/qa/S9/chunk044.agg.json      |   617 ++
+ angel33/limit/out/qa/S9/chunk044.csv.gz        |   Bin 0 -> 833048 bytes
+ angel33/limit/out/qa/S9/chunk044.done          |     1 +
+ angel33/limit/out/qa/S9/chunk045.agg.json      |   617 ++
+ angel33/limit/out/qa/S9/chunk045.csv.gz        |   Bin 0 -> 832084 bytes
+ angel33/limit/out/qa/S9/chunk045.done          |     1 +
+ angel33/limit/out/qa/S9/chunk046.agg.json      |   413 +
+ angel33/limit/out/qa/S9/chunk046.csv.gz        |   Bin 0 -> 735483 bytes
+ angel33/limit/out/qa/S9/chunk046.done          |     1 +
+ angel33/limit/out/qa/S9/chunk047.agg.json      |   413 +
+ angel33/limit/out/qa/S9/chunk047.csv.gz        |   Bin 0 -> 808259 bytes
+ angel33/limit/out/qa/S9/chunk047.done          |     1 +
+ angel33/limit/out/qa/S9/chunk048.agg.json      |   413 +
+ angel33/limit/out/qa/S9/chunk048.csv.gz        |   Bin 0 -> 660753 bytes
+ angel33/limit/out/qa/S9/chunk048.done          |     1 +
+ angel33/limit/out/qa/S9/chunk049.agg.json      |   617 ++
+ angel33/limit/out/qa/S9/chunk049.csv.gz        |   Bin 0 -> 918531 bytes
+ angel33/limit/out/qa/S9/chunk049.done          |     1 +
+ angel33/limit/out/qa/S9/chunk050.agg.json      |   617 ++
+ angel33/limit/out/qa/S9/chunk050.csv.gz        |   Bin 0 -> 843138 bytes
+ angel33/limit/out/qa/S9/chunk050.done          |     1 +
+ angel33/limit/out/qa/S9/chunk051.agg.json      |   413 +
+ angel33/limit/out/qa/S9/chunk051.csv.gz        |   Bin 0 -> 759762 bytes
+ angel33/limit/out/qa/S9/chunk051.done          |     1 +
+ angel33/limit/out/qa/S9/chunk052.agg.json      |   209 +
+ angel33/limit/out/qa/S9/chunk052.csv.gz        |   Bin 0 -> 674972 bytes
+ angel33/limit/out/qa/S9/chunk052.done          |     1 +
+ angel33/limit/out/qa/S9/chunk053.agg.json      |   617 ++
+ angel33/limit/out/qa/S9/chunk053.csv.gz        |   Bin 0 -> 864854 bytes
+ angel33/limit/out/qa/S9/chunk053.done          |     1 +
+ angel33/limit/out/qa/S9/chunk054.agg.json      |   617 ++
+ angel33/limit/out/qa/S9/chunk054.csv.gz        |   Bin 0 -> 800680 bytes
+ angel33/limit/out/qa/S9/chunk054.done          |     1 +
+ angel33/limit/out/simplex/simplex_S1.json      |   115 +
+ angel33/limit/out/simplex/simplex_S10.json     |   112 +
+ angel33/limit/out/simplex/simplex_S11.json     |   122 +
+ angel33/limit/out/simplex/simplex_S2.json      |    99 +
+ angel33/limit/out/simplex/simplex_S3.json      |   116 +
+ angel33/limit/out/simplex/simplex_S4.json      |   114 +
+ angel33/limit/out/simplex/simplex_S5.json      |   117 +
+ angel33/limit/out/simplex/simplex_S6.json      |   115 +
+ angel33/limit/out/simplex/simplex_S7.json      |   116 +
+ angel33/limit/out/simplex/simplex_S8.json      |   118 +
+ angel33/limit/out/simplex/simplex_S9.json      |   118 +
+ angel33/limit/out/simplex/simplex_summary.json |   354 +
+ angel33/limit/out/within/within_S1.json        |  2183 ++++
+ angel33/limit/out/within/within_S10.json       |  2221 ++++
+ angel33/limit/out/within/within_S11.json       |  2219 ++++
+ angel33/limit/out/within/within_S2.json        |  2099 ++++
+ angel33/limit/out/within/within_S3.json        |  2185 ++++
+ angel33/limit/out/within/within_S4.json        |  2217 ++++
+ angel33/limit/out/within/within_S5.json        |  2219 ++++
+ angel33/limit/out/within/within_S6.json        |  2213 ++++
+ angel33/limit/out/within/within_S7.json        |  2217 ++++
+ angel33/limit/out/within/within_S8.json        |  2219 ++++
+ angel33/limit/out/within/within_S9.json        |  2225 ++++
+ angel33/limit/out/within/within_summary.json   | 10091 ++++++++++++++++++
+ 1192 files changed, 249266 insertions(+), 6 deletions(-)
+ create mode 100644 angel33/limit/code/r06_simplex.py
+ create mode 100644 angel33/limit/code/r07_laws.py
+ create mode 100644 angel33/limit/code/r08_qa_summary.py
+ create mode 100644 angel33/limit/code/r09_within.py
+ create mode 100644 angel33/limit/code/r10_report.py
+ create mode 100644 angel33/limit/code/report_template.txt
+ create mode 100644 angel33/limit/out/algebra/algebra_S10.json
+ create mode 100644 angel33/limit/out/algebra/algebra_S11.json
+ create mode 100644 angel33/limit/out/algebra/algebra_S3.json
+ create mode 100644 angel33/limit/out/algebra/algebra_S4.json
+ create mode 100644 angel33/limit/out/algebra/algebra_S5.json
+ create mode 100644 angel33/limit/out/algebra/algebra_S6.json
+ create mode 100644 angel33/limit/out/algebra/algebra_S7.json
+ create mode 100644 angel33/limit/out/algebra/algebra_S8.json
+ create mode 100644 angel33/limit/out/algebra/algebra_S9.json
+ create mode 100644 angel33/limit/out/algebra/algebra_summary.json
+ create mode 100644 angel33/limit/out/laws/laws_S1.json
+ create mode 100644 angel33/limit/out/laws/laws_S10.json
+ create mode 100644 angel33/limit/out/laws/laws_S11.json
+ create mode 100644 angel33/limit/out/laws/laws_S2.json
+ create mode 100644 angel33/limit/out/laws/laws_S3.json
+ create mode 100644 angel33/limit/out/laws/laws_S4.json
+ create mode 100644 angel33/limit/out/laws/laws_S5.json
+ create mode 100644 angel33/limit/out/laws/laws_S6.json
+ create mode 100644 angel33/limit/out/laws/laws_S7.json
+ create mode 100644 angel33/limit/out/laws/laws_S8.json
+ create mode 100644 angel33/limit/out/laws/laws_S9.json
+ create mode 100644 angel33/limit/out/laws/laws_summary.json
+ create mode 100644 angel33/limit/out/qa/S1/chunk056.agg.json
+ create mode 100644 angel33/limit/out/qa/S1/chunk056.csv.gz
+ create mode 100644 angel33/limit/out/qa/S1/chunk056.done
+ create mode 100644 angel33/limit/out/qa/S1/chunk057.agg.json
+ create mode 100644 angel33/limit/out/qa/S1/chunk057.csv.gz
+ create mode 100644 angel33/limit/out/qa/S1/chunk057.done
+ create mode 100644 angel33/limit/out/qa/S1/chunk058.agg.json
+ create mode 100644 angel33/limit/out/qa/S1/chunk058.csv.gz
+ create mode 100644 angel33/limit/out/qa/S1/chunk058.done
+ create mode 100644 angel33/limit/out/qa/S1/chunk059.agg.json
+ create mode 100644 angel33/limit/out/qa/S1/chunk059.csv.gz
+ create mode 100644 angel33/limit/out/qa/S1/chunk059.done
+ create mode 100644 angel33/limit/out/qa/S1/chunk060.agg.json
+ create mode 100644 angel33/limit/out/qa/S1/chunk060.csv.gz
+ create mode 100644 angel33/limit/out/qa/S1/chunk060.done
+ create mode 100644 angel33/limit/out/qa/S1/chunk061.agg.json
+ create mode 100644 angel33/limit/out/qa/S1/chunk061.csv.gz
+ create mode 100644 angel33/limit/out/qa/S1/chunk061.done
+ create mode 100644 angel33/limit/out/qa/S1/chunk062.agg.json
+ create mode 100644 angel33/limit/out/qa/S1/chunk062.csv.gz
+ create mode 100644 angel33/limit/out/qa/S1/chunk062.done
+ create mode 100644 angel33/limit/out/qa/S1/chunk063.agg.json
+ create mode 100644 angel33/limit/out/qa/S1/chunk063.csv.gz
+ create mode 100644 angel33/limit/out/qa/S1/chunk063.done
+ create mode 100644 angel33/limit/out/qa/S1/manifest.json
+ create mode 100644 angel33/limit/out/qa/S1/qa_summary_S1.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk000.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk000.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk000.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk001.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk001.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk001.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk002.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk002.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk002.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk003.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk003.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk003.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk004.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk004.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk004.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk005.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk005.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk005.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk006.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk006.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk006.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk007.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk007.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk007.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk008.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk008.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk008.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk009.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk009.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk009.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk010.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk010.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk010.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk011.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk011.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk011.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk012.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk012.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk012.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk013.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk013.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk013.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk014.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk014.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk014.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk015.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk015.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk015.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk016.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk016.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk016.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk017.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk017.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk017.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk018.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk018.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk018.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk019.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk019.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk019.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk020.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk020.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk020.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk021.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk021.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk021.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk022.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk022.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk022.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk023.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk023.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk023.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk024.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk024.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk024.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk025.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk025.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk025.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk026.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk026.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk026.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk027.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk027.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk027.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk028.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk028.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk028.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk029.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk029.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk029.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk030.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk030.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk030.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk031.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk031.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk031.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk032.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk032.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk032.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk033.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk033.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk033.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk034.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk034.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk034.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk035.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk035.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk035.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk036.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk036.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk036.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk037.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk037.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk037.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk038.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk038.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk038.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk039.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk039.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk039.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk040.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk040.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk040.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk041.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk041.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk041.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk042.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk042.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk042.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk043.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk043.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk043.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk044.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk044.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk044.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk045.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk045.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk045.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk046.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk046.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk046.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk047.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk047.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk047.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk048.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk048.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk048.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk049.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk049.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk049.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk050.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk050.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk050.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk051.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk051.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk051.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk052.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk052.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk052.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk053.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk053.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk053.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk054.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk054.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk054.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk055.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk055.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk055.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk056.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk056.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk056.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk057.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk057.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk057.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk058.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk058.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk058.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk059.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk059.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk059.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk060.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk060.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk060.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk061.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk061.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk061.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk062.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk062.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk062.done
+ create mode 100644 angel33/limit/out/qa/S11/chunk063.agg.json
+ create mode 100644 angel33/limit/out/qa/S11/chunk063.csv.gz
+ create mode 100644 angel33/limit/out/qa/S11/chunk063.done
+ create mode 100644 angel33/limit/out/qa/S11/manifest.json
+ create mode 100644 angel33/limit/out/qa/S11/meta.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk000.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk000.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk000.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk001.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk001.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk001.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk002.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk002.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk002.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk003.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk003.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk003.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk004.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk004.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk004.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk005.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk005.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk005.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk006.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk006.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk006.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk007.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk007.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk007.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk008.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk008.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk008.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk009.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk009.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk009.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk010.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk010.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk010.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk011.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk011.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk011.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk012.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk012.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk012.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk013.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk013.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk013.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk014.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk014.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk014.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk015.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk015.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk015.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk016.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk016.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk016.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk017.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk017.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk017.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk018.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk018.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk018.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk019.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk019.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk019.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk020.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk020.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk020.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk021.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk021.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk021.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk022.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk022.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk022.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk023.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk023.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk023.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk024.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk024.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk024.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk025.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk025.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk025.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk026.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk026.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk026.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk027.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk027.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk027.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk028.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk028.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk028.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk029.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk029.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk029.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk030.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk030.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk030.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk031.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk031.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk031.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk032.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk032.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk032.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk033.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk033.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk033.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk034.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk034.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk034.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk035.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk035.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk035.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk036.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk036.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk036.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk037.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk037.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk037.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk038.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk038.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk038.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk039.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk039.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk039.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk040.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk040.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk040.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk041.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk041.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk041.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk042.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk042.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk042.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk043.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk043.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk043.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk044.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk044.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk044.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk045.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk045.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk045.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk046.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk046.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk046.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk047.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk047.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk047.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk048.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk048.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk048.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk049.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk049.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk049.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk050.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk050.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk050.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk051.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk051.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk051.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk052.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk052.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk052.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk053.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk053.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk053.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk054.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk054.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk054.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk055.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk055.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk055.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk056.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk056.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk056.done
+ create mode 100644 angel33/limit/out/qa/S3/chunk057.agg.json
+ create mode 100644 angel33/limit/out/qa/S3/chunk057.csv.gz
+ create mode 100644 angel33/limit/out/qa/S3/chunk057.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk000.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk000.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk000.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk001.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk001.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk001.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk002.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk002.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk002.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk003.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk003.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk003.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk004.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk004.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk004.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk005.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk005.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk005.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk006.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk006.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk006.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk007.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk007.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk007.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk008.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk008.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk008.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk009.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk009.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk009.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk010.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk010.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk010.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk011.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk011.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk011.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk012.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk012.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk012.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk013.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk013.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk013.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk014.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk014.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk014.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk015.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk015.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk015.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk016.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk016.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk016.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk017.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk017.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk017.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk018.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk018.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk018.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk019.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk019.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk019.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk020.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk020.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk020.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk021.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk021.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk021.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk022.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk022.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk022.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk023.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk023.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk023.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk024.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk024.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk024.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk025.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk025.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk025.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk026.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk026.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk026.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk027.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk027.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk027.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk028.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk028.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk028.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk029.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk029.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk029.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk030.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk030.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk030.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk031.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk031.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk031.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk032.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk032.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk032.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk033.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk033.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk033.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk034.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk034.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk034.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk035.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk035.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk035.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk036.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk036.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk036.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk037.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk037.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk037.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk038.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk038.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk038.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk039.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk039.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk039.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk040.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk040.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk040.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk041.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk041.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk041.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk042.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk042.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk042.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk043.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk043.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk043.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk044.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk044.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk044.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk045.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk045.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk045.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk046.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk046.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk046.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk047.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk047.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk047.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk048.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk048.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk048.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk049.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk049.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk049.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk050.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk050.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk050.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk051.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk051.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk051.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk052.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk052.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk052.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk053.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk053.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk053.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk054.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk054.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk054.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk055.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk055.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk055.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk056.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk056.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk056.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk057.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk057.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk057.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk058.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk058.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk058.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk059.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk059.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk059.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk060.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk060.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk060.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk061.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk061.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk061.done
+ create mode 100644 angel33/limit/out/qa/S4/chunk062.agg.json
+ create mode 100644 angel33/limit/out/qa/S4/chunk062.csv.gz
+ create mode 100644 angel33/limit/out/qa/S4/chunk062.done
+ create mode 100644 angel33/limit/out/qa/S4/meta.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk000.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk000.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk000.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk001.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk001.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk001.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk002.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk002.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk002.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk003.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk003.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk003.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk004.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk004.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk004.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk005.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk005.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk005.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk006.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk006.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk006.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk007.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk007.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk007.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk008.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk008.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk008.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk009.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk009.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk009.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk010.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk010.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk010.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk011.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk011.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk011.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk012.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk012.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk012.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk013.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk013.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk013.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk014.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk014.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk014.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk015.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk015.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk015.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk016.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk016.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk016.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk017.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk017.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk017.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk018.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk018.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk018.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk019.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk019.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk019.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk020.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk020.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk020.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk021.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk021.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk021.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk022.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk022.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk022.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk023.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk023.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk023.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk024.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk024.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk024.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk025.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk025.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk025.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk026.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk026.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk026.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk027.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk027.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk027.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk028.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk028.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk028.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk029.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk029.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk029.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk030.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk030.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk030.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk031.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk031.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk031.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk032.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk032.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk032.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk033.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk033.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk033.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk034.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk034.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk034.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk035.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk035.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk035.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk036.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk036.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk036.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk037.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk037.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk037.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk038.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk038.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk038.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk039.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk039.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk039.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk040.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk040.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk040.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk041.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk041.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk041.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk042.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk042.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk042.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk043.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk043.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk043.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk044.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk044.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk044.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk045.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk045.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk045.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk046.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk046.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk046.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk047.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk047.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk047.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk048.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk048.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk048.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk049.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk049.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk049.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk050.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk050.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk050.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk051.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk051.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk051.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk052.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk052.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk052.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk053.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk053.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk053.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk054.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk054.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk054.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk055.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk055.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk055.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk056.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk056.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk056.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk057.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk057.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk057.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk058.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk058.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk058.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk059.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk059.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk059.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk060.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk060.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk060.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk061.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk061.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk061.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk062.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk062.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk062.done
+ create mode 100644 angel33/limit/out/qa/S7/chunk063.agg.json
+ create mode 100644 angel33/limit/out/qa/S7/chunk063.csv.gz
+ create mode 100644 angel33/limit/out/qa/S7/chunk063.done
+ create mode 100644 angel33/limit/out/qa/S7/manifest.json
+ create mode 100644 angel33/limit/out/qa/S7/meta.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk000.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk000.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk000.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk001.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk001.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk001.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk002.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk002.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk002.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk003.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk003.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk003.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk004.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk004.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk004.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk005.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk005.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk005.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk006.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk006.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk006.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk007.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk007.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk007.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk008.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk008.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk008.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk009.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk009.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk009.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk010.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk010.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk010.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk011.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk011.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk011.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk012.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk012.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk012.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk013.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk013.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk013.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk014.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk014.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk014.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk015.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk015.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk015.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk016.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk016.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk016.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk017.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk017.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk017.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk018.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk018.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk018.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk019.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk019.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk019.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk020.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk020.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk020.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk021.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk021.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk021.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk022.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk022.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk022.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk023.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk023.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk023.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk024.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk024.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk024.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk025.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk025.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk025.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk026.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk026.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk026.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk027.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk027.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk027.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk028.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk028.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk028.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk029.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk029.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk029.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk030.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk030.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk030.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk031.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk031.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk031.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk032.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk032.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk032.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk033.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk033.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk033.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk034.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk034.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk034.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk035.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk035.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk035.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk036.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk036.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk036.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk037.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk037.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk037.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk038.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk038.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk038.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk039.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk039.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk039.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk040.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk040.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk040.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk041.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk041.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk041.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk042.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk042.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk042.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk043.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk043.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk043.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk044.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk044.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk044.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk045.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk045.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk045.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk046.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk046.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk046.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk047.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk047.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk047.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk048.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk048.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk048.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk049.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk049.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk049.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk050.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk050.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk050.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk051.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk051.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk051.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk052.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk052.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk052.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk053.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk053.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk053.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk054.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk054.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk054.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk055.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk055.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk055.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk056.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk056.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk056.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk057.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk057.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk057.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk058.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk058.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk058.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk059.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk059.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk059.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk060.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk060.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk060.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk061.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk061.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk061.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk062.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk062.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk062.done
+ create mode 100644 angel33/limit/out/qa/S8/chunk063.agg.json
+ create mode 100644 angel33/limit/out/qa/S8/chunk063.csv.gz
+ create mode 100644 angel33/limit/out/qa/S8/chunk063.done
+ create mode 100644 angel33/limit/out/qa/S8/manifest.json
+ create mode 100644 angel33/limit/out/qa/S8/qa_summary_S8.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk000.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk000.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk000.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk001.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk001.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk001.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk002.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk002.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk002.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk003.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk003.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk003.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk004.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk004.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk004.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk005.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk005.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk005.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk006.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk006.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk006.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk007.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk007.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk007.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk008.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk008.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk008.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk009.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk009.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk009.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk010.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk010.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk010.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk011.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk011.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk011.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk012.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk012.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk012.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk013.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk013.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk013.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk014.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk014.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk014.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk015.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk015.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk015.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk016.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk016.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk016.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk017.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk017.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk017.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk018.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk018.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk018.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk019.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk019.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk019.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk020.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk020.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk020.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk021.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk021.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk021.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk022.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk022.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk022.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk023.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk023.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk023.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk024.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk024.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk024.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk025.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk025.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk025.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk026.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk026.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk026.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk027.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk027.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk027.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk028.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk028.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk028.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk029.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk029.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk029.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk030.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk030.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk030.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk031.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk031.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk031.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk032.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk032.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk032.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk033.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk033.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk033.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk034.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk034.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk034.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk035.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk035.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk035.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk036.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk036.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk036.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk037.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk037.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk037.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk038.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk038.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk038.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk039.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk039.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk039.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk040.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk040.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk040.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk041.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk041.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk041.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk042.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk042.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk042.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk043.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk043.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk043.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk044.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk044.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk044.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk045.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk045.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk045.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk046.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk046.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk046.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk047.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk047.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk047.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk048.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk048.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk048.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk049.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk049.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk049.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk050.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk050.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk050.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk051.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk051.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk051.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk052.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk052.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk052.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk053.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk053.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk053.done
+ create mode 100644 angel33/limit/out/qa/S9/chunk054.agg.json
+ create mode 100644 angel33/limit/out/qa/S9/chunk054.csv.gz
+ create mode 100644 angel33/limit/out/qa/S9/chunk054.done
+ create mode 100644 angel33/limit/out/simplex/simplex_S1.json
+ create mode 100644 angel33/limit/out/simplex/simplex_S10.json
+ create mode 100644 angel33/limit/out/simplex/simplex_S11.json
+ create mode 100644 angel33/limit/out/simplex/simplex_S2.json
+ create mode 100644 angel33/limit/out/simplex/simplex_S3.json
+ create mode 100644 angel33/limit/out/simplex/simplex_S4.json
+ create mode 100644 angel33/limit/out/simplex/simplex_S5.json
+ create mode 100644 angel33/limit/out/simplex/simplex_S6.json
+ create mode 100644 angel33/limit/out/simplex/simplex_S7.json
+ create mode 100644 angel33/limit/out/simplex/simplex_S8.json
+ create mode 100644 angel33/limit/out/simplex/simplex_S9.json
+ create mode 100644 angel33/limit/out/simplex/simplex_summary.json
+ create mode 100644 angel33/limit/out/within/within_S1.json
+ create mode 100644 angel33/limit/out/within/within_S10.json
+ create mode 100644 angel33/limit/out/within/within_S11.json
+ create mode 100644 angel33/limit/out/within/within_S2.json
+ create mode 100644 angel33/limit/out/within/within_S3.json
+ create mode 100644 angel33/limit/out/within/within_S4.json
+ create mode 100644 angel33/limit/out/within/within_S5.json
+ create mode 100644 angel33/limit/out/within/within_S6.json
+ create mode 100644 angel33/limit/out/within/within_S7.json
+ create mode 100644 angel33/limit/out/within/within_S8.json
+ create mode 100644 angel33/limit/out/within/within_S9.json
+ create mode 100644 angel33/limit/out/within/within_summary.json
+
+[Kim3 archive note] Full diff omitted: patch exceeded 2 MB (4766079 bytes). Commit 7e7aefa0a678087df67a95792479459e87a15d7c remains reachable on its live remote branch; recover with: git format-patch -1 7e7aefa0a678087df67a95792479459e87a15d7c

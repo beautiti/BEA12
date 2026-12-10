@@ -1,0 +1,54 @@
+=== Q2 UNION ===
+regime | theta | |D| | arity (coordinates of D) | field | clock (weekday set, median step days)
+S1 | (39, 39, 0) | 107,666,559 | 8 | F_41 | ((1,), 7.0)
+S3 | (39, 39, 0) | 107,666,559 | 8 | F_41 | ((1,), 7.0)
+S4 | (40, 40, 0) | 130,504,920 | 8 | F_41 | ((0, 1, 2, 3, 4), 7.0)
+S5 | (42, 42, 0) | 188,848,296 | 8 | F_43 | ((0, 1, 2, 3), 7.0)
+S6 | (45, 45, 0) | 317,657,340 | 8 | F_47 | ((0, 1, 2, 3), 7.0)
+S7 | (49, 49, 0) | 601,304,088 | 8 | F_53 | ((0, 1, 2, 3), 7.0)
+S8 | (45, 45, 0) | 317,657,340 | 8 | F_47 | ((1, 2, 3, 4, 5, 6), 3.0)
+S9 | (34, 10, 1) | 13,449,040 | 7 | F_37 | ((0, 1, 2, 3, 4, 5, 6), 3.0)
+S10 | (37, 8, 1) | 18,598,272 | 7 | F_37 | ((1, 2, 3, 5, 6), 3.0)
+S11 | (37, 7, 1) | 16,273,488 | 7 | F_37 | ((0, 1, 2, 3, 4, 5, 6), 3.0)
+
+--- 2.1 observations of regime b (column) outside D_a (row): F_a cannot take them as input ---
+         S1    S3    S4    S5    S6    S7    S8    S9   S10   S11
+S1        0     0    46    97    96   284   263    95    54   294
+S3        0     0    46    97    96   284   263    95    54   294
+S4        0     0     0    67    81   271   227    95    54   294
+S5        0     0     0     0    53   243   157    95    54   294
+S6        0     0     0     0     0   171     0    95    54   294
+S7        0     0     0     0     0     0     0    95    54   294
+S8        0     0     0     0     0   171     0    95    54   294
+S9      155   471   214   210   143   344   372     0    88   738
+S10     144   436   204   207   135   345   368   113     0     0
+S11     148   447   207   208   136   346   368   170    22     0
+
+--- 2.2 pairwise criteria (D equal, arity equal, field equal, clock equal) ---
+S1,S3: D equal True, arity equal True, field equal True, clock step equal True (7.0 vs 7.0)
+S6,S8: D equal True, arity equal True, field equal True, clock step equal False (7.0 vs 3.0)
+pairs: 45; D equal: 2; arity equal: 24; field equal: 7; clock step equal: 21
+
+--- 2.3 boundary transitions: image (first row of right regime) in D_left? ---
+S1->S2: first row of S2 (1971-12-07) in D_S1: True
+S2->S3: first row of S3 (1972-01-04) in D_S2: False
+S3->S4: first row of S4 (1982-01-19) in D_S3: False
+S4->S5: first row of S5 (1986-06-17) in D_S4: False
+S5->S6: first row of S6 (1990-11-13) in D_S5: False
+S6->S7: first row of S7 (1993-09-14) in D_S6: False
+S7->S8: first row of S8 (2000-07-08) in D_S7: True
+S8->S9: first row of S9 (2004-03-12) in D_S8: True
+S9->S10: first row of S10 (2009-02-28) in D_S9: False
+S10->S11: first row of S11 (2011-03-05) in D_S10: True
+
+--- 2.4 the alternative: replace all D_s by one new space D_U and test F_U for contradictions ---
+D_U = D(49,49,1), |D_U| = 685,206,984, field F_53
+contradiction of F_U (same state, two successors): (4, 7, 19, 28, 31, 32, 18) [('1981-12-22', 'S3'), ('1981-12-29', 'S3')]
+contradictions of F_U: 1; of them inside a single regime: 1; states shared by two regimes: 0
+
+>> כן, חובה לחסום איחוד. F: D → D מוגדרת על קבוצה אחת. מבין 45 זוגות המשטרים, ב־43 זוגות D_a ≠ D_b.
+>> מטריצה 2.1: בזוגות סדורים (a,b) עם a≠b, ב־66 מתוך 90 יש תצפיות של b מחוץ ל־D_a, כלומר F_a אינה מוגדרת עליהן.
+>> גם מספר הקואורדינטות שונה: S9–S11 ב־7 קואורדינטות, S1, S3–S8 ב־8. זוגות עם אותו מספר קואורדינטות: 24 מתוך 45. השדה שונה: זוגות עם אותו שדה: 7.
+>> זוגות שעומדים בכל ארבעת התנאים (D, קואורדינטות, שדה, שעון) ולכן מותר לאחד: [('S1', 'S3')]. זוגות עם אותו D אבל שעון שונה, ולכן אסור לאחדם: [('S6', 'S8')].
+>> מעברי גבול שהתמונה שלהם מחוץ ל־D של המשטר השמאלי: 6 מתוך 10. אותם חובה לחסום תמיד.
+>> החלופה (מרחב חדש D_U אחד) אינה איחוד של המרחבים הקיימים אלא מרחב אחר, בשדה אחר. בה יש 1 סתירה, והיא בתוך משטר יחיד; האיחוד לא מוסיף סתירות (0 מצבים משותפים לשני משטרים).

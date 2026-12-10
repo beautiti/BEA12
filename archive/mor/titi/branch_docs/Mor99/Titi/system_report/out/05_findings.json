@@ -1,0 +1,416 @@
+{
+ "features": [
+  "class=interior",
+  "class=boundary(not inner)",
+  "class=inner(C in x)",
+  "j=0",
+  "j=1",
+  "j=2",
+  "j=3",
+  "f=1",
+  "f=2",
+  "f=3",
+  "f=4",
+  "f=5",
+  "phi=Thu",
+  "phi=Fri",
+  "phi=Sat",
+  "phi=Sun",
+  "phi=Mon",
+  "phi=Tue",
+  "phi=Wed",
+  "dim=2",
+  "dim=3",
+  "dim=4",
+  "dim=5",
+  "dim=6",
+  "dim=7",
+  "block=1",
+  "block=2",
+  "block=3",
+  "block=4",
+  "v4 cone arrival 0->5|0",
+  "v4 cone arrival 2->0|0",
+  "v4 cone arrival 2->4|0",
+  "v4 cone arrival 4->2|0",
+  "v4 TRANS row (j=3)",
+  "v4 TRANS successor of j=3"
+ ],
+ "column_sums": {
+  "class=interior": 820,
+  "class=boundary(not inner)": 635,
+  "class=inner(C in x)": 294,
+  "j=0": 1073,
+  "j=1": 526,
+  "j=2": 126,
+  "j=3": 24,
+  "f=1": 746,
+  "f=2": 638,
+  "f=3": 308,
+  "f=4": 56,
+  "f=5": 1,
+  "phi=Thu": 164,
+  "phi=Fri": 1,
+  "phi=Sat": 757,
+  "phi=Sun": 37,
+  "phi=Mon": 9,
+  "phi=Tue": 760,
+  "phi=Wed": 21,
+  "dim=2": 6,
+  "dim=3": 40,
+  "dim=4": 117,
+  "dim=5": 212,
+  "dim=6": 554,
+  "dim=7": 820,
+  "block=1": 438,
+  "block=2": 437,
+  "block=3": 437,
+  "block=4": 437,
+  "v4 cone arrival 0->5|0": 9,
+  "v4 cone arrival 2->0|0": 12,
+  "v4 cone arrival 2->4|0": 9,
+  "v4 cone arrival 4->2|0": 9,
+  "v4 TRANS row (j=3)": 24,
+  "v4 TRANS successor of j=3": 24
+ },
+ "row_sum_distribution": {
+  "6": 1665,
+  "7": 81,
+  "8": 3
+ },
+ "total_incidences": 10581,
+ "total_by_rows": 10581,
+ "double_counting": true,
+ "partition_check_each_family_sums_to_N": {
+  "class": 1749,
+  "j": 1749,
+  "f": 1749,
+  "phi": 1749,
+  "dim": 1749,
+  "block": 1749
+ },
+ "registry": [
+  {
+   "id": "T1",
+   "statement": "Psi = (Phi, j) is injective on D",
+   "domain": "D",
+   "domain_size": 16273488,
+   "kind": "theorem (exhaustive)",
+   "support": 16273488,
+   "source": "01_space.json; v4 02; geometric_study 3"
+  },
+  {
+   "id": "T2",
+   "statement": "|S| = C(37,7) - C(30,7) + 7 C(36,5) = 10,898,616",
+   "domain": "S",
+   "domain_size": 10898616,
+   "kind": "theorem (exhaustive + closed form)",
+   "support": 10898616,
+   "source": "01_space.json"
+  },
+  {
+   "id": "T3",
+   "statement": "f(m) = 1 if m in S_dup, else r(m) = #{k : y_k <= 7}",
+   "domain": "S",
+   "domain_size": 10898616,
+   "kind": "theorem (proof + exhaustive)",
+   "support": 10898616,
+   "source": "01_space.json"
+  },
+  {
+   "id": "T4",
+   "statement": "fibre j-pattern = {0..r-1} on S_dist, a single j on S_dup",
+   "domain": "S",
+   "domain_size": 10898616,
+   "kind": "theorem (proof + exhaustive)",
+   "support": 10898616,
+   "source": "01_space.json"
+  },
+  {
+   "id": "T5",
+   "statement": "C in x <=> Phi(x,C) in S_dup ; then f = 1",
+   "domain": "D",
+   "domain_size": 16273488,
+   "kind": "theorem",
+   "support": 2638944,
+   "source": "01_space.json"
+  },
+  {
+   "id": "T6",
+   "statement": "|D_j| = sum_C C(C-1,j) C(38-C,6-j)",
+   "domain": "D",
+   "domain_size": 16273488,
+   "kind": "theorem",
+   "support": 16273488,
+   "source": "01_space.json"
+  },
+  {
+   "id": "T7",
+   "statement": "P_128 = {128 facet inequalities}, irredundant",
+   "domain": "P_128",
+   "domain_size": 79,
+   "kind": "theorem (certificate, 3 engines)",
+   "support": 128,
+   "source": "geometric_study 1,2; simplex_identity_review"
+  },
+  {
+   "id": "T8",
+   "statement": "exactly 79 vertices, all in S",
+   "domain": "P_128",
+   "domain_size": 79,
+   "kind": "theorem (certificate)",
+   "support": 79,
+   "source": "geometric_study 2 (B1,B2,C5)"
+  },
+  {
+   "id": "T9",
+   "statement": "conv(S) cap Z^8 = S",
+   "domain": "Q cap Lambda",
+   "domain_size": 32224114,
+   "kind": "theorem (exhaustive)",
+   "support": 10898616,
+   "source": "geometric_study 2 L1"
+  },
+  {
+   "id": "T10",
+   "statement": "f-vector (79,465,1224,1775,1476,665,128), chi = 2",
+   "domain": "P_128",
+   "domain_size": 5812,
+   "kind": "theorem",
+   "support": 5812,
+   "source": "geometric_study 1 F1-F3"
+  },
+  {
+   "id": "T11",
+   "statement": "7! Vol = 33,693,524,850 ; Ehrhart h*, 4,688,720 interior points",
+   "domain": "P_128",
+   "domain_size": 1,
+   "kind": "theorem",
+   "support": 10898616,
+   "source": "geometric_study 2 T4,N1,N2"
+  },
+  {
+   "id": "T12",
+   "statement": "954 faces carry S-points in their relative interior (79,218,285,223,110,32,6,1 by dim 0..7)",
+   "domain": "S",
+   "domain_size": 10898616,
+   "kind": "theorem (exhaustive)",
+   "support": 10898616,
+   "source": "03_S_strata.json"
+  },
+  {
+   "id": "T13",
+   "statement": "the vertex-facet incidence has a discrete stable colouring -> Aut = 1 -> the affine symmetry group of S is trivial",
+   "domain": "P_128",
+   "domain_size": 207,
+   "kind": "theorem",
+   "support": 207,
+   "source": "02_polytope.json"
+  },
+  {
+   "id": "T14",
+   "statement": "||y - y'||_1 <= ||x - u||_1 + |C - d| on D x D",
+   "domain": "D x D",
+   "domain_size": 264826411686144,
+   "kind": "theorem (proof)",
+   "support": 264826411686144,
+   "source": "simplex_identity_review SUMMARY proof 2"
+  },
+  {
+   "id": "T15",
+   "statement": "same cell j => ||y - y'||_1 = ||x - u||_1 + |C - d|",
+   "domain": "D x D",
+   "domain_size": 264826411686144,
+   "kind": "theorem (proof)",
+   "support": null,
+   "source": "this report section 5"
+  },
+  {
+   "id": "T16",
+   "statement": "non-inner (x,C) => f(Phi(x,C)) >= j + 1",
+   "domain": "D",
+   "domain_size": 16273488,
+   "kind": "theorem",
+   "support": 13634544,
+   "source": "01_space.json joint counts"
+  },
+  {
+   "id": "T17",
+   "statement": "Phi is affine on each cell, m = A_j u + b_j, singular values of A_j = 2 sin(k pi/16), k = 1..7",
+   "domain": "D_j",
+   "domain_size": 16273488,
+   "kind": "theorem",
+   "support": 16273488,
+   "source": "v4 13"
+  },
+  {
+   "id": "R1",
+   "statement": "P (Theorem 4 system) != conv(S): 199 non-integral vertices",
+   "domain": "P",
+   "domain_size": 276,
+   "kind": "refutation",
+   "support": 199,
+   "source": "geometric_study 1 P2"
+  },
+  {
+   "id": "R2",
+   "statement": "Phi is not affine on D",
+   "domain": "D",
+   "domain_size": 16273488,
+   "kind": "refutation (witness)",
+   "support": 3,
+   "source": "geometric_study 3 E8"
+  },
+  {
+   "id": "E1",
+   "statement": "every S11 record lies in S and in P_128",
+   "domain": "S11 states",
+   "domain_size": 1749,
+   "kind": "fact (+ theorem)",
+   "support": 1749,
+   "source": "04_data.json"
+  },
+  {
+   "id": "E2",
+   "statement": "all 1,749 S11 states distinct ; all 1,749 x-sets distinct",
+   "domain": "S11 states",
+   "domain_size": 1749,
+   "kind": "fact",
+   "support": 1749,
+   "source": "04_data.json"
+  },
+  {
+   "id": "E3",
+   "statement": "S11 state counts: 820 interior, 294 inner, 133 minimal faces, 77 facets hit",
+   "domain": "S11 states",
+   "domain_size": 1749,
+   "kind": "count",
+   "support": 1749,
+   "source": "04_data.json"
+  },
+  {
+   "id": "E4",
+   "statement": "no integer hyperplane separates two weekday classes of states (0/15)",
+   "domain": "S11 states",
+   "domain_size": 1749,
+   "kind": "refutation of separation",
+   "support": 1749,
+   "source": "v4 09; geometric_study 4 (exact)"
+  },
+  {
+   "id": "E5",
+   "statement": "all weekday hulls intersect, none contains another",
+   "domain": "S11 states",
+   "domain_size": 1749,
+   "kind": "refutation of inclusion",
+   "support": 1749,
+   "source": "v4 08; geometric_study 4"
+  },
+  {
+   "id": "E6",
+   "statement": "no facet contains a whole weekday class (n >= k+2)",
+   "domain": "S11 states",
+   "domain_size": 1749,
+   "kind": "refutation",
+   "support": 1749,
+   "source": "v4 07"
+  },
+  {
+   "id": "E7",
+   "statement": "proper step cones in 4 classes with n = 9, 12, 9, 9",
+   "domain": "S11 steps",
+   "domain_size": 1748,
+   "kind": "count (decision input)",
+   "support": 39,
+   "source": "v4 10, 16"
+  },
+  {
+   "id": "E8",
+   "statement": "j-transition 3 -> 3 absent (24 x 24)",
+   "domain": "S11 steps",
+   "domain_size": 1748,
+   "kind": "count (decision input)",
+   "support": 24,
+   "source": "v4 13, 16"
+  },
+  {
+   "id": "E9",
+   "statement": "mean cos(v_n, v_n+1) = -0.459 ; |cos| < 0.02 for lags 2..30 ; D_1 constant ~32",
+   "domain": "S11 steps",
+   "domain_size": 1748,
+   "kind": "count",
+   "support": 1748,
+   "source": "v4 11"
+  },
+  {
+   "id": "E10",
+   "statement": "Sigma_N (999 permutations): every observed support count inside [min, max]",
+   "domain": "S11 states",
+   "domain_size": 1749,
+   "kind": "count (descriptive)",
+   "support": 1749,
+   "source": "v4 15"
+  },
+  {
+   "id": "D1",
+   "statement": "v4 verdict 'not A' (Radon-size rule, Sigma_N excluded)",
+   "domain": "decision",
+   "domain_size": 1,
+   "kind": "decision - not the specified criterion",
+   "support": 1,
+   "source": "v4 16; investigation8_v4/SUMMARY"
+  }
+ ],
+ "inverse_map_domain_to_findings": {
+  "D": [
+   "T1",
+   "T5",
+   "T6",
+   "T16",
+   "R2"
+  ],
+  "S": [
+   "T2",
+   "T3",
+   "T4",
+   "T12"
+  ],
+  "P_128": [
+   "T7",
+   "T8",
+   "T10",
+   "T11",
+   "T13"
+  ],
+  "Q cap Lambda": [
+   "T9"
+  ],
+  "D x D": [
+   "T14",
+   "T15"
+  ],
+  "D_j": [
+   "T17"
+  ],
+  "P": [
+   "R1"
+  ],
+  "S11 states": [
+   "E1",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E10"
+  ],
+  "S11 steps": [
+   "E7",
+   "E8",
+   "E9"
+  ],
+  "decision": [
+   "D1"
+  ]
+ }
+}

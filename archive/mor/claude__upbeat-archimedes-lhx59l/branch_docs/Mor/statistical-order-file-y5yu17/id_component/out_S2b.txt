@@ -1,0 +1,48 @@
+
+==== 2b steps id -> id+1 classified by the real gap: Tue->Sat(4), Sat->Tue(3), into/out of a replacing record, into/out of an added record, gap >= 7 days
+   step types: {'Sat->Tue(3)': 712, 'Tue->Sat(4)': 571, 'replaced (in/out)': 174, 'added (in/out)': 284, 'gap>=7': 7}
+-- type Sat->Tue(3): 712 steps
+   next C (ABC)     | current: rep 7 cons 0 contr 7 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 49 cons 0 contr 49
+   next Q           | current: rep 21 cons 0 contr 21 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 99 cons 1 contr 98
+   next Y           | current: rep 19 cons 0 contr 19 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 90 cons 1 contr 89
+   next rank mod 7  | current: rep 7 cons 0 contr 7 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 49 cons 0 contr 49
+   next j           | current: rep 4 cons 0 contr 4 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 24 cons 0 contr 24
+   next C in x      | current: rep 2 cons 0 contr 2 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 14 cons 0 contr 14
+   next boundary    | current: rep 2 cons 0 contr 2 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 14 cons 0 contr 14
+   next dim F       | current: rep 6 cons 0 contr 6 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 33 cons 0 contr 33
+-- type Tue->Sat(4): 571 steps
+   next C (ABC)     | current: rep 7 cons 0 contr 7 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 49 cons 0 contr 49
+   next Q           | current: rep 20 cons 0 contr 20 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 86 cons 2 contr 84
+   next Y           | current: rep 21 cons 0 contr 21 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 87 cons 1 contr 86
+   next rank mod 7  | current: rep 7 cons 0 contr 7 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 49 cons 0 contr 49
+   next j           | current: rep 4 cons 0 contr 4 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 23 cons 1 contr 22
+   next C in x      | current: rep 2 cons 0 contr 2 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 14 cons 2 contr 12
+   next boundary    | current: rep 2 cons 0 contr 2 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 14 cons 0 contr 14
+   next dim F       | current: rep 5 cons 0 contr 5 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 33 cons 3 contr 30
+-- type added (in/out): 284 steps
+   next C (ABC)     | current: rep 7 cons 0 contr 7 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 49 cons 0 contr 49
+   next Q           | current: rep 18 cons 1 contr 17 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 64 cons 0 contr 64
+   next Y           | current: rep 15 cons 0 contr 15 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 63 cons 3 contr 60
+   next rank mod 7  | current: rep 7 cons 0 contr 7 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 48 cons 0 contr 48
+   next j           | current: rep 4 cons 1 contr 3 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 21 cons 2 contr 19
+   next C in x      | current: rep 2 cons 0 contr 2 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 14 cons 2 contr 12
+   next boundary    | current: rep 2 cons 0 contr 2 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 14 cons 0 contr 14
+   next dim F       | current: rep 5 cons 0 contr 5 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 28 cons 2 contr 26
+-- type gap>=7: 7 steps
+   next C (ABC)     | current: rep 2 cons 0 contr 2 | position in type mod 7: rep 0 cons 0 contr 0 | (current, position mod 7): rep 0 cons 0 contr 0
+   next Q           | current: rep 0 cons 0 contr 0 | position in type mod 7: rep 0 cons 0 contr 0 | (current, position mod 7): rep 0 cons 0 contr 0
+   next Y           | current: rep 1 cons 1 contr 0 FUNCTION | position in type mod 7: rep 0 cons 0 contr 0 | (current, position mod 7): rep 0 cons 0 contr 0
+   next rank mod 7  | current: rep 2 cons 0 contr 2 | position in type mod 7: rep 0 cons 0 contr 0 | (current, position mod 7): rep 0 cons 0 contr 0
+   next j           | current: rep 1 cons 0 contr 1 | position in type mod 7: rep 0 cons 0 contr 0 | (current, position mod 7): rep 0 cons 0 contr 0
+   next C in x      | current: rep 2 cons 1 contr 1 | position in type mod 7: rep 0 cons 0 contr 0 | (current, position mod 7): rep 0 cons 0 contr 0
+   next boundary    | current: rep 1 cons 0 contr 1 | position in type mod 7: rep 0 cons 0 contr 0 | (current, position mod 7): rep 0 cons 0 contr 0
+   next dim F       | current: rep 2 cons 0 contr 2 | position in type mod 7: rep 0 cons 0 contr 0 | (current, position mod 7): rep 0 cons 0 contr 0
+-- type replaced (in/out): 174 steps
+   next C (ABC)     | current: rep 7 cons 0 contr 7 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 44 cons 2 contr 42
+   next Q           | current: rep 15 cons 0 contr 15 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 42 cons 3 contr 39
+   next Y           | current: rep 16 cons 0 contr 16 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 40 cons 1 contr 39
+   next rank mod 7  | current: rep 7 cons 0 contr 7 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 45 cons 2 contr 43
+   next j           | current: rep 4 cons 0 contr 4 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 18 cons 4 contr 14
+   next C in x      | current: rep 2 cons 0 contr 2 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 12 cons 2 contr 10
+   next boundary    | current: rep 2 cons 0 contr 2 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 14 cons 0 contr 14
+   next dim F       | current: rep 5 cons 0 contr 5 | position in type mod 7: rep 7 cons 0 contr 7 | (current, position mod 7): rep 23 cons 2 contr 21

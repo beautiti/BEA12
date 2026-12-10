@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>simplex_identity_review__LOG</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1 id="יומן-רישום-ומעקב-simplex_identity_review">יומן רישום ומעקב:
+simplex_identity_review</h1>
+<p><strong>סימון מעמד</strong> (בשימוש בכל הקבצים בתיקייה): -
+<strong>[מוכח]</strong>: נגזר במדויק, בהוכחה או בתעודה שאפשר לבדוק. -
+<strong>[שוחזר]</strong>: חושב מחדש כאן ותאם בדיוק. -
+<strong>[נמסר]</strong>: פלט שבעלת המחקר הריצה. לא שוחזר כאן. -
+<strong>[היסק]</strong>: מסקנה מראיות שמפורטות לצידה. -
+<strong>[פתוח]</strong>: חסר מידע להכרעה.</p>
+<h2 id="מעקב-קבצים">מעקב קבצים</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>יחידה</th>
+<th>קוד</th>
+<th>פלט</th>
+<th>מצב הקבלה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U1</td>
+<td><code>code/hull_convS.py</code></td>
+<td><code>out/hull_convS_output_excerpt.txt</code> (3 שורות),
+<code>certificates/convS_certificate.json</code></td>
+<td>הקוד: בסיס <strong>[היסק]</strong> ובלוק 11 <strong>[נמסר]</strong>.
+הפלט המלא (<code>hull_convS_output.txt</code>) <strong>לא
+נמסר</strong></td>
+</tr>
+<tr class="even">
+<td>U2</td>
+<td>(נוצר על ידי U1)</td>
+<td><code>certificates/convS_certificate.json</code> +
+<code>.sha256</code></td>
+<td><strong>[שוחזר]</strong>: sha256 <code>6138ff19…2f7d</code></td>
+</tr>
+<tr class="odd">
+<td>U3</td>
+<td><strong>קוד המאמת לא נמסר</strong></td>
+<td><code>out/verify_convS_output.txt</code></td>
+<td><strong>[נמסר]</strong></td>
+</tr>
+<tr class="even">
+<td>U4</td>
+<td><code>code/space_identity_E2505_fragment.py</code> (שורות
+118–139)</td>
+<td><strong>הפלט לא נמסר</strong></td>
+<td>קוד בלבד</td>
+</tr>
+</tbody>
+</table>
+<h2 id="יומן-פעולות">יומן פעולות</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>תאריך</th>
+<th>פעולה</th>
+<th>תוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2026-11-21</td>
+<td>יצרתי את <code>simplex_identity_review/</code> ואת תתי-התיקיות
+<code>code/</code>, <code>out/</code> ו-<code>certificates/</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2026-11-21</td>
+<td>הרכבתי את <code>hull_convS.py</code>:
+<code>geometric_study/1_hull_certificate.py</code> ואחריו בלוק 11, כמו
+פקודת <code>cat &gt;&gt;</code></td>
+<td><strong>[היסק]</strong> שהבסיס הוא הקובץ הזה. הראיה: הבלוק משתמש
+בדיוק בשמות שמוגדרים בו (<code>m8</code>, <code>cdd_verts</code>,
+<code>cand</code>, <code>facets</code>, <code>by_dim</code>,
+<code>tri</code>, <code>fvec</code>, <code>vol_pull</code>,
+<code>S</code>, <code>log</code>). קובץ הבסיס עצמו לא נמסר</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2026-11-21</td>
+<td>שחזרתי את התעודה: לקחתי את
+<code>geometric_study/1_hull_certificate.json</code>, הסרתי את
+<code>log</code> וסידרתי עם
+<code>json.dumps(sort_keys=True, separators=(",",":"))</code></td>
+<td><strong>[שוחזר]</strong>: sha256 =
+<code>6138ff19a4cb80291fac9398f105ed1ca8a610616e2118522b652cca7c1e2f7d</code>,
+זהה ל-X1 ול-Z0</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2026-11-21</td>
+<td>השוויתי שורה אחר שורה את פלט המאמת החדש מול
+<code>geometric_study/2_verify_certificate.txt</code>, אחרי הסרת זמני
+ריצה</td>
+<td>25 מתוך 25 השורות הישנות מופיעות בחדש. ההבדל היחיד: שורה חדשה
+Z0</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>2026-11-21</td>
+<td>בדקתי את הסמנטיקה של <code>check()</code> בקוד הבסיס (שורה 17)</td>
+<td>כל בדיקה שנכשלת מסתיימת
+ב-<code>raise SystemExit("stopped ...")</code>, ולכן הסטטוס אינו 0. ⇒
+<strong>[היסק]</strong>: <code>exit 0</code> שנמסר פירושו שכל הבדיקות של
+U1 עברו (S1–K2), ולא רק שלוש השורות שהוצגו</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>2026-11-21</td>
+<td>לא הרצתי מחדש</td>
+<td>בסביבה הזו אין pycddlib, ואין את
+<code>R1/data/jspreadsheet.xlsx</code></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>2026-11-21</td>
+<td>נכתב <code>SUMMARY.md</code>: ניתוח לכל יחידה וסיכום פורמלי</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>2026-11-21</td>
+<td>נכתב <code>S11_REPORT.md</code>: כל הטענות, המשפטים והלוגיקה שחלים
+על S11 מתוך U1–U4 (משפטי מרחב, מסקנות, ירושה מ-R₂₅₀₅, ספירות מול D)</td>
+<td>ערכי D (‏6/37, ‏914/1813) חושבו במנייה ממצה</td>
+</tr>
+</tbody>
+</table>
+<h2 id="חוסרים-ומה-נדרש-כדי-להשלים">חוסרים, ומה נדרש כדי להשלים</h2>
+<ol type="1">
+<li>הפלט המלא <code>simplex_identity/hull_convS_output.txt</code>
+(U1).</li>
+<li>קוד המאמת שהפיק את Z0–N2 (U3).</li>
+<li>הפלט של סעיף E בסקריפט המלא (U4), וקוד הסקריפט המלא, שהקטע תלוי
+בהגדרות שלו (<code>N</code>, <code>K</code>, <code>C</code>,
+<code>out</code>, <code>m_of</code>, <code>in_S_m</code>).</li>
+</ol>
+</body>
+</html>

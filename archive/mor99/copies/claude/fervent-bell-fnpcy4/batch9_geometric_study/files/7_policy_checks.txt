@@ -1,0 +1,27 @@
+input geometric_study/4_time_layer_v6.txt sha256 a6d17199e92f3b53d65ee219c63838515a754a4178b64e7db16355cf54875482
+phi -> weekday (read from code 4, line '[1] phi_n -> weekday'): {0: 'Sun', 1: 'Mon', 2: 'Tue', 3: 'Wed', 4: 'Thu', 5: 'Fri', 6: 'Sat'}
+
+================ P1 - cone threshold: exact count over all sign patterns of the actual step vectors ================
+[P1] Mon->Sat,w=0   M =  9 : every 7 of the vectors linearly independent (general position): True ; sign patterns in an open half-space: 494 of 512 = 247/256 ; Wendel W(9,7) = 494 of 512 = 247/256 ; actual pattern (all +) in an open half-space: True
+[P1] Thu->Tue,w=0   M =  9 : every 7 of the vectors linearly independent (general position): True ; sign patterns in an open half-space: 494 of 512 = 247/256 ; Wendel W(9,7) = 494 of 512 = 247/256 ; actual pattern (all +) in an open half-space: True
+[P1] Sat->Mon,w=0   M =  9 : every 7 of the vectors linearly independent (general position): True ; sign patterns in an open half-space: 494 of 512 = 247/256 ; Wendel W(9,7) = 494 of 512 = 247/256 ; actual pattern (all +) in an open half-space: True
+[P1] Sat->Thu,w=0   M = 12 : every 7 of the vectors linearly independent (general position): True ; sign patterns in an open half-space: 2972 of 4096 = 743/1024 ; Wendel W(12,7) = 2972 of 4096 = 743/1024 ; actual pattern (all +) in an open half-space: True
+[P1] Wendel W(M,7)/2^M for M =  8 : 127/128
+[P1] Wendel W(M,7)/2^M for M =  9 : 247/256
+[P1] Wendel W(M,7)/2^M for M = 10 : 233/256
+[P1] Wendel W(M,7)/2^M for M = 11 : 53/64
+[P1] Wendel W(M,7)/2^M for M = 12 : 743/1024
+[P1] Wendel W(M,7)/2^M for M = 13 : 1255/2048
+[P1] Wendel W(M,7)/2^M for M = 14 : 1/2
+[P1] Wendel W(M,7)/2^M for M = 15 : 1619/4096
+[P1] Wendel W(M,7)/2^M for M = 16 : 9949/32768
+[P1] Wendel W(M,7)/2^M for M = 17 : 14893/65536
+[P1] Wendel W(M,7)/2^M for M = 18 : 10889/65536
+[P1] Wendel W(M,7)/2^M for M = 19 : 7795/65536
+[P1] Wendel W(M,7)/2^M for M = 20 : 10949/131072
+
+================ P2 - resolution of the time classes: 22 (phi_n, phi_n+1, w) versus 18 (phi_n, phi_n+1) ================
+[P2] 22 classes (phi_n, phi_n+1, w)   classes 22 ; classes with >= 9 steps 12 : {'Sun->Tue,w=0': 36, 'Mon->Sat,w=0': 9, 'Tue->Sun,w=0': 34, 'Tue->Thu,w=0': 151, 'Tue->Sat,w=0': 571, 'Wed->Sat,w=0': 21, 'Thu->Tue,w=0': 9, 'Thu->Sat,w=0': 150, 'Sat->Mon,w=0': 9, 'Sat->Tue,w=0': 712, 'Sat->Wed,w=0': 21, 'Sat->Thu,w=0': 12}
+[P2] 22 classes (phi_n, phi_n+1, w)   proper cones (classes with >= 9 steps): ['Mon->Sat,w=0', 'Thu->Tue,w=0', 'Sat->Mon,w=0', 'Sat->Thu,w=0'] ; separations with >= 9 steps on each side: ['Mon->Sat,w=0 | Thu->Tue,w=0', 'Thu->Tue,w=0 | Sat->Mon,w=0']
+[P2] 18 classes (phi_n, phi_n+1)      classes 18 ; classes with >= 9 steps 12 : {'Sun->Tue': 36, 'Mon->Sat': 9, 'Tue->Sun': 34, 'Tue->Thu': 151, 'Tue->Sat': 573, 'Wed->Sat': 21, 'Thu->Tue': 10, 'Thu->Sat': 151, 'Sat->Mon': 9, 'Sat->Tue': 712, 'Sat->Wed': 21, 'Sat->Thu': 12}
+[P2] 18 classes (phi_n, phi_n+1)      proper cones (classes with >= 9 steps): ['Mon->Sat', 'Thu->Tue', 'Sat->Mon', 'Sat->Thu'] ; separations with >= 9 steps on each side: ['Mon->Sat | Thu->Tue']

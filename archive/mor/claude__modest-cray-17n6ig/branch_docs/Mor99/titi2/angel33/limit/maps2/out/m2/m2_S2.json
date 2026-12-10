@@ -1,0 +1,89 @@
+{
+ "regime": "S2",
+ "type": "II",
+ "transitions": 2,
+ "tie_records(C in x)": 1,
+ "j_values": {
+  "0": 2,
+  "1": 1
+ },
+ "a": {
+  "Delta_j_counts": {
+   "-1": 1,
+   "0": 1
+  },
+  "violations(|Dj|>1)": 0,
+  "verdict": "holds on all transitions"
+ },
+ "b": {
+  "w_kinds": {
+   "adjacent transposition": 1,
+   "identity": 1
+  },
+  "distinct_w": 2,
+  "generated_subgroup_order": 2,
+  "is_S7": false,
+  "verdict_adjacent": "holds",
+  "verdict_proper_subgroup": "holds: generated subgroup of order 2"
+ },
+ "c": {
+  "transitions_with_C_position_preserved": 1,
+  "not_preserved": 1,
+  "counterexample": {
+   "id_n": 7149,
+   "id_n+1": 7150,
+   "y_n": [
+    2,
+    8,
+    16,
+    23,
+    32,
+    34,
+    36
+   ],
+   "C_n": 8,
+   "j_n": 1,
+   "y_n+1": [
+    1,
+    22,
+    23,
+    28,
+    29,
+    32,
+    34
+   ],
+   "C_n+1": 1,
+   "j_n+1": 0
+  },
+  "verdict": "refuted"
+ },
+ "d": {
+  "(j_n,phi_n,h_n,cls_n)": {
+   "classes": 2,
+   "transitions": 2,
+   "D": 0,
+   "contra_classes": 0,
+   "ctrl_zero_shifts": 0,
+   "ctrl_valid_shifts": 0,
+   "verdict": "undecidable: no valid shift (N=2)"
+  },
+  "(j_n,phi_n+1,h_n,cls_n+1)": {
+   "classes": 2,
+   "transitions": 2,
+   "D": 0,
+   "contra_classes": 0,
+   "ctrl_zero_shifts": 0,
+   "ctrl_valid_shifts": 0,
+   "verdict": "undecidable: no valid shift (N=2)"
+  },
+  "j_n": {
+   "classes": 2,
+   "transitions": 2,
+   "D": 0,
+   "contra_classes": 0,
+   "ctrl_zero_shifts": 0,
+   "ctrl_valid_shifts": 0,
+   "verdict": "undecidable: no valid shift (N=2)"
+  }
+ }
+}

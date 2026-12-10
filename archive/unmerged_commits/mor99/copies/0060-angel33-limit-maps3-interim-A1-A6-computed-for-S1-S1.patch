@@ -1,0 +1,4992 @@
+From 3ab09f9c83a0e6c8cb7ebd745a526aae9e05ea77 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 08:26:17 +0000
+Subject: [PATCH 060/100] =?UTF-8?q?angel33/limit/maps3:=20interim=20?=
+ =?UTF-8?q?=E2=80=94=20A1-A6=20computed=20for=20S1-S11=20(forward=20tests,?=
+ =?UTF-8?q?=20controls)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa4Uw6PSd9FwstGsaHr
+---
+ angel33/limit/maps3/LOG.md           |  34 +++
+ angel33/limit/maps3/code/a_maps.py   | 324 +++++++++++++++++++++++
+ angel33/limit/maps3/code/b_maps.py   | 315 +++++++++++++++++++++++
+ angel33/limit/maps3/code/common.py   | 151 +++++++++++
+ angel33/limit/maps3/code/engine.py   | 117 +++++++++
+ angel33/limit/maps3/code/fwd.py      |  47 ++++
+ angel33/limit/maps3/code/logrun.py   |  26 ++
+ angel33/limit/maps3/code/states.py   |  22 ++
+ angel33/limit/maps3/out/A/A_S1.json  | 337 ++++++++++++++++++++++++
+ angel33/limit/maps3/out/A/A_S10.json | 335 ++++++++++++++++++++++++
+ angel33/limit/maps3/out/A/A_S11.json | 367 ++++++++++++++++++++++++++
+ angel33/limit/maps3/out/A/A_S2.json  | 246 ++++++++++++++++++
+ angel33/limit/maps3/out/A/A_S3.json  | 345 +++++++++++++++++++++++++
+ angel33/limit/maps3/out/A/A_S4.json  | 371 +++++++++++++++++++++++++++
+ angel33/limit/maps3/out/A/A_S5.json  | 362 ++++++++++++++++++++++++++
+ angel33/limit/maps3/out/A/A_S6.json  | 360 ++++++++++++++++++++++++++
+ angel33/limit/maps3/out/A/A_S7.json  | 362 ++++++++++++++++++++++++++
+ angel33/limit/maps3/out/A/A_S8.json  | 352 +++++++++++++++++++++++++
+ angel33/limit/maps3/out/A/A_S9.json  | 338 ++++++++++++++++++++++++
+ 19 files changed, 4811 insertions(+)
+ create mode 100644 angel33/limit/maps3/LOG.md
+ create mode 100644 angel33/limit/maps3/code/a_maps.py
+ create mode 100644 angel33/limit/maps3/code/b_maps.py
+ create mode 100644 angel33/limit/maps3/code/common.py
+ create mode 100644 angel33/limit/maps3/code/engine.py
+ create mode 100644 angel33/limit/maps3/code/fwd.py
+ create mode 100644 angel33/limit/maps3/code/logrun.py
+ create mode 100644 angel33/limit/maps3/code/states.py
+ create mode 100644 angel33/limit/maps3/out/A/A_S1.json
+ create mode 100644 angel33/limit/maps3/out/A/A_S10.json
+ create mode 100644 angel33/limit/maps3/out/A/A_S11.json
+ create mode 100644 angel33/limit/maps3/out/A/A_S2.json
+ create mode 100644 angel33/limit/maps3/out/A/A_S3.json
+ create mode 100644 angel33/limit/maps3/out/A/A_S4.json
+ create mode 100644 angel33/limit/maps3/out/A/A_S5.json
+ create mode 100644 angel33/limit/maps3/out/A/A_S6.json
+ create mode 100644 angel33/limit/maps3/out/A/A_S7.json
+ create mode 100644 angel33/limit/maps3/out/A/A_S8.json
+ create mode 100644 angel33/limit/maps3/out/A/A_S9.json
+
+diff --git a/angel33/limit/maps3/LOG.md b/angel33/limit/maps3/LOG.md
+new file mode 100644
+index 0000000..eafdbbf
+--- /dev/null
++++ b/angel33/limit/maps3/LOG.md
+@@ -0,0 +1,34 @@
++# LOG — maps3 (סוכן limit)
++קלט: `angel33/data/stage2_colex_formal.csv`, SHA-256 `fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e` (מאומת בכל טעינה).
++סביבה: python3, numpy 2.5.3, pyluach 2.3.0, **scipy 1.18.1 (הותקן ב-pip בתחילת maps3, לצורך תכנות ליניארי ב-A6/B9)**.
++כל ריצה נרשמת ע"י `code/logrun.py` עם SHA-256 לכל פלט. כל סקריפט רץ קודם על S1 ואז על כל S1–S11.
++
++### a_maps.py `python3 code/a_maps.py S1`
++- start 2026-12-02T08:23:17, 5.8 s, status **OK** (exit 0)
++- `out/A/A_S1.json` sha256 `d33070e67ae16474965813f1e986bd2dd6c21a43dc13b7d4d5b33fa51353f919`
++
++### a_maps.py `python3 code/a_maps.py S1`
++- start 2026-12-02T08:23:45, 6.1 s, status **OK** (exit 0)
++- `out/A/A_S1.json` sha256 `3a53f517b5d4d3e48508b3dc241eae1293083ff4e2201a7f45fe8e01ed60c7f0`
++
++### a_maps.py `python3 code/a_maps.py all`
++- start 2026-12-02T08:23:51, 123.5 s, status **OK** (exit 0)
++- `out/A/A_S1.json` sha256 `3a53f517b5d4d3e48508b3dc241eae1293083ff4e2201a7f45fe8e01ed60c7f0`
++- `out/A/A_S2.json` sha256 `9d4bb2bf79456368ec047981a0d43e943cbf047f7dcfab636e8205ca28375b05`
++- `out/A/A_S3.json` sha256 `70aaa99ee83b92aa8f5b767d2962fcb77a11fc4122e757fbdd881fde3e117912`
++- `out/A/A_S4.json` sha256 `47534f55fa016d9b356c18e7c2c7602361eb084210062da5610b9038de37b0da`
++- `out/A/A_S5.json` sha256 `54768730172e1385a1e5118aa455cbfd2490d86ac0a226525d252c4f3d6f49a6`
++- `out/A/A_S6.json` sha256 `9cbc70be447144283a4566ae44544cd234b19d19ba8b6f8143f05e41cb56b628`
++- `out/A/A_S7.json` sha256 `cc58880e4890fe261b4d7f121f2fb29d76fff5be6f8e26ab2c3979e36fecd813`
++- `out/A/A_S8.json` sha256 `49a8eb4452e7cc68c8b4b76400c0043a2c9e3b476744b05de86c4750087a6426`
++- `out/A/A_S9.json` sha256 `adda7210c548664107c86ad192a0f8f0ecf8a8269a5a11a8fe071a75d8387f8d`
++- `out/A/A_S10.json` sha256 `3fac0380d7718aff1fd9fe9eb26617ffe16261c3270542ab5fc38e837fcb36aa`
++- `out/A/A_S11.json` sha256 `fe57cfe765613752a93e84f11da225fbb21adcf3a232e5a8240d02546793db0f`
++
++### b_maps.py `python3 code/b_maps.py S1`
++- start 2026-12-02T08:25:54, 2.1 s, status **OK** (exit 0)
++- `out/B/B_S1.json` sha256 `250c4c0462fa0e864dd9d1aa75de475276f1b4f1b2dbd6ea1839511926229478`
++
++### b_maps.py `python3 code/b_maps.py S1`
++- start 2026-12-02T08:26:07, 2.2 s, status **OK** (exit 0)
++- `out/B/B_S1.json` sha256 `250c4c0462fa0e864dd9d1aa75de475276f1b4f1b2dbd6ea1839511926229478`
+diff --git a/angel33/limit/maps3/code/a_maps.py b/angel33/limit/maps3/code/a_maps.py
+new file mode 100644
+index 0000000..25c353b
+--- /dev/null
++++ b/angel33/limit/maps3/code/a_maps.py
+@@ -0,0 +1,324 @@
++"""a_maps.py REGIMES|all -- maps A1-A6 as FORWARD questions (BRIEF_maps3).
++For every map: (i) candidate-set size for record n+1 before / after the map, (ii) is the true n+1 always inside (else first
++counterexample with ids and values), (iii) the same with the target decoupled by every valid cyclic shift (control).
++State s_n: type I m_n (8 gaps of y); type II (m^x_n, C_n).  Omega = all states of the regime: |Omega| = C(N_A,7) (I), C(N_A,6)*K (II).
++"Online" = built only from records before n (a genuine forward test); "in-sample" = built from all records (retrospective, labelled so)."""
++import sys, os, itertools, json
++from math import comb, gcd
++from fractions import Fraction
++import numpy as np
++from common import load, regime, dump, OUT, REGIMES
++from engine import codes, defect, zero_shifts, valid_shifts
++from states import states
++from fwd import count_ball, count_ball_II, n_simplex, n_steps
++
++regs = REGIMES if sys.argv[1:] == ['all'] else sys.argv[1:]
++d = load()
++od = os.path.join(OUT, 'A'); os.makedirs(od, exist_ok=True)
++
++
++def st_vec(st):
++    return st['m'] if st['type'] == 'I' else np.c_[st['mx'], st['C']]
++
++
++def ball(st, p, r):
++    if st['type'] == 'I':
++        return count_ball(st['NA'] - 7, [int(v) for v in p], int(r))
++    return count_ball_II(st['NA'] - 6, [int(v) for v in p], int(r), st['K'])
++
++
++def omega(st):
++    return comb(st['NA'], 7) if st['type'] == 'I' else comb(st['NA'], 6) * st['K']
++
++
++# ---------------- A1 semidirect product ----------------
++def A1(g, st):
++    K = st['K']; C0 = st['C'] - 1; n = len(C0); phi = g['phi'].to_numpy(); h = g['h'].to_numpy(); j = st['j']
++    units = [u for u in range(1, K) if gcd(u, K) == 1] if K > 1 else [0]
++    # composition law of Aff(Z_K) = Z_K x| Z_K^*: (a,u)*(b,v) = (a+u b, u v); action (a,u).c = u c + a
++    cc = np.arange(K)
++    ok = True
++    for u in units:
++        for v in units:
++            A, B, Cc = np.meshgrid(np.arange(K), np.arange(K), cc, indexing='ij')
++            lhs = (u * ((v * Cc + B) % K) + A) % K
++            rhs = (((u * v) % K) * Cc + (A + u * B) % K) % K
++            ok &= bool((lhs == rhs).all())
++    res = {'group': 'Aff(Z_K) = Z_K x| Z_K^*, |G| = %d' % (K * len(units)), 'composition_law_verified_exhaustively': ok,
++           'time_part': 'Z_7 acting on phi by phi -> phi + h (mod 7)'}
++    # time: phi_{n+1} = phi_n + h_n mod 7
++    tl = int(((phi[:-1] + h[:-1]) % 7 == phi[1:]).sum())
++    res['time_law_phi_n+1=phi_n+h_n_mod7'] = '%d/%d' % (tl, n - 1)
++    # orbits of C under the full group: transitive -> candidate set = Z_K
++    res['C_orbit_under_full_group'] = K
++    # cyclic subgroups <g>: candidate C_{n+1} in <g>.C_n ; exhaustive over all g; control over all valid shifts
++    T = n - 1
++    vs = valid_shifts(T)
++    P = np.zeros((len(vs) + 1, K * K))
++    src = C0[:-1]; tgt = C0[1:]
++    for r_, s in enumerate([0] + list(vs)):
++        P[r_] = np.bincount(src * K + np.roll(tgt, -int(s)), minlength=K * K)
++    elems = [(a, u) for u in units for a in range(K)]
++    M = np.zeros((K * K, len(elems)))
++    sizes = []
++    for e, (a, u) in enumerate(elems):
++        orb_mean = 0
++        for c in range(K):
++            orb = set(); x = c
++            while x not in orb:
++                orb.add(x); x = (u * x + a) % K
++            for y in orb:
++                M[c * K + y, e] = 1
++            orb_mean += len(orb)
++        sizes.append(Fraction(orb_mean, K))
++    cov = P @ M  # rows: observed + shifts, cols: elements
++    obs = cov[0]; ctl = cov[1:] if len(vs) else np.zeros((1, len(elems)))
++    beyond = [e for e in range(len(elems)) if len(vs) and obs[e] > ctl[:, e].max() and sizes[e] < K]
++    # family-level control: treat each row (observed or a shift) as 'observed' and count elements beating every other row
++    small = np.array([sz < K for sz in sizes])
++    fam = []
++    if len(vs):
++        for r_ in range(cov.shape[0]):
++            others = np.delete(cov, r_, axis=0).max(0)
++            fam.append(int(((cov[r_] > others) & small).sum()))
++    best = max(range(len(elems)), key=lambda e: (obs[e] - (ctl[:, e].max() if len(vs) else 0), -sizes[e]))
++    res['cyclic_subgroups'] = {'elements_tested': len(elems), 'transitions': T, 'valid_shifts': len(vs),
++                               'elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K': len(beyond),
++                               'family_control(same count when a shift plays the observed role): min,max over shifts': [min(fam[1:]), max(fam[1:])] if len(fam) > 1 else None,
++                               'family_verdict': ('beyond family control' if len(fam) > 1 and fam[0] > max(fam[1:]) else 'family split: shifted targets produce as many such elements'),
++                               'example': ({'g=(a,u)': elems[best], 'mean_orbit_size': str(sizes[best]), 'coverage': int(obs[best]),
++                                            'ctrl_max': int(ctl[:, best].max()) if len(vs) else None} if T else None),
++                               'all_elements_full_coverage': [elems[e] for e in range(len(elems)) if obs[e] == T][:5],
++                               'full_coverage_needs_mean_orbit': min([sizes[e] for e in range(len(elems)) if obs[e] == T], default=None).__str__()}
++    res['forward'] = {'before': {'C': K, 'j': 7, 'phi': 7, 'joint': K * 49},
++                      'after_full_group_orbit': {'C': K, 'j': 7, 'phi': 1, 'joint': K * 7},
++                      'true_n+1_inside': '%d/%d (phi via h exactly; C, j: orbit = whole set)' % (tl, T),
++                      'reduction': 'phi only (7 -> 1, given h_n); C and j: none'}
++    return res
++
++
++# ---------------- A2 Babai / unimodular rounding ----------------
++def round_An(x, S):
++    """closest point of {m in Z^k, sum m = S} to real x (Conway-Sloane for A_n cosets): round, then correct the sum
++    along the largest/smallest fractional parts."""
++    f = np.floor(x + 0.5); dd = int(round(S - f.sum()))
++    if dd != 0:
++        frac = x - f
++        order = np.argsort(-frac) if dd > 0 else np.argsort(frac)
++        for i in order[:abs(dd)]:
++            f[i] += 1 if dd > 0 else -1
++    return f.astype(int)
++
++
++def babai_np(x, S):
++    """Babai nearest plane in the root basis b_i = e_i - e_{i+1} of A_{k-1}, coset sum = S (start at S e_1)."""
++    k = len(x)
++    B = np.array([[1 if c == i else (-1 if c == i + 1 else 0) for c in range(k)] for i in range(k - 1)], float)
++    Q = B.copy()
++    for i in range(k - 1):
++        for jj in range(i):
++            Q[i] -= (B[i] @ Q[jj]) / (Q[jj] @ Q[jj]) * Q[jj]
++    base = np.zeros(k); base[0] = S
++    t = x - base; coef = np.zeros(k - 1)
++    for i in range(k - 2, -1, -1):
++        c = round((t @ Q[i]) / (Q[i] @ Q[i])); coef[i] = c; t = t - c * B[i]
++    return (base + coef @ B).astype(int)
++
++
++def A2(g, st):
++    V = st_vec(st).astype(float); n = len(V); typ = st['type']; S = st['NA'] - (7 if typ == 'I' else 6); K = st['K']
++    kk = V.shape[1]
++    cbar = np.full(kk, S / (kk if typ == 'I' else kk - 1)); 
++    if typ == 'II':
++        cbar[-1] = (K + 1) / 2
++    grid = [-1, -0.5, 0, 0.5, 1]
++    out = []
++    for al, be, ga in itertools.product(grid, repeat=3):
++        de = 1 - al - be - ga
++        rows = []
++        for i in range(2, n - 1):
++            x = al * V[i] + be * V[i - 1] + ga * V[i - 2] + de * cbar
++            if typ == 'I':
++                pr = [round_An(x, S), babai_np(x, S)]
++            else:
++                pr = [np.r_[round_An(x[:-1], S), min(max(int(np.floor(x[-1] + 0.5)), 1), K)],
++                      np.r_[babai_np(x[:-1], S), min(max(int(np.floor(x[-1] + 0.5)), 1), K)]]
++            rows.append([int(np.abs(V[i + 1] - p).sum()) for p in pr])
++        if not rows:
++            continue
++        R = np.array(rows)
++        out.append({'alpha,beta,gamma,delta(centroid)': [al, be, ga, de],
++                    'exact_hits_canonical': int((R[:, 0] == 0).sum()), 'exact_hits_babai_root_basis': int((R[:, 1] == 0).sum()),
++                    'residual_L1_min': int(R[:, 0].min()), 'residual_L1_max': int(R[:, 0].max()), 'transitions': len(R)})
++    res = {'combinations': len(out), 'any_exact_hit': max((o['exact_hits_canonical'] + o['exact_hits_babai_root_basis'] for o in out), default=0),
++           'best_by_max_residual': min(out, key=lambda o: o['residual_L1_max']) if out else None,
++           'lll_note': 'the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so "reduction to the Voronoi cell" = exact hit'}
++    # forward ball around centroid prediction (delta=1) and around m_n (alpha=1), online radius
++    fw = {}
++    for name, coef in (('centroid', (0, 0, 0)), ('previous_state', (1, 0, 0))):
++        al, be, ga = coef; de = 1 - al - be - ga
++        preds, resid = [], []
++        for i in range(0, n - 1):
++            x = al * V[i] + de * cbar
++            p = round_An(x, S) if typ == 'I' else np.r_[round_An(x[:-1], S), min(max(int(np.floor(x[-1] + 0.5)), 1), K)]
++            preds.append(p); resid.append(int(np.abs(V[i + 1] - p).sum()))
++        resid = np.array(resid)
++        inside = 0; sizes = []; first_out = None
++        for i in range(1, n - 1):
++            r = resid[:i].max()
++            if resid[i] <= r:
++                inside += 1
++            elif first_out is None:
++                first_out = {'id_n+1': int(g['id'].iloc[i + 1]), 'residual': int(resid[i]), 'online_radius': int(r)}
++            sizes.append(ball(st, preds[i], r))
++        Rall = int(resid.max()) if len(resid) else 0
++        shift_r = [int(np.abs(np.roll(V[1:], -int(s), axis=0) - np.array(preds)).sum(1).max()) for s in valid_shifts(n - 1)]
++        fw[name] = {'online': {'tested': n - 2, 'true_inside': inside, 'first_outside': first_out,
++                               'candidate_size_min': min(sizes) if sizes else None, 'candidate_size_max': max(sizes) if sizes else None},
++                    'in_sample_radius_R': Rall, 'in_sample_ball_size_at_last_prediction': ball(st, preds[-1], Rall) if preds else None,
++                    'ctrl_shift_radius_min_max': [min(shift_r), max(shift_r)] if shift_r else None}
++    res['forward'] = {'before': omega(st), 'balls': fw}
++    return res
++
++
++# ---------------- A3/A4 faces and facets ----------------
++def A34(g, st):
++    V = st['m'] if st['type'] == 'I' else st['mx']; n = len(V); k = V.shape[1]; S = int(V[0].sum())
++    ids = g['id'].to_numpy()
++    Z = [tuple(np.flatnonzero(r == 0).tolist()) for r in V]
++    # A3: minimal face Z_n -> Z_{n+1}
++    a, na = codes(Z[:-1]); b, nb = codes(Z[1:])
++    D, nc = defect(a, b)
++    rel = lambda z: comb(S - 1, k - len(z) - 1) if k - len(z) - 1 >= 0 and S >= 1 else 0  # points with exactly zero set z
++    faces_possible = sum(1 for r_ in range(k) for _ in itertools.combinations(range(k), r_))
++    # online forward: candidate faces = faces that followed Z_n earlier
++    hist = {}; inside = 0; tested = 0; sizes = []; first = None
++    for i in range(n - 1):
++        cand = hist.get(Z[i])
++        if cand:
++            tested += 1
++            sz = sum(rel(z) for z in cand); sizes.append(sz)
++            if Z[i + 1] in cand:
++                inside += 1
++            elif first is None:
++                first = {'id_n': int(ids[i]), 'Z_n': list(Z[i]), 'Z_n+1': list(Z[i + 1]), 'candidate_faces': [list(z) for z in sorted(cand)]}
++        hist.setdefault(Z[i], set()).add(Z[i + 1])
++    vs = valid_shifts(n - 1)
++    ctl_inside = []
++    for s in vs:
++        hh = {}; ins = 0
++        Zt = [Z[(i + 1 + int(s)) % n] if (i + 1 + int(s)) % n != 0 else Z[0] for i in range(n - 1)]
++        for i in range(n - 1):
++            c = hh.get(Z[i])
++            if c and Zt[i] in c:
++                ins += 1
++            hh.setdefault(Z[i], set()).add(Zt[i])
++        ctl_inside.append(ins)
++    A3 = {'faces_of_Delta(proper nonempty minimal faces)': faces_possible, 'D(Z_n -> Z_n+1)': D, 'classes': na, 'contra_classes': nc,
++          'online': {'tested(Z_n seen before)': tested, 'true_face_in_candidate_faces': inside, 'first_outside': first,
++                     'candidate_states_min': min(sizes) if sizes else None, 'candidate_states_max': max(sizes) if sizes else None},
++          'before_states': n_simplex(k, S),
++          'ctrl_online_inside_min_max': [min(ctl_inside), max(ctl_inside)] if ctl_inside else None,
++          'lifting': 'lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: %s states for |Z|=0' % rel(())}
++    # A4: facets F_i = {m_i = 0} and boundary
++    fac = {}
++    for i in range(k):
++        on = V[:-1, i] == 0; stay = on & (V[1:, i] == 0)
++        ctl = [int((on & (np.roll(V[1:, i], -int(s)) == 0)).sum()) for s in vs]
++        sub = np.flatnonzero(on)
++        aa, naa = codes([tuple(V[t]) for t in sub]); bb, _ = codes([tuple(V[t + 1]) for t in sub])
++        Df = defect(aa, bb)[0] if len(sub) else 0
++        fac['facet m_%d=0' % (i + 1)] = {'size_facet': n_simplex(k - 1, S), 'size_Delta': n_simplex(k, S), 'transitions_from_facet': int(on.sum()),
++                                         'stay_on_facet': int(stay.sum()), 'ctrl_stay_min_max': [min(ctl), max(ctl)] if ctl else None,
++                                         'restricted_dynamics_D': Df, 'restricted_keys_distinct': naa == len(sub)}
++    bnd = np.array([len(z) > 0 for z in Z])
++    st_b = bnd[:-1] & bnd[1:]
++    ctlb = [int((bnd[:-1] & np.roll(bnd[1:], -int(s))).sum()) for s in vs]
++    A4 = {'facets': fac, 'boundary': {'size_boundary': n_simplex(k, S) - comb(S - 1, k - 1), 'size_Delta': n_simplex(k, S),
++                                      'records_on_boundary': int(bnd.sum()), 'transitions_boundary_to_boundary': int(st_b.sum()),
++                                      'from_boundary': int(bnd[:-1].sum()), 'ctrl_min_max': [min(ctlb), max(ctlb)] if ctlb else None}}
++    return A3, A4
++
++
++# ---------------- A5 Minkowski ----------------
++def A5(g, st):
++    V = st_vec(st); n = len(V); h = g['h'].to_numpy(); ids = g['id'].to_numpy()
++    steps = [tuple((V[i + 1] - V[i]).tolist()) for i in range(n - 1)]
++    seen = set(); hits = 0; first = None
++    for i, v in enumerate(steps):
++        if v in seen:
++            hits += 1
++        elif first is None and i > 0:
++            first = {'id_n': int(ids[i]), 'id_n+1': int(ids[i + 1]), 'step': list(v), 'steps_seen_before': i}
++        seen.add(v)
++    half = [int(np.abs(np.array(v)).sum()) for v in steps]
++    S = st['NA'] - (7 if st['type'] == 'I' else 6)
++    # online radius ball m_n + ball(R_online)
++    inside = 0; sizes = []; fo = None
++    for i in range(1, n - 1):
++        r = max(half[:i])
++        if half[i] <= r:
++            inside += 1
++        elif fo is None:
++            fo = {'id_n': int(ids[i]), 'L1_step': half[i], 'online_radius': r}
++        sizes.append(ball(st, V[i], r))
++    vs = valid_shifts(n - 1)
++    ctl = [int(np.abs(np.roll(V[1:], -int(s), axis=0) - V[:-1]).sum(1).max()) for s in vs]
++    byh = {}
++    for hv in sorted(set(h[:-1].tolist())):
++        idx = [i for i in range(n - 1) if h[i] == hv]
++        byh[str(hv)] = {'transitions': len(idx), 'distinct_steps': len({steps[i] for i in idx}), 'max_L1_step': max(half[i] for i in idx)}
++    return {'transitions': n - 1, 'distinct_steps(minimal B covering all = the observed set)': len(set(steps)),
++            'S-S_size(all possible steps)': (n_steps(V.shape[1], S) if st['type'] == 'I' else n_steps(V.shape[1] - 1, S) * (2 * st['K'] - 1)),
++            'online_exact_step_reuse': {'steps_already_seen': hits, 'first_new_step': first},
++            'online_L1_ball': {'tested': n - 2, 'true_inside': inside, 'first_outside': fo,
++                               'candidate_size_min': min(sizes) if sizes else None, 'candidate_size_max': max(sizes) if sizes else None, 'before': omega(st)},
++            'in_sample_max_L1_step': max(half) if half else None, 'ctrl_shift_max_L1_min_max': [min(ctl), max(ctl)] if ctl else None,
++            'by_h': byh}
++
++
++# ---------------- A6 Gomory-Chvatal / cone & sublattice ----------------
++def A6(g, st):
++    from scipy.optimize import linprog
++    V = st_vec(st).astype(float); n = len(V); kk = V.shape[1]
++    res = {'GC_closure': 'Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the '
++                         'Gomory-Chvatal closure P\' satisfies P_I <= P\' <= P = P_I: P\' = P. No state and no step is removed. [proved]'}
++    steps = V[1:] - V[:-1]
++    if st['type'] == 'I':
++        dirs = []
++        for i in range(kk - 1):
++            e = np.zeros(kk); e[i] = 1; e[i + 1] = -1; dirs += [e, -e]
++    else:
++        dirs = []
++        for i in range(kk - 2):
++            e = np.zeros(kk); e[i] = 1; e[i + 1] = -1; dirs += [e, -e]
++        e = np.zeros(kk); e[-1] = 1; dirs += [e, -e]
++    def in_cone(P, v):
++        if len(P) == 0:
++            return False
++        r = linprog(np.zeros(len(P)), A_eq=P.T, b_eq=v, bounds=[(0, None)] * len(P), method='highs')
++        return r.status == 0
++    first_full = None
++    for t in range(1, n):
++        if all(in_cone(steps[:t], dv) for dv in dirs):
++            first_full = t; break
++    res['cone_of_steps'] = {'transitions': n - 1, 'first_prefix_length_whose_cone_is_the_whole_space': first_full,
++                            'meaning': 'from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction'}
++    res['sublattice'] = 'see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice'
++    return res
++
++
++summary = {}
++for s in regs:
++    g = regime(d, s); st = states(g)
++    r = {'regime': s, 'type': st['type'], 'N_A': st['NA'], 'K': st['K'], 'Omega': omega(st), 'transitions': len(g) - 1}
++    r['A1'] = A1(g, st)
++    r['A2'] = A2(g, st)
++    r['A3'], r['A4'] = A34(g, st)
++    r['A5'] = A5(g, st)
++    r['A6'] = A6(g, st)
++    summary[s] = r
++    p = os.path.join(od, 'A_%s.json' % s); dump(r, p); print('OUT: ' + p, flush=True)
++    print(s, 'A1 beyond', r['A1']['cyclic_subgroups']['elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K'],
++          'A2 hits', r['A2']['any_exact_hit'], 'A3 D', r['A3']['D(Z_n -> Z_n+1)'], 'A5 reuse', r['A5']['online_exact_step_reuse']['steps_already_seen'],
++          'A6 cone', r['A6']['cone_of_steps']['first_prefix_length_whose_cone_is_the_whole_space'], flush=True)
+diff --git a/angel33/limit/maps3/code/b_maps.py b/angel33/limit/maps3/code/b_maps.py
+new file mode 100644
+index 0000000..e6da428
+--- /dev/null
++++ b/angel33/limit/maps3/code/b_maps.py
+@@ -0,0 +1,315 @@
++"""b_maps.py REGIMES|all -- maps B7-B21 (BRIEF_maps3, section B), each as a FORWARD question:
++candidate-set size for n+1 before/after, is the true n+1 always inside (else first counterexample), cyclic-shift control.
++Infeasible enumerations are stated with their size (Bell numbers) and replaced by a stated sub-family; see LOG.md."""
++import sys, os, itertools, collections
++from math import comb, gcd
++from fractions import Fraction
++import numpy as np
++from common import load, regime, dump, OUT, REGIMES
++from engine import codes, defect, zero_shifts, valid_shifts
++from states import states
++from fwd import count_ball, n_simplex
++
++regs = REGIMES if sys.argv[1:] == ['all'] else sys.argv[1:]
++d = load()
++od = os.path.join(OUT, 'B'); os.makedirs(od, exist_ok=True)
++BELL = [1, 1, 2, 5, 15, 52, 203, 877, 4140, 21147, 115975]
++
++
++def omega(st):
++    return comb(st['NA'], 7) if st['type'] == 'I' else comb(st['NA'], 6) * st['K']
++
++
++def svec(st):
++    return st['m'] if st['type'] == 'I' else np.c_[st['mx'], st['C']]
++
++
++def dtest(key, tgt, ids):
++    a, na = codes(key); b, nb = codes(tgt); D, nc = defect(a, b); N = len(a)
++    e = {'transitions': N, 'classes': na, 'target_values': nb, 'D': D}
++    if D:
++        seen = {}
++        for i, (k, t) in enumerate(zip(key, tgt)):
++            if k in seen and tgt[seen[k]] != t:
++                e['counterexample'] = {'pair1': [int(ids[seen[k]]), int(ids[seen[k] + 1])], 'pair2': [int(ids[i]), int(ids[i + 1])], 'key': str(k),
++                                       'targets': [str(tgt[seen[k]]), str(t)]}
++                break
++            seen.setdefault(k, i)
++        e['verdict'] = 'refuted'
++    else:
++        zs, nv = zero_shifts(a, b)
++        e.update(ctrl_zero_shifts=zs, ctrl_valid_shifts=nv)
++        e['verdict'] = ('undecidable: injective key' if na == N else ('undecidable: no valid shift' if nv == 0 else
++                        ('undecidable: split closure (%d/%d shifts)' % (zs, nv) if zs else ('undecidable: counting bound' if N - na < nb else 'proven_on_data'))))
++    return e
++
++
++def set_partitions(n):
++    """restricted growth strings of length n"""
++    def rec(i, a, m):
++        if i == n:
++            yield tuple(a); return
++        for v in range(m + 2):
++            a.append(v); yield from rec(i + 1, a, max(m, v)); a.pop()
++    if n == 0:
++        yield (); return
++    yield from rec(1, [0], 0)
++
++
++def box_count(S, lo, hi):
++    """# m in Z^k, sum m = S, lo <= m <= hi (DP)"""
++    dp = np.zeros(S + 1, dtype=object); dp[0] = 1
++    for l, h_ in zip(lo, hi):
++        nd = np.zeros(S + 1, dtype=object)
++        for v in range(int(l), int(min(h_, S)) + 1):
++            nd[v:] += dp[:S + 1 - v]
++        dp = nd
++    return int(dp[S])
++
++
++def run(s):
++    g = regime(d, s); st = states(g); n = len(g); T = n - 1
++    ids = g['id'].to_numpy(); phi = g['phi'].to_numpy(); h = g['h'].to_numpy(); cls = g['cls'].to_numpy()
++    C = st['C']; j = st['j']; X = st['X']; V = svec(st); K = st['K']; NA = st['NA']; typ = st['type']
++    vs = valid_shifts(T)
++    r = {'regime': s, 'type': typ, 'N_A': NA, 'K': K, 'transitions': T, 'Omega': omega(st)}
++    tim = list(zip(phi[:-1].tolist(), h[:-1].tolist(), cls[:-1].tolist()))
++    # ---- B7 time monoid action
++    tl = int(((phi[:-1] + h[:-1]) % 7 == phi[1:]).sum())
++    keyh = [(int(a), tuple(v)) for a, v in zip(h[:-1], V[:-1].tolist())]
++    tau = dtest(keyh, [tuple(v) for v in V[1:].tolist()], ids)
++    # composition law testable triples: n with (h_n=a, h_n+1=b) and some n' with h_n'=a+b and s_n' = s_n
++    idx = {}
++    for i in range(T):
++        idx.setdefault((int(h[i]), tuple(V[i])), []).append(i)
++    testable = sum(1 for i in range(T - 1) if (int(h[i] + h[i + 1]), tuple(V[i])) in idx)
++    r['B7'] = {'time_coordinate': {'tau_h(phi)=phi+h mod 7': '%d/%d' % (tl, T), 'law tau_(a+b)=tau_a o tau_b': 'proved: (phi+a)+b = phi+(a+b) mod 7'},
++               'content (h_n, s_n) -> s_n+1': tau, 'composition_law_testable_triples_on_content': testable,
++               'forward': {'before': omega(st), 'after': 'phi: 7 -> 1 ; content: %d (no reduction)' % omega(st)}}
++    # ---- B8 contraction (all pairs, pooled and by h)
++    def lip(groups, metric):
++        worst = Fraction(0); arg = None; viol = 0; pairs = 0
++        for idxs in groups:
++            idxs = np.array(idxs)
++            if len(idxs) < 2:
++                continue
++            A = V[idxs]; B = V[idxs + 1]
++            DA = A[:, None, :] - A[None, :, :]; DB = B[:, None, :] - B[None, :, :]
++            if metric == 'L1':
++                a_, b_ = np.abs(DA).sum(2), np.abs(DB).sum(2)
++            elif metric == 'Linf':
++                a_, b_ = np.abs(DA).max(2), np.abs(DB).max(2)
++            else:
++                a_, b_ = (DA * DA).sum(2), (DB * DB).sum(2)
++            iu = np.triu_indices(len(idxs), 1); a_, b_ = a_[iu], b_[iu]
++            pairs += len(a_); viol += int((b_ > a_).sum())
++            pos = a_ > 0
++            if pos.any():
++                q = int(np.argmax(np.where(pos, b_ / np.where(pos, a_, 1), -1)))
++                fr = Fraction(int(b_[q]), int(a_[q]))
++                if fr > worst:
++                    worst = fr; arg = [int(ids[idxs[iu[0][q]]]), int(ids[idxs[iu[1][q]]]), int(a_[q]), int(b_[q])]
++        return {'pairs': pairs, 'pairs_with_d_out>d_in': viol, 'L_data': str(worst) if metric != 'L2sq' else 'L^2=' + str(worst), 'attained(id_n,id_n\',d_in,d_out)': arg}
++    byh = collections.defaultdict(list)
++    for i in range(T):
++        byh[int(h[i])].append(i)
++    r['B8'] = {m_: {'pooled': lip([list(range(T))], m_), 'by_h': lip(list(byh.values()), m_)} for m_ in ('L1', 'Linf', 'L2sq')}
++    r['B8']['verdict'] = 'refuted (contraction needs L<1; data L >= %s in L1)' % r['B8']['L1']['by_h']['L_data'] if r['B8']['L1']['by_h']['pairs_with_d_out>d_in'] else 'undecidable: %d pairs' % r['B8']['L1']['by_h']['pairs']
++    # ---- B9 closure operators: box closure (counted exactly) and convex-hull closure (membership by LP)
++    from scipy.optimize import linprog
++    S = int(V[0, :(V.shape[1] if typ == 'I' else -1)].sum())
++    inside_box = 0; sizes = []; first = None
++    for i in range(1, T):
++        lo = V[:i + 1].min(0); hi = V[:i + 1].max(0)
++        tgt = V[i + 1]
++        ok = bool(((tgt >= lo) & (tgt <= hi)).all())
++        inside_box += ok
++        if not ok and first is None:
++            first = {'id_n+1': int(ids[i + 1]), 'state': tgt.tolist(), 'box_lo': lo.tolist(), 'box_hi': hi.tolist()}
++        if typ == 'I':
++            sizes.append(box_count(S, lo, hi))
++        else:
++            sizes.append(box_count(S, lo[:-1], hi[:-1]) * int(hi[-1] - lo[-1] + 1))
++    LO = np.minimum.accumulate(V, axis=0); HI = np.maximum.accumulate(V, axis=0)
++    ctl_box = []
++    ii = np.arange(1, T)
++    for sft in vs:
++        tg = V[(ii + 1 + int(sft)) % n]
++        ctl_box.append(int(((tg >= LO[ii]) & (tg <= HI[ii])).all(1).sum()))
++    hull_in = 0; hull_first = None
++    for i in range(1, T):
++        P = V[:i + 1].astype(float)
++        res = linprog(np.zeros(len(P)), A_eq=np.r_[P.T, np.ones((1, len(P)))], b_eq=np.r_[V[i + 1].astype(float), 1.0],
++                      bounds=[(0, None)] * len(P), method='highs')
++        if res.status == 0:
++            hull_in += 1
++        elif hull_first is None:
++            hull_first = int(ids[i + 1])
++    r['B9'] = {'box_closure(online)': {'tested': T - 1, 'true_inside': inside_box, 'first_outside': first, 'before': omega(st),
++                                       'after_min': min(sizes) if sizes else None, 'after_max': max(sizes) if sizes else None,
++                                       'after_last': sizes[-1] if sizes else None, 'ctrl_inside_min_max': [min(ctl_box), max(ctl_box)] if ctl_box else None},
++               'convex_hull_closure(online)': {'tested': T - 1, 'true_inside': hull_in, 'first_outside_id': hull_first},
++               'axioms': 'box(X) and conv(X) are extensive, monotone and idempotent [proved]'}
++    # ---- B10 canonical quotient
++    r['B10'] = {'state_quotient': dtest([tuple(v) for v in V[:-1].tolist()], [tuple(v) for v in V[1:].tolist()], ids),
++                'observation_quotients': 'the data form a path of %d records; two records are congruent only if the observation sequences from them are equal to the end; all suffix lengths differ, so the coarsest congruence compatible with any non-constant observation separates every record (blocks = %d) [proved]' % (n, n)}
++    # ---- B11 partitions
++    b11 = {}
++    if K <= 10:
++        parts = list(set_partitions(K)); fam = 'all set partitions of [K] (Bell(%d) = %d)' % (K, len(parts))
++    else:
++        parts = []
++        for q in range(2, K):
++            parts.append(tuple(c % q for c in range(K)))
++        for t1 in range(1, K):
++            parts.append(tuple(0 if c < t1 else 1 for c in range(K)))
++        for t1 in range(1, K):
++            for t2 in range(t1 + 1, K):
++                parts.append(tuple(0 if c < t1 else (1 if c < t2 else 2) for c in range(K)))
++        fam = 'Bell(%d) is infeasible (Bell(39) > 7e33); sub-family: residues mod q (q=2..K-1), all 2- and 3-block interval partitions: %d partitions' % (K, len(parts))
++    cnt = collections.Counter(); proven = []
++    for P in parts:
++        nb = len(set(P))
++        if nb < 2 or nb == K:
++            continue
++        key = [P[c - 1] for c in C[:-1]]; tg = [P[c - 1] for c in C[1:]]
++        e1 = dtest(key, tg, ids); e2 = dtest([(a,) + t for a, t in zip(key, tim)], tg, ids)
++        cnt[e1['verdict'].split(':')[0]] += 1; cnt['with_time ' + e2['verdict'].split(':')[0]] += 1
++        if e1['verdict'] == 'proven_on_data' or e2['verdict'] == 'proven_on_data':
++            proven.append(P)
++    b11['C'] = {'family': fam, 'tested_nontrivial': sum(v for k_, v in cnt.items() if not k_.startswith('with_time')), 'verdict_counts': dict(cnt), 'proven': proven[:20]}
++    cnt = collections.Counter(); proven = []
++    for P in set_partitions(7):
++        if len(set(P)) < 2 or len(set(P)) == 7:
++            continue
++        key = [P[v] for v in j[:-1]]; tg = [P[v] for v in j[1:]]
++        e1 = dtest(key, tg, ids); cnt[e1['verdict'].split(':')[0]] += 1
++        if e1['verdict'] == 'proven_on_data':
++            proven.append(P)
++    b11['j'] = {'family': 'all set partitions of {0..6} (Bell(7)=877)', 'verdict_counts': dict(cnt), 'proven': proven}
++    cnt = collections.Counter(); ex = None
++    for t in range(1, NA):
++        low = (X <= t).sum(1)
++        e1 = dtest(list(low[:-1]), list(low[1:]), ids); cnt[e1['verdict'].split(':')[0]] += 1
++        if ex is None and 'counterexample' in e1:
++            ex = {'threshold': t, **e1['counterexample']}
++    b11['x_threshold_counts'] = {'family': '#{x_i <= t}, t = 1..N_A-1', 'verdict_counts': dict(cnt), 'example_counterexample': ex}
++    r['B11'] = b11
++    # ---- B12 monotone maps (Gale order on x, lexicographic order on x, majorization on m, order on C)
++    def mono(le, name):
++        comp = viol = 0; ex = None
++        for a in range(T):
++            for b in range(T):
++                if a != b and le(a, b):
++                    comp += 1
++                    if not le(a + 1, b + 1) if (a + 1 < n and b + 1 < n) else False:
++                        viol += 1
++                        if ex is None:
++                            ex = [int(ids[a]), int(ids[a + 1]), int(ids[b]), int(ids[b + 1])]
++        return {'order': name, 'comparable_pairs': comp, 'violations': viol, 'counterexample(n,n+1,n\',n\'+1)': ex}
++    M = st['m'] if typ == 'I' else st['mx']
++    Ms = -np.sort(-M, axis=1); Pm = np.cumsum(Ms, axis=1)
++    lexkey = [tuple(x) for x in X.tolist()]
++    r['B12'] = [mono(lambda a, b: bool((X[a] <= X[b]).all()), 'Gale (componentwise on sorted x)'),
++                mono(lambda a, b: lexkey[a] < lexkey[b], 'lexicographic on x'),
++                mono(lambda a, b: bool((Pm[a] <= Pm[b]).all()) and not (Pm[a] == Pm[b]).all(), 'majorization on m (m_a strictly majorized by m_b)'),
++                mono(lambda a, b: C[a] < C[b], 'order on C')]
++    # ---- B13/B14/B15 automata
++    sig = list(zip(phi[1:].tolist(), h[:-1].tolist(), cls[1:].tolist()))
++    outC = C[1:].tolist()
++    per = collections.defaultdict(set)
++    for a_, o in zip(sig, outC):
++        per[a_].add(o)
++    lb = max(len(v) for v in per.values()) if per else 0
++    ctl_lb = []
++    for sft in vs:
++        pp = collections.defaultdict(set)
++        for a_, o in zip(sig, np.roll(np.array(outC), -int(sft)).tolist()):
++            pp[a_].add(o)
++        ctl_lb.append(max(len(v) for v in pp.values()))
++    auto = {'input_alphabet_used': len(per), 'output': 'C_{n+1}', 'lower_bound_states(max_sigma #outputs)': lb, 'upper_bound_states(path machine)': T,
++            'ctrl_lower_bound_min_max': [min(ctl_lb), max(ctl_lb)] if ctl_lb else None}
++    if len(per) == 1:
++        seq = outC
++        best = None
++        for p in range(1, len(seq) + 1):
++            n0 = len(seq) - p
++            while n0 > 0 and n0 - 1 + p < len(seq) and seq[n0 - 1] == seq[n0 - 1 + p]:
++                n0 -= 1
++            q = n0 + p
++            if best is None or q < best[0]:
++                best = (q, n0, p)
++        auto['autonomous_exact_minimum_states'] = {'states': best[0], 'preperiod': best[1], 'period': best[2], 'sequence_length': len(seq)}
++    r['B13'] = auto
++    r['B14'] = {'lambda(q,sigma)=C_{n+1} needs at least %d states (same bound as B13)' % lb: True,
++                'forward': 'with q states fitted to the past, the output for a new (state,input) is unconstrained: no reduction of C_{n+1} (%d values)' % K}
++    r['B15'] = {'homomorphism_to_smaller_automaton': 'a homomorphism onto a smaller automaton is a congruence of the data automaton; by B10 the only congruence on the record path separating outputs is the identity, and by B11 no non-trivial partition of C or j is a congruence (see verdict counts)'}
++    # ---- B17 retraction / absorbing subset
++    jmax = int(j.max())
++    if typ == 'II':
++        A_size = sum(comb(c - 1, t) * comb(NA - c + 1, 6 - t) for c in range(1, K + 1) for t in range(0, jmax + 1))
++    else:
++        A_size = omega(st)
++    vs_ok = [bool((np.roll(j, -int(sft)) <= jmax).all()) for sft in vs]
++    r['B17'] = {'A = {states with j <= %d}' % jmax: {'size_A': A_size, 'size_Omega': omega(st), 'excluded': omega(st) - A_size,
++                                                    'orbit_enters_at_record_1_and_stays': bool((j <= jmax).all()),
++                                                    'ctrl_shifts_also_inside': '%d/%d' % (sum(vs_ok), len(vs_ok))},
++                'note': 'type I: j takes all values 0..6, so A = Omega (no proper subset); type II: the static bound j <= jmax (C <= x_(jmax+1)) is a proper subset, holds for every record, and equally for every shifted sequence (it is a property of each record, not of the transition)'}
++    # ---- B18 lattice endomorphism (meet/join in Gale order on x)
++    pos = {tuple(x): i for i, x in enumerate(X.tolist()[:-1])}
++    test = 0; bad = 0
++    for a in range(T):
++        for b in range(a + 1, T):
++            jn = tuple(np.maximum(X[a], X[b]).tolist())
++            if jn in pos:
++                test += 1
++                c = pos[jn]
++                if tuple(np.maximum(X[a + 1], X[b + 1]).tolist()) != tuple(X[c + 1].tolist()):
++                    bad += 1
++    r['B18'] = {'join_preservation_testable_triples': test, 'violations': bad,
++                'necessary_condition': 'a lattice endomorphism is monotone in the Gale order; see B12 (violations there refute it)'}
++    # ---- B19 band / idempotent resets
++    yr = g['date'].str[:4].astype(int).to_numpy()
++    firsts = [i for i in range(1, n) if yr[i] != yr[i - 1]]
++    yynn = [i for i in firsts if ids[i] >= 6800 and ids[i] % 100 == 1]
++    r['B19'] = {'year_reset_on_id(YYNN period)': '%d of %d year-first records have id = YY01 (e(e(id)) = e(id): idempotent) [proved on id]' % (len(yynn), len(firsts)),
++                'content_at_reset': {'year_first_records': len(firsts), 'distinct_x_among_them': len({tuple(X[i]) for i in firsts}),
++                                     'distinct_C_among_them': len({int(C[i]) for i in firsts})},
++                'verdict': 'reset acts on the index (id) only; it fixes no content value'}
++    # ---- B20 interior/kernel operator via the fibres of f = j
++    hist = set(); inside_cl = 0; inside_int = 0
++    for i in range(T):
++        if int(j[i + 1]) in hist:
++            inside_cl += 1
++        hist.add(int(j[i + 1]))
++    r['B20'] = {'f = j; f*f_* (closure) candidate = states whose j occurred before': {'tested': T, 'true_inside': inside_cl, 'candidate_fraction': 'the union of fibres of all j values seen: = Omega once all j values appeared'},
++                'interior k(H) = {s : f^-1(f(s)) subset of H}, H = past states': {'size': 0, 'reason': 'every fibre f^-1(j) has more than %d states while H has at most %d', 'true_inside': 0}}
++    r['B20']['interior k(H) = {s : f^-1(f(s)) subset of H}, H = past states']['reason'] %= (T, T)
++    # ---- B21 quantale of time shifts
++    r['B21'] = {'tensor t (x) phi = phi + t mod 7 on subsets of Z_7': 'distributes over unions (image of a union = union of images) [proved]; phi_{n+1} = h_n (x) phi_n: %d/%d' % (tl, T),
++                'residual phi \\ Y = largest Z with t(x)Z <= Y = Y - t': 'exists for every t (translation is invertible) [proved]',
++                'absorbing element': 'empty set (bottom): t (x) {} = {} [proved]; it carries no record',
++                'content': 'a quantale morphism on content must be monotone; refuted through B12'}
++    # ---- B16 handled in summary (needs two regimes)
++    return r
++
++
++summary = {}
++for s in regs:
++    r = run(s); summary[s] = r
++    p = os.path.join(od, 'B_%s.json' % s); dump(r, p); print('OUT: ' + p, flush=True)
++    print(s, 'B7', r['B7']['content (h_n, s_n) -> s_n+1']['verdict'], 'B8', r['B8']['verdict'][:40], 'B9 box', r['B9']['box_closure(online)']['true_inside'], 'hull', r['B9']['convex_hull_closure(online)']['true_inside'],
++          'B11C', r['B11']['C']['verdict_counts'], 'B11j', r['B11']['j']['verdict_counts'], 'B12', [(m['violations'], m['comparable_pairs']) for m in r['B12']], 'B13', r['B13']['lower_bound_states(max_sigma #outputs)'], flush=True)
++if regs == REGIMES:
++    bd = {}
++    for s1, s2 in zip(REGIMES[:-1], REGIMES[1:]):
++        g1, g2 = regime(d, s1), regime(d, s2)
++        bd['%s->%s' % (s1, s2)] = {'id_last_first': [int(g1['id'].iloc[-1]), int(g2['id'].iloc[0])], 'id_diff': int(g2['id'].iloc[0] - g1['id'].iloc[-1]),
++                                   'days': int(g2['t'].iloc[0] - g1['t'].iloc[-1]), 'phi_last_first': [int(g1['phi'].iloc[-1]), int(g2['phi'].iloc[0])],
++                                   'N_A': [int(g1['NA'].iloc[0]), int(g2['NA'].iloc[0])], 'K': [int(g1['K'].iloc[0]), int(g2['K'].iloc[0])],
++                                   'C_last_first': [int(g1['C'].iloc[-1]), int(g2['C'].iloc[0])],
++                                   'x_last': g1[['x1', 'x2', 'x3', 'x4', 'x5', 'x6']].iloc[-1].tolist(), 'x_first': g2[['x1', 'x2', 'x3', 'x4', 'x5', 'x6']].iloc[0].tolist(),
++                                   'common_x_values': len(set(g1[['x1', 'x2', 'x3', 'x4', 'x5', 'x6']].iloc[-1].tolist()) & set(g2[['x1', 'x2', 'x3', 'x4', 'x5', 'x6']].iloc[0].tolist()))}
++    p = os.path.join(od, 'B16_boundaries.json')
++    dump({'boundaries': bd, 'epimorphism': 'any surjection pi:[K_t] ->> [K_t+1] or Omega_t ->> Omega_t+1 can be chosen to send the last record to the first (one pair per boundary): existence is trivial [proved], uniqueness/information undecidable (1 pair per boundary); coordinate maps between the simplices: see maps2/out/m1/m1_boundaries.json'}, p)
++    print('OUT: ' + p)
+diff --git a/angel33/limit/maps3/code/common.py b/angel33/limit/maps3/code/common.py
+new file mode 100644
+index 0000000..5c570e7
+--- /dev/null
++++ b/angel33/limit/maps3/code/common.py
+@@ -0,0 +1,151 @@
++"""common.py -- load angel33 data, verify SHA-256, derive every working column.
++
++All derived quantities are deterministic functions of the CSV.
++Conventions (documented in LOG.md / REPORT.md):
++  t      = proleptic Gregorian ordinal (date.toordinal()); t mod 7: 0=Sun,1=Mon,2=Tue,...,6=Sat
++  phi    = t mod 7
++  slots  = {2} (Tue) in S1..S7 ; {2,6} (Tue,Sat) in S8..S11
++  h      = t_{n+1} - t_n  (inside the regime; undefined for the last record of a regime)
++  tr     = transition n->n+1 nominal (N) iff phi_n in slots and t_{n+1} is the first slot day after t_n; else shifted (S)
++  cls    = regular (R) if phi in slots; otherwise added (A) / replaced (P) by the Saturday-to-Friday week rule:
++           in a week (Sat..Fri) with r records of which o are off-slot, the number of added records is
++           min(o, max(0, r-|slots|)); the rest of the off-slot records of the week are replaced.
++  type I = K == N_A (C is a 7th number, C not in x) ; type II = K < N_A (C in [K] separately)
++  j      = #{i : x_i < C}
++  y,m    : type I  -> y = sort(x u {C}) (7 numbers), m = 8 gaps (y1-1, y2-y1-1, ..., N_A-y7), sum N_A-7
++           type II -> m = 7 gaps of x (x1-1, ..., N_A-x6), sum N_A-6 ; C kept as a separate coordinate
++"""
++import hashlib, os, json, datetime as dt
++import numpy as np
++import pandas as pd
++
++ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))  # angel33/
++DATA = os.path.join(ROOT, 'data', 'stage2_colex_formal.csv')
++SUMS = os.path.join(ROOT, 'data', 'SHA256SUMS')
++OUT = os.path.join(ROOT, 'limit', 'maps3', 'out')
++REGIMES = ['S%d' % i for i in range(1, 12)]
++YT = {(7, 1), (7, 2), (7, 10), (7, 15), (7, 22), (1, 15), (1, 21), (3, 6)}  # Torah Yom Tov, Israel (pyluach month: Nisan=1, Tishrei=7)
++
++
++def sha256(path):
++    h = hashlib.sha256()
++    with open(path, 'rb') as f:
++        for b in iter(lambda: f.read(1 << 20), b''):
++            h.update(b)
++    return h.hexdigest()
++
++
++def verify_sha():
++    want = None
++    for line in open(SUMS):
++        p = line.split()
++        if p and p[1].endswith('stage2_colex_formal.csv'):
++            want = p[0]
++    got = sha256(DATA)
++    if got != want:
++        raise SystemExit('SHA-256 mismatch: %s != %s' % (got, want))
++    return got
++
++
++def comb(n, k):
++    from math import comb as c
++    return c(n, k) if n >= k >= 0 else 0
++
++
++def hebrew(o):
++    from pyluach import dates
++    return dates.GregorianDate.from_pydate(dt.date.fromordinal(int(o))).to_heb()
++
++
++def load():
++    verify_sha()
++    raw = pd.read_csv(DATA)
++    d = pd.DataFrame({
++        'id': raw['id'].astype(int), 'date': raw['date'], 'reg': raw['segment'],
++        'NA': raw['N_A'].astype(int), 'K': raw['K'].astype(int),
++        'C': raw['Abc'].astype(int), 'rank': raw['rank'].astype(np.int64), 'z': raw['z=K*rank+d'].astype(np.int64),
++    })
++    # x = the SET {Q,W,E,R,T,y}, sorted. (Row id 8316 is stored as 6,12,13,31,34,33 -- not ascending;
++    # the file's own rank/c-columns use the sorted set. Recorded in d.attrs['unsorted_rows'].)
++    R6 = raw[['Q', 'W', 'E', 'R', 'T', 'y']].to_numpy().astype(int)
++    d.attrs['unsorted_rows'] = [int(i) for i, r in zip(raw['id'], R6) if any(r[k] >= r[k + 1] for k in range(5))]
++    R6 = np.sort(R6, axis=1)
++    for k in range(6):
++        d['x%d' % (k + 1)] = R6[:, k]
++    d['pos'] = np.arange(len(d))
++    d['t'] = pd.to_datetime(d['date']).map(lambda v: v.toordinal()).astype(int)
++    d['phi'] = d['t'] % 7
++    d['type'] = np.where(d['K'] == d['NA'], 'I', 'II')
++    d['nslot'] = np.where(d['reg'].str[1:].astype(int) <= 7, 1, 2)
++    d['onslot'] = [(p == 2) if ns == 1 else (p in (2, 6)) for p, ns in zip(d['phi'], d['nslot'])]
++    X = d[['x1', 'x2', 'x3', 'x4', 'x5', 'x6']].to_numpy()
++    d['j'] = (X < d['C'].to_numpy()[:, None]).sum(1)
++    d['sumx'] = X.sum(1)
++    # regime-internal neighbours
++    d['ri'] = d.groupby('reg', sort=False).cumcount()
++    d['rn'] = d.groupby('reg', sort=False)['id'].transform('size')
++    last = d['ri'] == d['rn'] - 1
++    tnext = d['t'].shift(-1)
++    d['h'] = np.where(last, -1, tnext - d['t']).astype(int)
++    # transitions
++    trs = []
++    for i in range(len(d)):
++        if last.iloc[i]:
++            trs.append('-'); continue
++        t = d['t'].iat[i]; S = {2} if d['nslot'].iat[i] == 1 else {2, 6}
++        u = t + 1
++        while u % 7 not in S:
++            u += 1
++        ok = (d['phi'].iat[i] in S) and (d['t'].iat[i + 1] == u)
++        trs.append('N' if ok else 'S')
++    d['tr'] = trs
++    # classes (Saturday..Friday week)
++    d['week'] = (d['t'] + 1) // 7  # Saturday (t%7==6) starts a week
++    cls = np.array(['R'] * len(d), dtype=object)
++    amb = []
++    for (reg, wk), g in d.groupby(['reg', 'week'], sort=False):
++        ns = g['nslot'].iat[0]
++        off = g.index[~g['onslot'].to_numpy()]
++        if len(off) == 0:
++            continue
++        nadd = min(len(off), max(0, len(g) - ns))
++        if 0 < nadd < len(off):
++            amb.append((reg, int(wk), [int(v) for v in g['id']]))
++        # deterministic assignment when ambiguous: the latest off-slot records are 'added'
++        for k, ix in enumerate(off):
++            cls[ix] = 'A' if k >= len(off) - nadd else 'P'
++    d['cls'] = cls
++    d.attrs['class_ambiguous_weeks'] = amb
++    # geometry
++    ms = []
++    for row in d.itertuples():
++        x = [row.x1, row.x2, row.x3, row.x4, row.x5, row.x6]
++        if row.type == 'I':
++            y = sorted(x + [row.C])
++        else:
++            y = list(x)
++        g = [y[0] - 1] + [y[i] - y[i - 1] - 1 for i in range(1, len(y))] + [row.NA - y[-1]]
++        ms.append(tuple(int(v) for v in g))
++    d['m'] = ms
++    d['xt'] = [tuple(int(v) for v in r) for r in X]
++    d['rankK'] = d['rank'] % d['K']
++    # hebrew (version A: the date; version B: date+1)
++    hA, hB = [], []
++    for o in d['t']:
++        a = hebrew(o); b = hebrew(o + 1)
++        hA.append((a.month, a.day)); hB.append((b.month, b.day))
++    d['ytA'] = [v in YT for v in hA]
++    d['ytB'] = [v in YT for v in hB]
++    d['hebA'] = ['%d-%02d' % v for v in hA]
++    return d
++
++
++def regime(d, s):
++    return d[d['reg'] == s].reset_index(drop=True)
++
++
++def dump(obj, path):
++    os.makedirs(os.path.dirname(path), exist_ok=True)
++    with open(path, 'w') as f:
++        json.dump(obj, f, ensure_ascii=False, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
++    return sha256(path)
+diff --git a/angel33/limit/maps3/code/engine.py b/angel33/limit/maps3/code/engine.py
+new file mode 100644
+index 0000000..c8a13ff
+--- /dev/null
++++ b/angel33/limit/maps3/code/engine.py
+@@ -0,0 +1,117 @@
++"""engine.py -- deterministic determination tests.
++
++defect(a, b): a, b integer label arrays of equal length n.
++    D(a->b) = n - sum over classes c of a of (max multiplicity of a b-value inside c)
++            = minimum number of records that must be removed so that a->b becomes a well-defined function.
++    D = 0  <=>  a determines b on the records (no contradiction).
++    ncontra(a,b) = number of a-classes in which b is not constant (contradicting classes).
++shift_defects(a, b): D(a -> b shifted cyclically by s) for every s = 0..n-1 (s=0 is the observed value).
++    Split control: the target sequence is decoupled from the key by every cyclic shift inside the domain;
++    the partition of the key (number of classes and their sizes) is unchanged.  A zero defect that is also
++    reached under some shift s != 0 is reported as split closure (not information).
++"""
++import numpy as np
++
++
++def codes(seq):
++    """dense integer codes for a sequence of hashable values"""
++    m = {}
++    return np.fromiter((m.setdefault(v, len(m)) for v in seq), dtype=np.int64, count=len(seq)), len(m)
++
++
++def combine(*arrs):
++    """dense codes of the tuple of several label arrays"""
++    if len(arrs) == 1:
++        return codes(arrs[0].tolist())
++    return codes(list(zip(*[a.tolist() for a in arrs])))
++
++
++def defect(a, b):
++    n = len(a)
++    if n == 0:
++        return 0, 0
++    nb = int(b.max()) + 1
++    c = a * nb + b
++    u, cnt = np.unique(c, return_counts=True)
++    cls = u // nb
++    # per class: max count and number of distinct b values
++    bnd = np.flatnonzero(np.r_[True, cls[1:] != cls[:-1]])
++    mx = np.maximum.reduceat(cnt, bnd)
++    nvals = np.diff(np.r_[bnd, len(cls)])
++    return int(n - mx.sum()), int((nvals > 1).sum())
++
++
++def shift_defects(a, b):
++    n = len(a)
++    if n == 0:
++        return np.zeros(0, dtype=np.int64)
++    nb = int(b.max()) + 1
++    na = int(a.max()) + 1
++    idx = (np.arange(n)[None, :] + np.arange(n)[:, None]) % n
++    B = b[idx]                                   # row s = target shifted by s
++    code = a[None, :] * nb + B                   # < na*nb
++    BIG = na * nb
++    flat = (np.arange(n, dtype=np.int64)[:, None] * BIG + code).ravel()
++    flat.sort()
++    u, cnt = np.unique(flat, return_counts=True)
++    grp = u // nb                                # (row, class) combined, sorted
++    bnd = np.flatnonzero(np.r_[True, grp[1:] != grp[:-1]])
++    mx = np.maximum.reduceat(cnt, bnd)
++    row = grp[bnd] // na
++    tot = np.bincount(row, weights=mx, minlength=n)
++    return (n - tot).astype(np.int64)
++
++
++def class_sizes(a):
++    _, cnt = np.unique(a, return_counts=True)
++    return cnt
++
++
++def valid_shifts(n, excl=(1, 2, 3)):
++    """cyclic shifts s=1..n-1 of the target, excluding s = n-e (e in excl): those put the target of transition n
++    on record n, n-1, n-2, i.e. on a record the key itself reads."""
++    bad = {(n - e) % n for e in excl}
++    return np.array([s for s in range(1, n) if s not in bad], dtype=np.int64)
++
++
++def ctrl_defects(a, b):
++    """defects under every valid shift (array aligned with valid_shifts(len(a)))"""
++    n = len(a)
++    vs = valid_shifts(n)
++    if len(vs) == 0:
++        return vs, vs
++    return vs, shift_defects(a, b)[vs]
++
++
++def zero_shifts(a, b):
++    """number of valid shifts s with D(a -> b shifted by s) = 0, computed from the within-class chains only
++    (D_s = 0 iff b_{i+s} = b_{i'+s} for every consecutive pair i<i' of the same class)."""
++    n = len(a)
++    vs = valid_shifts(n)
++    if len(vs) == 0:
++        return 0, 0
++    order = np.lexsort((np.arange(n), a))
++    sa = a[order]
++    same = sa[1:] == sa[:-1]
++    I = order[:-1][same]; J = order[1:][same]
++    if len(I) == 0:
++        return len(vs), len(vs)
++    ok = np.ones(len(vs), dtype=bool)
++    for k0 in range(0, len(I), 256):
++        i = I[k0:k0 + 256, None]; j = J[k0:k0 + 256, None]
++        ok &= np.all(b[(i + vs[None, :]) % n] == b[(j + vs[None, :]) % n], axis=0)
++    return int(ok.sum()), len(vs)
++
++
++def multi_defect(a, na, b, nb, shifts):
++    """D(a -> b) and D(a -> b shifted by s) for each s in shifts, exact; one bincount when the table is small."""
++    n = len(a)
++    k = len(shifts) + 1
++    if k * na * nb <= 4_000_000:
++        B = np.empty((k, n), dtype=np.int64); B[0] = b
++        for r, s in enumerate(shifts):
++            B[r + 1] = np.roll(b, -int(s))
++        code = (np.arange(k, dtype=np.int64)[:, None] * (na * nb) + a[None, :] * nb + B).ravel()
++        cnt = np.bincount(code, minlength=k * na * nb).reshape(k, na, nb)
++        return (n - cnt.max(2).sum(1)).tolist()
++    return [defect(a, b)[0]] + [defect(a, np.roll(b, -int(s)))[0] for s in shifts]
+diff --git a/angel33/limit/maps3/code/fwd.py b/angel33/limit/maps3/code/fwd.py
+new file mode 100644
+index 0000000..1027be3
+--- /dev/null
++++ b/angel33/limit/maps3/code/fwd.py
+@@ -0,0 +1,47 @@
++"""fwd.py -- shared helpers for forward tests (maps3).
++count_ball(k, S, p, r, lo=0): exact number of integer vectors m in Z^k with m_i >= lo, sum m = S and ||m - p||_1 <= r (DP).
++Type II states (m^x, C): count_ball_II adds the C coordinate in [1, K]."""
++from functools import lru_cache
++from math import comb
++
++
++def count_ball(S, p, r):
++    import numpy as np
++    r = int(min(r, 2 * S + 2))
++    if r < 0:
++        return 0
++    k = len(p)
++    dp = np.zeros((S + 1, r + 1), dtype=np.int64); dp[0, 0] = 1
++    for i in range(k):
++        nd = np.zeros_like(dp)
++        for v in range(S + 1):
++            dv = abs(v - int(p[i]))
++            if dv > r:
++                continue
++            nd[v:, dv:] += dp[:S + 1 - v, :r + 1 - dv]
++        dp = nd
++    return int(dp[S].sum())
++
++
++def count_ball_II(S, p, r, K):
++    """p = (m^x (7), C)"""
++    tot = 0
++    for c in range(1, K + 1):
++        rr = r - abs(c - p[-1])
++        if rr >= 0:
++            tot += count_ball(S, p[:-1], rr)
++    return tot
++
++
++def n_simplex(k, S):
++    return comb(S + k - 1, k - 1)
++
++
++def n_steps(k, S):
++    """number of v in Z^k with sum v = 0 and sum|v|/2 <= S (all differences of two points of Delta(k,S)); closed form"""
++    tot = 1
++    for r in range(1, S + 1):
++        for a in range(1, k):
++            for b in range(1, k - a + 1):
++                tot += comb(k, a) * comb(k - a, b) * comb(r - 1, a - 1) * comb(r - 1, b - 1)
++    return tot
+diff --git a/angel33/limit/maps3/code/logrun.py b/angel33/limit/maps3/code/logrun.py
+new file mode 100644
+index 0000000..444442c
+--- /dev/null
++++ b/angel33/limit/maps3/code/logrun.py
+@@ -0,0 +1,26 @@
++"""logrun.py SCRIPT [args...] -- run a unit, then append command/time/status/SHA-256 of each output to LOG.md.
++Scripts print lines 'OUT: <path>' for every file they write. A non-zero exit stops (status FAIL logged)."""
++import subprocess, sys, time, os, hashlib, datetime
++HERE = os.path.dirname(os.path.abspath(__file__))
++LOG = os.path.join(HERE, '..', 'LOG.md')
++
++
++def sha(p):
++    h = hashlib.sha256(); h.update(open(p, 'rb').read()); return h.hexdigest()
++
++
++cmd = [sys.executable, os.path.join(HERE, sys.argv[1])] + sys.argv[2:]
++t0 = time.time(); start = datetime.datetime.now().isoformat(timespec='seconds')
++p = subprocess.run(cmd, capture_output=True, text=True)
++dt = time.time() - t0
++outs = [l[5:].strip() for l in p.stdout.splitlines() if l.startswith('OUT: ')]
++with open(LOG, 'a') as f:
++    f.write('\n### %s `%s`\n- start %s, %.1f s, status **%s** (exit %d)\n' % (
++        sys.argv[1], ' '.join(['python3', 'code/' + sys.argv[1]] + sys.argv[2:]), start, dt,
++        'OK' if p.returncode == 0 else 'FAIL', p.returncode))
++    for o in outs:
++        f.write('- `%s` sha256 `%s`\n' % (os.path.relpath(o, os.path.join(HERE, '..')), sha(o)))
++    if p.returncode != 0:
++        f.write('```\n%s\n```\n' % p.stderr[-3000:])
++sys.stdout.write(p.stdout[-6000:]); sys.stderr.write(p.stderr[-6000:])
++sys.exit(p.returncode)
+diff --git a/angel33/limit/maps3/code/states.py b/angel33/limit/maps3/code/states.py
+new file mode 100644
+index 0000000..2c64e67
+--- /dev/null
++++ b/angel33/limit/maps3/code/states.py
+@@ -0,0 +1,22 @@
++"""states.py -- formal state vectors used by M1-M3 (definitions in REPORT_maps2.md, section 0).
++x = sorted 6-set (x1<...<x6) in [N_A];  C = Abc;  j = #{i : x_i < C}  (0..6);  tie = [C in x] (only possible in type II).
++y  = the 7-term sequence obtained by inserting C into x at index j (C is placed BEFORE an equal x_i; this is the tie rule).
++m  = 8 gaps of y : (y1-1, y2-y1-1, ..., y7-y6-1, N_A-y7); sum m = N_A-7.
++     type I : m >= 0, m in the lattice simplex Delta^7(N_A-7).
++     type II: a gap equals -1 exactly when C = x_{j+1} (tie); otherwise >= 0.
++mx = 7 gaps of x : (x1-1, x2-x1-1, ..., N_A-x6); sum = N_A-6; mx in Delta^6(N_A-6)  (boundary restriction: delete vertex C).
++"""
++import numpy as np
++
++
++def states(g):
++    X = g[['x1', 'x2', 'x3', 'x4', 'x5', 'x6']].to_numpy().astype(int)
++    C = g['C'].to_numpy().astype(int)
++    NA = int(g['NA'].iloc[0])
++    j = (X < C[:, None]).sum(1)
++    tie = np.array([c in row for c, row in zip(C, X)])
++    Y = np.array([list(r[:k]) + [c] + list(r[k:]) for r, c, k in zip(X, C, j)])
++    m = np.c_[Y[:, :1] - 1, np.diff(Y, axis=1) - 1, NA - Y[:, -1:]]
++    mx = np.c_[X[:, :1] - 1, np.diff(X, axis=1) - 1, NA - X[:, -1:]]
++    assert (m.sum(1) == NA - 7).all() and (mx.sum(1) == NA - 6).all()
++    return {'X': X, 'C': C, 'j': j, 'tie': tie, 'Y': Y, 'm': m, 'mx': mx, 'NA': NA, 'K': int(g['K'].iloc[0]), 'type': g['type'].iloc[0]}
+diff --git a/angel33/limit/maps3/out/A/A_S1.json b/angel33/limit/maps3/out/A/A_S1.json
+new file mode 100644
+index 0000000..293f3c5
+--- /dev/null
++++ b/angel33/limit/maps3/out/A/A_S1.json
+@@ -0,0 +1,337 @@
++{
++ "regime": "S1",
++ "type": "I",
++ "N_A": 39,
++ "K": 39,
++ "Omega": 15380937,
++ "transitions": 169,
++ "A1": {
++  "group": "Aff(Z_K) = Z_K x| Z_K^*, |G| = 936",
++  "composition_law_verified_exhaustively": true,
++  "time_part": "Z_7 acting on phi by phi -> phi + h (mod 7)",
++  "time_law_phi_n+1=phi_n+h_n_mod7": "169/169",
++  "C_orbit_under_full_group": 39,
++  "cyclic_subgroups": {
++   "elements_tested": 936,
++   "transitions": 169,
++   "valid_shifts": 165,
++   "elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K": 2,
++   "family_control(same count when a shift plays the observed role): min,max over shifts": [
++    0,
++    78
++   ],
++   "family_verdict": "family split: shifted targets produce as many such elements",
++   "example": {
++    "g=(a,u)": [
++     27,
++     17
++    ],
++    "mean_orbit_size": "17/3",
++    "coverage": 35,
++    "ctrl_max": 33
++   },
++   "all_elements_full_coverage": [
++    [
++     1,
++     1
++    ],
++    [
++     2,
++     1
++    ],
++    [
++     4,
++     1
++    ],
++    [
++     5,
++     1
++    ],
++    [
++     7,
++     1
++    ]
++   ],
++   "full_coverage_needs_mean_orbit": "39"
++  },
++  "forward": {
++   "before": {
++    "C": 39,
++    "j": 7,
++    "phi": 7,
++    "joint": 1911
++   },
++   "after_full_group_orbit": {
++    "C": 39,
++    "j": 7,
++    "phi": 1,
++    "joint": 273
++   },
++   "true_n+1_inside": "169/169 (phi via h exactly; C, j: orbit = whole set)",
++   "reduction": "phi only (7 -> 1, given h_n); C and j: none"
++  }
++ },
++ "A2": {
++  "combinations": 125,
++  "any_exact_hit": 0,
++  "best_by_max_residual": {
++   "alpha,beta,gamma,delta(centroid)": [
++    0,
++    0,
++    0.5,
++    0.5
++   ],
++   "exact_hits_canonical": 0,
++   "exact_hits_babai_root_basis": 0,
++   "residual_L1_min": 10,
++   "residual_L1_max": 44,
++   "transitions": 167
++  },
++  "lll_note": "the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so \"reduction to the Voronoi cell\" = exact hit",
++  "forward": {
++   "before": 15380937,
++   "balls": {
++    "centroid": {
++     "online": {
++      "tested": 168,
++      "true_inside": 164,
++      "first_outside": {
++       "id_n+1": 6803,
++       "residual": 28,
++       "online_radius": 22
++      },
++      "candidate_size_min": 6402797,
++      "candidate_size_max": 15379977
++     },
++     "in_sample_radius_R": 48,
++     "in_sample_ball_size_at_last_prediction": 15379977,
++     "ctrl_shift_radius_min_max": [
++      48,
++      48
++     ]
++    },
++    "previous_state": {
++     "online": {
++      "tested": 168,
++      "true_inside": 163,
++      "first_outside": {
++       "id_n+1": 6804,
++       "residual": 48,
++       "online_radius": 38
++      },
++      "candidate_size_min": 10677440,
++      "candidate_size_max": 15380911
++     },
++     "in_sample_radius_R": 56,
++     "in_sample_ball_size_at_last_prediction": 15378178,
++     "ctrl_shift_radius_min_max": [
++      50,
++      62
++     ]
++    }
++   }
++  }
++ },
++ "A3": {
++  "faces_of_Delta(proper nonempty minimal faces)": 255,
++  "D(Z_n -> Z_n+1)": 103,
++  "classes": 56,
++  "contra_classes": 26,
++  "online": {
++   "tested(Z_n seen before)": 113,
++   "true_face_in_candidate_faces": 23,
++   "first_outside": {
++    "id_n": 6806,
++    "Z_n": [
++     3
++    ],
++    "Z_n+1": [
++     0,
++     2,
++     6
++    ],
++    "candidate_faces": [
++     [
++      0,
++      7
++     ]
++    ]
++   },
++   "candidate_states_min": 31465,
++   "candidate_states_max": 9061021
++  },
++  "before_states": 15380937,
++  "ctrl_online_inside_min_max": [
++   14,
++   28
++  ],
++  "lifting": "lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: 2629575 states for |Z|=0"
++ },
++ "A4": {
++  "facets": {
++   "facet m_1=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 28,
++    "stay_on_facet": 4,
++    "ctrl_stay_min_max": [
++     1,
++     8
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_2=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 31,
++    "stay_on_facet": 5,
++    "ctrl_stay_min_max": [
++     2,
++     10
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_3=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 34,
++    "stay_on_facet": 9,
++    "ctrl_stay_min_max": [
++     2,
++     13
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_4=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 27,
++    "stay_on_facet": 6,
++    "ctrl_stay_min_max": [
++     1,
++     8
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_5=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 33,
++    "stay_on_facet": 7,
++    "ctrl_stay_min_max": [
++     3,
++     11
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_6=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 27,
++    "stay_on_facet": 5,
++    "ctrl_stay_min_max": [
++     1,
++     9
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_7=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 32,
++    "stay_on_facet": 5,
++    "ctrl_stay_min_max": [
++     0,
++     11
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_8=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 29,
++    "stay_on_facet": 8,
++    "ctrl_stay_min_max": [
++     1,
++     10
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   }
++  },
++  "boundary": {
++   "size_boundary": 12751362,
++   "size_Delta": 15380937,
++   "records_on_boundary": 145,
++   "transitions_boundary_to_boundary": 122,
++   "from_boundary": 144,
++   "ctrl_min_max": [
++    119,
++    127
++   ]
++  }
++ },
++ "A5": {
++  "transitions": 169,
++  "distinct_steps(minimal B covering all = the observed set)": 169,
++  "S-S_size(all possible steps)": 26222628497,
++  "online_exact_step_reuse": {
++   "steps_already_seen": 0,
++   "first_new_step": {
++    "id_n": 6802,
++    "id_n+1": 6803,
++    "step": [
++     -5,
++     -3,
++     11,
++     -5,
++     4,
++     0,
++     1,
++     -3
++    ],
++    "steps_seen_before": 1
++   }
++  },
++  "online_L1_ball": {
++   "tested": 168,
++   "true_inside": 163,
++   "first_outside": {
++    "id_n": 6803,
++    "L1_step": 48,
++    "online_radius": 38
++   },
++   "candidate_size_min": 10677440,
++   "candidate_size_max": 15380911,
++   "before": 15380937
++  },
++  "in_sample_max_L1_step": 56,
++  "ctrl_shift_max_L1_min_max": [
++   50,
++   62
++  ],
++  "by_h": {
++   "7": {
++    "transitions": 169,
++    "distinct_steps": 169,
++    "max_L1_step": 56
++   }
++  }
++ },
++ "A6": {
++  "GC_closure": "Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the Gomory-Chvatal closure P' satisfies P_I <= P' <= P = P_I: P' = P. No state and no step is removed. [proved]",
++  "cone_of_steps": {
++   "transitions": 169,
++   "first_prefix_length_whose_cone_is_the_whole_space": 9,
++   "meaning": "from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction"
++  },
++  "sublattice": "see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice"
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps3/out/A/A_S10.json b/angel33/limit/maps3/out/A/A_S10.json
+new file mode 100644
+index 0000000..8a17fe0
+--- /dev/null
++++ b/angel33/limit/maps3/out/A/A_S10.json
+@@ -0,0 +1,335 @@
++{
++ "regime": "S10",
++ "type": "II",
++ "N_A": 37,
++ "K": 8,
++ "Omega": 18598272,
++ "transitions": 220,
++ "A1": {
++  "group": "Aff(Z_K) = Z_K x| Z_K^*, |G| = 32",
++  "composition_law_verified_exhaustively": true,
++  "time_part": "Z_7 acting on phi by phi -> phi + h (mod 7)",
++  "time_law_phi_n+1=phi_n+h_n_mod7": "220/220",
++  "C_orbit_under_full_group": 8,
++  "cyclic_subgroups": {
++   "elements_tested": 32,
++   "transitions": 220,
++   "valid_shifts": 216,
++   "elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K": 0,
++   "family_control(same count when a shift plays the observed role): min,max over shifts": [
++    0,
++    0
++   ],
++   "family_verdict": "family split: shifted targets produce as many such elements",
++   "example": {
++    "g=(a,u)": [
++     1,
++     1
++    ],
++    "mean_orbit_size": "8",
++    "coverage": 220,
++    "ctrl_max": 220
++   },
++   "all_elements_full_coverage": [
++    [
++     1,
++     1
++    ],
++    [
++     3,
++     1
++    ],
++    [
++     5,
++     1
++    ],
++    [
++     7,
++     1
++    ],
++    [
++     1,
++     5
++    ]
++   ],
++   "full_coverage_needs_mean_orbit": "8"
++  },
++  "forward": {
++   "before": {
++    "C": 8,
++    "j": 7,
++    "phi": 7,
++    "joint": 392
++   },
++   "after_full_group_orbit": {
++    "C": 8,
++    "j": 7,
++    "phi": 1,
++    "joint": 56
++   },
++   "true_n+1_inside": "220/220 (phi via h exactly; C, j: orbit = whole set)",
++   "reduction": "phi only (7 -> 1, given h_n); C and j: none"
++  }
++ },
++ "A2": {
++  "combinations": 125,
++  "any_exact_hit": 0,
++  "best_by_max_residual": {
++   "alpha,beta,gamma,delta(centroid)": [
++    0.5,
++    0,
++    0,
++    0.5
++   ],
++   "exact_hits_canonical": 0,
++   "exact_hits_babai_root_basis": 0,
++   "residual_L1_min": 11,
++   "residual_L1_max": 47,
++   "transitions": 218
++  },
++  "lll_note": "the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so \"reduction to the Voronoi cell\" = exact hit",
++  "forward": {
++   "before": 18598272,
++   "balls": {
++    "centroid": {
++     "online": {
++      "tested": 219,
++      "true_inside": 217,
++      "first_outside": {
++       "id_n+1": 2025,
++       "residual": 37,
++       "online_radius": 33
++      },
++      "candidate_size_min": 16608686,
++      "candidate_size_max": 18594969
++     },
++     "in_sample_radius_R": 49,
++     "in_sample_ball_size_at_last_prediction": 18594969,
++     "ctrl_shift_radius_min_max": [
++      49,
++      49
++     ]
++    },
++    "previous_state": {
++     "online": {
++      "tested": 219,
++      "true_inside": 214,
++      "first_outside": {
++       "id_n+1": 2025,
++       "residual": 44,
++       "online_radius": 42
++      },
++      "candidate_size_min": 11014276,
++      "candidate_size_max": 18598216
++     },
++     "in_sample_radius_R": 57,
++     "in_sample_ball_size_at_last_prediction": 18575221,
++     "ctrl_shift_radius_min_max": [
++      54,
++      66
++     ]
++    }
++   }
++  }
++ },
++ "A3": {
++  "faces_of_Delta(proper nonempty minimal faces)": 127,
++  "D(Z_n -> Z_n+1)": 148,
++  "classes": 42,
++  "contra_classes": 25,
++  "online": {
++   "tested(Z_n seen before)": 178,
++   "true_face_in_candidate_faces": 60,
++   "first_outside": {
++    "id_n": 2021,
++    "Z_n": [],
++    "Z_n+1": [
++     1
++    ],
++    "candidate_faces": [
++     [
++      3
++     ]
++    ]
++   },
++   "candidate_states_min": 4060,
++   "candidate_states_max": 1846517
++  },
++  "before_states": 2324784,
++  "ctrl_online_inside_min_max": [
++   56,
++   78
++  ],
++  "lifting": "lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: 593775 states for |Z|=0"
++ },
++ "A4": {
++  "facets": {
++   "facet m_1=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 34,
++    "stay_on_facet": 6,
++    "ctrl_stay_min_max": [
++     2,
++     10
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_2=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 52,
++    "stay_on_facet": 14,
++    "ctrl_stay_min_max": [
++     6,
++     20
++    ],
++    "restricted_dynamics_D": 1,
++    "restricted_keys_distinct": false
++   },
++   "facet m_3=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 39,
++    "stay_on_facet": 3,
++    "ctrl_stay_min_max": [
++     2,
++     14
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_4=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 43,
++    "stay_on_facet": 10,
++    "ctrl_stay_min_max": [
++     1,
++     15
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_5=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 32,
++    "stay_on_facet": 2,
++    "ctrl_stay_min_max": [
++     1,
++     10
++    ],
++    "restricted_dynamics_D": 1,
++    "restricted_keys_distinct": false
++   },
++   "facet m_6=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 31,
++    "stay_on_facet": 4,
++    "ctrl_stay_min_max": [
++     0,
++     9
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_7=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 31,
++    "stay_on_facet": 3,
++    "ctrl_stay_min_max": [
++     0,
++     8
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   }
++  },
++  "boundary": {
++   "size_boundary": 1731009,
++   "size_Delta": 2324784,
++   "records_on_boundary": 168,
++   "transitions_boundary_to_boundary": 129,
++   "from_boundary": 168,
++   "ctrl_min_max": [
++    122,
++    133
++   ]
++  }
++ },
++ "A5": {
++  "transitions": 220,
++  "distinct_steps(minimal B covering all = the observed set)": 220,
++  "S-S_size(all possible steps)": 18872698335,
++  "online_exact_step_reuse": {
++   "steps_already_seen": 0,
++   "first_new_step": {
++    "id_n": 2014,
++    "id_n+1": 2015,
++    "step": [
++     -13,
++     5,
++     2,
++     7,
++     2,
++     -3,
++     0,
++     -1
++    ],
++    "steps_seen_before": 1
++   }
++  },
++  "online_L1_ball": {
++   "tested": 219,
++   "true_inside": 214,
++   "first_outside": {
++    "id_n": 2024,
++    "L1_step": 44,
++    "online_radius": 42
++   },
++   "candidate_size_min": 11014276,
++   "candidate_size_max": 18598216,
++   "before": 18598272
++  },
++  "in_sample_max_L1_step": 57,
++  "ctrl_shift_max_L1_min_max": [
++   54,
++   66
++  ],
++  "by_h": {
++   "2": {
++    "transitions": 25,
++    "distinct_steps": 25,
++    "max_L1_step": 50
++   },
++   "3": {
++    "transitions": 102,
++    "distinct_steps": 102,
++    "max_L1_step": 56
++   },
++   "4": {
++    "transitions": 90,
++    "distinct_steps": 90,
++    "max_L1_step": 57
++   },
++   "5": {
++    "transitions": 3,
++    "distinct_steps": 3,
++    "max_L1_step": 54
++   }
++  }
++ },
++ "A6": {
++  "GC_closure": "Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the Gomory-Chvatal closure P' satisfies P_I <= P' <= P = P_I: P' = P. No state and no step is removed. [proved]",
++  "cone_of_steps": {
++   "transitions": 220,
++   "first_prefix_length_whose_cone_is_the_whole_space": 8,
++   "meaning": "from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction"
++  },
++  "sublattice": "see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice"
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps3/out/A/A_S11.json b/angel33/limit/maps3/out/A/A_S11.json
+new file mode 100644
+index 0000000..797e378
+--- /dev/null
++++ b/angel33/limit/maps3/out/A/A_S11.json
+@@ -0,0 +1,367 @@
++{
++ "regime": "S11",
++ "type": "II",
++ "N_A": 37,
++ "K": 7,
++ "Omega": 16273488,
++ "transitions": 1748,
++ "A1": {
++  "group": "Aff(Z_K) = Z_K x| Z_K^*, |G| = 42",
++  "composition_law_verified_exhaustively": true,
++  "time_part": "Z_7 acting on phi by phi -> phi + h (mod 7)",
++  "time_law_phi_n+1=phi_n+h_n_mod7": "1748/1748",
++  "C_orbit_under_full_group": 7,
++  "cyclic_subgroups": {
++   "elements_tested": 42,
++   "transitions": 1748,
++   "valid_shifts": 1744,
++   "elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K": 0,
++   "family_control(same count when a shift plays the observed role): min,max over shifts": [
++    0,
++    4
++   ],
++   "family_verdict": "family split: shifted targets produce as many such elements",
++   "example": {
++    "g=(a,u)": [
++     1,
++     1
++    ],
++    "mean_orbit_size": "7",
++    "coverage": 1748,
++    "ctrl_max": 1748
++   },
++   "all_elements_full_coverage": [
++    [
++     1,
++     1
++    ],
++    [
++     2,
++     1
++    ],
++    [
++     3,
++     1
++    ],
++    [
++     4,
++     1
++    ],
++    [
++     5,
++     1
++    ]
++   ],
++   "full_coverage_needs_mean_orbit": "7"
++  },
++  "forward": {
++   "before": {
++    "C": 7,
++    "j": 7,
++    "phi": 7,
++    "joint": 343
++   },
++   "after_full_group_orbit": {
++    "C": 7,
++    "j": 7,
++    "phi": 1,
++    "joint": 49
++   },
++   "true_n+1_inside": "1748/1748 (phi via h exactly; C, j: orbit = whole set)",
++   "reduction": "phi only (7 -> 1, given h_n); C and j: none"
++  }
++ },
++ "A2": {
++  "combinations": 125,
++  "any_exact_hit": 0,
++  "best_by_max_residual": {
++   "alpha,beta,gamma,delta(centroid)": [
++    0,
++    0,
++    0,
++    1
++   ],
++   "exact_hits_canonical": 0,
++   "exact_hits_babai_root_basis": 0,
++   "residual_L1_min": 8,
++   "residual_L1_max": 50,
++   "transitions": 1746
++  },
++  "lll_note": "the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so \"reduction to the Voronoi cell\" = exact hit",
++  "forward": {
++   "before": 16273488,
++   "balls": {
++    "centroid": {
++     "online": {
++      "tested": 1747,
++      "true_inside": 1740,
++      "first_outside": {
++       "id_n+1": 2239,
++       "residual": 33,
++       "online_radius": 31
++      },
++      "candidate_size_min": 13738411,
++      "candidate_size_max": 16272085
++     },
++     "in_sample_radius_R": 50,
++     "in_sample_ball_size_at_last_prediction": 16272085,
++     "ctrl_shift_radius_min_max": [
++      50,
++      50
++     ]
++    },
++    "previous_state": {
++     "online": {
++      "tested": 1747,
++      "true_inside": 1739,
++      "first_outside": {
++       "id_n+1": 2236,
++       "residual": 36,
++       "online_radius": 29
++      },
++      "candidate_size_min": 3797685,
++      "candidate_size_max": 16273488
++     },
++     "in_sample_radius_R": 63,
++     "in_sample_ball_size_at_last_prediction": 16273486,
++     "ctrl_shift_radius_min_max": [
++      58,
++      67
++     ]
++    }
++   }
++  }
++ },
++ "A3": {
++  "faces_of_Delta(proper nonempty minimal faces)": 127,
++  "D(Z_n -> Z_n+1)": 1274,
++  "classes": 74,
++  "contra_classes": 62,
++  "online": {
++   "tested(Z_n seen before)": 1674,
++   "true_face_in_candidate_faces": 1132,
++   "first_outside": {
++    "id_n": 2238,
++    "Z_n": [],
++    "Z_n+1": [
++     1,
++     3
++    ],
++    "candidate_faces": [
++     [
++      2,
++      3
++     ]
++    ]
++   },
++   "candidate_states_min": 4060,
++   "candidate_states_max": 2245702
++  },
++  "before_states": 2324784,
++  "ctrl_online_inside_min_max": [
++   1100,
++   1153
++  ],
++  "lifting": "lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: 593775 states for |Z|=0"
++ },
++ "A4": {
++  "facets": {
++   "facet m_1=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 308,
++    "stay_on_facet": 61,
++    "ctrl_stay_min_max": [
++     37,
++     71
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_2=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 273,
++    "stay_on_facet": 42,
++    "ctrl_stay_min_max": [
++     22,
++     60
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_3=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 270,
++    "stay_on_facet": 47,
++    "ctrl_stay_min_max": [
++     24,
++     61
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_4=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 284,
++    "stay_on_facet": 44,
++    "ctrl_stay_min_max": [
++     28,
++     64
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_5=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 291,
++    "stay_on_facet": 54,
++    "ctrl_stay_min_max": [
++     32,
++     66
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_6=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 273,
++    "stay_on_facet": 33,
++    "ctrl_stay_min_max": [
++     26,
++     59
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_7=0": {
++    "size_facet": 376992,
++    "size_Delta": 2324784,
++    "transitions_from_facet": 289,
++    "stay_on_facet": 50,
++    "ctrl_stay_min_max": [
++     29,
++     67
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   }
++  },
++  "boundary": {
++   "size_boundary": 1731009,
++   "size_Delta": 2324784,
++   "records_on_boundary": 1304,
++   "transitions_boundary_to_boundary": 968,
++   "from_boundary": 1303,
++   "ctrl_min_max": [
++    945,
++    1001
++   ]
++  }
++ },
++ "A5": {
++  "transitions": 1748,
++  "distinct_steps(minimal B covering all = the observed set)": 1748,
++  "S-S_size(all possible steps)": 16356338557,
++  "online_exact_step_reuse": {
++   "steps_already_seen": 0,
++   "first_new_step": {
++    "id_n": 2235,
++    "id_n+1": 2236,
++    "step": [
++     1,
++     -1,
++     6,
++     2,
++     -3,
++     -13,
++     8,
++     -2
++    ],
++    "steps_seen_before": 1
++   }
++  },
++  "online_L1_ball": {
++   "tested": 1747,
++   "true_inside": 1739,
++   "first_outside": {
++    "id_n": 2235,
++    "L1_step": 36,
++    "online_radius": 29
++   },
++   "candidate_size_min": 3797685,
++   "candidate_size_max": 16273488,
++   "before": 16273488
++  },
++  "in_sample_max_L1_step": 63,
++  "ctrl_shift_max_L1_min_max": [
++   58,
++   67
++  ],
++  "by_h": {
++   "2": {
++    "transitions": 346,
++    "distinct_steps": 346,
++    "max_L1_step": 57
++   },
++   "3": {
++    "transitions": 737,
++    "distinct_steps": 737,
++    "max_L1_step": 63
++   },
++   "4": {
++    "transitions": 594,
++    "distinct_steps": 594,
++    "max_L1_step": 61
++   },
++   "5": {
++    "transitions": 64,
++    "distinct_steps": 64,
++    "max_L1_step": 52
++   },
++   "7": {
++    "transitions": 2,
++    "distinct_steps": 2,
++    "max_L1_step": 54
++   },
++   "9": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 37
++   },
++   "11": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 26
++   },
++   "21": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 24
++   },
++   "33": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 36
++   },
++   "39": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 39
++   }
++  }
++ },
++ "A6": {
++  "GC_closure": "Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the Gomory-Chvatal closure P' satisfies P_I <= P' <= P = P_I: P' = P. No state and no step is removed. [proved]",
++  "cone_of_steps": {
++   "transitions": 1748,
++   "first_prefix_length_whose_cone_is_the_whole_space": 9,
++   "meaning": "from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction"
++  },
++  "sublattice": "see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice"
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps3/out/A/A_S2.json b/angel33/limit/maps3/out/A/A_S2.json
+new file mode 100644
+index 0000000..84d038e
+--- /dev/null
++++ b/angel33/limit/maps3/out/A/A_S2.json
+@@ -0,0 +1,246 @@
++{
++ "regime": "S2",
++ "type": "II",
++ "N_A": 36,
++ "K": 8,
++ "Omega": 15582336,
++ "transitions": 2,
++ "A1": {
++  "group": "Aff(Z_K) = Z_K x| Z_K^*, |G| = 32",
++  "composition_law_verified_exhaustively": true,
++  "time_part": "Z_7 acting on phi by phi -> phi + h (mod 7)",
++  "time_law_phi_n+1=phi_n+h_n_mod7": "2/2",
++  "C_orbit_under_full_group": 8,
++  "cyclic_subgroups": {
++   "elements_tested": 32,
++   "transitions": 2,
++   "valid_shifts": 0,
++   "elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K": 0,
++   "family_control(same count when a shift plays the observed role): min,max over shifts": null,
++   "family_verdict": "family split: shifted targets produce as many such elements",
++   "example": {
++    "g=(a,u)": [
++     1,
++     1
++    ],
++    "mean_orbit_size": "8",
++    "coverage": 2,
++    "ctrl_max": null
++   },
++   "all_elements_full_coverage": [
++    [
++     1,
++     1
++    ],
++    [
++     3,
++     1
++    ],
++    [
++     5,
++     1
++    ],
++    [
++     7,
++     1
++    ],
++    [
++     1,
++     5
++    ]
++   ],
++   "full_coverage_needs_mean_orbit": "8"
++  },
++  "forward": {
++   "before": {
++    "C": 8,
++    "j": 7,
++    "phi": 7,
++    "joint": 392
++   },
++   "after_full_group_orbit": {
++    "C": 8,
++    "j": 7,
++    "phi": 1,
++    "joint": 56
++   },
++   "true_n+1_inside": "2/2 (phi via h exactly; C, j: orbit = whole set)",
++   "reduction": "phi only (7 -> 1, given h_n); C and j: none"
++  }
++ },
++ "A2": {
++  "combinations": 0,
++  "any_exact_hit": 0,
++  "best_by_max_residual": null,
++  "lll_note": "the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so \"reduction to the Voronoi cell\" = exact hit",
++  "forward": {
++   "before": 15582336,
++   "balls": {
++    "centroid": {
++     "online": {
++      "tested": 1,
++      "true_inside": 1,
++      "first_outside": null,
++      "candidate_size_min": 15065826,
++      "candidate_size_max": 15065826
++     },
++     "in_sample_radius_R": 36,
++     "in_sample_ball_size_at_last_prediction": 15065826,
++     "ctrl_shift_radius_min_max": null
++    },
++    "previous_state": {
++     "online": {
++      "tested": 1,
++      "true_inside": 1,
++      "first_outside": null,
++      "candidate_size_min": 14686742,
++      "candidate_size_max": 14686742
++     },
++     "in_sample_radius_R": 53,
++     "in_sample_ball_size_at_last_prediction": 14686742,
++     "ctrl_shift_radius_min_max": null
++    }
++   }
++  }
++ },
++ "A3": {
++  "faces_of_Delta(proper nonempty minimal faces)": 127,
++  "D(Z_n -> Z_n+1)": 0,
++  "classes": 2,
++  "contra_classes": 0,
++  "online": {
++   "tested(Z_n seen before)": 0,
++   "true_face_in_candidate_faces": 0,
++   "first_outside": null,
++   "candidate_states_min": null,
++   "candidate_states_max": null
++  },
++  "before_states": 1947792,
++  "ctrl_online_inside_min_max": null,
++  "lifting": "lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: 475020 states for |Z|=0"
++ },
++ "A4": {
++  "facets": {
++   "facet m_1=0": {
++    "size_facet": 324632,
++    "size_Delta": 1947792,
++    "transitions_from_facet": 0,
++    "stay_on_facet": 0,
++    "ctrl_stay_min_max": null,
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_2=0": {
++    "size_facet": 324632,
++    "size_Delta": 1947792,
++    "transitions_from_facet": 1,
++    "stay_on_facet": 0,
++    "ctrl_stay_min_max": null,
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_3=0": {
++    "size_facet": 324632,
++    "size_Delta": 1947792,
++    "transitions_from_facet": 0,
++    "stay_on_facet": 0,
++    "ctrl_stay_min_max": null,
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_4=0": {
++    "size_facet": 324632,
++    "size_Delta": 1947792,
++    "transitions_from_facet": 1,
++    "stay_on_facet": 0,
++    "ctrl_stay_min_max": null,
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_5=0": {
++    "size_facet": 324632,
++    "size_Delta": 1947792,
++    "transitions_from_facet": 0,
++    "stay_on_facet": 0,
++    "ctrl_stay_min_max": null,
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_6=0": {
++    "size_facet": 324632,
++    "size_Delta": 1947792,
++    "transitions_from_facet": 0,
++    "stay_on_facet": 0,
++    "ctrl_stay_min_max": null,
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_7=0": {
++    "size_facet": 324632,
++    "size_Delta": 1947792,
++    "transitions_from_facet": 1,
++    "stay_on_facet": 0,
++    "ctrl_stay_min_max": null,
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   }
++  },
++  "boundary": {
++   "size_boundary": 1472772,
++   "size_Delta": 1947792,
++   "records_on_boundary": 3,
++   "transitions_boundary_to_boundary": 2,
++   "from_boundary": 2,
++   "ctrl_min_max": null
++  }
++ },
++ "A5": {
++  "transitions": 2,
++  "distinct_steps(minimal B covering all = the observed set)": 2,
++  "S-S_size(all possible steps)": 15555078645,
++  "online_exact_step_reuse": {
++   "steps_already_seen": 0,
++   "first_new_step": {
++    "id_n": 7150,
++    "id_n+1": 7151,
++    "step": [
++     -16,
++     11,
++     -2,
++     2,
++     1,
++     6,
++     -2,
++     5
++    ],
++    "steps_seen_before": 1
++   }
++  },
++  "online_L1_ball": {
++   "tested": 1,
++   "true_inside": 1,
++   "first_outside": null,
++   "candidate_size_min": 14686742,
++   "candidate_size_max": 14686742,
++   "before": 15582336
++  },
++  "in_sample_max_L1_step": 53,
++  "ctrl_shift_max_L1_min_max": null,
++  "by_h": {
++   "7": {
++    "transitions": 2,
++    "distinct_steps": 2,
++    "max_L1_step": 53
++   }
++  }
++ },
++ "A6": {
++  "GC_closure": "Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the Gomory-Chvatal closure P' satisfies P_I <= P' <= P = P_I: P' = P. No state and no step is removed. [proved]",
++  "cone_of_steps": {
++   "transitions": 2,
++   "first_prefix_length_whose_cone_is_the_whole_space": null,
++   "meaning": "from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction"
++  },
++  "sublattice": "see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice"
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps3/out/A/A_S3.json b/angel33/limit/maps3/out/A/A_S3.json
+new file mode 100644
+index 0000000..501d129
+--- /dev/null
++++ b/angel33/limit/maps3/out/A/A_S3.json
+@@ -0,0 +1,345 @@
++{
++ "regime": "S3",
++ "type": "I",
++ "N_A": 39,
++ "K": 39,
++ "Omega": 15380937,
++ "transitions": 520,
++ "A1": {
++  "group": "Aff(Z_K) = Z_K x| Z_K^*, |G| = 936",
++  "composition_law_verified_exhaustively": true,
++  "time_part": "Z_7 acting on phi by phi -> phi + h (mod 7)",
++  "time_law_phi_n+1=phi_n+h_n_mod7": "520/520",
++  "C_orbit_under_full_group": 39,
++  "cyclic_subgroups": {
++   "elements_tested": 936,
++   "transitions": 520,
++   "valid_shifts": 516,
++   "elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K": 0,
++   "family_control(same count when a shift plays the observed role): min,max over shifts": [
++    0,
++    28
++   ],
++   "family_verdict": "family split: shifted targets produce as many such elements",
++   "example": {
++    "g=(a,u)": [
++     1,
++     1
++    ],
++    "mean_orbit_size": "39",
++    "coverage": 520,
++    "ctrl_max": 520
++   },
++   "all_elements_full_coverage": [
++    [
++     1,
++     1
++    ],
++    [
++     2,
++     1
++    ],
++    [
++     4,
++     1
++    ],
++    [
++     5,
++     1
++    ],
++    [
++     7,
++     1
++    ]
++   ],
++   "full_coverage_needs_mean_orbit": "39"
++  },
++  "forward": {
++   "before": {
++    "C": 39,
++    "j": 7,
++    "phi": 7,
++    "joint": 1911
++   },
++   "after_full_group_orbit": {
++    "C": 39,
++    "j": 7,
++    "phi": 1,
++    "joint": 273
++   },
++   "true_n+1_inside": "520/520 (phi via h exactly; C, j: orbit = whole set)",
++   "reduction": "phi only (7 -> 1, given h_n); C and j: none"
++  }
++ },
++ "A2": {
++  "combinations": 125,
++  "any_exact_hit": 2,
++  "best_by_max_residual": {
++   "alpha,beta,gamma,delta(centroid)": [
++    0,
++    0,
++    0,
++    1
++   ],
++   "exact_hits_canonical": 0,
++   "exact_hits_babai_root_basis": 0,
++   "residual_L1_min": 10,
++   "residual_L1_max": 44,
++   "transitions": 518
++  },
++  "lll_note": "the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so \"reduction to the Voronoi cell\" = exact hit",
++  "forward": {
++   "before": 15380937,
++   "balls": {
++    "centroid": {
++     "online": {
++      "tested": 519,
++      "true_inside": 516,
++      "first_outside": {
++       "id_n+1": 7204,
++       "residual": 28,
++       "online_radius": 22
++      },
++      "candidate_size_min": 6402797,
++      "candidate_size_max": 15370317
++     },
++     "in_sample_radius_R": 44,
++     "in_sample_ball_size_at_last_prediction": 15370317,
++     "ctrl_shift_radius_min_max": [
++      44,
++      44
++     ]
++    },
++    "previous_state": {
++     "online": {
++      "tested": 519,
++      "true_inside": 514,
++      "first_outside": {
++       "id_n+1": 7204,
++       "residual": 36,
++       "online_radius": 24
++      },
++      "candidate_size_min": 2660320,
++      "candidate_size_max": 15380920
++     },
++     "in_sample_radius_R": 56,
++     "in_sample_ball_size_at_last_prediction": 15380828,
++     "ctrl_shift_radius_min_max": [
++      54,
++      64
++     ]
++    }
++   }
++  }
++ },
++ "A3": {
++  "faces_of_Delta(proper nonempty minimal faces)": 255,
++  "D(Z_n -> Z_n+1)": 376,
++  "classes": 89,
++  "contra_classes": 55,
++  "online": {
++   "tested(Z_n seen before)": 431,
++   "true_face_in_candidate_faces": 125,
++   "first_outside": {
++    "id_n": 7205,
++    "Z_n": [
++     2
++    ],
++    "Z_n+1": [
++     0
++    ],
++    "candidate_faces": [
++     [
++      3,
++      5
++     ]
++    ]
++   },
++   "candidate_states_min": 4495,
++   "candidate_states_max": 11253682
++  },
++  "before_states": 15380937,
++  "ctrl_online_inside_min_max": [
++   102,
++   136
++  ],
++  "lifting": "lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: 2629575 states for |Z|=0"
++ },
++ "A4": {
++  "facets": {
++   "facet m_1=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 94,
++    "stay_on_facet": 18,
++    "ctrl_stay_min_max": [
++     6,
++     31
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_2=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 113,
++    "stay_on_facet": 26,
++    "ctrl_stay_min_max": [
++     13,
++     33
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_3=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 94,
++    "stay_on_facet": 13,
++    "ctrl_stay_min_max": [
++     9,
++     25
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_4=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 102,
++    "stay_on_facet": 16,
++    "ctrl_stay_min_max": [
++     10,
++     33
++    ],
++    "restricted_dynamics_D": 1,
++    "restricted_keys_distinct": false
++   },
++   "facet m_5=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 109,
++    "stay_on_facet": 27,
++    "ctrl_stay_min_max": [
++     14,
++     33
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_6=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 86,
++    "stay_on_facet": 15,
++    "ctrl_stay_min_max": [
++     6,
++     23
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_7=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 99,
++    "stay_on_facet": 26,
++    "ctrl_stay_min_max": [
++     10,
++     28
++    ],
++    "restricted_dynamics_D": 1,
++    "restricted_keys_distinct": false
++   },
++   "facet m_8=0": {
++    "size_facet": 2760681,
++    "size_Delta": 15380937,
++    "transitions_from_facet": 88,
++    "stay_on_facet": 11,
++    "ctrl_stay_min_max": [
++     7,
++     28
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   }
++  },
++  "boundary": {
++   "size_boundary": 12751362,
++   "size_Delta": 15380937,
++   "records_on_boundary": 441,
++   "transitions_boundary_to_boundary": 373,
++   "from_boundary": 440,
++   "ctrl_min_max": [
++    366,
++    383
++   ]
++  }
++ },
++ "A5": {
++  "transitions": 520,
++  "distinct_steps(minimal B covering all = the observed set)": 520,
++  "S-S_size(all possible steps)": 26222628497,
++  "online_exact_step_reuse": {
++   "steps_already_seen": 0,
++   "first_new_step": {
++    "id_n": 7202,
++    "id_n+1": 7203,
++    "step": [
++     -1,
++     2,
++     -1,
++     2,
++     -4,
++     2,
++     0,
++     0
++    ],
++    "steps_seen_before": 1
++   }
++  },
++  "online_L1_ball": {
++   "tested": 519,
++   "true_inside": 514,
++   "first_outside": {
++    "id_n": 7203,
++    "L1_step": 36,
++    "online_radius": 24
++   },
++   "candidate_size_min": 2660320,
++   "candidate_size_max": 15380920,
++   "before": 15380937
++  },
++  "in_sample_max_L1_step": 56,
++  "ctrl_shift_max_L1_min_max": [
++   54,
++   64
++  ],
++  "by_h": {
++   "7": {
++    "transitions": 518,
++    "distinct_steps": 518,
++    "max_L1_step": 56
++   },
++   "14": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 46
++   },
++   "21": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 26
++   }
++  }
++ },
++ "A6": {
++  "GC_closure": "Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the Gomory-Chvatal closure P' satisfies P_I <= P' <= P = P_I: P' = P. No state and no step is removed. [proved]",
++  "cone_of_steps": {
++   "transitions": 520,
++   "first_prefix_length_whose_cone_is_the_whole_space": 8,
++   "meaning": "from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction"
++  },
++  "sublattice": "see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice"
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps3/out/A/A_S4.json b/angel33/limit/maps3/out/A/A_S4.json
+new file mode 100644
+index 0000000..cadf8b1
+--- /dev/null
++++ b/angel33/limit/maps3/out/A/A_S4.json
+@@ -0,0 +1,371 @@
++{
++ "regime": "S4",
++ "type": "I",
++ "N_A": 40,
++ "K": 40,
++ "Omega": 18643560,
++ "transitions": 229,
++ "A1": {
++  "group": "Aff(Z_K) = Z_K x| Z_K^*, |G| = 640",
++  "composition_law_verified_exhaustively": true,
++  "time_part": "Z_7 acting on phi by phi -> phi + h (mod 7)",
++  "time_law_phi_n+1=phi_n+h_n_mod7": "229/229",
++  "C_orbit_under_full_group": 40,
++  "cyclic_subgroups": {
++   "elements_tested": 640,
++   "transitions": 229,
++   "valid_shifts": 225,
++   "elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K": 0,
++   "family_control(same count when a shift plays the observed role): min,max over shifts": [
++    0,
++    56
++   ],
++   "family_verdict": "family split: shifted targets produce as many such elements",
++   "example": {
++    "g=(a,u)": [
++     1,
++     1
++    ],
++    "mean_orbit_size": "40",
++    "coverage": 229,
++    "ctrl_max": 229
++   },
++   "all_elements_full_coverage": [
++    [
++     1,
++     1
++    ],
++    [
++     3,
++     1
++    ],
++    [
++     7,
++     1
++    ],
++    [
++     9,
++     1
++    ],
++    [
++     11,
++     1
++    ]
++   ],
++   "full_coverage_needs_mean_orbit": "40"
++  },
++  "forward": {
++   "before": {
++    "C": 40,
++    "j": 7,
++    "phi": 7,
++    "joint": 1960
++   },
++   "after_full_group_orbit": {
++    "C": 40,
++    "j": 7,
++    "phi": 1,
++    "joint": 280
++   },
++   "true_n+1_inside": "229/229 (phi via h exactly; C, j: orbit = whole set)",
++   "reduction": "phi only (7 -> 1, given h_n); C and j: none"
++  }
++ },
++ "A2": {
++  "combinations": 125,
++  "any_exact_hit": 0,
++  "best_by_max_residual": {
++   "alpha,beta,gamma,delta(centroid)": [
++    0,
++    0,
++    0,
++    1
++   ],
++   "exact_hits_canonical": 0,
++   "exact_hits_babai_root_basis": 0,
++   "residual_L1_min": 10,
++   "residual_L1_max": 42,
++   "transitions": 227
++  },
++  "lll_note": "the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so \"reduction to the Voronoi cell\" = exact hit",
++  "forward": {
++   "before": 18643560,
++   "balls": {
++    "centroid": {
++     "online": {
++      "tested": 228,
++      "true_inside": 224,
++      "first_outside": {
++       "id_n+1": 8223,
++       "residual": 36,
++       "online_radius": 32
++      },
++      "candidate_size_min": 16563452,
++      "candidate_size_max": 18577472
++     },
++     "in_sample_radius_R": 42,
++     "in_sample_ball_size_at_last_prediction": 18577472,
++     "ctrl_shift_radius_min_max": [
++      42,
++      42
++     ]
++    },
++    "previous_state": {
++     "online": {
++      "tested": 228,
++      "true_inside": 221,
++      "first_outside": {
++       "id_n+1": 8205,
++       "residual": 32,
++       "online_radius": 26
++      },
++      "candidate_size_min": 1848324,
++      "candidate_size_max": 18643520
++     },
++     "in_sample_radius_R": 56,
++     "in_sample_ball_size_at_last_prediction": 18642157,
++     "ctrl_shift_radius_min_max": [
++      52,
++      62
++     ]
++    }
++   }
++  }
++ },
++ "A3": {
++  "faces_of_Delta(proper nonempty minimal faces)": 255,
++  "D(Z_n -> Z_n+1)": 148,
++  "classes": 56,
++  "contra_classes": 32,
++  "online": {
++   "tested(Z_n seen before)": 173,
++   "true_face_in_candidate_faces": 54,
++   "first_outside": {
++    "id_n": 8208,
++    "Z_n": [
++     3
++    ],
++    "Z_n+1": [
++     1
++    ],
++    "candidate_faces": [
++     [
++      2,
++      5,
++      6
++     ]
++    ]
++   },
++   "candidate_states_min": 35960,
++   "candidate_states_max": 12952792
++  },
++  "before_states": 18643560,
++  "ctrl_online_inside_min_max": [
++   45,
++   63
++  ],
++  "lifting": "lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: 3365856 states for |Z|=0"
++ },
++ "A4": {
++  "facets": {
++   "facet m_1=0": {
++    "size_facet": 3262623,
++    "size_Delta": 18643560,
++    "transitions_from_facet": 42,
++    "stay_on_facet": 10,
++    "ctrl_stay_min_max": [
++     2,
++     12
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_2=0": {
++    "size_facet": 3262623,
++    "size_Delta": 18643560,
++    "transitions_from_facet": 42,
++    "stay_on_facet": 9,
++    "ctrl_stay_min_max": [
++     3,
++     12
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_3=0": {
++    "size_facet": 3262623,
++    "size_Delta": 18643560,
++    "transitions_from_facet": 36,
++    "stay_on_facet": 7,
++    "ctrl_stay_min_max": [
++     2,
++     10
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_4=0": {
++    "size_facet": 3262623,
++    "size_Delta": 18643560,
++    "transitions_from_facet": 32,
++    "stay_on_facet": 4,
++    "ctrl_stay_min_max": [
++     0,
++     10
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_5=0": {
++    "size_facet": 3262623,
++    "size_Delta": 18643560,
++    "transitions_from_facet": 34,
++    "stay_on_facet": 5,
++    "ctrl_stay_min_max": [
++     0,
++     9
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_6=0": {
++    "size_facet": 3262623,
++    "size_Delta": 18643560,
++    "transitions_from_facet": 36,
++    "stay_on_facet": 5,
++    "ctrl_stay_min_max": [
++     1,
++     11
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_7=0": {
++    "size_facet": 3262623,
++    "size_Delta": 18643560,
++    "transitions_from_facet": 28,
++    "stay_on_facet": 4,
++    "ctrl_stay_min_max": [
++     1,
++     7
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_8=0": {
++    "size_facet": 3262623,
++    "size_Delta": 18643560,
++    "transitions_from_facet": 46,
++    "stay_on_facet": 7,
++    "ctrl_stay_min_max": [
++     2,
++     17
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   }
++  },
++  "boundary": {
++   "size_boundary": 15277704,
++   "size_Delta": 18643560,
++   "records_on_boundary": 180,
++   "transitions_boundary_to_boundary": 136,
++   "from_boundary": 180,
++   "ctrl_min_max": [
++    134,
++    148
++   ]
++  }
++ },
++ "A5": {
++  "transitions": 229,
++  "distinct_steps(minimal B covering all = the observed set)": 229,
++  "S-S_size(all possible steps)": 32409090121,
++  "online_exact_step_reuse": {
++   "steps_already_seen": 0,
++   "first_new_step": {
++    "id_n": 8204,
++    "id_n+1": 8205,
++    "step": [
++     4,
++     -10,
++     2,
++     0,
++     7,
++     -6,
++     2,
++     1
++    ],
++    "steps_seen_before": 1
++   }
++  },
++  "online_L1_ball": {
++   "tested": 228,
++   "true_inside": 221,
++   "first_outside": {
++    "id_n": 8204,
++    "L1_step": 32,
++    "online_radius": 26
++   },
++   "candidate_size_min": 1848324,
++   "candidate_size_max": 18643520,
++   "before": 18643560
++  },
++  "in_sample_max_L1_step": 56,
++  "ctrl_shift_max_L1_min_max": [
++   52,
++   62
++  ],
++  "by_h": {
++   "3": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 36
++   },
++   "4": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 40
++   },
++   "5": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 42
++   },
++   "6": {
++    "transitions": 2,
++    "distinct_steps": 2,
++    "max_L1_step": 36
++   },
++   "7": {
++    "transitions": 220,
++    "distinct_steps": 220,
++    "max_L1_step": 56
++   },
++   "8": {
++    "transitions": 2,
++    "distinct_steps": 2,
++    "max_L1_step": 38
++   },
++   "9": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 50
++   },
++   "14": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 36
++   }
++  }
++ },
++ "A6": {
++  "GC_closure": "Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the Gomory-Chvatal closure P' satisfies P_I <= P' <= P = P_I: P' = P. No state and no step is removed. [proved]",
++  "cone_of_steps": {
++   "transitions": 229,
++   "first_prefix_length_whose_cone_is_the_whole_space": 10,
++   "meaning": "from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction"
++  },
++  "sublattice": "see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice"
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps3/out/A/A_S5.json b/angel33/limit/maps3/out/A/A_S5.json
+new file mode 100644
+index 0000000..a963466
+--- /dev/null
++++ b/angel33/limit/maps3/out/A/A_S5.json
+@@ -0,0 +1,362 @@
++{
++ "regime": "S5",
++ "type": "I",
++ "N_A": 42,
++ "K": 42,
++ "Omega": 26978328,
++ "transitions": 229,
++ "A1": {
++  "group": "Aff(Z_K) = Z_K x| Z_K^*, |G| = 504",
++  "composition_law_verified_exhaustively": true,
++  "time_part": "Z_7 acting on phi by phi -> phi + h (mod 7)",
++  "time_law_phi_n+1=phi_n+h_n_mod7": "229/229",
++  "C_orbit_under_full_group": 42,
++  "cyclic_subgroups": {
++   "elements_tested": 504,
++   "transitions": 229,
++   "valid_shifts": 225,
++   "elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K": 0,
++   "family_control(same count when a shift plays the observed role): min,max over shifts": [
++    0,
++    20
++   ],
++   "family_verdict": "family split: shifted targets produce as many such elements",
++   "example": {
++    "g=(a,u)": [
++     23,
++     41
++    ],
++    "mean_orbit_size": "2",
++    "coverage": 18,
++    "ctrl_max": 18
++   },
++   "all_elements_full_coverage": [
++    [
++     1,
++     1
++    ],
++    [
++     5,
++     1
++    ],
++    [
++     11,
++     1
++    ],
++    [
++     13,
++     1
++    ],
++    [
++     17,
++     1
++    ]
++   ],
++   "full_coverage_needs_mean_orbit": "42"
++  },
++  "forward": {
++   "before": {
++    "C": 42,
++    "j": 7,
++    "phi": 7,
++    "joint": 2058
++   },
++   "after_full_group_orbit": {
++    "C": 42,
++    "j": 7,
++    "phi": 1,
++    "joint": 294
++   },
++   "true_n+1_inside": "229/229 (phi via h exactly; C, j: orbit = whole set)",
++   "reduction": "phi only (7 -> 1, given h_n); C and j: none"
++  }
++ },
++ "A2": {
++  "combinations": 125,
++  "any_exact_hit": 0,
++  "best_by_max_residual": {
++   "alpha,beta,gamma,delta(centroid)": [
++    0,
++    0,
++    0,
++    1
++   ],
++   "exact_hits_canonical": 0,
++   "exact_hits_babai_root_basis": 0,
++   "residual_L1_min": 8,
++   "residual_L1_max": 46,
++   "transitions": 227
++  },
++  "lll_note": "the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so \"reduction to the Voronoi cell\" = exact hit",
++  "forward": {
++   "before": 26978328,
++   "balls": {
++    "centroid": {
++     "online": {
++      "tested": 228,
++      "true_inside": 223,
++      "first_outside": {
++       "id_n+1": 8633,
++       "residual": 34,
++       "online_radius": 30
++      },
++      "candidate_size_min": 20093467,
++      "candidate_size_max": 26927040
++     },
++     "in_sample_radius_R": 46,
++     "in_sample_ball_size_at_last_prediction": 26927040,
++     "ctrl_shift_radius_min_max": [
++      46,
++      46
++     ]
++    },
++    "previous_state": {
++     "online": {
++      "tested": 228,
++      "true_inside": 221,
++      "first_outside": {
++       "id_n+1": 8628,
++       "residual": 32,
++       "online_radius": 24
++      },
++      "candidate_size_min": 2854501,
++      "candidate_size_max": 26978328
++     },
++     "in_sample_radius_R": 66,
++     "in_sample_ball_size_at_last_prediction": 26978326,
++     "ctrl_shift_radius_min_max": [
++      56,
++      68
++     ]
++    }
++   }
++  }
++ },
++ "A3": {
++  "faces_of_Delta(proper nonempty minimal faces)": 255,
++  "D(Z_n -> Z_n+1)": 152,
++  "classes": 54,
++  "contra_classes": 34,
++  "online": {
++   "tested(Z_n seen before)": 175,
++   "true_face_in_candidate_faces": 42,
++   "first_outside": {
++    "id_n": 8625,
++    "Z_n": [
++     7
++    ],
++    "Z_n+1": [],
++    "candidate_faces": [
++     [
++      7
++     ]
++    ]
++   },
++   "candidate_states_min": 5984,
++   "candidate_states_max": 20219936
++  },
++  "before_states": 26978328,
++  "ctrl_online_inside_min_max": [
++   38,
++   62
++  ],
++  "lifting": "lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: 5379616 states for |Z|=0"
++ },
++ "A4": {
++  "facets": {
++   "facet m_1=0": {
++    "size_facet": 4496388,
++    "size_Delta": 26978328,
++    "transitions_from_facet": 39,
++    "stay_on_facet": 6,
++    "ctrl_stay_min_max": [
++     1,
++     12
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_2=0": {
++    "size_facet": 4496388,
++    "size_Delta": 26978328,
++    "transitions_from_facet": 41,
++    "stay_on_facet": 8,
++    "ctrl_stay_min_max": [
++     3,
++     13
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_3=0": {
++    "size_facet": 4496388,
++    "size_Delta": 26978328,
++    "transitions_from_facet": 28,
++    "stay_on_facet": 2,
++    "ctrl_stay_min_max": [
++     0,
++     7
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_4=0": {
++    "size_facet": 4496388,
++    "size_Delta": 26978328,
++    "transitions_from_facet": 35,
++    "stay_on_facet": 5,
++    "ctrl_stay_min_max": [
++     2,
++     11
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_5=0": {
++    "size_facet": 4496388,
++    "size_Delta": 26978328,
++    "transitions_from_facet": 40,
++    "stay_on_facet": 5,
++    "ctrl_stay_min_max": [
++     3,
++     11
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_6=0": {
++    "size_facet": 4496388,
++    "size_Delta": 26978328,
++    "transitions_from_facet": 40,
++    "stay_on_facet": 5,
++    "ctrl_stay_min_max": [
++     2,
++     13
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_7=0": {
++    "size_facet": 4496388,
++    "size_Delta": 26978328,
++    "transitions_from_facet": 40,
++    "stay_on_facet": 9,
++    "ctrl_stay_min_max": [
++     2,
++     14
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_8=0": {
++    "size_facet": 4496388,
++    "size_Delta": 26978328,
++    "transitions_from_facet": 36,
++    "stay_on_facet": 7,
++    "ctrl_stay_min_max": [
++     1,
++     11
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   }
++  },
++  "boundary": {
++   "size_boundary": 21598712,
++   "size_Delta": 26978328,
++   "records_on_boundary": 181,
++   "transitions_boundary_to_boundary": 140,
++   "from_boundary": 180,
++   "ctrl_min_max": [
++    135,
++    147
++   ]
++  }
++ },
++ "A5": {
++  "transitions": 229,
++  "distinct_steps(minimal B covering all = the observed set)": 229,
++  "S-S_size(all possible steps)": 48607928765,
++  "online_exact_step_reuse": {
++   "steps_already_seen": 0,
++   "first_new_step": {
++    "id_n": 8625,
++    "id_n+1": 8626,
++    "step": [
++     -9,
++     -2,
++     3,
++     1,
++     0,
++     0,
++     -1,
++     8
++    ],
++    "steps_seen_before": 1
++   }
++  },
++  "online_L1_ball": {
++   "tested": 228,
++   "true_inside": 221,
++   "first_outside": {
++    "id_n": 8627,
++    "L1_step": 32,
++    "online_radius": 24
++   },
++   "candidate_size_min": 2854501,
++   "candidate_size_max": 26978328,
++   "before": 26978328
++  },
++  "in_sample_max_L1_step": 66,
++  "ctrl_shift_max_L1_min_max": [
++   56,
++   68
++  ],
++  "by_h": {
++   "2": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 24
++   },
++   "5": {
++    "transitions": 5,
++    "distinct_steps": 5,
++    "max_L1_step": 46
++   },
++   "6": {
++    "transitions": 6,
++    "distinct_steps": 6,
++    "max_L1_step": 42
++   },
++   "7": {
++    "transitions": 204,
++    "distinct_steps": 204,
++    "max_L1_step": 66
++   },
++   "8": {
++    "transitions": 8,
++    "distinct_steps": 8,
++    "max_L1_step": 38
++   },
++   "9": {
++    "transitions": 4,
++    "distinct_steps": 4,
++    "max_L1_step": 44
++   },
++   "12": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 20
++   }
++  }
++ },
++ "A6": {
++  "GC_closure": "Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the Gomory-Chvatal closure P' satisfies P_I <= P' <= P = P_I: P' = P. No state and no step is removed. [proved]",
++  "cone_of_steps": {
++   "transitions": 229,
++   "first_prefix_length_whose_cone_is_the_whole_space": 8,
++   "meaning": "from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction"
++  },
++  "sublattice": "see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice"
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps3/out/A/A_S6.json b/angel33/limit/maps3/out/A/A_S6.json
+new file mode 100644
+index 0000000..c8f45c0
+--- /dev/null
++++ b/angel33/limit/maps3/out/A/A_S6.json
+@@ -0,0 +1,360 @@
++{
++ "regime": "S6",
++ "type": "I",
++ "N_A": 45,
++ "K": 45,
++ "Omega": 45379620,
++ "transitions": 146,
++ "A1": {
++  "group": "Aff(Z_K) = Z_K x| Z_K^*, |G| = 1080",
++  "composition_law_verified_exhaustively": true,
++  "time_part": "Z_7 acting on phi by phi -> phi + h (mod 7)",
++  "time_law_phi_n+1=phi_n+h_n_mod7": "146/146",
++  "C_orbit_under_full_group": 45,
++  "cyclic_subgroups": {
++   "elements_tested": 1080,
++   "transitions": 146,
++   "valid_shifts": 142,
++   "elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K": 0,
++   "family_control(same count when a shift plays the observed role): min,max over shifts": [
++    0,
++    66
++   ],
++   "family_verdict": "family split: shifted targets produce as many such elements",
++   "example": {
++    "g=(a,u)": [
++     42,
++     8
++    ],
++    "mean_orbit_size": "161/45",
++    "coverage": 19,
++    "ctrl_max": 19
++   },
++   "all_elements_full_coverage": [
++    [
++     1,
++     1
++    ],
++    [
++     2,
++     1
++    ],
++    [
++     4,
++     1
++    ],
++    [
++     7,
++     1
++    ],
++    [
++     8,
++     1
++    ]
++   ],
++   "full_coverage_needs_mean_orbit": "45"
++  },
++  "forward": {
++   "before": {
++    "C": 45,
++    "j": 7,
++    "phi": 7,
++    "joint": 2205
++   },
++   "after_full_group_orbit": {
++    "C": 45,
++    "j": 7,
++    "phi": 1,
++    "joint": 315
++   },
++   "true_n+1_inside": "146/146 (phi via h exactly; C, j: orbit = whole set)",
++   "reduction": "phi only (7 -> 1, given h_n); C and j: none"
++  }
++ },
++ "A2": {
++  "combinations": 125,
++  "any_exact_hit": 0,
++  "best_by_max_residual": {
++   "alpha,beta,gamma,delta(centroid)": [
++    0,
++    0,
++    0,
++    1
++   ],
++   "exact_hits_canonical": 0,
++   "exact_hits_babai_root_basis": 0,
++   "residual_L1_min": 10,
++   "residual_L1_max": 46,
++   "transitions": 144
++  },
++  "lll_note": "the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so \"reduction to the Voronoi cell\" = exact hit",
++  "forward": {
++   "before": 45379620,
++   "balls": {
++    "centroid": {
++     "online": {
++      "tested": 145,
++      "true_inside": 142,
++      "first_outside": {
++       "id_n+1": 9104,
++       "residual": 42,
++       "online_radius": 38
++      },
++      "candidate_size_min": 41724906,
++      "candidate_size_max": 45041000
++     },
++     "in_sample_radius_R": 46,
++     "in_sample_ball_size_at_last_prediction": 45041000,
++     "ctrl_shift_radius_min_max": [
++      46,
++      46
++     ]
++    },
++    "previous_state": {
++     "online": {
++      "tested": 145,
++      "true_inside": 142,
++      "first_outside": {
++       "id_n+1": 9103,
++       "residual": 60,
++       "online_radius": 48
++      },
++      "candidate_size_min": 28342275,
++      "candidate_size_max": 45379609
++     },
++     "in_sample_radius_R": 68,
++     "in_sample_ball_size_at_last_prediction": 45351780,
++     "ctrl_shift_radius_min_max": [
++      58,
++      74
++     ]
++    }
++   }
++  }
++ },
++ "A3": {
++  "faces_of_Delta(proper nonempty minimal faces)": 255,
++  "D(Z_n -> Z_n+1)": 81,
++  "classes": 44,
++  "contra_classes": 22,
++  "online": {
++   "tested(Z_n seen before)": 102,
++   "true_face_in_candidate_faces": 27,
++   "first_outside": {
++    "id_n": 9101,
++    "Z_n": [
++     5
++    ],
++    "Z_n+1": [
++     1,
++     3
++    ],
++    "candidate_faces": [
++     [
++      6
++     ]
++    ]
++   },
++   "candidate_states_min": 66045,
++   "candidate_states_max": 30328086
++  },
++  "before_states": 45379620,
++  "ctrl_online_inside_min_max": [
++   25,
++   39
++  ],
++  "lifting": "lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: 10295472 states for |Z|=0"
++ },
++ "A4": {
++  "facets": {
++   "facet m_1=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 23,
++    "stay_on_facet": 2,
++    "ctrl_stay_min_max": [
++     0,
++     7
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_2=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 23,
++    "stay_on_facet": 5,
++    "ctrl_stay_min_max": [
++     0,
++     7
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_3=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 16,
++    "stay_on_facet": 1,
++    "ctrl_stay_min_max": [
++     0,
++     4
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_4=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 21,
++    "stay_on_facet": 1,
++    "ctrl_stay_min_max": [
++     0,
++     7
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_5=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 17,
++    "stay_on_facet": 1,
++    "ctrl_stay_min_max": [
++     0,
++     4
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_6=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 23,
++    "stay_on_facet": 3,
++    "ctrl_stay_min_max": [
++     1,
++     8
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_7=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 32,
++    "stay_on_facet": 5,
++    "ctrl_stay_min_max": [
++     3,
++     12
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_8=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 21,
++    "stay_on_facet": 4,
++    "ctrl_stay_min_max": [
++     0,
++     6
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   }
++  },
++  "boundary": {
++   "size_boundary": 35084148,
++   "size_Delta": 45379620,
++   "records_on_boundary": 108,
++   "transitions_boundary_to_boundary": 81,
++   "from_boundary": 108,
++   "ctrl_min_max": [
++    75,
++    84
++   ]
++  }
++ },
++ "A5": {
++  "transitions": 146,
++  "distinct_steps(minimal B covering all = the observed set)": 146,
++  "S-S_size(all possible steps)": 85710846155,
++  "online_exact_step_reuse": {
++   "steps_already_seen": 0,
++   "first_new_step": {
++    "id_n": 9047,
++    "id_n+1": 9048,
++    "step": [
++     5,
++     -2,
++     3,
++     0,
++     10,
++     -18,
++     0,
++     2
++    ],
++    "steps_seen_before": 1
++   }
++  },
++  "online_L1_ball": {
++   "tested": 145,
++   "true_inside": 142,
++   "first_outside": {
++    "id_n": 9102,
++    "L1_step": 60,
++    "online_radius": 48
++   },
++   "candidate_size_min": 28342275,
++   "candidate_size_max": 45379609,
++   "before": 45379620
++  },
++  "in_sample_max_L1_step": 68,
++  "ctrl_shift_max_L1_min_max": [
++   58,
++   74
++  ],
++  "by_h": {
++   "5": {
++    "transitions": 3,
++    "distinct_steps": 3,
++    "max_L1_step": 34
++   },
++   "6": {
++    "transitions": 6,
++    "distinct_steps": 6,
++    "max_L1_step": 52
++   },
++   "7": {
++    "transitions": 128,
++    "distinct_steps": 128,
++    "max_L1_step": 68
++   },
++   "8": {
++    "transitions": 4,
++    "distinct_steps": 4,
++    "max_L1_step": 48
++   },
++   "9": {
++    "transitions": 4,
++    "distinct_steps": 4,
++    "max_L1_step": 52
++   },
++   "14": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 60
++   }
++  }
++ },
++ "A6": {
++  "GC_closure": "Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the Gomory-Chvatal closure P' satisfies P_I <= P' <= P = P_I: P' = P. No state and no step is removed. [proved]",
++  "cone_of_steps": {
++   "transitions": 146,
++   "first_prefix_length_whose_cone_is_the_whole_space": 11,
++   "meaning": "from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction"
++  },
++  "sublattice": "see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice"
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps3/out/A/A_S7.json b/angel33/limit/maps3/out/A/A_S7.json
+new file mode 100644
+index 0000000..fd251e7
+--- /dev/null
++++ b/angel33/limit/maps3/out/A/A_S7.json
+@@ -0,0 +1,362 @@
++{
++ "regime": "S7",
++ "type": "I",
++ "N_A": 49,
++ "K": 49,
++ "Omega": 85900584,
++ "transitions": 353,
++ "A1": {
++  "group": "Aff(Z_K) = Z_K x| Z_K^*, |G| = 2058",
++  "composition_law_verified_exhaustively": true,
++  "time_part": "Z_7 acting on phi by phi -> phi + h (mod 7)",
++  "time_law_phi_n+1=phi_n+h_n_mod7": "353/353",
++  "C_orbit_under_full_group": 49,
++  "cyclic_subgroups": {
++   "elements_tested": 2058,
++   "transitions": 353,
++   "valid_shifts": 349,
++   "elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K": 0,
++   "family_control(same count when a shift plays the observed role): min,max over shifts": [
++    0,
++    84
++   ],
++   "family_verdict": "family split: shifted targets produce as many such elements",
++   "example": {
++    "g=(a,u)": [
++     1,
++     1
++    ],
++    "mean_orbit_size": "49",
++    "coverage": 353,
++    "ctrl_max": 353
++   },
++   "all_elements_full_coverage": [
++    [
++     1,
++     1
++    ],
++    [
++     2,
++     1
++    ],
++    [
++     3,
++     1
++    ],
++    [
++     4,
++     1
++    ],
++    [
++     5,
++     1
++    ]
++   ],
++   "full_coverage_needs_mean_orbit": "49"
++  },
++  "forward": {
++   "before": {
++    "C": 49,
++    "j": 7,
++    "phi": 7,
++    "joint": 2401
++   },
++   "after_full_group_orbit": {
++    "C": 49,
++    "j": 7,
++    "phi": 1,
++    "joint": 343
++   },
++   "true_n+1_inside": "353/353 (phi via h exactly; C, j: orbit = whole set)",
++   "reduction": "phi only (7 -> 1, given h_n); C and j: none"
++  }
++ },
++ "A2": {
++  "combinations": 125,
++  "any_exact_hit": 0,
++  "best_by_max_residual": {
++   "alpha,beta,gamma,delta(centroid)": [
++    0,
++    0,
++    0,
++    1
++   ],
++   "exact_hits_canonical": 0,
++   "exact_hits_babai_root_basis": 0,
++   "residual_L1_min": 8,
++   "residual_L1_max": 56,
++   "transitions": 351
++  },
++  "lll_note": "the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so \"reduction to the Voronoi cell\" = exact hit",
++  "forward": {
++   "before": 85900584,
++   "balls": {
++    "centroid": {
++     "online": {
++      "tested": 352,
++      "true_inside": 344,
++      "first_outside": {
++       "id_n+1": 9339,
++       "residual": 34,
++       "online_radius": 28
++      },
++      "candidate_size_min": 33225083,
++      "candidate_size_max": 85810863
++     },
++     "in_sample_radius_R": 56,
++     "in_sample_ball_size_at_last_prediction": 85810863,
++     "ctrl_shift_radius_min_max": [
++      56,
++      56
++     ]
++    },
++    "previous_state": {
++     "online": {
++      "tested": 352,
++      "true_inside": 344,
++      "first_outside": {
++       "id_n+1": 9339,
++       "residual": 48,
++       "online_radius": 30
++      },
++      "candidate_size_min": 11833900,
++      "candidate_size_max": 85900537
++     },
++     "in_sample_radius_R": 72,
++     "in_sample_ball_size_at_last_prediction": 85781466,
++     "ctrl_shift_radius_min_max": [
++      66,
++      82
++     ]
++    }
++   }
++  }
++ },
++ "A3": {
++  "faces_of_Delta(proper nonempty minimal faces)": 255,
++  "D(Z_n -> Z_n+1)": 217,
++  "classes": 57,
++  "contra_classes": 34,
++  "online": {
++   "tested(Z_n seen before)": 296,
++   "true_face_in_candidate_faces": 144,
++   "first_outside": {
++    "id_n": 9340,
++    "Z_n": [],
++    "Z_n+1": [
++     0
++    ],
++    "candidate_faces": [
++     [
++      4
++     ]
++    ]
++   },
++   "candidate_states_min": 101270,
++   "candidate_states_max": 70757882
++  },
++  "before_states": 85900584,
++  "ctrl_online_inside_min_max": [
++   125,
++   148
++  ],
++  "lifting": "lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: 22481940 states for |Z|=0"
++ },
++ "A4": {
++  "facets": {
++   "facet m_1=0": {
++    "size_facet": 12271512,
++    "size_Delta": 85900584,
++    "transitions_from_facet": 52,
++    "stay_on_facet": 6,
++    "ctrl_stay_min_max": [
++     2,
++     13
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_2=0": {
++    "size_facet": 12271512,
++    "size_Delta": 85900584,
++    "transitions_from_facet": 48,
++    "stay_on_facet": 10,
++    "ctrl_stay_min_max": [
++     1,
++     12
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_3=0": {
++    "size_facet": 12271512,
++    "size_Delta": 85900584,
++    "transitions_from_facet": 47,
++    "stay_on_facet": 5,
++    "ctrl_stay_min_max": [
++     0,
++     11
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_4=0": {
++    "size_facet": 12271512,
++    "size_Delta": 85900584,
++    "transitions_from_facet": 46,
++    "stay_on_facet": 8,
++    "ctrl_stay_min_max": [
++     1,
++     11
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_5=0": {
++    "size_facet": 12271512,
++    "size_Delta": 85900584,
++    "transitions_from_facet": 43,
++    "stay_on_facet": 6,
++    "ctrl_stay_min_max": [
++     0,
++     12
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_6=0": {
++    "size_facet": 12271512,
++    "size_Delta": 85900584,
++    "transitions_from_facet": 48,
++    "stay_on_facet": 5,
++    "ctrl_stay_min_max": [
++     1,
++     15
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_7=0": {
++    "size_facet": 12271512,
++    "size_Delta": 85900584,
++    "transitions_from_facet": 43,
++    "stay_on_facet": 6,
++    "ctrl_stay_min_max": [
++     0,
++     12
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_8=0": {
++    "size_facet": 12271512,
++    "size_Delta": 85900584,
++    "transitions_from_facet": 57,
++    "stay_on_facet": 6,
++    "ctrl_stay_min_max": [
++     3,
++     15
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   }
++  },
++  "boundary": {
++   "size_boundary": 63418644,
++   "size_Delta": 85900584,
++   "records_on_boundary": 249,
++   "transitions_boundary_to_boundary": 174,
++   "from_boundary": 248,
++   "ctrl_min_max": [
++    164,
++    188
++   ]
++  }
++ },
++ "A5": {
++  "transitions": 353,
++  "distinct_steps(minimal B covering all = the observed set)": 353,
++  "S-S_size(all possible steps)": 171091974073,
++  "online_exact_step_reuse": {
++   "steps_already_seen": 0,
++   "first_new_step": {
++    "id_n": 9338,
++    "id_n+1": 9339,
++    "step": [
++     4,
++     9,
++     5,
++     -2,
++     0,
++     -19,
++     -3,
++     6
++    ],
++    "steps_seen_before": 1
++   }
++  },
++  "online_L1_ball": {
++   "tested": 352,
++   "true_inside": 344,
++   "first_outside": {
++    "id_n": 9338,
++    "L1_step": 48,
++    "online_radius": 30
++   },
++   "candidate_size_min": 11833900,
++   "candidate_size_max": 85900537,
++   "before": 85900584
++  },
++  "in_sample_max_L1_step": 72,
++  "ctrl_shift_max_L1_min_max": [
++   66,
++   82
++  ],
++  "by_h": {
++   "5": {
++    "transitions": 14,
++    "distinct_steps": 14,
++    "max_L1_step": 62
++   },
++   "6": {
++    "transitions": 7,
++    "distinct_steps": 7,
++    "max_L1_step": 72
++   },
++   "7": {
++    "transitions": 309,
++    "distinct_steps": 309,
++    "max_L1_step": 72
++   },
++   "8": {
++    "transitions": 6,
++    "distinct_steps": 6,
++    "max_L1_step": 58
++   },
++   "9": {
++    "transitions": 15,
++    "distinct_steps": 15,
++    "max_L1_step": 58
++   },
++   "13": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 46
++   },
++   "14": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 30
++   }
++  }
++ },
++ "A6": {
++  "GC_closure": "Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the Gomory-Chvatal closure P' satisfies P_I <= P' <= P = P_I: P' = P. No state and no step is removed. [proved]",
++  "cone_of_steps": {
++   "transitions": 353,
++   "first_prefix_length_whose_cone_is_the_whole_space": 9,
++   "meaning": "from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction"
++  },
++  "sublattice": "see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice"
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps3/out/A/A_S8.json b/angel33/limit/maps3/out/A/A_S8.json
+new file mode 100644
+index 0000000..31f463d
+--- /dev/null
++++ b/angel33/limit/maps3/out/A/A_S8.json
+@@ -0,0 +1,352 @@
++{
++ "regime": "S8",
++ "type": "I",
++ "N_A": 45,
++ "K": 45,
++ "Omega": 45379620,
++ "transitions": 383,
++ "A1": {
++  "group": "Aff(Z_K) = Z_K x| Z_K^*, |G| = 1080",
++  "composition_law_verified_exhaustively": true,
++  "time_part": "Z_7 acting on phi by phi -> phi + h (mod 7)",
++  "time_law_phi_n+1=phi_n+h_n_mod7": "383/383",
++  "C_orbit_under_full_group": 45,
++  "cyclic_subgroups": {
++   "elements_tested": 1080,
++   "transitions": 383,
++   "valid_shifts": 379,
++   "elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K": 0,
++   "family_control(same count when a shift plays the observed role): min,max over shifts": [
++    0,
++    79
++   ],
++   "family_verdict": "family split: shifted targets produce as many such elements",
++   "example": {
++    "g=(a,u)": [
++     0,
++     4
++    ],
++    "mean_orbit_size": "21/5",
++    "coverage": 49,
++    "ctrl_max": 49
++   },
++   "all_elements_full_coverage": [
++    [
++     1,
++     1
++    ],
++    [
++     2,
++     1
++    ],
++    [
++     4,
++     1
++    ],
++    [
++     7,
++     1
++    ],
++    [
++     8,
++     1
++    ]
++   ],
++   "full_coverage_needs_mean_orbit": "45"
++  },
++  "forward": {
++   "before": {
++    "C": 45,
++    "j": 7,
++    "phi": 7,
++    "joint": 2205
++   },
++   "after_full_group_orbit": {
++    "C": 45,
++    "j": 7,
++    "phi": 1,
++    "joint": 315
++   },
++   "true_n+1_inside": "383/383 (phi via h exactly; C, j: orbit = whole set)",
++   "reduction": "phi only (7 -> 1, given h_n); C and j: none"
++  }
++ },
++ "A2": {
++  "combinations": 125,
++  "any_exact_hit": 0,
++  "best_by_max_residual": {
++   "alpha,beta,gamma,delta(centroid)": [
++    -0.5,
++    0,
++    0,
++    1.5
++   ],
++   "exact_hits_canonical": 0,
++   "exact_hits_babai_root_basis": 0,
++   "residual_L1_min": 8,
++   "residual_L1_max": 52,
++   "transitions": 381
++  },
++  "lll_note": "the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so \"reduction to the Voronoi cell\" = exact hit",
++  "forward": {
++   "before": 45379620,
++   "balls": {
++    "centroid": {
++     "online": {
++      "tested": 382,
++      "true_inside": 378,
++      "first_outside": {
++       "id_n+1": 1093,
++       "residual": 40,
++       "online_radius": 38
++      },
++      "candidate_size_min": 41724906,
++      "candidate_size_max": 45368027
++     },
++     "in_sample_radius_R": 54,
++     "in_sample_ball_size_at_last_prediction": 45368027,
++     "ctrl_shift_radius_min_max": [
++      54,
++      54
++     ]
++    },
++    "previous_state": {
++     "online": {
++      "tested": 382,
++      "true_inside": 378,
++      "first_outside": {
++       "id_n+1": 1086,
++       "residual": 44,
++       "online_radius": 38
++      },
++      "candidate_size_min": 14154052,
++      "candidate_size_max": 45379619
++     },
++     "in_sample_radius_R": 70,
++     "in_sample_ball_size_at_last_prediction": 45374580,
++     "ctrl_shift_radius_min_max": [
++      60,
++      74
++     ]
++    }
++   }
++  }
++ },
++ "A3": {
++  "faces_of_Delta(proper nonempty minimal faces)": 255,
++  "D(Z_n -> Z_n+1)": 251,
++  "classes": 62,
++  "contra_classes": 35,
++  "online": {
++   "tested(Z_n seen before)": 321,
++   "true_face_in_candidate_faces": 137,
++   "first_outside": {
++    "id_n": 1087,
++    "Z_n": [
++     5
++    ],
++    "Z_n+1": [
++     5
++    ],
++    "candidate_faces": [
++     []
++    ]
++   },
++   "candidate_states_min": 66045,
++   "candidate_states_max": 37661412
++  },
++  "before_states": 45379620,
++  "ctrl_online_inside_min_max": [
++   122,
++   147
++  ],
++  "lifting": "lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: 10295472 states for |Z|=0"
++ },
++ "A4": {
++  "facets": {
++   "facet m_1=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 61,
++    "stay_on_facet": 7,
++    "ctrl_stay_min_max": [
++     4,
++     16
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_2=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 61,
++    "stay_on_facet": 8,
++    "ctrl_stay_min_max": [
++     4,
++     17
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_3=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 63,
++    "stay_on_facet": 11,
++    "ctrl_stay_min_max": [
++     4,
++     17
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_4=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 50,
++    "stay_on_facet": 2,
++    "ctrl_stay_min_max": [
++     1,
++     15
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_5=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 60,
++    "stay_on_facet": 12,
++    "ctrl_stay_min_max": [
++     4,
++     16
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_6=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 56,
++    "stay_on_facet": 8,
++    "ctrl_stay_min_max": [
++     2,
++     16
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_7=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 52,
++    "stay_on_facet": 5,
++    "ctrl_stay_min_max": [
++     3,
++     11
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_8=0": {
++    "size_facet": 7059052,
++    "size_Delta": 45379620,
++    "transitions_from_facet": 55,
++    "stay_on_facet": 8,
++    "ctrl_stay_min_max": [
++     1,
++     15
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   }
++  },
++  "boundary": {
++   "size_boundary": 35084148,
++   "size_Delta": 45379620,
++   "records_on_boundary": 289,
++   "transitions_boundary_to_boundary": 211,
++   "from_boundary": 289,
++   "ctrl_min_max": [
++    207,
++    228
++   ]
++  }
++ },
++ "A5": {
++  "transitions": 383,
++  "distinct_steps(minimal B covering all = the observed set)": 383,
++  "S-S_size(all possible steps)": 85710846155,
++  "online_exact_step_reuse": {
++   "steps_already_seen": 0,
++   "first_new_step": {
++    "id_n": 1081,
++    "id_n+1": 1082,
++    "step": [
++     14,
++     0,
++     3,
++     -2,
++     1,
++     -2,
++     -13,
++     -1
++    ],
++    "steps_seen_before": 1
++   }
++  },
++  "online_L1_ball": {
++   "tested": 382,
++   "true_inside": 378,
++   "first_outside": {
++    "id_n": 1085,
++    "L1_step": 44,
++    "online_radius": 38
++   },
++   "candidate_size_min": 14154052,
++   "candidate_size_max": 45379619,
++   "before": 45379620
++  },
++  "in_sample_max_L1_step": 70,
++  "ctrl_shift_max_L1_min_max": [
++   60,
++   74
++  ],
++  "by_h": {
++   "2": {
++    "transitions": 5,
++    "distinct_steps": 5,
++    "max_L1_step": 52
++   },
++   "3": {
++    "transitions": 188,
++    "distinct_steps": 188,
++    "max_L1_step": 60
++   },
++   "4": {
++    "transitions": 186,
++    "distinct_steps": 186,
++    "max_L1_step": 70
++   },
++   "5": {
++    "transitions": 3,
++    "distinct_steps": 3,
++    "max_L1_step": 42
++   },
++   "7": {
++    "transitions": 1,
++    "distinct_steps": 1,
++    "max_L1_step": 28
++   }
++  }
++ },
++ "A6": {
++  "GC_closure": "Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the Gomory-Chvatal closure P' satisfies P_I <= P' <= P = P_I: P' = P. No state and no step is removed. [proved]",
++  "cone_of_steps": {
++   "transitions": 383,
++   "first_prefix_length_whose_cone_is_the_whole_space": 10,
++   "meaning": "from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction"
++  },
++  "sublattice": "see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice"
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps3/out/A/A_S9.json b/angel33/limit/maps3/out/A/A_S9.json
+new file mode 100644
+index 0000000..009632c
+--- /dev/null
++++ b/angel33/limit/maps3/out/A/A_S9.json
+@@ -0,0 +1,338 @@
++{
++ "regime": "S9",
++ "type": "II",
++ "N_A": 34,
++ "K": 10,
++ "Omega": 13449040,
++ "transitions": 548,
++ "A1": {
++  "group": "Aff(Z_K) = Z_K x| Z_K^*, |G| = 40",
++  "composition_law_verified_exhaustively": true,
++  "time_part": "Z_7 acting on phi by phi -> phi + h (mod 7)",
++  "time_law_phi_n+1=phi_n+h_n_mod7": "548/548",
++  "C_orbit_under_full_group": 10,
++  "cyclic_subgroups": {
++   "elements_tested": 40,
++   "transitions": 548,
++   "valid_shifts": 544,
++   "elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K": 0,
++   "family_control(same count when a shift plays the observed role): min,max over shifts": [
++    0,
++    5
++   ],
++   "family_verdict": "family split: shifted targets produce as many such elements",
++   "example": {
++    "g=(a,u)": [
++     1,
++     1
++    ],
++    "mean_orbit_size": "10",
++    "coverage": 548,
++    "ctrl_max": 548
++   },
++   "all_elements_full_coverage": [
++    [
++     1,
++     1
++    ],
++    [
++     3,
++     1
++    ],
++    [
++     7,
++     1
++    ],
++    [
++     9,
++     1
++    ]
++   ],
++   "full_coverage_needs_mean_orbit": "10"
++  },
++  "forward": {
++   "before": {
++    "C": 10,
++    "j": 7,
++    "phi": 7,
++    "joint": 490
++   },
++   "after_full_group_orbit": {
++    "C": 10,
++    "j": 7,
++    "phi": 1,
++    "joint": 70
++   },
++   "true_n+1_inside": "548/548 (phi via h exactly; C, j: orbit = whole set)",
++   "reduction": "phi only (7 -> 1, given h_n); C and j: none"
++  }
++ },
++ "A2": {
++  "combinations": 125,
++  "any_exact_hit": 0,
++  "best_by_max_residual": {
++   "alpha,beta,gamma,delta(centroid)": [
++    0,
++    0.5,
++    0,
++    0.5
++   ],
++   "exact_hits_canonical": 0,
++   "exact_hits_babai_root_basis": 0,
++   "residual_L1_min": 8,
++   "residual_L1_max": 43,
++   "transitions": 546
++  },
++  "lll_note": "the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so \"reduction to the Voronoi cell\" = exact hit",
++  "forward": {
++   "before": 13449040,
++   "balls": {
++    "centroid": {
++     "online": {
++      "tested": 547,
++      "true_inside": 543,
++      "first_outside": {
++       "id_n+1": 1467,
++       "residual": 32,
++       "online_radius": 29
++      },
++      "candidate_size_min": 11267245,
++      "candidate_size_max": 13448963
++     },
++     "in_sample_radius_R": 50,
++     "in_sample_ball_size_at_last_prediction": 13448963,
++     "ctrl_shift_radius_min_max": [
++      50,
++      50
++     ]
++    },
++    "previous_state": {
++     "online": {
++      "tested": 547,
++      "true_inside": 540,
++      "first_outside": {
++       "id_n+1": 1466,
++       "residual": 44,
++       "online_radius": 17
++      },
++      "candidate_size_min": 400969,
++      "candidate_size_max": 13449040
++     },
++     "in_sample_radius_R": 58,
++     "in_sample_ball_size_at_last_prediction": 13449002,
++     "ctrl_shift_radius_min_max": [
++      50,
++      62
++     ]
++    }
++   }
++  }
++ },
++ "A3": {
++  "faces_of_Delta(proper nonempty minimal faces)": 127,
++  "D(Z_n -> Z_n+1)": 385,
++  "classes": 60,
++  "contra_classes": 38,
++  "online": {
++   "tested(Z_n seen before)": 488,
++   "true_face_in_candidate_faces": 234,
++   "first_outside": {
++    "id_n": 1465,
++    "Z_n": [
++     1
++    ],
++    "Z_n+1": [
++     4
++    ],
++    "candidate_faces": [
++     [
++      1
++     ]
++    ]
++   },
++   "candidate_states_min": 2925,
++   "candidate_states_max": 1183221
++  },
++  "before_states": 1344904,
++  "ctrl_online_inside_min_max": [
++   227,
++   257
++  ],
++  "lifting": "lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: 296010 states for |Z|=0"
++ },
++ "A4": {
++  "facets": {
++   "facet m_1=0": {
++    "size_facet": 237336,
++    "size_Delta": 1344904,
++    "transitions_from_facet": 97,
++    "stay_on_facet": 18,
++    "ctrl_stay_min_max": [
++     6,
++     28
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_2=0": {
++    "size_facet": 237336,
++    "size_Delta": 1344904,
++    "transitions_from_facet": 97,
++    "stay_on_facet": 18,
++    "ctrl_stay_min_max": [
++     5,
++     27
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_3=0": {
++    "size_facet": 237336,
++    "size_Delta": 1344904,
++    "transitions_from_facet": 91,
++    "stay_on_facet": 16,
++    "ctrl_stay_min_max": [
++     4,
++     25
++    ],
++    "restricted_dynamics_D": 1,
++    "restricted_keys_distinct": false
++   },
++   "facet m_4=0": {
++    "size_facet": 237336,
++    "size_Delta": 1344904,
++    "transitions_from_facet": 72,
++    "stay_on_facet": 7,
++    "ctrl_stay_min_max": [
++     4,
++     16
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_5=0": {
++    "size_facet": 237336,
++    "size_Delta": 1344904,
++    "transitions_from_facet": 89,
++    "stay_on_facet": 15,
++    "ctrl_stay_min_max": [
++     6,
++     22
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_6=0": {
++    "size_facet": 237336,
++    "size_Delta": 1344904,
++    "transitions_from_facet": 110,
++    "stay_on_facet": 19,
++    "ctrl_stay_min_max": [
++     12,
++     34
++    ],
++    "restricted_dynamics_D": 0,
++    "restricted_keys_distinct": true
++   },
++   "facet m_7=0": {
++    "size_facet": 237336,
++    "size_Delta": 1344904,
++    "transitions_from_facet": 95,
++    "stay_on_facet": 17,
++    "ctrl_stay_min_max": [
++     7,
++     26
++    ],
++    "restricted_dynamics_D": 1,
++    "restricted_keys_distinct": false
++   }
++  },
++  "boundary": {
++   "size_boundary": 1048894,
++   "size_Delta": 1344904,
++   "records_on_boundary": 417,
++   "transitions_boundary_to_boundary": 308,
++   "from_boundary": 416,
++   "ctrl_min_max": [
++    305,
++    328
++   ]
++  }
++ },
++ "A5": {
++  "transitions": 548,
++  "distinct_steps(minimal B covering all = the observed set)": 548,
++  "S-S_size(all possible steps)": 13123295953,
++  "online_exact_step_reuse": {
++   "steps_already_seen": 0,
++   "first_new_step": {
++    "id_n": 1465,
++    "id_n+1": 1466,
++    "step": [
++     -3,
++     2,
++     -1,
++     3,
++     -16,
++     15,
++     0,
++     4
++    ],
++    "steps_seen_before": 1
++   }
++  },
++  "online_L1_ball": {
++   "tested": 547,
++   "true_inside": 540,
++   "first_outside": {
++    "id_n": 1465,
++    "L1_step": 44,
++    "online_radius": 17
++   },
++   "candidate_size_min": 400969,
++   "candidate_size_max": 13449040,
++   "before": 13449040
++  },
++  "in_sample_max_L1_step": 58,
++  "ctrl_shift_max_L1_min_max": [
++   50,
++   62
++  ],
++  "by_h": {
++   "2": {
++    "transitions": 72,
++    "distinct_steps": 72,
++    "max_L1_step": 49
++   },
++   "3": {
++    "transitions": 250,
++    "distinct_steps": 250,
++    "max_L1_step": 58
++   },
++   "4": {
++    "transitions": 218,
++    "distinct_steps": 218,
++    "max_L1_step": 56
++   },
++   "5": {
++    "transitions": 6,
++    "distinct_steps": 6,
++    "max_L1_step": 46
++   },
++   "7": {
++    "transitions": 2,
++    "distinct_steps": 2,
++    "max_L1_step": 32
++   }
++  }
++ },
++ "A6": {
++  "GC_closure": "Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the Gomory-Chvatal closure P' satisfies P_I <= P' <= P = P_I: P' = P. No state and no step is removed. [proved]",
++  "cone_of_steps": {
++   "transitions": 548,
++   "first_prefix_length_whose_cone_is_the_whole_space": 10,
++   "meaning": "from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction"
++  },
++  "sublattice": "see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice"
++ }
++}
+\ No newline at end of file
+-- 
+2.43.0
+

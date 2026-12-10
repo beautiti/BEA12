@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>T4 k=13</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"Noto Sans Hebrew",Arial,sans-serif;max-width:1100px;margin:auto;padding:16px;line-height:1.5}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}th,td{border:1px solid #bbb;padding:4px 6px;vertical-align:top}th{background:#eee}
+  code{direction:ltr;unicode-bidi:embed} table{font-size:11px}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">T4 k=13</h1>
+</header>
+<h1 id="08-t4-בדיוק-בk--13-לפי-המפרט-שלך-עם-הוכחה-שנבדקה">08: ‏T4 בדיוק
+ב־k = 13, לפי המפרט שלך, עם הוכחה שנבדקה</h1>
+<h2 id="1-מה-נחשב-כאן-הוכחה">1. מה נחשב כאן "הוכחה"</h2>
+<ul>
+<li><strong>תשובת UNSAT של פותר היא טענה, לא הוכחה.</strong> יכולים
+להיות בפותר באגים.</li>
+<li><strong>הוכחה היא תעודה שאפשר לבדוק באופן עצמאי.</strong> כאן התעודה
+היא קובץ DRAT. זו רשימה של סעיפים (lemmas), וכל סעיף בה נובע מהנוסחה
+ומהסעיפים שלפניו בהתפשטות יחידות (RUP). הרשימה מסתיימת בסעיף הריק.</li>
+<li><strong>מה הבודק עושה:</strong> עובר על כל סעיף ומוודא שהוא אכן
+נובע. אם כולם נובעים, הנוסחה אינה ספיקה.</li>
+<li><strong>הבודק נכתב בסשן הזה:</strong>
+<code>checker/rupcheck.c</code>. הוא עצמאי, ואינו תלוי בפותר. ניסיתי
+להוריד את drat-trim, והפעולה נחסמה בסביבה.</li>
+<li><strong>בדיקה עצמית של הבודק:</strong> הוא מאשר הוכחה תקינה של נוסחה
+קטנה (VERIFIED). הוא דוחה סעיף שאינו נובע (FAIL, ‏exit = 2).</li>
+<li><strong>מה ההוכחה מכסה, ומה לא:</strong>
+<ul>
+<li><strong>מכוסה:</strong> אי־הספיקות של <strong>קובץ
+ה־CNF</strong>.</li>
+<li><strong>לא מכוסה:</strong> שה־CNF מקודד נכון את השאלה "יש מכונת
+Mealy עם 13 מצבים". את זה מראים הקוד הקריא <code>t4_exact13.py</code>
+וריצת הביקורת: מכונה שתולה עם 3 מצבים נמצאת ב־k = 3, ולא נמצאת ב־k =
+2.</li>
+</ul></li>
+</ul>
+<h2 id="2-הריצה-בk--13-בלבד-המפרט-והתוצאות">2. הריצה ב־k = 13 בלבד:
+המפרט והתוצאות</h2>
+<p><strong>המפרט שביקשת:</strong></p>
+<ul>
+<li><strong>קלט לפי הלוח בגרסה B:</strong> (יום→יום, ‏h, ‏cls_{n+1}). הקלט
+מפריד בין 1,283 המעברים הנומינליים ל־465 המוזזים, ובין added (144)
+ל־replaced (88).</li>
+<li><strong>הפלט:</strong> C_{n+1}.</li>
+<li><strong>אילוצי הפלט (constr-on):</strong> C_{n+1} ≤ R_{n+1},
+ו־j_{n+1} ≤ 3. בנוסף, ב־232 המעברים שבהם ΔC = 0, הפלט חייב להיות
+C_n.</li>
+<li><strong>שבירת סימטריה (sb-on):</strong> ‏q₀ = 0, וכל מצב חדש מקבל את
+המספר הגבוה ביותר שנראה עד כה ועוד 1.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>ריצה</th>
+<th>קלט</th>
+<th>צעדים מחייבים</th>
+<th>אילוצים</th>
+<th>שבירת סימטריה</th>
+<th>פותר</th>
+<th>תוצאה</th>
+<th>זמן</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>k13_v2_full</td>
+<td>לוח B</td>
+<td>1748</td>
+<td>on</td>
+<td>on</td>
+<td>cadical153</td>
+<td><strong>UNSAT</strong></td>
+<td>17s</td>
+</tr>
+<tr class="even">
+<td>k13_v2_split</td>
+<td>לוח B</td>
+<td>1400</td>
+<td>on</td>
+<td>on</td>
+<td>cadical153</td>
+<td><strong>UNSAT</strong></td>
+<td>14s</td>
+</tr>
+<tr class="odd">
+<td>k13_v0_split</td>
+<td>(φ,Δ) מקורי</td>
+<td>1400</td>
+<td>off</td>
+<td>on</td>
+<td>cadical153</td>
+<td><strong>UNSAT</strong></td>
+<td>15s</td>
+</tr>
+<tr class="even">
+<td>k13_v2_full</td>
+<td>לוח B</td>
+<td>1748</td>
+<td>off</td>
+<td>on</td>
+<td>cadical153</td>
+<td><strong>UNSAT</strong></td>
+<td>38s</td>
+</tr>
+<tr class="odd">
+<td>k13_v2_full</td>
+<td>לוח B</td>
+<td>1748</td>
+<td>on</td>
+<td>on</td>
+<td>glucose4</td>
+<td><strong>UNSAT</strong></td>
+<td>17s</td>
+</tr>
+<tr class="even">
+<td>k13_v0_split</td>
+<td>(φ,Δ) מקורי</td>
+<td>1400</td>
+<td>off</td>
+<td>on</td>
+<td>glucose4</td>
+<td><strong>UNSAT</strong></td>
+<td>24s</td>
+</tr>
+<tr class="odd">
+<td>k13_v0_split</td>
+<td>(φ,Δ) מקורי</td>
+<td>1400</td>
+<td>off</td>
+<td>off</td>
+<td>cadical153</td>
+<td><strong>UNSAT</strong></td>
+<td>83s</td>
+</tr>
+<tr class="even">
+<td>k13_v0_split</td>
+<td>(φ,Δ) מקורי</td>
+<td>1400</td>
+<td>off</td>
+<td>off</td>
+<td>cadical153</td>
+<td><strong>UNSAT</strong></td>
+<td>86s</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-בדיקת-ההוכחות-checkerout_check_k13txt">3. בדיקת ההוכחות
+(<code>checker/out_check_k13.txt</code>)</h2>
+<pre><code>== k13_v2_full_constr-on_sb-on_cadical153
+original clauses read: 578839 (header 578839), top-level conflict already: 0
+lemmas checked (RUP): 352131, deletions skipped: 520945
+VERIFIED: the empty clause is derived -&gt; the formula is UNSATISFIABLE
+exit=0 time=57s
+== k13_v2_split_constr-on_sb-on_cadical153
+original clauses read: 574315 (header 574315), top-level conflict already: 0
+lemmas checked (RUP): 352790, deletions skipped: 507402
+VERIFIED: the empty clause is derived -&gt; the formula is UNSATISFIABLE
+exit=0 time=50s
+== k13_v0_split_constr-off_sb-on_cadical153
+original clauses read: 569856 (header 569856), top-level conflict already: 0
+lemmas checked (RUP): 353999, deletions skipped: 503499
+VERIFIED: the empty clause is derived -&gt; the formula is UNSATISFIABLE
+exit=0 time=68s
+== k13_v0_split_constr-off_sb-off_cadical153
+original clauses read: 480670 (header 480670), top-level conflict already: 0
+lemmas checked (RUP): 1339911, deletions skipped: 1416211
+VERIFIED: the empty clause is derived -&gt; the formula is UNSATISFIABLE
+exit=0</code></pre>
+<h2 id="4-מה-הוכח-ומה-לא">4. מה הוכח, ומה לא</h2>
+<ul>
+<li><strong>מה הוכח, בתעודה שנבדקה:</strong> ‏<strong>אין מכונת Mealy עם
+13 מצבים</strong> שעקבית עם הנתונים, בכל אחת מהגרסאות שנבדקו בסעיף 3.
+<ul>
+<li><strong>גרסת הלוח B:</strong> עם אילוצי הפלט וההקפאה, גם על כל 1,748
+המעברים וגם על 1,400.</li>
+<li><strong>הקלט המקורי:</strong> על 1,400 צעדים, כלומר בדיוק השאלה
+שנשארה פתוחה ב־T4 הישן.</li>
+<li><strong>בלי שבירת סימטריה:</strong> אם הבדיקה הצליחה, לפי סעיף 3,
+ההוכחה לא נשענת על הטיעון שלי ששבירת הסימטריה תקפה.</li>
+</ul></li>
+<li><strong>‏k = 13 היה בדיוק הגבול הפתוח.</strong> ‏k ≤ 12 הוכחו UNSAT
+כבר בהרצה הישנה. לכן המינימום של k הוא לפחות 14.</li>
+<li><strong>למה הוספת אילוצים לא יכולה לשנות את התוצאה:</strong> אם
+נוסחה אינה ספיקה, גם נוסחה עם סעיפים נוספים אינה ספיקה.
+<ul>
+<li>לכן כל אילוץ נוסף שתבקשי, למשל קיבוע 294 נקודות השפה (C_{n+1} ∈
+x_{n+1}), חסמים או חורים, ישאיר את k = 13 בתוצאה UNSAT. זו טענה לוגית,
+לא אמפירית.</li>
+<li><strong>מדוד:</strong> אילוצי R ≥ C ו־j ≤ 3 פוסלים בסך הכול 10 זוגות
+של (צעד, ערך). ההקפאה חלה על 232 צעדים. עם האילוצים ובלעדיהם התוצאה זהה:
+UNSAT.</li>
+</ul></li>
+<li><strong>בדיקת הפלטים הכפויים:</strong> לא רלוונטית. היא מוגדרת רק
+כשקיימת מכונה (SAT), ובאף גרסה אין מכונה עם 13 מצבים.</li>
+<li><strong>‏TOOL4 כקלט:</strong> ‏C_{n+1} = ((C_n − 1 + Δz_n) mod 7) + 1
+מתקיים ב־1,748 מתוך 1,748 מעברים (נבדק).
+<ul>
+<li>לכן אם Δz_n ניתן כקלט, הוא קובע את הפלט ישירות, בלי מכונה.</li>
+<li><strong>מה נשאר:</strong> השאלה עוברת ל־Δz_n עצמו, כלומר לבחירה
+g.</li>
+</ul></li>
+</ul>
+<h2 id="5-תיקונים-לדברים-שכתבתי-קודם">5. תיקונים לדברים שכתבתי קודם</h2>
+<ul>
+<li><strong>כתבתי "הוכח" על סמך תשובת פותר.</strong> זה היה שגוי. הוכחה
+קיימת רק כאן, כשהתעודה נבדקה.</li>
+<li><strong>כתבתי ששבירת הסימטריה היא מה שאיפשר להכריע את k = 13. זה
+הופרך בריצה שלי:</strong> בלי שבירת סימטריה, CaDiCaL מכריע UNSAT ב־83–86
+שניות.
+<ul>
+<li><strong>מה כן נמדד:</strong> הקידוד הישן (Z3, ‏QF_FD) נעצר ב־1,218
+שניות בלי הכרעה. הקידוד הנוכחי ב־CaDiCaL הכריע בשתי הגרסאות, עם שבירת
+סימטריה ובלעדיה.</li>
+<li><strong>מה לא נבדק:</strong> למה Z3 לא הכריע. ההבדלים בין הקידודים
+הם הפותר, הקידוד של exactly-one, ושבירת הסימטריה.</li>
+</ul></li>
+<li><strong>כתבתי שהאילוצים "לא מצמצמים" בלי להריץ.</strong> עכשיו זה
+נמדד: 10 זוגות (צעד, ערך) נפסלו, והתוצאה זהה עם האילוצים ובלעדיהם.</li>
+</ul>
+</body>
+</html>

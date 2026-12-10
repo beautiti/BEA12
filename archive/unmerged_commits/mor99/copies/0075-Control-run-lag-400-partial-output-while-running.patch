@@ -1,0 +1,23 @@
+From 1d50544d58c2c980c44fd4981d7d978c731493dc Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 13:03:14 +0000
+Subject: [PATCH 075/100] Control run (lag 400): partial output while running
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel33/s11_feasible/computations/f5_control_lag400_out.txt | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/angel33/s11_feasible/computations/f5_control_lag400_out.txt b/angel33/s11_feasible/computations/f5_control_lag400_out.txt
+index e69de29..c979663 100644
+--- a/angel33/s11_feasible/computations/f5_control_lag400_out.txt
++++ b/angel33/s11_feasible/computations/f5_control_lag400_out.txt
+@@ -0,0 +1,4 @@
++S11 records 1749; training steps i in [50,1164] (1115), walk-forward test steps i in [1165,1747] (583)
++|F0| = 16222857
++CONTROL RUN: every feature is taken from record i-400 (circular shift inside S11), so it carries no information about record i+1 beyond chance
++features: 669  targets: 10
+-- 
+2.43.0
+

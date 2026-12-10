@@ -1,0 +1,689 @@
+From a19b05bea2dd3d3804b696825055277e57a5049e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 15:20:58 +0000
+Subject: [PATCH 27/30] reports: duplicate labels/tokens for one concept (from
+ ALL_TOKENS files only)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+R1 declared synonyms in 06, R1b corpus-wide ≡ statements, R2 base symbols split by encoding,
+R3 variant spellings, R4 homonyms; SUMMARY.md, find_dups.py and the packed zip.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbJwUkzs6MXAW5VsmG4
+---
+ .../duplicate_tokens/R1_declared_synonyms.tsv |  49 ++++
+ .../R1b_equivalence_statements_corpus.tsv     |  12 +
+ .../R2_split_base_symbols.tsv                 |  20 ++
+ .../duplicate_tokens/R3_variant_spellings.tsv | 256 ++++++++++++++++++
+ reports/duplicate_tokens/R4_homonyms.tsv      |  11 +
+ reports/duplicate_tokens/SUMMARY.md           | 112 ++++++++
+ .../duplicate_tokens_report.zip               | Bin 0 -> 17948 bytes
+ reports/duplicate_tokens/find_dups.py         | 147 ++++++++++
+ 8 files changed, 607 insertions(+)
+ create mode 100644 reports/duplicate_tokens/R1_declared_synonyms.tsv
+ create mode 100644 reports/duplicate_tokens/R1b_equivalence_statements_corpus.tsv
+ create mode 100644 reports/duplicate_tokens/R2_split_base_symbols.tsv
+ create mode 100644 reports/duplicate_tokens/R3_variant_spellings.tsv
+ create mode 100644 reports/duplicate_tokens/R4_homonyms.tsv
+ create mode 100644 reports/duplicate_tokens/SUMMARY.md
+ create mode 100644 reports/duplicate_tokens/duplicate_tokens_report.zip
+ create mode 100644 reports/duplicate_tokens/find_dups.py
+
+diff --git a/reports/duplicate_tokens/R1_declared_synonyms.tsv b/reports/duplicate_tokens/R1_declared_synonyms.tsv
+new file mode 100644
+index 0000000..0f64d25
+--- /dev/null
++++ b/reports/duplicate_tokens/R1_declared_synonyms.tsv
+@@ -0,0 +1,49 @@
++kind	notation_A	notation_B	concept (06 text)	occurrences_A	occurrences_B	file	line	line_text
++§1.1 two-system table	Z1–Z4	ZT1–ZT4	חוקי הזמן	Z1×74; Z2×58; Z3×109; Z4×44	ZT1×41; ZT2×13; ZT3×59; ZT4×27	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	74	| Z1–Z4 | ZT1–ZT4 | חוקי הזמן |
++§1.1 two-system table	M1–M4	M1–M4	חוקי המצב והמרחב	M1×599; M2×615; M3×1409; M4×762	M1×599; M2×615; M3×1409; M4×762	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	75	| M1–M4 | M1–M4 | חוקי המצב והמרחב |
++§1.1 two-system table	S1–S5 (כחוקים)	SH1–SH5	חוקי השימור	S1×3945; S2×2278; S3×2399; S4×1993; S5×1916	SH1×39; SH2×9; SH3×6; SH4×15; SH5×36	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	76	| S1–S5 (כחוקים) | SH1–SH5 | חוקי השימור |
++§1.1 two-system table	Y1–Y2	YC1–YC2	חוקי היציבות	Y1×28; Y2×33	YC1×14; YC2×11	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	77	| Y1–Y2 | YC1–YC2 | חוקי היציבות |
++§1.1 two-system table	A1	AP1	חוק האיפוס	A1×1254	AP1×246	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	78	| A1 | AP1 | חוק האיפוס |
++§1.1 two-system table	D1	DN1	חוק הדינמיקה	D1×546	DN1×91	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	79	| D1 | DN1 | חוק הדינמיקה |
++§1.1 two-system table	Γ	Θ	פונקציית המעבר	Γ×359	Θ×674	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	80	| Γ | Θ | פונקציית המעבר |
++§1.1 two-system table	T (שכבה)	𝒯	שכבת הזמן	T×2369	𝒯×73	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	81	| T (שכבה) | 𝒯 | שכבת הזמן |
++§1.1 two-system table	Q, W, E, R, T, Y	x₁, x₂, x₃, x₄, x₅, x₆	רכיבי השרשרת	Q×5640; W×1811; E×1092; R×1761; T×2369; Y×662	x₁×210; x₂×74; x₃×33; x₄×175; x₅×106; x₆×233	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	82	| Q, W, E, R, T, Y | x₁, x₂, x₃, x₄, x₅, x₆ | רכיבי השרשרת |
++§1.1 two-system table	H_{r,k}, H_W, H_T	Hol_{r,k}, Hol_{x₂}, Hol_{x₅}	החורים (M2)	H_{r,k}×4; H_W×4; H_T×4	Hol_{r,k}×0; Hol_{x₂}×0; Hol_{x₅}×0	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	83	| H_{r,k}, ‏H_W, ‏H_T | Hol_{r,k}, ‏Hol_{x₂}, ‏Hol_{x₅} | החורים (M2) |
++§1.1 two-system table	L_{r,k}, U_{r,k}	lo_{r,k}, hi_{r,k}	גבולות הטווח הנצפה (M2)	L_{r,k}×4; U_{r,k}×4	lo_{r,k}×0; hi_{r,k}×0	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	84	| L_{r,k}, ‏U_{r,k} | lo_{r,k}, ‏hi_{r,k} | גבולות הטווח הנצפה (M2) |
++§1.1 two-system table	b(n)	beg(n)	תחילת הבלוק של n	b(n)×0	beg(n)×0	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	85	| b(n) | beg(n) | תחילת הבלוק של n |
++§1.1 two-system table	S (תמונה), S_dup	ImΦ, D_dup	תמונת Φ, ומצבי ההתלכדות	S×5880; S_dup×335	ImΦ×0; D_dup×22	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	87	| S (תמונה), ‏S_dup | ImΦ, ‏D_dup | תמונת Φ, ומצבי ההתלכדות |
++§1.1 two-system table	A_j, P_j, e_j	Amat_j, Perm_j, off_j	האופרטור האפיני בתא j	A_j×165; P_j×62; e_j×92	Amat_j×0; Perm_j×0; off_j×0	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	89	| A_j, ‏P_j, ‏e_j | Amat_j, ‏Perm_j, ‏off_j | האופרטור האפיני בתא j |
++§1.1 two-system table	D_j	Cell_j	התא j של המרחב	D_j×142	Cell_j×0	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	90	| D_j | Cell_j | התא j של המרחב |
++§1.1 two-system table	D₇, D₃₇	Dih₇, Dih₃₇	חבורות דיהדרליות	D₇×18; D₃₇×32	Dih₇×0; Dih₃₇×0	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	91	| D₇, ‏D₃₇ | Dih₇, ‏Dih₃₇ | חבורות דיהדרליות |
++§1.1 two-system table	S_7, S_8 (חבורות)	Sym₇, Sym₈	חבורות תמורות	S_7×76; S_8×24	Sym₇×0; Sym₈×0	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	92	| S_7, ‏S_8 (חבורות) | Sym₇, ‏Sym₈ | חבורות תמורות |
++§1.1 two-system table	δs, Δs	Δg	צעד בווקטור הפערים	δs×0; Δs×0	Δg×0	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	93	| δs, ‏Δs | Δg | צעד בווקטור הפערים |
++first cell with ≡ or /	T	𝒯	(1) שכבת הזמן: (t_n, φ_n, h_n, hd_n, week, class, id_n) תחת Z1–Z4. (2) הרכיב x₅	T×2369	𝒯×73	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	113	| **T / 𝒯** | (1) שכבת הזמן: ‏(t_n, φ_n, h_n, hd_n, week, class, id_n) תחת Z1–Z4. (2) הרכיב x₅ |
++first cell with ≡ or /	Γ	Θ	Γ: (H_n, t_{n+1}) ↦ s_{n+1} ∈ Ω_{r(t_{n+1})} (D1). הצורה המפורשת שלה לא נקבעה	Γ×359	Θ×674	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	120	| **Γ ≡ Θ** | ‏Γ: (H_n, t_{n+1}) ↦ s_{n+1} ∈ Ω_{r(t_{n+1})} (D1). הצורה המפורשת שלה לא נקבעה |
++first cell with ≡ or /	A1	AP1	חוק האיפוס (§9)	A1×1254	AP1×246	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	123	| **A1 ≡ AP1** | חוק האיפוס (§9) |
++§1.4: 06 symbol vs titi2 symbol	H₁^{hom}	H₁	הומולוגיית הנתיבים של גרף הבסיס (φ, h)	H₁^{hom}×4	H₁×52	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	186	| **H₁^{hom}** | הומולוגיית הנתיבים של גרף הבסיס (φ, h) | H₁ |
++§1.4: 06 symbol vs titi2 symbol	𝕊⁶	S⁶	הספירה: השפה של P₁₂₈	𝕊⁶×6	S⁶×40	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	187	| **𝕊⁶** | הספירה: השפה של P₁₂₈ | S⁶ |
++§1.4: 06 symbol vs titi2 symbol	P_naive	P	הפוליטופ הנאיבי: 30 אי-שוויונות, 276 קודקודים, מהם 199 שבריים	P_naive×0	P×2710	robot/06 (as quoted in ALL_TOKENS.md)	188	| **P_naive** | הפוליטופ הנאיבי: 30 אי-שוויונות, 276 קודקודים, מהם 199 שבריים | P |
++§1.4: 06 symbol vs titi2 symbol	n_c	M	מספר הצעדים במחלקת זמן (משפט ונדל, titi2 §16)	n_c×59	M×4993	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	194	| **n_c** | מספר הצעדים במחלקת זמן (משפט ונדל, titi2 §16) | M |
++§1.4: 06 symbol vs titi2 symbol	Wen(n_c, 7)	W(M, 7)	הפונקציה של משפט ונדל	Wen(n_c, 7)×0	W(M, 7)×0	robot/06 (as quoted in ALL_TOKENS.md)	195	| **Wen(n_c, 7)** | הפונקציה של משפט ונדל | W(M, 7) |
++§1.4: 06 symbol vs titi2 symbol	ν	m	מודולוס בבדיקות הקונגרואנציה	ν×24	m×3828	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	197	| **ν** | מודולוס בבדיקות הקונגרואנציה | m |
++§1.4: 06 symbol vs titi2 symbol	ε = e_a − e_b	d	וקטור שורש (דילול נקודות אמצע)	ε = e_a − e_b×0	d×2236	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	198	| **ε = e_a − e_b** | וקטור שורש (דילול נקודות אמצע) | d |
++§1.4: 06 symbol vs titi2 symbol	β₀, β₁	b₀, b₁	מספרי בטי (רכיבי קשירות, מעגלים)	β₀×71; β₁×32	b₀×31; b₁×46	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	199	| **β₀, ‏β₁** | מספרי בטי (רכיבי קשירות, מעגלים) | b₀, ‏b₁ |
++first cell with ≡ or /	beg(n)	b(n)	הרשומה הראשונה בבלוק הזיכרון של n	beg(n)×0	b(n)×0	robot/06 (as quoted in ALL_TOKENS.md)	200	| **beg(n) ≡ b(n)** | הרשומה הראשונה בבלוק הזיכרון של n | b(n) |
++§1.4: 06 symbol vs titi2 symbol	binom(a, b)	C(a, b)	מקדם בינומי	binom(a, b)×0	C(a, b)×0	robot/06 (as quoted in ALL_TOKENS.md)	204	| **binom(a, b)** | מקדם בינומי | C(a, b) |
++§1.4: 06 symbol vs titi2 symbol	u	t	אינדקס סכימה בסכומי קידומת	u×316	t×2734	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	205	| **u** | אינדקס סכימה בסכומי קידומת | t |
++§1.4: 06 symbol vs titi2 symbol	ξ	λ	משתנה הפולינום האופייני	ξ×10	λ×293	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	206	| **ξ** | משתנה הפולינום האופייני | λ |
++§1.4: 06 symbol vs titi2 symbol	Tight(m)	T(m)	קבוצת הפאות ההדוקות בנקודה m	Tight(m)×0	T(m)×0	robot/06 (as quoted in ALL_TOKENS.md)	207	| **Tight(m)** | קבוצת הפאות ההדוקות בנקודה m | T(m) |
++§1.4: 06 symbol vs titi2 symbol	d_J, d_Ham	d	מרחק בגרף ג'ונסון J(37, 6); מרחק המינג	d_J×346; d_Ham×4	d×2236	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	209	| **d_J, ‏d_Ham** | מרחק בגרף ג'ונסון J(37, 6); מרחק המינג | d |
++§1.4: 06 symbol vs titi2 symbol	L_lin	L	מורכבות ליניארית (Berlekamp–Massey)	L_lin×6	L×1743	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	212	| **L_lin** | מורכבות ליניארית (Berlekamp–Massey) | L |
++§1.4: 06 symbol vs titi2 symbol	x_{n′}	x_m	רשומה שנייה בזוג	x_{n′}×2	x_m×7	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	214	| **x_{n′}** | רשומה שנייה בזוג | x_m |
++§1.4: 06 symbol vs titi2 symbol	Q_code, Y_code	Q, Y	המשתנים Q ו-Y בקוד של chk-E4 ו-chk-E5, כפי שנכתבו שם (הקשר ל-x₁, x₆ פתוח, §15 P8)	Q_code×8; Y_code×8	Q×5640; Y×662	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	215	| **Q_code, ‏Y_code** | המשתנים Q ו-Y בקוד של chk-E4 ו-chk-E5, כפי שנכתבו שם (הקשר ל-x₁, ‏x₆ פתוח, §15 P8) | Q, ‏Y |
++§1.4: 06 symbol vs titi2 symbol	ζ	z	משתנה הפולינום 1 − ζ − ζ²	ζ×54	z×4602	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	216	| **ζ** | משתנה הפולינום 1 − ζ − ζ² | z |
++§1.4: 06 symbol vs titi2 symbol	φ_gold	φ	יחס הזהב, 1.618034	φ_gold×6	φ×2179	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	217	| **φ_gold** | יחס הזהב, 1.618034 | φ |
++§1.4: 06 symbol vs titi2 symbol	k_thr	k	סף השכיחות בסינון המעברים	k_thr×11	k×5124	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	218	| **k_thr** | סף השכיחות בסינון המעברים | k |
++§1.4: 06 symbol vs titi2 symbol	מספר הרשומה n בבדיקות	t	אינדקס הרשומה ב-z_n, h_n, φ_n של הבדיקות	מספר הרשומה n בבדיקות×0	t×2734	robot/06 (as quoted in ALL_TOKENS.md)	220	| **מספר הרשומה n בבדיקות** | אינדקס הרשומה ב-z_n, ‏h_n, ‏φ_n של הבדיקות | t |
++first cell with ≡ or /	Δg	δs ≡ Δs	"צעד בווקטור הפערים. **הכרעה (titi2 §0.1 ה):** בטקסטים שלך s בתוך 31Δ₆ הוא g, ולכן ""(s, C, φ, h)"" נכתב (g, C, φ, h). המצב"	Δg×0	δs ≡ Δs×0	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	221	"| **Δg ≡ δs ≡ Δs** | צעד בווקטור הפערים. **הכרעה (titi2 §0.1 ה):** בטקסטים שלך s בתוך 31Δ₆ הוא g, ולכן ""(s, C, φ, h)"" נכתב (g, C, φ, h). המצב s_n = (x_n, C_n) לא משתנה | δs, ‏Δs |"
++§1.4: 06 symbol vs titi2 symbol	𝓗_k, 𝓒_k, 𝓔_k	H_k, C_k, E_k	חצי-מרחב, קונוס והדרה של `4_time_layer_v6` §4.10 (§10.6)	𝓗_k×8; 𝓒_k×8; 𝓔_k×8	H_k×14; C_k×9; E_k×10	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	226	| **𝓗_k, ‏𝓒_k, ‏𝓔_k** | חצי-מרחב, קונוס והדרה של `4_time_layer_v6` §4.10 (§10.6) | H_k, ‏C_k, ‏E_k |
++§1.4: 06 symbol vs titi2 symbol	q_n = ⌊h_n/7⌋	q	מספר השבועות השלמים במרווח (§3.3)	q_n = ⌊h_n/7⌋×0	q×2326	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	230	| **q_n = ⌊h_n/7⌋** | מספר השבועות השלמים במרווח (§3.3) | q |
++§2 raw-data column name	C	Abc	הרכיב השביעי	C×15905	Abc×0	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	245	| C | `Abc` | הרכיב השביעי |
++first cell with ≡ or /	Z3	ZT3	במשטרים r ∈ {S6, …, S11}: festival(hd_n) = ∅ בכל רשומה. [מחושב 0/3,404]	Z3×109	ZT3×59	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	307	| **Z3 ≡ ZT3** | במשטרים r ∈ {S6, …, S11}: ‏festival(hd_n) = ∅ בכל רשומה. [מחושב 0/3,404] |
++first cell with ≡ or /	b(n)	beg(n)	תחילת בלוק הזיכרון (A1a)	b(n)×0	beg(n)×0	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	723	| **b(n) ≡ beg(n)** | תחילת בלוק הזיכרון (A1a) | §9.2 | [נקבע] |
+diff --git a/reports/duplicate_tokens/R1b_equivalence_statements_corpus.tsv b/reports/duplicate_tokens/R1b_equivalence_statements_corpus.tsv
+new file mode 100644
+index 0000000..93010aa
+--- /dev/null
++++ b/reports/duplicate_tokens/R1b_equivalence_statements_corpus.tsv
+@@ -0,0 +1,12 @@
++A	B	definition_lines_with_A≡B	first_file	line	line_text
++Δg	δs	3	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	221	"| **Δg ≡ δs ≡ Δs** | צעד בווקטור הפערים. **הכרעה (titi2 §0.1 ה):** בטקסטים שלך s בתוך 31Δ₆ הוא g, ולכן ""(s, C, φ, h)"" נכתב (g, C, φ, h). המצב s_n = (x_n, C_n) לא משתנה | δs, ‏Δs |"
++Γ	Θ	3	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	641	## 10. חוק הדינמיקה D1 ≡ DN1 ופונקציית המעבר Γ ≡ Θ
++δg	Δg	2	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	152	| **Δ, ‏δ** | הפרש בין רשומה n+1 לרשומה n. ‏δg ≡ Δg |
++Z1	ZT1	2	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	271	**Z1 ≡ ZT1.** ‏φ_{n+1} ≡ φ_n + h_n (mod 7). [מחושב 4,557/4,557]
++A1	AP1	2	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	123	| **A1 ≡ AP1** | חוק האיפוס (§9) |
++D1	DN1	2	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	641	## 10. חוק הדינמיקה D1 ≡ DN1 ופונקציית המעבר Γ ≡ Θ
++S1–S5	SH1–SH5	1	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	578	## 7. חוקי השימור S1–S5 ≡ SH1–SH5 [נקבע; מחושב]
++b(n)	beg(n)	1	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	723	| **b(n) ≡ beg(n)** | תחילת בלוק הזיכרון (A1a) | §9.2 | [נקבע] |
++Z3	ZT3	1	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	307	| **Z3 ≡ ZT3** | במשטרים r ∈ {S6, …, S11}: ‏festival(hd_n) = ∅ בכל רשומה. [מחושב 0/3,404] |
++Z4	ZT4	1	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	355	**Z4 ≡ ZT4.** ‏id_{n+1} = id_n + 1, עם איפוס ב-1 בינואר בתקופה השנתית. ‏id סופר רשומות, לא ימים. [מחושב]
++Y1–Y2	YC1–YC2	1	Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	592	## 8. חוקי היציבות Y1–Y2 ≡ YC1–YC2
+diff --git a/reports/duplicate_tokens/R2_split_base_symbols.tsv b/reports/duplicate_tokens/R2_split_base_symbols.tsv
+new file mode 100644
+index 0000000..4d6eadc
+--- /dev/null
++++ b/reports/duplicate_tokens/R2_split_base_symbols.tsv
+@@ -0,0 +1,20 @@
++normalised_symbol	base_keys	base_keys_with_occurrences	total
++Z (bb)	2	Z (bb)×2373 | Z (mathbb)×46	2419
++rank	2	rank×574 | rank (mathrm)×3	577
++AP#	2	AP#×246 | AP (mathrm)×10	256
++X (cal)	2	X (cal)×196 | X (mathcal)×22	218
++Q (bb)	2	Q (bb)×195 | Q (mathbb)×2	197
++R (bb)	2	R (bb)×178 | R (mathbb)×2	180
++SH#	2	SH#×105 | SH (mathrm)×12	117
++T (cal)	2	T (cal)×73 | T (mathcal)×8	81
++F (bb)	2	F (bb)×55 | F (mathbb)×12	67
++S (cal)	2	S (cal)×29 | S (mathcal)×24	53
++p_poly_c1_q010_data	2	P_poly_c1_q010_data×10 | p_poly_c1_q010_data×1	11
++h_h_tr	2	H_H_TR×10 | h_h_tr×1	11
++h_h_dil_by_gap	2	H_H_DIL_by_gap×10 | h_h_dil_by_gap×1	11
++h_h_dil	2	H_H_DIL×10 | h_h_dil×1	11
++beg	2	beg (mathrm)×6 | beg (operatorname)×4	10
++S (bb)	2	S (bb)×6 | S (mathbb)×2	8
++t_{c_n,h_n}	2	T_{C_n,h_n}×4 | T_{C_n, h_n}×4	8
++u_{n_a-6,n_a}	2	U_{N_A-6,N_A}×4 | U_{N_A−6,N_A}×3	7
++R (cal)	2	R (cal)×3 | R (mathcal)×1	4
+diff --git a/reports/duplicate_tokens/R3_variant_spellings.tsv b/reports/duplicate_tokens/R3_variant_spellings.tsv
+new file mode 100644
+index 0000000..fbf08ed
+--- /dev/null
++++ b/reports/duplicate_tokens/R3_variant_spellings.tsv
+@@ -0,0 +1,256 @@
++base_symbol	normalised_form	spellings	spellings_with_occurrences	total
++m	m_{n}	2	m_n×2243 | mₙ×21	2264
++Δ	Δ_{6}	2	Δ_6×1755 | Δ₆×347	2102
++P	P_{128}	3	P₁₂₈×1121 | P_128×790 | P_{128}×119	2030
++j	j_{n}	2	j_n×1451 | jₙ×8	1459
++C	C_{n}	2	C_n×1399 | Cₙ×2	1401
++Δ	Δ_{7}	2	Δ_7×764 | Δ₇×401	1165
++v	v_{n}	2	v_n×1139 | vₙ×26	1165
++h	h_{n}	2	h_n×978 | hₙ×1	979
++z	z_{t}	2	z_t×807 | zₜ×6	813
++x	x_{n}	2	x_n×704 | xₙ×2	706
++φ	φ_{n}	2	φ_n×652 | φₙ×10	662
++g	g_{1}	2	g_1×487 | g₁×8	495
++g	g_{7}	2	g_7×481 | g₇×4	485
++x	x_{1}	2	x_1×254 | x₁×210	464
++x	x_{6}	2	x₆×233 | x_6×230	463
++m	m_{0}	2	m₀×314 | m_0×79	393
++f	f_{n}	2	f_n×384 | fₙ×1	385
++V	V_{0}	2	V₀×194 | V_0×186	380
++Z (bb)	ℤ^{8}	2	ℤ⁸×345 | ℤ^8×27	372
++S	S_{7}	2	S₇×294 | S_7×76	370
++χ	χ^{2}	2	χ²×336 | χ^2×1	337
++x	x_{4}	3	x₄×175 | x_4×141 | x_{4}×2	318
++A	A_{7}	2	A₇×268 | A_7×34	302
++Z (bb)	ℤ^{6}	2	ℤ⁶×229 | ℤ^6×68	297
++s	s_{i}	2	s_i×255 | sᵢ×41	296
++x	x_{t}	2	x_t×267 | xₜ×26	293
++z	z_{t+1}	2	z_{t+1}×286 | zₜ₊₁×2	288
++x	x_{i}	2	x_i×199 | xᵢ×36	235
++m	m_{i}	2	m_i×207 | mᵢ×20	227
++Z (bb)	ℤ^{7}	2	ℤ⁷×203 | ℤ^7×24	227
++s	s_{0}	2	s₀×171 | s_0×53	224
++A	A_{6}	2	A₆×198 | A_6×24	222
++L	L_{1}	2	L₁×171 | L_1×46	217
++Z	Z_{2}	2	Z₂×148 | Z_2×51	199
++x	x_{5}	3	x₅×106 | x_5×76 | x_{5}×1	183
++s	s_{6}	2	s₆×132 | s_6×44	176
++e	e_{i}	2	e_i×165 | eᵢ×8	173
++m	m_{7}	2	m₇×137 | m_7×34	171
++x	x_{t+1}	2	x_{t+1}×150 | xₜ₊₁×8	158
++x	x_{2}	3	x₂×74 | x_2×74 | x_{2}×1	149
++R	R^{2}	2	R²×123 | R^2×11	134
++Z (bb)	ℤ_{2}	2	ℤ₂×110 | ℤ_2×20	130
++F	F_{37}	2	F_37×77 | F₃₇×49	126
++y	y_{1}	2	y₁×107 | y_1×14	121
++F	F_{7}	2	F_7×64 | F₇×53	117
++m	m_{6}	2	m₆×96 | m_6×18	114
++R	R_{2505}	2	R₂₅₀₅×91 | R_2505×18	109
++F	F_{2}	2	F_2×65 | F₂×43	108
++Ψ	Ψ^{-1}	2	Ψ⁻¹×104 | Ψ^{-1}×4	108
++f	f_{0}	2	f₀×80 | f_0×27	107
++Δ	Δ_{1}	2	Δ_1×73 | Δ₁×27	100
++q	q_{0}	2	q₀×96 | q_0×4	100
++s	s_{5}	2	s₅×79 | s_5×17	96
++e	e_{j}	2	e_j×92 | eⱼ×3	95
++L	L_{2}	2	L₂×89 | L_2×4	93
++s	s_{1}	2	s₁×70 | s_1×21	91
++y	y_{7}	2	y₇×86 | y_7×2	88
++h	h*_{7}	2	h*₇×75 | h*_7×10	85
++x	x_{0}	2	x_0×53 | x₀×31	84
++D	D_{S11}	2	D_{S11}×43 | D_S11×38	81
++z	z_{328}	2	z_328×38 | z₃₂₈×38	76
++s	s_{j}	2	s_j×73 | sⱼ×2	75
++β	β_{0}	2	β₀×71 | β_0×4	75
++S	S_{n}	2	S_n×66 | Sₙ×4	70
++R (bb)	ℝ^{6}	2	ℝ⁶×51 | ℝ^6×19	70
++h	h*_{1}	2	h*₁×38 | h*_1×31	69
++S	S_{8}	2	S₈×43 | S_8×24	67
++k	k_{6}	2	k_6×49 | k₆×17	66
++x	x_{3}	2	x₃×33 | x_3×31	64
++Σ	Σ_{i}	2	Σ_i×55 | Σᵢ×9	64
++m	m_{1748}	3	m₁₇₄₈×36 | m_1748×22 | m_{1748}×3	61
++D	D_{1}	2	D₁×57 | D_1×4	61
++π	π^{-1}	2	π⁻¹×54 | π^{-1}×7	61
++x	x_{j}	2	x_j×57 | xⱼ×2	59
++m	m_{1}	2	m₁×46 | m_1×12	58
++L	L^{2}	2	L^2×55 | L²×3	58
++Ω	Ω_{S11}	2	Ω_S11×34 | Ω_{S11}×24	58
++φ	φ_{t-1}	2	φ_{t−1}×53 | φ_{t-1}×4	57
++e	e_{1}	2	e₁×56 | e_1×1	57
++v	v_{i}	2	v_i×51 | vᵢ×5	56
++a	a_{i}	2	a_i×44 | aᵢ×12	56
++f	f^{n}	2	f^n×52 | fⁿ×2	54
++f	f_{5}	2	f₅×46 | f_5×6	52
++C	C_{t-1}	2	C_{t−1}×32 | C_{t-1}×18	50
++Σ	Σ_{n}	2	Σ_n×44 | Σ_{n}×6	50
++S	S^{6}	2	S⁶×40 | S^6×7	47
++b	b_{1}	2	b₁×46 | b_1×1	47
++p	p_{i}	2	p_i×34 | pᵢ×12	46
++f	f_{1}	2	f₁×30 | f_1×15	45
++F	F_{41}	2	F_41×40 | F₄₁×3	43
++R (bb)	ℝ^{7}	2	ℝ⁷×37 | ℝ^7×6	43
++F	F_{5}	2	F_5×40 | F₅×2	42
++β	β_{1}	2	β₁×32 | β_1×10	42
++z	z^{2}	2	z²×37 | z^2×4	41
++e	e_{6}	2	e₆×40 | e_6×1	41
++Z	Z^{6}	2	Z^6×40 | Z⁶×1	41
++z	z_{t-1}	2	z_{t−1}×30 | z_{t-1}×10	40
++f	f^{-1}	2	f⁻¹×20 | f^{-1}×20	40
++D	D_{37}	3	D₃₇×32 | D_37×5 | D_{37}×2	39
++g	g_{0}	2	g_0×24 | g₀×14	38
++A	A_{t}	2	A_t×27 | Aₜ×10	37
++z	z_{0}	2	z_0×18 | z₀×18	36
++b	b_{0}	2	b₀×31 | b_0×5	36
++V	V_{6}	2	V_6×35 | V₆×1	36
++S	S_{1}	2	S_1×33 | S₁×2	35
++v	v^{2}	2	v²×33 | v^2×2	35
++g	g_{6}	2	g_6×24 | g₆×11	35
++d	d_{t-1}	2	d_{t−1}×26 | d_{t-1}×8	34
++J	J_{7}	2	J_7×32 | J₇×2	34
++Δ	Δ^{2}	2	Δ²×32 | Δ^{2}×1	33
++f	f_{6}	2	f₆×25 | f_6×8	33
++F	F_{43}	2	F_43×32 | F₄₃×1	33
++F	F_{31}	2	F_31×28 | F₃₁×5	33
++c	c_{t}	2	c_t×17 | cₜ×14	31
++s	s_{t-1}	2	s_{t−1}×24 | s_{t-1}×6	30
++F	F_{29}	2	F_29×28 | F₂₉×1	29
++c	c_{6}	2	c_6×28 | c₆×1	29
++c	c_{5}	2	c_5×28 | c₅×1	29
++L	L_{0}	2	L₀×24 | L_0×5	29
++c	c_{i}	2	c_i×27 | cᵢ×1	28
++V	V_{1}	2	V_1×24 | V₁×4	28
++L	L_{31}	2	L₃₁×26 | L_31×1	27
++r	r_{i}	2	r_i×16 | rᵢ×10	26
++e	e_{7}	2	e₇×23 | e_7×3	26
++D	D^{n}	2	Dⁿ×16 | D^n×9	25
++C (cal)	𝒞_{1749}	2	𝒞₁₇₄₉×20 | 𝒞_1749×5	25
++Z (bb)	ℤ^{n}	2	ℤⁿ×23 | ℤ^n×1	24
++Z (bb)	ℤ^{7}_{≥0}	2	ℤ^7_{≥0}×15 | ℤ⁷_{≥0}×9	24
++D	D_{6}	2	D₆×22 | D_6×1	23
++M	M_{aa}	2	M_aa×15 | M_{aa}×8	23
++s	s_{2}	2	s₂×16 | s_2×7	23
++σ	σ^{A}_{n}	2	σ^A_n×21 | σ^{A}_n×2	23
++F	F_{0}	2	F₀×14 | F_0×8	22
++t	t_{0}	2	t_0×12 | t₀×10	22
++x	x_{7-k}	2	x_{7−k}×13 | x_{7-k}×8	21
++D	D_{4}	2	D₄×20 | D_4×1	21
++λ	λ_{i}	2	λ_i×13 | λᵢ×8	21
++x	x_{i+1}	2	x_{i+1}×13 | xᵢ₊₁×7	20
++F	F^{h}	2	F^h×13 | F^{h}×7	20
++t	t^{6}	2	t^6×18 | t⁶×2	20
++Z (bb)	ℤ^{10}	2	ℤ¹⁰×18 | ℤ^10×2	20
++e	e_{0}	2	e₀×14 | e_0×6	20
++B	B_{8}	2	B₈×14 | B_8×5	19
++z	z_{1}	2	z_1×16 | z₁×3	19
++M	M_{ab}	2	M_ab×11 | M_{ab}×8	19
++g	g_{2}	2	g_2×16 | g₂×3	19
++Z (bb)	ℤ^{11}	2	ℤ¹¹×18 | ℤ^11×1	19
++m	m_{t-1}	2	m_{t−1}×13 | m_{t-1}×5	18
++P	P_{1749}	3	P₁₇₄₉×12 | P_1749×4 | P_{1749}×2	18
++s	s_{3}	2	s₃×15 | s_3×3	18
++g	g_{5}	2	g_5×13 | g₅×5	18
++S	S^{5}	2	S⁵×16 | S^5×1	17
++p	p_{2}	2	p₂×15 | p_2×2	17
++d	d_{i}	2	d_i×13 | dᵢ×4	17
++f	f_{d-1}	2	f_{d-1}×16 | f_{d−1}×1	17
++T	T^{37}	2	T^37×13 | T³⁷×4	17
++H	H_{i}	2	H_i×14 | Hᵢ×3	17
++Δ	Δ^{6}	2	Δ⁶×14 | Δ^6×2	16
++w	w^{2}	2	w^2×14 | w²×2	16
++s	s_{k-1}	2	s_{k−1}×12 | s_{k-1}×4	16
++k	k_{thr}	2	k_thr×11 | k_{thr}×4	15
++p	p_{1}	2	p₁×12 | p_1×3	15
++d	d_{1}	2	d_1×9 | d₁×6	15
++S	S_{37}	2	S_37×8 | S₃₇×6	14
++v	v_{0}	2	v₀×10 | v_0×4	14
++Z	Z_{37}	2	Z_37×10 | Z₃₇×4	14
++z	z_{1748}	2	z_1748×8 | z₁₇₄₈×5	13
++s	s_{7}	2	s₇×9 | s_7×4	13
++f	f_{i}	2	f_i×11 | fᵢ×2	13
++q	q_{i}	2	qᵢ×10 | q_i×3	13
++A	A^{n}	2	Aⁿ×9 | A^n×4	13
++Δ	Δ_{2}	2	Δ_2×8 | Δ₂×4	12
++S	S^{2}	2	S^2×6 | S²×6	12
++f	f_{2}	2	f₂×6 | f_2×6	12
++H	H_{1}^{hom}	2	H_1^{hom}×8 | H₁^{hom}×4	12
++w	w^{3}	2	w^3×7 | w³×4	11
++C	C_{6}	2	C₆×9 | C_6×1	10
++C	C_{n-1}	2	C_{n−1}×8 | C_{n-1}×2	10
++Δ	Δ^{7}	2	Δ⁷×8 | Δ^7×2	10
++Q	Q_{code}	2	Q_code×8 | Q_{code}×2	10
++h	h_{1}	2	h_1×6 | h₁×4	10
++F	F_{r}	2	F_r×8 | F_{r}×2	10
++φ	φ^{-1}	2	φ⁻¹×9 | φ^{-1}×1	10
++y	y_{0}	2	y₀×8 | y_0×2	10
++t	t^{7}	2	t⁷×7 | t^7×3	10
++L	L_{lin}	2	L_lin×6 | L_{lin}×4	10
++Y	Y_{code}	2	Y_code×8 | Y_{code}×2	10
++x	x_{7}	2	x₇×6 | x_7×3	9
++D	D_{S10}	2	D_{S10}×5 | D_S10×4	9
++d	d_{0}	2	d₀×8 | d_0×1	9
++f	f_{3}	2	f₃×6 | f_3×3	9
++t	t^{2}	2	t^2×7 | t²×2	9
++J	J_{rev}^{2}	2	J_rev^2×6 | J_rev²×3	9
++m	m_{2}	2	m₂×5 | m_2×3	8
++S	S^{3}	2	S³×7 | S^3×1	8
++z	z_{+1}	2	z₊₁×6 | z_{+1}×2	8
++p	p_{1749}	2	p₁₇₄₉×6 | p_1749×2	8
++f	f_{4}	2	f₄×6 | f_4×2	8
++F	F^{3}	2	F^3×5 | F³×3	8
++φ	φ_{gold}	2	φ_gold×6 | φ_{gold}×2	8
++Z (bb)	ℤ_{37}	2	ℤ_37×6 | ℤ₃₇×2	8
++Q (bb)	ℚ^{7}	2	ℚ⁷×7 | ℚ^7×1	8
++S	S_{2}	2	S_2×6 | S₂×1	7
++S	S_{5}	2	S_5×6 | S₅×1	7
++Σ	Σ_{C=1}^{7}	2	Σ_{C=1}^{7}×6 | Σ_{C=1}^7×1	7
++s	s_{6-i}	2	s_{6−i}×5 | s_{6-i}×2	7
++F	F^{1}	2	F¹×4 | F^1×3	7
++T	T_{C_{n},slot}	2	T_{C_n,slot}×4 | T_{C_n, slot}×3	7
++A	A_{i}	2	A_i×6 | Aᵢ×1	7
++X	X_{0}	2	X_0×4 | X₀×3	7
++x	x_{n′}	2	x_{n'}×4 | x_{n′}×2	6
++C	C^{2}	2	C²×3 | C^2×3	6
++D	D_{5}	2	D₅×5 | D_5×1	6
++d	d_{Ham}	2	d_Ham×4 | d_{Ham}×2	6
++f	f_{k-1}	2	f_{k-1}×4 | f_{k−1}×2	6
++φ	φ_{n-1}	2	φ_{n-1}×4 | φ_{n−1}×2	6
++Z (bb)	ℤ^{3}	2	ℤ³×4 | ℤ^3×2	6
++a	a_{0}	2	a₀×5 | a_0×1	6
++τ	τ^{-1}	2	τ⁻¹×5 | τ^{-1}×1	6
++ζ	ζ^{2}	2	ζ²×4 | ζ^2×2	6
++Σ	Σ_{i=0}^{6}	2	Σ_{i=0}^{6}×4 | Σ_{i=0}^6×1	5
++p	p_{t-1}	2	p_{t−1}×3 | p_{t-1}×2	5
++d	d_{n-1}	2	d_{n−1}×4 | d_{n-1}×1	5
++F	F_{2}^{37}	2	F₂³⁷×4 | F_2^37×1	5
++t	t^{3}	2	t^3×3 | t³×2	5
++t	t^{4}	2	t^4×3 | t⁴×2	5
++t	t^{5}	2	t^5×3 | t⁵×2	5
++T	T_{c}	2	T_c×3 | T_{c}×2	5
++e	e_{i-1}	2	e_{i-1}×4 | e_{i−1}×1	5
++δ	δ_{ab}	2	δ_{ab}×4 | δ_ab×1	5
++x	x^{24}	2	x^24×3 | x²⁴×1	4
++m	m_{n′}	2	m_{n′}×2 | m_{n'}×2	4
++h	h_{0}	2	h_0×3 | h₀×1	4
++s	s_{4}	2	s_4×3 | s₄×1	4
++F	F^{4}	2	F⁴×2 | F^4×2	4
++φ	φ_{2}	2	φ₂×3 | φ_2×1	4
++T	T_{u}	2	T_u×3 | T_{u}×1	4
++a	a_{6}	2	a₆×3 | a_6×1	4
++x	x^{17}	2	x^17×2 | x¹⁷×1	3
++w	w_{1}	2	w_1×2 | w₁×1	3
++m	m_{3}	2	m_3×2 | m₃×1	3
++Σ	Σ_{r≤j}	2	Σ_{r≤j}×2 | Σ_{r ≤ j}×1	3
++d	d_{3}	2	d₃×2 | d_3×1	3
++s	s_{i}^{2}	2	s_i²×2 | s_i^2×1	3
++F	F_{37}^{6}	2	F_37^6×2 | F₃₇⁶×1	3
++Ω	Ω_{2}	2	Ω₂×2 | Ω_2×1	3
++x	x^{23}	2	x²³×1 | x^23×1	2
++x	x^{22}	2	x²²×1 | x^22×1	2
++K	K^{2}	2	K²×1 | K^2×1	2
++m	m^{7}	2	m^7×1 | m⁷×1	2
++P	P_{1}	2	P₁×1 | P_1×1	2
++Σ	Σ_{r>max(a,b)}	2	Σ_{r>max(a,b)}×1 | Σ_{r > max(a,b)}×1	2
++Σ	Σ_{g∈G}	2	Σ_{g ∈ G}×1 | Σ_{g∈G}×1	2
++t	t_{n+1}^{2}	2	t_{n+1}^2×1 | t_{n+1}²×1	2
++e	e_{4}	2	e₄×1 | e_4×1	2
+diff --git a/reports/duplicate_tokens/R4_homonyms.tsv b/reports/duplicate_tokens/R4_homonyms.tsv
+new file mode 100644
+index 0000000..be3c3bf
+--- /dev/null
++++ b/reports/duplicate_tokens/R4_homonyms.tsv
+@@ -0,0 +1,11 @@
++kind	label	meanings	file	line	evidence
++06 statement			Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md	95	"**הקשר קובע:** ""S"" ואחריו מספר 1–5 הוא חוק שימור כשהוא מופיע בתוך {S1–S5} של 𝓢, ומשטר בכל מקום אחר. ל-T שתי משמעויות: שכבת הזמן, ו-x₅. ‏Θ בסקריפטי הניתוח הגאומטרי משמש גם כיחס סינון, וזה שימוש משני שאינו הגדרת המערכת. בפלטים של המאגר Mor יש ל-Γ שתי משמעויות נוספות: ‏Γ^{out} (אלפבית הפלט של אוטומט, Γ = D) ו-Γ^{pairs} (‏1,748 זוגות המעבר). אף אחת מהן אינה פונקציית המעבר."
++titi2 symbol equals an 06 first-cell symbol	Q	2			titi2: Q_code, Y_code (המשתנים Q ו-Y בקוד של chk-E4 ו-chk-E5, כפי שנכתבו שם (הקשר ל) [06:215]  ##  06: x₁, x₂, x₃, x₄, x₅, x₆ [06:82]
++titi2 symbol equals an 06 first-cell symbol	Y	2			titi2: Q_code, Y_code (המשתנים Q ו-Y בקוד של chk-E4 ו-chk-E5, כפי שנכתבו שם (הקשר ל) [06:215]  ##  06: x₁, x₂, x₃, x₄, x₅, x₆ [06:82]
++titi2 symbol mapped to several 06 symbols (§1.4)	d	2			ε = e_a − e_b (וקטור שורש (דילול נקודות אמצע)) [06:198] || d_J, d_Ham (מרחק בגרף ג'ונסון J(37, 6); מרחק המינג) [06:209]
++titi2 symbol equals an 06 first-cell symbol	m	2			titi2: ν (מודולוס בבדיקות הקונגרואנציה) [06:197]  ##  06: וקטור הפערים של x ∪ {C}. m = Φ(x, C) ∈ ℤ⁸ [06:149]
++titi2 symbol equals an 06 first-cell symbol	q	2			titi2: q_n = ⌊h_n/7⌋ (מספר השבועות השלמים במרווח (§3.3)) [06:230]  ##  06: מספר השבועות השלמים במרווח [06:157]
++titi2 symbol mapped to several 06 symbols (§1.4)	t	2			u (אינדקס סכימה בסכומי קידומת) [06:205] || מספר הרשומה n בבדיקות (אינדקס הרשומה ב-z_n, h_n, φ_n של הבדיקות) [06:220]
++titi2 symbol equals an 06 first-cell symbol	t	3			titi2: u (אינדקס סכימה בסכומי קידומת) [06:205] || מספר הרשומה n בבדיקות (אינדקס הרשומה ב-z_n, h_n, φ_n של הבדיקות) [06:220]  ##  06: t ∈ ℤ הוא המספר הסידורי של היום. t_n הוא היום של רשומה n (הג [06:110]
++titi2 symbol equals an 06 first-cell symbol	λ	2			titi2: ξ (משתנה הפולינום האופייני) [06:206]  ##  06: המשקולות של Ψ_Θ. לא קבועות במאגר [06:227]
++titi2 symbol equals an 06 first-cell symbol	φ	2			titi2: φ_gold (יחס הזהב, 1.618034) [06:217]  ##  06: היום בשבוע. המוסכמה הקנונית: §3.2 [06:112]
+diff --git a/reports/duplicate_tokens/SUMMARY.md b/reports/duplicate_tokens/SUMMARY.md
+new file mode 100644
+index 0000000..2b3894f
+--- /dev/null
++++ b/reports/duplicate_tokens/SUMMARY.md
+@@ -0,0 +1,112 @@
++# כפילויות של תוויות ואסימונים לאותו מושג
++
++**המקור היחיד:** חמשת הקבצים שהעלית: `ALL_TOKENS_occurrences.tsv`, `ALL_TOKENS_definitions.tsv`, `ALL_TOKENS.md`, `all_tokens.py` ו-`build_doc.py`.
++- לא נקרא שום קובץ מהמאגר.
++- לא בוצע שום חישוב על הנתונים.
++- הקביעה "אותו מושג" נשענת רק על שורה מצוטטת מתוך 06 שמציבה את שני הסימונים זה לצד זה, או מצהירה עליהם ב-≡.
++- הקוד שהפיק את הדוחות: `find_dups.py`, ‏`python3 -I find_dups.py <תיקיית ההעלאות> out`.
++
++## סיכום
++
++| דוח | מה נמצא | מספר |
++|---|---|---|
++| R1 | זוגות סימונים שהוצהרו ב-06 כשקולים | 48 שורות. מהן: 18 בטבלת שתי המערכות (§1.1), ‏22 בטבלת titi2 (§1.4), ‏7 תאים עם ≡ או /, ו-1 שם עמודה בנתונים הגולמיים (C = `Abc`) |
++| R1b | הצהרות `A ≡ B` בין קודי חוקים ושמות בכל הקורפוס | 11 זוגות |
++| R2 | אותו סמל שהחילוץ פיצל לשני סמלי בסיס, רק בגלל הקידוד | 19 קבוצות |
++| R3 | אותו אסימון בכמה כתיבים בתוך סמל בסיס אחד | 255 קבוצות (248 בשני כתיבים, 7 בשלושה), ‏29,674 מופעים |
++| R4 | תווית אחת לכמה מושגים, לפי 06 עצמו | 10 שורות |
++
++## R1: כפילויות מוצהרות (שני שמות למושג אחד)
++
++**חוקים ופונקציית המעבר** (ב-06 §1.1, ‏§1.2 ו-§7–§10):
++
++| מערכת א | מערכת ב | מופעים א | מופעים ב |
++|---|---|---|---|
++| Z1–Z4 | ZT1–ZT4 | 285 | 140 |
++| S1–S5 (כחוקים) | SH1–SH5 | 12,531, **כולל המשטרים S1–S5** | 105 |
++| Y1–Y2 | YC1–YC2 | 61 | 25 |
++| A1 | AP1 | 1,254 | 246 |
++| D1 | DN1 | 546 | 91 |
++| Γ | Θ | 359 | 674 |
++| T (שכבה) | 𝒯 | 2,369, **כולל T = x₅** | 73 |
++
++**רכיבים וסימונים:**
++- Q, W, E, R, T, Y ‏≡ x₁…x₆
++- ‏H_{r,k} ≡ Hol_{r,k}
++- ‏L_{r,k}, U_{r,k} ≡ lo_{r,k}, hi_{r,k}
++- ‏b(n) ≡ beg(n)
++- ‏S (תמונה) ≡ ImΦ
++- ‏S_dup ≡ D_dup
++- ‏A_j, P_j, e_j ≡ Amat_j, Perm_j, off_j
++- ‏D_j ≡ Cell_j
++- ‏D₇ ≡ Dih₇
++- ‏S_7 ≡ Sym₇
++- ‏δs ≡ Δs ≡ Δg, ו-δg ≡ Δg
++- ‏C ≡ `Abc`
++
++**מ-titi2 (‏§1.4):** 22 זוגות. כל זוג מציב סימן של 06 מול הסימן המקורי של titi2. למשל:
++- ‏ν ↔ m
++- ‏ε ↔ d
++- ‏β ↔ b
++- ‏ξ ↔ λ
++- ‏ζ ↔ z
++- ‏u ↔ t
++- ‏n_c ↔ M
++- ‏binom ↔ C(a, b)
++- ‏Tight(m) ↔ T(m)
++
++הרשימה המלאה ב-`R1_declared_synonyms.tsv`.
++
++**הערה על הספירות:** "×0" פירושו שהכתיב הזה לא נחשב אסימון לפי הכללים של `all_tokens.py`. למשל `Abc`, ‏`beg(n)` ו-`ImΦ` לא נתפסים. זה לא אומר שהם לא מופיעים בקורפוס. ב-S# וב-T הספירה מערבבת כמה מושגים, ראו R4.
++
++## R2: פיצול שנובע רק מהקידוד (19 קבוצות)
++
++- **ℤ כ-Unicode מול `\mathbb{Z}`** (2,373 מול 46). אותו דבר ב-ℚ, ‏ℝ, ‏𝔽 ו-𝕊.
++- **𝒳, 𝒯, 𝒮, ℛ כ-Unicode מול `\mathcal`.**
++- **קוד חוק מול גופן LaTeX:** ‏`SH#` מול `\mathrm{SH}` (105 מול 12), ‏`AP#` מול `\mathrm{AP}` (246 מול 10).
++- **מילת אופרטור מול גופן LaTeX:** ‏`rank` מול `\mathrm{rank}`, ו-`\mathrm{beg}` מול `\operatorname{beg}`.
++- **מזהי קוד שנבדלים רק בגודל אותיות:** ‏`H_H_DIL` מול `h_h_dil`, ‏`P_poly_c1_q010_data` מול `p_…`.
++- **מקף מול מינוס:** ‏`U_{N_A-6,N_A}` מול `U_{N_A−6,N_A}`.
++- **רווח:** ‏`T_{C_n,h_n}` מול `T_{C_n, h_n}`.
++
++**מקור הפיצול:** ב-`all_tokens.py` שורות 46–53 (הפונקציה `base`), שם הגופן נשמר בתוך סמל הבסיס. בשורה 60 הנרמול של הכתיב מבוטל במפורש (`and False`).
++
++## R3: אותו אסימון בכמה כתיבים (255 קבוצות)
++
++- **הקבוצות הגדולות:**
++  - ‏m_n / mₙ ‏(2,264)
++  - ‏Δ_6 / Δ₆ ‏(2,102)
++  - ‏P₁₂₈ / P_128 / P_{128} ‏(2,030)
++  - ‏j_n / jₙ
++  - ‏C_n / Cₙ
++  - ‏Δ_7 / Δ₇
++  - ‏x₆ / x_6
++  - ‏x₄ / x_4 / x_{4}
++- **כלל הנרמול (שלי):**
++  - כתב תחתי ועילי ב-Unicode מומר ל-`_{…}` ול-`^{…}`.
++  - סוגריים מסולסלים סביב אינדקס מאוחדים.
++  - מינוס מומר למקף.
++  - רווחים וסימני RTL נמחקים.
++  - פריים ואפוסטרוף מאוחדים.
++
++## R4: תווית אחת לכמה מושגים
++
++- **06 שורה 95, "הקשר קובע":**
++  - "S" עם מספר 1–5 הוא חוק שימור בתוך 𝓢, ומשטר בכל מקום אחר.
++  - ל-T שתי משמעויות: שכבת הזמן, ו-x₅.
++  - ‏Θ בסקריפטים (המשך השורה בקובץ).
++- **סימן של titi2 שמשמש לשני מושגים:**
++  - ‏`d` = ε וגם d_J/d_Ham.
++  - ‏`t` = u וגם אינדקס הרשומה בבדיקות.
++- **סימן של titi2 שזהה לסימן אחר ב-06:**
++  - ‏`m` (מודולוס) מול m = Φ(x, C).
++  - ‏`λ` (משתנה הפולינום) מול λ (המשקולות של Ψ_Θ).
++  - ‏`φ` (יחס הזהב) מול φ (היום בשבוע).
++  - ‏`Q`, ‏`Y` של chk-E4 ו-chk-E5 מול x₁, x₆ (פתוח, P8).
++- **חריג:** השורה של `q` תואמת את הכלל המכני, אבל המשמעות זהה בשני המקומות (מספר השבועות השלמים). לכן זו כפילות סימון (q מול q_n), לא הומונים.
++
++## מגבלות
++
++- **מספרי השורות** נלקחו כפי שהם מופיעים בקבצים. יש שתי גרסאות של 06: ‏modest-cray עם 347 שורות הגדרה, ו-titi3. בנוסף, `ALL_TOKENS.md` מצטט את 06 מהעותק שהיה קיים בזמן שהופק.
++- **R1 מכסה רק שורות מ-06 שנכנסו לקבצים** כ"שורות הגדרה" או כ"שורות ב-06". שורות 86, ‏88 ו-94 של §1.1 לא נמצאות בקבצים, ולכן לא נבדקו.
++- **R1b מוגבל להצהרות `≡` בין קודים ושמות.** הצהרות `≡` אחרות בקבצים הן קונגרואנציות (mod), ולכן לא נכללו.
+diff --git a/reports/duplicate_tokens/duplicate_tokens_report.zip b/reports/duplicate_tokens/duplicate_tokens_report.zip
+new file mode 100644
+index 0000000..cc71f0d
+Binary files /dev/null and b/reports/duplicate_tokens/duplicate_tokens_report.zip differ
+diff --git a/reports/duplicate_tokens/find_dups.py b/reports/duplicate_tokens/find_dups.py
+new file mode 100644
+index 0000000..ec1cf0b
+--- /dev/null
++++ b/reports/duplicate_tokens/find_dups.py
+@@ -0,0 +1,147 @@
++r"""Duplicate labels/tokens for one concept — built ONLY from the 5 uploaded files (no repository, no new computation on data).
++Inputs: ALL_TOKENS_occurrences.tsv, ALL_TOKENS_definitions.tsv, ALL_TOKENS.md (all_tokens.py / build_doc.py = their generators).
++R1 declared synonyms   : rows of robot/06 quoted in the inputs that put two notations of one concept side by side
++                          (§1.1 two-system table; first cell with '≡' or ' / '; §1.4 table: 06 symbol | meaning | titi2 symbol).
++R2 split base symbols  : base symbols that the extractor keeps apart although they differ only in encoding
++                          (font macro name, \mathrm vs \operatorname, LaTeX vs Unicode code, hyphen vs minus, spaces, letter case).
++R3 variant spellings   : inside one base symbol, variants that differ only in encoding (Unicode sub/superscript vs _ / ^,
++                          braces, hyphen vs minus, spaces, prime vs apostrophe).
++R4 homonyms            : one label used for several concepts, as stated in 06 itself (line 'הקשר קובע', §1.4 third column).
++Normalisation rules are MINE and are printed in SUMMARY.md."""
++import csv, re, collections, sys, os
++csv.field_size_limit(10**9)
++U = sys.argv[1]; OUT = sys.argv[2]
++f_occ, f_def, f_md = (os.path.join(U, n) for n in ('e5e5a23d-ALL_TOKENS_occurrences.tsv', 'dea0d33e-ALL_TOKENS_definitions.tsv', '70236ecb-ALL_TOKENS.md'))
++occ = list(csv.DictReader(open(f_occ, encoding='utf-8'), delimiter='\t'))
++DEF = list(csv.reader(open(f_def, encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE, escapechar='\\'))[1:]
++MD = open(f_md, encoding='utf-8').read().split('\n')
++def variants(row):
++    out = {}
++    for it in row['variants_by_count'].split('; '):
++        if '×' in it:
++            v, n = it.rsplit('×', 1)
++            if n.isdigit(): out[v] = int(n)
++    return out
++V = {r['base_symbol']: variants(r) for r in occ}
++OCC = {r['base_symbol']: int(r['occurrences']) for r in occ}
++SPELL = collections.Counter()
++for b, vs in V.items():
++    for v, n in vs.items(): SPELL[v] += n
++def w(name, head, rows):
++    with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
++        wr = csv.writer(f, delimiter='\t', lineterminator='\n'); wr.writerow(head); wr.writerows(rows)
++cells = lambda l: [c.strip().strip('*').strip().replace('‏', '') for c in l.strip().strip('|').split('|')]
++# ---------------------------------------------------------------- R1
++rows06 = {}
++for r in DEF:
++    if '06_LAWS_DEFINITIONS_S.md' in r[3] and r[5].lstrip().startswith('|'):
++        rows06.setdefault(r[5], (r[3].split(' (+')[0], int(r[4])))
++for l in MD:
++    m = re.match(r'\s*- 06:(\d+): (\|.*)$', l)
++    if m: rows06.setdefault(m.group(2), ('robot/06 (as quoted in ALL_TOKENS.md)', int(m.group(1))))
++def split0(s):
++    out, d, cur = [], 0, ''
++    for ch in s:
++        if ch in '({[': d += 1
++        if ch in ')}]': d -= 1
++        if ch in ',;' and d == 0: out.append(cur.strip()); cur = ''
++        else: cur += ch
++    return [p for p in out + [cur.strip()] if p]
++def expand(p):
++    p = re.sub(r'\s*\((כחוקים|שכבה|חבורות|תמונה)\)', '', p).strip()
++    m = re.fullmatch(r'([A-Z]{1,2})(\d)–[A-Z]{1,2}(\d)', p)
++    return [f'{m.group(1)}{i}' for i in range(int(m.group(2)), int(m.group(3)) + 1)] if m else [p]
++def cnt(sym):
++    parts = [q for p in split0(sym) for q in expand(p)]
++    return '; '.join(f'{p}×{SPELL[p]}' for p in parts)
++R1 = []
++for t, (src, ln) in sorted(rows06.items(), key=lambda kv: kv[1][1]):
++    c = cells(t)
++    if len(c) >= 2 and c[0] == 'C' and 'Abc' in c[1] and ln < 260:
++        R1.append(['§2 raw-data column name', 'C', c[1].strip('`'), c[2][:120] if len(c) > 2 else '', cnt('C'), cnt(c[1].strip('`')), src, ln, t[:300]])
++    elif ln < 100 and len(c) == 3 and re.fullmatch(r'(Z1–Z4|M1–M4|S1–S5.*|Y1–Y2|A1|D1|Γ|T \(שכבה\)|Q, W, E, R, T, Y|H_\{r,k\}.*|L_\{r,k\}.*|b\(n\)|S \(תמונה\).*|A_j.*|D_j|D₇.*|S_7.*|δs.*)', c[0]):
++        R1.append(['§1.1 two-system table', c[0], c[1], c[2], cnt(c[0]), cnt(c[1]), src, ln, t[:300]])
++    elif len(c) >= 2 and len(c[0]) <= 25 and re.search(r'≡| / ', c[0]) and '(mod' not in c[0]:
++        a, b = re.split(r'\s*≡\s*|\s+/\s+', c[0], maxsplit=1)
++        R1.append(['first cell with ≡ or /', a, b, c[1][:120], cnt(a), cnt(b), src, ln, t[:300]])
++    elif len(c) == 3 and 180 <= ln <= 240 and c[2] not in ('—', '-', '') and len(c[2]) <= 24:
++        R1.append(['§1.4: 06 symbol vs titi2 symbol', c[0], c[2], c[1][:120], cnt(c[0]), cnt(c[2]), src, ln, t[:300]])
++seen = set(); R1u = []
++for r in R1:
++    k = (r[0], r[1], r[2])
++    if k not in seen: seen.add(k); R1u.append(r)
++w('R1_declared_synonyms.tsv', ['kind', 'notation_A', 'notation_B', 'concept (06 text)', 'occurrences_A', 'occurrences_B', 'file', 'line', 'line_text'], R1u)
++# corpus-wide '≡' between two law/notation codes (not congruences)
++CODES = r'(?:[A-Z]{1,2}\d–[A-Z]{1,2}\d|Z\d|ZT\d|M\d|S\d|SH\d|Y\d|YC\d|A1|AP1|D1|DN1|Γ|Θ|[A-Z]\d–[A-Z]\d|[A-Z]{1,2}\d–[A-Z]{1,2}\d|δg|Δg|δs|Δs|beg\(n\)|b\(n\))'
++eq = collections.defaultdict(lambda: [0, None])
++for r in DEF:
++    for a, b in re.findall(r'(?<![\w])(' + CODES + r')\s*≡\s*(' + CODES + r')(?![\w])', r[5]):
++        if a != b:
++            e = eq[(a, b)]; e[0] += 1; e[1] = e[1] or (r[3].split(' (+')[0], r[4], r[5][:240])
++w('R1b_equivalence_statements_corpus.tsv', ['A', 'B', 'definition_lines_with_A≡B', 'first_file', 'line', 'line_text'],
++  [[a, b, n, *ex] for (a, b), (n, ex) in sorted(eq.items(), key=lambda kv: -kv[1][0])])
++# ---------------------------------------------------------------- R2
++FAM = {'bb': 'bb', 'mathbb': 'bb', 'cal': 'cal', 'mathcal': 'cal', 'mathscr': 'cal', 'mathrm': 'rm', 'operatorname': 'rm', 'frak': 'frak', 'mathfrak': 'frak', 'math': 'math'}
++def nbase(b):
++    m = re.fullmatch(r'(.+?) \((\w+)\)', b)
++    if m:
++        s, fam = m.group(1), FAM.get(m.group(2), m.group(2))
++        if fam == 'rm' and s in ('SH', 'AP'): return s + '#'          # \mathrm{SH}_1 = SH1 (law code)
++        if fam == 'rm': return s                                       # \mathrm{rank} = rank operator
++        return f'{s} ({fam})'
++    return b.replace('−', '-').replace(' ', '').lower() if '_' in b else b
++G2 = collections.defaultdict(list)
++for b in OCC: G2[nbase(b)].append(b)
++R2 = []
++for k, bs in sorted(G2.items(), key=lambda kv: -sum(OCC[b] for b in kv[1])):
++    if len(bs) > 1:
++        R2.append([k, len(bs), ' | '.join(f'{b}×{OCC[b]}' for b in sorted(bs, key=lambda b: -OCC[b])), sum(OCC[b] for b in bs)])
++w('R2_split_base_symbols.tsv', ['normalised_symbol', 'base_keys', 'base_keys_with_occurrences', 'total'], R2)
++# ---------------------------------------------------------------- R3
++SUB = dict(zip('₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜᵢᵣᵤᵥⱼ', '0123456789+-=()aeoxhklmnpstiruvj'))
++SUP = dict(zip('⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ', '0123456789+-=()ni'))
++def nvar(v):
++    v = v.replace('−', '-').replace('’', '′').replace("'", '′').replace(' ', '').replace('‏', '')
++    out, i = '', 0
++    while i < len(v):
++        ch = v[i]
++        if ch in SUB or ch in SUP:
++            tab, mark = (SUB, '_') if ch in SUB else (SUP, '^'); s = ''
++            while i < len(v) and v[i] in tab: s += tab[v[i]]; i += 1
++            out += mark + '{' + s + '}'; continue
++        out += ch; i += 1
++    out = re.sub(r'([_^])([A-Za-z0-9])(?![A-Za-z0-9{])', r'\1{\2}', out)          # x_6 -> x_{6}
++    out = re.sub(r'([_^])([A-Za-z0-9]{2,4})(?![A-Za-z0-9])', r'\1{\2}', out)        # x_eff -> x_{eff}
++    return out
++R3 = []
++for b, vs in V.items():
++    g = collections.defaultdict(dict)
++    for v, n in vs.items(): g[nvar(v)][v] = n
++    for k, d in g.items():
++        if len(d) > 1:
++            R3.append([b, k, len(d), ' | '.join(f'{v}×{n}' for v, n in sorted(d.items(), key=lambda t: -t[1])), sum(d.values())])
++R3.sort(key=lambda r: -r[4])
++w('R3_variant_spellings.tsv', ['base_symbol', 'normalised_form', 'spellings', 'spellings_with_occurrences', 'total'], R3)
++# ---------------------------------------------------------------- R4
++R4 = []
++for t, (src, ln) in rows06.items():
++    if 'הקשר קובע' in t: R4.append(['06 statement', '', '', src, ln, t[:600]])
++for t, (src, ln) in rows06.items():
++    if 'הקשר קובע' not in t:
++        pass
++dec = [r for r in DEF if '06_LAWS_DEFINITIONS_S.md' in r[3] and 'הקשר קובע' in r[5]]
++for r in dec[:1]: R4.append(['06 statement', '', '', r[3].split(' (+')[0], r[4], r[5][:600]])
++t2 = collections.defaultdict(list)
++first06 = collections.defaultdict(list)
++for r in R1u:
++    if r[0].startswith('§1.4'):
++        for s in split0(r[2]): t2[s.strip()].append(f"{r[1]} ({r[3][:60]}) [06:{r[7]}]")
++for t, (src, ln) in rows06.items():
++    c = cells(t)
++    if c and c[0] and ln < 240:
++        for s in split0(c[0]): first06[s.strip()].append(f"{c[1][:60] if len(c) > 1 else ''} [06:{ln}]")
++for s, lst in sorted(t2.items()):
++    if len(lst) > 1: R4.append(['titi2 symbol mapped to several 06 symbols (§1.4)', s, len(lst), '', '', ' || '.join(lst)])
++    if s in first06: R4.append(['titi2 symbol equals an 06 first-cell symbol', s, len(lst) + len(first06[s]), '', '', 'titi2: ' + ' || '.join(lst) + '  ##  06: ' + ' || '.join(sorted(set(first06[s])))])
++w('R4_homonyms.tsv', ['kind', 'label', 'meanings', 'file', 'line', 'evidence'], R4)
++print('R1', len(R1u), 'R1b', len(eq), 'R2', len(R2), 'R3', len(R3), 'R4', len(R4))
+-- 
+2.43.0
+

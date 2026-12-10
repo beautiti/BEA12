@@ -1,0 +1,54 @@
+{
+ "new label": {
+  "rejected": true,
+  "errors": [
+   "token F01.T01: label 'NEW.label' not in closed dictionary",
+   "token F01.T01: classified without explicit population"
+  ]
+ },
+ "missing token": {
+  "rejected": true,
+  "errors": [
+   "token F01.T01: required token missing"
+  ]
+ },
+ "new token": {
+  "rejected": true,
+  "errors": [
+   "token F99.T01: token not in schema (new token)"
+  ]
+ },
+ "computed law without source": {
+  "rejected": true,
+  "errors": [
+   "law D2.weekday_law (ALL_4558): computed law without script",
+   "law D2.weekday_law (ALL_4558): computed law without output_file",
+   "law D2.weekday_law (ALL_4558): computed law without locator"
+  ]
+ },
+ "formal law without tag": {
+  "rejected": true,
+  "errors": [
+   "law D1.dyn (REGIME_r): formal law without tag",
+   "law D1.dyn: formal tag '' not allowed"
+  ]
+ },
+ "label without population": {
+  "rejected": true,
+  "errors": [
+   "token F01.T01: classified without explicit population"
+  ]
+ },
+ "number without population": {
+  "rejected": true,
+  "errors": [
+   "number N01: population '' not explicit/allowed"
+  ]
+ },
+ "merge of non-identical keys (F01+F12)": {
+  "rejected": true,
+  "errors": [
+   "formula F01: merged with F12 although keys are not bit-identical"
+  ]
+ }
+}

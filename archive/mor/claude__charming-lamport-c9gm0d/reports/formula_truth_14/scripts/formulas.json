@@ -1,0 +1,60 @@
+{
+ "_note": "14 הנוסחאות כפי שנמסרו (מחרוזת LaTeX מילולית). patterns = ביטויים רגולריים שמחפשים מופע של התבנית בשם המשמעות (item) ובציטוט המילולי (verbatim_quote) של INVENTORY.tsv מתוך truth_v2. test_links = שיוך מבני בין בדיקה מחושבת (per_population_tests.tsv) לנוסחה; diff_tags מתוך sm_tags_for_differences בלבד.",
+ "formulas": [
+  {"id": "F01", "latex": "x_{t+1} = F(x_t, u_t) או s' = \\delta(s, \\sigma)",
+   "patterns": ["_\\{?n\\s*\\+\\s*1\\}?\\s*=\\s*[^\\s=(]{1,8}\\s*\\([^,()]+,[^()]+\\)", "δ\\w*\\s*\\(\\s*[sq]\\w*\\s*,\\s*σ"]},
+  {"id": "F02", "latex": "\\frac{dx}{dt} = f(x(t)), \\quad x(t_0) = x_0",
+   "patterns": ["dx\\s*/\\s*dt", "\\\\frac\\s*\\{\\s*d", "ẋ", "\\bd\\s*/\\s*dt", "זמן רציף", "continuous[- ]time", "x\\(t_0\\)", "x\\(t₀\\)"]},
+  {"id": "F03", "latex": "x_{t+1} = \\arg\\min_{c \\in M_t} \\Phi(c, x_t, t)",
+   "patterns": ["arg\\s*min", "arg\\s*max", "argmin", "argmax"]},
+  {"id": "F04", "latex": "s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K",
+   "patterns": ["\\(\\s*[^()]*\\+[^()]*\\)\\s*mod", "_\\{?n\\s*\\+\\s*1\\}?\\s*[=≡][^;]*mod", "⁺\\s*=[^;]*\\+[^;]*mod", "Δ\\w+\\s*≡\\s*Δ\\w+"]},
+  {"id": "F05", "latex": "s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K",
+   "patterns": ["\\(\\s*[^()]*\\+[^()]*\\)\\s*mod", "_\\{?n\\s*\\+\\s*1\\}?\\s*[=≡][^;]*mod", "⁺\\s*=[^;]*\\+[^;]*mod", "Δ\\w+\\s*≡\\s*Δ\\w+"]},
+  {"id": "F06", "latex": "s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K",
+   "patterns": ["\\(\\s*[^()]*\\+[^()]*\\)\\s*mod", "_\\{?n\\s*\\+\\s*1\\}?\\s*[=≡][^;]*mod", "⁺\\s*=[^;]*\\+[^;]*mod", "Δ\\w+\\s*≡\\s*Δ\\w+"]},
+  {"id": "F07", "latex": "g(s, c) = \\begin{cases} g_1(s) & \\text{if } P(s, c) \\\\ g_2(s) & \\text{if } \\neg P(s, c) \\end{cases}",
+   "patterns": ["C\\s*∉\\s*x\\s*/\\s*C\\s*≤", "S1\\s*(\\.\\.|–|-|…)\\s*S7[^S]*S8", "piecewise", "לפי מקרים", "לפי משטר", "משבצות נומינליות"]},
+  {"id": "F08", "latex": "\\forall x \\in X, \\forall y_1, y_2 \\in Y : \\big(y_1 = f(x) \\land y_2 = f(x)\\big) \\implies y_1 = y_2",
+   "patterns": ["דטרמיניסט", "determinis"]},
+  {"id": "F09", "latex": "\\delta : S \\times \\Sigma \\to S, \\quad s' = \\delta(s, \\sigma)",
+   "patterns": ["[QS]\\s*[×x]\\s*Σ\\s*→\\s*[QS](?![\\w(])", "δ_A"]},
+  {"id": "F10", "latex": "\\delta : S \\times \\Sigma \\to \\mathcal{P}(S) / P(s' \\mid s) = \\mathbb{P}(S_{t+1} = s' \\mid S_t = s)",
+   "patterns": ["𝒫\\s*\\(", "→\\s*P\\s*\\(\\s*[QS]\\s*\\)", "מרקוב", "markov", "\\bP\\s*\\(\\s*[^()|]+\\|"]},
+  {"id": "F11", "latex": "y = f(x)",
+   "patterns": ["↦", "(?<![\\w])[A-Za-zΑ-ωΦΨΓΘπτμσρδλ𝒯]\\w{0,6}\\s*:\\s*[^:→;]{1,40}→"]},
+  {"id": "F12", "latex": "x_{t+1} = F(x_t, u_t)",
+   "patterns": ["_\\{?n\\s*\\+\\s*1\\}?\\s*=\\s*[^\\s=(]{1,8}\\s*\\([^,()]+,[^()]+\\)"]},
+  {"id": "F13", "latex": "\\frac{dx}{dt} = f(x(t)), \\quad x(t_0) = x_0",
+   "patterns": ["dx\\s*/\\s*dt", "\\\\frac\\s*\\{\\s*d", "ẋ", "\\bd\\s*/\\s*dt", "זמן רציף", "continuous[- ]time", "x\\(t_0\\)", "x\\(t₀\\)"]},
+  {"id": "F14", "latex": "x_{t+1} = \\arg\\min_{c \\in M_t} \\Phi(c, x_t, t)",
+   "patterns": ["arg\\s*min", "arg\\s*max", "argmin", "argmax"]}
+ ],
+ "test_links": [
+  {"test": "weekday_eq", "ids": ["MEA-576a59fe", "MEA-cc968b07", "MEA-54c6216b"], "formulas": {
+     "F01": {"binding": "x = φ_n, u = h_n, F(x, u) = (x + u) mod 7", "diff_tags": []},
+     "F12": {"binding": "x = φ_n, u = h_n, F(x, u) = (x + u) mod 7", "diff_tags": []},
+     "F04": {"binding": "s = φ, Δ = h, K = 7", "diff_tags": ["[אובייקט]"], "diff_note": "בנוסחה Δ(s_t) היא פונקציה של המצב; כאן h_n הוא קלט חיצוני ולא פונקציה של φ_n"},
+     "F05": {"binding": "s = φ, Δ = h, K = 7", "diff_tags": ["[אובייקט]"], "diff_note": "בנוסחה Δ(s_t) היא פונקציה של המצב; כאן h_n הוא קלט חיצוני ולא פונקציה של φ_n"},
+     "F06": {"binding": "s = φ, Δ = h, K = 7", "diff_tags": ["[אובייקט]"], "diff_note": "בנוסחה Δ(s_t) היא פונקציה של המצב; כאן h_n הוא קלט חיצוני ולא פונקציה של φ_n"},
+     "F09": {"binding": "S = ℤ/7, Σ = ערכי h, δ(s, σ) = (s + σ) mod 7", "diff_tags": []},
+     "F11": {"binding": "x = (φ_n, h_n), y = φ_{n+1}", "diff_tags": []}}},
+  {"test": "dz_dC", "ids": ["MEA-439575cb", "MEA-0d27d610"], "formulas": {
+     "F04": {"binding": "s = C − 1, Δ = Δz, K = 7", "diff_tags": ["[אובייקט]", "[קידוד]"], "diff_note": "Δz הוא קלט ולא פונקציה של s; z = K_r·colex + (C − 1) תלוי ב-K_r של המשטר"},
+     "F05": {"binding": "s = C − 1, Δ = Δz, K = 7", "diff_tags": ["[אובייקט]", "[קידוד]"], "diff_note": "Δz הוא קלט ולא פונקציה של s; z = K_r·colex + (C − 1) תלוי ב-K_r של המשטר"},
+     "F06": {"binding": "s = C − 1, Δ = Δz, K = 7", "diff_tags": ["[אובייקט]", "[קידוד]"], "diff_note": "Δz הוא קלט ולא פונקציה של s; z = K_r·colex + (C − 1) תלוי ב-K_r של המשטר"}}},
+  {"test": "z_mod7", "ids": ["MEA-439575cb", "MEA-0d27d610"], "formulas": {
+     "F11": {"binding": "x = z, y = C = (z mod 7) + 1", "diff_tags": ["[קידוד]"], "diff_note": "z = K_r·colex(sorted x) + (C − 1), K_r מטבלת 06 §3.2"}}},
+  {"test": "Z2_slots", "ids": ["MEA-6846675d"], "formulas": {
+     "F07": {"binding": "c = משטר r; P(c) = r ∈ {S1..S7}; g₁ = {שלישי}; g₂ = {שלישי, שבת}", "diff_tags": []}}},
+  {"test": "M4_own", "ids": ["MEA-c6f47a01"], "formulas": {
+     "F07": {"binding": "c = משטר r; הנוסח של M4 נקבע לפי שורת המשטר ב-06 §3.2 (C ∉ x ב-S1, S3..S8; C ≤ x₂ ב-S2; C ≤ x₅ ב-S9; C ≤ x₄ ב-S10, S11)", "diff_tags": ["[אובייקט]"], "diff_note": "בנוסחה שני מקרים (P, ¬P); כאן ארבעה נוסחים לפי משטר"}}}
+ ],
+ "formal_links": [
+  {"id": "MEA-465c8e58", "formulas": {"F01": {"binding": "s_{n+1} = Γ(H_n, t_{n+1}); u = t_{n+1}", "diff_tags": ["[אובייקט]"], "diff_note": "הארגומנט הראשון הוא ההיסטוריה H_n ולא המצב x_t"},
+                                     "F12": {"binding": "s_{n+1} = Γ(H_n, t_{n+1}); u = t_{n+1}", "diff_tags": ["[אובייקט]"], "diff_note": "הארגומנט הראשון הוא ההיסטוריה H_n ולא המצב x_t"}}},
+  {"id": "MEA-382899b3", "formulas": {"F01": {"binding": "חוק D1 \"התקדמות הזמן\" — חוק הזמן של אותו מעבר", "diff_tags": ["[אובייקט]"], "diff_note": "הטבלה מגדירה את התקדמות הזמן, לא את F עצמה"}}},
+  {"id": "MEA-6846675d", "formulas": {"F07": {"binding": "Slot(r) לפי משטר", "diff_tags": []}}},
+  {"id": "MEA-c6f47a01", "formulas": {"F07": {"binding": "נוסח M4 לפי משטר", "diff_tags": ["[אובייקט]"]}}}
+ ]
+}

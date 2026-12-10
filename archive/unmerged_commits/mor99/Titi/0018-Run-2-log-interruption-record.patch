@@ -1,0 +1,23 @@
+From 6f40dd074dc4cd52670694df0fbe33e1d2ce601c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 20:05:35 +0000
+Subject: [PATCH 18/20] Run 2 log: interruption record
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel/SUPERVISOR_LOG.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/angel/SUPERVISOR_LOG.md b/angel/SUPERVISOR_LOG.md
+index f1b36e0..cc2fd8d 100644
+--- a/angel/SUPERVISOR_LOG.md
++++ b/angel/SUPERVISOR_LOG.md
+@@ -11,3 +11,4 @@
+ | 2026-12-01 15:51 | לבקשת המשתמשת Tomi1 הוחזר להשלמת הבדיקות שדרשו python-sat (בתיקייה Tomi1 בלבד, ללא קריאת Tomi2/Tomi3). |
+ | 2026-12-01 16:10 | ריצת הרקע של Tomi2 (k=17, לוח B) הסתיימה; Tomi2 עדכן את הדוחות שלו בהתאם. נשמר. |
+ | 2026-12-01 16:17 | לבקשת המשתמשת הופעלה מחדש ריצת Mealy k=17 קלט (φ,h) של Tomi2 ללא מגבלת זמן, כתהליך מנותק. פלט: Tomi2/computations/t2_c1e_out_k17_v0_notimeout.txt. מגבלת 1,200 השניות המקורית נקבעה בסקריפט של Tomi2. |
++| 2026-12-01 20:05 | הסשן הופעל מחדש. בעקבות זה נעצרו: הריצה החוזרת של Mealy k=17 (φ,h), שלא הספיקה להחזיר תוצאה, וריצות c8 של Tomi1. Tomi1 נעצר קודם לכן בגלל מגבלת שימוש של ה-API. ריצה 2 לא הושלמה, ו-Tomi3 לא הופעל. לפי בקשת המשתמשת, העבודה עברה לריצה 3 בענף titi2. |
+-- 
+2.43.0
+

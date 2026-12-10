@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Batch 9 Report</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1
+id="דוח-מדעי-ניתוח-אימות-ושחזור-של-18-המסמכים-geometric_study-גרסה-v6-אצווה-9">דו”ח
+מדעי: ניתוח, אימות ושחזור של 18 המסמכים (geometric_study, גרסה v6, אצווה
+9)</h1>
+<h3 id="האוכלוסייה-s11-בלבד-n-1749-n-0..1748-1748-צעדים">האוכלוסייה: S11
+בלבד (N = 1,749, ‏n = 0..1748, ‏1,748 צעדים)</h3>
+<p><strong>מטרת הדו”ח:</strong> לקבוע לגבי כל אחד מ-18 המסמכים: - מה הוא
+מחשב; - איזו טענה נשענת עליו; - האם הטענה אומתה, ובאיזו דרך: הרצה חוזרת,
+שחזור בלתי-תלוי, או הצלבה מספרית; - מה נשאר פתוח.</p>
+<p><strong>מעמד כל טענה</strong> מסומן באחד התגים הבאים:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>תג</th>
+<th>פירוש</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>[שוחזר-זהה]</strong></td>
+<td>הקוד הורץ כאן והפלט זהה בייט אחר בייט לפלט שנמסר</td>
+</tr>
+<tr class="even">
+<td><strong>[שוחזר-בלתי-תלוי]</strong></td>
+<td>אותו מספר חושב כאן בקוד אחר, שנכתב בנפרד</td>
+</tr>
+<tr class="odd">
+<td><strong>[הוצלב]</strong></td>
+<td>הערך תואם לערך שחושב בעבודה הקודמת שבמאגר</td>
+</tr>
+<tr class="even">
+<td><strong>[נמסר]</strong></td>
+<td>פלט שבעלת המחקר הריצה. נבדקו טביעת אצבע ושרשרת משמורת בלבד</td>
+</tr>
+<tr class="odd">
+<td><strong>[מוכח]</strong></td>
+<td>נובע ממשפט או מהגדרה</td>
+</tr>
+<tr class="even">
+<td><strong>[פתוח]</strong></td>
+<td>חסר מידע, או שתלוי בהחלטה</td>
+</tr>
+</tbody>
+</table>
+<p><strong>מגבלה כללית:</strong> קובץ הנתונים הגולמי
+<code>R1/data/jspreadsheet.xlsx</code> (sha <code>92ef2eb4…</code>) לא
+נמסר. לכן קודים שקוראים אותו (1, 3, 4, 6) לא הורצו כאן. הקודים שקוראים
+רק את פלט קוד 4 (5, 7) הורצו.</p>
+<hr />
+<h2 id="מצאי-ושרשרת-משמורת">1. מצאי ושרשרת משמורת</h2>
+<p>טביעת אצבע: sha256, 16 התווים הראשונים. “מקור” מציין אם הקובץ זהה
+לגרסה שכבר הייתה במאגר.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>קובץ</th>
+<th>סוג</th>
+<th>sha256</th>
+<th>מקור</th>
+<th>שרשרת משמורת</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>1_hull_certificate.py</code></td>
+<td>קוד</td>
+<td><code>450d342cb69b37ee</code></td>
+<td>זהה לגרסה הקודמת</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>1_hull_certificate.json</code></td>
+<td>פלט (תעודת P₁₂₈)</td>
+<td><code>955447d6546d6f0d</code></td>
+<td>זהה</td>
+<td>ה-sha מצוטט בשורה 1 של 2, ובקלט של 4 ושל 6 ✔</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>2_verify_certificate.py</code></td>
+<td>קוד</td>
+<td><code>467c83eae81f0b19</code></td>
+<td>זהה</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>2_verify_certificate.txt</code></td>
+<td>פלט</td>
+<td><code>6815aed37a318474</code></td>
+<td>זהה</td>
+<td>✔</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>3_space_identity.py</code></td>
+<td>קוד</td>
+<td><code>46aeb1d143efdc83</code></td>
+<td>זהה</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>3_space_identity.txt</code></td>
+<td>פלט</td>
+<td><code>4068c678c12da0d7</code></td>
+<td>זהה</td>
+<td>sha הנתונים <code>92ef2eb4…</code> ✔</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>4_time_layer_v6.py</code></td>
+<td>קוד</td>
+<td><code>ad7a03dea38f836e</code></td>
+<td><strong>גרסה חדשה</strong> (קודם <code>b6452225…</code>)</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>4_time_layer_v6.txt</code></td>
+<td>פלט</td>
+<td><code>a6d17199e92f3b53</code></td>
+<td><strong>גרסה חדשה</strong> (קודם <code>372bcfd5…</code>)</td>
+<td>ה-sha מצוטט כקלט בשורה 1 של 5 ושל 7 ✔</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>5_dynamics_checks.py</code></td>
+<td>קוד</td>
+<td><code>e5e25f132782b9fe</code></td>
+<td>חדש</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>5_dynamics_checks.txt</code></td>
+<td>פלט</td>
+<td><code>69e9656d502ee290</code></td>
+<td>חדש</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>6_layer_checks.py</code></td>
+<td>קוד</td>
+<td><code>72e78c47c8df96af</code></td>
+<td>חדש</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>6_layer_checks.txt</code></td>
+<td>פלט</td>
+<td><code>37f43f9ebc6851ab</code></td>
+<td>חדש</td>
+<td>sha הנתונים והתעודה ✔</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>7_policy_checks.py</code></td>
+<td>קוד</td>
+<td><code>792f4575e3a2cc2f</code></td>
+<td>חדש</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><code>7_policy_checks.txt</code></td>
+<td>פלט</td>
+<td><code>4301ab0743c80cd0</code></td>
+<td>חדש</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><code>config.json</code></td>
+<td>תצורה</td>
+<td><code>ab04b649f06fe4cb</code></td>
+<td><strong>גרסה חדשה</strong> (קודם <code>c844ff99…</code>)</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td><code>00_INTAKE_LOG.md</code></td>
+<td>יומן קליטה</td>
+<td><code>9696740f7b33e7a4</code></td>
+<td>חדש</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td><code>01_CHECKLIST.md</code></td>
+<td>צ’ק-ליסט</td>
+<td><code>28dd995e8e803529</code></td>
+<td>חדש</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td><code>02_DECISION_LOG.md</code></td>
+<td>יומן החלטות</td>
+<td><code>0477d835c395fdb9</code></td>
+<td>חדש</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>שינויים ב-<code>config.json</code> לעומת הגרסה
+הקודמת.</strong> הם רק בבלוק <code>section_4_v6</code>: 1.
+<strong><code>threshold</code>:</strong> הסף חל “על כל צד בנפרד” (EACH
+SIDE separately). 2. <strong><code>Sigma_N</code>:</strong> Σ_N מחוץ
+להכרעה <strong>ומחוץ לשכבה IV</strong>. 3.
+<strong><code>exclusion</code> (מפתח חדש):</strong> הדרה נכנסת להכרעה.
+התנאים: המחלקה ≥ 9 נקודות, והפריט ≥ 9 נקודות של מחלקות אחרות.</p>
+<p><strong>שינויים ב-<code>4_time_layer_v6.py</code>.</strong> אלה
+מימושים ישירים של שלושת השינויים בתצורה: - <strong>סף לכל צד:</strong>
+בהפרדות (שורה 435), בהכלות (שורה 471) ובתתי-קטעים (שורות 461 ו-464). -
+<strong>בלוק הדרות:</strong> שורות 519–545. - <strong>צמצום Θ
+להדרות:</strong> שורות 613–625.</p>
+<hr />
+<h2 id="מה-כל-זוג-של-קוד-ופלט-מחשב-ומאמת">2. מה כל זוג של קוד ופלט מחשב
+ומאמת</h2>
+<h3 id="קודים-13-שכבה-i-המרחב-ללא-תלות-ב-s11.-נמסר-ו-הוצלב">2.1 קודים
+1–3: שכבה I (המרחב, ללא תלות ב-S11). [נמסר] ו-[הוצלב]</h3>
+<p><strong>מה מחושב:</strong> - <strong>קוד 1:</strong> בונה את התעודה
+המדויקת של P₁₂₈ = conv(S): ‏79 קודקודים, 128 פאות, 465 צלעות,
+טריאנגולציית pulling עם 2,915 סימפלקסים, נפח, ובדיקת קמירות שריגית. -
+<strong>קוד 2:</strong> מאמת את התעודה בשלושה מנועים מדויקים (lrs,
+‏cddlib-GMP, ‏Normaliz), וגם בהליכה על הצלעות (משפט בלינסקי) ובבדיקת
+פסאודו-יריעה של הטריאנגולציה. הוא מחשב גם את פולינום ארהרט ואת h*. -
+<strong>קוד 3:</strong> מנייה ממצה של כל 32,224,114 נקודות השריג. הוא
+מראה ששלוש ההגדרות של S זהות, ש-Ψ חד-חד-ערכית על כל 16,273,488 הזוגות,
+ושרק תמורת הזהות של הקואורדינטות משמרת את S.</p>
+<p><strong>אימות:</strong> - <strong>הקבצים לא שונו:</strong> שלושת
+הזוגות זהים בייט אחר בייט לגרסאות שנותחו
+ב-<code>geometric_study/SUMMARY.md</code>. - <strong>הצלבה
+ממצה:</strong> כל ספירה הורצה מחדש
+ב-<code>system_report/code/01–05</code> (‏2026-11-22), והפלטים יצאו זהים
+בייט אחר בייט: - |S| = 10,898,616; - הריבוד לפי ממד הפאה; - 954 פאות
+נושאות; - הפנים = h*₇ = 4,688,720. - <strong>הצלבה דרך המטריצה:</strong>
+הקודקודים של התעודה זהים
+ל-<code>investigation8_v4/out/03_P128.json</code>.</p>
+<h3 id="קוד-4-גרסה-חדשה-הכרעת-הצימוד-לזמן">2.2 קוד 4 (גרסה חדשה): הכרעת
+הצימוד לזמן</h3>
+<p><strong>מה מחושב:</strong> 1. אימות האובייקטים על הנתונים הגולמיים.
+2. גאומטריה של מחלקות הזמן: קליפות, הפרדות, קונוסים. 3. בדיקת L1–L4 על
+כל D. 4. ספירה מדויקת של המועמדים ל-m_{n+1} (Θ). 5. הכרעה לפי
+<code>section_4_v6</code>.</p>
+<p><strong>התוצאה בפלט (שורות 1776–2006):</strong> 223 אילוצים נכנסים:
+<strong>2 הפרדות</strong> (9 מול 9), <strong>4 קונוסים</strong> (M = 9,
+9, 9, 12) ו-<strong>217 הדרות</strong>. ההכרעה: <strong>NOT CASE A, ‏B
+ו-C לא ניתנים להבחנה.</strong></p>
+<p><strong>אימות:</strong> - <strong>הפרדות וקונוסים:
+[שוחזר-בלתי-תלוי].</strong>
+<code>investigation8_v6/code/09_fine_classes.py</code> נותן אותן 2
+הפרדות ואותם 4 קונוסים בדיוק. מחלקות הקונוסים: Mon→Sat, ‏Sat→Mon,
+‏Thu→Tue, ‏Sat→Thu. - <strong>217 ההדרות: [שוחזר-בלתי-תלוי].</strong>
+<code>investigation8_v6/code/11_exclusion_audit.py</code> (נכתב לדו”ח
+הזה) נותן 217 בדיוק, וגם החלוקה לפי סוג זהה:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סוג</th>
+<th>פאה נושאת</th>
+<th>תא j</th>
+<th>סיב f</th>
+<th>פאת מקור</th>
+<th>פאת יעד</th>
+<th>j מקור</th>
+<th>j יעד</th>
+<th>f מקור</th>
+<th>f יעד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מספר</td>
+<td>25</td>
+<td>4</td>
+<td>3</td>
+<td>76</td>
+<td>76</td>
+<td>12</td>
+<td>8</td>
+<td>7</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>L1–L4 על כל D וספירת המועמדים:</strong> [נמסר]. הקוד לא הורץ
+כאן כי הקובץ הגולמי חסר. עקרון הספירה שוחזר בקוד שלי על אותם קלטים.</li>
+</ul>
+<h3 id="קוד-5-בדיקות-דינמיקה.-שוחזר-זהה">2.3 קוד 5: בדיקות דינמיקה.
+[שוחזר-זהה]</h3>
+<p><strong>מה מחושב:</strong> האם המעבר מצב → מצב הבא הוא פונקציה,
+בהגדרות של ספרי היסוד: אוטומט דטרמיניסטי (Hopcroft, Motwani, Ullman),
+מערכת דינמית (Brin–Stuck), ומסלול בגרף (Diestel).</p>
+<p><strong>התוצאות:</strong> - <strong>D0:</strong> כל 1,749 המצבים
+שונים. - <strong>D1:</strong> ברמת m היחס הוא פונקציה באופן טריוויאלי,
+ולכן הדטרמיניזם “לא מאושר ולא מופרך”. - <strong>D2:</strong> בכל המנות
+הגסות (פאה, j, ‏f, ‏(פאה, j, f)), עם מחלקת הזמן כקלט או בלעדיה, המעבר
+<strong>אינו</strong> פונקציה. - <strong>D3:</strong> ‏½‖v‖₁ ∈ {3..30},
+ואף צעד אינו צלע אחת של גרף השריג.</p>
+<p><strong>אימות:</strong> הורץ כאן על הפלט שנמסר, והתוצאה <strong>זהה
+בייט אחר בייט</strong>. התוכן תואם את
+<code>investigation8_v6/out/10_functional.json</code>.</p>
+<h3 id="קוד-6-שכבות-iiii-וספר-זהויות.-נמסר-ומספריו-הוצלבו">2.4 קוד 6:
+שכבות I–III וספר זהויות. [נמסר], ומספריו [הוצלבו]</h3>
+<p><strong>מה מחושב:</strong> - <strong>I1:</strong> ‏954 פאות נושאות,
+והריבוד לפי ממד ולפי |T(m)|. - <strong>I2:</strong> עידון צבעים מגיע
+ל-207 מחלקות ⇒ Aut(P₁₂₈) = {id}. - <strong>I3:</strong> הקוטר של S הוא
+32. - <strong>I4:</strong> ‏S_dup ⊂ ∂P₁₂₈. - <strong>I5:</strong> אפיניות
+מקומית בכל תא, עם אותו פולינום אופייני ל-A_jᵀA_j. -
+<strong>II1–II3:</strong> למות L2 ו-L3 על כל הזוגות. -
+<strong>III1–III6:</strong> עובדות על S11. - <strong>Z01–Z19:</strong>
+ספר זהויות של 19 זהויות.</p>
+<p><strong>אימות:</strong> הקוד לא הורץ כאן (קובץ גולמי). כל מספר שנבדק
+תואם לחישוב שלי:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>טענה בקוד 6</th>
+<th>ערך</th>
+<th>ההצלבה שלי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I1: פאות נושאות; ריבוד לפי ממד</td>
+<td>954; 79/3,273/…/4,688,720</td>
+<td><code>system_report/out/03_S_strata.json</code> ✔</td>
+</tr>
+<tr class="even">
+<td>I2: עידון צבעים</td>
+<td>207 מחלקות בדידות</td>
+<td><code>system_report/out/02_polytope.json</code> ✔</td>
+</tr>
+<tr class="odd">
+<td>I3: הקוטר של S</td>
+<td>32</td>
+<td><code>master_synthesis/out/01_verify</code> (‏32 על זוגות S11) ✔</td>
+</tr>
+<tr class="even">
+<td>III2: פאות שנפגעו</td>
+<td>77 מתוך 128</td>
+<td><code>01_verify</code> ✔</td>
+</tr>
+<tr class="odd">
+<td>III3: פאות נושאות; זוגות מעבר</td>
+<td>133; 424</td>
+<td><code>01_verify</code> ✔</td>
+</tr>
+<tr class="even">
+<td>II1: L2 על כל הזוגות; L3</td>
+<td>0 הפרות על 1,528,626; ‏721,354 = 721,354</td>
+<td><code>01_verify</code> ✔</td>
+</tr>
+<tr class="odd">
+<td>II2: L3 על צעדים</td>
+<td>829 = 829</td>
+<td><code>01_verify</code> ✔</td>
+</tr>
+<tr class="even">
+<td><strong>II3: max ‖Δm‖₂/‖(Δx,ΔC)‖₂</strong></td>
+<td><strong>√(94/25) ≈ 1.939 על כל הזוגות</strong>; ‏605,253 זוגות &gt;
+1</td>
+<td><strong>חושב כאן: 94/25 ו-605,253 ✔.</strong> הערך 1.854 שלי הוא על
+<strong>צעדים עוקבים</strong> בלבד. שני הערכים נכונים, לשני אובייקטים
+שונים</td>
+</tr>
+<tr class="odd">
+<td>III5: התלכדות 755/455</td>
+<td>אחת, C’ = 6</td>
+<td><code>01_verify</code> ✔</td>
+</tr>
+<tr class="even">
+<td>III6: B ו-G = BᵀB</td>
+<td>ΣB = tr G = 1,681; ‏ΣG = 5,059</td>
+<td>חושב כאן: 1,681 / 1,681 / 5,059 ✔</td>
+</tr>
+<tr class="odd">
+<td>Z11: Σv_n = m₁₇₄₈ − m₀</td>
+<td>(0, −3, 13, −1, 2, −2, −4, −5)</td>
+<td><code>master_synthesis</code> זהות 35 ✔</td>
+</tr>
+<tr class="even">
+<td>Z01–Z19</td>
+<td>19/19 מתקיימות</td>
+<td>18 חופפות לספר 45 הזהויות שלי (כולן ✔). ‏Z15 (‏ΣG = Σ|T|²) חדשה,
+ואומתה כאן ✔</td>
+</tr>
+</tbody>
+</table>
+<h3 id="קוד-7-בדיקות-מדיניות.-שוחזר-זהה">2.5 קוד 7: בדיקות מדיניות.
+[שוחזר-זהה]</h3>
+<p><strong>מה מחושב:</strong> - <strong>P1:</strong> מנייה מדויקת על
+<strong>כל</strong> 2^M דפוסי הסימנים של הווקטורים בפועל בכל מחלקת
+קונוס. בכל 4 המחלקות הווקטורים במצב כללי (כל 7 מהם בלתי-תלויים), ויצא: -
+M = 9: ‏494 מתוך 512 = W(9,7); - M = 12: ‏2,972 מתוך 4,096 = W(12,7).</p>
+<p>ובנוסף טבלת W(M,7)/2^M עבור M = 8..20. בה W(14,7)/2¹⁴ = ½ בדיוק. -
+<strong>P2:</strong> רזולוציה של 22 מחלקות מול 18 (בלי w): - <strong>22
+מחלקות:</strong> 4 קונוסים ו-2 הפרדות. - <strong>18 מחלקות:</strong>
+אותם 4 קונוסים, אבל <strong>הפרדה אחת בלבד</strong>. ההפרדה Thu→Tue |
+Sat→Mon נעלמת כשהווקטור היחיד עם w = 4 מצטרף ל-Thu→Tue.</p>
+<p><strong>אימות:</strong> הורץ כאן על הפלט שנמסר, והתוצאה <strong>זהה
+בייט אחר בייט</strong>. המנייה ב-P1 תואמת את המנייה שלי
+ב-<code>investigation8_v6/LOG.md</code>, שורה 6.</p>
+<h3 id="מסמכים-1618-קליטה-צק-ליסט-החלטות">2.6 מסמכים 16–18: קליטה,
+צ’ק-ליסט, החלטות</h3>
+<p><strong>מה הם מתעדים:</strong> סשן מקביל, עם תמליל אחר
+(<code>a9b94d11…</code>). - <strong>00_INTAKE_LOG:</strong> בסשן הזה לא
+הועלו קבצים. <code>REPORT.pdf</code>, ‏<code>system_report/</code>,
+‏<code>investigation8_v4/</code> ו-<code>v5/</code> מסומנים “לא נמצאו”. -
+<strong>01_CHECKLIST:</strong> צ’ק-ליסט שבו הכפילויות אוחדו. -
+<strong>02_DECISION_LOG:</strong> ההחלטות D1–D5 והתוצאות המאומתות
+שלהן.</p>
+<p><strong>התאמה למאגר הזה:</strong> - <strong>הקבצים ש”לא נמצאו” קיימים
+כאן:</strong> <code>system_report/</code> (כולל
+<code>export/REPORT.pdf</code>), ‏<code>investigation8_v4/</code>
+ו-<code>investigation8_v5_audit/</code> נמצאים בענף
+<code>claude/fervent-bell-fnpcy4</code>. הפריטים שסומנו ⛔ בצ’ק-ליסט שם
+(0.5, ‏0.6, ‏9.2, ‏13.3) <strong>סגורים</strong> במאגר הזה: - T1–T17,
+‏R1–R2, ‏E1–E10, ‏D1: <code>system_report/REPORT.md</code> §9.1; - 495
+הגדלים: <code>investigation8_v5_audit/AUDIT.md</code>; - 34 הזהויות:
+<code>master_synthesis/out/02_ledger.json</code>. - <strong>D1b ו-D5a
+ביומן ההחלטות מתועדים נכון:</strong> - <strong>“הגוש שאר w =
+0”:</strong> היה פרשנות שלי. הוא לא בא מהמפרט, ולא נכנס לאף הרצה של
+קודים 1–7. - <strong>כלל השער G1/G2:</strong> פרשנות שלי לכלל שבעלת
+המחקר נתנה בסשן הזה (<code>investigation8_v6/code/08_gate.py</code>).
+בסשן המקביל הוא לא הוחלט ולא מומש. - <strong>שתי משמעויות של B ו-C
+(מתועד שם):</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מקור</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>המפרט (סעיף 2)</td>
+<td>מערכת לא-אוטונומית</td>
+<td>מרחב פאזה מורחב</td>
+</tr>
+<tr class="even">
+<td><code>investigation8_v6</code> (שלי)</td>
+<td>אילוצים רק במחלקות עם w = 0</td>
+<td>אילוץ גם במחלקה עם w ≥ 1</td>
+</tr>
+</tbody>
+</table>
+<p>הפלט (“B ו-C לא ניתנים להבחנה”) עקבי בשתי המשמעויות.</p>
+<hr />
+<h2 id="הממצא-המרכזי-הכרעת-הצימוד-לפי-הכלל-וביקורת-על-כל-רכיב">3. הממצא
+המרכזי: הכרעת הצימוד לפי הכלל, וביקורת על כל רכיב</h2>
+<h3 id="ההכרעה-כפי-שהכלל-מפיק-אותה">3.1 ההכרעה כפי שהכלל מפיק אותה</h3>
+<p>לפי הכלל ב-<code>config.json</code> (‏<code>section_4_v6</code>): 22
+מחלקות, סף לכל צד, קונוס ≥ 8, הפרדה ≥ 9 לכל צד, והדרה נכנסת. -
+<strong>הפלט המכני:</strong> <strong>NOT CASE A</strong>, על 223 אילוצים
+(2 הפרדות, 4 קונוסים, 217 הדרות), כולם במחלקות עם w = 0. <strong>B ו-C
+לא ניתנים להבחנה</strong>, כי במחלקות עם w ≥ 1 יש 7 מעברים בסך הכול. -
+<strong>מעמד:</strong> [שוחזר-בלתי-תלוי], כלומר החלת הכלל דטרמיניסטית
+וניתנת לשחזור.</p>
+<h3 id="ביקורת-על-כל-רכיב-עובדות-מדויקות-בלי-הסתברות">3.2 ביקורת על כל
+רכיב (עובדות מדויקות, בלי הסתברות)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>עובדה מאומתת</th>
+<th>מה היא אומרת על כוח הראיה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>4 הקונוסים</strong></td>
+<td>בכל 4 המחלקות, מבין כל 2^M דפוסי הסימנים של הווקטורים
+<strong>בפועל</strong>, הקונוס אמיתי ב-494/512 (‏M = 9) וב-2,972/4,096 (‏M
+= 12). הדפוס הנצפה הוא אחד מהם (קוד 7 P1)</td>
+<td>ב-M = 9, קונוס אמיתי הוא תכונה של <strong>96.5% מכל דפוסי
+הסימנים</strong> של אותם וקטורים. כלומר, כמעט ואינו מבחין בין מחלקת זמן
+לבין כל סידור סימנים אחר</td>
+</tr>
+<tr class="even">
+<td><strong>2 ההפרדות</strong></td>
+<td>9 מול 9 צעדים. שתיהן חולקות את המחלקה Thu→Tue. מבין 66 הזוגות
+שעוברים את הסף רק השתיים האלה ניתנות להפרדה. ב-18 מחלקות נשארת אחת בלבד
+(קוד 7 P2)</td>
+<td>שתיהן תלויות זו בזו, ואחת מהן תלויה בווקטור יחיד עם w = 4.
+<strong>הממצא אינו עמיד לשינוי הרזולוציה</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>217 ההדרות</strong></td>
+<td><strong>הקיום של כל 217 כפוי מעוצמה</strong> (שובך היונים): בכל אחד
+מהמקרים, המחלקה המדירה תופסת פחות פריטים שונים מהמחלקות האחרות. לכן חייב
+להיות פריט שהיא לא נוגעת בו, <strong>בכל שיוך של תוויות זמן</strong>
+(<code>11_exclusion_audit</code>: ‏217/217). ל-149 מהן אין אף תת-קטע
+כרונולוגי שבו שני הצדדים עוברים את הסף; רק ל-68 יש תת-קטע כזה</td>
+<td>הדרה שקיומה כפוי מגודלי המחלקות אינה ראיה לצימוד. הנתון היחיד שתלוי
+בזמן הוא <strong>איזה</strong> פריט מודר</td>
+</tr>
+<tr class="even">
+<td><strong>מחלקות w ≥ 1</strong></td>
+<td>7 מעברים: 6 מחלקות, הגדולה שבהן עם 2 צעדים</td>
+<td>אין שום כלי בנתונים שיכול להבחין בין B ל-C</td>
+</tr>
+<tr class="odd">
+<td><strong>שאר 1,709 המעברים</strong></td>
+<td>בהם אין צמצום כלל: כל 10,898,616 הנקודות של S נשארות מועמדות (קוד 4
+§4.10)</td>
+<td>הצמצום חל על 39 מעברים, כלומר 2.2%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="מסקנה-לפי-הקריטריונים-שמפורטים-בסעיף-5">3.3 מסקנה (לפי
+הקריטריונים שמפורטים בסעיף 5)</h3>
+<ol type="1">
+<li><strong>מה שמוכח וניתן לשחזור:</strong>
+<ul>
+<li><strong>שכבה I:</strong> המרחב, הפוליטופ, הסימטריה, הריבוד
+וההעתקות.</li>
+<li><strong>שכבה II:</strong> L1–L4, האפיניות המקומית ואי-ההרחבה.</li>
+<li><strong>שכבה III:</strong> התיאור הדטרמיניסטי המלא של S11.</li>
+</ul></li>
+<li><strong>הכלל, כפי שהוגדר, מפיק “NOT CASE A”.</strong> זו עובדה על
+הכלל, שניתנת לשחזור.</li>
+<li><strong>אי אפשר לבסס שהפלט הזה הוא ראיה מדעית לצימוד לזמן</strong>,
+משלוש סיבות:
+<ul>
+<li><strong>(א)</strong> כל 223 האילוצים יושבים על מחלקות שבהן התכונה
+היא הרוב הקומבינטורי: קונוסים ב-M = 9, והדרות שקיומן כפוי מעוצמה.</li>
+<li><strong>(ב)</strong> ההפרדות לא עמידות לרזולוציה ותלויות זו
+בזו.</li>
+<li><strong>(ג)</strong> הספים נקבעו אחרי שהקונוסים דווחו לראשונה (‏v4
+‏E7). לכן אלה ספים שנקבעו בדיעבד, ולא כלל שנרשם מראש.</li>
+</ul></li>
+<li><strong>מה שכן נתמך בנתונים, כתוצאה שלילית:</strong>
+<ul>
+<li><strong>במחלקות הגדולות</strong>, שבהן יש מספיק נתונים כדי שהאילוץ
+יהיה בעל תוכן, אין אף הפרדה, קונוס או פאה אוניברסלית. אלה Sat→Tue (‏712),
+‏Tue→Sat (‏571), ‏Tue→Thu (‏151), ‏Thu→Sat (‏150) וכן Tue (‏760) ו-Sat (‏757)
+כמחלקות מצבים.</li>
+<li><strong>המעבר אינו פונקציה בשום מנה גסה</strong>, גם כשמחלקת הזמן
+משמשת כקלט (קוד 5).</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="פערים-ניוונים-ופריטים-פתוחים">4. פערים, ניוונים ופריטים
+פתוחים</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>פריט</th>
+<th>מעמד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O1</td>
+<td>הקובץ הגולמי לא נמסר, ולכן קודים 1, 3, 4 ו-6 לא הורצו כאן</td>
+<td>[פתוח]. המספרים שלהם הוצלבו (סעיף 2)</td>
+</tr>
+<tr class="even">
+<td>O2</td>
+<td>חשבתי ש-<code>config.json</code> חסר. הוא התקבל באצווה הזו (מסמך
+15)</td>
+<td>נסגר</td>
+</tr>
+<tr class="odd">
+<td>O3</td>
+<td>הסשן המקביל (מסמכים 16–18) לא ראה את <code>system_report/</code>,
+‏<code>investigation8_v4/</code> ו-<code>investigation8_v5_audit/</code>,
+שקיימים במאגר הזה</td>
+<td>מתועד. הפריטים ⛔ שם סגורים כאן</td>
+</tr>
+<tr class="even">
+<td>O4</td>
+<td>הערך המקסימלי של יחס L2: ‏1.854 (על צעדים, בדו”ח שלי) מול 1.939 (על
+כל הזוגות, קוד 6)</td>
+<td>אין סתירה. אלה שני אובייקטים שונים</td>
+</tr>
+<tr class="odd">
+<td>O5</td>
+<td>‏“93 מתוך 113 הפרדות עם נקודה אחת בצד” (יומן ההחלטות) מול “156 מתוך
+158 עם צד &lt; 9” (<code>comparison_v6</code>)</td>
+<td>אין סתירה. 113 הן ההפרדות שנכנסו לפי סף על האיחוד; 158 הן כל ההפרדות
+שנמצאו. הקריטריונים שונים: “נקודה אחת” מול “פחות מ-9”</td>
+</tr>
+<tr class="even">
+<td>O6</td>
+<td>מבחן פרוספקטיבי (כלל שננעל ונחתם מראש, ותחזיות שאפשר להפריך, למשל
+“כל צעד עתידי ב-Mon→Sat ייפול בתוך K”)</td>
+<td>[פתוח]. במחלקות האלה מצטברים כ-9 צעדים ב-15 שנה</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="עמידה-בקריטריונים-מה-נעשה-כדי-לעמוד-בסטנדרט">5. עמידה
+בקריטריונים (מה נעשה כדי לעמוד בסטנדרט)</h2>
+<ol type="1">
+<li><strong>חשבון מדויק:</strong> כל הכרעה נעשתה בשלמים, בשברים, או ב-LP
+מדויק (cddlib-GMP).</li>
+<li><strong>שחזור:</strong>
+<ul>
+<li>קודים 5 ו-7 הורצו כאן, והפלטים זהים בייט אחר בייט.</li>
+<li>הממצאים של קוד 4 (2 הפרדות, 4 קונוסים, 217 הדרות) שוחזרו בקוד
+בלתי-תלוי.</li>
+<li>מספרי קוד 6 הוצלבו.</li>
+</ul></li>
+<li><strong>שרשרת משמורת:</strong> לכל קובץ טביעת אצבע. טביעות האצבע של
+הקלטים המצוטטות בפלטים תואמות.</li>
+<li><strong>הפרדת שכבות:</strong> מבנה המרחב (I), החובות האלגבריות (II),
+העובדות על הסדרה (III) והמסקנה על הדינמיקה (IV) הופרדו. שום תכונה של
+המרחב לא הוצגה כממצא על הדינמיקה.</li>
+<li><strong>רישום מגבלות:</strong> סעיף 3.2 וסעיף 4.</li>
+<li><strong>הבחנה בין החלת כלל לבין ראיה:</strong> הדו”ח מבחין במפורש
+בין “הכלל מפיק X” (ניתן לשחזור) לבין “X הוא ממצא מדעי” (דורש כלל שנרשם
+מראש ומבחן שאפשר להפריך).</li>
+</ol>
+<hr />
+<h2 id="עקיבות">6. עקיבות</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>טבלה או טענה</th>
+<th>סקריפט</th>
+<th>פלט</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>שחזור קוד 5</td>
+<td><code>files/5_dynamics_checks.py</code> על
+<code>files/4_time_layer_v6.txt</code></td>
+<td><code>rerun/geometric_study/5_dynamics_checks.txt</code> (זהה)</td>
+</tr>
+<tr class="even">
+<td>שחזור קוד 7</td>
+<td><code>files/7_policy_checks.py</code> על
+<code>files/4_time_layer_v6.txt</code></td>
+<td><code>rerun/geometric_study/7_policy_checks.txt</code> (זהה)</td>
+</tr>
+<tr class="odd">
+<td>217 הדרות וביקורת שובך היונים</td>
+<td><code>investigation8_v6/code/11_exclusion_audit.py</code></td>
+<td><code>investigation8_v6/out/11_exclusion_audit.json</code></td>
+</tr>
+<tr class="even">
+<td>4 קונוסים ו-2 הפרדות</td>
+<td><code>investigation8_v6/code/09_fine_classes.py</code></td>
+<td><code>investigation8_v6/out/09_fine_classes.json</code></td>
+</tr>
+<tr class="odd">
+<td>הצלבות לקוד 6</td>
+<td><code>master_synthesis/code/01_verify_S11_claims.py</code>,
+‏<code>02_ledger.py</code>; ‏<code>system_report/code/01–05</code></td>
+<td><code>master_synthesis/out/</code>,
+‏<code>system_report/out/</code></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

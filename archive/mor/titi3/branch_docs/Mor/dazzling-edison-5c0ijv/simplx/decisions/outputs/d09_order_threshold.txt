@@ -1,0 +1,16 @@
+transitions n = 1748 ; comparable ordered pairs of sources (p_t < p_u in the order on D): 118074
+width(P) = largest antichain of the sources (exact, Dilworth/Hopcroft-Karp): 517
+   clique cover of the violation graph (vertex order: Gale rank): 584 cliques
+   clique cover of the violation graph (vertex order: degree desc): 738 cliques
+   clique cover of the violation graph (vertex order: time): 644 cliques
+isotone (order preserving): violating pairs 109617 of 118074; largest set on which f is isotone: alpha in [517, 584]  (tau = n - alpha in [1164, 1231])
+   exceptions tau = n - alpha >= 1164; agreement set alpha <= 584; n/2 = 874.0
+   DECISION: REFUTED (not a local perturbation): at least 1164 of 1748 transitions must be exceptions, more than half; f agrees with an isotone map on at most 584 transitions
+   threshold: refutation as a local perturbation from tau >= n/2 = 874.0 exceptions; the exact statement "f is isotone" is refuted by 1 violation (109617 found)
+   clique cover of the violation graph (vertex order: Gale rank): 589 cliques
+   clique cover of the violation graph (vertex order: degree desc): 741 cliques
+   clique cover of the violation graph (vertex order: time): 649 cliques
+antitone (order reversing): violating pairs 108894 of 118074; largest set on which f is antitone: alpha in [517, 589]  (tau = n - alpha in [1159, 1231])
+   exceptions tau = n - alpha >= 1159; agreement set alpha <= 589; n/2 = 874.0
+   DECISION: REFUTED (not a local perturbation): at least 1159 of 1748 transitions must be exceptions, more than half; f agrees with an antitone map on at most 589 transitions
+   threshold: refutation as a local perturbation from tau >= n/2 = 874.0 exceptions; the exact statement "f is antitone" is refuted by 1 violation (108894 found)

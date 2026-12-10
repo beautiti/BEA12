@@ -1,0 +1,7019 @@
+{
+ "verdict": "A",
+ "case_B_vs_C": null,
+ "coupled": {
+  "PHI": false,
+  "H": false,
+  "TRANS": false,
+  "THETA": false,
+  "FEEDBACK": false,
+  "HQ": false
+ },
+ "attribution": {},
+ "counts_full_by_component": {
+  "PHI": {
+   "total": 58,
+   "inside": 47,
+   "above": 0,
+   "below": 0,
+   "degenerate": 11,
+   "undefined": 0,
+   "consistent": 0
+  },
+  "H": {
+   "total": 295,
+   "inside": 294,
+   "above": 1,
+   "below": 0,
+   "degenerate": 0,
+   "undefined": 0,
+   "consistent": 0
+  },
+  "TRANS": {
+   "total": 133,
+   "inside": 133,
+   "above": 0,
+   "below": 0,
+   "degenerate": 0,
+   "undefined": 0,
+   "consistent": 0
+  },
+  "THETA": {
+   "total": 4,
+   "inside": 4,
+   "above": 0,
+   "below": 0,
+   "degenerate": 0,
+   "undefined": 0,
+   "consistent": 0
+  },
+  "FEEDBACK": {
+   "total": 4,
+   "inside": 4,
+   "above": 0,
+   "below": 0,
+   "degenerate": 0,
+   "undefined": 0,
+   "consistent": 0
+  },
+  "HQ": {
+   "total": 1,
+   "inside": 1,
+   "above": 0,
+   "below": 0,
+   "degenerate": 0,
+   "undefined": 0,
+   "consistent": 0
+  }
+ },
+ "consistent_deviations": {
+  "PHI": [],
+  "H": [],
+  "TRANS": [],
+  "THETA": [],
+  "FEEDBACK": [],
+  "HQ": []
+ },
+ "deviations_full_not_consistent": {
+  "PHI": [],
+  "H": [
+   "09 H: D1(dt=60) sum"
+  ],
+  "TRANS": [],
+  "THETA": [],
+  "FEEDBACK": [],
+  "HQ": []
+ },
+ "quantities": {
+  "07 PHI: L1 dist |T| by phi": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 131042,
+   "min": 84980,
+   "max": 379888
+  },
+  "07 PHI: L1 dist dim face by phi": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 127014,
+   "min": 70348,
+   "max": 346864
+  },
+  "07 PHI: L1 dist 128-facet tight counts by phi": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 506800,
+   "min": 378224,
+   "max": 712814
+  },
+  "07 PHI: L1 dist boundary by phi": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 46172,
+   "min": 16672,
+   "max": 317164
+  },
+  "07 PHI: L1 dist inner boundary by phi": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 92112,
+   "min": 10392,
+   "max": 207336
+  },
+  "07 H: L1 dist |T(m_n+1)| by h": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 194612,
+   "min": 100858,
+   "max": 344726
+  },
+  "07 H: L1 dist dim face(m_n+1) by h": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 186848,
+   "min": 76104,
+   "max": 336780
+  },
+  "07 H: L1 dist 128-facet tight counts(m_n+1) by h": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "above"
+   ],
+   "consistent": false,
+   "observed": 548240,
+   "min": 410382,
+   "max": 710562
+  },
+  "07 TRANS: bnd transitions 00": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 385,
+   "min": 344,
+   "max": 414
+  },
+  "07 TRANS: bnd transitions 01": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 434,
+   "min": 406,
+   "max": 475
+  },
+  "07 TRANS: bnd transitions 10": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 434,
+   "min": 406,
+   "max": 475
+  },
+  "07 TRANS: bnd transitions 11": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 495,
+   "min": 454,
+   "max": 523
+  },
+  "07 TRANS: bnd #runs": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 869,
+   "min": 813,
+   "max": 951
+  },
+  "07 TRANS: bnd max run": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11,
+   "min": 8,
+   "max": 22
+  },
+  "07 H: L1 dist bnd transition (00,01,10,11) by h": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 171256,
+   "min": 70512,
+   "max": 444012
+  },
+  "07 PHI: L1 dist bnd transition by phi_n": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 85498,
+   "min": 52544,
+   "max": 367780
+  },
+  "07 TRANS: inner transitions 00": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1213,
+   "min": 1189,
+   "max": 1227
+  },
+  "07 TRANS: inner transitions 01": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 241,
+   "min": 228,
+   "max": 265
+  },
+  "07 TRANS: inner transitions 10": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 241,
+   "min": 227,
+   "max": 265
+  },
+  "07 TRANS: inner transitions 11": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 53,
+   "min": 29,
+   "max": 66
+  },
+  "07 TRANS: inner #runs": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 483,
+   "min": 456,
+   "max": 531
+  },
+  "07 TRANS: inner max run": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 29,
+   "min": 22,
+   "max": 63
+  },
+  "07 H: L1 dist inner transition (00,01,10,11) by h": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 107354,
+   "min": 41592,
+   "max": 266990
+  },
+  "07 PHI: L1 dist inner transition by phi_n": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 95764,
+   "min": 43232,
+   "max": 241244
+  },
+  "08 PHI: phi=0 ||bary - bary_all||^2 num": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 19044205986,
+   "min": 4801724700,
+   "max": 249230973984
+  },
+  "08 PHI: phi=0 trace inertia num": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 3039398,
+   "min": 2840364,
+   "max": 3746790
+  },
+  "08 PHI: phi=0 #vertices conv(E_phi)": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 139,
+   "min": 115,
+   "max": 148
+  },
+  "08 PHI: phi=0 7!vol conv(E_phi)": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 6933801436,
+   "min": 6043667348,
+   "max": 11582138506
+  },
+  "08 PHI: phi=0 #P-vertices in E_phi": {
+   "component": "PHI",
+   "full": "degenerate",
+   "blocks": [
+    "degenerate",
+    "degenerate",
+    "degenerate",
+    "degenerate"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 0
+  },
+  "08 PHI: phi=0 #P-facets touched": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 30,
+   "min": 15,
+   "max": 49
+  },
+  "08 PHI: phi=1 ||bary - bary_all||^2 num": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "undefined",
+    "undefined",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 408055860,
+   "min": 36190476,
+   "max": 1539319554
+  },
+  "08 PHI: phi=1 trace inertia num": {
+   "component": "PHI",
+   "full": "degenerate",
+   "blocks": [
+    "degenerate",
+    "undefined",
+    "undefined",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 0
+  },
+  "08 PHI: phi=1 #vertices conv(E_phi)": {
+   "component": "PHI",
+   "full": "degenerate",
+   "blocks": [
+    "degenerate",
+    "undefined",
+    "undefined",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 0
+  },
+  "08 PHI: phi=1 7!vol conv(E_phi)": {
+   "component": "PHI",
+   "full": "degenerate",
+   "blocks": [
+    "degenerate",
+    "undefined",
+    "undefined",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 0
+  },
+  "08 PHI: phi=1 #P-vertices in E_phi": {
+   "component": "PHI",
+   "full": "degenerate",
+   "blocks": [
+    "degenerate",
+    "undefined",
+    "undefined",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 0
+  },
+  "08 PHI: phi=1 #P-facets touched": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "undefined",
+    "undefined",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 2,
+   "min": 0,
+   "max": 9
+  },
+  "08 PHI: phi=2 ||bary - bary_all||^2 num": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 131826464298,
+   "min": 9478908660,
+   "max": 578378048568
+  },
+  "08 PHI: phi=2 trace inertia num": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 69402428,
+   "min": 66618014,
+   "max": 74110084
+  },
+  "08 PHI: phi=2 #vertices conv(E_phi)": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 402,
+   "min": 350,
+   "max": 432
+  },
+  "08 PHI: phi=2 7!vol conv(E_phi)": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 18321030219,
+   "min": 16798776171,
+   "max": 20597568176
+  },
+  "08 PHI: phi=2 #P-vertices in E_phi": {
+   "component": "PHI",
+   "full": "degenerate",
+   "blocks": [
+    "degenerate",
+    "degenerate",
+    "degenerate",
+    "degenerate"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 0
+  },
+  "08 PHI: phi=2 #P-facets touched": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 57,
+   "min": 45,
+   "max": 71
+  },
+  "08 PHI: phi=3 ||bary - bary_all||^2 num": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 12626288976,
+   "min": 947323986,
+   "max": 48568148028
+  },
+  "08 PHI: phi=3 trace inertia num": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 153252,
+   "min": 119120,
+   "max": 207396
+  },
+  "08 PHI: phi=3 #vertices conv(E_phi)": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "degenerate",
+    "degenerate"
+   ],
+   "consistent": false,
+   "observed": 36,
+   "min": 33,
+   "max": 37
+  },
+  "08 PHI: phi=3 7!vol conv(E_phi)": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "degenerate",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 702811321,
+   "min": 333939780,
+   "max": 2471924760
+  },
+  "08 PHI: phi=3 #P-vertices in E_phi": {
+   "component": "PHI",
+   "full": "degenerate",
+   "blocks": [
+    "degenerate",
+    "degenerate",
+    "degenerate",
+    "degenerate"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 0
+  },
+  "08 PHI: phi=3 #P-facets touched": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 14,
+   "min": 3,
+   "max": 37
+  },
+  "08 PHI: phi=4 ||bary - bary_all||^2 num": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2495738664,
+   "min": 326167128,
+   "max": 11342810304
+  },
+  "08 PHI: phi=4 trace inertia num": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "degenerate",
+    "inside",
+    "inside",
+    "degenerate"
+   ],
+   "consistent": false,
+   "observed": 9332,
+   "min": 3762,
+   "max": 17368
+  },
+  "08 PHI: phi=4 #vertices conv(E_phi)": {
+   "component": "PHI",
+   "full": "degenerate",
+   "blocks": [
+    "degenerate",
+    "degenerate",
+    "degenerate",
+    "degenerate"
+   ],
+   "consistent": false,
+   "observed": 9,
+   "min": 9,
+   "max": 9
+  },
+  "08 PHI: phi=4 7!vol conv(E_phi)": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "degenerate",
+    "degenerate",
+    "degenerate",
+    "degenerate"
+   ],
+   "consistent": false,
+   "observed": 376668,
+   "min": 41039,
+   "max": 32641549
+  },
+  "08 PHI: phi=4 #P-vertices in E_phi": {
+   "component": "PHI",
+   "full": "degenerate",
+   "blocks": [
+    "degenerate",
+    "degenerate",
+    "degenerate",
+    "degenerate"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 0
+  },
+  "08 PHI: phi=4 #P-facets touched": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 14,
+   "min": 0,
+   "max": 24
+  },
+  "08 PHI: phi=5 ||bary - bary_all||^2 num": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 169573985958,
+   "min": 8051611230,
+   "max": 604151961702
+  },
+  "08 PHI: phi=5 trace inertia num": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 73014922,
+   "min": 67478988,
+   "max": 74552958
+  },
+  "08 PHI: phi=5 #vertices conv(E_phi)": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 385,
+   "min": 355,
+   "max": 433
+  },
+  "08 PHI: phi=5 7!vol conv(E_phi)": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 19270937395,
+   "min": 16765222979,
+   "max": 20217688262
+  },
+  "08 PHI: phi=5 #P-vertices in E_phi": {
+   "component": "PHI",
+   "full": "degenerate",
+   "blocks": [
+    "degenerate",
+    "degenerate",
+    "degenerate",
+    "degenerate"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 0
+  },
+  "08 PHI: phi=5 #P-facets touched": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 64,
+   "min": 42,
+   "max": 72
+  },
+  "08 PHI: phi=6 ||bary - bary_all||^2 num": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 7314203196,
+   "min": 289834416,
+   "max": 29294096076
+  },
+  "08 PHI: phi=6 trace inertia num": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 54720,
+   "min": 33316,
+   "max": 74648
+  },
+  "08 PHI: phi=6 #vertices conv(E_phi)": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "degenerate",
+    "degenerate",
+    "degenerate"
+   ],
+   "consistent": false,
+   "observed": 21,
+   "min": 20,
+   "max": 21
+  },
+  "08 PHI: phi=6 7!vol conv(E_phi)": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "degenerate",
+    "degenerate",
+    "degenerate"
+   ],
+   "consistent": false,
+   "observed": 367458743,
+   "min": 38173162,
+   "max": 843539462
+  },
+  "08 PHI: phi=6 #P-vertices in E_phi": {
+   "component": "PHI",
+   "full": "degenerate",
+   "blocks": [
+    "degenerate",
+    "degenerate",
+    "degenerate",
+    "degenerate"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 0
+  },
+  "08 PHI: phi=6 #P-facets touched": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 8,
+   "min": 2,
+   "max": 27
+  },
+  "09 H: h=2 sum||v||_1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11020,
+   "min": 10584,
+   "max": 11646
+  },
+  "09 H: h=2 sum||v||_2^2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 81300,
+   "min": 76194,
+   "max": 93882
+  },
+  "09 H: h=2 sum||v||_inf": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 3526,
+   "min": 3390,
+   "max": 3888
+  },
+  "09 H: h=3 sum||v||_1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23604,
+   "min": 23064,
+   "max": 24350
+  },
+  "09 H: h=3 sum||v||_2^2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 180822,
+   "min": 173056,
+   "max": 189682
+  },
+  "09 H: h=3 sum||v||_inf": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 7814,
+   "min": 7607,
+   "max": 8059
+  },
+  "09 H: h=4 sum||v||_1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 19128,
+   "min": 18604,
+   "max": 19792
+  },
+  "09 H: h=4 sum||v||_2^2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 146362,
+   "min": 136138,
+   "max": 155990
+  },
+  "09 H: h=4 sum||v||_inf": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 6329,
+   "min": 5988,
+   "max": 6567
+  },
+  "09 H: h=5 sum||v||_1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2124,
+   "min": 1838,
+   "max": 2332
+  },
+  "09 H: h=5 sum||v||_2^2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 15998,
+   "min": 11988,
+   "max": 19786
+  },
+  "09 H: h=5 sum||v||_inf": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 691,
+   "min": 570,
+   "max": 783
+  },
+  "09 H: h=7 sum||v||_1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 82,
+   "min": 24,
+   "max": 102
+  },
+  "09 H: h=7 sum||v||_2^2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 672,
+   "min": 88,
+   "max": 1356
+  },
+  "09 H: h=7 sum||v||_inf": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 22,
+   "min": 8,
+   "max": 41
+  },
+  "09 H: h=9 sum||v||_1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 32,
+   "min": 6,
+   "max": 60
+  },
+  "09 H: h=9 sum||v||_2^2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 200,
+   "min": 8,
+   "max": 996
+  },
+  "09 H: h=9 sum||v||_inf": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 9,
+   "min": 2,
+   "max": 26
+  },
+  "09 H: h=11 sum||v||_1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 20,
+   "min": 8,
+   "max": 56
+  },
+  "09 H: h=11 sum||v||_2^2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 66,
+   "min": 10,
+   "max": 838
+  },
+  "09 H: h=11 sum||v||_inf": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 5,
+   "min": 2,
+   "max": 25
+  },
+  "09 H: h=21 sum||v||_1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 26,
+   "min": 6,
+   "max": 60
+  },
+  "09 H: h=21 sum||v||_2^2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 144,
+   "min": 10,
+   "max": 916
+  },
+  "09 H: h=21 sum||v||_inf": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 9,
+   "min": 2,
+   "max": 25
+  },
+  "09 H: h=33 sum||v||_1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 34,
+   "min": 8,
+   "max": 58
+  },
+  "09 H: h=33 sum||v||_2^2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 196,
+   "min": 14,
+   "max": 1130
+  },
+  "09 H: h=33 sum||v||_inf": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 8,
+   "min": 3,
+   "max": 26
+  },
+  "09 H: h=39 sum||v||_1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 34,
+   "min": 8,
+   "max": 58
+  },
+  "09 H: h=39 sum||v||_2^2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 280,
+   "min": 12,
+   "max": 898
+  },
+  "09 H: h=39 sum||v||_inf": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 12,
+   "min": 2,
+   "max": 25
+  },
+  "09 H: L1 dist ||v||_1 distribution by h": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 358464,
+   "min": 313360,
+   "max": 569856
+  },
+  "09 PHI: L1 dist ||v||_1 distribution by phi_n": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 383074,
+   "min": 296992,
+   "max": 561116
+  },
+  "09 H: [mean||v||_1(h=4)-mean(h=3)] num": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 76560,
+   "min": -648208,
+   "max": 676412
+  },
+  "09 H: [mean||v||_1(h>=7)-mean(h in 3,4)] num": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 4344,
+   "min": -108004,
+   "max": 116932
+  },
+  "09 H: L1 dist ||v||_2^2 distribution by h": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1483024,
+   "min": 1403374,
+   "max": 1648312
+  },
+  "09 PHI: L1 dist ||v||_2^2 distribution by phi_n": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1398784,
+   "min": 1302372,
+   "max": 1566766
+  },
+  "09 H: [mean||v||_2^2(h=4)-mean(h=3)] num": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 460526,
+   "min": -9591934,
+   "max": 8990212
+  },
+  "09 H: [mean||v||_2^2(h>=7)-mean(h in 3,4)] num": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -216590,
+   "min": -1362634,
+   "max": 2801472
+  },
+  "09 H: L1 dist ||v||_inf distribution by h": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 396990,
+   "min": 287304,
+   "max": 525410
+  },
+  "09 PHI: L1 dist ||v||_inf distribution by phi_n": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 428104,
+   "min": 248884,
+   "max": 527368
+  },
+  "09 H: [mean||v||_inf(h=4)-mean(h=3)] num": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 22957,
+   "min": -250602,
+   "max": 236027
+  },
+  "09 H: [mean||v||_inf(h>=7)-mean(h in 3,4)] num": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -12486,
+   "min": -39064,
+   "max": 63296
+  },
+  "09 TRANS: D1(k=1) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 56104,
+   "min": 55408,
+   "max": 57408
+  },
+  "09 TRANS: cos(k=1) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -802.23610100921,
+   "min": -852.7795765856796,
+   "max": -776.3479362262609
+  },
+  "09 TRANS: D1(k=2) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 56344,
+   "min": 55324,
+   "max": 57172
+  },
+  "09 TRANS: cos(k=2) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -12.136523942170285,
+   "min": -70.30147577631578,
+   "max": 62.37413305327802
+  },
+  "09 TRANS: D1(k=3) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 56660,
+   "min": 55330,
+   "max": 57546
+  },
+  "09 TRANS: cos(k=3) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -5.261476302342286,
+   "min": -62.808969910527274,
+   "max": 65.29334868618105
+  },
+  "09 TRANS: D1(k=4) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 56442,
+   "min": 55282,
+   "max": 57272
+  },
+  "09 TRANS: cos(k=4) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.3323094359191243,
+   "min": -63.91574062803624,
+   "max": 59.72115477817949
+  },
+  "09 TRANS: D1(k=5) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55820,
+   "min": 55136,
+   "max": 57460
+  },
+  "09 TRANS: cos(k=5) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -5.346846113852254,
+   "min": -69.26326423156036,
+   "max": 55.90840756090596
+  },
+  "09 TRANS: D1(k=6) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 56004,
+   "min": 54964,
+   "max": 57028
+  },
+  "09 TRANS: cos(k=6) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 3.280414107910551,
+   "min": -53.8868166564888,
+   "max": 69.88255221600306
+  },
+  "09 TRANS: D1(k=7) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55572,
+   "min": 55020,
+   "max": 57428
+  },
+  "09 TRANS: cos(k=7) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 7.743961002964498,
+   "min": -57.98120291927532,
+   "max": 58.47652705857786
+  },
+  "09 TRANS: D1(k=8) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55792,
+   "min": 55086,
+   "max": 57378
+  },
+  "09 TRANS: cos(k=8) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -0.7685552228028367,
+   "min": -64.70426951244283,
+   "max": 64.53408110258596
+  },
+  "09 TRANS: D1(k=9) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55648,
+   "min": 55256,
+   "max": 57086
+  },
+  "09 TRANS: cos(k=9) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -2.1486674773124026,
+   "min": -68.24196589823948,
+   "max": 63.88537812282675
+  },
+  "09 TRANS: D1(k=10) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55272,
+   "min": 55050,
+   "max": 56922
+  },
+  "09 TRANS: cos(k=10) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 21.025372464316803,
+   "min": -72.18688681688748,
+   "max": 68.62111015774721
+  },
+  "09 TRANS: D1(k=11) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 56032,
+   "min": 54936,
+   "max": 56896
+  },
+  "09 TRANS: cos(k=11) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -23.890670392016652,
+   "min": -66.62557681939006,
+   "max": 59.42555209831962
+  },
+  "09 TRANS: D1(k=12) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55616,
+   "min": 55002,
+   "max": 57316
+  },
+  "09 TRANS: cos(k=12) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 7.020693103908652,
+   "min": -61.354469128017584,
+   "max": 63.87101504369187
+  },
+  "09 TRANS: D1(k=13) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 56196,
+   "min": 54878,
+   "max": 56956
+  },
+  "09 TRANS: cos(k=13) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -10.747813195695182,
+   "min": -66.36353407926461,
+   "max": 57.907579806617676
+  },
+  "09 TRANS: D1(k=14) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55890,
+   "min": 54904,
+   "max": 57188
+  },
+  "09 TRANS: cos(k=14) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 12.2326215276875,
+   "min": -71.47652826882832,
+   "max": 68.81262193696769
+  },
+  "09 TRANS: D1(k=15) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55722,
+   "min": 54916,
+   "max": 56834
+  },
+  "09 TRANS: cos(k=15) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -6.423577994072506,
+   "min": -62.052549143634096,
+   "max": 61.33769595175646
+  },
+  "09 TRANS: D1(k=16) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55738,
+   "min": 54862,
+   "max": 56976
+  },
+  "09 TRANS: cos(k=16) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -1.1431914627748565,
+   "min": -67.47250814505468,
+   "max": 56.417859588958336
+  },
+  "09 TRANS: D1(k=17) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55530,
+   "min": 54730,
+   "max": 56788
+  },
+  "09 TRANS: cos(k=17) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -1.4739698046408378,
+   "min": -55.36056383788283,
+   "max": 65.771446162831
+  },
+  "09 TRANS: D1(k=18) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55388,
+   "min": 54784,
+   "max": 56804
+  },
+  "09 TRANS: cos(k=18) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 31.93769901801757,
+   "min": -59.29331694377427,
+   "max": 60.310761941870624
+  },
+  "09 TRANS: D1(k=19) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 56206,
+   "min": 54832,
+   "max": 56764
+  },
+  "09 TRANS: cos(k=19) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -25.223346348396785,
+   "min": -65.44464354085233,
+   "max": 65.50855740431928
+  },
+  "09 TRANS: D1(k=20) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 56238,
+   "min": 54678,
+   "max": 56700
+  },
+  "09 TRANS: cos(k=20) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -18.639669689416444,
+   "min": -57.62488827809169,
+   "max": 62.29851216696953
+  },
+  "09 TRANS: D1(k=21) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55566,
+   "min": 54812,
+   "max": 56636
+  },
+  "09 TRANS: cos(k=21) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 25.429911384418087,
+   "min": -58.41580171910051,
+   "max": 59.521698275302114
+  },
+  "09 TRANS: D1(k=22) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55750,
+   "min": 54656,
+   "max": 56524
+  },
+  "09 TRANS: cos(k=22) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -16.2249143128698,
+   "min": -58.582921073565394,
+   "max": 67.90566214653485
+  },
+  "09 TRANS: D1(k=23) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55790,
+   "min": 54630,
+   "max": 56606
+  },
+  "09 TRANS: cos(k=23) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 18.837378488305262,
+   "min": -63.84114511696105,
+   "max": 64.55418167071936
+  },
+  "09 TRANS: D1(k=24) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55854,
+   "min": 54430,
+   "max": 56668
+  },
+  "09 TRANS: cos(k=24) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -18.644512677258184,
+   "min": -63.691591880775945,
+   "max": 55.9581982291782
+  },
+  "09 TRANS: D1(k=25) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55372,
+   "min": 54464,
+   "max": 56528
+  },
+  "09 TRANS: cos(k=25) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 9.24038950048154,
+   "min": -58.67567837542451,
+   "max": 58.01494025503826
+  },
+  "09 TRANS: D1(k=26) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55226,
+   "min": 54490,
+   "max": 56612
+  },
+  "09 TRANS: cos(k=26) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 3.2420805942443804,
+   "min": -69.85371335645675,
+   "max": 64.29302615351705
+  },
+  "09 TRANS: D1(k=27) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55638,
+   "min": 54504,
+   "max": 56474
+  },
+  "09 TRANS: cos(k=27) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 3.320843077898571,
+   "min": -62.87684198610506,
+   "max": 65.64297851877495
+  },
+  "09 TRANS: D1(k=28) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55816,
+   "min": 54670,
+   "max": 56426
+  },
+  "09 TRANS: cos(k=28) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -14.521303548438402,
+   "min": -62.091095163426175,
+   "max": 60.44364477842624
+  },
+  "09 TRANS: D1(k=29) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55366,
+   "min": 54342,
+   "max": 56476
+  },
+  "09 TRANS: cos(k=29) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -3.5408028060643666,
+   "min": -62.19491243825537,
+   "max": 61.88969327363778
+  },
+  "09 TRANS: D1(k=30) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 55410,
+   "min": 54244,
+   "max": 56434
+  },
+  "09 TRANS: cos(k=30) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 15.931033822383604,
+   "min": -64.80131198519959,
+   "max": 61.818362570239195
+  },
+  "09 H: D1(dt=2) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11020,
+   "min": 10584,
+   "max": 11646
+  },
+  "09 H: D1(dt=3) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23604,
+   "min": 23064,
+   "max": 24350
+  },
+  "09 H: D1(dt=4) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23820,
+   "min": 22930,
+   "max": 24312
+  },
+  "09 H: D1(dt=5) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11590,
+   "min": 10934,
+   "max": 12160
+  },
+  "09 H: D1(dt=6) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1702,
+   "min": 1594,
+   "max": 1994
+  },
+  "09 H: D1(dt=7) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 46998,
+   "min": 45854,
+   "max": 47836
+  },
+  "09 H: D1(dt=8) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2146,
+   "min": 1968,
+   "max": 2400
+  },
+  "09 H: D1(dt=9) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10718,
+   "min": 10292,
+   "max": 11250
+  },
+  "09 H: D1(dt=10) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 24452,
+   "min": 23462,
+   "max": 24704
+  },
+  "09 H: D1(dt=11) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23820,
+   "min": 22952,
+   "max": 24318
+  },
+  "09 H: D1(dt=12) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11366,
+   "min": 10590,
+   "max": 11736
+  },
+  "09 H: D1(dt=13) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2196,
+   "min": 1942,
+   "max": 2434
+  },
+  "09 H: D1(dt=14) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 47476,
+   "min": 46280,
+   "max": 48440
+  },
+  "09 H: D1(dt=15) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2244,
+   "min": 2000,
+   "max": 2466
+  },
+  "09 H: D1(dt=16) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11024,
+   "min": 10476,
+   "max": 11536
+  },
+  "09 H: D1(dt=17) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23322,
+   "min": 23006,
+   "max": 24528
+  },
+  "09 H: D1(dt=18) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23562,
+   "min": 22948,
+   "max": 24550
+  },
+  "09 H: D1(dt=19) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10930,
+   "min": 10544,
+   "max": 11522
+  },
+  "09 H: D1(dt=20) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2086,
+   "min": 1956,
+   "max": 2394
+  },
+  "09 H: D1(dt=21) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 47148,
+   "min": 46196,
+   "max": 48032
+  },
+  "09 H: D1(dt=22) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2008,
+   "min": 1898,
+   "max": 2380
+  },
+  "09 H: D1(dt=23) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10886,
+   "min": 10532,
+   "max": 11594
+  },
+  "09 H: D1(dt=24) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23446,
+   "min": 23008,
+   "max": 24268
+  },
+  "09 H: D1(dt=25) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23658,
+   "min": 22956,
+   "max": 24272
+  },
+  "09 H: D1(dt=26) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10992,
+   "min": 10394,
+   "max": 11478
+  },
+  "09 H: D1(dt=27) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1898,
+   "min": 1848,
+   "max": 2298
+  },
+  "09 H: D1(dt=28) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 47050,
+   "min": 46478,
+   "max": 48328
+  },
+  "09 H: D1(dt=29) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2064,
+   "min": 1856,
+   "max": 2366
+  },
+  "09 H: D1(dt=30) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10734,
+   "min": 10392,
+   "max": 11556
+  },
+  "09 H: D1(dt=31) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23324,
+   "min": 22820,
+   "max": 24088
+  },
+  "09 H: D1(dt=32) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23568,
+   "min": 22822,
+   "max": 24320
+  },
+  "09 H: D1(dt=33) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10916,
+   "min": 10384,
+   "max": 11556
+  },
+  "09 H: D1(dt=34) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2368,
+   "min": 2054,
+   "max": 2554
+  },
+  "09 H: D1(dt=35) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 45834,
+   "min": 45196,
+   "max": 47194
+  },
+  "09 H: D1(dt=36) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2396,
+   "min": 2112,
+   "max": 2614
+  },
+  "09 H: D1(dt=37) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10866,
+   "min": 10550,
+   "max": 11770
+  },
+  "09 H: D1(dt=38) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23040,
+   "min": 22680,
+   "max": 23930
+  },
+  "09 H: D1(dt=39) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23648,
+   "min": 22862,
+   "max": 24122
+  },
+  "09 H: D1(dt=40) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10780,
+   "min": 10408,
+   "max": 11430
+  },
+  "09 H: D1(dt=41) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2000,
+   "min": 1858,
+   "max": 2266
+  },
+  "09 H: D1(dt=42) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 46780,
+   "min": 45772,
+   "max": 47768
+  },
+  "09 H: D1(dt=43) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1982,
+   "min": 1856,
+   "max": 2362
+  },
+  "09 H: D1(dt=44) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10838,
+   "min": 10484,
+   "max": 11546
+  },
+  "09 H: D1(dt=45) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23524,
+   "min": 22602,
+   "max": 24010
+  },
+  "09 H: D1(dt=46) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23582,
+   "min": 22574,
+   "max": 24260
+  },
+  "09 H: D1(dt=47) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11486,
+   "min": 10634,
+   "max": 11672
+  },
+  "09 H: D1(dt=48) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1880,
+   "min": 1760,
+   "max": 2158
+  },
+  "09 H: D1(dt=49) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 46432,
+   "min": 45554,
+   "max": 47654
+  },
+  "09 H: D1(dt=50) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2088,
+   "min": 1818,
+   "max": 2322
+  },
+  "09 H: D1(dt=51) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10682,
+   "min": 10314,
+   "max": 11432
+  },
+  "09 H: D1(dt=52) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23648,
+   "min": 22984,
+   "max": 24408
+  },
+  "09 H: D1(dt=53) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23312,
+   "min": 22544,
+   "max": 23926
+  },
+  "09 H: D1(dt=54) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10816,
+   "min": 10476,
+   "max": 11618
+  },
+  "09 H: D1(dt=55) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2268,
+   "min": 2042,
+   "max": 2474
+  },
+  "09 H: D1(dt=56) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 46248,
+   "min": 45314,
+   "max": 47236
+  },
+  "09 H: D1(dt=57) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2356,
+   "min": 2068,
+   "max": 2464
+  },
+  "09 H: D1(dt=58) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10738,
+   "min": 10284,
+   "max": 11456
+  },
+  "09 H: D1(dt=59) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23572,
+   "min": 22724,
+   "max": 24184
+  },
+  "09 H: D1(dt=60) sum": {
+   "component": "H",
+   "full": "above",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23776,
+   "min": 22360,
+   "max": 23762
+  },
+  "09 H: D1(dt=61) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10976,
+   "min": 10664,
+   "max": 11708
+  },
+  "09 H: D1(dt=62) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2018,
+   "min": 1690,
+   "max": 2106
+  },
+  "09 H: D1(dt=63) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 46600,
+   "min": 45954,
+   "max": 47676
+  },
+  "09 H: D1(dt=64) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2128,
+   "min": 1802,
+   "max": 2308
+  },
+  "09 H: D1(dt=65) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10962,
+   "min": 10430,
+   "max": 11536
+  },
+  "09 H: D1(dt=66) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23732,
+   "min": 22712,
+   "max": 24106
+  },
+  "09 H: D1(dt=67) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23286,
+   "min": 22442,
+   "max": 23734
+  },
+  "09 H: D1(dt=68) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11166,
+   "min": 10648,
+   "max": 11708
+  },
+  "09 H: D1(dt=69) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2282,
+   "min": 1916,
+   "max": 2458
+  },
+  "09 H: D1(dt=70) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 46196,
+   "min": 45016,
+   "max": 47112
+  },
+  "09 H: D1(dt=71) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2222,
+   "min": 1914,
+   "max": 2356
+  },
+  "09 H: D1(dt=72) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10900,
+   "min": 10326,
+   "max": 11428
+  },
+  "09 H: D1(dt=73) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23544,
+   "min": 22800,
+   "max": 24000
+  },
+  "09 H: D1(dt=74) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23148,
+   "min": 22566,
+   "max": 23874
+  },
+  "09 H: D1(dt=75) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10844,
+   "min": 10642,
+   "max": 11736
+  },
+  "09 H: D1(dt=76) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2122,
+   "min": 1842,
+   "max": 2308
+  },
+  "09 H: D1(dt=77) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 46406,
+   "min": 45016,
+   "max": 46740
+  },
+  "09 H: D1(dt=78) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2224,
+   "min": 1936,
+   "max": 2386
+  },
+  "09 H: D1(dt=79) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10944,
+   "min": 10702,
+   "max": 11736
+  },
+  "09 H: D1(dt=80) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23308,
+   "min": 22494,
+   "max": 23772
+  },
+  "09 H: D1(dt=81) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23268,
+   "min": 22438,
+   "max": 23812
+  },
+  "09 H: D1(dt=82) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10786,
+   "min": 10526,
+   "max": 11690
+  },
+  "09 H: D1(dt=83) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2136,
+   "min": 1982,
+   "max": 2444
+  },
+  "09 H: D1(dt=84) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 45772,
+   "min": 44634,
+   "max": 46766
+  },
+  "09 H: D1(dt=85) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2238,
+   "min": 1948,
+   "max": 2420
+  },
+  "09 H: D1(dt=86) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11248,
+   "min": 10342,
+   "max": 11480
+  },
+  "09 H: D1(dt=87) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23400,
+   "min": 22546,
+   "max": 23972
+  },
+  "09 H: D1(dt=88) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 22812,
+   "min": 22302,
+   "max": 23764
+  },
+  "09 H: D1(dt=89) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10656,
+   "min": 10526,
+   "max": 11588
+  },
+  "09 H: D1(dt=90) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2202,
+   "min": 2016,
+   "max": 2518
+  },
+  "09 H: D1(dt=91) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 46268,
+   "min": 45672,
+   "max": 47732
+  },
+  "09 H: D1(dt=92) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2124,
+   "min": 1960,
+   "max": 2394
+  },
+  "09 H: D1(dt=93) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11076,
+   "min": 10614,
+   "max": 11714
+  },
+  "09 H: D1(dt=94) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23428,
+   "min": 22460,
+   "max": 23888
+  },
+  "09 H: D1(dt=95) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23292,
+   "min": 22598,
+   "max": 23970
+  },
+  "09 H: D1(dt=96) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10888,
+   "min": 10194,
+   "max": 11296
+  },
+  "09 H: D1(dt=97) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2338,
+   "min": 2162,
+   "max": 2674
+  },
+  "09 H: D1(dt=98) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 45194,
+   "min": 44546,
+   "max": 46238
+  },
+  "09 H: D1(dt=99) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2046,
+   "min": 1894,
+   "max": 2332
+  },
+  "09 H: D1(dt=100) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11000,
+   "min": 10668,
+   "max": 11864
+  },
+  "09 H: D1(dt=101) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23130,
+   "min": 22556,
+   "max": 23884
+  },
+  "09 H: D1(dt=102) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 22894,
+   "min": 22436,
+   "max": 23720
+  },
+  "09 H: D1(dt=103) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10878,
+   "min": 10376,
+   "max": 11572
+  },
+  "09 H: D1(dt=104) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1968,
+   "min": 1738,
+   "max": 2208
+  },
+  "09 H: D1(dt=105) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 46300,
+   "min": 45412,
+   "max": 47140
+  },
+  "09 H: cos(dt=2) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -150.38872650413472,
+   "min": -185.1404377451015,
+   "max": -136.16375674789512
+  },
+  "09 H: cos(dt=3) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -355.24648617656123,
+   "min": -369.79179554241176,
+   "max": -316.4195832634556
+  },
+  "09 H: cos(dt=4) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -263.3492071488221,
+   "min": -310.35334094911195,
+   "max": -239.924077344315
+  },
+  "09 H: cos(dt=5) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -40.66796195397434,
+   "min": -54.26750312251309,
+   "max": -7.28273359870882
+  },
+  "09 H: cos(dt=6) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2.7899942856708533,
+   "min": -9.033786862671382,
+   "max": 9.817691126632972
+  },
+  "09 H: cos(dt=7) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -1.4292590248795811,
+   "min": -54.11001947670644,
+   "max": 55.05733408426143
+  },
+  "09 H: cos(dt=8) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.1336769390014445,
+   "min": -8.704271462280335,
+   "max": 10.37292543467866
+  },
+  "09 H: cos(dt=9) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1.4679855768066472,
+   "min": -21.86641946667237,
+   "max": 22.26623141337871
+  },
+  "09 H: cos(dt=10) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -6.408923019757504,
+   "min": -33.45767552169733,
+   "max": 35.335517996147104
+  },
+  "09 H: cos(dt=11) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -19.760557287550785,
+   "min": -38.9485902977152,
+   "max": 31.622591911917635
+  },
+  "09 H: cos(dt=12) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 9.942210058620137,
+   "min": -24.917361174539373,
+   "max": 28.54746617574856
+  },
+  "09 H: cos(dt=13) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -0.08435158012468891,
+   "min": -10.650203450695079,
+   "max": 11.793768635336205
+  },
+  "09 H: cos(dt=14) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.8412204775015555,
+   "min": -54.30775986853568,
+   "max": 56.00194863563406
+  },
+  "09 H: cos(dt=15) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -5.3334271972550695,
+   "min": -12.17011855703388,
+   "max": 9.87548796637676
+  },
+  "09 H: cos(dt=16) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.9120573713494136,
+   "min": -28.32457436060347,
+   "max": 23.653557653000366
+  },
+  "09 H: cos(dt=17) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 18.18246993779327,
+   "min": -36.22827204589745,
+   "max": 40.090485939745385
+  },
+  "09 H: cos(dt=18) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -0.7424569470994715,
+   "min": -38.478423998720686,
+   "max": 34.48400841513006
+  },
+  "09 H: cos(dt=19) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 5.286135792084098,
+   "min": -23.421774787929856,
+   "max": 21.242401548502517
+  },
+  "09 H: cos(dt=20) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2.9529276272212845,
+   "min": -9.171772483893093,
+   "max": 10.809911944867537
+  },
+  "09 H: cos(dt=21) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -18.33013712707578,
+   "min": -57.6065440401426,
+   "max": 51.22106949881393
+  },
+  "09 H: cos(dt=22) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -3.079055646171743,
+   "min": -10.505268924888222,
+   "max": 9.647909339048372
+  },
+  "09 H: cos(dt=23) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 6.333088490653692,
+   "min": -20.748519911458978,
+   "max": 25.723943443815628
+  },
+  "09 H: cos(dt=24) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -6.257622165281916,
+   "min": -33.455830817031156,
+   "max": 36.48154475685732
+  },
+  "09 H: cos(dt=25) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1.7179676045608252,
+   "min": -40.75959335986687,
+   "max": 31.227234294037657
+  },
+  "09 H: cos(dt=26) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2.4573248513197914,
+   "min": -24.869881730212683,
+   "max": 24.659458631674415
+  },
+  "09 H: cos(dt=27) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.20245723799363757,
+   "min": -10.420953153793114,
+   "max": 9.529592044585725
+  },
+  "09 H: cos(dt=28) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 7.075206195581551,
+   "min": -49.883841620636176,
+   "max": 46.36829587438159
+  },
+  "09 H: cos(dt=29) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -2.415802114336163,
+   "min": -8.83822409229963,
+   "max": 13.656014028548812
+  },
+  "09 H: cos(dt=30) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 4.426081660095568,
+   "min": -28.871431236202106,
+   "max": 28.43083914781375
+  },
+  "09 H: cos(dt=31) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 9.872313755259682,
+   "min": -34.354225127428194,
+   "max": 34.79900431063065
+  },
+  "09 H: cos(dt=32) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -2.181506543247993,
+   "min": -31.360837995113233,
+   "max": 31.582270460184436
+  },
+  "09 H: cos(dt=33) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -6.170424979918358,
+   "min": -22.228258897142727,
+   "max": 20.506827787250444
+  },
+  "09 H: cos(dt=34) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -4.521652328687858,
+   "min": -10.949487238418994,
+   "max": 10.072324140876573
+  },
+  "09 H: cos(dt=35) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -0.7455027342829474,
+   "min": -54.07136550290885,
+   "max": 50.487680980741246
+  },
+  "09 H: cos(dt=36) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.35501312127681983,
+   "min": -10.80475389401591,
+   "max": 9.770356719690795
+  },
+  "09 H: cos(dt=37) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -3.885386917297947,
+   "min": -29.840330640388416,
+   "max": 28.630024430428925
+  },
+  "09 H: cos(dt=38) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 4.386481078360964,
+   "min": -34.23558090630496,
+   "max": 28.668336597594685
+  },
+  "09 H: cos(dt=39) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -11.981120149095256,
+   "min": -35.292757837320195,
+   "max": 37.59005405620472
+  },
+  "09 H: cos(dt=40) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1.7398867891337222,
+   "min": -25.538810191633683,
+   "max": 23.629346496415334
+  },
+  "09 H: cos(dt=41) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -3.1608188536226747,
+   "min": -8.086727797489822,
+   "max": 10.143888368577166
+  },
+  "09 H: cos(dt=42) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 15.05260198451667,
+   "min": -55.744434334337974,
+   "max": 55.91121736315387
+  },
+  "09 H: cos(dt=43) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 4.614336867764969,
+   "min": -11.433903797180506,
+   "max": 11.48852494679882
+  },
+  "09 H: cos(dt=44) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 8.93604024738804,
+   "min": -21.95935101659269,
+   "max": 26.048005421189696
+  },
+  "09 H: cos(dt=45) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -12.703137715191646,
+   "min": -35.332099512239736,
+   "max": 34.626584392158094
+  },
+  "09 H: cos(dt=46) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -11.618765110565672,
+   "min": -36.30945334876646,
+   "max": 33.90274597642481
+  },
+  "09 H: cos(dt=47) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -3.969788152981708,
+   "min": -20.764656291732745,
+   "max": 21.046660752738507
+  },
+  "09 H: cos(dt=48) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -3.6817802110029723,
+   "min": -9.995828275735452,
+   "max": 9.230983064140235
+  },
+  "09 H: cos(dt=49) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 4.63202225418769,
+   "min": -62.3891909633837,
+   "max": 48.89160365076936
+  },
+  "09 H: cos(dt=50) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 3.1852014716828827,
+   "min": -8.597974145540059,
+   "max": 13.403147420559153
+  },
+  "09 H: cos(dt=51) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10.53843919179692,
+   "min": -23.346323780349948,
+   "max": 27.02613310629063
+  },
+  "09 H: cos(dt=52) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -1.081527144474899,
+   "min": -38.35718597732223,
+   "max": 29.401126017503096
+  },
+  "09 H: cos(dt=53) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1.821525406130628,
+   "min": -35.481079117212666,
+   "max": 36.977747440112665
+  },
+  "09 H: cos(dt=54) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -3.95771766073878,
+   "min": -27.273109900438868,
+   "max": 26.109897928445978
+  },
+  "09 H: cos(dt=55) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -3.1971544619308156,
+   "min": -9.76354075802342,
+   "max": 12.226328927454189
+  },
+  "09 H: cos(dt=56) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 9.156516517301219,
+   "min": -54.90755699103401,
+   "max": 61.7632921832099
+  },
+  "09 H: cos(dt=57) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 6.773118031025171,
+   "min": -11.496306646420802,
+   "max": 11.576333127207956
+  },
+  "09 H: cos(dt=58) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -3.980578155613827,
+   "min": -21.689947062151653,
+   "max": 25.220774060484647
+  },
+  "09 H: cos(dt=59) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -1.2651184127169959,
+   "min": -36.084293692879484,
+   "max": 36.53658729060345
+  },
+  "09 H: cos(dt=60) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -18.453548561239025,
+   "min": -36.06029709136364,
+   "max": 40.58130850074076
+  },
+  "09 H: cos(dt=61) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.004006941570511291,
+   "min": -28.49518524683262,
+   "max": 24.284099981649163
+  },
+  "09 H: cos(dt=62) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -0.36332232141079374,
+   "min": -8.83425776617461,
+   "max": 11.138173683715232
+  },
+  "09 H: cos(dt=63) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 33.39789064845948,
+   "min": -55.36744305952672,
+   "max": 58.370657575185774
+  },
+  "09 H: cos(dt=64) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -5.071681207145742,
+   "min": -10.022482658159277,
+   "max": 9.511121900484472
+  },
+  "09 H: cos(dt=65) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -6.153438933789661,
+   "min": -28.7361168059929,
+   "max": 27.794281756049706
+  },
+  "09 H: cos(dt=66) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -16.68657206459745,
+   "min": -35.575849529241836,
+   "max": 41.50972227845648
+  },
+  "09 H: cos(dt=67) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10.495028404090728,
+   "min": -34.67420703430288,
+   "max": 37.580402213073235
+  },
+  "09 H: cos(dt=68) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 3.652584784955242,
+   "min": -27.033712217685643,
+   "max": 25.25846421461553
+  },
+  "09 H: cos(dt=69) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -0.5964408993696623,
+   "min": -9.639629530376606,
+   "max": 9.061229446259114
+  },
+  "09 H: cos(dt=70) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -13.374542659310876,
+   "min": -56.28634487599315,
+   "max": 46.91741282991505
+  },
+  "09 H: cos(dt=71) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -1.2886233044480062,
+   "min": -10.983514734477419,
+   "max": 9.097158770482038
+  },
+  "09 H: cos(dt=72) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -13.510384756958047,
+   "min": -19.64287607819533,
+   "max": 23.99187144055248
+  },
+  "09 H: cos(dt=73) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10.966546926629048,
+   "min": -38.14463796871432,
+   "max": 33.89084445244359
+  },
+  "09 H: cos(dt=74) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 8.328022089598004,
+   "min": -35.48118167373458,
+   "max": 35.2319951569948
+  },
+  "09 H: cos(dt=75) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 12.007069897343403,
+   "min": -28.210184752170935,
+   "max": 25.093701992607212
+  },
+  "09 H: cos(dt=76) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -2.8482477775443393,
+   "min": -9.308188502352163,
+   "max": 9.954319297844936
+  },
+  "09 H: cos(dt=77) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -24.22000585785861,
+   "min": -59.16534457708519,
+   "max": 52.077138184104456
+  },
+  "09 H: cos(dt=78) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -8.228331062161278,
+   "min": -10.591036801791942,
+   "max": 8.885062579576903
+  },
+  "09 H: cos(dt=79) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 9.386780851461575,
+   "min": -29.87136204738659,
+   "max": 20.525926678691988
+  },
+  "09 H: cos(dt=80) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11.815126422228259,
+   "min": -28.17218249695444,
+   "max": 33.92500250312391
+  },
+  "09 H: cos(dt=81) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 16.367613137480696,
+   "min": -33.88974085393164,
+   "max": 39.103404843512266
+  },
+  "09 H: cos(dt=82) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 5.369112469661037,
+   "min": -24.546631882621583,
+   "max": 22.836175185111745
+  },
+  "09 H: cos(dt=83) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -0.635701267125215,
+   "min": -9.392995791098198,
+   "max": 10.733107272597906
+  },
+  "09 H: cos(dt=84) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -28.741879500642597,
+   "min": -66.5980762905639,
+   "max": 66.07019600085708
+  },
+  "09 H: cos(dt=85) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -0.8659788668655295,
+   "min": -10.135607366485178,
+   "max": 9.741845479550669
+  },
+  "09 H: cos(dt=86) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -17.569649239083883,
+   "min": -23.32107652635606,
+   "max": 24.257082723680234
+  },
+  "09 H: cos(dt=87) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 8.944739357814136,
+   "min": -41.72912543327759,
+   "max": 40.8066958489079
+  },
+  "09 H: cos(dt=88) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 8.389468903893901,
+   "min": -32.895273579782554,
+   "max": 34.299489878817404
+  },
+  "09 H: cos(dt=89) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 15.38569239335046,
+   "min": -24.88683460540134,
+   "max": 20.496543364523898
+  },
+  "09 H: cos(dt=90) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2.913054972036845,
+   "min": -9.353271179566871,
+   "max": 10.268029148216339
+  },
+  "09 H: cos(dt=91) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 7.968661906487865,
+   "min": -58.08110280483834,
+   "max": 61.71684471850679
+  },
+  "09 H: cos(dt=92) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.7291578795605735,
+   "min": -9.421738909705153,
+   "max": 8.997765533449405
+  },
+  "09 H: cos(dt=93) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -4.502778646832028,
+   "min": -22.962515360954132,
+   "max": 23.233699665887798
+  },
+  "09 H: cos(dt=94) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -4.365365128706802,
+   "min": -30.022380601141187,
+   "max": 36.73758473124695
+  },
+  "09 H: cos(dt=95) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -13.048714594033703,
+   "min": -36.277884555995705,
+   "max": 34.295947945098476
+  },
+  "09 H: cos(dt=96) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -17.177329686041105,
+   "min": -22.809550714303263,
+   "max": 28.784003763564904
+  },
+  "09 H: cos(dt=97) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 4.794980560163053,
+   "min": -10.642241571010784,
+   "max": 10.495808604730447
+  },
+  "09 H: cos(dt=98) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10.297970272327882,
+   "min": -49.340751004362545,
+   "max": 54.772681724465954
+  },
+  "09 H: cos(dt=99) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1.2654416679503602,
+   "min": -9.698563294814983,
+   "max": 9.691440346101485
+  },
+  "09 H: cos(dt=100) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -2.990314110512336,
+   "min": -26.76809210420635,
+   "max": 23.271208935730506
+  },
+  "09 H: cos(dt=101) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2.558777637498154,
+   "min": -30.11567133242983,
+   "max": 34.89617052984182
+  },
+  "09 H: cos(dt=102) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 3.591438495002332,
+   "min": -42.54175543488388,
+   "max": 32.22798483833952
+  },
+  "09 H: cos(dt=103) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10.523736819305904,
+   "min": -23.354705735203137,
+   "max": 22.235537453684607
+  },
+  "09 H: cos(dt=104) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -4.5076531374684485,
+   "min": -12.94146174136665,
+   "max": 9.735925997813942
+  },
+  "09 H: cos(dt=105) sum": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -20.502926085266488,
+   "min": -57.70527727537729,
+   "max": 60.596681783663044
+  },
+  "10 H: h=2 sum d_P": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 20,
+   "min": 5,
+   "max": 31
+  },
+  "10 H: h=2 sum d_T": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 57,
+   "min": 32,
+   "max": 75
+  },
+  "10 H: h=3 sum d_P": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 30,
+   "min": 19,
+   "max": 52
+  },
+  "10 H: h=3 sum d_T": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 110,
+   "min": 91,
+   "max": 133
+  },
+  "10 H: h=4 sum d_P": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 27,
+   "min": 15,
+   "max": 46
+  },
+  "10 H: h=4 sum d_T": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 95,
+   "min": 70,
+   "max": 114
+  },
+  "10 H: h=5 sum d_P": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 3,
+   "min": 0,
+   "max": 11
+  },
+  "10 H: h=5 sum d_T": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10,
+   "min": 1,
+   "max": 21
+  },
+  "10 H: h=7 sum d_P": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 2
+  },
+  "10 H: h=7 sum d_T": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 3
+  },
+  "10 H: h=9 sum d_P": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 2
+  },
+  "10 H: h=9 sum d_T": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 2
+  },
+  "10 H: h=11 sum d_P": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 2
+  },
+  "10 H: h=11 sum d_T": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 2
+  },
+  "10 H: h=21 sum d_P": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1,
+   "min": 0,
+   "max": 2
+  },
+  "10 H: h=21 sum d_T": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1,
+   "min": 0,
+   "max": 2
+  },
+  "10 H: h=33 sum d_P": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 2
+  },
+  "10 H: h=33 sum d_T": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 2
+  },
+  "10 H: h=39 sum d_P": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 2
+  },
+  "10 H: h=39 sum d_T": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 2
+  },
+  "10 H: L1 dist d_P by h": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 32320,
+   "min": 7572,
+   "max": 117392
+  },
+  "10 H: L1 dist d_T by h": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 48170,
+   "min": 16088,
+   "max": 172612
+  },
+  "10 PHI: L1 dist d_P by phi_n": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 29608,
+   "min": 8948,
+   "max": 109930
+  },
+  "10 PHI: L1 dist d_T by phi_n": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 60368,
+   "min": 14010,
+   "max": 153898
+  },
+  "10 TRANS: sum d_P": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 81,
+   "min": 55,
+   "max": 111
+  },
+  "10 TRANS: sum d_T": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 273,
+   "min": 240,
+   "max": 298
+  },
+  "10 TRANS: #(d_P = 0)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1669,
+   "min": 1649,
+   "max": 1694
+  },
+  "11 PHI: L1 dist j by phi": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 227140,
+   "min": 47126,
+   "max": 318482
+  },
+  "11 PHI: L1 dist (j_n,j_n+1) by phi_n": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 346652,
+   "min": 137064,
+   "max": 406764
+  },
+  "11 H: L1 dist (j_n,j_n+1) by h": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 279772,
+   "min": 151612,
+   "max": 438832
+  },
+  "11 TRANS: #(j 0->0)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 657,
+   "min": 628,
+   "max": 692
+  },
+  "11 TRANS: #(j 0->1)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 327,
+   "min": 292,
+   "max": 352
+  },
+  "11 TRANS: #(j 0->2)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 74,
+   "min": 59,
+   "max": 94
+  },
+  "11 TRANS: #(j 0->3)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 15,
+   "min": 8,
+   "max": 21
+  },
+  "11 TRANS: #(j 1->0)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 325,
+   "min": 290,
+   "max": 355
+  },
+  "11 TRANS: #(j 1->1)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 158,
+   "min": 131,
+   "max": 188
+  },
+  "11 TRANS: #(j 1->2)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 35,
+   "min": 25,
+   "max": 52
+  },
+  "11 TRANS: #(j 1->3)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 7,
+   "min": 1,
+   "max": 14
+  },
+  "11 TRANS: #(j 2->0)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 77,
+   "min": 58,
+   "max": 92
+  },
+  "11 TRANS: #(j 2->1)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 33,
+   "min": 23,
+   "max": 55
+  },
+  "11 TRANS: #(j 2->2)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 14,
+   "min": 1,
+   "max": 19
+  },
+  "11 TRANS: #(j 2->3)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2,
+   "min": 0,
+   "max": 7
+  },
+  "11 TRANS: #(j 3->0)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 14,
+   "min": 8,
+   "max": 22
+  },
+  "11 TRANS: #(j 3->1)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 7,
+   "min": 1,
+   "max": 15
+  },
+  "11 TRANS: #(j 3->2)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 3,
+   "min": 0,
+   "max": 6
+  },
+  "11 TRANS: #(j 3->3)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0,
+   "min": 0,
+   "max": 3
+  },
+  "11 H: h=2 sum rho_L1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 341.8225295525637,
+   "min": 312.68737732584714,
+   "max": 352.6830134779118
+  },
+  "11 H: h=2 sum rho_L2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 331.9924131421346,
+   "min": 309.96784080530824,
+   "max": 344.6817120031664
+  },
+  "11 H: h=3 sum rho_L1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 708.1554112459555,
+   "min": 680.7315845496837,
+   "max": 731.0340498594486
+  },
+  "11 H: h=3 sum rho_L2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 699.540245887408,
+   "min": 673.6693239133839,
+   "max": 717.1098876073655
+  },
+  "11 H: h=4 sum rho_L1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 553.8934302086635,
+   "min": 541.5587157921555,
+   "max": 590.1071680762894
+  },
+  "11 H: h=4 sum rho_L2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 546.8999278733148,
+   "min": 538.6036981613856,
+   "max": 582.0537044010287
+  },
+  "11 H: h=5 sum rho_L1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 59.54908665034968,
+   "min": 54.058815744241215,
+   "max": 70.60815271609037
+  },
+  "11 H: h=5 sum rho_L2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 58.56827599495104,
+   "min": 53.5551691794267,
+   "max": 68.3180578854066
+  },
+  "11 H: h=7 sum rho_L1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2.2300751879699248,
+   "min": 0.8403361344537814,
+   "max": 3.3333333333333335
+  },
+  "11 H: h=7 sum rho_L2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2.0135265623811835,
+   "min": 0.9465635975430624,
+   "max": 3.2276875309397948
+  },
+  "11 H: h=9 sum rho_L1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.7272727272727273,
+   "min": 0.35714285714285715,
+   "max": 2.0
+  },
+  "11 H: h=9 sum rho_L2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.8247860988423225,
+   "min": 0.39665266081716044,
+   "max": 1.8786728732554487
+  },
+  "11 H: h=11 sum rho_L1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.6060606060606061,
+   "min": 0.35294117647058826,
+   "max": 2.0
+  },
+  "11 H: h=11 sum rho_L2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.5345224838248488,
+   "min": 0.3713906763541037,
+   "max": 1.817786518292772
+  },
+  "11 H: h=21 sum rho_L1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.9629629629629629,
+   "min": 0.3333333333333333,
+   "max": 2.0
+  },
+  "11 H: h=21 sum rho_L2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "undefined",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.8593378488473195,
+   "min": 0.42564829447354224,
+   "max": 1.753303759784389
+  },
+  "11 H: h=33 sum rho_L1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 1.4166666666666667,
+   "min": 0.3673469387755102,
+   "max": 2.0
+  },
+  "11 H: h=33 sum rho_L2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 1.247219128924647,
+   "min": 0.4170288281141496,
+   "max": 1.8610251567741747
+  },
+  "11 H: h=39 sum rho_L1": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 0.8292682926829268,
+   "min": 0.3364485981308411,
+   "max": 2.0
+  },
+  "11 H: h=39 sum rho_L2": {
+   "component": "H",
+   "full": "inside",
+   "blocks": [
+    "undefined",
+    "undefined",
+    "inside",
+    "undefined"
+   ],
+   "consistent": false,
+   "observed": 0.9061536125301639,
+   "min": 0.39814070406840807,
+   "max": 1.7888543819998317
+  },
+  "11 TRANS: (j 0->0) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 642.575900116766,
+   "min": 611.0047670556394,
+   "max": 689.4910324111868
+  },
+  "11 TRANS: (j 0->0) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 631.0147241943723,
+   "min": 601.0122026578829,
+   "max": 675.1298169549323
+  },
+  "11 TRANS: (j 0->1) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 306.07709886974067,
+   "min": 267.8402469671006,
+   "max": 335.77987284810797
+  },
+  "11 TRANS: (j 0->1) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 302.3563742716357,
+   "min": 267.5258655882884,
+   "max": 327.74709439194953
+  },
+  "11 TRANS: (j 0->2) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 59.024443459974414,
+   "min": 48.84283485550597,
+   "max": 80.39024800916813
+  },
+  "11 TRANS: (j 0->2) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 60.87147057175031,
+   "min": 49.723170759814536,
+   "max": 80.71849380041424
+  },
+  "11 TRANS: (j 0->3) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11.179819256398142,
+   "min": 5.591992186022037,
+   "max": 16.09875796930399
+  },
+  "11 TRANS: (j 0->3) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 11.447433724235903,
+   "min": 5.533779829194261,
+   "max": 16.89790877557488
+  },
+  "11 TRANS: (j 1->0) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 308.5196079642967,
+   "min": 268.248274571415,
+   "max": 334.10511811740406
+  },
+  "11 TRANS: (j 1->0) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 302.19088897646486,
+   "min": 268.9666999346496,
+   "max": 331.1278593066776
+  },
+  "11 TRANS: (j 1->1) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 164.4002353030266,
+   "min": 139.09906139167592,
+   "max": 197.36267431234972
+  },
+  "11 TRANS: (j 1->1) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 159.29205032983378,
+   "min": 134.2003584933601,
+   "max": 188.8794167322621
+  },
+  "11 TRANS: (j 1->2) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 35.4586787948014,
+   "min": 23.818325293733857,
+   "max": 55.2241772345658
+  },
+  "11 TRANS: (j 1->2) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 34.84815514510966,
+   "min": 23.07764719867248,
+   "max": 53.91837016154688
+  },
+  "11 TRANS: (j 1->3) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 4.681427753533017,
+   "min": 1.0705314009661835,
+   "max": 13.232300713786564
+  },
+  "11 TRANS: (j 1->3) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 4.897849618157759,
+   "min": 0.9422816339031121,
+   "max": 13.569487375776866
+  },
+  "11 TRANS: (j 2->0) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 63.8164708881815,
+   "min": 48.81694875580405,
+   "max": 80.30521102660495
+  },
+  "11 TRANS: (j 2->0) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 64.96764383272213,
+   "min": 48.81083627755438,
+   "max": 81.13200103606829
+  },
+  "11 TRANS: (j 2->1) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 35.24266643688752,
+   "min": 20.830974756987608,
+   "max": 54.40274409320806
+  },
+  "11 TRANS: (j 2->1) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 33.126637066200054,
+   "min": 21.750140791620595,
+   "max": 54.42127850108173
+  },
+  "11 TRANS: (j 2->2) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 17.09472940265952,
+   "min": 0.92,
+   "max": 23.348735838187253
+  },
+  "11 TRANS: (j 2->2) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 16.166718085473526,
+   "min": 0.8988475005629668,
+   "max": 22.39856545545523
+  },
+  "11 TRANS: (j 2->3) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1.8703703703703702,
+   "min": 0.0,
+   "max": 8.211207609594705
+  },
+  "11 TRANS: (j 2->3) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 2.1200027078969956,
+   "min": 0.0,
+   "max": 7.675954028029338
+  },
+  "11 TRANS: (j 3->0) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10.515074184441398,
+   "min": 4.919135466978062,
+   "max": 16.77153495170903
+  },
+  "11 TRANS: (j 3->0) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 10.65648271010586,
+   "min": 5.513664700531558,
+   "max": 17.911757489517605
+  },
+  "11 TRANS: (j 3->1) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 6.070649208947081,
+   "min": 0.9,
+   "max": 12.473908629340576
+  },
+  "11 TRANS: (j 3->1) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 5.892143943641295,
+   "min": 0.7766431633476234,
+   "max": 13.004340378027319
+  },
+  "11 TRANS: (j 3->2) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 3.665592091124006,
+   "min": 0.0,
+   "max": 7.383771929824562
+  },
+  "11 TRANS: (j 3->2) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 3.5378334555586526,
+   "min": 0.0,
+   "max": 7.430384970977947
+  },
+  "11 TRANS: (j 3->3) sum rho_L1": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.0,
+   "min": 0.0,
+   "max": 3.549019607843137
+  },
+  "11 TRANS: (j 3->3) sum rho_L2": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 0.0,
+   "min": 0.0,
+   "max": 3.2732596317907117
+  },
+  "11 PHI: sum_f_n L1 dist f_n+1 by phi_n": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 74932,
+   "min": 47376,
+   "max": 138168
+  },
+  "11 TRANS: after f_n=1: L1 dist f_n+1 by [C_n in x]": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 23080,
+   "min": 1868,
+   "max": 71184
+  },
+  "11 PHI: L1 dist [f=1 and C not in x] by phi": {
+   "component": "PHI",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 181852,
+   "min": 14656,
+   "max": 250712
+  },
+  "12 TRANS: dependence (j_n, j_n+1)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 50722,
+   "min": 23752,
+   "max": 254824
+  },
+  "12 TRANS: dependence (nT_n, nT_n+1)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 281732,
+   "min": 128658,
+   "max": 371662
+  },
+  "12 TRANS: dependence (d_n, d_n+1)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 253058,
+   "min": 74074,
+   "max": 328502
+  },
+  "12 TRANS: dependence (f_n, f_n+1)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 180312,
+   "min": 23078,
+   "max": 312782
+  },
+  "12 TRANS: dependence (bnd_n, bnd_n+1)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 8876,
+   "min": 1392,
+   "max": 277796
+  },
+  "12 TRANS: dependence (inner_n, inner_n+1)": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 24832,
+   "min": 788,
+   "max": 142976
+  },
+  "12 TRANS: D1(1) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 56104,
+   "min": 55408,
+   "max": 57408
+  },
+  "12 TRANS: cos(v_n,v_n+1) sum": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": -802.23610100921,
+   "min": -852.7795765856796,
+   "max": -776.3479362262609
+  },
+  "12 TRANS: sum rank of m_n+1 among states by L1 distance from m_n": {
+   "component": "TRANS",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 1418124,
+   "min": 1366715,
+   "max": 1489448
+  },
+  "13 THETA: sum_kappa |Sup(kappa)|": {
+   "component": "THETA",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 503,
+   "min": 493,
+   "max": 549
+  },
+  "13 THETA: #contexts kappa": {
+   "component": "THETA",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 135,
+   "min": 127,
+   "max": 151
+  },
+  "13 THETA: sum_j_n L1 dist j_n+1 by time class": {
+   "component": "THETA",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 150564,
+   "min": 77762,
+   "max": 201856
+  },
+  "13 THETA: sum_d_n L1 dist d_n+1 by time class": {
+   "component": "THETA",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 146704,
+   "min": 100684,
+   "max": 201258
+  },
+  "14 FEEDBACK: sum_phi_n L1 dist j_n by phi_n+1": {
+   "component": "FEEDBACK",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 42614,
+   "min": 16850,
+   "max": 79344
+  },
+  "14 FEEDBACK: sum_phi_n L1 dist d_n by phi_n+1": {
+   "component": "FEEDBACK",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 74526,
+   "min": 28398,
+   "max": 96526
+  },
+  "14 FEEDBACK: sum_phi_n L1 dist nT_n by phi_n+1": {
+   "component": "FEEDBACK",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 77358,
+   "min": 33848,
+   "max": 104492
+  },
+  "14 FEEDBACK: sum_phi_n L1 dist inner_n by phi_n+1": {
+   "component": "FEEDBACK",
+   "full": "inside",
+   "blocks": [
+    "inside",
+    "inside",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 22500,
+   "min": 6496,
+   "max": 59148
+  },
+  "14 HQ: sum_pair L1 dist ||v||_1 by floor(h/7)": {
+   "component": "HQ",
+   "full": "inside",
+   "blocks": [
+    "degenerate",
+    "degenerate",
+    "inside",
+    "inside"
+   ],
+   "consistent": false,
+   "observed": 4772,
+   "min": 4460,
+   "max": 5120
+  }
+ }
+}

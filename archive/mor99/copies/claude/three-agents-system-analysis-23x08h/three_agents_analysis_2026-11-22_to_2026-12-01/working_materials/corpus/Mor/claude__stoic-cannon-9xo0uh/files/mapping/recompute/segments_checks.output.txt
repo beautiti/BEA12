@@ -1,0 +1,50 @@
+segments_checks.py — deterministic only (no probability model)
+[FAIL] RECOMP | raw rows satisfy P2 (Q<W<E<R<T<y) as written | violations at rows [759]: 1983-04-19 (6, 12, 13, 31, 34, 33)
+[PASS] RECOMP | after sorting each row: rank = ΣC(x_k−1,k), z = K·rank + (Abc−1), rank < C(N_A,6), 1≤x≤N_A, 1≤Abc≤K | 4558/4558
+[PASS] RECOMP | colex rank does not depend on N_A (same formula in every segment; only the bound rank < C(N_A,6) changes)
+[PASS] SEG | dates strictly increasing (chronological order of the file)
+[PASS] SEG | each segment is one contiguous block of dates | S1 → S2 → S3 → S4 → S5 → S6 → S7 → S8 → S9 → S10 → S11
+[INFO] SEG | S1: 170 rows, 1968-09-03..1971-11-30, N_A=39, K=39 | |D_s| = C(39,6)·39 = 127,242,297 | max(y)=39, max(Abc)=39, min(Q)=1, min(Abc)=1
+[INFO] SEG | S2: 3 rows, 1971-12-07..1971-12-21, N_A=36, K=8 | |D_s| = C(36,6)·8 = 15,582,336 | max(y)=36, max(Abc)=8, min(Q)=2, min(Abc)=1
+[INFO] SEG | S3: 521 rows, 1972-01-04..1982-01-12, N_A=39, K=39 | |D_s| = C(39,6)·39 = 127,242,297 | max(y)=39, max(Abc)=39, min(Q)=1, min(Abc)=1
+[INFO] SEG | S4: 230 rows, 1982-01-19..1986-06-10, N_A=40, K=40 | |D_s| = C(40,6)·40 = 153,535,200 | max(y)=40, max(Abc)=40, min(Q)=1, min(Abc)=1
+[INFO] SEG | S5: 230 rows, 1986-06-17..1990-11-06, N_A=42, K=42 | |D_s| = C(42,6)·42 = 220,323,012 | max(y)=42, max(Abc)=42, min(Q)=1, min(Abc)=1
+[INFO] SEG | S6: 147 rows, 1990-11-13..1993-09-07, N_A=45, K=45 | |D_s| = C(45,6)·45 = 366,527,700 | max(y)=45, max(Abc)=45, min(Q)=1, min(Abc)=1
+[INFO] SEG | S7: 354 rows, 1993-09-14..2000-07-04, N_A=49, K=49 | |D_s| = C(49,6)·49 = 685,206,984 | max(y)=49, max(Abc)=49, min(Q)=1, min(Abc)=1
+[INFO] SEG | S8: 384 rows, 2000-07-08..2004-03-09, N_A=45, K=45 | |D_s| = C(45,6)·45 = 366,527,700 | max(y)=45, max(Abc)=45, min(Q)=1, min(Abc)=1
+[INFO] SEG | S9: 549 rows, 2004-03-12..2009-02-24, N_A=34, K=10 | |D_s| = C(34,6)·10 = 13,449,040 | max(y)=34, max(Abc)=10, min(Q)=1, min(Abc)=1
+[INFO] SEG | S10: 221 rows, 2009-02-28..2011-03-01, N_A=37, K=8 | |D_s| = C(37,6)·8 = 18,598,272 | max(y)=37, max(Abc)=8, min(Q)=1, min(Abc)=1
+[INFO] SEG | S11: 1749 rows, 2011-03-05..2026-11-07, N_A=37, K=7 | |D_s| = C(37,6)·7 = 16,273,488 | max(y)=37, max(Abc)=7, min(Q)=1, min(Abc)=1
+[PASS] SEG | in every segment N_A = max(y) and K = max(Abc) in the data | if N_A, K were read off the data, membership in D_s is true by construction (TAUT); if they are external alphabet sizes, it is an observation
+[INFO] MERGE | S1 (K=39, N_A=39) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/170 · c≤y in 153/170 · pos dist {1: 20, 2: 26, 3: 27, 4: 21, 5: 27, 6: 32, 7: 17}
+[INFO] MERGE | S2 (K=8, N_A=36) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 1/3 · c≤y in 3/3 · pos dist {1: 2, 2: 1}
+[INFO] MERGE | S3 (K=39, N_A=39) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/521 · c≤y in 449/521 · pos dist {1: 85, 2: 73, 3: 80, 4: 64, 5: 62, 6: 85, 7: 72}
+[INFO] MERGE | S4 (K=40, N_A=40) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/230 · c≤y in 198/230 · pos dist {1: 28, 2: 30, 3: 30, 4: 33, 5: 42, 6: 35, 7: 32}
+[INFO] MERGE | S5 (K=42, N_A=42) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/230 · c≤y in 201/230 · pos dist {1: 40, 2: 28, 3: 25, 4: 35, 5: 34, 6: 39, 7: 29}
+[INFO] MERGE | S6 (K=45, N_A=45) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/147 · c≤y in 122/147 · pos dist {1: 22, 2: 16, 3: 17, 4: 26, 5: 16, 6: 25, 7: 25}
+[INFO] MERGE | S7 (K=49, N_A=49) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/354 · c≤y in 296/354 · pos dist {1: 42, 2: 55, 3: 58, 4: 48, 5: 50, 6: 43, 7: 58}
+[INFO] MERGE | S8 (K=45, N_A=45) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 0/384 · c≤y in 326/384 · pos dist {1: 51, 2: 42, 3: 53, 4: 68, 5: 58, 6: 54, 7: 58}
+[INFO] MERGE | S9 (K=10, N_A=34) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 95/549 · c≤y in 549/549 · pos dist {1: 232, 2: 179, 3: 108, 4: 28, 5: 2}
+[INFO] MERGE | S10 (K=8, N_A=37) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 54/221 · c≤y in 221/221 · pos dist {1: 134, 2: 69, 3: 17, 4: 1}
+[INFO] MERGE | S11 (K=7, N_A=37) | D6 ✓ · D7 pos(c)≤c ✓ · c∈A in 294/1749 · c≤y in 1749/1749 · pos dist {1: 1073, 2: 526, 3: 126, 4: 24}
+[PASS] MERGE | D6 (c equals at most one element of A) and D7 (pos(c) ≤ c) hold in all 11 segments (theorems on every D_s)
+[PASS] MERGE | segments with K = N_A (S1, S3, S4, S5, S6, S7, S8): Abc ∉ A in every row | 2036/2036 rows | D_s contains 6·C(N_A,6) states with c∈A: S1: 19,575,738, S3: 19,575,738, S4: 23,030,280, S5: 31,474,716, S6: 48,870,360, S7: 83,902,896, S8: 48,870,360
+[PASS] MERGE | identity: |{(A,c): A∈C([N],6), c∈[N]∖A}| = C(N,6)·(N−6) = 7·C(N,7) (a 7-subset with one distinguished element)
+[PASS] ORDER | table7 (328 rows) = file rows P[0]..P[0]−327 in REVERSE chronological order (table7 row 1 = newest) | table7 row 1 = file row 4551 (2026-10-17), row 328 = file row 4224 (2024-01-02)
+[PASS] ORDER | consequence: every "next row" analysis on table7 (f, Δz sign, forward tests, CONTINUE, row 329) ran backward in time
+[INFO] ORDER | real rows after table7 row 1 in time (6 rows) | 2026-10-20 (3, 6, 24, 25, 29, 30)+5; 2026-10-24 (14, 24, 25, 27, 29, 33)+3; 2026-10-27 (2, 6, 7, 13, 22, 35)+5; 2026-10-31 (1, 3, 16, 21, 32, 36)+1; 2026-11-03 (8, 12, 21, 23, 28, 35)+6; 2026-11-07 (2, 27, 28, 32, 35, 36)+3
+[FAIL] ORDER | "row 329" in table7 order = file row before 2024-01-02; CONTINUE claimed z₃₂₈+1 = (5,9,12,21,22,28,2) | actual: 2023-12-30 (4, 8, 12, 27, 33, 37)+5 (z=15,150,153)
+[FAIL] DET | first-order autonomous navigation on the full state, x_{t+1} = F_s(x_t) within a segment: no repeated state with different successors | conflict: 1981-12-22=1981-12-29 (4, 7, 19, 28, 31, 32)+18 → (4, 7, 19, 28, 31, 32)+18 vs (4, 7, 12, 15, 27, 29)+21
+[INFO] DET | the conflict is the consecutive duplicate pair; it refutes F_s only for the data as recorded (a transcription duplicate would remove it) | 
+[FAIL] DET | first-order navigation of the ordinal vector alone, A_{t+1} = G_s(A_t) within a segment: no repeated A with different successors | 3 conflicts: S3 1981-12-22 & 1981-12-29 A=(4, 7, 19, 28, 31, 32) → (4, 7, 19, 28, 31, 32) vs (4, 7, 12, 15, 27, 29); S9 2005-11-15 & 2008-12-02 A=(5, 14, 15, 23, 25, 34) → (1, 4, 15, 22, 24, 33) vs (4, 7, 18, 21, 28, 30); S10 2010-09-21 & 2010-10-16 A=(13, 14, 26, 32, 33, 36) → (4, 15, 20, 21, 27, 32) vs (8, 9, 21, 28, 32, 33)
+[PASS] NAV | S1: exact-match hits of 5 navigation rules, chronological direction (167 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 439,417 | Δz periods ≤ 83: []
+[PASS] NAV | S3: exact-match hits of 5 navigation rules, chronological direction (518 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 0 | Δz periods ≤ 259: []
+[PASS] NAV | S4: exact-match hits of 5 navigation rules, chronological direction (227 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 806,029 | Δz periods ≤ 113: []
+[PASS] NAV | S5: exact-match hits of 5 navigation rules, chronological direction (227 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 247,529 | Δz periods ≤ 113: []
+[PASS] NAV | S6: exact-match hits of 5 navigation rules, chronological direction (144 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 2,868,667 | Δz periods ≤ 72: []
+[PASS] NAV | S7: exact-match hits of 5 navigation rules, chronological direction (351 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 416,083 | Δz periods ≤ 175: []
+[PASS] NAV | S8: exact-match hits of 5 navigation rules, chronological direction (381 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 10,509 | Δz periods ≤ 190: []
+[PASS] NAV | S9: exact-match hits of 5 navigation rules, chronological direction (546 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 9,113 | Δz periods ≤ 273: []
+[PASS] NAV | S10: exact-match hits of 5 navigation rules, chronological direction (218 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 65,241 | Δz periods ≤ 109: []
+[PASS] NAV | S11: exact-match hits of 5 navigation rules, chronological direction (1746 predictions each) | z+1 (colex successor): 0, z−1 (colex predecessor): 0, repeat Δz: 0, mean Δz so far: 0, lookup (z_t seen before): 0 | min |Δz| = 2,009 | Δz periods ≤ 873: []
+TOTAL: 24 checks, 20 PASS, 4 FAIL, 24 INFO.

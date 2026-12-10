@@ -1,0 +1,41 @@
+D1 t_{n+1}=t_n+h_n and phi_{n+1} = (phi_n + h_n) mod 7 : 4557 of 4557
+D2 h_n >= 1 (strict time order): 4557 of 4557 | min h 2 max h 39
+D3 yearly era: id_{n+1} = id_n+1 (same year) or 100*(YY_{n+1})+1 (new year): 1608 hold, 1 exceptions [('1995-09-28', 9539, '1995-10-12', 9541, 9540)]
+D4 counter era: id_{n+1} = id_n + 1: 2947 of 2947
+D4b switch step: 1999-08-24 9934 -> 1999-08-31 1035
+D5 |x_n ∩ x_{n+1}| counts (within regime): {0: 1488, 1: 2020, 2: 836, 3: 190, 4: 12, 6: 1}
+D6 h_n by (regime kind, phi_n, phi_{n+1}) -> h counts:
+    ('two-slot', 0, 5) {5: 10}
+    ('two-slot', 1, 1) {7: 3, 21: 1}
+    ('two-slot', 1, 3) {2: 197}
+    ('two-slot', 1, 4) {3: 17}
+    ('two-slot', 1, 5) {4: 1027, 11: 1, 39: 1}
+    ('two-slot', 1, 6) {5: 44}
+    ('two-slot', 2, 5) {3: 42}
+    ('two-slot', 3, 1) {5: 10, 33: 1}
+    ('two-slot', 3, 5) {2: 195, 9: 1}
+    ('two-slot', 3, 6) {3: 3}
+    ('two-slot', 4, 1) {4: 18}
+    ('two-slot', 5, 0) {2: 10}
+    ('two-slot', 5, 1) {3: 1215}
+    ('two-slot', 5, 2) {4: 42}
+    ('two-slot', 5, 3) {5: 12}
+    ('two-slot', 5, 5) {7: 2}
+    ('two-slot', 6, 1) {2: 46}
+    ('two-slot', 6, 3) {4: 1}
+    ('weekly', 0, 0) {7: 1}
+    ('weekly', 0, 1) {8: 5}
+    ('weekly', 1, 0) {6: 4}
+    ('weekly', 1, 1) {7: 1533, 14: 3, 21: 1}
+    ('weekly', 1, 2) {8: 13}
+    ('weekly', 1, 3) {2: 1, 9: 24}
+    ('weekly', 1, 4) {3: 1}
+    ('weekly', 2, 0) {5: 1}
+    ('weekly', 2, 1) {6: 14}
+    ('weekly', 2, 2) {7: 3}
+    ('weekly', 2, 3) {8: 2}
+    ('weekly', 3, 1) {5: 22, 12: 1}
+    ('weekly', 3, 2) {6: 3, 13: 1}
+    ('weekly', 3, 3) {7: 13, 14: 1}
+    ('weekly', 4, 1) {4: 1}
+DONE

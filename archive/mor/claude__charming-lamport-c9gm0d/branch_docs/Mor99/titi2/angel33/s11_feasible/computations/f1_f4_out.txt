@@ -1,0 +1,43 @@
+================ COMPUTATION 1: input integrity and S11 extraction ================
+rows failing "ascending chain & law range" on the RAW columns: [(759, '1983-04-19', '8316', 'S4', [6, 12, 13, 31, 34, 33])]
+  row index n=759 date=1983-04-19 id=8316 regime=S4 -> inside S11: False ; sorted=[6, 12, 13, 31, 33, 34] ; sorted passes law: True
+S11 rows: 1749 first 2011-03-05 last 2026-11-07 N_A={'37'} K={'7'}
+transition kinds: {'nominal': 1283, 'shifted': 465} | shifted split by class of record n+1: {'shifted:replaced': 88, 'shifted:regular': 233, 'shifted:added': 144}
+record classes in S11 (version B week): {'regular': 1517, 'replaced': 88, 'added': 144}
+external stops (h>=7): [('2020-03-17', '2020-04-25', 39, 'shifted:regular'), ('2020-04-25', '2020-05-02', 7, 'shifted:regular'), ('2020-09-17', '2020-10-20', 33, 'shifted:regular'), ('2023-10-03', '2023-10-24', 21, 'shifted:regular'), ('2025-06-12', '2025-06-21', 9, 'shifted:regular'), ('2025-06-21', '2025-06-28', 7, 'shifted:regular'), ('2026-02-24', '2026-03-07', 11, 'shifted:regular')]
+
+================ COMPUTATION 2: |F(m_n)| on every S11 step ================
+|D| = 16273488
+P128: states of D violating any of the 128 inequalities: 0  -> the constraint m ∈ P128 ∩ Λ excludes 0 states of D (it is the convex hull of Φ(D))
+constraint C<=x4 (j<=3): keeps 16263286
+envelope x1<=24, x6>=11, x2∉{29,30,31,33}, x5∉{5,6,8} (S11 unseen values, from C2): keeps 16231929
+|F0| = |D ∩ chain ∩ envelope| = 16222857
+observed states violating P128: 0 | j distribution: {1: 526, 0: 1073, 2: 126, 3: 24}
+cones: investigation8_v6/out/04_cones.json -> entering_decision = [] (main classes Sat->Tue, Tue->Sat, Tue->Thu, Thu->Sat: cone = whole V0; q>=1: 7 vectors < threshold 8). No cone constraint is applied.
+j-rule (j_n=3 => j_(n+1)≠3) applies on 24 steps and removes 165312 states there
+|F(m_n)| over 1,748 steps: min=16057545 median=16222857 max=16222857 | distinct values: [16057545, 16222857]
+true state (x_{n+1},C_{n+1}) inside F(m_n): 1748 of 1748  NOTE: the envelope and the j-rule were read from these same 1,749 records (in-sample), so this containment is guaranteed by construction
+walk-forward envelope (values seen in first 1166 records, applied to last 583): records outside = 1 ['2026-03-28']
+
+================ COMPUTATION 3: true m_{n+1} against the uniform reference on F(m_n) ================
+percentile of L1(m_{n+1}, m_n) inside {L1(f, m_n): f ∈ F(m_n)}, counted in deciles 0..9 (uniform reference: equal counts ≈ 174.8 each):
+  all steps: [182, 180, 165, 166, 179, 168, 165, 178, 173, 192]
+  nT_n=0                 [66, 85, 70, 83, 93, 82, 76, 80, 87, 97]
+  nT_n>0                 [116, 95, 95, 83, 86, 86, 89, 98, 86, 95]
+  nominal                [138, 135, 120, 122, 118, 128, 117, 131, 131, 143]
+  shifted:added          [17, 16, 14, 18, 14, 16, 9, 13, 14, 13]
+  shifted:regular        [23, 18, 25, 16, 37, 18, 23, 26, 20, 27]
+  shifted:replaced       [4, 11, 6, 10, 10, 6, 16, 8, 8, 9]
+percentile of L1 distance of m_{n+1} to the centroid of F: [185, 165, 151, 165, 201, 170, 165, 169, 174, 203]
+percentile of nT(m_{n+1}) inside {nT(f)}: [0, 0, 819, 0, 0, 0, 554, 0, 212, 163]
+edge: steps with nT(m_n)>0: 929 | m_(n+1) strictly inside all facets tight at m_n: 711 | reference (sum over steps of the share of F strictly inside those facets): 718.8
+|F(m_n)| does not depend on nT(m_n): all hard constraints except the j-rule are static (same F0 at every step).
+nT of observed states: {0: 820, 1: 554, 2: 212, 3: 61, 4: 63, 5: 17, 6: 6, 8: 11, 9: 3, 16: 2}  | nT over F0: {0: 7580197, 1: 5255672, 2: 2018119, 3: 520822, 4: 531466, 5: 151194, 6: 26878, 7: 4168, 8: 99268, 9: 18926, 10: 3314, 11: 300, 12: 1497, 13: 233, 14: 6, 15: 2, 16: 9307, 17: 771, 18: 187, 19: 7, 20: 106, 21: 5, 24: 51, 25: 3, 32: 343, 33: 4, 34: 4, 36: 3, 40: 2, 64: 2}
+
+================ COMPUTATION 4: Δm by sub-class (nominal / added / replaced / shifted-regular) ================
+nominal            n= 1283 lattice rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] | Σ Δm = 0 on all: True | L1 min/median/max = 6/32/60 | coordinate ranges min=[-6, -19, -24, -25, -20, -22, -20, -26] max=[6, 20, 22, 25, 21, 24, 20, 20] | steps outside the nominal coordinate box: 0
+shifted:regular    n=  233 lattice rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] | Σ Δm = 0 on all: True | L1 min/median/max = 8/32/56 | coordinate ranges min=[-6, -15, -19, -15, -17, -21, -17, -22] max=[6, 17, 21, 18, 18, 17, 21, 20] | steps outside the nominal coordinate box: 1
+shifted:added      n=  144 lattice rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] | Σ Δm = 0 on all: True | L1 min/median/max = 10/30/52 | coordinate ranges min=[-6, -17, -13, -16, -16, -20, -16, -11] max=[6, 13, 16, 15, 13, 17, 18, 20] | steps outside the nominal coordinate box: 0
+shifted:replaced   n=   88 lattice rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] | Σ Δm = 0 on all: True | L1 min/median/max = 10/34/50 | coordinate ranges min=[-6, -15, -19, -15, -17, -19, -11, -18] max=[6, 8, 15, 16, 14, 16, 14, 22] | steps outside the nominal coordinate box: 1
+DONE
+DONE exit=0

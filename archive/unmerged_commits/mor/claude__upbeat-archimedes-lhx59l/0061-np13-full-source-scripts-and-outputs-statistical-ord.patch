@@ -1,0 +1,869 @@
+From 3a1ecc9c24b458a7a3d7b831f39a86d1a9611254 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 14:42:07 +0000
+Subject: [PATCH 61/72] np13: full source scripts and outputs
+ (statistical-order id_component, serene-meitner T4_rerun) with provenance
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/np13/PROVENANCE.md                    |  10 +
+ .../np13/source_07_T4_T1B_RERUN_AND_CHECKS.md | 206 ++++++++++++++++++
+ mapping/np13/source_FORM_4.md                 |  46 ++++
+ mapping/np13/source_SPEC.md                   |  48 ++++
+ mapping/np13/source_SUMMARY.md                |  51 +++++
+ mapping/np13/source_out_F1.txt                |  62 ++++++
+ mapping/np13/source_out_F2.txt                |  14 ++
+ mapping/np13/source_out_F3.txt                |  50 +++++
+ mapping/np13/source_out_F6.txt                |  18 ++
+ mapping/np13/source_out_id_component.txt      | 156 +++++++++++++
+ mapping/np13/source_out_id_days.txt           | 106 +++++++++
+ 11 files changed, 767 insertions(+)
+ create mode 100644 mapping/np13/PROVENANCE.md
+ create mode 100644 mapping/np13/source_07_T4_T1B_RERUN_AND_CHECKS.md
+ create mode 100644 mapping/np13/source_FORM_4.md
+ create mode 100644 mapping/np13/source_SPEC.md
+ create mode 100644 mapping/np13/source_SUMMARY.md
+ create mode 100644 mapping/np13/source_out_F1.txt
+ create mode 100644 mapping/np13/source_out_F2.txt
+ create mode 100644 mapping/np13/source_out_F3.txt
+ create mode 100644 mapping/np13/source_out_F6.txt
+ create mode 100644 mapping/np13/source_out_id_component.txt
+ create mode 100644 mapping/np13/source_out_id_days.txt
+
+diff --git a/mapping/np13/PROVENANCE.md b/mapping/np13/PROVENANCE.md
+new file mode 100644
+index 0000000..561d527
+--- /dev/null
++++ b/mapping/np13/PROVENANCE.md
+@@ -0,0 +1,10 @@
++# Provenance of the counter files (from git: the commit where each blob first appears)
++| file (copy here) | original path | commit | time UTC | author | Claude-Session |
++|---|---|---|---|---|---|
++| source_id_component.py, source_out_id_component.txt | statistical-order-file-y5yu17/id_component/ | cd86103 | 2026-11-30 15:06:15 | Claude | session_01UxBFa1h4WqXJRG8n22xRzr |
++| source_id_days.py, source_out_id_days.txt | same | 47273cb | 2026-11-30 15:15:59 | Claude | same |
++| source_id_forms.py | same | f19d4cb | 2026-11-30 15:37:27 | Claude | same |
++| source_out_F4.txt, source_FORM_4.md | same | 468c62b | 2026-11-30 15:38:15 | Claude | same |
++| source_hidden.py, source_out_hidden.txt, source_build07.py, source_07_T4_T1B_RERUN_AND_CHECKS.md | serene-meitner-ufbwlj/unified_units/T4_rerun/ | dd49ded | 2026-11-30 23:02:22 | Claude | session_01UxBFa34sTGJMRoDcYZ75YA |
++Copies are byte-identical to the repo files. Run order (statistical-order): id_component.py -> id_days.py -> id_forms.py <form>.
++usage as written in the sources: python3 -I id_component/id_forms.py <form 1..6> <xlsx> <cert.json> <hebrew_timeline_S11.csv> <hebrew_holidays_verified.csv>
+diff --git a/mapping/np13/source_07_T4_T1B_RERUN_AND_CHECKS.md b/mapping/np13/source_07_T4_T1B_RERUN_AND_CHECKS.md
+new file mode 100644
+index 0000000..30dcd85
+--- /dev/null
++++ b/mapping/np13/source_07_T4_T1B_RERUN_AND_CHECKS.md
+@@ -0,0 +1,206 @@
++# 07: הרצה מחדש של T4 ו־T1B (N_J1), ובדיקות הזיכרון, הקונוסים, המצב החבוי ו־232/232
++
++**מה החבילה הזאת:** חישובים שבוצעו בפועל בסשן הזה. כל המספרים כאן הם פלט של קוד שנמצא בתיקייה `unified_units/T4_rerun/` ‏(קוד, לוגים ופלטים).
++
++## 0. הבהרות מפורשות
++**1. לא חישבתי את k = 13 לפני כן.** בחבילה 06 רק קראתי את הפלט הישן (`out_T4_mealy.txt`). שם k = 13 הסתיים ב־unknown אחרי 1,218 שניות. **ההרצה הראשונה שלי בפועל היא זו שבמסמך הזה.**
++
++**2. לא הזרקתי נתונים מלאכותיים, וגם לא בחרתי ב־348:**
++- **המכונה השתולה עם 3 המצבים** היא ריצת הביקורת (`--control`) של הקוד הישן `T4_mealy.py`. היא בודקת את השיטה, ואינה חלק מהנתונים.
++- **החלוקה ל־1,400 צעדי אימון ול־348 צעדי מבחן** היא התכנון שנרשם מראש בקוד הישן.
++- **מה עשיתי עכשיו:** הרצתי כל גרסה **גם על כל 1,748 המעברים** (full) וגם על החלוקה הישנה (split), כדי שיהיה אפשר להשוות.
++
++**3. הפירוש הישן של "outputs forced 0 of 348" שגוי:**
++- **בדקתי את הביקורת:** כבר בצעד המבחן הראשון (t = 1400), המכונה השתולה נמצאת בזוג (מצב 2, סמל (4,5)). הזוג הזה לא הופיע אף פעם באימון.
++- **התוצאה:** הפלט ומצב ההמשך של הזוג הזה חופשיים, ומשם כל מסלול המצבים במבחן אינו מוגדר.
++- **המסקנה:** ה־0 נובע מסמל נדיר בגבול החלוקה. הוא **לא** מעיד על "אי־חד־משמעיות מובנית" של המערכת.
++
++**4. אילו אילוצים נכנסים לקידוד, ואילו לא:**
++- **בהתאמה למה שנצפה:** האילוצים R ≥ C, ‏j ≤ 3, ‏ΔC ≡ Δz (mod 7) ו־294 נקודות השפה **כבר מתקיימים בנתונים** (06, GI-6 ו־GI-7). מכונה שחייבת לשחזר את C הנצפה מקיימת אותם אוטומטית, ולכן הוספתם לקידוד לא מצמצמת דבר.
++- **איפה הם כן פועלים:** רק בצעד שבו הפלט אינו נתון (צעד 1749). שם הם מצמצמים את קבוצת ערכי C האפשריים בהינתן x_{1749}. בלי x_{1749}, ‏R ≥ C אינו נבדק.
++- **מה הכריע את k = 13:** שבירת הסימטריה. מספור המצבים לפי סדר ההופעה הראשונה מבטל את כל k! השמות של כל מכונה. היא שמרה על נכונות: כל מכונה ניתנת למספור מחדש בסדר הזה.
++- **מה שיניתי בקלט:** בגרסה v2 הקלט מבוסס על הלוח בגרסה B: (יום→יום, ‏h, ‏cls_{n+1}). כך הוא מפריד בין נומינלי למוזז, ובין added, ‏replaced ו־regular.
++
++**5. למה לא חישבתי קודם זיכרון מסדר גבוה, קונוסים, הפרדות ומצב חבוי:** הבקשה הקודמת הייתה לארוז ולייצא את מה שקיים. לא הרצתי בה חישובים חדשים, ולא אמרתי זאת במפורש. עכשיו הם חושבו (§3).
++
++## 1. ‏T4 מחדש: מכונת Mealy מינימלית, עם שבירת סימטריה (CaDiCaL)
++- **‏v0:** הקלט המקורי, (φ_t, Δ_{t+1}), ‏22 סמלים.
++- **‏v2:** קלט לוח בגרסה B, (יום_n → יום_{n+1}, ‏h, ‏cls_{n+1}), ‏23 סמלים.
++- **הפלט בשתי הגרסאות:** C_{n+1}.
++- **‏full:** כל 1,748 המעברים מחייבים את המכונה. **‏split:** רק t+1 ≤ 1400.
++- **מגבלת הזמן:** 2,400 שניות לכל k. ההרצה נעצרת ב־SAT, ב־UNKNOWN או ב־k = 22.
++- **ביקורת:** הקידוד החדש מוצא את המכונה השתולה עם 3 המצבים (UNSAT ב־k = 2, ‏SAT ב־k = 3). ב־k = 12 הוא משחזר את התוצאה הישנה, UNSAT, ב־5 שניות במקום 323.
++
++### v0, split (בדיוק השאלה הפתוחה הישנה)
++| k | תוצאה | זמן |
++|---|---|---|
++| 13 | UNSAT | 14 |
++| 14 | UNSAT | 47 |
++| 15 | UNSAT | 150 |
++
++*הריצה עדיין נמשכת. השורה האחרונה היא המצב בזמן הכתיבה.*
++
++### v0, full (1,748)
++| k | תוצאה | זמן |
++|---|---|---|
++| 13 | UNSAT | 18 |
++| 14 | UNSAT | 36 |
++| 15 | UNSAT | 161 |
++
++*הריצה עדיין נמשכת. השורה האחרונה היא המצב בזמן הכתיבה.*
++
++### v2, full (1,748)
++| k | תוצאה | זמן |
++|---|---|---|
++| 1 | UNSAT | 0 |
++| 2 | UNSAT | 0 |
++| 3 | UNSAT | 0 |
++| 4 | UNSAT | 0 |
++| 5 | UNSAT | 0 |
++| 6 | UNSAT | 0 |
++| 7 | UNSAT | 0 |
++| 8 | UNSAT | 0 |
++| 9 | UNSAT | 1 |
++| 10 | UNSAT | 3 |
++| 11 | UNSAT | 4 |
++| 12 | UNSAT | 13 |
++| 13 | UNSAT | 38 |
++| 14 | UNSAT | 39 |
++| 15 | UNSAT | 105 |
++
++*הריצה עדיין נמשכת. השורה האחרונה היא המצב בזמן הכתיבה.*
++
++### v2, split
++| k | תוצאה | זמן |
++|---|---|---|
++| 1 | UNSAT | 0 |
++| 2 | UNSAT | 0 |
++| 3 | UNSAT | 0 |
++| 4 | UNSAT | 0 |
++| 5 | UNSAT | 0 |
++| 6 | UNSAT | 0 |
++| 7 | UNSAT | 0 |
++| 8 | UNSAT | 0 |
++| 9 | UNSAT | 1 |
++| 10 | UNSAT | 3 |
++| 11 | UNSAT | 4 |
++| 12 | UNSAT | 9 |
++| 13 | UNSAT | 35 |
++| 14 | UNSAT | 42 |
++| 15 | UNSAT | 152 |
++
++*הריצה עדיין נמשכת. השורה האחרונה היא המצב בזמן הכתיבה.*
++
++## 2. ‏T1B (N_J1) מחדש: המרחב הקטום ומחלקות גרסה B
++- **המודל:** כמו ב־`T1b_lp.py`. ‏f(y, c) = w(c)·(m, m²), והמצב שנבחר חייב לנצח כל חלופה ב־N(x_t).
++- **‏N(x_t):** ‏{|x_y ∩ x_t| ≥ 1} ∩ S_bounded. ‏S_bounded כולל את R ≥ C, ‏j ≤ 3, ‏5 החורים והחסמים לכל תא, ובסך הכול 16,211,398 מצבים.
++- **המחלקות:** 5 מחלקות של גרסה B: נומינלי Tue→Sat, נומינלי Sat→Tue, ומוזז לפי cls (added, ‏replaced ו־regular).
++- **שלב A, בדיקת GARP:** בודק אם יש מחזור העדפות.
++
++```
++|S_bounded mask| = 16,211,398 of 16,273,488
++N_J1 coverage: 1231 of 1748 steps
++class shifted/replaced             steps   51  revealed-preference cycles: 1 (SCC sizes [51])  -> no utility of any form rationalises this class (stage A)
++class shifted/added                steps  102  revealed-preference cycles: 1 (SCC sizes [102])  -> no utility of any form rationalises this class (stage A)
++class shifted/regular              steps  173  revealed-preference cycles: 1 (SCC sizes [173])  -> no utility of any form rationalises this class (stage A)
++class nominal Tue→Sat              steps  404  revealed-preference cycles: 1 (SCC sizes [404])  -> no utility of any form rationalises this class (stage A)
++class nominal Sat→Tue              steps  501  revealed-preference cycles: 1 (SCC sizes [501])  -> no utility of any form rationalises this class (stage A)
++```
++**הפירוש:** בכל אחת מ־5 המחלקות, **כל** הצעדים יושבים ברכיב קשירות חזק אחד, כלומר במחזור העדפות.
++- **המסקנה:** שום פונקציית תועלת, מכל צורה ולא רק לינארית־ריבועית, לא מסבירה את הבחירות של אף מחלקה כ־argmax על N_J1.
++- **לכן ההרצה הוכרעה:** אין exit = 124, כי ההכרעה התקבלה כבר בשלב A.
++- **מה המרחב הקטום לא משנה:** את המחזורים. המחזורים בנויים מהמצבים שנבחרו בפועל, והם כולם בתוך S_bounded.
++
++## 3. החישובים שלא בוצעו קודם
++### 3.1 זיכרון מסדר k על המצב המלא
++- כל 1,749 המצבים (x, C) שונים זה מזה. לכן כל הקשר מסדר k = 1, 2, 3 (ובכל סדר אחר) מופיע **פעם אחת בלבד**: 1,748, ‏1,747 ו־1,746 הקשרים, ו־0 מהם חוזרים.
++- **המסקנה:** כל כלל זיכרון על המצב המלא עקבי עם הנתונים באופן ריק, ולכן אי אפשר לאשש אותו או להפריך אותו מהנתונים לבדם.
++- **מה כן אפשר לבדוק:** זיכרון על **היטלים** או על **מחלקות**, כמו T4, שהוא זיכרון סופי על C. זו מגבלה מבנית של הנתונים, והיא לא נובעת מכך שלא הרצתי.
++
++### 3.2 קונוסים והפרדות לפי סוג המעבר בגרסה B (LP מדויק, ‏v_n = m_{n+1} − m_n)
++| קבוצה | גודל | קונוס אמיתי (∃a: a·v ≥ 1 לכל v) |
++|---|---|---|
++| נומינלי Tue→Sat (h=4) | 571 | לא |
++| נומינלי Sat→Tue (h=3) | 712 | לא |
++| מוזז־מועד (כל 465) | 465 | לא |
++| יעד added | 144 | לא |
++| יעד replaced | 88 | לא |
++| ΔC=0 (232) | 232 | לא |
++| מחלקה Sat→Tue | 712 | לא |
++| מחלקה Tue→Sat | 573 | לא |
++| מחלקה Tue→Thu | 151 | לא |
++| מחלקה Thu→Sat | 151 | לא |
++| מחלקה Sun→Tue | 36 | לא |
++| מחלקה Tue→Sun | 34 | לא |
++| מחלקה Sat→Wed | 21 | לא |
++| מחלקה Wed→Sat | 21 | לא |
++| מחלקה Sat→Thu | 12 | כן |
++| מחלקה Thu→Tue | 10 | כן |
++| מחלקה Sat→Mon | 9 | כן |
++| מחלקה Mon→Sat | 9 | כן |
++| מחלקה Thu→Sun | 3 | כן |
++| מחלקה Sat→Sat | 2 | כן |
++| מחלקה Tue→Fri | 1 | כן |
++| מחלקה Fri→Tue | 1 | כן |
++| מחלקה Tue→Tue | 1 | כן |
++| מחלקה Sun→Thu | 1 | כן |
++
++| זוג | הפרדה לינארית ממש |
++|---|---|
++| נומינלי Tue→Sat (h=4) מול נומינלי Sat→Tue (h=3) | לא |
++| נומינלי Tue→Sat (h=4) מול מוזז־מועד (כל 465) | לא |
++| נומינלי Sat→Tue (h=3) מול מוזז־מועד (כל 465) | לא |
++| יעד added מול יעד replaced | לא |
++| ΔC=0 (232) מול מוזז־מועד (כל 465) | לא |
++
++**הפירוש:**
++- אף מחלקה גדולה אינה קונוס אמיתי.
++- רק מחלקות עם 12 צעדים או פחות הן קונוסים. זו התוצאה הצפויה קומבינטורית ב־7 ממדים: ‏W(9,7) = 494/512.
++- אין הפרדה לינארית בין נומינלי למוזז, בין added ל־replaced, או בין ΔC = 0 למוזז.
++
++### 3.3 המונים כמצב חבוי (G007)
++**הבסיס:** ‏added_sofar ו־replaced_sofar, לפי ההגדרה מ־06 §0. יש 233 מצבי מונים.
++
++**העמודות בטבלה:**
++- **"הקשרים":** מספר הערכים השונים של המפתח.
++- **"חוזרים":** מספר הערכים שמופיעים יותר מפעם אחת.
++- **"סותרים":** מספר הערכים החוזרים שמקבלים יותר ממטרה אחת.
++
++| מפתח | מטרה | הקשרים | הקשרים שחוזרים | מהם סותרים |
++|---|---|---|---|---|
++| מונים (a,r) | C_{n+1} | 233 | 229 | 225 |
++| מונים (a,r) | ΔC | 233 | 229 | 227 |
++| מונים (a,r) | Δz mod 7 | 233 | 229 | 227 |
++| מונים (a,r) | j_{n+1} | 233 | 229 | 195 |
++| מונים (a,r) | Q_{n+1} | 233 | 229 | 227 |
++| מונים (a,r) | Y_{n+1} | 233 | 229 | 226 |
++| מונים + מחלקת מעבר + cls | C_{n+1} | 845 | 276 | 264 |
++| מונים + מחלקת מעבר + cls | ΔC | 845 | 276 | 266 |
++| מונים + מחלקת מעבר + cls | Δz mod 7 | 845 | 276 | 256 |
++| מונים + מחלקת מעבר + cls | j_{n+1} | 845 | 276 | 207 |
++| מונים + מחלקת מעבר + cls | Q_{n+1} | 845 | 276 | 267 |
++| מונים + מחלקת מעבר + cls | Y_{n+1} | 845 | 276 | 264 |
++| מונים + C_n | C_{n+1} | 957 | 404 | 383 |
++| מונים + C_n | ΔC | 957 | 404 | 383 |
++| מונים + C_n | Δz mod 7 | 957 | 404 | 383 |
++| מונים + C_n | j_{n+1} | 957 | 404 | 253 |
++| מונים + C_n | Q_{n+1} | 957 | 404 | 369 |
++| מונים + C_n | Y_{n+1} | 957 | 404 | 381 |
++| מונים + C_n + מחלקה + cls | C_{n+1} | 1348 | 228 | 209 |
++| מונים + C_n + מחלקה + cls | ΔC | 1348 | 228 | 209 |
++| מונים + C_n + מחלקה + cls | Δz mod 7 | 1348 | 228 | 209 |
++| מונים + C_n + מחלקה + cls | j_{n+1} | 1348 | 228 | 152 |
++| מונים + C_n + מחלקה + cls | Q_{n+1} | 1348 | 228 | 216 |
++| מונים + C_n + מחלקה + cls | Y_{n+1} | 1348 | 228 | 214 |
++
++**הפירוש:** המונים לא קובעים חד־ערכית אף מטרה, גם בצירוף C_n, מחלקת המעבר ו־cls. זה תואם את F4.
++
++### 3.4 ‏232 ההקפאות מול 232 האירועים, מעבר לחפיפה הישירה
++**המרחק באינדקס מכל הקפאה (ΔC = 0) לאירוע החריג הקרוב:** 0: 22, 1: 55, 2: 52, 3: 32, 4: 15, 5: 9, 6: 3, 7: 4, 8: 5, 9: 3, ≥10: 32.
++- **ההקפאות לפי סוג המעבר:** 184 על מעברים נומינליים, ו־48 על מעברים מוזזים. ביחס: 184 מתוך 1,283 נומינליים, ו־48 מתוך 465 מוזזים.
++- **ההקפאות לפי סוג הרשומה הבאה:** regular ‏210, ‏added ‏13, ‏replaced ‏9.
++- **ההקפאות לפי מחלקת המעבר:** [('Sat→Tue', 110), ('Tue→Sat', 75), ('Thu→Sat', 15), ('Tue→Thu', 14), ('Wed→Sat', 5), ('Sat→Wed', 4), ('Sun→Tue', 4), ('Sat→Thu', 2), ('Mon→Sat', 1), ('Thu→Sun', 1), ('Tue→Sun', 1)]
++
++## 4. מה נשאר פתוח
++- **‏T4:** המינימום של k עבור v0 ועבור v2. השורה האחרונה בכל טבלה ב־§1 היא החסם התחתון שהוכח. אם יתקבל SAT, יירשמו המכונה, בדיקת הפלטים הכפויים וערכי C האפשריים לצעד 1749.
++- **הגדרת added ו־replaced:** אם ההגדרה שלך שונה מזו שב־06 §0, צריך להריץ מחדש את v2 ואת §3.3.
+diff --git a/mapping/np13/source_FORM_4.md b/mapping/np13/source_FORM_4.md
+new file mode 100644
+index 0000000..894f0dc
+--- /dev/null
++++ b/mapping/np13/source_FORM_4.md
+@@ -0,0 +1,46 @@
++# צורה 4: הפאזה של id והמונים שלה
++
++**השאלה:** הפאזה של id היא מספר הרשומות הנוספות עד אותו רגע, מודולו 2. האם היא, או המונים שקשורים אליה, קובעים את ABC או את QWERTY?
++
++**האוכלוסייה:** ‏S11. **הקוד:** `id_forms.py 4`. **הפלט:** `out_F4.txt`.
++
++## מה נבדק
++**שישה מפתחות:**
++1. הפאזה, ברשומות של שלישי ושבת (1,517 רשומות).
++2. הפאזה יחד עם היום בשבוע.
++3. מספר הרשומות הנוספות עד כה, מודולו 2.
++4. אותו מונה, מודולו 7.
++5. הזוג (נוספות mod 7, מוחלפות mod 7).
++6. הזוג (נוספות עד כה, מוחלפות עד כה), במספרים המלאים: 233 מפתחות.
++
++**רכיבי המטרה:** אותם שמונה רכיבים כמו בצורה 3.
++
++## תוצאות
++| מפתח | רכיבים שנקבעים |
++|---|---|
++| הפאזה | אף אחד |
++| (הפאזה, היום בשבוע) | אף אחד |
++| נוספות mod 2 | אף אחד |
++| נוספות mod 7 | אף אחד |
++| (נוספות mod 7, מוחלפות mod 7) | אף אחד |
++| (נוספות, מוחלפות) המלאים | **אף אחד** |
++
++**במפתח המלא:** מתוך 229 מפתחות שחוזרים, מספר המפתחות שבהם הערך אחיד:
++
++| רכיב | מפתחות עם ערך אחיד |
++|---|---|
++| ‏C ∈ x | 78 |
++| ‏j | 33 |
++| שפה | 25 |
++| ממד הפאה | 12 |
++| ‏rank mod 7 | 8 |
++| ‏C | 6 |
++| ‏Y | 2 |
++| ‏Q | 1 |
++
++כל השאר סותרים. המפתח הזה מחלק את S11 לקטעים רצופים, כמעט כולם קצרים. לכן מפתח עקבי הוא בדרך כלל קטע של שתיים או שלוש רשומות.
++
++## מסקנה לסעיף
++**הפאזה של id, ומספר הרשומות הנוספות והמוחלפות, אינם קובעים את ABC או את QWERTY** באף אחד משישת המפתחות.
++
++**מה הם כן קובעים:** את הקשר בין id לבין היום בשבוע. זה כלל 3 בסעיף ה' (`out_id_days.txt`).
+diff --git a/mapping/np13/source_SPEC.md b/mapping/np13/source_SPEC.md
+new file mode 100644
+index 0000000..67dedd0
+--- /dev/null
++++ b/mapping/np13/source_SPEC.md
+@@ -0,0 +1,48 @@
++# מפרט: מספר העסקה (id) כרכיב של המערכת
++
++**אושר על ידי בעלת המחקר, עם התוספות שלה.** כל סעיף כאן מייצר פלט בקובץ `out_id_component.txt`, עם הקוד של הסעיף בשורה שמסומנת בשם הסעיף. אין שינוי במפרט בלי אישורה.
++
++## קלטים
++| קלט | מקור | sha256 |
++|---|---|---|
++| הנתונים הגולמיים `jspreadsheet.xlsx` | Mor, ‏`R1/data/jspreadsheet.xlsx` | `92ef2eb4…` |
++| תעודת P₁₂₈ (79 קודקודים, 128 פאות) | Mor99, ‏`geometric_study/1_hull_certificate.json` | `955447d6…` |
++
++## האוכלוסייה
++S11 בלבד. זה הרצף האחרון שבו Abc ≤ 7: ‏1,749 רשומות, ‏2011-03-05 עד 2026-11-07.
++
++## שפה
++מנייה מדויקת ובדיקת עקביות דטרמיניסטית ("האם X היא פונקציה של Y"), כמו ב־`out_I2_id_information.txt`. אין ערבוב, אין מודל אפס ואין הסתברות (K1, ‏K2, ‏K5).
++
++## הסעיפים
++
++**א. ‏id כאובייקט ב־S11**
++- **א1:** התחום, החסמים, הצעדים ‏Δid, והחלון המקומי `id(n−1)+1 ≤ id(n) ≤ id(n+1)−1`, ומכאן דרגות החופש.
++- **א2:** הקשר `id = 2234 + n`.
++
++**ב. הייצוג של id במרחב**, דרך האטלס של המערכת עצמה (כלי 1: ‏Rank/Unrank colex, ‏K = 7):
++- **ב1 (R1):** ‏`z := id` → ‏`(x′, C′) = unrank(id)` → ‏`m′ = Φ(x′, C′) ∈ 36Δ₇`, ‏`j′`.
++- **ב2 (R0):** ‏`z := n = id − 2234`, באותה שרשרת.
++- **לכל ייצוג:** טווח ה־rank; ‏C′ = (z mod 7) + 1; כמה נקודות m′ שונות; פאות הדוקות; ממד הפאה המינימלית; אילו נקודות הן קודקודים של P₁₂₈; ואילו פאות הייצוג נוגע בהן.
++
++**ג. צורות שמשתלבות עם הרכיבים**
++- **ג1, ‏ABC:**
++  - ‏C_n מול C′(id) = (id mod 7) + 1: מספר ההתאמות, והתפלגות `(C_n − id) mod 7`.
++  - האם C_n פונקציה של id mod q.
++- **ג2, הזמן:**
++  - ‏φ_n מול id mod 7.
++  - הפאזה של הזוגיות: `phase_n = (id_n + [יום = שבת]) mod 2` ברשומות של שלישי ושבת.
++  - היכן הפאזה מתהפכת, ומה נמצא בכל נקודת היפוך: רשומה שאינה בשלישי או בשבת, או מרווח של 7 ימים ומעלה.
++- **ג3, ‏QWERTY:** האם rank(x_n) mod q, ‏Q_n, ‏Y_n ו־Σx_n mod q הם פונקציה של id mod q.
++
++**ד. הפאות והקודקודים לאורך id**
++- **ד1:** לכל מצב: ‏T(m_n) (הפאות ההדוקות) ו־dim F(m_n).
++  - לכל אחת מהפאות שנפגעו: ה־id הראשון, ה־id האחרון, ומספר הפגיעות.
++  - עקומת הכיסוי: מספר הפאות השונות שנפגעו עד id נתון.
++- **ד2:** האם "על השפה או בפנים" ו־dim F הם פונקציה של id mod q.
++- **ד3:** קודקודים:
++  - אף מצב אינו קודקוד (אימות).
++  - הקודקוד הקרוב ביותר ב־d_M = ½‖m − v‖₁, ומרחקו, לאורך id.
++  - האם הקודקוד הקרוב הוא פונקציה של id mod q.
++
++**ערכי q:** כל המחלקים של ‎|𝒟| = 2⁴·3·7²·11·17·37‎ ושל ‎|S| = 2³·3·454109‎, שהם בין 2 ל־874 (חצי מ־1,749). ההגבלה הזו נועדה לכך שבכל שארית יהיו לפחות שתי רשומות, אחרת "פונקציה" מתקיימת באופן ריק.
+diff --git a/mapping/np13/source_SUMMARY.md b/mapping/np13/source_SUMMARY.md
+new file mode 100644
+index 0000000..6675413
+--- /dev/null
++++ b/mapping/np13/source_SUMMARY.md
+@@ -0,0 +1,51 @@
++# מספר העסקה (id) כרכיב של המערכת: סיכום
++
++**האוכלוסייה:** ‏S11, ‏1,749 רשומות.
++
++**השפה:** מנייה מדויקת ובדיקת עקביות דטרמיניסטית. אין ערבוב, אין מודל אפס ואין הסתברות.
++
++**הקלטים:**
++
++| קלט | sha256 |
++|---|---|
++| ‏`jspreadsheet.xlsx` | `92ef2eb4…` |
++| תעודת P₁₂₈ | `955447d6…` |
++| `hebrew_timeline_S11.csv` | `11f08c88…` |
++| `hebrew_holidays_verified.csv` | `01870c1c…` |
++
++## הקבצים
++| קובץ | תוכן |
++|---|---|
++| `SPEC.md` | המפרט: סעיפים א'–ד' |
++| `id_component.py` → `out_id_component.txt` | סעיפים א'–ד', ‏**ג2ב (תוספת, ממתינה לאישור)** |
++| `id_days.py` → `out_id_days.txt` | **סעיף ה' (תוספת, ממתינה לאישור):** סוגי ימים, לוח עברי, פירוק משבצות |
++| `id_forms.py` → `out_F1.txt` … `out_F6.txt` | שש הצורות שאושרו |
++| `FORM_1.md` … `FORM_6.md` | תיעוד לכל צורה |
++
++## מה id הוא
++1. **שעון האירועים:** ‏`id = 2234 + n`. הצעד תמיד ‎+1, ואין לו דרגות חופש.
++2. **הקשר שלו לשעון הימים הוא חוק הזמן:**
++   - ב־1,636 משבצות של שלישי ושבת: ‏1,516 עם רשומה, ‏87 הוחלפו ו־33 ריקות.
++   - ‏1,748 צעדים של id = ‏1,516 + ‏88 החלפות + ‏144 תוספות.
++3. **הזוגיות של id בימי שלישי ושבת היא "הפאזה":** כמה רשומות נוספו עד כה, מודולו 2. היא מתהפכת רק בתוספת או בפער של 7 ימים ומעלה, ולא בהחלפה.
++4. **שני מנגנונים שונים מחוץ לשלישי/שבת:**
++   - **החלפות:** ב־53 מתוך 86, היום שהוחלף הוא יום בלוח החגים.
++   - **תוספות (בעיקר חמישי):** רק 20 מתוך 144 חלות על יום בלוח החגים.
++
++## מה id אינו עושה: ההשפעה על ABC ועל QWERTY
++| צורה | השאלה | תוצאה |
++|---|---|---|
++| שאריות | האם ABC או QWERTY הם פונקציה של id mod q? | לא, באף q |
++| 1 | חוק אפיני או פולינומי ב־id, מעל ℚ, ‏ℤ/q ו־F_p | לא, ב־18 רכיבים |
++| 2 | שימור סדר (‏z, ‏x, ‏(x, C), ‏m) | לא. השרשראות הארוכות הן 10 עד 79 מצבים מתוך 1,749 |
++| 3 | id יחד עם הזמן (יום בשבוע, h) | לא, באף q |
++| 4 | הפאזה והמונים (נוספות, מוחלפות) | לא |
++| 5 | id יחד עם הערך הנוכחי והקודם | לא, באף q |
++| 6 | מרחק או פאה משותפת בין המצב לייצוג ה־id שלו | לא קבוע. 3 עד 32, ולרוב בלי פאה משותפת |
++
++**המסקנה, בכל הצורות שנבדקו:** ‏id לא קובע את ABC, לא קובע את QWERTY, ולא קובע את המצב הממוזג. הוא קשור לרכיב הזמן בלבד.
++
++## מה לא נבדק
++- חוק שמשתנה לפי מקטע או לפי הקשר, מעבר לבדיקה P3 של המאגר.
++- ‏id מחוץ ל־S11, כולל עידן הקידוד `YY·100 + k`.
++- זיכרון ארוך מצעד אחד, עם id.
+diff --git a/mapping/np13/source_out_F1.txt b/mapping/np13/source_out_F1.txt
+new file mode 100644
+index 0000000..c67eb90
+--- /dev/null
++++ b/mapping/np13/source_out_F1.txt
+@@ -0,0 +1,62 @@
++
++==== F1a exact polynomial in id over Q: (d+1)-th finite difference along id (step 1) identically 0 ?
++   C (ABC)   : no polynomial of degree <= 10
++   Q         : no polynomial of degree <= 10
++   W         : no polynomial of degree <= 10
++   E         : no polynomial of degree <= 10
++   R         : no polynomial of degree <= 10
++   T         : no polynomial of degree <= 10
++   Y         : no polynomial of degree <= 10
++   rank(x)   : no polynomial of degree <= 10
++   z         : no polynomial of degree <= 10
++   j         : no polynomial of degree <= 10
++   m0        : no polynomial of degree <= 10
++   m1        : no polynomial of degree <= 10
++   m2        : no polynomial of degree <= 10
++   m3        : no polynomial of degree <= 10
++   m4        : no polynomial of degree <= 10
++   m5        : no polynomial of degree <= 10
++   m6        : no polynomial of degree <= 10
++   m7        : no polynomial of degree <= 10
++
++==== F1b affine in id over Z/q: t_n = a*id_n + b (mod q)  <=>  t_(n+1) - t_n constant mod q  (q | |D| or |S|, q <= 874)
++   C (ABC)   : q with an affine law: none
++   Q         : q with an affine law: none
++   W         : q with an affine law: none
++   E         : q with an affine law: none
++   R         : q with an affine law: none
++   T         : q with an affine law: none
++   Y         : q with an affine law: none
++   rank(x)   : q with an affine law: none
++   z         : q with an affine law: none
++   j         : q with an affine law: none
++   m0        : q with an affine law: none
++   m1        : q with an affine law: none
++   m2        : q with an affine law: none
++   m3        : q with an affine law: none
++   m4        : q with an affine law: none
++   m5        : q with an affine law: none
++   m6        : q with an affine law: none
++   m7        : q with an affine law: none
++
++==== F1c polynomial in id over F_p, p prime in {2,3,7,11,17,37}, degree d < p, d <= 6:  (d+1)-th difference = 0 mod p
++   C (ABC)   : (p, degree) with a law: none
++   Q         : (p, degree) with a law: none
++   W         : (p, degree) with a law: none
++   E         : (p, degree) with a law: none
++   R         : (p, degree) with a law: none
++   T         : (p, degree) with a law: none
++   Y         : (p, degree) with a law: none
++   rank(x)   : (p, degree) with a law: none
++   z         : (p, degree) with a law: none
++   j         : (p, degree) with a law: none
++   m0        : (p, degree) with a law: none
++   m1        : (p, degree) with a law: none
++   m2        : (p, degree) with a law: none
++   m3        : (p, degree) with a law: none
++   m4        : (p, degree) with a law: none
++   m5        : (p, degree) with a law: none
++   m6        : (p, degree) with a law: none
++   m7        : (p, degree) with a law: none
++
++==== F1d already in the repository: z = A*id + B (mod N) inside 213 calendar groups (step1749_rebuild/out_P3_counter.txt): max excess support 1
+diff --git a/mapping/np13/source_out_F2.txt b/mapping/np13/source_out_F2.txt
+new file mode 100644
+index 0000000..5007c7e
+--- /dev/null
++++ b/mapping/np13/source_out_F2.txt
+@@ -0,0 +1,14 @@
++
++==== F2a z (colex code) along id: consecutive ups/downs, longest increasing / decreasing subsequence
++   consecutive increases 892 decreases 856
++   LIS 74 LDS 79 (repository M-B184: 74 / 79)
++   x (QWERTY) componentwise: consecutive  <= 322 ; >= 298 ; incomparable 1128
++      longest increasing chain along id: 12 ; longest decreasing chain: 14  (of 1749)
++   m (merged 36D7) componentwise: consecutive  <= 0 ; >= 0 ; incomparable 1748
++      longest increasing chain along id: 1 ; longest decreasing chain: 1  (of 1749)
++   (x, C) product order: consecutive  <= 184 ; >= 180 ; incomparable 1384
++      longest increasing chain along id: 10 ; longest decreasing chain: 10  (of 1749)
++   C (ABC) consecutive: up 757 equal 232 down 759
++   isotone map id -> state (every later id above every earlier): requires a chain of length 1749 -> see the chain lengths above
++
++==== F2b already in the repository: time vs lattice order (investigation5 D_dilworth_mirsky: time_and_lattice 260,162 comparable pairs, height 12, width 475) ; isotone f refuted (M-B191: 109,617 violating of 118,074)
+diff --git a/mapping/np13/source_out_F3.txt b/mapping/np13/source_out_F3.txt
+new file mode 100644
+index 0000000..eb4b276
+--- /dev/null
++++ b/mapping/np13/source_out_F3.txt
+@@ -0,0 +1,50 @@
++
++==== F3 does (id mod q, time) determine ABC / QWERTY features, when time alone does not ?
++-- target C (ABC)
++   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
++   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     0 | contradictory    14 -> not a function
++   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
++   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     0 | contradictory    35 -> not a function
++   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     0 | contradictory    62 -> not a function
++-- target Q
++   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
++   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     0 | contradictory    14 -> not a function
++   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
++   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     0 | contradictory    35 -> not a function
++   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     2 | contradictory    60 -> not a function
++-- target Y
++   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
++   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     0 | contradictory    14 -> not a function
++   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
++   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     0 | contradictory    35 -> not a function
++   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     1 | contradictory    61 -> not a function
++-- target rank mod 7
++   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
++   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     0 | contradictory    14 -> not a function
++   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
++   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     0 | contradictory    35 -> not a function
++   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     1 | contradictory    61 -> not a function
++-- target j
++   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
++   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     1 | contradictory    13 -> not a function
++   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
++   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     2 | contradictory    33 -> not a function
++   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     8 | contradictory    54 -> not a function
++-- target C in x
++   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
++   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     1 | contradictory    13 -> not a function
++   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
++   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     7 | contradictory    28 -> not a function
++   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent    19 | contradictory    43 -> not a function
++-- target boundary
++   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
++   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     0 | contradictory    14 -> not a function
++   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
++   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     1 | contradictory    34 -> not a function
++   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     6 | contradictory    56 -> not a function
++-- target dim F
++   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
++   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     0 | contradictory    14 -> not a function
++   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
++   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     1 | contradictory    34 -> not a function
++   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     3 | contradictory    59 -> not a function
+diff --git a/mapping/np13/source_out_F6.txt b/mapping/np13/source_out_F6.txt
+new file mode 100644
+index 0000000..f9dd22f
+--- /dev/null
++++ b/mapping/np13/source_out_F6.txt
+@@ -0,0 +1,18 @@
++
++==== F6 the state m_n against the point that represents its own id: m'(id) = Phi(unrank(id)) (R1) and m'(n) (R0)
++-- R1 z := id
++   d_M(m_n, m'): min 3 max 31 ; distinct values 28 ; distribution {3: 1, 5: 1, 6: 2, 7: 4, 8: 5, 9: 4, 10: 5, 11: 11, 12: 10, 13: 16, 14: 25, 15: 37, 16: 38, 17: 52, 18: 57, 19: 95, 20: 81, 21: 102, 22: 131, 23: 175, 24: 176, 25: 228, 26: 218, 27: 127, 28: 96, 29: 36, 30: 11, 31: 5}
++   distinct difference vectors m_n - m': 1749 ; most repeated [((0, 3, 9, 1, 0, 4, 3, -20), 1), ((-1, 1, 2, 0, -1, 3, 13, -17), 1), ((-2, 1, 3, 6, 1, 0, 0, -9), 1)]
++   facets tight at both m_n and m': {0: 1424, 1: 306, 2: 15, 3: 1, 4: 3}
++   m_n lies on the minimal face of m' (all facets tight at m' are tight at m_n): 140 of 1416 (m' on the boundary)
++   d_M is a function of id mod 7                           keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
++   d_M a function of id mod q for q in: none
++   (#tight facets at m_n) - (#tight at m'): {-62: 1, -33: 1, -32: 6, -31: 5, -17: 10, -16: 39, -15: 22, -14: 6, -13: 5, -12: 11, -11: 9, -10: 8, -9: 75, -8: 124, -7: 92, -6: 32, -5: 104, -4: 124, -3: 102, -2: 53, -1: 284, 0: 324, 1: 171, 2: 69, 3: 36, 4: 18, 5: 7, 6: 1, 7: 6, 8: 2, 9: 1, 15: 1}
++-- R0 z := n
++   d_M(m_n, m'): min 4 max 32 ; distinct values 29 ; distribution {4: 1, 5: 1, 6: 2, 7: 3, 8: 2, 9: 3, 10: 3, 11: 5, 12: 10, 13: 16, 14: 13, 15: 21, 16: 30, 17: 38, 18: 44, 19: 75, 20: 64, 21: 89, 22: 104, 23: 123, 24: 194, 25: 144, 26: 191, 27: 241, 28: 174, 29: 108, 30: 40, 31: 9, 32: 1}
++   distinct difference vectors m_n - m': 1749 ; most repeated [((1, 4, 10, 1, 1, 4, 4, -25), 1), ((1, 0, 4, 0, 0, 3, 14, -22), 1), ((0, 1, 3, 7, 2, 0, 1, -14), 1)]
++   facets tight at both m_n and m': {0: 1365, 1: 347, 2: 26, 3: 4, 4: 6, 5: 1}
++   m_n lies on the minimal face of m' (all facets tight at m' are tight at m_n): 137 of 1563 (m' on the boundary)
++   d_M is a function of id mod 7                           keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
++   d_M a function of id mod q for q in: none
++   (#tight facets at m_n) - (#tight at m'): {-64: 2, -62: 1, -61: 1, -33: 4, -32: 14, -31: 8, -30: 3, -28: 1, -27: 1, -26: 2, -25: 3, -24: 3, -23: 4, -22: 1, -21: 1, -20: 3, -19: 3, -18: 3, -17: 44, -16: 87, -15: 54, -14: 11, -13: 14, -12: 15, -11: 7, -10: 12, -9: 139, -8: 156, -7: 95, -6: 58, -5: 110, -4: 96, -3: 62, -2: 19, -1: 268, 0: 240, 1: 124, 2: 41, 3: 16, 4: 14, 5: 1, 7: 4, 8: 1, 9: 1, 11: 1, 16: 1}
+diff --git a/mapping/np13/source_out_id_component.txt b/mapping/np13/source_out_id_component.txt
+new file mode 100644
+index 0000000..6b9db51
+--- /dev/null
++++ b/mapping/np13/source_out_id_component.txt
+@@ -0,0 +1,156 @@
++input R1/data/jspreadsheet.xlsx sha256 92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a
++input /home/user/Mor99/geometric_study/1_hull_certificate.json sha256 955447d6546d6f0d91fe473a7fd27b26e2d39708f5ce89bd14c3355d530c48d8
++S11 records 1749 2011-03-05 2026-11-07
++
++==== A1 id as an object in S11
++min 2234 max 3982 distinct 1749 steps {1: 1748}
++local window id(n-1)+1 <= id(n) <= id(n+1)-1 : free values {0: 1747} -> unit moves allowed: 0
++
++==== A2 id = 2234 + n
++holds for all n: True
++
++==== B1 R1: z := id
++rank range 319 568 ; C' = z mod 7 + 1 : {1: 249, 2: 250, 3: 250, 4: 250, 5: 250, 6: 250, 7: 250}
++x' value range per coordinate: [(1, 6), (2, 7), (3, 8), (4, 9), (5, 10), (11, 12)]
++distinct m' 1106 ; j'  {0: 458, 1: 455, 2: 439, 3: 299, 4: 91, 5: 7}
++number of tight facets: {0: 333, 1: 540, 2: 18, 3: 69, 4: 119, 5: 195, 6: 10, 7: 11, 8: 180, 9: 146, 10: 6, 11: 3, 12: 14, 13: 6, 16: 65, 17: 21, 32: 11, 33: 1, 64: 1}
++dim of minimal face: {np.int64(0): 2, np.int64(1): 39, np.int64(2): 90, np.int64(3): 92, np.int64(4): 55, np.int64(5): 18, np.int64(6): 1, 7: 1} (over distinct tight sets)
++points that are vertices of P128: 2 ; vertex indices [51, 67] ; vertices [(0, 6, 0, 1, 1, 1, 1, 26), (5, 1, 0, 1, 1, 1, 1, 26)]
++facets touched by the representation: 114 of 128 ; overlap with facets hit by S11 states: 70
++representation point equal to an actual S11 state m_n: 1
++
++==== B2 R0: z := n = id - 2234
++rank range 0 249 ; C' = z mod 7 + 1 : {1: 250, 2: 250, 3: 250, 4: 250, 5: 250, 6: 250, 7: 249}
++x' value range per coordinate: [(1, 5), (2, 6), (3, 7), (4, 8), (5, 9), (6, 11)]
++distinct m' 1210 ; j'  {0: 384, 1: 384, 2: 384, 3: 356, 4: 204, 5: 36, 6: 1}
++number of tight facets: {0: 186, 1: 501, 3: 30, 4: 45, 5: 200, 6: 13, 7: 16, 8: 162, 9: 282, 10: 10, 11: 9, 12: 9, 13: 11, 16: 120, 17: 96, 18: 2, 19: 2, 20: 3, 21: 3, 24: 6, 25: 4, 32: 25, 33: 10, 64: 4}
++dim of minimal face: {np.int64(0): 24, np.int64(1): 62, np.int64(2): 92, np.int64(3): 84, np.int64(4): 51, np.int64(6): 1, 7: 1} (over distinct tight sets)
++points that are vertices of P128: 24 ; vertex indices [0, 6, 11, 15, 18, 20, 21, 22, 23, 25, 26, 28, 31, 32, 34, 37, 41, 42, 44, 47, 57, 58, 60, 63] ; vertices [(0, 0, 1, 1, 1, 1, 1, 31), (0, 1, 0, 1, 1, 1, 1, 31), (0, 1, 1, 0, 1, 1, 1, 31), (0, 1, 1, 1, 0, 1, 1, 31), (0, 1, 1, 1, 1, 0, 1, 31), (0, 1, 1, 1, 1, 1, 0, 31), (0, 1, 1, 1, 1, 2, 0, 30), (0, 1, 1, 1, 2, 1, 0, 30), (0, 1, 1, 1, 3, 0, 1, 29), (0, 1, 1, 2, 1, 1, 0, 30), (0, 1, 1, 3, 1, 0, 1, 29), (0, 1, 1, 4, 0, 1, 1, 28), (0, 1, 2, 1, 1, 1, 0, 30), (0, 1, 3, 1, 1, 0, 1, 29), (0, 1, 4, 1, 0, 1, 1, 28), (0, 1, 5, 0, 1, 1, 1, 27), (0, 2, 1, 1, 1, 1, 0, 30), (0, 3, 1, 1, 1, 0, 1, 29), (0, 4, 1, 1, 0, 1, 1, 28), (0, 5, 1, 0, 1, 1, 1, 27), (1, 1, 1, 1, 1, 1, 0, 30), (2, 1, 1, 1, 1, 0, 1, 29), (3, 1, 1, 1, 0, 1, 1, 28), (4, 1, 1, 0, 1, 1, 1, 27)]
++facets touched by the representation: 124 of 128 ; overlap with facets hit by S11 states: 73
++representation point equal to an actual S11 state m_n: 0
++
++==== C1 ABC: C_n against C'(id) = id mod 7 + 1
++C_n == id mod 7 + 1 : 260 of 1749
++(C_n - id) mod 7 : {0: 239, 1: 260, 2: 247, 3: 289, 4: 257, 5: 234, 6: 223}
++C_n: function of id mod q for q in none
++   contradictory/occupied residues: q=2:2/2 q=3:3/3 q=4:4/4 q=6:6/6 q=7:7/7 q=8:8/8 q=11:11/11 q=12:12/12 q=14:14/14 q=16:16/16 q=17:17/17 q=21:21/21 q=22:22/22 q=24:24/24 q=28:28/28 q=33:33/33 q=34:34/34 q=37:37/37 q=42:42/42 q=44:44/44 q=48:48/48 q=49:49/49 q=51:51/51 q=56:56/56 q=66:66/66 q=68:68/68 q=74:74/74 q=77:77/77 q=84:84/84 q=88:88/88 q=98:98/98 q=102:102/102 q=111:111/111 q=112:112/112 q=119:119/119 q=132:132/132 q=136:136/136 q=147:147/147 q=148:148/148 q=154:154/154 q=168:168/168 q=176:176/176 q=187:187/187 q=196:196/196 q=204:204/204 q=222:222/222 q=231:231/231 q=238:238/238 q=259:259/259 q=264:264/264 q=272:272/272 q=294:294/294 q=296:296/296 q=308:308/308 q=336:336/336 q=357:357/357 q=374:374/374 q=392:392/392 q=407:404/407 q=408:407/408 q=444:441/444 q=462:458/462 q=476:473/476 q=518:514/518 q=528:518/528 q=539:529/539 q=561:552/561 q=588:572/588 q=592:577/592 q=616:582/616 q=629:593/629 q=714:649/714 q=748:687/748 q=777:686/777 q=784:705/784 q=814:687/814 q=816:707/816 q=833:727/833
++
++==== C2 time
++distinct (id mod 7, weekday) pairs: 42 of 49
++weekday: function of id mod q for q in none
++   contradictory/occupied residues: q=2:2/2 q=3:3/3 q=4:4/4 q=6:6/6 q=7:7/7 q=8:8/8 q=11:11/11 q=12:12/12 q=14:14/14 q=16:16/16 q=17:17/17 q=21:21/21 q=22:22/22 q=24:24/24 q=28:28/28 q=33:33/33 q=34:34/34 q=37:37/37 q=42:42/42 q=44:44/44 q=48:48/48 q=49:49/49 q=51:51/51 q=56:56/56 q=66:66/66 q=68:68/68 q=74:74/74 q=77:77/77 q=84:84/84 q=88:88/88 q=98:98/98 q=102:102/102 q=111:111/111 q=112:112/112 q=119:119/119 q=132:132/132 q=136:136/136 q=147:147/147 q=148:148/148 q=154:154/154 q=168:167/168 q=176:176/176 q=187:187/187 q=196:195/196 q=204:203/204 q=222:222/222 q=231:231/231 q=238:237/238 q=259:259/259 q=264:261/264 q=272:267/272 q=294:287/294 q=296:286/296 q=308:306/308 q=336:314/336 q=357:357/357 q=374:351/374 q=392:362/392 q=407:384/407 q=408:374/408 q=444:399/444 q=462:410/462 q=476:414/476 q=518:445/518 q=528:455/528 q=539:458/539 q=561:503/561 q=588:474/588 q=592:490/592 q=616:505/616 q=629:509/629 q=714:544/714 q=748:524/748 q=777:541/777 q=784:548/784 q=814:507/814 q=816:525/816 q=833:498/833
++Tue/Sat records 1517 ; phase changes between consecutive Tue/Sat records: 144
++what lies at each phase change: {'non-Tue/Sat record(s) in between: count 1': 138, 'non-Tue/Sat record(s) in between: count 2': 3, 'no record in between, days 7': 2, 'no record in between, days 21': 1}
++runs with record(s) in between but NO phase change: 87
++phase-0 runs/phase-1 runs record counts: {1: 1011, 0: 506}
++
++==== C3 QWERTY
++rank(x_n) mod 7: function of id mod q for q in none
++   contradictory/occupied residues: q=2:2/2 q=3:3/3 q=4:4/4 q=6:6/6 q=7:7/7 q=8:8/8 q=11:11/11 q=12:12/12 q=14:14/14 q=16:16/16 q=17:17/17 q=21:21/21 q=22:22/22 q=24:24/24 q=28:28/28 q=33:33/33 q=34:34/34 q=37:37/37 q=42:42/42 q=44:44/44 q=48:48/48 q=49:49/49 q=51:51/51 q=56:56/56 q=66:66/66 q=68:68/68 q=74:74/74 q=77:77/77 q=84:84/84 q=88:88/88 q=98:98/98 q=102:102/102 q=111:111/111 q=112:112/112 q=119:119/119 q=132:132/132 q=136:136/136 q=147:147/147 q=148:148/148 q=154:154/154 q=168:168/168 q=176:176/176 q=187:187/187 q=196:196/196 q=204:204/204 q=222:222/222 q=231:231/231 q=238:238/238 q=259:259/259 q=264:264/264 q=272:272/272 q=294:294/294 q=296:296/296 q=308:308/308 q=336:336/336 q=357:357/357 q=374:373/374 q=392:392/392 q=407:404/407 q=408:406/408 q=444:439/444 q=462:458/462 q=476:472/476 q=518:507/518 q=528:523/528 q=539:530/539 q=561:551/561 q=588:578/588 q=592:575/592 q=616:592/616 q=629:602/629 q=714:646/714 q=748:673/748 q=777:688/777 q=784:700/784 q=814:708/814 q=816:711/816 q=833:725/833
++Q_n: function of id mod q for q in none
++   contradictory/occupied residues: q=2:2/2 q=3:3/3 q=4:4/4 q=6:6/6 q=7:7/7 q=8:8/8 q=11:11/11 q=12:12/12 q=14:14/14 q=16:16/16 q=17:17/17 q=21:21/21 q=22:22/22 q=24:24/24 q=28:28/28 q=33:33/33 q=34:34/34 q=37:37/37 q=42:42/42 q=44:44/44 q=48:48/48 q=49:49/49 q=51:51/51 q=56:56/56 q=66:66/66 q=68:68/68 q=74:74/74 q=77:77/77 q=84:84/84 q=88:88/88 q=98:98/98 q=102:102/102 q=111:111/111 q=112:112/112 q=119:119/119 q=132:132/132 q=136:136/136 q=147:147/147 q=148:148/148 q=154:154/154 q=168:168/168 q=176:176/176 q=187:187/187 q=196:196/196 q=204:204/204 q=222:222/222 q=231:231/231 q=238:238/238 q=259:259/259 q=264:264/264 q=272:272/272 q=294:294/294 q=296:296/296 q=308:308/308 q=336:336/336 q=357:356/357 q=374:374/374 q=392:392/392 q=407:407/407 q=408:406/408 q=444:444/444 q=462:461/462 q=476:473/476 q=518:513/518 q=528:528/528 q=539:530/539 q=561:557/561 q=588:578/588 q=592:585/592 q=616:603/616 q=629:611/629 q=714:682/714 q=748:703/748 q=777:723/777 q=784:726/784 q=814:747/814 q=816:739/816 q=833:761/833
++Y_n: function of id mod q for q in none
++   contradictory/occupied residues: q=2:2/2 q=3:3/3 q=4:4/4 q=6:6/6 q=7:7/7 q=8:8/8 q=11:11/11 q=12:12/12 q=14:14/14 q=16:16/16 q=17:17/17 q=21:21/21 q=22:22/22 q=24:24/24 q=28:28/28 q=33:33/33 q=34:34/34 q=37:37/37 q=42:42/42 q=44:44/44 q=48:48/48 q=49:49/49 q=51:51/51 q=56:56/56 q=66:66/66 q=68:68/68 q=74:74/74 q=77:77/77 q=84:84/84 q=88:88/88 q=98:98/98 q=102:102/102 q=111:111/111 q=112:112/112 q=119:119/119 q=132:132/132 q=136:136/136 q=147:147/147 q=148:148/148 q=154:154/154 q=168:168/168 q=176:176/176 q=187:187/187 q=196:196/196 q=204:204/204 q=222:222/222 q=231:231/231 q=238:238/238 q=259:259/259 q=264:264/264 q=272:272/272 q=294:294/294 q=296:296/296 q=308:308/308 q=336:336/336 q=357:357/357 q=374:374/374 q=392:392/392 q=407:407/407 q=408:408/408 q=444:444/444 q=462:461/462 q=476:475/476 q=518:515/518 q=528:525/528 q=539:537/539 q=561:555/561 q=588:577/588 q=592:580/592 q=616:592/616 q=629:610/629 q=714:676/714 q=748:703/748 q=777:710/777 q=784:723/784 q=814:749/814 q=816:737/816 q=833:756/833
++sum x_n mod 7: function of id mod q for q in none
++   contradictory/occupied residues: q=2:2/2 q=3:3/3 q=4:4/4 q=6:6/6 q=7:7/7 q=8:8/8 q=11:11/11 q=12:12/12 q=14:14/14 q=16:16/16 q=17:17/17 q=21:21/21 q=22:22/22 q=24:24/24 q=28:28/28 q=33:33/33 q=34:34/34 q=37:37/37 q=42:42/42 q=44:44/44 q=48:48/48 q=49:49/49 q=51:51/51 q=56:56/56 q=66:66/66 q=68:68/68 q=74:74/74 q=77:77/77 q=84:84/84 q=88:88/88 q=98:98/98 q=102:102/102 q=111:111/111 q=112:112/112 q=119:119/119 q=132:132/132 q=136:136/136 q=147:147/147 q=148:148/148 q=154:154/154 q=168:168/168 q=176:176/176 q=187:187/187 q=196:196/196 q=204:204/204 q=222:222/222 q=231:231/231 q=238:238/238 q=259:259/259 q=264:264/264 q=272:272/272 q=294:294/294 q=296:296/296 q=308:308/308 q=336:336/336 q=357:357/357 q=374:374/374 q=392:392/392 q=407:407/407 q=408:407/408 q=444:444/444 q=462:455/462 q=476:473/476 q=518:510/518 q=528:524/528 q=539:534/539 q=561:552/561 q=588:579/588 q=592:573/592 q=616:584/616 q=629:597/629 q=714:657/714 q=748:685/748 q=777:691/777 q=784:705/784 q=814:719/814 q=816:720/816 q=833:724/833
++
++==== D1 faces along id
++facets hit: 77 of 128 ; dim F distribution: {np.int64(2): 6, np.int64(3): 40, np.int64(4): 117, np.int64(5): 212, np.int64(6): 554, 7: 820}
++facet : first id, last id, hits
++  F000 a=[np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=0 : 2236 3980 499
++  F020 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0)] b=-2 : 2239 3035 2
++  F024 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=-1 : 2239 3971 35
++  F052 a=[np.int64(0), np.int64(0), np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0)] b=-1 : 2239 3337 2
++  F056 a=[np.int64(0), np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=0 : 2239 3972 19
++  F115 a=[np.int64(1), np.int64(1), np.int64(1), np.int64(-26), np.int64(-27), np.int64(0), np.int64(0), np.int64(0)] b=-21 : 2239 3337 2
++  F119 a=[np.int64(1), np.int64(1), np.int64(1), np.int64(-26), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=6 : 2239 3905 7
++  F032 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=0 : 2253 3980 189
++  F095 a=[np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=6 : 2254 3939 80
++  F127 a=[np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(0)] b=36 : 2254 3976 289
++  F030 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(0)] b=-1 : 2259 3946 34
++  F040 a=[np.int64(0), np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=-1 : 2263 3937 17
++  F048 a=[np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=0 : 2263 3976 84
++  F126 a=[np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(-29), np.int64(0)] b=6 : 2267 3873 38
++  F012 a=[np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0)] b=-2 : 2285 3911 10
++  F028 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0)] b=-1 : 2285 3911 23
++  F044 a=[np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0)] b=-1 : 2285 3829 19
++  F060 a=[np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0)] b=0 : 2285 3337 2
++  F094 a=[np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(-5), np.int64(0)] b=1 : 2289 3902 14
++  F124 a=[np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(-28), np.int64(-29), np.int64(0)] b=-23 : 2301 3850 4
++  F125 a=[np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(-28), np.int64(0), np.int64(0)] b=6 : 2301 3850 4
++  F016 a=[np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=-1 : 2305 3940 51
++  F111 a=[np.int64(1), np.int64(1), np.int64(-25), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=6 : 2310 3976 20
++  F014 a=[np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(0)] b=-2 : 2316 3929 11
++  F008 a=[np.int64(0), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=-2 : 2319 3810 10
++  F071 a=[np.int64(1), np.int64(0), np.int64(-1), np.int64(-2), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=3 : 2319 3840 2
++  F087 a=[np.int64(1), np.int64(0), np.int64(0), np.int64(-2), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=4 : 2319 3902 14
++  F103 a=[np.int64(1), np.int64(1), np.int64(-25), np.int64(-26), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=-20 : 2319 3480 2
++  F093 a=[np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(-4), np.int64(0), np.int64(0)] b=2 : 2321 3820 19
++  F023 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(-1), np.int64(0)] b=-2 : 2342 3637 6
++  F031 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(-1), np.int64(0)] b=-1 : 2342 3946 31
++  F026 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0)] b=-2 : 2383 3911 7
++  F089 a=[np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(-3), np.int64(-4), np.int64(0), np.int64(0)] b=-1 : 2383 2383 1
++  F091 a=[np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(-3), np.int64(0), np.int64(0), np.int64(0)] b=3 : 2383 3716 13
++  F042 a=[np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0)] b=-2 : 2418 3740 3
++  F046 a=[np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(0)] b=-1 : 2418 3810 11
++  F105 a=[np.int64(1), np.int64(1), np.int64(-25), np.int64(0), np.int64(-27), np.int64(-28), np.int64(0), np.int64(0)] b=-49 : 2418 2418 1
++  F107 a=[np.int64(1), np.int64(1), np.int64(-25), np.int64(0), np.int64(-27), np.int64(0), np.int64(0), np.int64(0)] b=-21 : 2418 3816 5
++  F109 a=[np.int64(1), np.int64(1), np.int64(-25), np.int64(0), np.int64(0), np.int64(-28), np.int64(0), np.int64(0)] b=-22 : 2418 3758 4
++  F015 a=[np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(-1), np.int64(0)] b=-2 : 2425 3911 5
++  F047 a=[np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(-1), np.int64(0)] b=-1 : 2425 3960 11
++  F085 a=[np.int64(1), np.int64(0), np.int64(0), np.int64(-2), np.int64(0), np.int64(-4), np.int64(0), np.int64(0)] b=0 : 2466 3820 7
++  F083 a=[np.int64(1), np.int64(0), np.int64(0), np.int64(-2), np.int64(-3), np.int64(0), np.int64(0), np.int64(0)] b=1 : 2467 2467 1
++  F039 a=[np.int64(0), np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(-1), np.int64(0)] b=-2 : 2512 2952 2
++  F055 a=[np.int64(0), np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(-1), np.int64(0)] b=-1 : 2512 3637 2
++  F077 a=[np.int64(1), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(-4), np.int64(0), np.int64(0)] b=1 : 2545 3080 3
++  F079 a=[np.int64(1), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] b=5 : 2545 3840 12
++  F004 a=[np.int64(0), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0)] b=-3 : 2580 3522 2
++  F036 a=[np.int64(0), np.int64(0), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(0)] b=-2 : 2580 3522 3
++  F021 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(-1), np.int64(0)] b=-3 : 2619 2619 1
++  F022 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0), np.int64(0)] b=-2 : 2619 3035 4
++  F029 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(-1), np.int64(-1), np.int64(0)] b=-2 : 2619 3946 7
++  F084 a=[np.int64(1), np.int64(0), np.int64(0), np.int64(-2), np.int64(0), np.int64(-4), np.int64(-5), np.int64(0)] b=-5 : 2619 2619 1
++  F086 a=[np.int64(1), np.int64(0), np.int64(0), np.int64(-2), np.int64(0), np.int64(0), np.int64(-5), np.int64(0)] b=-1 : 2619 3902 3
++  F092 a=[np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(-4), np.int64(-5), np.int64(0)] b=-3 : 2619 2619 1
++  F010 a=[np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0)] b=-3 : 2770 3911 3
++  F120 a=[np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(-27), np.int64(-28), np.int64(-29), np.int64(0)] b=-51 : 2814 2814 1
++  F121 a=[np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(-27), np.int64(-28), np.int64(0), np.int64(0)] b=-22 : 2814 2814 1
++  F122 a=[np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(-27), np.int64(0), np.int64(-29), np.int64(0)] b=-23 : 2814 2814 1
++  F123 a=[np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(-27), np.int64(0), np.int64(0), np.int64(0)] b=6 : 2814 3337 2
++  F027 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0)] b=-2 : 2861 3911 3
++  F078 a=[np.int64(1), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(0), np.int64(-5), np.int64(0)] b=0 : 2911 3274 2
++  F054 a=[np.int64(0), np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0), np.int64(0)] b=-1 : 2988 3957 3
++  F018 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0)] b=-3 : 3035 3035 1
++  F110 a=[np.int64(1), np.int64(1), np.int64(-25), np.int64(0), np.int64(0), np.int64(0), np.int64(-29), np.int64(0)] b=-23 : 3072 3072 1
++  F038 a=[np.int64(0), np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0), np.int64(0)] b=-2 : 3266 3810 2
++  F045 a=[np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(-1), np.int64(-1), np.int64(0)] b=-2 : 3295 3295 1
++  F099 a=[np.int64(1), np.int64(1), np.int64(-25), np.int64(-26), np.int64(-27), np.int64(0), np.int64(0), np.int64(0)] b=-47 : 3337 3337 1
++  F075 a=[np.int64(1), np.int64(0), np.int64(-1), np.int64(0), np.int64(-3), np.int64(0), np.int64(0), np.int64(0)] b=2 : 3450 3450 1
++  F025 a=[np.int64(0), np.int64(-1), np.int64(0), np.int64(0), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0)] b=-3 : 3543 3911 2
++  F118 a=[np.int64(1), np.int64(1), np.int64(1), np.int64(-26), np.int64(0), np.int64(0), np.int64(-29), np.int64(0)] b=-23 : 3637 3637 1
++  F006 a=[np.int64(0), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0), np.int64(0)] b=-3 : 3810 3810 1
++  F043 a=[np.int64(0), np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0)] b=-2 : 3829 3829 1
++  F117 a=[np.int64(1), np.int64(1), np.int64(1), np.int64(-26), np.int64(0), np.int64(-28), np.int64(0), np.int64(0)] b=-22 : 3905 3905 1
++  F009 a=[np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(0)] b=-4 : 3911 3911 1
++  F011 a=[np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0), np.int64(-1), np.int64(0)] b=-3 : 3911 3911 1
++  F013 a=[np.int64(0), np.int64(-1), np.int64(-1), np.int64(0), np.int64(0), np.int64(-1), np.int64(-1), np.int64(0)] b=-3 : 3911 3911 1
++coverage curve (id, distinct facets hit so far): [(2358, 31), (2483, 43), (2608, 49), (2733, 55), (2858, 60), (2983, 62), (3108, 65), (3233, 65), (3358, 68), (3483, 69), (3608, 70), (3733, 71), (3858, 73), (3982, 77)]
++
++==== D2 face position as a function of id mod q
++boundary (vs interior): function of id mod q for q in none
++   contradictory/occupied residues: q=2:2/2 q=3:3/3 q=4:4/4 q=6:6/6 q=7:7/7 q=8:8/8 q=11:11/11 q=12:12/12 q=14:14/14 q=16:16/16 q=17:17/17 q=21:21/21 q=22:22/22 q=24:24/24 q=28:28/28 q=33:33/33 q=34:34/34 q=37:37/37 q=42:42/42 q=44:44/44 q=48:48/48 q=49:49/49 q=51:51/51 q=56:56/56 q=66:66/66 q=68:68/68 q=74:74/74 q=77:77/77 q=84:84/84 q=88:88/88 q=98:98/98 q=102:102/102 q=111:111/111 q=112:112/112 q=119:119/119 q=132:131/132 q=136:136/136 q=147:146/147 q=148:148/148 q=154:154/154 q=168:167/168 q=176:176/176 q=187:187/187 q=196:195/196 q=204:201/204 q=222:220/222 q=231:231/231 q=238:234/238 q=259:253/259 q=264:260/264 q=272:263/272 q=294:288/294 q=296:289/296 q=308:295/308 q=336:312/336 q=357:338/357 q=374:341/374 q=392:351/392 q=407:369/407 q=408:367/408 q=444:393/444 q=462:390/462 q=476:389/476 q=518:397/518 q=528:419/528 q=539:414/539 q=561:452/561 q=588:434/588 q=592:431/592 q=616:428/616 q=629:410/629 q=714:448/714 q=748:447/748 q=777:427/777 q=784:434/784 q=814:441/814 q=816:425/816 q=833:443/833
++dim F(m_n): function of id mod q for q in none
++   contradictory/occupied residues: q=2:2/2 q=3:3/3 q=4:4/4 q=6:6/6 q=7:7/7 q=8:8/8 q=11:11/11 q=12:12/12 q=14:14/14 q=16:16/16 q=17:17/17 q=21:21/21 q=22:22/22 q=24:24/24 q=28:28/28 q=33:33/33 q=34:34/34 q=37:37/37 q=42:42/42 q=44:44/44 q=48:48/48 q=49:49/49 q=51:51/51 q=56:56/56 q=66:66/66 q=68:68/68 q=74:74/74 q=77:77/77 q=84:84/84 q=88:88/88 q=98:98/98 q=102:102/102 q=111:111/111 q=112:112/112 q=119:119/119 q=132:132/132 q=136:136/136 q=147:147/147 q=148:148/148 q=154:154/154 q=168:168/168 q=176:176/176 q=187:187/187 q=196:195/196 q=204:203/204 q=222:220/222 q=231:231/231 q=238:236/238 q=259:259/259 q=264:264/264 q=272:270/272 q=294:292/294 q=296:292/296 q=308:300/308 q=336:330/336 q=357:353/357 q=374:361/374 q=392:374/392 q=407:393/407 q=408:393/408 q=444:418/444 q=462:427/462 q=476:430/476 q=518:450/518 q=528:470/528 q=539:473/539 q=561:504/561 q=588:496/588 q=592:495/592 q=616:505/616 q=629:494/629 q=714:543/714 q=748:552/748 q=777:553/777 q=784:556/784 q=814:559/814 q=816:542/816 q=833:570/833
++
++==== D3 vertices
++states that are vertices: 0
++distance d_M to nearest vertex: {2: 1, 3: 1, 4: 1, 5: 4, 6: 14, 7: 10, 8: 21, 9: 26, 10: 46, 11: 60, 12: 81, 13: 106, 14: 133, 15: 154, 16: 207, 17: 271, 18: 222, 19: 197, 20: 135, 21: 50, 22: 9}
++distinct nearest vertices used: 58
++nearest vertex: function of id mod q for q in none
++   contradictory/occupied residues: q=2:2/2 q=3:3/3 q=4:4/4 q=6:6/6 q=7:7/7 q=8:8/8 q=11:11/11 q=12:12/12 q=14:14/14 q=16:16/16 q=17:17/17 q=21:21/21 q=22:22/22 q=24:24/24 q=28:28/28 q=33:33/33 q=34:34/34 q=37:37/37 q=42:42/42 q=44:44/44 q=48:48/48 q=49:49/49 q=51:51/51 q=56:56/56 q=66:66/66 q=68:68/68 q=74:74/74 q=77:77/77 q=84:84/84 q=88:88/88 q=98:98/98 q=102:102/102 q=111:111/111 q=112:112/112 q=119:119/119 q=132:132/132 q=136:136/136 q=147:147/147 q=148:148/148 q=154:154/154 q=168:168/168 q=176:176/176 q=187:187/187 q=196:196/196 q=204:204/204 q=222:222/222 q=231:231/231 q=238:238/238 q=259:259/259 q=264:264/264 q=272:272/272 q=294:294/294 q=296:296/296 q=308:308/308 q=336:336/336 q=357:357/357 q=374:374/374 q=392:392/392 q=407:407/407 q=408:408/408 q=444:444/444 q=462:462/462 q=476:475/476 q=518:518/518 q=528:528/528 q=539:539/539 q=561:559/561 q=588:587/588 q=592:588/592 q=616:612/616 q=629:623/629 q=714:706/714 q=748:736/748 q=777:754/777 q=784:765/784 q=814:779/814 q=816:772/816 q=833:799/833
++
++==== C2b in-between records: phase change (record added) vs no change (day replaced)
++phase change 141 {'Tue->Thu->Sat': 138, 'Tue->Thu+Sun->Tue': 3}
++   by year of the in-between record: {2012: 14, 2017: 12, 2018: 14, 2019: 14, 2020: 12, 2021: 14, 2022: 13, 2023: 7, 2024: 14, 2025: 15, 2026: 12}
++no phase change 87 {'Tue->Sun->Tue': 33, 'Sat->Wed->Sat': 21, 'Sat->Thu->Sat': 12, 'Tue->Thu->Tue': 10, 'Sat->Mon->Sat': 9, 'Tue->Fri->Tue': 1, 'Tue->Sun+Thu->Sat': 1}
++   by year of the in-between record: {2011: 8, 2012: 7, 2013: 5, 2014: 5, 2015: 5, 2016: 5, 2017: 5, 2018: 6, 2019: 4, 2020: 1, 2021: 7, 2022: 6, 2023: 10, 2024: 4, 2025: 4, 2026: 5}
+diff --git a/mapping/np13/source_out_id_days.txt b/mapping/np13/source_out_id_days.txt
+new file mode 100644
+index 0000000..0496825
+--- /dev/null
++++ b/mapping/np13/source_out_id_days.txt
+@@ -0,0 +1,106 @@
++input id_component/hebrew_timeline_S11.csv sha256 11f08c889d462abdf345a1792ddb5d895b3eadcb874083d490d142bf86047bf0
++input id_component/hebrew_holidays_verified.csv sha256 01870c1c67ed37ab78daa65f759edfc140149cb934d0b25e5072084ce1957e9e
++classes: {'Sat': 757, 'Tue': 760, 'replaced': 88, 'added': 144}
++
++==== E1 id parity and phase by class
++id parity counts (value = phase for Tue/Sat, 0/1)
++   Tue      id even n= 255 {0: 255}
++   Tue      id odd  n= 505 {1: 505}
++   Sat      id even n= 506 {1: 506}
++   Sat      id odd  n= 251 {0: 251}
++   added    id even n=  73 {'-': 73}
++   added    id odd  n=  71 {'-': 71}
++   replaced id even n=  41 {'-': 41}
++   replaced id odd  n=  47 {'-': 47}
++
++==== E2 components by class and id parity
++C (ABC)
++   Tue      id even n= 255 {1: 29, 2: 39, 3: 33, 4: 33, 5: 38, 6: 44, 7: 39}
++   Tue      id odd  n= 505 {1: 66, 2: 72, 3: 80, 4: 76, 5: 82, 6: 71, 7: 58}
++   Sat      id even n= 506 {1: 80, 2: 70, 3: 74, 4: 56, 5: 71, 6: 82, 7: 73}
++   Sat      id odd  n= 251 {1: 36, 2: 28, 3: 36, 4: 35, 5: 32, 6: 45, 7: 39}
++   added    id even n=  73 {1: 5, 2: 17, 3: 13, 4: 8, 5: 12, 6: 10, 7: 8}
++   added    id odd  n=  71 {1: 11, 2: 8, 3: 10, 4: 14, 5: 12, 6: 5, 7: 11}
++   replaced id even n=  41 {1: 8, 2: 7, 3: 8, 4: 4, 5: 4, 6: 4, 7: 6}
++   replaced id odd  n=  47 {1: 7, 2: 7, 3: 3, 4: 10, 5: 11, 6: 4, 7: 5}
++j (cell)
++   Tue      id even n= 255 {0: 139, 1: 93, 2: 19, 3: 4}
++   Tue      id odd  n= 505 {0: 306, 1: 161, 2: 29, 3: 9}
++   Sat      id even n= 506 {0: 321, 1: 144, 2: 37, 3: 4}
++   Sat      id odd  n= 251 {0: 155, 1: 70, 2: 21, 3: 5}
++   added    id even n=  73 {0: 50, 1: 18, 2: 5}
++   added    id odd  n=  71 {0: 47, 1: 15, 2: 9}
++   replaced id even n=  41 {0: 24, 1: 11, 2: 5, 3: 1}
++   replaced id odd  n=  47 {0: 31, 1: 14, 2: 1, 3: 1}
++C in x
++   Tue      id even n= 255 {False: 209, True: 46}
++   Tue      id odd  n= 505 {False: 418, True: 87}
++   Sat      id even n= 506 {False: 429, True: 77}
++   Sat      id odd  n= 251 {False: 212, True: 39}
++   added    id even n=  73 {False: 60, True: 13}
++   added    id odd  n=  71 {False: 55, True: 16}
++   replaced id even n=  41 {False: 35, True: 6}
++   replaced id odd  n=  47 {False: 37, True: 10}
++boundary of P128
++   Tue      id even n= 255 {False: 122, True: 133}
++   Tue      id odd  n= 505 {False: 237, True: 268}
++   Sat      id even n= 506 {False: 232, True: 274}
++   Sat      id odd  n= 251 {False: 117, True: 134}
++   added    id even n=  73 {False: 40, True: 33}
++   added    id odd  n=  71 {False: 30, True: 41}
++   replaced id even n=  41 {False: 16, True: 25}
++   replaced id odd  n=  47 {False: 26, True: 21}
++dim F
++   Tue      id even n= 255 {3: 8, 4: 16, 5: 30, 6: 79, 7: 122}
++   Tue      id odd  n= 505 {2: 1, 3: 15, 4: 33, 5: 59, 6: 160, 7: 237}
++   Sat      id even n= 506 {2: 4, 3: 7, 4: 39, 5: 63, 6: 161, 7: 232}
++   Sat      id odd  n= 251 {2: 1, 3: 3, 4: 10, 5: 35, 6: 85, 7: 117}
++   added    id even n=  73 {3: 1, 4: 7, 5: 8, 6: 17, 7: 40}
++   added    id odd  n=  71 {3: 1, 4: 8, 5: 7, 6: 25, 7: 30}
++   replaced id even n=  41 {3: 2, 4: 1, 5: 5, 6: 17, 7: 16}
++   replaced id odd  n=  47 {3: 3, 4: 3, 5: 5, 6: 10, 7: 26}
++
++==== E3 functional checks inside each class: is the component a function of id mod q ?
++Tue 760
++   C: q with a function (and >=2 records per residue on average): none
++   j: q with a function (and >=2 records per residue on average): none
++   boundary: q with a function (and >=2 records per residue on average): none
++   dimF: q with a function (and >=2 records per residue on average): none
++   nearest vertex: q with a function (and >=2 records per residue on average): none
++Sat 757
++   C: q with a function (and >=2 records per residue on average): none
++   j: q with a function (and >=2 records per residue on average): none
++   boundary: q with a function (and >=2 records per residue on average): none
++   dimF: q with a function (and >=2 records per residue on average): none
++   nearest vertex: q with a function (and >=2 records per residue on average): none
++added 144
++   C: q with a function (and >=2 records per residue on average): none
++   j: q with a function (and >=2 records per residue on average): none
++   boundary: q with a function (and >=2 records per residue on average): none
++   dimF: q with a function (and >=2 records per residue on average): none
++   nearest vertex: q with a function (and >=2 records per residue on average): none
++replaced 88
++   C: q with a function (and >=2 records per residue on average): none
++   j: q with a function (and >=2 records per residue on average): none
++   boundary: q with a function (and >=2 records per residue on average): none
++   dimF: q with a function (and >=2 records per residue on average): none
++   nearest vertex: q with a function (and >=2 records per residue on average): none
++
++==== E4 Hebrew calendar: replaced records -> the nominal day they replaced
++{'skipped nominal day is a holiday-calendar day': 53, 'skipped nominal day: no calendar entry': 33}
++offset of the record from the skipped nominal day (days): {-2: 10, -1: 10, 1: 54, 2: 12}
++calendar entries on the skipped days: {'EREV_YOM_TOV:': 17, 'YOM_TOV:ראש השנה': 11, 'YOM_TOV:פסח': 5, 'MODERN_HOLIDAY:': 5, 'YOM_TOV:יום כיפור': 5, 'ROSH_CHODESH:ראש חודש': 2, 'EREV_YOM_TOV:פסח': 2, 'MEMORIAL_DAY:': 2, 'MELACHA_PERMITTED_HOLIDAY:שושן פורים': 1, 'YOM_TOV:סוכות': 1, 'YOM_TOV | YOM_TOV:שמיני עצרת': 1, 'MELACHA_PERMITTED_HOLIDAY:חנוכה': 1}
++
++==== E5 Hebrew calendar: added records (Thursday between Tue and Sat)
++{'added record on a holiday-calendar day': 20, 'added record: no calendar entry': 124}
++entries: {'ROSH_CHODESH:ראש חודש': 7, 'FAST_DAY:י׳ בטבת | י׳ בטבת': 2, 'MEMORIAL_DAY:': 2, 'MELACHA_PERMITTED_HOLIDAY:חנוכה': 2, 'MINOR_HOLIDAY:ט״ו בשבט': 2, 'YOM_TOV:שבועות': 1, 'FAST_DAY:ט׳ באב | ט׳ באב': 1, 'MELACHA_PERMITTED_HOLIDAY:פורים': 1, 'MINOR_HOLIDAY:ל״ג בעומר': 1, 'YOM_TOV:פסח': 1}
++Hebrew month (variant B): {'תמוז': 17, 'אלול': 16, 'סיוון': 14, 'אייר': 13, 'אב': 13, 'חשוון': 13, 'כסלו': 13, 'טבת': 12, 'אדר': 8, 'ניסן': 8, 'שבט': 7, 'אדר ב׳': 4, 'תשרי': 3, 'אדר א׳': 3}
++
++==== E6 records whose own date is a holiday-calendar day, by class
++{('Sat', False): 669, ('Sat', True): 88, ('Tue', False): 652, ('Tue', True): 108, ('added', False): 124, ('added', True): 20, ('replaced', False): 47, ('replaced', True): 41}
++
++==== E7 slot accounting: Tue/Sat slots after the first record, and how the records cover them
++slots 1636 ; with a Tue/Sat record 1516 ; replaced slots 87 ; empty slots 33
++records after the first: 1748 = {'Tue': 760, 'Sat': 756, 'replaced': 88, 'added': 144}
++check: covered + replaced slots + empty = 1636
++empty slots: ['2019-06-08', '2019-08-10', '2020-03-21', '2020-03-24', '2020-03-28', '2020-03-31', '2020-04-04', '2020-04-07', '2020-04-11', '2020-04-14', '2020-04-18', '2020-04-21', '2020-04-28', '2020-09-22', '2020-09-26', '2020-09-29', '2020-10-03', '2020-10-06', '2020-10-10', '2020-10-13', '2020-10-17', '2023-10-07', '2023-10-10', '2023-10-14', '2023-10-17', '2023-10-21', '2025-04-12', '2025-06-14', '2025-06-17', '2025-06-24', '2025-10-07', '2026-02-28', '2026-03-03']
+-- 
+2.43.0
+

@@ -1,0 +1,15 @@
+CHECK 07.6
+TASK: 07.6 Thirds_Split T2: אותם מדדים.
+Definition: S11 rows in chronological order, 0-based index i=0..1748.
+Halves: np.array_split(idx,2) (H1 = first ceil(n/2) rows); Parity: even/odd 0-based index; Thirds: np.array_split(idx,3).
+Metrics: sum(G) and sum(S) = totals over all rows and gap/slack entries; z_mean; z_std (ddof=0); sum_mean = mean row sum.
+
+=== T2 ===
+rows in part: 583   first/last id: 2817 3399
+sum(G) over all rows and all 7 gap entries = 22154   (= (N_A+1)*n = 22154 )
+sum(S) over all rows and all 7 slack entries = 18073   (= (N_A-6)*n = 18073 )
+per-row gap sums unique values: [38]  per-row slack sums unique values: [31]
+z_mean = 8004477.511149
+z_std (population, ddof=0) = 4755364.259452   [sample ddof=1: 4759447.870561]
+sum_mean (mean of row sums Q+..+y) = 113.636364
+rank_mean = 1143496.349914

@@ -1,0 +1,7 @@
+CHECK 10.14
+TASK: 10.14 לחשב את Harmonic_Accel_Corr(z_t - mean(z), d2z_t) ב־S11.
+Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
+
+=== Definition ===
+d2z_t = z_{t+1} - 2 z_t + z_{t-1} (t=1..n-2); Harmonic_Accel_Corr = Pearson Corr(z_t - mean(z), d2z_t), mean over all S11 z
+pairs = 1747 ; Corr = -0.806080

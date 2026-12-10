@@ -1,0 +1,13 @@
+CHECK 13.2
+TASK: 13.2 לחשב את Det(X_coord[0:7, 0:7]) ולבדוק אי־סינגולריות.
+X_coord = S11 rows x [Q,W,E,R,T,y,Abc] (1749x7); M_inc = row-incidence of x values (1749x37); M_full = [M_inc | onehot(Abc)] (1749x44)
+
+=== Computation ===
+[[ 2 17 19 21 26 31  6]
+ [ 2  7  8  9 13 28  3]
+ [ 3  7 14 17 18 20  1]
+ [ 4 11 18 19 22 28  2]
+ [ 8 10 17 19 24 32  3]
+ [ 4  5  7  8 15 33  7]
+ [ 8 12 13 19 23 29  3]]
+Det (exact integer, Bareiss) = 41688 ; float det = 41688.000000 ; non-singular: True

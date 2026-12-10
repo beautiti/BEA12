@@ -1,0 +1,832 @@
+Γ distinct 16 rows 62
+ 11 2026-12-03 claud table:c0  [col=מקורי] האובייקט: פונקציית המעבר
+ 11 2026-12-03 claud table:c0  [col=בדיקה] נכשל כאשר: מבנה סטטי, או זהות מ-§10.3, מוצג כמחולל של s_n+1
+  8 2026-12-02 claud head::    s_n+1 = Γ(H_n, t_n+1) ∈ Ω_{r(t_n+1)}                 (D1)
+  7 2026-12-02 claud verb      קבוצת 1,748 זוגות המעבר שנצפו, ולא כחוק
+  5 2026-12-06 claud verb      ( 𝒯 , r , {Ω_r} , {M1..M4} , {SH1..SH5} , AP1 , Θ )
+  3 2026-12-02 claud table:c0  [col=סמל] משמעות: אופרטור הבחירה. במקור: הצורה המפורשת של Γ לא נקבעה, והחוק
+  3 2026-12-06 claud verb      Θ 2 Mor:claude/modest-cray-17n6ig:robot/06_LAWS_DEFINITIONS_S.md
+  3 2026-12-06 claud verb      Θ 1 Mor:titi3:robot/06_LAWS_DEFINITIONS_S.md
+  2 2026-12-03 claud table:c0  [col=בדיקה] FAIL כאשר: מבנה סטטי (P_128, A_7, קונוסים, הדרה, תכונות המכל) מוצג כמחו
+  2  claud head:=    {(X_n, X_n+1) : n = 0,…,1747} ⊂ 𝒳 × 𝒳`, `|Γ| = 1,748`, כל הזוגות שונים.
+  2  claud head:=    { (X_n, X_n+1) : n = 0, …, 1747 } ⊂ 𝒳 × 𝒳`, `|Γ| = 1,748`.
+  1 2026-12-03 claud table:c0  [col=אסימון / נוסחה] הגדרה פורמלית: פונקציית המעבר: Γ: (H_n, t_n+1) \mapsto s_n+1 \in Ω_{r(
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+  1 2026-12-02 claud table:c0  [col=סמל] משמעות: אופרטור הבחירה. חייב לקיים Γ(H_n, t_n+1) ∈ 𝒞_n+1 | קישור: [§11.1](#1
+  1 2026-12-03 claud table:c0  [col=אסימון / נוסחה] הגדרה פורמלית: פונקציית המעבר: Γ: (H_n, t_n+1) ↦ s_n+1 ∈ Ω_{r(t_n+
+  1 2026-12-03 claud verb      (𝒯, r, {Ω_r}, {M1..M4}, {SH1..SH5}, AP1, Θ)
+
+Θ distinct 19 rows 47
+  8 2026-11-30 claud table:c0  [col=קוד] התחום: סינון מותנה מחלקה: קונוסים, הפרדות, הדרות
+  7 2026-12-02 claud table:c0  [col=סימן] משמעות: **חוק המעבר הלא-ידוע** `s_n+1 = Θ(H_n, t_n+1)` (חוק DN1). בכל מקום במס�
+  7 2026-12-02 claud head::    s_n+1 = Θ(H_n, t_n+1) ∈ Ω_{r(t_n+1)}                 (DN1)
+  3 2026-11-21 claud table:c0  [col=רמה] חלוקות: (חלק, j_n) ⇒ פריט של m_n+1
+  2 2026-11-30 claud head::    אילוצים מותני מחלקת זמן, ו**ההכרעה הסופית עליהם
+  2  claud head::    𝓑 × 𝒟 → 𝓑 × 𝒟`, `Θ(b, x) = (θ(b), T_b(x))`,
+  2  claud table:c0  [col=פריט] הניסוח במקור: `not case A ; B versus C not separable`. שתי משמעויות ל-"B" ו-"C": במפרט §2 מו
+  2 2026-11-26 claud head::    אותה שאלה הוכרעה אחרת בגרסאות שונות:
+  2 2026-11-22 claud head:הוא  צמצום של קבוצת המועמדים.
+  2 2026-11-22 claud table:c0  [col=נושא] המחקר האחר (`4_time_layer_v6.py`): **ספירה מדויקת של המועמדים ל-m_n+1** אחרי כ
+  2 2026-11-22 claud table:c0  [col=#] דרישה: צמצום דטרמיניסטי עקבי של המועמדים m_n+1 ∈ S, בהינתן (φ_n, φ_n+1, ⌊h/
+  1 2026-12-03 claud table:c0  [col=אסימון / נוסחה] הגדרה פורמלית: סימון מנורמל שקול לחלוטין ל-Γ (Θ \equiv Γ): 
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+  1 2026-11-26 claud head::    האם B או C;
+  1 2026-11-30 claud head::    4 קונוסים (20/28/7/7), 2 הפרדות, ו־217 הדרות (40 אילוצי סדר ו־183 אילוצי סריג, ב־10 מ
+  1 2026-12-03 claud verb      Γ): Θ: (H_n, t_n+1) ↦ s_n+1 ∈ Ω_{r(t_n+1)}
+  1 2026-12-03 claud table:c0  [col=אסימון / נוסחה] הגדרה פורמלית: הסימון המנורמל, שקול לחלוטין ל-Γ (Θ ≡ Γ)
+  1 2026-12-03 claud verb      Γ על ההיסטוריה הפעילה H_n ועל הזמן של הרשומה הבאה t_n+1. היא מחזירה את המצב �
+  1 2026-12-02 claud head::    במחלקות הזמן הגדולות הקונוס הוא כל V_0
+
+δ distinct 5 rows 50
+ 21 2026-12-06 claud prefix    0 הוא שימור במובן הצר
+  5 2026-12-06 claud prefix    0 הוא שימור במובן הצר.
+  2 2026-11-22 claud head::    רכיב הבסיס זוהה, רכיב הסיב לא.
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+  1 2026-12-01 claud head::    רכיב הבסיס זוהה (φ^+ = φ + h mod 7).
+
+Δ distinct 29 rows 132
+ 21 2026-12-06 claud verb      0, mean ρ=1
+ 16 2026-12-06 claud verb      0 (mod q) לאף q > 1, ואין תת-סריג שהמערכת כלואה בו
+  8 2026-11-28 claud prefix    {s ∈ ℤ≥0^7 : Σs = 31} ו-∣Δ∣ = 2,324,784
+  7 2026-12-06 claud verb      0 (mod q), no sublattice
+  6 2026-11-18 claud prefix    הן הקבוצות בגודל 6 מתוך [37] ו־K = [7]
+  6 2026-11-18 claud head:הוא  קבוצת נקודות השריג של הסימפלקס 31·Δ_6: קוסט של סריג השורשים A_6, ממד 6, det(Gr
+  6 2026-12-06 claud verb      0 (mod q)` לאף q > 1, ואין תת-סריג שהמערכת כלואה בו
+  5 2026-11-26 claud head::    22 ביט, כי [2097152, 2324784, 4194304].
+  5 2026-11-27 claud prefix    {s ∈ ℤ≥0^7 : Σs = 31} ו-|Δ| = 2,324,784
+  4 2026-11-13 claud head::    ⟦minbits_Delta||1|22⟧ ביט, כי ⟦minbits_Delta_check||1|[2097152, 2324784, 4194304]⟧.
+  3 2026-12-01 claud verb      0 (mod q) for any q>1 (beyond Σg = const).
+  2 2026-11-30 claud head:=    {1 ≤ x_1 < … < x_6 ≤ 37}, ו־|Δ| = C(37,6) = 2,324,784.
+  2  claud head:=    { x ∈ ℤ^6 : 1 ≤ x_1 < x_2 < x_3 < x_4 < x_5 < x_6 ≤ 37 }`, `|Δ| = C(37,6) = 2,324,784`.
+  2  claud head:=    { x ∈ ℤ^6 : 1 ≤ x1 < x2 < x3 < x4 < x5 < x6 ≤ 37 } **[הגדרה]
+  2 2026-11-26 claud head:=    (‖Δx‖_1+|ΔC|)−‖Δy‖_1≥0 בכל הצעדים:** ההתפלגות היא {0:1236, 2:244, 4:124, 6:84, 8:50, 10:9, 12:
+  2 2026-11-30 claud head:=    {x∈ℤ^6 : 1≤x_1<…<x_6≤37}, |Δ| = C(37,6) = 2,324,784.
+  2 2026-11-30 claud head:היא  קבוצת הנקודות השלמות של סימפלקס בממד 6, עם 7 קודקודים מפורשים.
+  2 2026-11-19 claud table:c0  [col=רכיב] הקבוצה: {s ∈ ℤ≥0^7 : Σs = 31}, כלומר הקואורדינטות הסימטריות s_0..s_6 | המ
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+  1 2026-11-27 claud head::    "Simplex_Space_Delta", Δ(37,6), "P = {x∈ℝ^6: x1≥1, x(k+1)−x(k)≥1, x6≤37}", "P ∩ ℤ^6 = Δ".
+  1 2026-11-10 claud head:=    כל השישיות הממוינות מתוך 1..37. |Δ| = 2,324,784. D = Δ × {1..7}, |D| = 16,273,488
+  1 2026-11-19 claud table:c0  [col=רכיב] הקבוצה: {s ∈ ℤ≥0^7 : s_0 + … + s_6 = 31}. כל נקודה מתאימה לקבוצה x של 6 מספ�
+  1 2026-11-19 claud table:c0  [col=רכיב] מותר: meet ו־join (ב־ι_x); סדר Gale; S_7; μ; Promotion ו־Rowmotion (ב־ι_λ); חיבור וקטו
+  1 2026-11-26 claud table:c1  = C(37,6) = 2,324,784; L(t) = C(t+6,6), L(31); Vol(31^6/6!); s ∈ ℤ^7, Σs = 31; וקטור הפערים G של x עם ΣG = 3
+  1 2026-11-26 claud table:c1  =C(37,6), L(31), Vol=31^6/6!, קוסט A_6, L(6,31), S_7, Row/Pro, U_6,37), גם כש־C/W מצורפים כרכיב נפרד; ח
+  1 2026-11-26 claud table:c1  =C(37,6) מתוך verify_report_claims [2] ו־SPEC_v2 L1.1
+  1 2026-11-18 claud head:היא  קבוצת נקודות השריג של הסימפלקס 31·Δ_6. היא יושבת בקוסט (31,0,…,0) + A_6 של סרי
+  1 2026-11-19 claud table:c0  [col=רכיב] הגדרה: {s ∈ ℤ≥0^7 : Σs = 31}, כאשר s_0 = x_1−1, s_i = x_i+1−x_i−1, s_6 = 37−x_6 | קואו
+  1 2026-11-18 claud head:=    {s ∈ ℤ≥0^7 : Σs = 31}, ו־|Δ| = 2,324,784.
+
+g distinct 19 rows 97
+ 24 2026-12-06 claud prefix    ∈ S_7 ∪ {R^k} ∪ {Row^k} ∪ D_37 (k = 0..36), ו־g תלוי ב־(C, w)
+ 11 2026-12-03 claud table:c0  [col=אסימון] משמעות: וקטור הפערים של x בלבד. g ∈ ℤ^7
+ 10 2026-11-28 claud prefix    ∈ S_7 ∪ {R^k} ∪ {Row^k} ∪ D_37 (k = 0..36) ו-g תלוי ב-(C, w)
+  7 2026-12-02 claud table:c0  [col=סימן] משמעות יחידה: וקטור הפערים של x בלבד, `ℤ^7`
+  6 2026-11-18 claud head:=    f_ש״ב ∘ f_ש׳ שולח שלישי לשלישי: נכון לוגית
+  4 2026-12-01 claud head:=    (1, 14, 1, 1, 4, 4, 6), וסכומו 31.
+  3 2026-12-01 claud head:=    (x_1−1, x_2−x_1−1, …, x_6−x_5−1, N_A−x_6) ∈ ℤ≥0^7`, עם `Σg = N_A − 6`.
+  2 2026-11-18 claud head:=    f_Sat o f_Tue ---
+  2 2026-11-18 claud head:הוא  שבוע (7 ימים) ולכן בר־השוואה לצעד אחד של המשטרים השבועיים ['S1', 'S2', 'S3', 'S4'
+  2 2026-12-06 claud verb      aultdict(list)
+  2 2026-12-03 claud head:=    [rng.getrandbits(W)]
+  2 2026-11-14 claud head:=    gcd(m1, m2)
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-26 claud head:=    np.ones(7, np.int64)
+  1 2026-11-26 claud head:=    c['G'][ix].sum(1)
+  1 2026-12-01 claud head:=    [(D(R[i]['date'])-D(R[i-1]['date'])).days for i in range(1,len(R))]
+  1 2026-12-01 claud head:=    gcd(g,det(M))
+  1 2026-12-01 claud head:=    defaultdict(list)
+  1 2026-12-01 claud head:=    gcd(g,a1*b2-a2*b1)
+
+m distinct 42 rows 685
+ 32 2026-12-06 claud verb      קבוצת אי־שוויונות הפאות העליונות ההדוקות ב־m
+ 30 2026-12-06 claud verb      קבוצת הפאות העליונות ההדוקות
+ 23 2026-11-22 claud verb      set of tight facets
+ 16 2026-11-28 claud prefix    j−i+1 ו-c ספירות התבניות בקטע
+ 11 2026-12-03 claud table:c0  [col=אסימון] משמעות: וקטור הפערים של x ∪ {C}. m = Φ(x, C) ∈ ℤ^8
+  9 2026-12-02 claud head:=    [0, 31, 1, 1, 1, 1, 1, 0] \iff y = [1, 32, 33, 34, 35, 36, 37] (C=1)
+  7 2026-12-02 claud table:c0  [col=סימן] משמעות יחידה: וקטור הפערים `Φ(x, C) ∈ ℤ^8`
+  5 2026-11-21 claud head:=    [0, 0, 1, 1, 1, 1, 1, 31]   y = [1, 1, 2, 3, 4, 5, 6]
+  4 2026-11-29 claud prefix    Φ(x, C) ∈ S = P_128 ∩ Λ` ו־`j = #{x_i < C}`.
+  4  claud head:=    A_j·u + b_j בתוך כל תא, σ(A_j) = 2sin(kπ/16), k=1..7 זהים לכל j
+  3 2026-11-28 claud verb      set of facet inequalities tight at m) ⏎ TIGHT = np.empty((nS, 16), dtype=np.uint8)
+  2 2026-12-02 claud head:=    8 הפערים של y: (y_1−1, y_2−y_1−1, …, y_7−y_6−1, N_A−y_7), Σm = N_A−7. בסוג I: m ≥ 0, ו-m ∈ Δ^7
+  2 2026-12-03 claud head:=    re.match(r"\| ((?:F\d+|M\d+|Q)\.\d+) \|", l)
+  2 2026-11-21 claud table:c0  [col=סימן] מה זה: 8 המרווחים של y: m = A·y + b. כלומר נקודה ב־36Δ_7
+  2 2026-11-22 claud verb      set of facet inequalities tight at m)
+  2 2026-11-14 claud head:=    len(sub_idx)
+  2 2026-11-12 claud head:=    1: some coordinate subset determines all x: False
+  2 2026-11-12 claud head:=    6: some coordinate subset determines all x: True
+  2 2026-11-19 claud head:=    C(8+d, d), מספר הנעלמים.
+  2 2026-11-21 claud head:=    A y + b with A = 8x7 consecutive differences, b = (-1,0,...,0,37): checked on all 2505 records
+  2 2026-12-03 claud head:=    Amat_j·(x, C) + off_j` נכון בכל תא j
+  2 2026-11-18 claud head:=    2: vectors tested 126
+  1 2026-11-24 claud head:=    tuple(sorted(38-x for x in a))
+  1 2026-12-01 claud head:=    (y1 − 1, y2 − y1, …, y7 − y6, 37 − y7) ∈ ℤ^8 (sum 36)
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-21 claud table:c0  [col=סימן] מה זה: 8 המרווחים של y: m = A·y + b
+  1 2026-12-02 claud head:=    וקטור הפערים של y = sort(x ∪ {C}), 8 רכיבים, בסימפלקס Δ^7 של המשטר.
+  1 2026-11-29 claud head:=    49  planted (a,b,c,d)=(3,5,2,11)  -> found 1 solution(s)  contains planted: PASS
+  1 2026-11-29 claud head:=    7  random sequence -> found 0 solution(s)   PASS
+  1 2026-12-06 claud verb      קבוצת אי־שוויונות הפאות העליונות ההדוקות ב־m.
+  1 2026-12-01 claud head:=    A_j·u + b_j`, עם `A_j = D_m·P_j` ו־`b_j = (−1, 0, …, 0, 37)`.
+  1 2026-11-26 claud head:=    phi_axiomatic(c['X'], c['A'], NA, K)
+  1 2026-11-26 claud head:=    phi_total(c['X'], c['A'], NA, K, env)
+  1 2026-11-26 claud head:=    df.merge(xl, on=['id', 'date'], suffixes=('', '_raw'))
+  1 2026-11-26 claud head:=    np.minimum(X[i], X[i:])
+  1 2026-11-26 claud head:=    np.maximum(X[i], X[i:])
+  1 2026-11-26 claud head:=    np.ones(c['n'], bool)
+  1 2026-11-26 claud head:=    X.min(0)
+  1 2026-11-26 claud head:=    X.max(0)
+  1 2026-12-02 claud table:c1  [col=וקטור] מסקנה: exists (96 maps, 0 injective); undecidable as information: o
+
+s distinct 24 rows 58
+  7 2026-11-21 claud prefix    ∈ ℤ^7, s ≥ 0, Σs = 31. s הוא כתיבה אחרת של x בלבד
+  5 2026-11-21 claud table:c0  [col=סמל] הגדרה: s_0 = x_1−1 ; s_k = x_k+1−x_k−1 (k = 1..5) ; s_6 = 37−x_6. מכאן s ∈ ℤ^7, s ≥ 0, Σs = 
+  4 2026-11-14 claud head:=    str(v).strip()
+  3 2026-11-20 claud prefix    + = A s + b(C) mod 31 holds: %d" % (len(big), sum(ok.values())))
+  3 2026-11-21 claud prefix    + = A s + b(C) mod 31 holds: 0
+  2 2026-12-03 claud head:=    f"{abs(q) // 10 ** digits}.{abs(q) % 10 ** digits:0{digits}d}"
+  2 2026-12-03 claud head:=    show(get(key, path), sep)
+  2 2026-11-21 claud table:c0  [col=סימן] מה זה: צעד ביניים בלבד: 7 המרווחים של x. הזוג (s, C) הוא אותו מצב כמו 
+  2 2026-11-18 claud head::    נכון
+  2 2026-11-19 claud head:=    QWERTY.
+  2 2026-11-14 claud head:=    str(value)
+  2 2026-11-14 claud head:=    s.strip()
+  2 2026-11-20 claud table:c0  [col=רכיב] למה דווקא היא: מספר הצעדים e_i − e_j המזערי, כלומר מטריקת המילים ש�
+  1 2026-11-24 claud head:=    sum(a)
+  1 2026-12-01 claud dict      Findings topic counts and Tue-Sat findings
+  1 2026-12-01 claud dict      Verify unit numbering and per-section counts
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-21 claud table:c0  [col=סימן] מה זה: 7 המרווחים של x: s_1 = x_1 − 1, s_k = x_k − x_k−1 − 1, s_7 = 37 − x_6
+  1 2026-11-26 claud head:=    load_seg()
+  1 2026-11-26 claud head:=    sum(mu[(u, y)] * cnt[(x, u)] for u in E if leq(x, u) and leq(u, y))
+  1 2026-12-01 claud head:=    {a:((a*5)%37)+1 for a in range(1,38)}
+  1 2026-12-01 claud dict      Summarize file groups per branch
+  1 2026-12-01 claud dict      Read Agent 1 summaries part 2
+  1 2026-12-01 claud dict      Read SPEC_CONFLICT and diff master synthesis versions
+
+z distinct 52 rows 277
+ 26 2026-12-03 claud prefix    K·rank + C − 1. לכן אם הכוונה ל-z, התנאי (z mod K_r) + 1 ≤ x_4 הוא בדיוק M4 של S10–S11 (C ≤ x
+ 23 2026-12-06 claud verb      ABC − 1 mod 7)
+ 17 2026-11-12 claud head:=    K·rank + (Abc−1)
+ 10 2026-11-12 claud head:=    K·rank + d (בסיסים C(N_A, 6) ו־K)
+  8 2026-12-02 claud table:c0  [col=העתקה] הגדרה: `z = K · rank + C − 1` | תכונה: חד-חד-ערכית ועל, אל `[0, K·C(N_A, 6))`
+  7 2026-12-02 claud table:c0  [col=העתקה] הגדרה: `z = K · rank + C − 1` | תכונה: חד-חד-ערכית ועל, אל `[0, K·binom(N_A, 6))`
+  6 2026-11-29 claud head:=    7·rank + C − 1`.
+  6 2026-12-03 claud table:c1  [col=פונקציה] נוסחה: z = K·rank + C − 1 | תכונה: חד-חד-ערכית תמיד. **ועל** [0, K·binom(N_A, 
+  5 2026-12-03 claud table:c1  [col=פונקציה] נוסחה: z = K·rank + C − 1 | תכונה: חד-חד-ערכית ועל, אל [0, K·binom(N_A, 6)). **�
+  4 2026-12-01 claud table:c0  [col=סימן] הגדרה מדויקת: `z = K · rank + (C − 1)`. התחום: 0 ≤ z < K · C(N_A, 6)
+  4 2026-12-01 claud head:=    7 · 652,687 + 5 = 4,568,814.
+  3 2026-12-06 claud prefix    (כתובת, "Global Spatial Signature") ומוגדר z = 7·rank(x) + (Abc − 1) ∈ [0, |D|−1]
+  3 2026-12-06 claud verb      n = id − 2234`, באותה שרשרת.
+  3 2026-12-06 claud verb      id` → `(x′, C′) = unrank(id)` → `m′ = Φ(x′, C′) ∈ 36Δ_7`, `j′`.
+  3 2026-12-01 claud head:=    K · rank + (C − 1)` הוא העתקה חד-חד-ערכית ועל, מ-(x, C) אל `[0, K·C(N_A,6))`.
+  3 2026-11-28 claud verb      ABC − 1 mod 7) ∣ ⏎ ∣ 3.3 ∣ `why_329.py` ∣ 4 כללים בחיזוי קדימה ∣ הפוך ∣ **⛔ K4** ∣ branch
+  2 2026-11-18 claud head:=    number of nonzero coordinates
+  2 2026-11-14 claud table:c0  [col=רצף] האם דחסן כלשהו ירד מתחת לרף: שקר
+  2 2026-11-12 claud head:=    K·rank + d = 39·955,441 + 1 = 37,262,200   (0 ≤ z < K·C(N_A,6) = 127,242,297)
+  2 2026-11-12 claud head:=    K·rank + d = 8·1,893,607 + 7 = 15,148,863   (0 ≤ z < K·C(N_A,6) = 15,582,336)
+  2 2026-11-10 claud head:=    K·rank + (Abc − 1) = 49·955,441 + (2 − 1) = 46,816,609 + 1 = 46,816,610
+  2 2026-11-10 claud head:=    K·rank + (Abc − 1) = 49·3,691,944 + (17 − 1) = 180,905,256 + 16 = 180,905,272
+  2 2026-12-06 claud verb      a·day+b (mod 7): solutions=[] (all t ≡ 2 mod 7, so this needs z constant mod 7
+  2 2026-11-30 claud table:c0  `z = 7·rank(x) + (C − 1)` | התאמה חד־חד־ערכית ועל 𝒟 → `[0, 16,273,487]`. ` | = 16,273,488 = 2^4·3·7^
+  2 2026-11-14 claud head:היא  העתקה חד־חד־ערכית אחת מתוך |D|! העתקות אפשריות מ־D אל `{0..|D|−1}
+  2 2026-11-18 claud table:c1  [col=מזהה] הבדיקה: z · טווח z על כל D | פסיקה: מרחב ✅
+  2 2026-11-18 claud table:c1  [col=מזהה] הבדיקה: z · z חד־חד־ערכי ועל: z ממוין = 0, 1, …, 16,273,487 | פסיקה: מרחב ✅
+  2 2026-11-18 claud head:=    #nonzero s: 217/37 = 5.864865
+  2 2026-11-18 claud head:=    #nonzero s: segment average 10253/1749 (5.862207)
+  2 2026-12-03 claud head:=    seq["z"]
+  2  claud head::    𝒟 → {0,…,16,273,487}` חח"ע ועל, ו-`unrank` הוא ההופכי המדויק;
+  2  claud head:היא  התאמה חד־חד־ערכית ועל בין D לבין {0..|D|−1} … ופונקציית העוקב z ↦ z+1 מוגדרת ביח�
+  2 2026-11-25 claud head:=    K * rank(x) + (Abc - 1), K = 7
+  2 2026-11-13 claud table:c0  ⟦M1.1_z_baseline_bits | ⟦M1.1_z_compressed_bits | zlib_9 | ⟦M1.1_z_compressed_bits | ⟦M1.1_z_compressed_bits | lzma_9e | 
+  2 2026-11-13 claud table:c0  ⟦M4.1_z_mod_prime_powers_of_N | ⟦M4.1_z_mod_prime_powers_of_N | 16.candidates | ⟦M4.1_z_mod_prime_powers_of_N | 16.train_so
+  2 2026-11-30 claud head:=    7·rank + (C−1):** התאמה ל־[0, 16,273,487]
+  2 2026-12-01 claud head:=    =K*rank+C-1 all rows: True
+  2 2026-12-01 claud verb      a·day+b (mod 7): solutions=[]  (all t ≡ 2 mod 7, so this needs z constant mod 7
+  2 2026-11-12 claud head:=    7·rank_colex(A) + (c−1) הוא אינדוקס חח"ע ועל של D על [0, \|D\|−1] (M20, M22)
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+
+q distinct 8 rows 64
+ 11 2026-12-03 claud table:c0  [col=אסימון] משמעות: מספר השבועות השלמים במרווח
+  7 2026-12-02 claud table:c0  [col=סימן] משמעות יחידה: מספר השבועות השלמים במרווח (המחלקה q ≥ 1)
+  2 2026-12-03 claud head:=    json.load(open(sys.argv[3]))
+  2 2026-11-29 claud head:=    49 k=3 omega=(phi_n, Delta, heb day) : contexts 1746, recurring 0, test seen 0, right 0
+  2 2026-11-14 claud head:=    round(mu[k][j])
+  2 2026-12-01 claud head:=    2:  alone: keys 22 contradictory 20
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-26 claud head:=    np.arange(N)
+
+j distinct 29 rows 313
+ 33 2026-12-02 claud prefix    ≤ 3
+ 25 2026-12-06 claud prefix    #{x_i < C}
+ 23 2026-12-06 claud prefix    ≤ 3) מתקיים **רק ב-S10 וב-S11
+ 21 2026-12-06 claud prefix    #{x_i < C}`, היא התאמה חד־חד־ערכית ועל על כל 16,273,488 המצבים, ו־Ψ^-1 מפורשת
+ 16 2026-12-06 claud prefix    #{x_i < C} , היא התאמה חד־חד־ערכית ועל על כל 16,273,488 המצבים, ו־Ψ^-1 מפורשת
+ 11 2026-11-28 claud prefix    #{k : x_k < C}
+ 11 2026-12-03 claud table:c1  [col=פונקציה] תכונה: ב-S10–S11: j ∈ {0..3} לפי M4
+  7 2026-12-03 claud table:c0  [col=גרף] מסקנה: לא השתנה. הקשת 3→3 חסרה. 4 הצמתים נובעים מ-M4 (j ≤ 3), לא מהגרף
+  7 2026-12-06 claud prefix    #{{k : x_k < C}}
+  5 2026-11-21 claud table:c0  [col=סמל] הגדרה: y.index(C), כלומר האינדקס (מ־0) של המופע **הראשון** של C ב־y
+  5 2026-11-21 claud head:=    #{i : x_i < C} = y.index(C);
+  4 2026-11-21 claud prefix    first index with y_j = C
+  4 2026-12-01 claud table:c0  [col=סימן] הגדרה מדויקת: `j = #{k : x_k < C}`, כלומר כמה איברים של x קטנים מ-C
+  4 2026-12-06 claud prefix    #{k: x_k<C} ו־π:(m,j)↦m
+  4 2026-12-06 claud prefix    #{x_i < C}.
+  4 2026-12-06 claud prefix    #{x_i < C}`, הוא חד־חד־ערכי על כל 𝒟
+  4 2026-12-06 claud prefix    #{i : x_i < C}` הוא מקום ההצטרפות:
+  3 2026-12-06 claud prefix    #{x_i < C}`.
+  3 2026-12-06 claud prefix    #{x_i < C}`, היא התאמה ח
+  2 2026-11-30 claud head:=    3 מופיע ב־24 רשומות: n = 51, 81, 129, 195, 239, 267, 319, 360, 572, 623, 758, 767, 851, 969, 1103, 1105, 1212, 1226,
+  2 2026-11-21 claud table:c0  [col=סימן] מה זה: המקום של C בתוך y. הוא נדרש כדי לשחזר את (x, C) מתוך m
+  2 2026-11-21 claud table:c0  [col=גרף] קשתות מכוונות שונות: 15 מתוך 16 (חסר 3→3)
+  2 2026-12-03 claud table:c0  [col=גרף ב-S11] מסקנה: **לא השתנה.** החסרה 3→3 נשארת
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-21 claud table:c0  [col=סימן] מה זה: המקום של C ב־y, לפי ההופעה הראשונה
+  1 2026-11-30 claud table:c0  [col=רכיב] בלי id: לא נקבע | עם id mod q, לכל q ולכל אורך זיכרון: **לא נקבע**
+  1 2026-12-01 claud prefix    #{x_i < C}`.\n- **התנועה:** כל צעד הוא `v_n = m_n+1 − m_n ∈ A_7
+  1 2026-12-01 claud head:=    #{x_k < Abc}`;
+  1 2026-12-01 claud head:=    Counter(sum(v<c for v in x) for x,c in zip(xs,C))
+
+f distinct 18 rows 271
+ 21 2026-12-06 claud dict      the union of fibres of all j values seen: = Omega once all j values appeared
+  5 2026-11-30 claud head:=    1) אין בחירה פנימית</td>
+  5 2026-11-30 claud head:=    1</td>
+  2 2026-11-30 claud head:=    5 מופיע ב־n = 73. זה הסיב בתוך D, לפני החסמים.
+  2 2026-11-30 claud head:=    1 מתקיים ב־746 רשומות, ו־f > 1 ב־1,003.
+  2 2026-11-18 claud table:c1  [col=מזהה] הבדיקה: f lookup available at z_i (z_i seen before): 0 of 326 | היקף: W328 (table7, הפוך) | פסיק
+  2 2026-11-30 claud head:=    4: 56, f=5: 1.</li>
+  2 2026-11-14 claud head:=    {}
+  2 2026-11-14 claud head:=    M[i][c] / M[c][c]
+  2 2026-11-14 claud head:=    M[i][c] / M[rk][c]
+  2 2026-11-30 claud head:=    1/2/3/4/5: 746 / 638 / 308 / 56 / 1, ו־Σf = 3,175.
+  1 2026-11-21 claud head:=    2, 3.</li>
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-26 claud head:=    (79,465,1224,1775,1476,665,128), ו־χ=2.
+  1 2026-11-26 claud head:=    Fraction(n, D)
+  1 2026-11-26 claud head:=    Fraction(n, De)
+  1 2026-12-01 claud head:=    M[r][c]/M[c][c]
+  1 2026-12-01 claud head:=    lambda v:((a_*(v-1)+b_)%37)+1
+
+φ distinct 23 rows 89
+ 26 2026-11-12 claud head:=    0.34 רדיאן
+ 11 2026-11-28 claud prefix    אינה קבועה על 𝒟
+  6 2026-11-29 claud head:=    t mod 7`, כאשר ראשון = 0.
+  3 2026-12-02 claud table:c0  [col=רכיב] טענה: מגביל את C | S1: T2: [לא אומת] (חסר ערך 1) | S2: [לא אומת] (3<K) | S3: T2: לא
+  3 2026-12-02 claud head::    ℤ_7 פועלת לפי h, φ_n+1 = φ_n + h_n.
+  3 2026-11-20 claud head::    כל 7 הערכים של ℤ/7 מופיעים.
+  3 2026-12-06 claud head::    שלוש מוסכמות.
+  2 2026-11-30 claud head::    φ = t mod 7, כאשר ראשון = 0.
+  2 2026-11-30 claud head::    לפי ההגדרה שלך, ראשון = 0.
+  2 2026-11-26 claud head:=    0: 36 קודקודים, נפח 702,811,321.
+  2 2026-11-26 claud head:=    2: 367 קודקודים, נפח 19,270,937,395.
+  2 2026-11-26 claud table:c1  [col=סתירה] צד א: φ = ימים מ־2011-03-01 mod 7, שלישי = 0 (festive-brown) | צד ב: φ = ימים מ־1970-01
+  2 2026-11-20 claud head:=    d mod 7. φ = 0 הוא יום שלישי.
+  2 2026-11-20 claud table:c0  d_φ = min(\ | המטריקה הסטנדרטית של מעגל ℤ/7
+  2 2026-11-22 claud head::    2 (שבת) 757, 5 (שלישי) 760, 0 (חמישי) 164, 3 (ראשון) 37, 6 (רביעי) 21, 4 (שני) 9, 1 (שישי) 1.
+  2 2026-11-22 claud head::    6 קליפות
+  2 2026-11-20 claud table:c0  [col=רכיב] מה הוא: יום השבוע. שלישי = 0 | המרחב שלו: ℤ/7, וגם φ = d mod 7 | נבדק על ה�
+  1 2026-12-03 claud table:c0  [col=אסימון / נוסחה] הגדרה פורמלית: היום בשבוע. בקידוד הקנוני: φ_n = t_n \bmod 7 \in
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+  1 2026-11-26 claud head::    festive-brown φ = (ימים מ-2011-03-01) mod 7, שלישי = 0
+  1 2026-11-29 claud head:=    t mod 7`** (ראשון = 0)
+  1 2026-12-03 claud table:c0  [col=אסימון / נוסחה] הגדרה פורמלית: היום בשבוע. בקידוד הקנוני: φ_n = t_n mod 7 ∈ {
+  1 2026-11-18 claud head::    D → ℤ_m היא פונקציה של s, C ו־w: תבניות ליניאריות Σw_is_i, הדרגה, P_k, פולינומים 
+
+μ distinct 9 rows 25
+  7 2026-12-02 claud table:c0  [col=סימן] משמעות יחידה: השיקוף `v ↦ 38 − v` על הערכים
+  6 2026-11-12 claud head:=    39 − x אינו אופרטור המשלים עבור N_A = 37. הוא יוצא מהטווח 1..37 ב־308 שורות
+  5 2026-11-12 claud head:=    38 − x: אינוולוציה וסגור במרחב
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+  1 2026-11-18 claud head::    היפוך s.
+  1 2026-11-12 claud head:=    39 − x נשאר בתוך 1..37 בכל השורות
+  1 2026-11-27 claud head::    מספרי נקודות השבת של μ_x, μ_K ו-μ_x∘μ_K נגזרים בחשבון מספירת העדים: 5,712, 2,324,7
+  1 2026-11-27 claud head:=    38 − x, קידוד z ו-W328.
+  1 2026-11-19 claud table:c0  [col=שיכון] האם הצהרת עליו?: **כן.** [T]: μ, עם r_colex(μx) = C − 1 − r_lex(x)
+
+τ distinct 7 rows 79
+ 24 2026-12-06 claud prefix    ≥ log2(23,243,321,868) = 34.436097218132964 ביטים
+  5 2026-11-24 claud prefix    ≥ log2(23,243,321,868) = 34.436097218132964 ביטים.
+  5 2026-11-24 claud prefix    ≥ log2(23,243,321,868) = 34.436097218132964 ביטים.",
+  3 2026-12-06 claud prefix    אינדקס הרשומה, מניית הימים, או `id`.
+  2 2026-11-21 claud head::    m ↦ y, עם y_k = 1 + Σ_i<k m_i (k = 1..7)
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+  1 2026-12-01 claud dict      Check which topics Agent 1 covered
+
+ρ distinct 2 rows 3
+  2 2026-11-22 claud head:=    Delta m||_2 / ||Delta u||_2. [min, ממוצע, max] לפי h: {'2': [0.4511614412894783, 0.9595156449194641, 1.7677669529663687],
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+
+Φ distinct 7 rows 17
+  5 2026-11-21 claud table:c0  [col=סמל] הגדרה: (x, C) ↦ m, "המיזוג"
+  4 2026-12-01 claud table:c0  [col=סימן] ההגדרה כפי שהיא מופיעה במאגר: `y = sort(x ∪ {C})`, ו-`m = (y_1 − 1, Δy, 37 − y_7) 
+  2  claud head::    𝒟 → Q ∩ Λ`, `Φ(x,C) = m` כאשר `y = sort(x ∪ {C})` ו-`m = (y_1−1, y_2−y_1, …, y_7−y_6, 37−y_7)`.
+  2  claud table:c0  [col=אופרטור] טווח: `Q ∩ Λ`, התמונה `S`, 10,898,616
+  2 2026-11-22 claud head::    D → Λ = 36Δ_7 ∩ ℤ^8, ו-Ψ = (Φ, j).
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+  1 2026-11-30 claud head::    D → S** היא פונקציה רבים־לאחד: גודל הסיב הוא 1 עד 7. ב־1,749 הרשומות יש 1,749 ערכ
+
+Ψ distinct 12 rows 49
+ 15 2026-12-02 claud table:c0  [col=העתקה] תכונה: חד-חד-ערכית על D (מתוך המאגר)
+ 11 2026-12-03 claud table:c1  [col=פונקציה] תכונה: חד-חד-ערכית על D_r. שחזור: Ψ^-1(m, j): y = τ(m), C = y_j+1, x = y \ {C}
+  4 2026-12-01 claud table:c0  [col=סימן] ההגדרה כפי שהיא מופיעה במאגר: `Ψ = (Φ, j)`, כש-`j = #{x_i < C}`. לפי המאגר, Ψ
+  2 2026-11-28 claud pyassign  {k : x_k < C}
+  2 2026-11-30 claud pyassign  {x_i < C}
+  2 2026-11-26 claud head:=    (Φ,j):** ההעתקה עם סימון המיקום j=#{x_k<C}.
+  2 2026-11-21 claud head:=    (Φ, j): D → S × {0..6}.
+  2 2026-11-22 claud head::    (x, C) ↦ (m, j), כאשר j הוא מיקום C בתוך y.
+  2 2026-11-22 claud head::    D → S × {0..6} חד-חד-ערכית.
+  2 2026-11-30 claud head:=    (Φ, j), כאשר j = #{x_i < C}.
+  2  claud pyassign  {i : x_i < C}
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+
+Ω distinct 5 rows 25
+ 11 2026-12-03 claud table:c0  [col=בדיקה] החוק: M1–M4, הגדרות 1.3, 4.1 | נכשל כאשר: חישוב על D_r במקום Ω_r, פירוק ש
+  7 2026-11-19 claud head:=    Σ_S × Σ_C × Σ_h** היא מכפלה קרטזית של קבוצות
+  4 2026-12-01 claud table:c1  (גודל מרחב המצבים)** | סוג I: `C(N_A, 6) · (N_A − 6)`, כי C ∉ x. סוג II: `C(N_A, 6) · K`
+  2 2026-12-03 claud table:c0  [col=בדיקה] החוק: M1–M4, הגדרות 1.3, 4.1, 4.2 | FAIL כאשר: חישוב על D_r במקום על Ω_r, פיר�
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+
+T distinct 34 rows 111
+ 10 2026-11-21 claud prefix    Q ∩ {m_0 ≤ 6}
+  9 2026-11-24 claud dict      P2 (משפט A)
+  8 2026-11-30 claud table:c0  [col=קוד] התחום: בדיקות T1B ו־T4, וכלים
+  8 2026-11-30 claud table:c1  [col=תחום] סוג: שיטה | היחידה: צעד 3: גרסה B, ושני מסלולים: 1,283 (215) ו־465 (112) ⇒ בל
+  6 2026-11-20 claud head:=    H = set of observed steps: [2, 3, 4, 5, 7, 9, 11, 21, 33, 39]
+  4 2026-11-26 claud table:c0  [col=עמודה] סוגי תאים: {int: 14, str: 4544}
+  4 2026-11-26 claud table:c0  [col=קואורדינטה] שווה ל־`k·38/7: אמת
+  3 2026-11-30 claud table:c0  השוואת המודלים
+  3 2026-11-13 claud table:c0  ⟦F0.2_cell_types_per_column | {int: 14, str: 4544}⟧
+  3 2026-11-13 claud table:c0  ⟦mg_T_mean | ⟦mg_T_std0_50 | ⟦mg_T_std1_50 | ⟦mg_T_min | ⟦mg_T_max | ⟦mg_T_unobserved_in_range
+  3 2026-11-13 claud table:c0  ⟦F8.15_Delta_mean_x5 | ⟦F8.15_equals_k*38/7_x5 | אמת⟧ | ⟦F8.15_S11_minus_Delta_mean_x5 | ⟦F8.15_S11_minus_Delta_mean
+  2 2026-11-26 claud head:=    Q∩{m_0≤6}:** |T∩ℤ^8|=C(43,7)−C(36,7)=23,876,434, ו־conv(S)⊊T (M-B061).
+  2 2026-11-18 claud table:c1  [col=מזהה] הבדיקה: מגמת זמן T = -0.1903 | פסיקה: משטרים מאוחדים ⛔
+  2 2026-11-18 claud table:c1  [col=מזהה] הבדיקה: "חוק מעבר" T: a = 0.2040, R^2 = 0.0417 | פסיקה: משטרים מאוחדים ⛔
+  2 2026-11-18 claud table:c1  [col=מזהה] הבדיקה: סטטיסטיקה תיאורית T: mean 28.614 | פסיקה: משטרים מאוחדים ⛔
+  2 2026-11-21 claud table:c0  enumerated = 32224114 = C(43,7) = 32224114 ; Prop 4 characterization exact on all of T: True
+  2  claud head:=    {2,3,4,5,7,9,11,21,33,39}
+  2  claud head::    𝒟 × 𝓑 → 𝒟`, `x_n+1 = T(x_n, u_n)`, כאשר `𝓑 = ℤ/7 × T` הוא מרחב הקלט ו-`u_n = (φ_n, Δ_n+1)`.
+  2 2026-11-14 claud head:=    np.asarray(terms, dtype=np.int64)
+  2 2026-11-30 claud head:=    Q∩{m_0≤6}:** conv(S) ⊊ T, כי max m_7 על S הוא 31. בנוסף, |T∩ℤ^8| = C(43,7) − C(36,7) = 23,876,434. [ממ�
+  2  claud table:c0  [col=רכיב] הגדרה: `{2, 3, 4, 5, 7, 9, 11, 21, 33, 39}` — המרווחים הנצפים | גודל: 10 ערכים
+  2  claud head::    𝒟 × 𝓑 → 𝒟`, `X_n+1 = T(X_n, u_n)`, `u_n = (φ_n, Δ_n+1) ∈ 𝓑`.
+  1 2026-12-03 claud table:c0  [col=אסימון / נוסחה] הגדרה פורמלית: (1) שכבת הזמן (T \equiv 𝒯): השביעייה (t_n, φ_n, h_
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-13 claud table:c0  ⟦mg_T_mean | ⟦mg_T_std1_50 | ⟦mg_T_min | ⟦mg_T_max | ⟦mg_T_unobserved_in_range
+  1 2026-11-10 owner table:c0  [col=עמודה] משוואת מעבר: T_t+1 = 0.2042 \cdot T_t + 22.84
+  1 2026-11-10 owner table:c0  [col=עמודה בהיררכיה] משוואת מעבר רגרסיבית: T_t+1 = 0.2042 \cdot T_t + 22.84
+  1 2026-11-26 claud head:=    np.asarray(T)
+  1 2026-12-03 claud table:c0  [col=סימון] בתוך הגדרת 𝓢: שכבת הזמן (T ≡ 𝒯) | מחוץ להגדרת 𝓢: הרכיב החמישי �
+  1 2026-12-03 claud verb      𝒯): השביעייה (t_n, φ_n, h_n, hd_n, week, class, id_n) תחת החוקים Z1–Z4. (2) בהקשר של רכיבי ה�
+  1 2026-12-03 claud table:c0  [col=אסימון / נוסחה] הגדרה פורמלית: (1) שכבת הזמן (T ≡ 𝒯): השביעייה (t_n, φ_n, h_n, 
+  1 2026-12-01 claud head:=    [(a,b) for a,b in tr if a['seg'] in ss]
+  1 2026-12-01 claud dict      Check which topics Agent 1 covered
+  1 2026-12-01 claud dict      List all Agent 1 unit summaries briefly
+
+S distinct 57 rows 258
+ 23 2026-11-24 claud prefix    sort(A ∪ {c}) ו־pos(c) = 1 + \|{k : x_k < c}\
+ 17 2026-12-06 claud prefix    sort(A ∪ {c}) ו־pos(c) = 1 + \\|{k : x_k < c}\\
+ 15 2026-12-06 claud prefix    sort(A ∪ {c}) ו־pos(c) = 1 + \|{k : x_k < c}\| -
+ 15 2026-12-06 claud prefix    sort(A ∪ {c}) ו־pos(c) = 1 + \|{k : x_k < c}\| :: מסגרת: מגדיר את החוק או את האובייקט שהחוק 
+ 15 2026-12-06 claud prefix    sort(A ∪ {c}) ו־pos(c) = 1 + \ -
+ 15 2026-12-06 claud prefix    sort(A ∪ {c}) ו־pos(c) = 1 + \ {k : x_k < c}\ M25, M30–M32  -
+ 10 2026-11-24 claud prefix    sort(A ∪ {c}) ו־pos(c) = 1 + \\|{k : x_k < c}\\|",
+ 10 2026-11-24 claud prefix    sort(A ∪ {c}) ו־pos(c) = 1 + |{k : x_k < c}|",
+  8 2026-11-30 claud table:c0  [col=קוד] התחום: מרחב המצבים והייצוגים: (x, C), Ψ, z, s, G
+  8 2026-11-28 claud verb      Φ(D) ⊂ Q ∩ Λ, D = X × [7], Q = 36·Δ_7
+  6 2026-12-01 claud prefix    Φ(𝒟) = P_128 ∩ Λ
+  5 2026-11-21 claud table:c0  [col=סמל] הגדרה: Φ(כל הזוגות): מרחב המצבים שבתוך Q
+  5 2026-11-21 claud table:c0  [col=מועמד] צורה: קבוצת הנקודות השלמות של הפוליטופ P (משפט 4) | תכונה מבחינה:
+  4 2026-11-30 claud prefix    sort(A ∪ {c}) ו־pos(c) = 1 + |{k : x_k < c}|.
+  4 2026-11-22 claud head:=    Φ(D), P_128 = conv(S).
+  4 2026-11-22 claud head:=    P ∩ ℤ^8. - Ψ הפיכה (חד-חד-ערכית)
+  4 2026-11-22 claud head:=    P ∩ ℤ^8 = conv(S) ∩ ℤ^8)
+  3 2026-11-28 claud prefix    sort(A ∪ {c}) ו־pos(c) = 1 + \∣{k : x_k < c}\∣ mapping/CHECKLIST.md:942 claude/stoic-cannon-9xo0uh Mor 2026-11-24 0 4cbf7
+  2 2026-11-30 claud head:=    P_128 ∩ Λ**, |S| = 10,898,616. ל־P_128 יש 79 קודקודים ו־128 פאות
+  2 2026-11-14 claud table:c0  [col=רצף] האם דחסן כלשהו ירד מתחת לרף: שקר
+  2 2026-11-14 claud head:=    np.array([gaps_S(x) for x in X.tolist()], dtype=np.int64)
+  2 2026-11-21 claud table:c0  [col=מונח] פירוש יחיד: תת־קבוצה של האוכלוסייה: התמונה של Φ (מסקנה 2.1)
+  2 2026-12-03 claud head:=    json.load(open(sys.argv[1]))
+  2 2026-12-03 claud head:=    {}
+  2 2026-11-30 claud head:=    Φ(𝒟) = P_128 ∩ Λ`:** קמורה במובן הסריג
+  2 2026-11-26 claud head:=    Φ(𝒟):** קבוצת התמונות, ו־P_128=conv(S) הוא הפוליטופ עם 128 פאות עליונות.
+  2 2026-12-06 claud prefix    sort(A ∪ {c}) ו־pos(c) = 1 + \|{k : x_k < c}\| Mor/stoic-cannon mapping/FINDINGS.md ← discrete_combinatorial_system/FRAMEWO
+  2  claud table:c1  [col=Y] ערכים נצפים: 10,898,616 תמונות אפשריות
+  2 2026-11-22 claud head:=    Φ(D)**: קבוצת המצבים
+  2 2026-11-25 claud head:=    G - 1_7 = A_gap @ x + b_slack, b_slack = b_gap - 1_7
+  2 2026-11-13 claud table:c0  ⟦M1.3_S_baseline_bits | ⟦M1.3_S_compressed_bits | zlib_9 | ⟦M1.3_S_compressed_bits | ⟦M1.3_S_compressed_bits | lzma_9e | 
+  2  claud head:=    Φ(𝒟)`, `P_128 = conv(S)`.
+  2  claud table:c1  **מדד נגזר**
+  2  claud table:c1  [col=Y] מעמד: **פונקציית פלט**
+  2 2026-11-26 claud head:=    P ∩ ℤ^8 (משפט 4), אבל P ⊋ conv(S): ל-P יש 276 קודקודים, ו-199 מהם אינם שלמים (A6-007, A6-008
+  2 2026-11-21 claud table:c0  = 10898616 (expected 10898616)
+  1 2026-11-21 claud table:c0  Phi(D) | , fiber sizes f over S. Output: 02_space_D.json"""
+  1 2026-12-06 claud table:c0  formula C(37,7)-C(30,7)+7·C(36,5) = 10898616
+  1 2026-12-06 claud table:c0  images with >1 preimage 4103247 | R1 violations on D {'E5': 1470, 'E6': 224, 'E7': 14196, 'E2': 644, 'E3': 10202, 'E4': 12012} (s
+  1 2026-12-06 claud dict      signature law code (06 §1.1)
+
+D distinct 43 rows 99
+ 22 2026-12-02 claud prefix    מספר הרשומות המינימלי שיש להסיר כדי שלא תישאר סתירה
+  3 2026-11-28 claud dict      count of non-members (expected 0)
+  3 2026-11-19 claud head:=    Δ × [7]_C × (ℤ/7)_w
+  2 2026-11-30 claud head:=    Δ × [7]:
+  2 2026-11-18 claud head:=    Delta x [7] x W
+  2 2026-11-14 claud table:c1  , כל גודל מקדמים (שלם, לפי חזקות ראשוני) | חזקות ראשוני: 16:0, 3:0, 49:0, 11:0, 17:0, 37:
+  2 2026-11-14 claud table:c1  כל חזקות הראשוני: 16:0, 3:0, 49:0, 11:0, 17:0, 37:0 | אין
+  2 2026-12-02 claud head:=    מספר הרשומות המינימלי שיש להסיר כדי שהפונקציה תהיה מוגדרת היטב
+  2 2026-12-02 claud head:=    0 ו-A אינקטיבי: [לא ניתן להכרעה], כי כל פונקציה מתאימה, וכל ההזזות התקפות נ
+  2 2026-12-02 claud head:=    0 ו-A לא אינקטיבי: [מוכח על הנתונים] רק אם אף הזזה תקפה לא נותנת 0, **וגם** מס�
+  2 2026-11-12 claud head:=    Delta(37,6) x {1..7}
+  2 2026-11-21 claud table:c0  = 16273488 -> Phi injective: True
+  2 2026-12-06 claud dict      לא מצוטט בשרשרת המקורות של מסמך החוקים
+  2 2026-11-25 claud head:=    {x : 1<=x1<...<x6<=37} x {1..7}
+  2 2026-11-22 claud head:=    {(x, C) : x ⊂ [37], |x| = 6, C ∈ [7]}.
+  2 2026-11-12 claud table:c0  = 7 * comb(37, 6) = 16,273,488
+  1 2026-11-21 claud head:=    X × [7], כאשר X הן הששיות העולות ב־[37]
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-18 claud head:=    {s ∈ ℤ≥0^7 : Σs = 31} × {1, …, 7}
+  1 2026-11-12 claud table:c0  (no filter): passed = 16273488 of 16273488 ; share = 100.000000% ; rejected = 0
+  1 2026-11-27 claud head:=    Δ × [7], |D| = 16,273,488 (SYNTHESIS.md:17)
+  1 2026-11-12 claud table:c0  = 16273488 ; legal states = 16242723 ; share = 99.810950% ; rejected = 30765
+  1 2026-11-12 claud table:c0  enumeration-based (sum over Abc of enumerated | Delta
+  1 2026-11-12 claud table:c0  Delta
+  1 2026-12-02 claud table:c1  Mor, `claude/admiring-babbage-6frgmj` | [analysis_scripts/signature/verify_signature.py](https://github.com/beautiti/Mor/blob/a72
+  1 2026-12-02 claud table:c1  Mor, `claude/serene-meitner-ufbwlj` | [unified_units/T4_rerun/space_check.py](https://github.com/beautiti/Mor/blob/95715cf79714a1
+  1 2026-11-29 claud table:c0  = 7*C(37,6)            computed 16,273,488   repo 16,273,488   PASS
+  1 2026-12-02 claud head:=    0 but split closure (control also 0)"
+  1 2026-11-19 claud head:=    Δ × C × W
+  1 2026-11-29 claud table:c0  = 16,273,488 ; states with Phi in P128: 16,273,488  ; Phi(D) in Lambda: True
+  1 2026-11-26 claud head:=    K * comb(NA, 6)
+  1 2026-12-01 claud head:=    lambda s:datetime.date.fromisoformat(s)
+  1 2026-11-18 claud head:=    Δ × [7] × W, כאשר:
+  1 2026-12-01 claud dict      Read Agent 1 output overview
+  1 2026-12-01 claud dict      Agent 1 coverage table and section headings
+  1 2026-12-01 claud dict      Check Agent 1 coverage of more topics
+  1 2026-12-01 claud dict      Read Agent 1 sections 5.3-6 and appendix
+  1 2026-12-01 claud dict      Check Agent 1 for E3/j<=3 and others
+  1 2026-12-01 claud dict      Check Agent 1 for additional specific topics
+  1 2026-12-01 claud dict      Read Agent 1 regime table and P-079/P-118
+
+P distinct 10 rows 230
+ 27 2026-11-24 claud prefix    { x ∈ ℝ^6 : x1 ≥ 1, x(k+1) − x(k) ≥ 1, x6 ≤ 37 }
+  9 2026-11-28 claud prefix    מכפלות הקודקודים (7 × 2 × 2 = 28 נקודות), כי כל נקודה של כל גורם היא צירוף קמו
+  9 2026-12-06 claud prefix    {x ∈ ℝ^6 : x1 ≥ 1, x(k+1) − x(k) ≥ 1, x6 ≤ 37}
+  5 2026-11-21 claud head:=    { m ≥ 0, Σm = 36, m_0 ≤ 6, m_a + m_b ≥ 1 (1 ≤ a < b ≤ 6), (m_0 + … + m_k−1) − 30·m_k ≤ 6 (k = 1..6) }
+  5 2026-12-06 claud prefix    [6]×[31] ו־C_6 היא שרשרת בת 6 איברים.
+  4 2026-12-06 claud prefix    { x ∈ ℝ^6 : x1 ≥ 1, x(k+1) − x(k) ≥ 1, x6 ≤ 37 }… לכן P ∩ ℤ^6 = Δ" (גרסה מסומנת של אותו ד�
+  3 2026-11-21 claud prefix    {p_1..p_n} in R^a and values q_i in R^b
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-12-01 claud head:=    [(a[key],b[key]) for a,b in zip(R,R[1:]) if b['h']==hh]
+  1 2026-12-06 claud prefix    { x ∈ ℝ^6 : x1 ≥ 1, x(k+1) − x(k) ≥ 1, x6 ≤ 37 }… לכן P ∩ ℤ^6 = Δ\" (גרסה מסומנת של אותו ד
+
+H_n distinct 4 rows 13
+  7 2026-12-02 claud table:c0  [col=סימן חדש] משמעות: ההיסטוריה מאז האיפוס האחרון (הגדרה 9.1) | סימן קודם: ל�
+  3 2026-12-02 claud table:c0  [col=סמל] משמעות: ההיסטוריה מאז האיפוס האחרון: (ρ_b(n), …, ρ_n). b(n) היא הרשומה ה
+  1 2026-12-06 claud verb      records 0..n;
+  1 2026-12-02 claud table:c0  [col=סמל] משמעות: ההיסטוריה עד n: ((t_k, m_k))_{k ≤ n} | קישור: [§1.4](#14-הגדרת-הסדרה-הנ
+
+x distinct 36 rows 102
+ 11 2026-12-03 claud table:c0  [col=שדה גולמי] מה זה: נלקח כקבוצה ממוינת. ברשומה 8316 (S4) העמודות R, T, y שמורות
+  4 2026-12-01 claud table:c0  [col=סימן] הגדרה מדויקת: השישייה מהעמודות Q, W, E, R, T, y, ממוינת בסדר עולה: x_1 < x
+  4 2026-12-01 claud head:=    (2, 17, 19, 21, 26, 31), C = 6.
+  3 2026-12-02 claud table:c0  [col=רכיב] טענה: מגביל את C: C ∉ x | S1: [מוכח מעבר לבקרה]: 0 הפרות, כל הזזה מפרה | 
+  3 2026-12-02 claud table:c0  [col=רכיב] טענה: מגביל את C: C ≤ x_j_max+1 | S1: אין חסם (j עד 6) | S2: C≤x2 [לא אומת]: 3 רשו
+  3 2026-12-02 claud table:c0  [col=רכיב] טענה: קובע את C | S1: פיצול (x אינקטיבי) | S2: פיצול | S3: פיצול | S4: פיצול
+  3 2026-12-01 claud table:c0  [col=רכיב] הטענה: מגביל את C | ההכרעה: **נכון.** בסוג I: C ∉ x (2,036 מתוך 2,036). ב-S10 ו�
+  2 2026-11-14 claud head:=    = sum_j s_j(x) V_j for all x in Delta = True
+  2 2026-12-02 claud head:=    x_1<…<x_6 ⊂ [N_A]
+  2 2026-11-12 claud head:=    c + 1: [3, 14, 18, 22, 25, 33]
+  2 2026-11-12 claud head:=    [2, 17, 19, 21, 26, 31] Abc = 6 -> z = 4568814
+  2 2026-12-02 claud table:c0  [col=רכיב] מה הוא קובע / מגביל: בסוג I (S1, S3–S8): C ∉ x (2,036 / 2,036). בסוג II: מגביל את
+  2 2026-11-13 claud head:=    = sum_j s_j(x) V_j for all x in Delta": true,
+  2 2026-12-01 claud table:c0  [col=רכיב] הטענה בהנחיה: מגביל את C: בסוג I C ∉ x. ב-S10–S11 C ≤ x_4. ב-S9 C ≤ x_5 | ההכר
+  2 2026-11-21 claud table:c0  [col=סימן] מה זה: ששת ערכי QWERTY, כפי שהם בקובץ. ערכים שונים, בסדר עולה, מתוך 1.
+  2 2026-11-14 claud head:=    np.array([seq[t] % q for t in pairs], dtype=np.int64)
+  2 2026-12-01 claud table:c0  [col=רכיב] המידע שהוא נושא: מגביל את C. בסוג I מתקיים C ∉ x. ב-S10 וב-S11 מתקיים C �
+  2 2026-11-25 claud head:=    [2, 17, 19, 21, 26, 31]  terms [1, 120, 816, 4845, 53130, 593775]  rank = 652687
+  2 2026-12-01 claud table:c0  [col=רכיב] חוקים דינמיים: **לא נמצא.** כל המשפחות שנבדקו נשללו (2.ב). נשארת עו�
+  1 2026-12-05 claud head:=    (1,2,3,4,7,12),C=1: inside observed ranges True
+  1 2026-11-12 claud head:=    [Q, W, E, R, T, y]** (ממוין)
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-20 claud table:c0  [col=משתנה] הגדרה: הצירוף הממוין `(Q, W, E, R, T, y)`
+  1 2026-11-30 claud table:c0  [col=רכיב] אחרי: **ללא שינוי** (k..31+k). הקופסה הנצפית היא השערה, לא תחום
+  1 2026-11-21 claud table:c0  [col=סימן] מה זה: QWERTY: ששת הערכים, כפי שהם בקובץ ובסדר עולה | מרחב: תת־קבוצו�
+  1 2026-11-12 claud head:=    (1, 2, 3, 4, 5, 6) y=(1, 2, 3, 4, 6, 7) mu(recursion)=0 mu(claim)=1
+  1 2026-11-12 claud head:=    (1, 2, 3, 4, 5, 6) y=(1, 2, 3, 5, 6, 7) mu(recursion)=0 mu(claim)=-1
+  1 2026-11-12 claud verb      (Q <= 23)
+  1 2026-11-12 claud verb      (y >= 11)
+  1 2026-11-12 claud verb      (T - Q > 4) AND (y - W > 4)   [max consecutive run length <= 4]
+  1 2026-11-12 claud verb      (41 <= (Q + W + E + R + T + y) <= 182)
+  1 2026-11-26 claud head:=    tuple(int(v) for v in X[i])
+  1 2026-11-26 claud head:=    np.cumsum(g)[:6]
+  1 2026-11-26 claud head:=    np.array([2, 17, 19, 21, 26, 31])
+  1 2026-12-01 claud head:=    sorted(int(r[c]) for c in 'QWERTy')
+  1 2026-12-01 claud head:=    tuple(int(r[c]) for c in 'QWERTy')
+
+C distinct 72 rows 321
+ 20 2026-12-06 claud prefix    ≤ x_4 מופר נקודתית (כמו S4→S5 עם j=5, S6→S6 עם j=6, S4→S4 עם j=4), הכלל הכולל של המשט�
+ 11 2026-12-03 claud table:c0  [col=אסימון] משמעות: הרכיב השביעי של המצב. 1 ≤ C ≤ K_r
+ 11 2026-12-03 claud table:c0  [col=שדה גולמי] עמודה: `Abc` | מה זה: הרכיב השביעי
+ 11 2026-11-28 claud prefix    x_k = k + s_0 + … + s_k−1 (294 שורות)
+ 11 2026-11-28 claud prefix    x_k = k + s_0+…+s_k−1 (294 שורות)
+ 10 2026-11-28 claud prefix    x_k = k + s_0 + … + s_k−1. (s: 7 קואורדינטות s_0..s_6 ואילוץ אחד Σs = 31, ולכן 6 חופשיות, s_6
+  8 2026-12-01 claud prefix    ∈ x, נקודת הגבול בין התאים)
+  8 2026-12-06 claud prefix    x_k = k + s_0+…+s_(k−1) (294 שורות).
+  7 2026-12-03 claud table:c0  [col=גרף] מסקנה: לא השתנה
+  7 2026-11-21 claud verb      (x_1, …, x_j, C, x_j+1, …, x_6).
+  7 2026-12-02 claud table:c0  [col=סימן] משמעות יחידה: הרכיב השביעי של המצב, `1 ≤ C ≤ K_r`
+  6 2026-11-19 claud head:=    Abc
+  6 2026-12-06 claud prefix    ∈ x, נקודת הגבול בין התאים)</td>
+  5 2026-11-28 claud prefix    x_k = k + s_0 + … + s_k−1.
+  5 2026-11-21 claud table:c0  [col=סמל] הגדרה: שלם ב־[7]. `c` בקוד V11 הוא אותו משתנה.
+  5 2026-12-06 claud verb      a·id + b (mod K)` — אין פתרון באף משטר
+  5 2026-12-06 claud prefix    x_k = k + s_0 + … + s_k−1. אובייקט אחר: הקידוד 31Δ_6×{1..7}×W (W={שלישי, שבת})
+  4 2026-12-02 claud prefix    x_j+1.
+  4 2026-12-01 claud table:c0  [col=סימן] הגדרה מדויקת: עמודה `Abc`
+  3 2026-12-02 claud table:c0  [col=רכיב] טענה: מגביל את x | S1: x ⊂ [N_A]∖{C} (אותה עובדה)
+  3 2026-12-06 claud verb      a·id + b (mod K)`: אין פתרון באף משטר.
+  3 2026-11-21 claud head:=    Abc (1 component)
+  3 2026-11-28 claud prefix    x_k = k + s_0+…+s_(k−1) (294 שורות)
+  3 2026-11-28 claud prefix    x_k = k + s_0+…+s_(k−1) ({int(merge.sum())} שורות).") ⏎ out(f">> w: קואורדינטה בינארית אחת, שלי
+  3 2026-12-01 claud table:c0  [col=רכיב] הטענה: מיקום בתוך Ω_n | ההכרעה: **נכון, לפי הגדרה** | היקף ומעמד: [הג�
+  2 2026-12-02 claud table:c0  [col=רכיב] מה הוא קובע / מגביל: מיקום במרחב Ω_n של המשטר: C ∈ [1..K] | מעמד: הגדרה
+  2 2026-12-06 claud verb      a·day+b (mod 7): solutions=[] (all t ≡ 2 mod 7, so this needs C constant mod 7
+  2 2026-11-18 claud prefix    x_k = k + s_0+…+s_(k−1) ({int(merge.sum())} שורות).")
+  2 2026-12-01 claud table:c0  [col=רכיב] הטענה בהנחיה: מיקום בתוך Ω_n | ההכרעה: **הגדרה.** z = K·rank + C − 1 הוא ה�
+  2 2026-11-21 claud table:c0  [col=סימן] מה זה: הערך בעמודה Abc, מתוך {1..7}. זה אותו איבר: באות קטנה בקוד, בגד�
+  2 2026-11-18 claud head::    קואורדינטה אחת
+  2 2026-12-01 claud table:c0  [col=איבר] סוג: מצב | תפקיד במערכת: בסוג I: ערך שביעי באותו תחום [1..N_A], C ∉ x. ב�
+  2 2026-11-19 claud head:=    Abc.
+  2 2026-11-20 claud table:c0  [col=רכיב] המטריקה: d_C = 1 אם C ≠ C′, ו־0 אחרת | למה דווקא היא: זו המטריקה היחיד
+  2 2026-12-01 claud table:c0  [col=רכיב] הכרעה: בסוג I: ערך שביעי באותו תחום [1..N_A], C ∉ x תמיד. בסוג II: ערך בת
+  2 2026-12-01 claud table:c0  [col=רכיב] המידע שהוא נושא: מיקום בתוך Ω_n
+  2 2026-12-03 claud table:c0  [col=גרף ב-S11] מסקנה: לא השתנה
+  2 2026-11-20 claud table:c0  [col=רכיב] מה הוא: הערך בעמודה Abc | המרחב שלו: תווית מתוך {1..7}, בלי מבנה
+  2 2026-12-01 claud table:c0  [col=רכיב] חוקים דינמיים: **לא נמצא.** כל המשפחות שנבדקו נשללו (2.ב)
+  2 2026-12-01 claud verb      a·day+b (mod 7): solutions=[]  (all t ≡ 2 mod 7, so this needs C constant mod 7
+
+h distinct 56 rows 514
+ 22 2026-12-06 claud verb      φ_n+1 − φ_n (mod 7)
+ 10 2026-11-28 claud prefix    _k = Σ_i (−1)^i C(d+1, i) L(k−i)
+  8 2026-11-22 claud verb      Δφ (mod 7)
+  6 2026-12-06 claud verb      φ_n+1 − φ_n (mod 7)</td>
+  6 2026-12-06 claud verb      φ_n+1 − φ_n (mod 7) אומת: True
+  4 2026-11-19 claud head:=    מרווחי הימים בשבוע המעוגן ביום שלישי
+  4 2026-12-06 claud prefix    < 7`, h הוא פונקציה של `(φ_n, φ_n+1)
+  4 2026-11-22 claud head:=    21: d_P {‘1’: 1}
+  3 2026-11-21 claud head:=    (gap, weekday) pairs observed: |Sigma_h_obs| = 22
+  3 2026-12-01 claud head:=    2| {0: 125, 1: 216, 2: 79, 3: 27, 4: 2}
+  3 2026-12-01 claud head:=    5| {0: 39, 1: 37, 2: 21, 3: 2}
+  3 2026-12-01 claud head:=    6| {0: 12, 1: 6, 2: 3}
+  3 2026-12-01 claud head:=    7| {0: 568, 1: 663, 2: 270, 3: 51, 4: 2, 6: 1}
+  3 2026-12-01 claud head:=    11| {1: 1}
+  3 2026-12-01 claud head:=    21| {0: 1, 1: 1}
+  2 2026-11-21 claud head:=    2  pairs 346  j-change 177  Delta|pi^-1| {-3: 4, -2: 34, -1: 84, 0: 123, 1: 64, 2: 36, 3: 1}
+  2 2026-11-21 claud head:=    4  pairs 594  j-change 303  Delta|pi^-1| {-4: 1, -3: 11, -2: 56, -1: 139, 0: 189, 1: 142, 2: 48, 3: 8}
+  2 2026-11-21 claud head:=    5  pairs 64   j-change 35   Delta|pi^-1| {-3: 1, -2: 3, -1: 9, 0: 26, 1: 16, 2: 9}
+  2 2026-11-21 claud head:=    7  pairs 2    j-change 2    Delta|pi^-1| {1: 2}
+  2 2026-11-21 claud head:=    11 pairs 1    j-change 1    Delta|pi^-1| {1: 1}
+  2 2026-11-21 claud head:=    39 pairs 1    j-change 1    Delta|pi^-1| {-2: 1}
+  2 2026-11-30 claud head:=    9), 1668 (h=11).</li>
+  2 2026-11-19 claud head:=    מרווח הימים, יחד עם הפאזה שלו
+  2 2026-11-19 claud head:=    מרווח ופאזה
+  2 2026-11-20 claud table:c0  המרחק על ℤ
+  2 2026-12-01 claud head:=    14 seg S2->S3 missed_slots=1 hol:[]
+  2 2026-12-01 claud head:=    14 seg S3->S3 missed_slots=1 hol:['Hanukkah1(-1)']
+  2 2026-12-01 claud head:=    9 seg S4->S4 missed_slots=1 hol:['RoshHashana1(-1)', 'RoshHashana2(+0)']
+  2 2026-12-01 claud head:=    8 seg S4->S4 missed_slots=1 hol:['ErevPesach7(+0)', 'Pesach7(+1)']
+  2 2026-12-01 claud head:=    8 seg S5->S5 missed_slots=1 hol:['YomKippur(-1)']
+  2 2026-12-01 claud head:=    8 seg S5->S5 missed_slots=1 hol:['ErevPesach1(-1)', 'Pesach1(+0)']
+  2 2026-12-01 claud head:=    8 seg S5->S5 missed_slots=1 hol:['Pesach7(-1)']
+  2 2026-12-01 claud head:=    8 seg S5->S5 missed_slots=1 hol:['YomHaAtzmaut(-1)']
+  2 2026-12-01 claud head:=    8 seg S5->S5 missed_slots=1 hol:['ErevShavuot(+0)', 'Shavuot(+1)']
+  2 2026-12-01 claud head:=    8 seg S5->S5 missed_slots=1 hol:['ErevRoshHashana1(+1)']
+  2 2026-12-01 claud head:=    9 seg S5->S5 missed_slots=1 hol:['YomHaAtzmaut(+1)', 'YomHaZikaron(+0)']
+  2 2026-12-01 claud head:=    8 seg S6->S6 missed_slots=1 hol:['ErevYomKippur(+0)', 'YomKippur(+1)']
+  2 2026-12-01 claud head:=    9 seg S6->S6 missed_slots=1 hol:['YomHaZikaron(+1)']
+  2 2026-12-01 claud head:=    9 seg S7->S7 missed_slots=1 hol:['ErevRoshHashana1(-1)', 'RoshHashana1(+0)', 'RoshHashana2(+1)']
+  2 2026-12-01 claud head:=    9 seg S7->S7 missed_slots=1 hol:['ErevSukkot(-1)', 'Sukkot(+0)']
+
+r distinct 10 rows 191
+ 36 2026-12-02 claud prefix    ∈ {S1, …, S7}, ו-`Slot(r) = {1, 5}` כאשר r ∈ {S8, …, S11}
+ 36 2026-12-02 claud prefix    ∈ {S8, …, S11}
+ 12 2026-11-28 claud prefix    n (שארית מלאה אם רמה 1 לא ממלאת דבר)
+ 11 2026-12-03 claud table:c0  [col=אסימון] הגדרה פורמלית: הפונקטור של הזמן: r: t ↦ r(t) ∈ {S1, …, S11}
+  5 2026-11-21 claud head:=    4 56 · r=5 1 · r=6, 7: 0. (f_n = r_n, פרט ל-294 רשומות dup שבהן f =
+  2 2026-12-03 claud head:=    (r << 1)
+  2 2026-11-14 claud head:=    (uv + c * w) % q
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-26 claud head:=    int(c['r'][0])
+  1 2026-11-26 claud head:=    ranks_np(Xd)
+
+k distinct 29 rows 599
+ 31 2026-12-01 claud head:=    1: UNSAT  vars=575 clauses=9055  time=0.0s
+ 11 2026-11-28 claud prefix    ∈ {0, 1} בכל הזוגות פרט ל-3, ולכן k(k−1)·ℓ מתאפס על G
+  6 2026-11-20 claud head:=    1: distinct 1-blocks 3 of 3 possible {'1': np.int64(1284), '2': np.int64(346), '3': np.int64(119)}
+  6 2026-11-20 claud head:=    2: distinct 2-blocks 9 of 9 possible {'11': np.int64(1079), '21': np.int64(173), '12': np.int64(147), '22': np.int64(139), '32': 
+  6 2026-11-20 claud head:=    4: distinct 4-blocks 58 of 81 possible
+  4 2026-11-19 claud head:=    1 parts: 1 compositions = lattice points of 6*Delta_0: True (C(6,0) = 1)
+  4 2026-11-19 claud head:=    2 lattice points (a1-1, a2-1) in 5*Delta_1: [(0, 5), (1, 4), (2, 3), (3, 2), (4, 1), (5, 0)]
+  4 2026-12-01 claud head:=    13 עם פרמטר לוח בקלט
+  4 2026-12-01 claud head:=    14..26 במכונת Mealy על C:** עד הגבול הזה מכונה עדיין דוחסת את הנתונים
+  2 2026-11-12 claud head:=    6 rem_before=652687 c=30 C(c,k)=593775 rem_after=58912 x_k=31
+  2 2026-11-29 claud head:=    1: unsat    (0s)  machine bits 66
+  2 2026-11-14 claud head:=    ((r2 - r1) // g * pow(m1 // g, -1, m2 // g)) % (m2 // g) if m2 // g > 1 else 0
+  2 2026-11-20 claud head:=    20 שכנים ל־PCA.
+  2 2026-12-01 claud head:=    2: SAT  vars=12 clauses=19  time=0.0s
+  2 2026-11-30 claud head:=    13 היה בדיוק הגבול הפתוח.** k ≤ 12 הוכחו UNSAT כבר בהרצה הישנה
+  2 2026-12-01 claud head:=    1: transitions=4547 keys=322 conflicting keys=311 keys seen once=10
+  1 2026-11-29 claud head:=    3: sat      (1s)  machine bits 330
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-29 claud head:=    13: unknown  (1218s)  machine bits 2002
+  1 2026-11-29 claud head:=    13 undecided within the time limit
+  1 2026-12-01 claud head:=    17 עם התחלה שרירותית בכל בלוק:** v0 לא הוכרע ב-1,200 שניות (k ≤ 16 הוכרע UNSAT בשני
+  1 2026-12-01 claud head:=    13:** אי־ספיקות **[תעודה]**: תעודות DRAT שנבדקו בבודק RUP שנכתב בסשן
+  1 2026-12-01 claud head:=    14–17:** אי־ספיקות **[פותר]**.
+  1 2026-12-01 claud head:=    17 עם התחלה שרירותית בכל בלוק:** בקלט לוח B (v2) UNSAT
+  1 2026-12-01 claud head:=    14..26 במכונת Mealy;
+  1 2026-12-01 claud head:=    [(a['wd'],b['wd'],b['h'],a['C']) for a,b in T]
+  1 2026-12-01 claud head:=    [(a['j'],a['wd'],b['wd'],b['h']) for a,b in T]
+  1 2026-12-01 claud dict      Check which topics Agent 1 covered
+  1 2026-12-01 claud dict      Check Agent 1 coverage of more topics
+
+w distinct 9 rows 25
+  5 2026-11-20 claud prefix    ∈ {−2..2}^7 ו־m ∈ {2, 3, 5, 7}
+  4 2026-12-06 claud dict      המחזור המינימלי של w ושל כל קטע
+  2 2026-11-18 claud head::    קואורדינטה בינארית אחת, שלישי = 0, שבת = 1, w̄ = 1 − w (ב־F_2: w + 1)
+  2 2026-11-14 claud head:=    np.array([seq[t + 2] % q for t in idx], dtype=np.int64)
+  2 2026-11-19 claud table:c0  [col=רכיב] המבנה שלו: חבורה ציקלית | פעולות שמוגדרות עליו: הזזה w ↦ w + k | פעו
+  1 2026-12-01 claud dict      Generate TSV index of units and check each has a source
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-19 claud table:c0  [col=רכיב] הגדרה: יום בשבוע, ראשון=1 … שבת=7 | קואורדינטות: מספר שלם אחד mod 7 | 
+  1 2026-12-01 claud dict      Apply small corrections to the report
+
+𝒟 distinct 14 rows 27
+  2 2026-11-30 claud table:c1  )`, בכל חזקת ראשוני | נשללה
+  2 2026-12-06 claud verb      אילוץ חובה: «f צריכה לקיים f(D) ⊆ D» (REPORT_DIRECTION.md:49), לא הורץ.
+  2  claud head:=    Δ × {1,…,7}`, `|𝒟| = 7·C(37,6) = 16,273,488`.
+  2  claud table:c1  תמורה, **מחזור יחיד** באורך 16,273,488 | כל נקודה **חזרתית** (`λ =
+  2  claud table:c1  כן, חח"ע ועל | `𝒟 ≅ ℤ/16,273,488` כמרחבים בדידים
+  2  claud table:c1  כן, תמורה | צמידות ל-סיבוב מחזורי על `ℤ/
+  2  claud head:=    Δ × {1..7}`, `|𝒟| = 16,273,488
+  2  claud table:c1  = 16,273,488`, `Φ`, `Ψ`, `z`, `rank` | **כל `𝒟`**, מנייה מלאה
+  2 2026-11-30 claud head:=    Δ×{1..7}, |𝒟| = 16,273,488 = 2^4·3·7^2·11·17·37.
+  2  claud table:c0  [col=רכיב] הגדרה: `Δ × {1,…,7}` — המצב הוא `(x, C)`, ו-`C` הוא abc
+  2  claud head:=    ⨆_j=0^6 D_j`, `j = #{i : x_i < C}`:
+  2  claud table:c1  `z = K·rank(x) + (C − 1)` | חח"ע ועל, מכסה `0.. | **אטלס**; `𝒟 ≅ ℤ/16273488`
+  2  claud table:c1  `, `Φ`, `Ψ`, `z`, `rank`, L4 | **כל 𝒟**, מנייה מלאה
+  1 2026-11-26 claud head:=    {(x, C)} , x = (x_1<…<x_6) ∈ {1..37}^6 , C ∈ {1..7} , |𝒟| = 7·C(37,6) = 16,273,488.
+
+𝒯 distinct 3 rows 15
+  7 2026-12-02 claud table:c0  [col=סימן חדש] משמעות: שכבת הזמן | המשמעות האחרת של הסימן הקודם: הרכיב T = x_5,
+  7 2026-12-02 claud head::    t_n , φ_n , h_n , hd_n (B) , week , class , id_n          (חוקים ZT1–ZT4)
+  1 2026-12-02 claud head::    t_n ∈ ℤ` (מספר יום)
+
+𝓢 distinct 9 rows 48
+ 12 2026-12-03 claud head:=    ( T , r , {Ω_r} , {M1–M4} , {S1–S5} , A1 , Γ )
+ 10 2026-12-03 claud table:c0  [col=אסימון] הגדרה פורמלית: המבנה הפורמלי כולו (§0)
+  8 2026-12-02 claud head:=    ( T , r , {Ω_r} , {M1..M4} , {S1..S5} , A1 , Γ )
+  7 2026-12-02 claud table:c0  [col=סימן] משמעות יחידה: המערכת כולה (§10)
+  7 2026-12-02 claud head:=    ( 𝒯 , r , {Ω_r} , {M1..M4} , {SH1..SH5} , AP1 , Θ )
+  1 2026-12-02 claud head:=    ( 𝒯, r, {Ω_r}, {M1..M4}, {SH1..SH5}, AP1, Θ )
+  1 2026-12-03 claud head:=    ( T , r , {Ω_r} , {M1–M4} , {S1–S5} , A1 , Γ )  ≡  ( 𝒯 , r , {Ω_r} , {M1..M4} , {SH1..SH5} , AP1 , Θ )
+  1 2026-12-03 claud table:c0  [col=אסימון / נוסחה] הגדרה פורמלית: המבנה הפורמלי של המערכת הדינמית כולה: �
+  1 2026-12-02 claud head:=    (𝒯, r, {Ω_r}, {M1..M4}, {SH1..SH5}, AP1, Θ)`.
+
+Σ distinct 4 rows 7
+  3 2026-11-22 claud table:c1  det | על 2915 הסימפלקסים = נפח
+  2 2026-11-22 claud head::    מוגדר כמועמד: (φ_n, φ_n+1, ⌊h/7⌋).
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+  1 2026-12-01 claud head::    מוגדר כמועמד: (φ_n, φ_n+1, ⌊h/7⌋), על הגליל ℤ/7 × [1, 39].
+
+Λ distinct 4 rows 10
+  5 2026-11-21 claud table:c0  [col=סמל] הגדרה: { m ∈ ℤ^8 : Σm_i = 36 }, השריג האפיני של Q
+  2  claud head:=    ℤ^8 ∩ aff(Q)`, ו-`|Q ∩ Λ| = C(43,7) = 32,224,114
+  2 2026-11-21 claud head:=    {m ∈ ℤ^8 : Σ_i m_i = 36}: שריג אפיני מדרגה 7.
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+
+σ distinct 3 rows 19
+ 11 2026-12-03 claud table:c0  [col=אסימון] משמעות: השיקוף על מרווחי הימים: σ(h) = 7 − h
+  7 2026-12-02 claud table:c0  [col=סימן] משמעות יחידה: השיקוף `σ(h) = 7 − h` על מרווחי הימים
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+
+λ distinct 5 rows 29
+ 23 2026-11-12 claud head:=    ln(0.5291) = −0.636
+  2 2026-11-30 claud head:=    ln(0.5291) = −0.636.
+  2 2026-11-28 claud dict      שבת ← מצבים עם הרבה פאות הדוקות
+  1 2026-11-13 claud head::    λ_k = x_k − k
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+
+π distinct 3 rows 4
+  2 2026-11-30 claud head:היא  חלוקה נתונה מעמודת segment, ולא נגזרה.
+  1 2026-11-21 claud head::    (m, j) ↦ m, ו־f(m) = |π^-1(m)
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+
+ψ distinct 5 rows 19
+  3 2026-11-28 claud prefix    μx`.") ⏎ w() agent2_examiner_package/earlier_runs/first_pipeline_scripts/render.py:315 claude/R1-blind Mor 2026-11-13 0 ed6ae5
+  3 2026-11-28 claud prefix    μx`.") ⏎ w() ⏎ w("**טענה 11.6 [הוכחה + ספירה מלאה]: D = Δ × שרשרת `{1..7}`, בסדר המכפלה**
+  3 2026-11-28 claud prefix    μx`.") ⏎ w() agent2_examiner_package/final_pipeline/scripts/render.py:350 claude/R1-blind Mor 2026-11-13 0 6018b82958dd7a12cfa
+  3 2026-11-28 claud prefix    μx`.") ⏎ w() examiner_recomputation/scripts/render.py:350 claude/nice-pasteur-w3a30u Mor 2026-11-13 56 b3599ecc91c089176b2a468
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+
+θ distinct 3 rows 4
+  2  claud prefix    העתקת הבסיס `θ(φ, Δ) = (φ + Δ mod 7, ·)` — **מאומתת בזהות על כל 1,748 הקשתות** — ו-`T_b` הוא �
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+  1 2026-11-18 claud prefix    קבוע
+
+ω distinct 1 rows 1
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: יווני
+
+y distinct 40 rows 255
+ 24 2026-12-06 claud prefix    sort(x∪{C}) ו־m = (y_1−1, y_2−y_1, …, 37−y_7) ∈ Q∩Λ
+ 21 2026-12-06 claud prefix    sort(x∪{C}) ו־m=(y_1−1,…,37−y_7)∈Q∩Λ
+ 19 2026-12-06 claud verb      a·day + b mod 7) לכל אחד מהמשתנים z, rank, C, x1, x6 ב-S1 וב-S3: בפלט 3 (2G) הופיע gcd = 7 מול day 
+ 18 2026-12-06 claud prefix    sort(x ⊎ {C}) ו-j הוא האינדקס הראשון שבו y_j = C, היא חד-חד-ערכית
+ 15 2026-12-03 claud verb      a·t + b (mod M)
+ 11 2026-12-03 claud table:c0  [col=אסימון] משמעות: sort(x ∪ {C}), מולטי-קבוצה ממוינת בת 7 איברים
+ 11 2026-12-03 claud table:c1  [col=פונקציה] נוסחה: y = sort(x ∪ {C}) = (y_1 ≤ … ≤ y_7) | רכיבים: מולטי-קבוצה | תכונה: 
+  6 2026-11-21 claud prefix    sort(x ⊎ {C}) ו-j הוא האינדקס הראשון שבו y_j = C, היא חד-חד-ערכית.
+  5 2026-11-21 claud table:c0  [col=סמל] הגדרה: הרשימה הממוינת (בסדר לא יורד) של 7 הערכים x_1, …, x_6, C
+  5 2026-11-21 claud head:=    Π_j(x, C) := (x_1, …, x_j, C, x_j+1, …, x_6).
+  5 2026-12-06 claud prefix    sort(x ∪ {C}) ו-m = (y_1−1, y_2−y_1, …, 37−y_7)
+  4 2026-11-26 claud table:c0  [col=עמודה] סוגי תאים: {int: 14, str: 4544}
+  4 2026-11-26 claud table:c0  [col=קואורדינטה] שווה ל־`k·38/7: אמת
+  4 2026-12-01 claud verb      a·t + b (mod M)`, לכל M > 1, עבור y ∈ {z, rank, C, x_1, x_6, g_0}
+  4 2026-12-06 claud prefix    sort(x ∪ {C})` ו-`m = (y_1−1, y_2−y_1, …, y_7−y_6, 37−y_7)`.
+  4 2026-12-06 claud prefix    sort(x∪{C}) ו־m = (y_1−1, y_2−y_1, …, 37−y_7) ∈ Q∩Λ.
+  4 2026-12-06 claud verb      a·t + b (mod M)` לכל M > 1, עבור y ∈ {z, rank, C, x_1, x_6, g_0}
+  3 2026-12-06 claud verb      a·t + b mod M
+  3 2026-11-13 claud table:c0  ⟦F0.2_cell_types_per_column | {int: 14, str: 4544}⟧
+  3 2026-11-13 claud table:c0  ⟦mg_y_mean | ⟦mg_y_std0_50 | ⟦mg_y_std1_50 | ⟦mg_y_min | ⟦mg_y_max | ⟦mg_y_unobserved_in_range
+  3 2026-11-13 claud table:c0  ⟦F8.15_Delta_mean_x6 | ⟦F8.15_equals_k*38/7_x6 | אמת⟧ | ⟦F8.15_S11_minus_Delta_mean_x6 | ⟦F8.15_S11_minus_Delta_mean
+  2 2026-11-22 claud head:=    sort(x ∪ {C}), m = Φ(x, C) = (y_1−1, y_2−y_1, …, y_7−y_6, 37−y_7) ∈ Q ∩ Λ, כאשר Q = 36Δ_7.
+  2 2026-11-21 claud table:c0  [col=סימן] מה זה: sorted(x + [C]): רב־קבוצה של 7 ערכים מתוך 1..37. ערך אחד יכול להופיע
+  2 2026-11-18 claud table:c1  [col=מזהה] הבדיקה: מגמת זמן y = -0.2680 | פסיקה: משטרים מאוחדים ⛔
+  2 2026-11-18 claud table:c1  [col=מזהה] הבדיקה: "חוק מעבר" y: a = 0.3649, R^2 = 0.1331 | פסיקה: משטרים מאוחדים ⛔
+  2 2026-11-18 claud table:c1  [col=מזהה] הבדיקה: סטטיסטיקה תיאורית y: mean 34.419 | פסיקה: משטרים מאוחדים ⛔
+  2 2026-11-18 claud table:c1  [col=מזהה] פסיקה: משטרים מאוחדים ⛔
+  2 2026-11-14 claud head:=    np.array([seq[t + 1] % q for t in idx], dtype=np.int64)
+  1 2026-11-30 claud head:=    sort(x ∪ {Abc}), j = #{x_k < Abc}, m_0 = y_0 − 1, m_i = y_i − y_i−1, m_7 = 37 − y_6.
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-13 claud table:c0  ⟦mg_y_mean | ⟦mg_y_std1_50 | ⟦mg_y_min | ⟦mg_y_max | ⟦mg_y_unobserved_in_range
+  1 2026-11-10 owner table:c0  [col=עמודה] משוואת מעבר: y_t+1 = 0.3649 \cdot y_t + 21.86
+  1 2026-11-21 claud table:c0  [col=סימן] מה זה: sorted(x + [C]): שבעה ערכים בסדר עולה, ומותר ערך כפול. זו רב־קבוצ
+  1 2026-11-10 owner table:c0  [col=עמודה בהיררכיה] משוואת מעבר רגרסיבית: y_t+1 = 0.3649 \cdot y_t + 21.86
+  1 2026-12-01 claud head:=    sort(x ∪ {C})`, `m = (y_1−1, Δy, 37−y_7) ∈ 36·Δ_7`.
+  1 2026-11-26 claud head:=    tuple(min(v + 2, NA - 6 + kk + 1) for kk, v in enumerate(x))
+  1 2026-11-26 claud head:=    np.sort((NA + 2) - x)
+  1 2026-11-26 claud head:=    x.copy()
+  1 2026-12-01 claud head:=    sorted(list(r['x'])+[r['C']])
+  1 2026-11-19 claud head:=    sort(x ∪ {Abc}) היא קבוצה של 7 מתוך [N_r].
+
+d distinct 36 rows 226
+ 17 2026-12-06 claud verb      0 (mod \\|D\\|), חיפוש מלא לכל המקדמים עם \\|a\\|, \\|b\\|, \\|c\\| ≤ 16, בבנייה ואחר כך בבד
+ 10 2026-11-12 claud head:=    Abc − 1, בטווח 0..K − 1
+ 10 2026-11-13 claud verb      0 (mod \|D\|), חיפוש מלא לכל המקדמים עם \|a\|, \|b\|, \|c\| ≤ 16, בבנייה ואחר כך בבדיקה
+  9 2026-11-28 claud verb      0 (mod ∣D∣), מנייה מלאה עם ∣a∣,∣b∣,∣c∣ ≤ 16 (ספירה מלאה)
+  9 2026-11-28 claud verb      0 (mod ∣D∣), מנייה מלאה לכל המקדמים עם ∣a∣,∣b∣,∣c∣ ≤ 16
+  8 2026-11-27 claud verb      0 (mod |D|), מנייה מלאה לכל המקדמים עם |a|,|b|,|c| ≤ 16
+  8 2026-11-27 claud verb      0 (mod |D|), מנייה מלאה עם |a|,|b|,|c| ≤ 16 (ספירה מלאה)
+  8 2026-12-06 claud verb      0 (mod \\
+  7 2026-11-24 claud verb      0 (mod \
+  3 2026-11-19 claud head:=    1:     9 unknowns -> more equations than unknowns (falsifiable)
+  3 2026-11-19 claud head:=    2:    45 unknowns -> more equations than unknowns (falsifiable)
+  3 2026-11-19 claud head:=    3:   165 unknowns -> more equations than unknowns (falsifiable)
+  3 2026-11-19 claud head:=    5:  1287 unknowns -> more equations than unknowns (falsifiable)
+  3 2026-11-19 claud head:=    6:  3003 unknowns -> unknowns >= equations (any data fit
+  3 2026-11-28 claud verb      0 (mod \∣D\∣), חיפוש מלא לכל המקדמים עם \∣a\∣, \∣b\∣, \∣c\∣ ≤ 16, בבנייה ואחר כ�
+  2 2026-11-19 claud head:=    1: fibres with more transitions than unknowns (falsifiable inside the fibre): 22
+  2 2026-11-19 claud head:=    2: monomials M=   45
+  2 2026-11-19 claud head:=    3: monomials M=  165
+  2 2026-11-19 claud head:=    5: monomials M= 1287
+  2 2026-12-02 claud head::    [מופרך] בכל משטר פרט ל-S2, עם זוג סותר (למשל S1: מפתח (j=0, φ=2, h=7, R) נותן j_n+1 = 6 ב-
+  2 2026-11-12 claud head:=    Abc − 1 = 1
+  2 2026-11-12 claud head:=    z mod K = 37,262,200 mod 39 = 1 → Abc = 2
+  2 2026-11-14 claud head:=    -(a * arr[0][0] + b * arr[0][1] + c * arr[0][2])
+  2 2026-11-18 claud head:=    Rata Die לכל רשומה, ומילת הפערים בימים.
+  2 2026-11-26 claud head:=    5: 1,287 נעלמים, פחות מ־1,748 המשוואות, ולכן החוק ניתן להפרכה.
+  2 2026-11-26 claud head:=    6: 3,003 נעלמים, יותר מהמשוואות (M-B189, M-B190).
+  2 2026-11-27 claud verb      0: מקדמים ≤16 – 0 יחסים לכל מודולוס
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-20 claud table:c0  [col=משתנה] הגדרה: מספר היום (Rata Die) של התאריך
+  1 2026-11-19 claud head:=    2: certificate size 46x46
+  1 2026-11-28 claud verb      0 (mod |𝒟|), חיפוש מלא על כל המקדמים עם |a|, |b|, |c| ≤ 16, בחלק הבנייה ואחר כך בחל�
+  1 2026-11-26 claud head:=    int(c['s'].duplicated(COLS + ['Abc']).sum())
+  1 2026-11-26 claud head:=    bareiss_det(sub.tolist())
+  1 2026-11-26 claud head:=    [b - a for a, b in zip(x, y)]
+  1 2026-11-26 claud head:=    df[df.segment == sg]
+  1 2026-11-26 claud head:=    np.diff(m)
+
+c distinct 12 rows 341
+ 27 2026-11-28 claud prefix    משבצת, פער או d mod m
+ 19 2026-12-06 claud verb      c + k (mod 7), וגם c' ≡ aᵀs + αc + β (mod 7)
+  7 2026-12-03 claud table:c0  [col=רכיב] הגדרה: מחלקת המעבר בזמן: c = (φ_n, φ_n+1, ⌊h_n/7⌋). ב-§4.10, φ = t mod 7 עם שמות
+  3 2026-12-06 claud verb      0) נספרו בריצה הראשונה ותוקנו (REPORT_investigation2:98
+  2 2026-12-03 claud head:=    [x.strip() for x in re.split(r"(?<!\\)\|", l.strip().strip("|"))]
+  2 2026-12-03 claud head:=    Counter(st(l) for l in rows)
+  2 2026-11-18 claud head:is   w a coordinate of the table's D = Delta x [7]? ---
+  2 2026-12-03 claud head:=    R(z[TR1[0]]) ^ z[TR1[0] + 1]
+  1 2026-12-06 claud table:c1  [col=סמל] סוג: אות לטינית (עם קישוט, או בודדת בהקשר מתמטי)
+  1 2026-11-26 claud head:=    ctx()
+  1 2026-11-19 claud verb      c + k (mod 7) לכל k, ו־c' ≡ wᵀs + αc + β (mod 7)
+  1 2026-12-01 claud head:=    [int(r['Abc'])-1 for r in R]
+

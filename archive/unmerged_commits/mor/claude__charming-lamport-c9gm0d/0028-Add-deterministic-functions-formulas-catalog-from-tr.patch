@@ -1,0 +1,780 @@
+From 2db15438cad2d0e12526b4924d688c93631c4d4a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 7 Dec 2026 06:27:04 +0000
+Subject: [PATCH 28/30] Add deterministic functions/formulas catalog from
+ truth_v2 (per-regime, no population mixing)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbJwUkzs6MXAW5VsmG4
+---
+ reports/deterministic_catalog.zip             | Bin 0 -> 38695 bytes
+ reports/deterministic_catalog/CATALOG.md      | 135 +++++++++++++++++
+ .../DETERMINISTIC_CATALOG.tsv                 |  49 +++++++
+ .../EXCLUDED_MIXED_POPULATIONS.tsv            |  30 ++++
+ .../VERDICTS_PER_POPULATION.tsv               | 102 +++++++++++++
+ .../deterministic_catalog/build_catalog.py    | 137 ++++++++++++++++++
+ .../deterministic_catalog/by_regime/S1.tsv    |  10 ++
+ .../deterministic_catalog/by_regime/S10.tsv   |  10 ++
+ .../deterministic_catalog/by_regime/S11.tsv   |  10 ++
+ .../deterministic_catalog/by_regime/S2.tsv    |  10 ++
+ .../deterministic_catalog/by_regime/S3.tsv    |  10 ++
+ .../deterministic_catalog/by_regime/S4.tsv    |  10 ++
+ .../deterministic_catalog/by_regime/S5.tsv    |  10 ++
+ .../deterministic_catalog/by_regime/S6.tsv    |  10 ++
+ .../deterministic_catalog/by_regime/S7.tsv    |  10 ++
+ .../deterministic_catalog/by_regime/S8.tsv    |  10 ++
+ .../deterministic_catalog/by_regime/S9.tsv    |  10 ++
+ .../deterministic_catalog/by_regime/SPACE.tsv |   3 +
+ reports/deterministic_catalog/make_md.py      |  50 +++++++
+ 19 files changed, 616 insertions(+)
+ create mode 100644 reports/deterministic_catalog.zip
+ create mode 100644 reports/deterministic_catalog/CATALOG.md
+ create mode 100644 reports/deterministic_catalog/DETERMINISTIC_CATALOG.tsv
+ create mode 100644 reports/deterministic_catalog/EXCLUDED_MIXED_POPULATIONS.tsv
+ create mode 100644 reports/deterministic_catalog/VERDICTS_PER_POPULATION.tsv
+ create mode 100644 reports/deterministic_catalog/build_catalog.py
+ create mode 100644 reports/deterministic_catalog/by_regime/S1.tsv
+ create mode 100644 reports/deterministic_catalog/by_regime/S10.tsv
+ create mode 100644 reports/deterministic_catalog/by_regime/S11.tsv
+ create mode 100644 reports/deterministic_catalog/by_regime/S2.tsv
+ create mode 100644 reports/deterministic_catalog/by_regime/S3.tsv
+ create mode 100644 reports/deterministic_catalog/by_regime/S4.tsv
+ create mode 100644 reports/deterministic_catalog/by_regime/S5.tsv
+ create mode 100644 reports/deterministic_catalog/by_regime/S6.tsv
+ create mode 100644 reports/deterministic_catalog/by_regime/S7.tsv
+ create mode 100644 reports/deterministic_catalog/by_regime/S8.tsv
+ create mode 100644 reports/deterministic_catalog/by_regime/S9.tsv
+ create mode 100644 reports/deterministic_catalog/by_regime/SPACE.tsv
+ create mode 100644 reports/deterministic_catalog/make_md.py
+
+diff --git a/reports/deterministic_catalog.zip b/reports/deterministic_catalog.zip
+new file mode 100644
+index 0000000..8a9cb20
+Binary files /dev/null and b/reports/deterministic_catalog.zip differ
+diff --git a/reports/deterministic_catalog/CATALOG.md b/reports/deterministic_catalog/CATALOG.md
+new file mode 100644
+index 0000000..1204b59
+--- /dev/null
++++ b/reports/deterministic_catalog/CATALOG.md
+@@ -0,0 +1,135 @@
++# קטלוג הפונקציות והנוסחאות הדטרמיניסטיות (מקור: truth_v2 בלבד)
++
++**הקריטריון לפי תוכן ולא לפי תווית:** אובייקט נחשב דטרמיניסטי אם לכל קלט יש פלט אחד בדיוק. זה כולל פונקציה, נוסחה סגורה, זהות ונסיגה n→n+1.
++
++הקורפוס נתן לחלק מהאובייקטים האלה את התווית "חוק", לחלק "אסימון", ולחלק "לא מסווג". זה לא משנה את התוכן: כולם דטרמיניסטיים.
++
++**כלל האוכלוסיות:**
++- כל פסק דין מופיע רק בשורה של האוכלוסייה שלו (S1…S11 בנפרד, או SPACE).
++- לא מוזגו משטרים ולא חושב שום סיכום על פני כמה משטרים.
++- אוכלוסיות מעורבבות (POP-ALL, GRP-S9-S7-S2, POP-Z1966, מעברים 4557/4547 מאוחדים) הוצאו לקובץ נפרד וסומנו "לא בשימוש".
++
++**לא בוצע חישוב חדש.** כל ערך ופסק דין מועתקים מתוך TRUTH.json, MEANING_POPULATION_PAIRS.tsv ו-INVENTORY.tsv.
++
++סה״כ: 48 אובייקטים, 101 פסקי דין באוכלוסייה יחידה, 29 פסקי דין באוכלוסייה מעורבבת (הוצאו).
++
++## 1. הקטלוג
++
++| # | שם | תווית לפי תוכן | הגדרה (קלט → פלט) | רכיבים/אסימונים | התווית שהקורפוס נתן | meaning_row_id |
++|---|---|---|---|---|---|---|
++| DT01 | φ — היום בשבוע | פונקציה דטרמיניסטית | φ: t ↦ t mod 7 ∈ ℤ/7 (ראשון = 0, קנוני) | t (תאריך/מניית ימים), mod 7, ℤ/7 | אסימון | MEA-5893cbea MEA-80800876 |
++| DT02 | h — מרווח הימים | פונקציה דטרמיניסטית | h_n = t_{n+1} − t_n | t_n, t_{n+1}, חיסור | אסימון | לא מסווג | MEA-a56df740 MEA-86db7901 MEA-0799a523 |
++| DT03 | Z1 / D2 — משוואת היום בשבוע | נוסחת נסיגה דטרמיניסטית (מעבר n→n+1) | φ_{n+1} ≡ φ_n + h_n (mod 7) | φ_n, φ_{n+1}, h_n, mod 7 | אסימון | חוק | MEA-576a59fe MEA-cc968b07 MEA-1a5a6d62 |
++| DT04 | Z2 — משוואת היום בשבוע (ניסוח מזהה) | נוסחת נסיגה דטרמיניסטית (מעבר n→n+1) | φ_{n+1} = (φ_n + h_{n+1}) mod 7 | φ_n, h_{n+1}, mod 7 | חוק | MEA-54c6216b |
++| DT05 | h mod 7 — שארית המרווח | נוסחה דטרמיניסטית (משוואה/זהות) | h ≡ φ_{n+1} − φ_n (mod 7) | h, φ_n, φ_{n+1} | אסימון | MEA-6a114e31 |
++| DT06 | פירוק h = r + 7w | נוסחה דטרמיניסטית (משוואה/זהות) | r_n = (φ_{n+1} − φ_n) mod 7 ; h = r + 7w | r_n, w_n, φ, 7 | אסימון | MEA-280db702 MEA-7d45f7f5 |
++| DT07 | q — שבועות שלמים | פונקציה דטרמיניסטית | q = ⌊h/7⌋ | h, ⌊·⌋, 7 | אסימון | MEA-344defd0 |
++| DT08 | φ⁺ = φ + h⁺ − 7k | נוסחה דטרמיניסטית (משוואה/זהות) | φ⁺ = φ + h⁺ − 7k (k = מספר השבועות) | φ, h⁺, k | אסימון | MEA-717ecfa0 |
++| DT09 | σ — שיקוף מרווחי הימים | פונקציה דטרמיניסטית | σ(h) = 7 − h | h, 7 | אסימון | MEA-38e32a14 |
++| DT10 | θ_cal — מפת לוח השנה | נוסחת נסיגה דטרמיניסטית (מעבר n→n+1) | d_{n+1} = θ_cal(d_n) (שלישי/שבת) | d_n, θ_cal | אסימון | חוק | MEA-ae8ad0cf MEA-ca9787a0 |
++| DT11 | r — פונקטור הזמן (משטר כפונקציה של הזמן) | פונקציה דטרמיניסטית | r: t ↦ r(t) ∈ {S1..S11} | t, S1..S11 | אסימון | MEA-0a92d880 |
++| DT12 | π — פונקציית מדרגות של המשטרים | פונקציה דטרמיניסטית | π: T → {S1 < … < S11}, מונוטונית | T, S1..S11, סדר | אסימון | MEA-2901d2dc MEA-d254f832 |
++| DT13 | A1 — אירועי האיפוס כפונקציה של הזמן בלבד | פונקציה דטרמיניסטית | אירועי איפוס = פונקציה של t בלבד (A1a/A1b) | t, גבולות משטר, הפסקות h | חוק | MEA-9f9850ad |
++| DT14 | 𝒯 — שכבת הזמן (וקטור רכיבים) | רכיב/אסימון של נוסחה דטרמיניסטית | (t_n, φ_n, h_n, hd_n, week, class, id_n) — כל רכיב נגזר מ-t | t_n, φ_n, h_n, hd_n, week, class, id_n | אסימון | MEA-229017e2 MEA-112895b2 |
++| DT15 | cls — מחלקת הזמן | פונקציה דטרמיניסטית | cls = (φ_n → φ_{n+1}), למשל Tue→Sat | φ_n, φ_{n+1} | לא מסווג | MEA-77f291bd |
++| DT16 | g — מפת השבוע | פונקציה דטרמיניסטית | week map g | φ, שבוע | אסימון | MEA-139986f1 |
++| DS01 | z — קידוד המצב / M4 | נוסחה דטרמיניסטית (משוואה/זהות) | z mod 7 = C − 1 ; ΔC ≡ Δz (mod 7) | z, C, Δ, mod 7 | חוק | MEA-439575cb MEA-0d27d610 |
++| DS02 | Φ — המיזוג (וקטור הפערים) | פונקציה דטרמיניסטית | Φ: (x, C) ↦ m ∈ 36Δ_7 ⊂ ℤ^8 | x (שישייה), C, m | אסימון | MEA-1e3175ab MEA-6ecc62fa MEA-8165f183 |
++| DS03 | Φ — ניסוח y | פונקציה דטרמיניסטית | Φ: (x, C) ↦ y = sort(x ∪ {C}) | x, C, sort, ∪ | אסימון | MEA-08367b37 MEA-4f5dbb7e MEA-bbfca21e |
++| DS04 | Ψ = (Φ, j) — הביג׳קציה / חוק S1 | פונקציה דטרמיניסטית | Ψ: (x, C) ↦ (m, j), חח״ע ועל | Φ, j, m | אסימון | חוק | MEA-7dd89941 MEA-8a870152 MEA-8c476f16 |
++| DS05 | π — הטלה | פונקציה דטרמיניסטית | π(m, j) = m ; π∘Ψ = Φ | m, j | אסימון | MEA-cedd4f39 |
++| DS06 | τ — שחזור y מ-m | פונקציה דטרמיניסטית | τ: m ↦ y, y_k = 1 + Σ_{i<k} m_i | m, Σ | אסימון | MEA-c3a7a046 |
++| DS07 | j — מיקום C | פונקציה דטרמיניסטית | j = #{k : x_k < C} | x_k, C, # | אסימון | MEA-622a8fb3 |
++| DS08 | g — וקטור הפערים של x | פונקציה דטרמיניסטית | g: x ↦ g ∈ ℤ^7 | x | אסימון | לא מסווג | MEA-a9e440a7 MEA-d065d8ee |
++| DS09 | s — וקטור ה-slack / Σs | נוסחה דטרמיניסטית (משוואה/זהות) | s_0 = x_1 − 1, …; Σs = N_A − 6 | x, N_A, Σ | אסימון | לא מסווג | MEA-9f99c57c MEA-6b399903 MEA-d8f871a5 |
++| DS10 | μ — שיקוף הערכים | פונקציה דטרמיניסטית | μ_x(v) = N_A + 1 − v | v, N_A | אסימון | MEA-a7b388ab |
++| DS11 | colex(μx x) — תיקון F1 | נוסחה דטרמיניסטית (משוואה/זהות) | colex(μx x) = C − 1 − lex(x), C = |Δ| | colex, lex, μx, C=|Δ| | אסימון | לא מסווג | MEA-7a4bea00 MEA-dc63cbec |
++| DS12 | T_can — עוקב קנוני | פונקציה דטרמיניסטית | T_can(z) = (z + 1) mod |𝒟| | z, |𝒟| | לא מסווג | MEA-3dff76d6 |
++| DS13 | L1 — צעד | נוסחה דטרמיניסטית (משוואה/זהות) | v_n = m_{n+1} − m_n ∈ A_7 (Σv = 0) | m_n, m_{n+1}, A_7 | חוק | MEA-9acdc55a |
++| DS14 | λ / rank — דרגה בסריג | פונקציה דטרמיניסטית | λ_k = x_k − k ; rank = Σ(x_k − k) | x_k, k, Σ | אסימון | לא מסווג | MEA-d452a9ff MEA-a4bdfceb MEA-e784df0f |
++| DS15 | ρ — סיבוב | פונקציה דטרמיניסטית | ρ: x ↦ x + 1 (mod 37) | x, mod 37 | אסימון | MEA-3f137d16 |
++| DS16 | h* — וקטור Ehrhart | נוסחה דטרמיניסטית (משוואה/זהות) | h_k = Σ_i (−1)^i C(d+1, i) L(k − i) | d, L, C(·,·) | אסימון | MEA-f50b0bf5 |
++| DS17 | Δ / δ — אופרטור הפרש | פונקציה דטרמיניסטית | Δu = u_{n+1} − u_n (Δx, Δz, ΔC, Δg) | u_n, u_{n+1} | אסימון | MEA-37dfee0c MEA-dc9e5742 |
++| DS18 | F4 — Gap_Sum_Identity | נוסחה דטרמיניסטית (משוואה/זהות) | Gap_Sum_Identity (ערך 36 מול 38 לפי מוסכמת המרווחים) | g/m, Σ | לא מסווג | MEA-54aafec5 |
++| DS19 | F1 — Total_Phase_Space | נוסחה דטרמיניסטית (משוואה/זהות) | Total_Phase_Space = |Δ|·7 = 16,273,488 | |Δ|, 7 | אסימון | לא מסווג | MEA-1880022b MEA-17919f27 MEA-31160cba |
++| DS20 | D2 — צעד השריג e0−e6 | פונקציה דטרמיניסטית | צעד e0 − e6 (wrapping) | e0, e6 | לא מסווג | MEA-c6d1ced0 |
++| DD01 | T1 — העתקת העוקב על z | פונקציה דטרמיניסטית | f = {z_i ↦ z_{i+1}}, משחזרת 327/327 | z_i, z_{i+1} | אסימון | לא מסווג | MEA-d35f7f86 MEA-16cfd0eb |
++| DD02 | δ_A / λ_A — אוטומט | פונקציה דטרמיניסטית | δ_A: Q × Σ → Q ; q_{n+1} = δ_A(q_n, σ) ; λ_A פלט | Q, Σ, Γ=D, q, σ | אסימון | MEA-4cbb49f6 MEA-c38d701e MEA-e5987612 MEA-22fcd516 MEA-0394e534 MEA-dc0edb0a MEA-b04eb350 |
++| DD03 | Θ(b,x) — מכפלה משופעת | פונקציה דטרמיניסטית | Θ(b, x) = (θ(b), T_b(x)) על 𝓑 × 𝒟 | b, x, θ, T_b | אסימון | MEA-528b076e |
++| DD04 | T — אופרטור מעבר | נוסחת נסיגה דטרמיניסטית (מעבר n→n+1) | x_{n+1} = T(x_n, u_n) | x_n, u_n | אסימון | MEA-8c70e4ae |
++| DD05 | τ_h — פעולת הזמן | פונקציה דטרמיניסטית | τ: (T, +) → End(S), h ↦ τ_h | T, S, h | אסימון | MEA-346bd3a3 |
++| DD06 | G1 — כלל המעבר על m | נוסחת נסיגה דטרמיניסטית (מעבר n→n+1) | m_{n+1} = g(m_n, c_n, cls_{n+1}, 𝒞_{n+1}) | m_n, c_n, cls, 𝒞 | לא מסווג | MEA-974301c6 |
++| DD07 | D1 / Γ ≡ Θ — פונקציית המעבר | פונקציה דטרמיניסטית — קיימת לפי חוק, צורה מפורשת לא נקבעה בקבצים | s_{n+1} = Γ(H_n, t_{n+1}) ∈ Ω | H_n, t_{n+1}, s, Ω | אסימון | חוק | MEA-465c8e58 MEA-7c387d8c MEA-78a8c05e MEA-5a587dfa MEA-ecd3c37b |
++| DD08 | T4 — "אין F עם x_{n+1}=F(x_n)" | טענת אי-קיום של פונקציה דטרמיניסטית (מסומנת, לא מוחקת את הקיימות) | טענה: לא קיימת F: 𝒳 → 𝒳 על x בלבד | F, x_n | לא מסווג | MEA-148c938c |
++| DX01 | φ = (t − 5) mod 7 (E5) | מוסכמה חלופית של אותה פונקציה — נפסלה/לא קנונית | φ = (t − 5) mod 7 | t, 5, mod 7 | אסימון | לא מסווג | MEA-fe3e99d0 MEA-579ee612 |
++| DX02 | φ = d mod 7, שלישי = 0 | מוסכמה חלופית של אותה פונקציה — נפסלה/לא קנונית | φ = d mod 7 | d, mod 7 | אסימון | MEA-f71fe69b |
++| DX03 | φ לפי הגדרה 2.1, שני = 0 | מוסכמה חלופית של אותה פונקציה — נפסלה/לא קנונית | φ, שני = 0 | t, mod 7 | אסימון | MEA-54cdb47d |
++| DX04 | φ = ימים מ-2011-03-01 mod 7 | מוסכמה חלופית של אותה פונקציה — נפסלה/לא קנונית | φ = (t − 2011-03-01) mod 7 | t, mod 7 | אסימון | MEA-fd4ea220 |
++
++## 2. פסקי דין לפי משטר — כל משטר בעמודה נפרדת, בלי מיזוג
++
++| אובייקט | בדיקה | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 | S10 | S11 |
++|---|---|---|---|---|---|---|---|---|---|---|---|---|
++| DS01 | MEA-0d27d610 | PARTIAL 7/170 | REFUTED 0/3 | PARTIAL 14/521 | PARTIAL 7/230 | PARTIAL 39/230 | PARTIAL 3/147 | PARTIAL 49/354 | PARTIAL 6/384 | PARTIAL 61/549 | PARTIAL 31/221 | ANALYTIC IDENTITY 1749/1749 |
++| DS01 | MEA-0d27d610/dz_dC | PARTIAL 21/169 | PARTIAL 1/2 | PARTIAL 73/520 | PARTIAL 35/229 | ANALYTIC IDENTITY 229/229 | PARTIAL 27/146 | ANALYTIC IDENTITY 353/353 | PARTIAL 44/383 | PARTIAL 80/548 | PARTIAL 22/220 | ANALYTIC IDENTITY 1748/1748 |
++| DS01 | MEA-439575cb | PARTIAL 7/170 | REFUTED 0/3 | PARTIAL 14/521 | PARTIAL 7/230 | PARTIAL 39/230 | PARTIAL 3/147 | PARTIAL 49/354 | PARTIAL 6/384 | PARTIAL 61/549 | PARTIAL 31/221 | ANALYTIC IDENTITY 1749/1749 |
++| DS01 | MEA-439575cb/dz_dC | PARTIAL 21/169 | PARTIAL 1/2 | PARTIAL 73/520 | PARTIAL 35/229 | ANALYTIC IDENTITY 229/229 | PARTIAL 27/146 | ANALYTIC IDENTITY 353/353 | PARTIAL 44/383 | PARTIAL 80/548 | PARTIAL 22/220 | ANALYTIC IDENTITY 1748/1748 |
++| DS09 | MEA-6b399903 | ערך אחר (לא 31) 170/170; | ערך אחר (לא 31) 3/3; | ערך אחר (לא 31) 521/521; | ערך אחר (לא 31) 230/230; | ערך אחר (לא 31) 230/230; | ערך אחר (לא 31) 147/147; | ערך אחר (לא 31) 354/354; | ערך אחר (לא 31) 384/384; | ערך אחר (לא 31) 549/549; | ANALYTIC IDENTITY 221/221; | ANALYTIC IDENTITY 1749/1749; |
++| DS09 | MEA-d8f871a5 | ערך אחר (לא 31) 170/170; | ערך אחר (לא 31) 3/3; | ערך אחר (לא 31) 521/521; | ערך אחר (לא 31) 230/230; | ערך אחר (לא 31) 230/230; | ערך אחר (לא 31) 147/147; | ערך אחר (לא 31) 354/354; | ערך אחר (לא 31) 384/384; | ערך אחר (לא 31) 549/549; | ANALYTIC IDENTITY 221/221; | ANALYTIC IDENTITY 1749/1749; |
++| DT03 | MEA-576a59fe | ANALYTIC IDENTITY 169/169 | ANALYTIC IDENTITY 2/2 | ANALYTIC IDENTITY 520/520 | ANALYTIC IDENTITY 229/229 | ANALYTIC IDENTITY 229/229 | ANALYTIC IDENTITY 146/146 | ANALYTIC IDENTITY 353/353 | ANALYTIC IDENTITY 383/383 | ANALYTIC IDENTITY 548/548 | ANALYTIC IDENTITY 220/220 | ANALYTIC IDENTITY 1748/1748 |
++| DT03 | MEA-cc968b07 | ANALYTIC IDENTITY 169/169 | ANALYTIC IDENTITY 2/2 | ANALYTIC IDENTITY 520/520 | ANALYTIC IDENTITY 229/229 | ANALYTIC IDENTITY 229/229 | ANALYTIC IDENTITY 146/146 | ANALYTIC IDENTITY 353/353 | ANALYTIC IDENTITY 383/383 | ANALYTIC IDENTITY 548/548 | ANALYTIC IDENTITY 220/220 | ANALYTIC IDENTITY 1748/1748 |
++| DT04 | MEA-54c6216b | ANALYTIC IDENTITY 169/169 | ANALYTIC IDENTITY 2/2 | ANALYTIC IDENTITY 520/520 | ANALYTIC IDENTITY 229/229 | ANALYTIC IDENTITY 229/229 | ANALYTIC IDENTITY 146/146 | ANALYTIC IDENTITY 353/353 | ANALYTIC IDENTITY 383/383 | ANALYTIC IDENTITY 548/548 | ANALYTIC IDENTITY 220/220 | ANALYTIC IDENTITY 1748/1748 |
++
++פסקי דין על SPACE (אובייקט מתמטי, ללא רשומות):
++
++- DS19 MEA-17919f27: MATCH — המספר '16,273,488' חושב מחדש: |Δ| · 7 = 16,273,488; ציטוטים מאומתים 6/6
++- DS19 MEA-31160cba: MATCH — המספר '16,273,488' חושב מחדש: |Δ| · 7 = 16,273,488; ציטוטים מאומתים 6/6
++
++## 3. פסקי דין שהוצאו כי האוכלוסייה מעורבבת (לא בשימוש)
++
++| אובייקט | בדיקה | אוכלוסייה | פסק דין |
++|---|---|---|---|
++| DT03 | MEA-576a59fe | POP-ALL | ANALYTIC IDENTITY |
++| DT03 | MEA-576a59fe | POP-Z1966 | ANALYTIC IDENTITY |
++| DT03 | MEA-576a59fe | GRP-S9-S7-S2 | ANALYTIC IDENTITY |
++| DT03 | MEA-cc968b07 | POP-ALL | ANALYTIC IDENTITY |
++| DT03 | MEA-cc968b07 | POP-Z1966 | ANALYTIC IDENTITY |
++| DT03 | MEA-cc968b07 | GRP-S9-S7-S2 | ANALYTIC IDENTITY |
++| DT04 | MEA-54c6216b | POP-ALL | ANALYTIC IDENTITY |
++| DT04 | MEA-54c6216b | POP-Z1966 | ANALYTIC IDENTITY |
++| DT04 | MEA-54c6216b | GRP-S9-S7-S2 | ANALYTIC IDENTITY |
++| DT13 | MEA-9f9850ad | POP-ALL | [נקבע] |
++| DS01 | MEA-439575cb | POP-ALL | PARTIAL |
++| DS01 | MEA-439575cb/dz_dC | POP-ALL | PARTIAL |
++| DS01 | MEA-439575cb | POP-Z1966 | ANALYTIC IDENTITY |
++| DS01 | MEA-439575cb | GRP-S9-S7-S2 | PARTIAL |
++| DS01 | MEA-439575cb/dz_dC | POP-Z1966 | ANALYTIC IDENTITY |
++| DS01 | MEA-439575cb/dz_dC | GRP-S9-S7-S2 | PARTIAL |
++| DS01 | MEA-0d27d610 | POP-ALL | PARTIAL |
++| DS01 | MEA-0d27d610/dz_dC | POP-ALL | PARTIAL |
++| DS01 | MEA-0d27d610 | POP-Z1966 | ANALYTIC IDENTITY |
++| DS01 | MEA-0d27d610 | GRP-S9-S7-S2 | PARTIAL |
++| DS01 | MEA-0d27d610/dz_dC | POP-Z1966 | ANALYTIC IDENTITY |
++| DS01 | MEA-0d27d610/dz_dC | GRP-S9-S7-S2 | PARTIAL |
++| DS09 | MEA-6b399903 | POP-ALL | ערך אחר (לא 31) |
++| DS09 | MEA-6b399903 | POP-Z1966 | ערך אחר (לא 31) |
++| DS09 | MEA-6b399903 | GRP-S9-S7-S2 | ערך אחר (לא 31) |
++| DS09 | MEA-d8f871a5 | POP-ALL | ערך אחר (לא 31) |
++| DS09 | MEA-d8f871a5 | POP-Z1966 | ערך אחר (לא 31) |
++| DS09 | MEA-d8f871a5 | GRP-S9-S7-S2 | ערך אחר (לא 31) |
++| DD07 | MEA-465c8e58 | POP-ALL | [נקבע] |
++
++## 4. הערות לפי התוכן
++- **DT13 (A1) ו-DD07 (D1/Γ):** שניהם קיימים כפונקציות דטרמיניסטיות לפי החוק. הבדיקה היחידה שלהם ב-TRUTH.json היא על POP-ALL, ולכן היא הוצאה. A1 עוסק בגבולות בין משטרים, כך שמטבעו הוא חוצה משטרים. ל-D1/Γ לא נקבעה בקבצים צורה מפורשת.
++- **DS01 (M4: z mod 7 = C − 1):** מתקיים 1749/1749 ב-S11. ב-S2 הוא נפסל (0/3), ובשאר המשטרים הוא חלקי. הבדיקה הופעלה כמו שהיא על כל משטר; ראו את הטבלה בסעיף 2. החוק מוגדר על K = 7.
++- **DS09 (Σs = N_A − 6):** הזהות מתקיימת בכל משטר בנפרד. הערך 31 שבניסוח המקורי נכון רק במשטרים שבהם N_A = 37, כלומר S10 ו-S11.
++- **DX01–DX04:** אלה מוסכמות חלופיות של אותה פונקציה φ. הן לא פונקציות אחרות. המוסכמה הקנונית היא DT01 (ראשון = 0).
++- **DD08 (T4):** הטענה היא שלא קיימת פונקציה על x בלבד. היא נרשמה כטענה, והיא לא מבטלת את הפונקציות על המצב המלא (DS02–DS04, DD01).
++- **DT01:** הציטוט המילולי ב-INVENTORY לאותה שורה מתאר את המוסכמה "שלישי = 0" (d_t). זה סותר את שם המשמעות "ראשון = 0", והציטוט מובא בקובץ ה-TSV כמו שהוא.
++
++## 5. קבצים
++- `DETERMINISTIC_CATALOG.tsv`: שורה לכל אובייקט, כולל כינויים, אוכלוסיות מוצהרות וציטוטים מילוליים.
++- `VERDICTS_PER_POPULATION.tsv`: פסקי דין באוכלוסייה יחידה בלבד.
++- `by_regime/S1.tsv … S11.tsv, SPACE.tsv`: קובץ נפרד לכל משטר.
++- `EXCLUDED_MIXED_POPULATIONS.tsv`: פסקי הדין שהוצאו.
++- `build_catalog.py`, `make_md.py`: הסקריפטים.
+diff --git a/reports/deterministic_catalog/DETERMINISTIC_CATALOG.tsv b/reports/deterministic_catalog/DETERMINISTIC_CATALOG.tsv
+new file mode 100644
+index 0000000..8ae2030
+--- /dev/null
++++ b/reports/deterministic_catalog/DETERMINISTIC_CATALOG.tsv
+@@ -0,0 +1,49 @@
++cat_id	name	content_label	definition	components	corpus_label_given	aliases_in_corpus	meaning_row_ids	declared_populations	verified_rows_single_regime	verbatim_quotes	missing_ids
++DT01	φ — היום בשבוע	פונקציה דטרמיניסטית	φ: t ↦ t mod 7 ∈ ℤ/7 (ראשון = 0, קנוני)	t (תאריך/מניית ימים), mod 7, ℤ/7	אסימון	φ: φ = t mod 7, ראשון = 0 (הקנוני) ‖ φ: φ = היום בשבוע (ללא מוסכמה מפורשת)	MEA-5893cbea MEA-80800876	OTHER:1748-מעברים-ב-S11 [משטר יחיד] ; POP-ALL [מעורבב — כמה משטרים יחד (לא בשימוש)] ; OTHER:R1..R9 [חלוקה אחרת R1..R9 (לא S1..S11)] ; OTHER:SYS/2505 [לא ממופה למשטר בקבצים]	0	[MEA-5893cbea] | φ_t | d_t mod 7, כאשר d_t הוא מספר הימים מיום שלישי 2026-11-03. שלישי = 0, שבת = 4 | ℤ/7 | @ Mor:Titi:branch_docs/Mor/upbeat-brown-osjnq5/system_identity/system_identity_package.zip :: REPORT.md:35 ‖ [MEA-80800876] | **המבנה האלגברי** | **גרופואיד הפעולה של (ℤ, +) על ℤ/7.** העצמים הם הפאזות, החיצים הם האורכים, וההרכבה היא חיבור: (φ, a) ואחריה (φ+a, b) שווה ל־(φ, a+b). העתקת הסיום Δ ↦ Δ mod 7 היא הומומורפיזם. | ההרכבה נבדקה על כל 1,747 הזוגות העוקבים, והחיבוריות נבדקה על כל זוגות האורכים 1..39 (A1). | @ Mor:Tit	
++DT02	h — מרווח הימים	פונקציה דטרמיניסטית	h_n = t_{n+1} − t_n	t_n, t_{n+1}, חיסור	אסימון | לא מסווג	h: h_n = t_{n+1} − t_n (מרווח הימים) ‖ פער: פער = פער זמן בין רשומות (h, Δ ימים) / הפסקה ‖ Δ: Δ = מרווח ימים (Δ ≥ 7, Δ_{t+1})	MEA-a56df740 MEA-86db7901 MEA-0799a523	UNSCOPED [ללא אוכלוסייה (הגדרה)] ; POP-S11 [משטר יחיד]	0	"[MEA-a56df740] • D4. זיכרון בשעון הימים (3.6): ברוב הימים אין רשומה. אני מציע להשתמש בערכים ב־d−h עבור ההפרשים השכיחים ביותר. לאשר? @ Mor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0055.txt:11 ‖ [MEA-86db7901] ב סכמת Johnson: מספר המספרים המשותפים לשני צירופים, מ־0 עד 6 ההתפלגות של מספר המשותפים משתנה לפי פער הזמן ◐ רק הממוצע, ורק פערים של 1–10 @ Mor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0020.txt:8 ‖ [MEA-0799a523] | C7 | ""A3: מדרג תלות. אין חוק מתמטי שמחייב אותם"" | build_report פרק 4 | **המתאמים נקבעים במלואם על ידי תורת סטטיסטיקות הסדר.** בדגימה אחידה מ־Δ המתאם בין סטטיסטי הסדר ה־i וה־j ידוע מראש: QW 0.645, QY 0.167, כולם חיוביים ודועכים. בגרסה הרציפה: ρ = √(i(n+1−j) / (j(n+1−i))). הנתונים מתאימים ב־14/15 (Q"	
++DT03	Z1 / D2 — משוואת היום בשבוע	נוסחת נסיגה דטרמיניסטית (מעבר n→n+1)	φ_{n+1} ≡ φ_n + h_n (mod 7)	φ_n, φ_{n+1}, h_n, mod 7	אסימון | חוק	Z1: חוק זמן Z1 (≡ZT1): משוואת היום בשבוע φ_{n+1} ≡ φ_n + h_n ‖ D2: חוק D2 בטבלת חוקי הבעלים: משוואת המעבר של היום בשבוע ‖ δ: δ: רכיב הבסיס זוהה (φ⁺ = φ + h mod 7)	MEA-576a59fe MEA-cc968b07 MEA-1a5a6d62	OTHER:4557-מעברים [מעורבב — כמה משטרים יחד (לא בשימוש)] ; POP-ALL [מעורבב — כמה משטרים יחד (לא בשימוש)] ; POP-S1 [משטר יחיד] ; POP-S2 [משטר יחיד] ; POP-S3 [משטר יחיד] ; POP-S4 [משטר יחיד] ; POP-S5 [משטר יחיד] ; POP-S6 [משטר יחיד] ; POP-S7 [משטר יחיד] ; POP-S8 [משטר יחיד] ; POP-S9 [משטר יחיד] ; POP-S10 [משטר יחיד] ; POP-S11 [משטר יחיד] ; UNSCOPED [ללא אוכלוסייה (הגדרה)]	22	[MEA-576a59fe] | Z9 | Z | טענה | התפקיד של חוק הזמן: 3 כללים, 0 דרגות חופש, 2 משטרים, ו־c_n בוחר את המסנן | Z1, Z7 | @ Mor:commit b41c551cda:unified_units/05_UNIT_MAP_ALL_INFORMATION.md:201 ‖ [MEA-cc968b07] | D2 | **משוואת המעבר של היום בשבוע** | `φ_n+1 ≡ φ_n + h_n (mod 7)` | [הוכח], [חושב 4,557/4,557] | @ Mor:Titi:branch_docs/Mor99/titi2/angel33/exports/angel33_package.zip :: angel33/laws_separation/LAWS_SEPARATION.md:64 ‖ [MEA-1a5a6d62] - **δ:** רכיב הבסיס זוהה, רכיב הסיב לא. @ Mor:Titi:branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/MASTER_SYNTHESIS.md:332	
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	נוסחת נסיגה דטרמיניסטית (מעבר n→n+1)	φ_{n+1} = (φ_n + h_{n+1}) mod 7	φ_n, h_{n+1}, mod 7	חוק	"Z2: חוק Z2 ברשימה ""מזהה"": φ_{n+1} = (φ_n + h_{n+1}) mod 7"	MEA-54c6216b	POP-S11 [משטר יחיד] ; OTHER:1748-מעברים-ב-S11 [משטר יחיד] ; OTHER:4557-מעברים [מעורבב — כמה משטרים יחד (לא בשימוש)]	11	[MEA-54c6216b] | Z2 | Z | חוק | φ_n+1 = (φ_n + h_n+1) mod 7, כאשר φ_n = d_n mod 7 וראשון = 0. ב־1,748/1,748 ב־S11, וב־4,557/4,557 בכל הקובץ | RA1 | P091 | @ Mor:commit b41c551cda:unified_units/05_UNIT_MAP_ALL_INFORMATION.md:58	
++DT05	h mod 7 — שארית המרווח	נוסחה דטרמיניסטית (משוואה/זהות)	h ≡ φ_{n+1} − φ_n (mod 7)	h, φ_n, φ_{n+1}	אסימון	h: h ≡ φ_{n+1} − φ_n (mod 7) (רק השארית)	MEA-6a114e31	POP-S11 [משטר יחיד]	0	[MEA-6a114e31] print('  residue h mod 7 is the displacement on the week circle') @ Mor:origin/claude/dazzling-edison-5c0ijv:simplx/structure2/S2_h.py:115	
++DT06	פירוק h = r + 7w	נוסחה דטרמיניסטית (משוואה/זהות)	r_n = (φ_{n+1} − φ_n) mod 7 ; h = r + 7w	r_n, w_n, φ, 7	אסימון	r: r_n = (φ_{n+1} − φ_n) mod 7 (שארית בפירוק h = r + 7w) ‖ w: w_n = מספר השבועות (h = r + 7w)	MEA-280db702 MEA-7d45f7f5	UNSCOPED [ללא אוכלוסייה (הגדרה)] ; POP-S11 [משטר יחיד]	0	[MEA-280db702] | LS:65–69 | D3: h = r + 7w; D4: סדר קפדני; D5–D7: id שנתי, מונה, החלפת שעון | @ Mor:claude/upbeat-archimedes-lhx59l:mapping/requests/MISSING_FROM_GRAPH.md:38 ‖ [MEA-7d45f7f5] F, d1, d2, p = anova([[r['abc'] for r in G if r['date'].weekday() == w] for w in wds]); tests.append((g, 'יום בשבוע → ממוצע Abc', f'F={F:.2f} ({d1},{d2})', p)) @ Mor:Titi:analysis_scripts/stage1_time/stage1_time_analysis.py:125	
++DT07	q — שבועות שלמים	פונקציה דטרמיניסטית	q = ⌊h/7⌋	h, ⌊·⌋, 7	אסימון	q: q = מספר השבועות השלמים במרווח (⌊h/7⌋)	MEA-344defd0	POP-S11 [משטר יחיד]	0	[MEA-344defd0] | **q** | מספר השבועות השלמים במרווח (המחלקה q ≥ 1) | @ mor99:commit 7d6bb1a240:angel33/formal_map/SYSTEM_MAP_FORMAL.md:95	
++DT08	φ⁺ = φ + h⁺ − 7k	נוסחה דטרמיניסטית (משוואה/זהות)	φ⁺ = φ + h⁺ − 7k (k = מספר השבועות)	φ, h⁺, k	אסימון	k: k = מספר השבועות (φ^+ = φ + h^+ − 7k)	MEA-717ecfa0	POP-S11 [משטר יחיד]	0	[MEA-717ecfa0] | A3 | אותו דבר, מעלה 3 | נמצאו 16 יחסים. **כולם נובעים מזהות השעון φ^+ = φ + h^+ − 7k.** כאן k הוא מספר הפעמים שהצעד עובר שבוע שלם. הוא שווה 0 או 1 בכל הזוגות חוץ מ־3: 2020-04-25, 2020-10-20 ו־2023-10-24. לכן הפולינום k(k−1)·ℓ מתאפס על כל G, כאשר ℓ ליניארי ומתאפס על 3 הזוגות האלה. מספר היחסים… @ Mo	
++DT09	σ — שיקוף מרווחי הימים	פונקציה דטרמיניסטית	σ(h) = 7 − h	h, 7	אסימון	σ: σ(h) = 7 − h שיקוף על מרווחי הימים	MEA-38e32a14	POP-S11 [משטר יחיד]	0	[MEA-38e32a14] - h_t+1 = σ(h_t) = 7 − h_t @ Mor:commit 4c20746c43:s11_alphabet/README.md:87	
++DT10	θ_cal — מפת לוח השנה	נוסחת נסיגה דטרמיניסטית (מעבר n→n+1)	d_{n+1} = θ_cal(d_n) (שלישי/שבת)	d_n, θ_cal	אסימון | חוק	"θ: θ_cal: לוח השנה d_{n+1} = θ_cal(d_n) ‖ Z1: חוק Z1 ברשימה ""מזהה"": d_{n+1} = θ_cal(d_n), שלישי/שבת"	MEA-ae8ad0cf MEA-ca9787a0	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	[MEA-ae8ad0cf] <td>d_n+1 = θ_cal(d_n), חד־ערכי. השלד: שלישי/שבת, 3 + 4 = 7 ימים. @ Mor:commit b41c551cda:unified_units/05_UNIT_MAP_ALL_INFORMATION.html:372 ‖ [MEA-ca9787a0] | Z1 | Z | חוק | d_n+1 = θ_cal(d_n), חד־ערכי. השלד: שלישי/שבת, 3 + 4 = 7 ימים. הוספות לסירוגין בימי חמישי. הזזות לפי מועדי הלוח העברי | Z9, RA1, C4 | P094; חמישי: 164 רשומות [חושב] | @ Mor:commit b41c551cda:unified_units/05_UNIT_MAP_ALL_INFORMATION.md:53	
++DT11	r — פונקטור הזמן (משטר כפונקציה של הזמן)	פונקציה דטרמיניסטית	r: t ↦ r(t) ∈ {S1..S11}	t, S1..S11	אסימון	r: r = הפונקטור של הזמן r: t ↦ r(t) ∈ {S1..S11}	MEA-0a92d880	POP-ALL [מעורבב — כמה משטרים יחד (לא בשימוש)] ; POP-S1 [משטר יחיד] ; POP-S2 [משטר יחיד] ; POP-S3 [משטר יחיד] ; POP-S4 [משטר יחיד] ; POP-S5 [משטר יחיד] ; POP-S6 [משטר יחיד] ; POP-S7 [משטר יחיד] ; POP-S8 [משטר יחיד] ; POP-S9 [משטר יחיד] ; POP-S10 [משטר יחיד] ; POP-S11 [משטר יחיד] ; OTHER:W328/328 [לא ממופה למשטר בקבצים]	0	[MEA-0a92d880] assert 0 <= r < comb(NA, 6), 'rank מחוץ לסימפלקס של המשטר' @ Mor:Titi:analysis_scripts/generator/colex_codec.py:28	
++DT12	π — פונקציית מדרגות של המשטרים	פונקציה דטרמיניסטית	π: T → {S1 < … < S11}, מונוטונית	T, S1..S11, סדר	אסימון	π: π: T → {S1 < … < S11} פונקציית מדרגות מונוטונית ‖ T: T = תחום הזמן / השרשרת שעליה π: T → {S1<…<S11}	MEA-2901d2dc MEA-d254f832	POP-S1 [משטר יחיד] ; POP-S11 [משטר יחיד]	0	[MEA-2901d2dc] w('| הזמן כפי שהוא פועל על **הערכים** (המצב במרחב הסימפלקס) | **אינדקס משטר סדור** π : T → {S1 < … < S11}: פונקציה מונוטונית על, כלומר חלוקה סדורה של השרשרת ל־%s קטעים. כל רשומה t שייכת למרחב D_π(t). בתוך משטר, אף שעון שנבדק לא מקצר את תיאור הערכים | **סדורה (אורדינלית)** | 3.2–3.4,… @ Mor:origin/cl ‖ [MEA-d254f832] - **ההגדרה.** הנתונים הם פונקציה φ : T → D, כאשר d ↦ (x, Abc). כלומר, הנתונים הם **הגרף** של φ בתוך ℤ × D. @ Mor:Titi:MOR_handoff_all_scripts_and_outputs.zip :: examiner_review/TIME_IN_DISCRETE_SYSTEMS.md:30	
++DT13	A1 — אירועי האיפוס כפונקציה של הזמן בלבד	פונקציה דטרמיניסטית	אירועי איפוס = פונקציה של t בלבד (A1a/A1b)	t, גבולות משטר, הפסקות h	חוק	A1: חוק האיפוס A1 (≡AP1), כולל A1a/A1b	MEA-9f9850ad	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	[MEA-9f9850ad] **חוק A1 (רק הזמן מאפס את המערכת).** **[נקבע]** אירועי האיפוס הם פונקציה של הזמן בלבד: @ mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:192	
++DT14	𝒯 — שכבת הזמן (וקטור רכיבים)	רכיב/אסימון של נוסחה דטרמיניסטית	(t_n, φ_n, h_n, hd_n, week, class, id_n) — כל רכיב נגזר מ-t	t_n, φ_n, h_n, hd_n, week, class, id_n	אסימון	T: T = שכבת הזמן (≡𝒯): (t_n, φ_n, h_n, hd_n, week, class, id_n) ‖ 𝒯: 𝒯 = שכבת הזמן (≡T)	MEA-229017e2 MEA-112895b2	OTHER:R1..R9 [חלוקה אחרת R1..R9 (לא S1..S11)] ; UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	[MEA-229017e2] T   : t_n , φ_n , h_n , hd_n (B) , week , class , id_n          (חוקים Z1–Z4) @ mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:220 ‖ [MEA-112895b2] | **𝒯** | שכבת הזמן | T | הרכיב T = x_5, הטבלה T4 | @ mor99:commit 7d6bb1a240:angel33/formal_map/SYSTEM_MAP_FORMAL.md:56	
++DT15	cls — מחלקת הזמן	פונקציה דטרמיניסטית	cls = (φ_n → φ_{n+1}), למשל Tue→Sat	φ_n, φ_{n+1}	לא מסווג	cls: cls = מחלקת הזמן (Tue->Sat, Sat->Tue...)	MEA-77f291bd	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	"[MEA-77f291bd] if not holds: inst.append(dict(scope=""A_operator"", type=""trans_absent"", kind=kinds[fname], cls=""-"", item=""%s: %d->%d"" % (fname, a, b), holds=False, @ mor99:claude/fervent-bell-fnpcy4:investigation8_v6/code/superseded_05_theta_trans.py:38"	
++DT16	g — מפת השבוע	פונקציה דטרמיניסטית	week map g	φ, שבוע	אסימון	g: g = מפת השבוע (week map g)	MEA-139986f1	POP-S11 [משטר יחיד]	0	[MEA-139986f1] --- A3: f(s,C,w) = (f_s, f_C, w-bar), branches, week map g --- @ Mor:Titi:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/outputs/s03_time_claims.txt:72	
++DS01	z — קידוד המצב / M4	נוסחה דטרמיניסטית (משוואה/זהות)	z mod 7 = C − 1 ; ΔC ≡ Δz (mod 7)	z, C, Δ, mod 7	חוק	"M4: חוק M4 ברשימה ""מזהה"": z mod 7 = C−1, ΔC ≡ Δz ‖ z: z mod 7 = C − 1 (חוק M4 ברשימה ""מזהה"")"	MEA-439575cb MEA-0d27d610	POP-S3 [משטר יחיד] ; OTHER:327 [לא ממופה למשטר בקבצים] ; OTHER:W328/328 [לא ממופה למשטר בקבצים]	44	"[MEA-439575cb] | S3 | L | חוק | TOOL4: z mod 7 = C − 1 בכל מצב. בטקסט, הנוסחה של ""בכל מעבר מתקיימים"" ריקה, וכנראה אבדה בהעתקה. ממקום אחר בטקסט (M4, C5): ΔC ≡ Δz (mod 7), ו־m = A_j·u + b_j | M4, RA3, C5 | P142 | @ Mor:commit b41c551cda:unified_units/05_UNIT_MAP_ALL_INFORMATION.md:73 ‖ [MEA-0d27d610] 'z mod 7 = ABC-1':lambda r:(7*sum(comb(r[k]-1,k+1) for k in range(6))+r[6]-1)%7==r[6]-1} @ Mor:Titi:analysis_scripts/answer4q.py:16"	
++DS02	Φ — המיזוג (וקטור הפערים)	פונקציה דטרמיניסטית	Φ: (x, C) ↦ m ∈ 36Δ_7 ⊂ ℤ^8	x (שישייה), C, m	אסימון	"Φ: Φ: (x,C) ↦ m ∈ 36Δ_7 (""המיזוג"", וקטור הפערים של y) ‖ m: m = וקטור הפערים של x ∪ {C}: m = Φ(x,C) ∈ ℤ^8 (36Δ_7) ‖ f: f = גודל הסיב (fibre size) של Φ, 1..7"	MEA-1e3175ab MEA-6ecc62fa MEA-8165f183	UNSCOPED [ללא אוכלוסייה (הגדרה)] ; POP-S11 [משטר יחיד]	0	"[MEA-1e3175ab] - Φ(x, C): y הוא הסידור הממוין של הרב־קבוצה x ∪ {C}. אז m_0 = y_0 − 1, m_i = y_i − y_i−1 עבור i = 1..6, ו־m_7 = 37 − y_6. לכן Σm_i = 36, ו־m ∈ Q ∩ Λ. @ Mor:commit abce103dee:investigation8_time_coupling/REPORT.md:19 ‖ [MEA-6ecc62fa] m = ((s['id'] >= WIN_LO) & (s['id'] <= WIN_HI)).values @ Mor:Titi:branch_docs/Mor/R1-blind/R1/tests/15.7.py:142 ‖ [MEA-8165f183] w(f""- **[אמפירי]** בכל הקובץ: {V('file_rows_strictly_increasing')} שורות עולות ממש. שורה אחת אינה עולה ממש: {V('file_rows_not_strictly_increasing')}. אין כאן טענה על הסיבה לכך."") @ Mor:Titi:branch_docs/Mor/R1-blind/agent2_examiner_package/final_pipeline/scripts/render.py:275"	
++DS03	Φ — ניסוח y	פונקציה דטרמיניסטית	Φ: (x, C) ↦ y = sort(x ∪ {C})	x, C, sort, ∪	אסימון	Φ: Φ: (x,C) ↦ y = sort(x ∪ {C}) (קודומיין y, מטריקת L1) ‖ y: y = sort(x ∪ {C}) מולטי-קבוצה בת 7 ‖ S: S = sort(A ∪ {c}) (הגדרה ב-FINDINGS)	MEA-08367b37 MEA-4f5dbb7e MEA-bbfca21e	POP-S11 [משטר יחיד] ; UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	"[MEA-08367b37] | G5-D01 | DDS | בדיקה | non-expansiveness, Lip(f)≤1 | Φ̃:(x,C)↦y=sort(x⊎{C}) על 𝒟×𝒟, נורמת L_1 | ‖y−y′‖_1 ≤ ‖x−x′‖_1+|C−C′| לכל זוג ב-𝒟×𝒟, כלומר Lip_L_1(Φ̃)≤1 | ""Theorem 7""; ""non-expansive on all of D x D"" | VERIFIED | S11/K=36,7 | primary | Mor:claude/ad… @ Mor:Titi:branch_docs/Mor/github-document ‖ [MEA-4f5dbb7e] ok2 = all(sorted((A[i][k], A[j][k])) < sorted((A[i][k+1], A[j][k+1])) and all(x < y for x, y in zip(sorted((A[i][k], A[j][k])), sorted((A[i][k+1], A[j][k+1])))) for i, j in itertools.combinations(range(n), 2) for k in range(5)) @ Mor:Titi:analysis_scripts/math_axioms.py:57 ‖ [MEA-bbfca21e] | M25 | S = sort(A∪{c}) יחד עם pos(c) קובעות את (A,c) באופן יחיד | קומבינטוריקה | math_axioms L4 | — | **THM-D** | @ Mor:Titi:discrete_combinatorial_system/FINDINGS_TABLE.md:55"	
++DS04	Ψ = (Φ, j) — הביג׳קציה / חוק S1	פונקציה דטרמיניסטית	Ψ: (x, C) ↦ (m, j), חח״ע ועל	Φ, j, m	אסימון | חוק	"Ψ: Ψ = (Φ, j): הביג׳קציה (x,C) ↦ (m, j) ‖ S1: חוק S1 = הביג׳קציה Ψ(x,C)=(Φ,j) (רשימת חוקים ""מזהה"") ‖ Φ: Φ: Ω → Q × {..}, (s,C) ↦ (m, j)"	MEA-7dd89941 MEA-8a870152 MEA-8c476f16	UNSCOPED [ללא אוכלוסייה (הגדרה)] ; POP-S1 [משטר יחיד] ; POP-S11 [משטר יחיד]	0	"[MEA-7dd89941] - Ψ(x, C) = (m, j), כאשר j = #{k : x_k < C}. במקרה של שוויון C מוצב לפני הערך השווה. **[ספירה מלאה על כל D]** Ψ חד־חד־ערכית, ו־Ψ^-1∘Ψ = id. |S| = |Φ(D)| = 10,898,616. @ Mor:commit abce103dee:investigation8_time_coupling/REPORT.md:20 ‖ [MEA-8a870152] | S1 | S | חוק | Ψ(x, C) = (Φ, j) = (m, j) ∈ 36Δ_7 × {0..6}, חח""ע ועל, עם הופכי מפורש | — | P037 | @ Mor:commit b41c551cda:unified_units/05_UNIT_MAP_ALL_INFORMATION.md:71 ‖ [MEA-8c476f16] | **הקידוד Φ: Ω → Q × {0..6}, (s, C) ↦ (m, j)** [ח] | Φ חד־חד־ערכי. התמונה של m היא 10,898,616 נקודות. Φ **אינו אפיני**, ומקור אי־האפיניות הוא שלב הכנסת C לרשימה בלבד (V11, V12, V13) | @ Mor:Titi:branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/IDENTITY_FINAL_SIMPLEX.md:57"	
++DS05	π — הטלה	פונקציה דטרמיניסטית	π(m, j) = m ; π∘Ψ = Φ	m, j	אסימון	π: π(m, j) = m הטלה (π∘Ψ = Φ)	MEA-cedd4f39	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	[MEA-cedd4f39] | חלק האנרגיה ב־f>0.25 | ½+1/π = **0.8183** | 0.8178 | 0.7942 | 0.047 (לא מובהק אחרי תיקון לריבוי מבחנים: 4 מבחנים) | @ Mor:commit bb9b97d7d2:AUDIT_REPORT_blind_audit.md:191	
++DS06	τ — שחזור y מ-m	פונקציה דטרמיניסטית	τ: m ↦ y, y_k = 1 + Σ_{i<k} m_i	m, Σ	אסימון	τ: τ: m ↦ y (שחזור y מ-m, y_k = 1 + Σ m_i)	MEA-c3a7a046	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	[MEA-c3a7a046] <li><strong>τ</strong>: m ↦ y, עם y_k = 1 + Σ_i&lt;k m_i (k = 1..7). זו @ mor99:claude/fervent-bell-fnpcy4:system_report/export/REPORT.html:354	
++DS07	j — מיקום C	פונקציה דטרמיניסטית	j = #{k : x_k < C}	x_k, C, #	אסימון	j: j = #{k : x_k < C} (מיקום C ב-y)	MEA-622a8fb3	OTHER:SYS/2505 [לא ממופה למשטר בקבצים]	0	"[MEA-622a8fb3] w(""- y קודמת ל־x בסדר colex אם במקום הגבוה ביותר j שבו הן שונות, `y(j) < x(j)`."") @ Mor:Titi:branch_docs/Mor/R1-blind/agent2_examiner_package/final_pipeline/scripts/render.py:266"	
++DS08	g — וקטור הפערים של x	פונקציה דטרמיניסטית	g: x ↦ g ∈ ℤ^7	x	אסימון | לא מסווג	g: g = וקטור הפערים של x בלבד, g ∈ ℤ^7 ‖ פער: פער = רכיב בווקטור הפערים g/m של x	MEA-a9e440a7 MEA-d065d8ee	POP-S10 [משטר יחיד] ; POP-S11 [משטר יחיד]	0	"[MEA-a9e440a7] | M10 | העתקת המרווחים g: Δ → G = {g ∈ ℤ^7: g_0,g_6 ≥ 0, g_1..g_5 ≥ 1, Σg = 36} היא התאמה חח""ע ועל (כוכבים ומחיצות) | קומבינטוריקה (הרכבים) | math_structure 0-ENUM | נמנה | **THM-D** | @ Mor:Titi:discrete_combinatorial_system/FINDINGS_TABLE.md:40 ‖ [MEA-d065d8ee] | סעיף 3.5 (שלב 3): מכפלה מוטה π(next) = F(π(prev), c), כאשר c = משבצת, פער או d mod m; ובנוסף חוקים אפיניים לפי סוג צעד; פרמטרים מוצעים: m = 2..⌊span/2⌋; ייחוס: עקביות, ו-MDL מול 3.3 (הקודם בלבד); הכרעה: רווח גולמי > log_2(R); מקרה בוחן: F(prev, slot) שתול. | S11; וגם אוביי… @ Mor:Titi:branch_docs/"	
++DS09	s — וקטור ה-slack / Σs	נוסחה דטרמיניסטית (משוואה/זהות)	s_0 = x_1 − 1, …; Σs = N_A − 6	x, N_A, Σ	אסימון | לא מסווג	s: s = וקטור ה-slack/מרווחים של x: s_0 = x_1−1 ..., Σs = 31 ‖ A2: עובדה A2: Σs = 31 ‖ Σ: Σ = סכום (Σx, Σs = 31)	MEA-9f99c57c MEA-6b399903 MEA-d8f871a5	UNSCOPED [ללא אוכלוסייה (הגדרה)] ; POP-ALL [מעורבב — כמה משטרים יחד (לא בשימוש)] ; POP-S1 [משטר יחיד] ; POP-S2 [משטר יחיד] ; POP-S3 [משטר יחיד] ; POP-S4 [משטר יחיד] ; POP-S5 [משטר יחיד] ; POP-S6 [משטר יחיד] ; POP-S7 [משטר יחיד] ; POP-S8 [משטר יחיד] ; POP-S9 [משטר יחיד] ; POP-S10 [משטר יחיד] ; POP-S11 [משטר יחיד] ; OTHER:SYS/2505 [לא ממופה למשטר בקבצים]	22	[MEA-9f99c57c] return dict(s=s, NA=NA, K=K, X=X, A=A, r=r, z=z, G=gaps(X, NA), S=slacks(X, NA), n=len(s)) @ Mor:Titi:branch_docs/Mor/R1-blind/R1/tests/15.7.py:137 ‖ [MEA-6b399903] | A2 | Σs = 31 בכל 2,505 הרשומות. ל־Σs יש ערך יחיד | `V9_..._output.txt:2` | @ Mor:commit a36000a66f:s11_alphabet/FACTS_sC_SPACE.md:13 ‖ [MEA-d8f871a5] סדר חלקי, כיסוי, פונקציית דרגה (א) ידוע במלואו (Δ, ≤) הוא סריג דיסטריבוטיבי. פונקציית הדרגה היא r(x) = Σ(x_k − k), בטווח [0, 186]. נספרו 11,686,752 זוגות כיסוי (סעיף 14, טענה 14.2, וסעיף 20.3) @ Mor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_convers	
++DS10	μ — שיקוף הערכים	פונקציה דטרמיניסטית	μ_x(v) = N_A + 1 − v	v, N_A	אסימון	μ: μ = השיקוף על הערכים μ_x(v) = N_A+1−v (38−v)	MEA-a7b388ab	POP-S7 [משטר יחיד]	0	"[MEA-a7b388ab] ה הסימטריה היחידה μ (ההיפוך) רשומה קרובה באופן חריג ל""היפוך"" של רשומה קודמת ✘ @ Mor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0020.txt:16"	
++DS11	colex(μx x) — תיקון F1	נוסחה דטרמיניסטית (משוואה/זהות)	colex(μx x) = C − 1 − lex(x), C = |Δ|	colex, lex, μx, C=|Δ|	אסימון | לא מסווג	F1: תיקון F1: colex(μx x) = C − 1 − lex(x) ‖ C: C = קבוע |Δ| בנוסחת colex: C − 1 − lex(x)	MEA-7a4bea00 MEA-dc63cbec	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	[MEA-7a4bea00] | F1 | 2,324,783 - rank(x) | `colex(μx x) = C − 1 − lex(x)` (טענה 11.3) | נוסחה | @ Mor:Titi:branch_docs/Mor/R1-blind/agent2_examiner_package/final_pipeline/REPORT_corrected_research.md:894 ‖ [MEA-dc63cbec] | F1 | 2,324,783 - rank(x) | `colex(μx x) = C − 1 − lex(x)` (טענה 11.3) | נוסחה | @ Mor:Titi:branch_docs/Mor/R1-blind/agent2_examiner_package/final_pipeline/REPORT_corrected_research.md:894	
++DS12	T_can — עוקב קנוני	פונקציה דטרמיניסטית	T_can(z) = (z + 1) mod |𝒟|	z, |𝒟|	לא מסווג	T_can: T_can(z) = (z+1) mod |𝒟|: עוקב בקידוד colex	MEA-3dff76d6	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	[MEA-3dff76d6] TASK: 15.6 למצוא את מבנה המסלולים של Canonical Shift Operator T_can: מספר המסלולים ואורכם. @ Mor:Titi:branch_docs/Mor/R1-blind/R1/outputs/15.6.txt:2	
++DS13	L1 — צעד	נוסחה דטרמיניסטית (משוואה/זהות)	v_n = m_{n+1} − m_n ∈ A_7 (Σv = 0)	m_n, m_{n+1}, A_7	חוק	L1: חוק צעד L1: v_n = m_{n+1} − m_n ∈ A_7 (Σv=0)	MEA-9acdc55a	OTHER:1748-מעברים-ב-S11 [משטר יחיד]	0	[MEA-9acdc55a] ### 7) math_axioms.py — גאומטריה, אקסיומות AX1–AX4, חוקים L1–L4 @ Mor:commit dc73a8c33c:analysis_scripts/REGISTRY_LOG.md:120	
++DS14	λ / rank — דרגה בסריג	פונקציה דטרמיניסטית	λ_k = x_k − k ; rank = Σ(x_k − k)	x_k, k, Σ	אסימון | לא מסווג	λ: λ_k = x_k − k / חלוקה λ / ∣λ∣ = Σ(x_k − k) ‖ r: r = דרגה בסריג Σ(x_k − k) / rank ‖ A2: שורה A2 בטבלת אימות: טווח rank	MEA-d452a9ff MEA-a4bdfceb MEA-e784df0f	UNSCOPED [ללא אוכלוסייה (הגדרה)] ; OTHER:1748-מעברים-ב-S11 [משטר יחיד] ; OTHER:R1..R9 [חלוקה אחרת R1..R9 (לא S1..S11)] ; OTHER:W328/328 [לא ממופה למשטר בקבצים]	0	"[MEA-d452a9ff] | M45 | **זיהוי:** λ_k = x_k − k היא התאמה חח""ע ועל מ־Δ לחלוקות בתיבה 6×31. N(s) = מקדמי הבינום הגאוסי [37 מעל 6]_q, סימטרי ואונימודלי, שכיח s = 114 | תורת החלוקות, q־אנלוגים | structural_checks [ENUM] | 187/187 | **THM-… @ Mor:Titi:discrete_combinatorial_system/FINDINGS_TABLE.md:75 ‖ [MEA-a4bdfceb] '<p><b>ברמת מערך הנתונים:</b> משפט A, ' + L('X_k₍_r₎ &lt; X_(k+1)₍_r₎') + ' לכל דרגה r.</p>') @ Mor:Titi:discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_axioms_report.py:72 ‖ [MEA-e784df0f] | A2 | טווח rank | [0, 2,324,783] | [0, 2,324,783] (`A.3`) | ✅ | | @ Mor:Titi:branch_docs/Mor/R1-blind/R1_COMPARISON.md:43"	
++DS15	ρ — סיבוב	פונקציה דטרמיניסטית	ρ: x ↦ x + 1 (mod 37)	x, mod 37	אסימון	ρ: ρ: x ↦ x+1 (mod 37) סיבוב / ρ = F^k	MEA-3f137d16	POP-S11 [משטר יחיד] ; OTHER:1748-מעברים-ב-S11 [משטר יחיד]	0	[MEA-3f137d16] | G3-002 | DDS | מדד | f^p(x)=x | ρ: x↦x+1 (mod 37) על 6-תת-קבוצות של ℤ/37 | אורכי מסלול {37: 2,324,784}; ρ^37=id על Δ | — | VERIFIED | S11/K=36,7 (Δ) | primary | Mor:simplx:simplx/outputs/c03_promotion.txt:7 ; simplx/outputs/c04_homom… @ Mor:Titi:branch_docs/Mor/github-documentation-system-29xco7/d	
++DS16	h* — וקטור Ehrhart	נוסחה דטרמיניסטית (משוואה/זהות)	h_k = Σ_i (−1)^i C(d+1, i) L(k − i)	d, L, C(·,·)	אסימון	h: h* / h-וקטור של Ehrhart (h_k = Σ(−1)^i C(d+1,i)L(k−i))	MEA-f50b0bf5	OTHER:W328/328 [לא ממופה למשטר בקבצים]	0	[MEA-f50b0bf5] check(S, 'H-representation Hx <= b (7 rows) holds for all 328 rows', all(all(sum(h*x for h, x in zip(Hr, a)) <= b for Hr, b in zip(H, hb)) for a in A)) @ Mor:Titi:analysis_scripts/math_axioms.py:122	
++DS17	Δ / δ — אופרטור הפרש	פונקציה דטרמיניסטית	Δu = u_{n+1} − u_n (Δx, Δz, ΔC, Δg)	u_n, u_{n+1}	אסימון	Δ: Δ = הפרש בין רשומה n+1 ל-n (Δx, Δz, ΔC, Δg) ‖ δ: δ = הפרש בין רשומות (δg, δs ≡ Δg)	MEA-37dfee0c MEA-dc9e5742	UNSCOPED [ללא אוכלוסייה (הגדרה)] ; POP-S11 [משטר יחיד] ; OTHER:R1..R9 [חלוקה אחרת R1..R9 (לא S1..S11)]	0	[MEA-37dfee0c] * הערך -0.4728 הוא מקדם המתאם (Pearson Correlation r) בין הצעד הנוכחי Δ z_t לצעד הקודם Δ z_t-1. @ Mor:commit 01adca103c:analysis_scripts/full_4558/pasted_decisions_momentum_pulse_m3.md:5 ‖ [MEA-dc9e5742] | G4-067 | DDS | מדד | d(f(x),f(y)) — אורך צעד | δs | אין צעד אפס, אין צעד L1=2; ‖δs‖_1∈[6,60]; ב-R1: 1,107/1,283 מזיזים 6–7 קואורדינטות; סחיפה R1: \|δ̄\|≤0.14; R3: d_0=−0.815, d_3=+0.916 | תיאור | VERIFIED | S11/K=36,7 | primary | Mor:claude/upbeat-brown-osjnq5:system_identity/REPORT.md:102-103 | 2	
++DS18	F4 — Gap_Sum_Identity	נוסחה דטרמיניסטית (משוואה/זהות)	Gap_Sum_Identity (ערך 36 מול 38 לפי מוסכמת המרווחים)	g/m, Σ	לא מסווג	F4: נוסחה F4: Gap_Sum_Identity	MEA-54aafec5	OTHER:R1..R9 [חלוקה אחרת R1..R9 (לא S1..S11)]	0	[MEA-54aafec5] | F4 | Gap_Sum_Identity | 36 | 38 (`F.4`) | 🟰 | מוסכמת המרווחים | @ Mor:Titi:branch_docs/Mor/R1-blind/R1_COMPARISON.md:271	
++DS19	F1 — Total_Phase_Space	נוסחה דטרמיניסטית (משוואה/זהות)	Total_Phase_Space = |Δ|·7 = 16,273,488	|Δ|, 7	אסימון | לא מסווג	F1: נוסחה F1: Total_Phase_Space ‖ D: D = 𝒟 = Δ × [7]: כל הזוגות (x,C), |D| = 16,273,488 ‖ 𝒟: 𝒟 = {(x,C)} = 𝒳 × [7], |𝒟| = 16,273,488	MEA-1880022b MEA-17919f27 MEA-31160cba	OTHER:R1..R9 [חלוקה אחרת R1..R9 (לא S1..S11)] ; POP-S11 [משטר יחיד] ; OTHER:W328/328 [לא ממופה למשטר בקבצים]	2	[MEA-1880022b] | F1 | Total_Phase_Space | 16,273,488 | 16,273,488 (`F.1`) | ✅ | | @ Mor:Titi:branch_docs/Mor/R1-blind/R1_COMPARISON.md:268 ‖ [MEA-17919f27] - **The space.** S11: 1,749 records, 2011-03-05 to 2026-11-07. D = Δ×{1..7}, |D| = 16,273,488. Δ = 6-subsets of 1..37 (2,324,784). z = 7·colex(x)+Abc−1. S = gap composition of 31 into 7 parts. G = S+(0,1,1,1,1,1,0). @ Mor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/co ‖ [MEA-31160cba] ['𝒟', 'מערך הנתונים: ' + L('𝒟 = {(A_i, c_i) : i = 1..328} ⊂ D')], @ Mor:Titi:discrete_combinatorial_system/sources/zip_B_scripts_all/scripts/build_math_report.py:29	
++DS20	D2 — צעד השריג e0−e6	פונקציה דטרמיניסטית	צעד e0 − e6 (wrapping)	e0, e6	לא מסווג	D2: D2 = צעד השריג e0−e6 (wrapping)	MEA-c6d1ced0	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	"[MEA-c6d1ced0] print(""-> D2 is the lattice step e0 - e6 inside Delta, WRAPPING BACK INTO Delta on the facet s6 = 0 (no point leaves)"") @ Mor:claude/upbeat-archimedes-lhx59l:branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/s11_alphabet_package/s11_alphabet/A5_which_mod.py:30"	
++DD01	T1 — העתקת העוקב על z	פונקציה דטרמיניסטית	f = {z_i ↦ z_{i+1}}, משחזרת 327/327	z_i, z_{i+1}	אסימון | לא מסווג	"T1: ממצא T1: f = {z_i ↦ z_i+1} משחזרת 327/327 ‖ f: f = העתקה/פונקציית מעבר על z או x (f(z), f חח""ע)"	MEA-d35f7f86 MEA-16cfd0eb	OTHER:327 [לא ממופה למשטר בקבצים] ; OTHER:W328/328 [לא ממופה למשטר בקבצים]	0	[MEA-d35f7f86] | T1 | f = {z_i ↦ z_i+1} משחזרת 327/327 מעברים | מערכות דינמיות דיסקרטיות | answer4q Q1 | — | טבלת חיפוש שבנויה מהנתונים עצמם | **TAUT** | @ Mor:Titi:discrete_combinatorial_system/FINDINGS_TABLE.md:133 ‖ [MEA-16cfd0eb] print('F1 f injective (distinct images):',len(set(z[1:]))==n-1,'| fixed points f(z)=z:',sum(z[i]==z[i+1] for i in range(n-1))) @ Mor:Titi:analysis_scripts/facts4q.py:9	
++DD02	δ_A / λ_A — אוטומט	פונקציה דטרמיניסטית	δ_A: Q × Σ → Q ; q_{n+1} = δ_A(q_n, σ) ; λ_A פלט	Q, Σ, Γ=D, q, σ	אסימון	δ: δ = כלל המעבר של אוטומט δ: Q×Σ→Q (δ_A) ‖ λ: λ_A = פונקציית הפלט של אוטומט ‖ q: q = מצב אוטומט (q_{n+1} = δ_A(q_n, σ)) ‖ Q: Q = קבוצת מצבי האוטומט (Q × Σ → Q) ‖ Σ: Σ = אלפבית הקלט של אוטומט (Σ = (φ, h, ...)) ‖ Γ: Γ = Γ^out: אלפבית הפלט של אוטומט (Γ = D) ‖ D: D = אלפבית הפלט Γ = D של אוטומט	MEA-4cbb49f6 MEA-c38d701e MEA-e5987612 MEA-22fcd516 MEA-0394e534 MEA-dc0edb0a MEA-b04eb350	UNSCOPED [ללא אוכלוסייה (הגדרה)] ; POP-S11 [משטר יחיד]	0	"[MEA-4cbb49f6] ***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q). @ Mor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0006.txt:20 ‖ [MEA-c38d701e] במכונה שמתאפסת ל-q_0, הפלט בצעד הראשון של כל בלוק הוא λ(q_0, u). אותו u, ופלטים 3, 1, 6 — סתירה. **אין צורך בפותר**; הפותר אישר UNSAT גם ב-k = 13 וגם ב-k = 30 (0–1 שניות), בשתי קריאות הפער. @ mor99:commit 55b1c36101:angel/Tomi2/TOMI2_REPORT1_GAPS_ZEROED.md:41 ‖ [MEA-e5987612] | **M8** | מצב נסתר וזיכרון, בימים | האם F צריכה יותר מהמצב הנוכחי | s(d+h) כפונקציה של s(d) ושל s(d−h′), עבור ההפרשים השכיחים h′. מכונה סופית עם q מצבים, שהקלט שלה הוא מחלקת הפער או היום בשבוע, בחיפוש ממצה עד הגבול החישובי (ק6, Gold 1978). מעבר לגבול: ""לא הוכרע"" | קוד בלי הקשר | ק2. R כולל כל q, כל ‖ [MEA-22fcd516] ***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q). @ Mor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0006.txt:20 ‖ [MEA-0394e534] ***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q). @ Mor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0006.txt:20 ‖ [MEA-dc0edb0a] Γ, אלפבית הפלט הערכים שנצפים כן: Γ = D @ Mor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0008.txt:31 ‖ [MEA-b04eb350] Γ, אלפבית הפלט הערכים שנצפים כן: Γ = D @ Mor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0008.txt:31"	
++DD03	Θ(b,x) — מכפלה משופעת	פונקציה דטרמיניסטית	Θ(b, x) = (θ(b), T_b(x)) על 𝓑 × 𝒟	b, x, θ, T_b	אסימון	Θ: Θ(b,x) = (θ(b), T_b(x)) מכפלה משופעת על 𝓑×𝒟	MEA-528b076e	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	[MEA-528b076e] - Θ(b, x) = (θ(b), T_b(x)), כאשר θ(φ, Δ) = φ + Δ mod 7. @ Mor:Titi:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/system_model/MY_SYSTEM_FOUNDATION_PRINCIPLES_MECHANISMS.md:77	
++DD04	T — אופרטור מעבר	נוסחת נסיגה דטרמיניסטית (מעבר n→n+1)	x_{n+1} = T(x_n, u_n)	x_n, u_n	אסימון	T: T = אופרטור מעבר x_{n+1} = T(x_n, u_n)	MEA-8c70e4ae	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	[MEA-8c70e4ae] - **ערך p:** (1 + #{T_b ≥ T_obs}) / (1 + B). לגדלים דו־צדדיים: |T − חציון ה־null|. @ Mor:Titi:branch_docs/Mor/mathematical-spaces-dynamics-22ca8g/investigation8_time_coupling/SPEC.md:29	
++DD05	τ_h — פעולת הזמן	פונקציה דטרמיניסטית	τ: (T, +) → End(S), h ↦ τ_h	T, S, h	אסימון	τ: τ: (T,+) → End(S), פעולה τ_h	MEA-346bd3a3	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	[MEA-346bd3a3] put('B7', 'אנדומורפיזם של מונואיד הזמן τ_h', {s: brow(s, B[s]['Omega'], B[s]['B7']['forward']['after'], 'φ: %s' % B[s]['B7']['time_coordinate']['tau_h(phi)=phi+h mod 7'], @ mor99:origin/titi2:angel33/limit/maps3/code/make_items.py:73	
++DD06	G1 — כלל המעבר על m	נוסחת נסיגה דטרמיניסטית (מעבר n→n+1)	m_{n+1} = g(m_n, c_n, cls_{n+1}, 𝒞_{n+1})	m_n, c_n, cls, 𝒞	לא מסווג	G1: כלל G1: m_{n+1} = g(m_n, c_n, cls_{n+1}, 𝒞_{n+1})	MEA-974301c6	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	[MEA-974301c6] | G1 | G | כלל | m_n+1 = g(m_n, c_n, cls_n+1, 𝒞_n+1). קובע את m_n+1 ואת j_n+1 ∈ {0..3} | RA4 | P141 | @ Mor:commit b41c551cda:unified_units/05_UNIT_MAP_ALL_INFORMATION.md:99	
++DD07	D1 / Γ ≡ Θ — פונקציית המעבר	פונקציה דטרמיניסטית — קיימת לפי חוק, צורה מפורשת לא נקבעה בקבצים	s_{n+1} = Γ(H_n, t_{n+1}) ∈ Ω	H_n, t_{n+1}, s, Ω	אסימון | חוק	D1: חוק הדינמיקה D1 (≡DN1): s_{n+1} = Γ(H_n, t_{n+1}) ∈ Ω ‖ Γ: Γ = פונקציית המעבר Γ:(H_n,t_{n+1}) ↦ s_{n+1} (D1, ≡Θ) ‖ Θ: Θ = פונקציית המעבר בסימון המנורמל (≡Γ, DN1) ‖ H_n: H_n = ההיסטוריה הפעילה מאז האיפוס האחרון (ρ_beg(n), …, ρ_n) ‖ H_n: H_n = ההיסטוריה עד n ((t_k, m_k))_{k≤n} / records 0..n	MEA-465c8e58 MEA-7c387d8c MEA-78a8c05e MEA-5a587dfa MEA-ecd3c37b	OTHER:1748-מעברים-ב-S11 [משטר יחיד] ; UNSCOPED [ללא אוכלוסייה (הגדרה)] ; POP-S11 [משטר יחיד]	0	[MEA-465c8e58] …מוגדרת היטב על 1,748 מקורות, ודטרמיניזם לא אושר ולא הופרך. ברמות גסות (פאה, j, f), עם קלט זמן ובלעדיו, יחס המעבר **אינו פונקציה** | — | `5_dynamics_checks.txt` D1, D2 | DATA | @ Mor:Titi:branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/04_BRANCH_BY_BRANCH.md:556 ‖ [MEA-7c387d8c] `s_n+1 = Γ(H_n, t_n+1)`, כאשר `s_n+1 ∈ Ω_{r(t_n+1)}`. @ mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:208 ‖ [MEA-78a8c05e] | **Θ** | **חוק המעבר הלא-ידוע** `s_n+1 = Θ(H_n, t_n+1)` (חוק DN1). בכל מקום במסמך הזה שהיה כתוב Γ או Γ, הכוונה הייתה לזה | §9, §10, §12–§16 | @ mor99:commit 7d6bb1a240:angel33/formal_map/SYSTEM_MAP_FORMAL.md:45 ‖ [MEA-5a587dfa] **הגדרה 9.1 (היסטוריה).** `H_n = (ρ_b(n), …, ρ_n)`, כאשר `b(n)` היא הרשומה הראשונה אחרי אירוע האיפוס האחרון שקדם ל-n, לפי חוק A1. @ mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:205 ‖ [MEA-ecd3c37b] | H_n | ההיסטוריה עד n: ((t_k, m_k))_{k ≤ n} | [§1.4](#14-הגדרת-הסדרה-הנצפית-והאינדקסים-הגדרות-בלבד-התוכן-בשכבה-iii) | @ mor99:commit 2316d4016e:master_synthesis/MASTER_SYNTHESIS.md:434	
++DD08	"T4 — ""אין F עם x_{n+1}=F(x_n)"""	טענת אי-קיום של פונקציה דטרמיניסטית (מסומנת, לא מוחקת את הקיימות)	טענה: לא קיימת F: 𝒳 → 𝒳 על x בלבד	F, x_n	לא מסווג	T4: טענה T4: אין F: 𝒳 → 𝒳 עם x_n+1 = F(x_n)	MEA-148c938c	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	[MEA-148c938c] לא נמצא	
++DX01	φ = (t − 5) mod 7 (E5)	מוסכמה חלופית של אותה פונקציה — נפסלה/לא קנונית	φ = (t − 5) mod 7	t, 5, mod 7	אסימון | לא מסווג	φ: φ = (t − 5) mod 7 (נפסל) ‖ E5: שגיאה E5: φ = (t − 5) mod 7	MEA-fe3e99d0 MEA-579ee612	UNSCOPED [ללא אוכלוסייה (הגדרה)] ; POP-ALL [מעורבב — כמה משטרים יחד (לא בשימוש)]	0	[MEA-fe3e99d0] | E5 | φ = (t − 5) mod 7, עם חשבון שגוי (40602 mod 7 = 2, לא 6) | **טקסט שלך** (ההודעה, שורה 77) | [A] | @ Mor:claude/upbeat-archimedes-lhx59l:mapping/gamma/ORIGIN_OF_CONTRADICTIONS.md:20 ‖ [MEA-579ee612] | E5 | φ = (t − 5) mod 7 (בהכרעה מ-2026-12-03) | φ = t mod 7 (t = ordinal). החשבון בהכרעה שגוי: (40607 − 1) mod 7 = 6, ו-(40607 − 5) mod 7 = 2. (t − 5) mod 7 תואם ב-0/4,558 | חושב על records.csv | @ Mor:commit 183396ce0c:robot/06_LAWS_DEFINITIONS_S.md:996	
++DX02	φ = d mod 7, שלישי = 0	מוסכמה חלופית של אותה פונקציה — נפסלה/לא קנונית	φ = d mod 7	d, mod 7	אסימון	φ: φ = d mod 7, שלישי = 0	MEA-f71fe69b	UNSCOPED [ללא אוכלוסייה (הגדרה)]	0	[MEA-f71fe69b] - **פאזה:** φ ∈ ℤ/7, מעוגנת ביום שלישי (שלישי = 0, …, שבת = 4, …, שני = 6). @ Mor:Titi:branch_docs/Mor/simplx/simplx/structure_Ch/structure_Ch_package.zip :: STRUCTURE_C_h.md:40	
++DX03	φ לפי הגדרה 2.1, שני = 0	מוסכמה חלופית של אותה פונקציה — נפסלה/לא קנונית	φ, שני = 0	t, mod 7	אסימון	φ: φ לפי הגדרה 2.1, שני = 0	MEA-54cdb47d	POP-ALL [מעורבב — כמה משטרים יחד (לא בשימוש)]	0	[MEA-54cdb47d] | **φ_n** | היום בשבוע של date_n כמספר: שני = 0, שלישי = 1, רביעי = 2, חמישי = 3, שישי = 4, שבת = 5, ראשון = 6. `φ_n = (t_n − 1) mod 7`. בקוד: `date.weekday()` | 2011-03-05 → φ = 5 (שבת) | @ Mor:Titi:branch_docs/Mor99/titi2/angel33/DEFINITIONS_AND_FORMULAS.md:28	
++DX04	φ = ימים מ-2011-03-01 mod 7	מוסכמה חלופית של אותה פונקציה — נפסלה/לא קנונית	φ = (t − 2011-03-01) mod 7	t, mod 7	אסימון	φ: φ = ימים מ-2011-03-01 mod 7	MEA-fd4ea220	POP-S11 [משטר יחיד] ; OTHER:R1..R9 [חלוקה אחרת R1..R9 (לא S1..S11)] ; OTHER:SYS/2505 [לא ממופה למשטר בקבצים]	0	[MEA-fd4ea220] P2-010166 CO-C3 CO חישוב התאמה מילולית בלבד  אובייקט אחר: (s, C, φ) ו-(s, C, φ, h) ב-ℤ^8 / ℤ^9; K=לא מצוין; abc כלול: כן; אוכלוסייה: 2,505 נקודות קיים ומוכח/מאומת  (5) THE WHOLE ELEMENT (not only s). C = Abc ; phi = (date - Tuesday 2011-03-01) mod 7 ; h = date - pre… @ Mor:commit 050fcc8881:domain_d	
+diff --git a/reports/deterministic_catalog/EXCLUDED_MIXED_POPULATIONS.tsv b/reports/deterministic_catalog/EXCLUDED_MIXED_POPULATIONS.tsv
+new file mode 100644
+index 0000000..b491b2a
+--- /dev/null
++++ b/reports/deterministic_catalog/EXCLUDED_MIXED_POPULATIONS.tsv
+@@ -0,0 +1,30 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-ALL	-	מעורבב — כמה משטרים יחד (לא בשימוש)	4558	ANALYTIC IDENTITY	4557	4557	4557/4557 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-Z1966	-	מעורבב — כמה משטרים יחד (לא בשימוש)	1966	ANALYTIC IDENTITY	1965	1965	1965/1965 זוגות עוקבים	separate_report_entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	GRP-S9-S7-S2	-	מעורבב — כמה משטרים יחד (לא בשימוש)	906	ANALYTIC IDENTITY	905	905	905/905 זוגות עוקבים	separate_report_entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-ALL	-	מעורבב — כמה משטרים יחד (לא בשימוש)	4558	ANALYTIC IDENTITY	4557	4557	4557/4557 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-Z1966	-	מעורבב — כמה משטרים יחד (לא בשימוש)	1966	ANALYTIC IDENTITY	1965	1965	1965/1965 זוגות עוקבים	separate_report_entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	GRP-S9-S7-S2	-	מעורבב — כמה משטרים יחד (לא בשימוש)	906	ANALYTIC IDENTITY	905	905	905/905 זוגות עוקבים	separate_report_entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-ALL	-	מעורבב — כמה משטרים יחד (לא בשימוש)	4558	ANALYTIC IDENTITY	4557	4557	4557/4557 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-Z1966	-	מעורבב — כמה משטרים יחד (לא בשימוש)	1966	ANALYTIC IDENTITY	1965	1965	1965/1965 זוגות עוקבים	separate_report_entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	GRP-S9-S7-S2	-	מעורבב — כמה משטרים יחד (לא בשימוש)	906	ANALYTIC IDENTITY	905	905	905/905 זוגות עוקבים	separate_report_entries
++DT13	A1 — אירועי האיפוס כפונקציה של הזמן בלבד	MEA-9f9850ad	MEA-9f9850ad	POP-ALL	-	מעורבב — כמה משטרים יחד (לא בשימוש)	4558	[נקבע]			מקור פורמלי נקרא מחדש מהמאגר; בדיקת נתונים: שינויי משטר בין רשומות עוקבות = 10 (במקור 10); הפסקות h ≥ 7 (S8..S11) או h ≥ 14 (S1..S7) בתוך משטר = 15 (במקור 15)	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-ALL	-	מעורבב — כמה משטרים יחד (לא בשימוש)	4558	PARTIAL	1966	4558	1966/4558 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-ALL	-	מעורבב — כמה משטרים יחד (לא בשימוש)	4558	PARTIAL	2633	4547	2633/4547 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-Z1966	-	מעורבב — כמה משטרים יחד (לא בשימוש)	1966	ANALYTIC IDENTITY	1966	1966	1966/1966 רשומות	separate_report_entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	GRP-S9-S7-S2	-	מעורבב — כמה משטרים יחד (לא בשימוש)	906	PARTIAL	110	906	110/906 רשומות	separate_report_entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-Z1966	-	מעורבב — כמה משטרים יחד (לא בשימוש)	1966	ANALYTIC IDENTITY	1956	1956	1956/1956 זוגות עוקבים בתוך משטר	separate_report_entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	GRP-S9-S7-S2	-	מעורבב — כמה משטרים יחד (לא בשימוש)	906	PARTIAL	434	903	434/903 זוגות עוקבים בתוך משטר	separate_report_entries
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-ALL	-	מעורבב — כמה משטרים יחד (לא בשימוש)	4558	PARTIAL	1966	4558	1966/4558 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-ALL	-	מעורבב — כמה משטרים יחד (לא בשימוש)	4558	PARTIAL	2633	4547	2633/4547 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-Z1966	-	מעורבב — כמה משטרים יחד (לא בשימוש)	1966	ANALYTIC IDENTITY	1966	1966	1966/1966 רשומות	separate_report_entries
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	GRP-S9-S7-S2	-	מעורבב — כמה משטרים יחד (לא בשימוש)	906	PARTIAL	110	906	110/906 רשומות	separate_report_entries
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-Z1966	-	מעורבב — כמה משטרים יחד (לא בשימוש)	1966	ANALYTIC IDENTITY	1956	1956	1956/1956 זוגות עוקבים בתוך משטר	separate_report_entries
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	GRP-S9-S7-S2	-	מעורבב — כמה משטרים יחד (לא בשימוש)	906	PARTIAL	434	903	434/903 זוגות עוקבים בתוך משטר	separate_report_entries
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-ALL	-	מעורבב — כמה משטרים יחד (לא בשימוש)	4558	ערך אחר (לא 31)	4558	4558	4558/4558; הערך N_A − 6 = [28, 30, 31, 33, 34, 36, 39, 43] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-Z1966	-	מעורבב — כמה משטרים יחד (לא בשימוש)	1966	ערך אחר (לא 31)	1966	1966	1966/1966; הערך N_A − 6 = [28, 31, 33, 34, 36, 39, 43] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	separate_report_entries
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	GRP-S9-S7-S2	-	מעורבב — כמה משטרים יחד (לא בשימוש)	906	ערך אחר (לא 31)	906	906	906/906; הערך N_A − 6 = [28, 30, 43] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	separate_report_entries
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-ALL	-	מעורבב — כמה משטרים יחד (לא בשימוש)	4558	ערך אחר (לא 31)	4558	4558	4558/4558; הערך N_A − 6 = [28, 30, 31, 33, 34, 36, 39, 43] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-Z1966	-	מעורבב — כמה משטרים יחד (לא בשימוש)	1966	ערך אחר (לא 31)	1966	1966	1966/1966; הערך N_A − 6 = [28, 31, 33, 34, 36, 39, 43] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	separate_report_entries
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	GRP-S9-S7-S2	-	מעורבב — כמה משטרים יחד (לא בשימוש)	906	ערך אחר (לא 31)	906	906	906/906; הערך N_A − 6 = [28, 30, 43] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	separate_report_entries
++DD07	D1 / Γ ≡ Θ — פונקציית המעבר	MEA-465c8e58	MEA-465c8e58	POP-ALL	-	מעורבב — כמה משטרים יחד (לא בשימוש)	4558	[נקבע]			מקור פורמלי נקרא מחדש מהמאגר; ללא סקריפט	entries
+diff --git a/reports/deterministic_catalog/VERDICTS_PER_POPULATION.tsv b/reports/deterministic_catalog/VERDICTS_PER_POPULATION.tsv
+new file mode 100644
+index 0000000..dcffde0
+--- /dev/null
++++ b/reports/deterministic_catalog/VERDICTS_PER_POPULATION.tsv
+@@ -0,0 +1,102 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S1	S1	משטר יחיד	170	ANALYTIC IDENTITY	169	169	169/169 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S2	S2	משטר יחיד	3	ANALYTIC IDENTITY	2	2	2/2 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S3	S3	משטר יחיד	521	ANALYTIC IDENTITY	520	520	520/520 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S4	S4	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S5	S5	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S6	S6	משטר יחיד	147	ANALYTIC IDENTITY	146	146	146/146 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S7	S7	משטר יחיד	354	ANALYTIC IDENTITY	353	353	353/353 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S8	S8	משטר יחיד	384	ANALYTIC IDENTITY	383	383	383/383 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S9	S9	משטר יחיד	549	ANALYTIC IDENTITY	548	548	548/548 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S10	S10	משטר יחיד	221	ANALYTIC IDENTITY	220	220	220/220 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1748	1748	1748/1748 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S1	S1	משטר יחיד	170	ANALYTIC IDENTITY	169	169	169/169 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S2	S2	משטר יחיד	3	ANALYTIC IDENTITY	2	2	2/2 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S3	S3	משטר יחיד	521	ANALYTIC IDENTITY	520	520	520/520 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S4	S4	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S5	S5	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S6	S6	משטר יחיד	147	ANALYTIC IDENTITY	146	146	146/146 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S7	S7	משטר יחיד	354	ANALYTIC IDENTITY	353	353	353/353 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S8	S8	משטר יחיד	384	ANALYTIC IDENTITY	383	383	383/383 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S9	S9	משטר יחיד	549	ANALYTIC IDENTITY	548	548	548/548 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S10	S10	משטר יחיד	221	ANALYTIC IDENTITY	220	220	220/220 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1748	1748	1748/1748 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S1	S1	משטר יחיד	170	ANALYTIC IDENTITY	169	169	169/169 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S2	S2	משטר יחיד	3	ANALYTIC IDENTITY	2	2	2/2 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S3	S3	משטר יחיד	521	ANALYTIC IDENTITY	520	520	520/520 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S4	S4	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S5	S5	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S6	S6	משטר יחיד	147	ANALYTIC IDENTITY	146	146	146/146 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S7	S7	משטר יחיד	354	ANALYTIC IDENTITY	353	353	353/353 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S8	S8	משטר יחיד	384	ANALYTIC IDENTITY	383	383	383/383 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S9	S9	משטר יחיד	549	ANALYTIC IDENTITY	548	548	548/548 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S10	S10	משטר יחיד	221	ANALYTIC IDENTITY	220	220	220/220 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1748	1748	1748/1748 זוגות עוקבים	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1749	1749	1749/1749 רשומות	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S5	S5	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים בתוך משטר	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S7	S7	משטר יחיד	354	ANALYTIC IDENTITY	353	353	353/353 זוגות עוקבים בתוך משטר	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1748	1748	1748/1748 זוגות עוקבים בתוך משטר	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S1	S1	משטר יחיד	170	PARTIAL	7	170	7/170 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S2	S2	משטר יחיד	3	REFUTED	0	3	0/3 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S3	S3	משטר יחיד	521	PARTIAL	14	521	14/521 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S4	S4	משטר יחיד	230	PARTIAL	7	230	7/230 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S5	S5	משטר יחיד	230	PARTIAL	39	230	39/230 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S6	S6	משטר יחיד	147	PARTIAL	3	147	3/147 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S7	S7	משטר יחיד	354	PARTIAL	49	354	49/354 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S8	S8	משטר יחיד	384	PARTIAL	6	384	6/384 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S9	S9	משטר יחיד	549	PARTIAL	61	549	61/549 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S10	S10	משטר יחיד	221	PARTIAL	31	221	31/221 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S1	S1	משטר יחיד	170	PARTIAL	21	169	21/169 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S2	S2	משטר יחיד	3	PARTIAL	1	2	1/2 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S3	S3	משטר יחיד	521	PARTIAL	73	520	73/520 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S4	S4	משטר יחיד	230	PARTIAL	35	229	35/229 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S6	S6	משטר יחיד	147	PARTIAL	27	146	27/146 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S8	S8	משטר יחיד	384	PARTIAL	44	383	44/383 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S9	S9	משטר יחיד	549	PARTIAL	80	548	80/548 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S10	S10	משטר יחיד	221	PARTIAL	22	220	22/220 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1749	1749	1749/1749 רשומות	entries
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S5	S5	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים בתוך משטר	entries
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S7	S7	משטר יחיד	354	ANALYTIC IDENTITY	353	353	353/353 זוגות עוקבים בתוך משטר	entries
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1748	1748	1748/1748 זוגות עוקבים בתוך משטר	entries
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S1	S1	משטר יחיד	170	PARTIAL	7	170	7/170 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S2	S2	משטר יחיד	3	REFUTED	0	3	0/3 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S3	S3	משטר יחיד	521	PARTIAL	14	521	14/521 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S4	S4	משטר יחיד	230	PARTIAL	7	230	7/230 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S5	S5	משטר יחיד	230	PARTIAL	39	230	39/230 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S6	S6	משטר יחיד	147	PARTIAL	3	147	3/147 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S7	S7	משטר יחיד	354	PARTIAL	49	354	49/354 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S8	S8	משטר יחיד	384	PARTIAL	6	384	6/384 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S9	S9	משטר יחיד	549	PARTIAL	61	549	61/549 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S10	S10	משטר יחיד	221	PARTIAL	31	221	31/221 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S1	S1	משטר יחיד	170	PARTIAL	21	169	21/169 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S2	S2	משטר יחיד	3	PARTIAL	1	2	1/2 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S3	S3	משטר יחיד	521	PARTIAL	73	520	73/520 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S4	S4	משטר יחיד	230	PARTIAL	35	229	35/229 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S6	S6	משטר יחיד	147	PARTIAL	27	146	27/146 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S8	S8	משטר יחיד	384	PARTIAL	44	383	44/383 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S9	S9	משטר יחיד	549	PARTIAL	80	548	80/548 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S10	S10	משטר יחיד	221	PARTIAL	22	220	22/220 זוגות עוקבים בתוך משטר	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S10	S10	משטר יחיד	221	ANALYTIC IDENTITY	221	221	221/221; הערך N_A − 6 = [31]	entries
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1749	1749	1749/1749; הערך N_A − 6 = [31]	entries
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S1	S1	משטר יחיד	170	ערך אחר (לא 31)	170	170	170/170; הערך N_A − 6 = [33] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S2	S2	משטר יחיד	3	ערך אחר (לא 31)	3	3	3/3; הערך N_A − 6 = [30] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S3	S3	משטר יחיד	521	ערך אחר (לא 31)	521	521	521/521; הערך N_A − 6 = [33] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S4	S4	משטר יחיד	230	ערך אחר (לא 31)	230	230	230/230; הערך N_A − 6 = [34] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S5	S5	משטר יחיד	230	ערך אחר (לא 31)	230	230	230/230; הערך N_A − 6 = [36] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S6	S6	משטר יחיד	147	ערך אחר (לא 31)	147	147	147/147; הערך N_A − 6 = [39] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S7	S7	משטר יחיד	354	ערך אחר (לא 31)	354	354	354/354; הערך N_A − 6 = [43] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S8	S8	משטר יחיד	384	ערך אחר (לא 31)	384	384	384/384; הערך N_A − 6 = [39] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S9	S9	משטר יחיד	549	ערך אחר (לא 31)	549	549	549/549; הערך N_A − 6 = [28] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S10	S10	משטר יחיד	221	ANALYTIC IDENTITY	221	221	221/221; הערך N_A − 6 = [31]	entries
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1749	1749	1749/1749; הערך N_A − 6 = [31]	entries
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S1	S1	משטר יחיד	170	ערך אחר (לא 31)	170	170	170/170; הערך N_A − 6 = [33] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S2	S2	משטר יחיד	3	ערך אחר (לא 31)	3	3	3/3; הערך N_A − 6 = [30] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S3	S3	משטר יחיד	521	ערך אחר (לא 31)	521	521	521/521; הערך N_A − 6 = [33] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S4	S4	משטר יחיד	230	ערך אחר (לא 31)	230	230	230/230; הערך N_A − 6 = [34] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S5	S5	משטר יחיד	230	ערך אחר (לא 31)	230	230	230/230; הערך N_A − 6 = [36] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S6	S6	משטר יחיד	147	ערך אחר (לא 31)	147	147	147/147; הערך N_A − 6 = [39] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S7	S7	משטר יחיד	354	ערך אחר (לא 31)	354	354	354/354; הערך N_A − 6 = [43] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S8	S8	משטר יחיד	384	ערך אחר (לא 31)	384	384	384/384; הערך N_A − 6 = [39] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S9	S9	משטר יחיד	549	ערך אחר (לא 31)	549	549	549/549; הערך N_A − 6 = [28] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS19	F1 — Total_Phase_Space	MEA-17919f27	MEA-17919f27	SPACE	-	אובייקט מתמטי (לא רשומות)	—	MATCH			המספר '16,273,488' חושב מחדש: |Δ| · 7 = 16,273,488; ציטוטים מאומתים 6/6	entries
++DS19	F1 — Total_Phase_Space	MEA-31160cba	MEA-31160cba	SPACE	-	אובייקט מתמטי (לא רשומות)	—	MATCH			המספר '16,273,488' חושב מחדש: |Δ| · 7 = 16,273,488; ציטוטים מאומתים 6/6	entries
+diff --git a/reports/deterministic_catalog/build_catalog.py b/reports/deterministic_catalog/build_catalog.py
+new file mode 100644
+index 0000000..47dc470
+--- /dev/null
++++ b/reports/deterministic_catalog/build_catalog.py
+@@ -0,0 +1,137 @@
++#!/usr/bin/env python3
++"""Catalog of deterministic functions / formulas / their component tokens,
++taken ONLY from the truth_v2 files. No new computation on data.
++Criterion (content, not label): an object is deterministic if it assigns to each
++input exactly one output (function / closed formula / identity / recursion).
++Populations are NEVER merged: every verdict stays on its own population row;
++mixed populations (POP-ALL, GRP-*, POP-Z1966, 4557/4547 pooled transitions)
++are written to a separate file and flagged."""
++import csv, json, sys, os, collections
++SRC = sys.argv[1]; OUT = sys.argv[2]
++os.makedirs(OUT, exist_ok=True); os.makedirs(f'{OUT}/by_regime', exist_ok=True)
++
++F = 'פונקציה דטרמיניסטית'
++N = 'נוסחה דטרמיניסטית (משוואה/זהות)'
++R = 'נוסחת נסיגה דטרמיניסטית (מעבר n→n+1)'
++T = 'רכיב/אסימון של נוסחה דטרמיניסטית'
++U = 'פונקציה דטרמיניסטית — קיימת לפי חוק, צורה מפורשת לא נקבעה בקבצים'
++X = 'מוסכמה חלופית של אותה פונקציה — נפסלה/לא קנונית'
++NEG = 'טענת אי-קיום של פונקציה דטרמיניסטית (מסומנת, לא מוחקת את הקיימות)'
++
++# (cat_id, name, content_label, definition input→output, components, [meaning_row_ids])
++CAT = [
++ # --- time layer ---
++ ('DT01','φ — היום בשבוע',F,'φ: t ↦ t mod 7 ∈ ℤ/7 (ראשון = 0, קנוני)','t (תאריך/מניית ימים), mod 7, ℤ/7',['MEA-5893cbea','MEA-80800876']),
++ ('DT02','h — מרווח הימים',F,'h_n = t_{n+1} − t_n','t_n, t_{n+1}, חיסור',['MEA-a56df740','MEA-86db7901','MEA-0799a523']),
++ ('DT03','Z1 / D2 — משוואת היום בשבוע',R,'φ_{n+1} ≡ φ_n + h_n (mod 7)','φ_n, φ_{n+1}, h_n, mod 7',['MEA-576a59fe','MEA-cc968b07','MEA-1a5a6d62']),
++ ('DT04','Z2 — משוואת היום בשבוע (ניסוח מזהה)',R,'φ_{n+1} = (φ_n + h_{n+1}) mod 7','φ_n, h_{n+1}, mod 7',['MEA-54c6216b']),
++ ('DT05','h mod 7 — שארית המרווח',N,'h ≡ φ_{n+1} − φ_n (mod 7)','h, φ_n, φ_{n+1}',['MEA-6a114e31']),
++ ('DT06','פירוק h = r + 7w',N,'r_n = (φ_{n+1} − φ_n) mod 7 ; h = r + 7w','r_n, w_n, φ, 7',['MEA-280db702','MEA-7d45f7f5']),
++ ('DT07','q — שבועות שלמים',F,'q = ⌊h/7⌋','h, ⌊·⌋, 7',['MEA-344defd0']),
++ ('DT08','φ⁺ = φ + h⁺ − 7k',N,'φ⁺ = φ + h⁺ − 7k (k = מספר השבועות)','φ, h⁺, k',['MEA-717ecfa0']),
++ ('DT09','σ — שיקוף מרווחי הימים',F,'σ(h) = 7 − h','h, 7',['MEA-38e32a14']),
++ ('DT10','θ_cal — מפת לוח השנה',R,'d_{n+1} = θ_cal(d_n) (שלישי/שבת)','d_n, θ_cal',['MEA-ae8ad0cf','MEA-ca9787a0']),
++ ('DT11','r — פונקטור הזמן (משטר כפונקציה של הזמן)',F,'r: t ↦ r(t) ∈ {S1..S11}','t, S1..S11',['MEA-0a92d880']),
++ ('DT12','π — פונקציית מדרגות של המשטרים',F,'π: T → {S1 < … < S11}, מונוטונית','T, S1..S11, סדר',['MEA-2901d2dc','MEA-d254f832']),
++ ('DT13','A1 — אירועי האיפוס כפונקציה של הזמן בלבד',F,'אירועי איפוס = פונקציה של t בלבד (A1a/A1b)','t, גבולות משטר, הפסקות h',['MEA-9f9850ad']),
++ ('DT14','𝒯 — שכבת הזמן (וקטור רכיבים)',T,'(t_n, φ_n, h_n, hd_n, week, class, id_n) — כל רכיב נגזר מ-t','t_n, φ_n, h_n, hd_n, week, class, id_n',['MEA-229017e2','MEA-112895b2']),
++ ('DT15','cls — מחלקת הזמן',F,'cls = (φ_n → φ_{n+1}), למשל Tue→Sat','φ_n, φ_{n+1}',['MEA-77f291bd']),
++ ('DT16','g — מפת השבוע',F,'week map g','φ, שבוע',['MEA-139986f1']),
++ # --- state layer ---
++ ('DS01','z — קידוד המצב / M4',N,'z mod 7 = C − 1 ; ΔC ≡ Δz (mod 7)','z, C, Δ, mod 7',['MEA-439575cb','MEA-0d27d610']),
++ ('DS02','Φ — המיזוג (וקטור הפערים)',F,'Φ: (x, C) ↦ m ∈ 36Δ_7 ⊂ ℤ^8','x (שישייה), C, m',['MEA-1e3175ab','MEA-6ecc62fa','MEA-8165f183']),
++ ('DS03','Φ — ניסוח y',F,'Φ: (x, C) ↦ y = sort(x ∪ {C})','x, C, sort, ∪',['MEA-08367b37','MEA-4f5dbb7e','MEA-bbfca21e']),
++ ('DS04','Ψ = (Φ, j) — הביג׳קציה / חוק S1',F,'Ψ: (x, C) ↦ (m, j), חח״ע ועל','Φ, j, m',['MEA-7dd89941','MEA-8a870152','MEA-8c476f16']),
++ ('DS05','π — הטלה',F,'π(m, j) = m ; π∘Ψ = Φ','m, j',['MEA-cedd4f39']),
++ ('DS06','τ — שחזור y מ-m',F,'τ: m ↦ y, y_k = 1 + Σ_{i<k} m_i','m, Σ',['MEA-c3a7a046']),
++ ('DS07','j — מיקום C',F,'j = #{k : x_k < C}','x_k, C, #',['MEA-622a8fb3']),
++ ('DS08','g — וקטור הפערים של x',F,'g: x ↦ g ∈ ℤ^7','x',['MEA-a9e440a7','MEA-d065d8ee']),
++ ('DS09','s — וקטור ה-slack / Σs',N,'s_0 = x_1 − 1, …; Σs = N_A − 6','x, N_A, Σ',['MEA-9f99c57c','MEA-6b399903','MEA-d8f871a5']),
++ ('DS10','μ — שיקוף הערכים',F,'μ_x(v) = N_A + 1 − v','v, N_A',['MEA-a7b388ab']),
++ ('DS11','colex(μx x) — תיקון F1',N,'colex(μx x) = C − 1 − lex(x), C = |Δ|','colex, lex, μx, C=|Δ|',['MEA-7a4bea00','MEA-dc63cbec']),
++ ('DS12','T_can — עוקב קנוני',F,'T_can(z) = (z + 1) mod |𝒟|','z, |𝒟|',['MEA-3dff76d6']),
++ ('DS13','L1 — צעד',N,'v_n = m_{n+1} − m_n ∈ A_7 (Σv = 0)','m_n, m_{n+1}, A_7',['MEA-9acdc55a']),
++ ('DS14','λ / rank — דרגה בסריג',F,'λ_k = x_k − k ; rank = Σ(x_k − k)','x_k, k, Σ',['MEA-d452a9ff','MEA-a4bdfceb','MEA-e784df0f']),
++ ('DS15','ρ — סיבוב',F,'ρ: x ↦ x + 1 (mod 37)','x, mod 37',['MEA-3f137d16']),
++ ('DS16','h* — וקטור Ehrhart',N,'h_k = Σ_i (−1)^i C(d+1, i) L(k − i)','d, L, C(·,·)',['MEA-f50b0bf5']),
++ ('DS17','Δ / δ — אופרטור הפרש',F,'Δu = u_{n+1} − u_n (Δx, Δz, ΔC, Δg)','u_n, u_{n+1}',['MEA-37dfee0c','MEA-dc9e5742']),
++ ('DS18','F4 — Gap_Sum_Identity',N,'Gap_Sum_Identity (ערך 36 מול 38 לפי מוסכמת המרווחים)','g/m, Σ',['MEA-54aafec5']),
++ ('DS19','F1 — Total_Phase_Space',N,'Total_Phase_Space = |Δ|·7 = 16,273,488','|Δ|, 7',['MEA-1880022b','MEA-17919f27','MEA-31160cba']),
++ ('DS20','D2 — צעד השריג e0−e6',F,'צעד e0 − e6 (wrapping)','e0, e6',['MEA-c6d1ced0']),
++ # --- dynamics ---
++ ('DD01','T1 — העתקת העוקב על z',F,'f = {z_i ↦ z_{i+1}}, משחזרת 327/327','z_i, z_{i+1}',['MEA-d35f7f86','MEA-16cfd0eb']),
++ ('DD02','δ_A / λ_A — אוטומט',F,'δ_A: Q × Σ → Q ; q_{n+1} = δ_A(q_n, σ) ; λ_A פלט','Q, Σ, Γ=D, q, σ',['MEA-4cbb49f6','MEA-c38d701e','MEA-e5987612','MEA-22fcd516','MEA-0394e534','MEA-dc0edb0a','MEA-b04eb350']),
++ ('DD03','Θ(b,x) — מכפלה משופעת',F,'Θ(b, x) = (θ(b), T_b(x)) על 𝓑 × 𝒟','b, x, θ, T_b',['MEA-528b076e']),
++ ('DD04','T — אופרטור מעבר',R,'x_{n+1} = T(x_n, u_n)','x_n, u_n',['MEA-8c70e4ae']),
++ ('DD05','τ_h — פעולת הזמן',F,'τ: (T, +) → End(S), h ↦ τ_h','T, S, h',['MEA-346bd3a3']),
++ ('DD06','G1 — כלל המעבר על m',R,'m_{n+1} = g(m_n, c_n, cls_{n+1}, 𝒞_{n+1})','m_n, c_n, cls, 𝒞',['MEA-974301c6']),
++ ('DD07','D1 / Γ ≡ Θ — פונקציית המעבר',U,'s_{n+1} = Γ(H_n, t_{n+1}) ∈ Ω','H_n, t_{n+1}, s, Ω',['MEA-465c8e58','MEA-7c387d8c','MEA-78a8c05e','MEA-5a587dfa','MEA-ecd3c37b']),
++ ('DD08','T4 — "אין F עם x_{n+1}=F(x_n)"',NEG,'טענה: לא קיימת F: 𝒳 → 𝒳 על x בלבד','F, x_n',['MEA-148c938c']),
++ # --- alternative conventions of φ ---
++ ('DX01','φ = (t − 5) mod 7 (E5)',X,'φ = (t − 5) mod 7','t, 5, mod 7',['MEA-fe3e99d0','MEA-579ee612']),
++ ('DX02','φ = d mod 7, שלישי = 0',X,'φ = d mod 7','d, mod 7',['MEA-f71fe69b']),
++ ('DX03','φ לפי הגדרה 2.1, שני = 0',X,'φ, שני = 0','t, mod 7',['MEA-54cdb47d']),
++ ('DX04','φ = ימים מ-2011-03-01 mod 7',X,'φ = (t − 2011-03-01) mod 7','t, mod 7',['MEA-fd4ea220']),
++]
++
++def pop_kind(p):
++    if p.startswith('POP-S') : return 'משטר יחיד', p[4:]
++    if p == 'OTHER:1748-מעברים-ב-S11': return 'משטר יחיד', 'S11'
++    if p == 'SPACE': return 'אובייקט מתמטי (לא רשומות)', '-'
++    if p in ('POP-ALL','OTHER:4557-מעברים','OTHER:4547-מעברים-בתוך-משטרים','POP-Z1966','GRP-S9-S7-S2'):
++        return 'מעורבב — כמה משטרים יחד (לא בשימוש)', '-'
++    if p == 'OTHER:R1..R9': return 'חלוקה אחרת R1..R9 (לא S1..S11)', '-'
++    if p == 'UNSCOPED': return 'ללא אוכלוסייה (הגדרה)', '-'
++    return 'לא ממופה למשטר בקבצים', '-'
++
++MP = collections.defaultdict(list)
++for r in csv.DictReader(open(f'{SRC}/MEANING_POPULATION_PAIRS.tsv'), delimiter='\t'):
++    MP[r['meaning_row_id']].append(r)
++INV = {}
++for r in csv.DictReader(open(f'{SRC}/INVENTORY.tsv'), delimiter='\t'):
++    INV.setdefault(r['id'], r)
++TR = json.load(open(f'{SRC}/TRUTH.json'))
++V = collections.defaultdict(list)
++for sect in ('entries','not_included','separate_report_entries'):
++    for e in TR[sect]:
++        V[e['id'].split('/')[0]].append((sect, e))
++
++main, verd, mixed = [], [], []
++for cid, name, lab, dfn, comp, ids in CAT:
++    strings, clabels, pops, quotes, missing = [], [], [], [], []
++    for i in ids:
++        rs = MP.get(i)
++        if not rs: missing.append(i); continue
++        strings.append(f"{rs[0]['string']}: {rs[0]['meaning_name']}")
++        clabels.append(rs[0]['label'])
++        for r in rs:
++            if r['population'] not in pops: pops.append(r['population'])
++        q = INV.get(i, {}).get('verbatim_quote', '')
++        if q: quotes.append(f'[{i}] {q[:300]}')
++        for sect, e in V.get(i, []):
++            k, reg = pop_kind(e['population'])
++            row = dict(cat_id=cid, name=name, meaning_row_id=i, test_id=e['id'],
++                       population=e['population'], regime=reg, population_kind=k,
++                       population_n=e.get('population_n',''), verdict=e.get('verdict',''),
++                       hold=e.get('hold',''), n=e.get('n',''), result=str(e.get('result',''))[:300],
++                       truth_section=sect)
++            (mixed if k.startswith('מעורבב') else verd).append(row)
++    main.append(dict(cat_id=cid, name=name, content_label=lab, definition=dfn, components=comp,
++                     corpus_label_given=' | '.join(sorted(set(clabels))),
++                     aliases_in_corpus=' ‖ '.join(strings), meaning_row_ids=' '.join(ids),
++                     declared_populations=' ; '.join(f'{p} [{pop_kind(p)[0]}]' for p in pops),
++                     verified_rows_single_regime=sum(1 for v in verd if v['cat_id']==cid),
++                     verbatim_quotes=' ‖ '.join(quotes), missing_ids=' '.join(missing)))
++
++def w(path, rows):
++    with open(path, 'w', newline='') as f:
++        wr = csv.DictWriter(f, fieldnames=list(rows[0].keys()), delimiter='\t'); wr.writeheader(); wr.writerows(rows)
++w(f'{OUT}/DETERMINISTIC_CATALOG.tsv', main)
++w(f'{OUT}/VERDICTS_PER_POPULATION.tsv', verd)
++w(f'{OUT}/EXCLUDED_MIXED_POPULATIONS.tsv', mixed)
++byr = collections.defaultdict(list)
++for v in verd: byr[v['regime'] if v['regime']!='-' else v['population']].append(v)
++for k, rows in byr.items(): w(f'{OUT}/by_regime/{k}.tsv', rows)
++print(len(main), 'objects;', len(verd), 'single-population verdicts;', len(mixed), 'mixed (excluded)')
++print({k: len(v) for k, v in sorted(byr.items())})
++print('missing ids:', [m['missing_ids'] for m in main if m['missing_ids']])
+diff --git a/reports/deterministic_catalog/by_regime/S1.tsv b/reports/deterministic_catalog/by_regime/S1.tsv
+new file mode 100644
+index 0000000..c6bc364
+--- /dev/null
++++ b/reports/deterministic_catalog/by_regime/S1.tsv
+@@ -0,0 +1,10 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S1	S1	משטר יחיד	170	ANALYTIC IDENTITY	169	169	169/169 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S1	S1	משטר יחיד	170	ANALYTIC IDENTITY	169	169	169/169 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S1	S1	משטר יחיד	170	ANALYTIC IDENTITY	169	169	169/169 זוגות עוקבים	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S1	S1	משטר יחיד	170	PARTIAL	7	170	7/170 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S1	S1	משטר יחיד	170	PARTIAL	21	169	21/169 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S1	S1	משטר יחיד	170	PARTIAL	7	170	7/170 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S1	S1	משטר יחיד	170	PARTIAL	21	169	21/169 זוגות עוקבים בתוך משטר	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S1	S1	משטר יחיד	170	ערך אחר (לא 31)	170	170	170/170; הערך N_A − 6 = [33] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S1	S1	משטר יחיד	170	ערך אחר (לא 31)	170	170	170/170; הערך N_A − 6 = [33] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
+diff --git a/reports/deterministic_catalog/by_regime/S10.tsv b/reports/deterministic_catalog/by_regime/S10.tsv
+new file mode 100644
+index 0000000..7054c18
+--- /dev/null
++++ b/reports/deterministic_catalog/by_regime/S10.tsv
+@@ -0,0 +1,10 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S10	S10	משטר יחיד	221	ANALYTIC IDENTITY	220	220	220/220 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S10	S10	משטר יחיד	221	ANALYTIC IDENTITY	220	220	220/220 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S10	S10	משטר יחיד	221	ANALYTIC IDENTITY	220	220	220/220 זוגות עוקבים	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S10	S10	משטר יחיד	221	PARTIAL	31	221	31/221 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S10	S10	משטר יחיד	221	PARTIAL	22	220	22/220 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S10	S10	משטר יחיד	221	PARTIAL	31	221	31/221 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S10	S10	משטר יחיד	221	PARTIAL	22	220	22/220 זוגות עוקבים בתוך משטר	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S10	S10	משטר יחיד	221	ANALYTIC IDENTITY	221	221	221/221; הערך N_A − 6 = [31]	entries
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S10	S10	משטר יחיד	221	ANALYTIC IDENTITY	221	221	221/221; הערך N_A − 6 = [31]	entries
+diff --git a/reports/deterministic_catalog/by_regime/S11.tsv b/reports/deterministic_catalog/by_regime/S11.tsv
+new file mode 100644
+index 0000000..ee9a8fe
+--- /dev/null
++++ b/reports/deterministic_catalog/by_regime/S11.tsv
+@@ -0,0 +1,10 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1748	1748	1748/1748 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1748	1748	1748/1748 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1748	1748	1748/1748 זוגות עוקבים	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1749	1749	1749/1749 רשומות	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1748	1748	1748/1748 זוגות עוקבים בתוך משטר	entries
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1749	1749	1749/1749 רשומות	entries
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1748	1748	1748/1748 זוגות עוקבים בתוך משטר	entries
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1749	1749	1749/1749; הערך N_A − 6 = [31]	entries
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S11	S11	משטר יחיד	1749	ANALYTIC IDENTITY	1749	1749	1749/1749; הערך N_A − 6 = [31]	entries
+diff --git a/reports/deterministic_catalog/by_regime/S2.tsv b/reports/deterministic_catalog/by_regime/S2.tsv
+new file mode 100644
+index 0000000..8f613fd
+--- /dev/null
++++ b/reports/deterministic_catalog/by_regime/S2.tsv
+@@ -0,0 +1,10 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S2	S2	משטר יחיד	3	ANALYTIC IDENTITY	2	2	2/2 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S2	S2	משטר יחיד	3	ANALYTIC IDENTITY	2	2	2/2 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S2	S2	משטר יחיד	3	ANALYTIC IDENTITY	2	2	2/2 זוגות עוקבים	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S2	S2	משטר יחיד	3	REFUTED	0	3	0/3 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S2	S2	משטר יחיד	3	PARTIAL	1	2	1/2 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S2	S2	משטר יחיד	3	REFUTED	0	3	0/3 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S2	S2	משטר יחיד	3	PARTIAL	1	2	1/2 זוגות עוקבים בתוך משטר	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S2	S2	משטר יחיד	3	ערך אחר (לא 31)	3	3	3/3; הערך N_A − 6 = [30] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S2	S2	משטר יחיד	3	ערך אחר (לא 31)	3	3	3/3; הערך N_A − 6 = [30] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
+diff --git a/reports/deterministic_catalog/by_regime/S3.tsv b/reports/deterministic_catalog/by_regime/S3.tsv
+new file mode 100644
+index 0000000..3607aa5
+--- /dev/null
++++ b/reports/deterministic_catalog/by_regime/S3.tsv
+@@ -0,0 +1,10 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S3	S3	משטר יחיד	521	ANALYTIC IDENTITY	520	520	520/520 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S3	S3	משטר יחיד	521	ANALYTIC IDENTITY	520	520	520/520 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S3	S3	משטר יחיד	521	ANALYTIC IDENTITY	520	520	520/520 זוגות עוקבים	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S3	S3	משטר יחיד	521	PARTIAL	14	521	14/521 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S3	S3	משטר יחיד	521	PARTIAL	73	520	73/520 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S3	S3	משטר יחיד	521	PARTIAL	14	521	14/521 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S3	S3	משטר יחיד	521	PARTIAL	73	520	73/520 זוגות עוקבים בתוך משטר	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S3	S3	משטר יחיד	521	ערך אחר (לא 31)	521	521	521/521; הערך N_A − 6 = [33] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S3	S3	משטר יחיד	521	ערך אחר (לא 31)	521	521	521/521; הערך N_A − 6 = [33] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
+diff --git a/reports/deterministic_catalog/by_regime/S4.tsv b/reports/deterministic_catalog/by_regime/S4.tsv
+new file mode 100644
+index 0000000..0f1aed5
+--- /dev/null
++++ b/reports/deterministic_catalog/by_regime/S4.tsv
+@@ -0,0 +1,10 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S4	S4	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S4	S4	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S4	S4	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S4	S4	משטר יחיד	230	PARTIAL	7	230	7/230 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S4	S4	משטר יחיד	230	PARTIAL	35	229	35/229 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S4	S4	משטר יחיד	230	PARTIAL	7	230	7/230 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S4	S4	משטר יחיד	230	PARTIAL	35	229	35/229 זוגות עוקבים בתוך משטר	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S4	S4	משטר יחיד	230	ערך אחר (לא 31)	230	230	230/230; הערך N_A − 6 = [34] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S4	S4	משטר יחיד	230	ערך אחר (לא 31)	230	230	230/230; הערך N_A − 6 = [34] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
+diff --git a/reports/deterministic_catalog/by_regime/S5.tsv b/reports/deterministic_catalog/by_regime/S5.tsv
+new file mode 100644
+index 0000000..b35e3c7
+--- /dev/null
++++ b/reports/deterministic_catalog/by_regime/S5.tsv
+@@ -0,0 +1,10 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S5	S5	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S5	S5	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S5	S5	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S5	S5	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים בתוך משטר	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S5	S5	משטר יחיד	230	PARTIAL	39	230	39/230 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S5	S5	משטר יחיד	230	ANALYTIC IDENTITY	229	229	229/229 זוגות עוקבים בתוך משטר	entries
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S5	S5	משטר יחיד	230	PARTIAL	39	230	39/230 רשומות	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S5	S5	משטר יחיד	230	ערך אחר (לא 31)	230	230	230/230; הערך N_A − 6 = [36] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S5	S5	משטר יחיד	230	ערך אחר (לא 31)	230	230	230/230; הערך N_A − 6 = [36] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
+diff --git a/reports/deterministic_catalog/by_regime/S6.tsv b/reports/deterministic_catalog/by_regime/S6.tsv
+new file mode 100644
+index 0000000..04b2727
+--- /dev/null
++++ b/reports/deterministic_catalog/by_regime/S6.tsv
+@@ -0,0 +1,10 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S6	S6	משטר יחיד	147	ANALYTIC IDENTITY	146	146	146/146 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S6	S6	משטר יחיד	147	ANALYTIC IDENTITY	146	146	146/146 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S6	S6	משטר יחיד	147	ANALYTIC IDENTITY	146	146	146/146 זוגות עוקבים	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S6	S6	משטר יחיד	147	PARTIAL	3	147	3/147 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S6	S6	משטר יחיד	147	PARTIAL	27	146	27/146 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S6	S6	משטר יחיד	147	PARTIAL	3	147	3/147 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S6	S6	משטר יחיד	147	PARTIAL	27	146	27/146 זוגות עוקבים בתוך משטר	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S6	S6	משטר יחיד	147	ערך אחר (לא 31)	147	147	147/147; הערך N_A − 6 = [39] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S6	S6	משטר יחיד	147	ערך אחר (לא 31)	147	147	147/147; הערך N_A − 6 = [39] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
+diff --git a/reports/deterministic_catalog/by_regime/S7.tsv b/reports/deterministic_catalog/by_regime/S7.tsv
+new file mode 100644
+index 0000000..8ec0a3b
+--- /dev/null
++++ b/reports/deterministic_catalog/by_regime/S7.tsv
+@@ -0,0 +1,10 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S7	S7	משטר יחיד	354	ANALYTIC IDENTITY	353	353	353/353 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S7	S7	משטר יחיד	354	ANALYTIC IDENTITY	353	353	353/353 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S7	S7	משטר יחיד	354	ANALYTIC IDENTITY	353	353	353/353 זוגות עוקבים	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S7	S7	משטר יחיד	354	ANALYTIC IDENTITY	353	353	353/353 זוגות עוקבים בתוך משטר	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S7	S7	משטר יחיד	354	PARTIAL	49	354	49/354 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S7	S7	משטר יחיד	354	ANALYTIC IDENTITY	353	353	353/353 זוגות עוקבים בתוך משטר	entries
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S7	S7	משטר יחיד	354	PARTIAL	49	354	49/354 רשומות	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S7	S7	משטר יחיד	354	ערך אחר (לא 31)	354	354	354/354; הערך N_A − 6 = [43] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S7	S7	משטר יחיד	354	ערך אחר (לא 31)	354	354	354/354; הערך N_A − 6 = [43] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
+diff --git a/reports/deterministic_catalog/by_regime/S8.tsv b/reports/deterministic_catalog/by_regime/S8.tsv
+new file mode 100644
+index 0000000..3ad372e
+--- /dev/null
++++ b/reports/deterministic_catalog/by_regime/S8.tsv
+@@ -0,0 +1,10 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S8	S8	משטר יחיד	384	ANALYTIC IDENTITY	383	383	383/383 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S8	S8	משטר יחיד	384	ANALYTIC IDENTITY	383	383	383/383 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S8	S8	משטר יחיד	384	ANALYTIC IDENTITY	383	383	383/383 זוגות עוקבים	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S8	S8	משטר יחיד	384	PARTIAL	6	384	6/384 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S8	S8	משטר יחיד	384	PARTIAL	44	383	44/383 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S8	S8	משטר יחיד	384	PARTIAL	6	384	6/384 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S8	S8	משטר יחיד	384	PARTIAL	44	383	44/383 זוגות עוקבים בתוך משטר	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S8	S8	משטר יחיד	384	ערך אחר (לא 31)	384	384	384/384; הערך N_A − 6 = [39] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S8	S8	משטר יחיד	384	ערך אחר (לא 31)	384	384	384/384; הערך N_A − 6 = [39] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
+diff --git a/reports/deterministic_catalog/by_regime/S9.tsv b/reports/deterministic_catalog/by_regime/S9.tsv
+new file mode 100644
+index 0000000..2cf8645
+--- /dev/null
++++ b/reports/deterministic_catalog/by_regime/S9.tsv
+@@ -0,0 +1,10 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-576a59fe	MEA-576a59fe	POP-S9	S9	משטר יחיד	549	ANALYTIC IDENTITY	548	548	548/548 זוגות עוקבים	entries
++DT03	Z1 / D2 — משוואת היום בשבוע	MEA-cc968b07	MEA-cc968b07	POP-S9	S9	משטר יחיד	549	ANALYTIC IDENTITY	548	548	548/548 זוגות עוקבים	entries
++DT04	Z2 — משוואת היום בשבוע (ניסוח מזהה)	MEA-54c6216b	MEA-54c6216b	POP-S9	S9	משטר יחיד	549	ANALYTIC IDENTITY	548	548	548/548 זוגות עוקבים	entries
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb	POP-S9	S9	משטר יחיד	549	PARTIAL	61	549	61/549 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-439575cb	MEA-439575cb/dz_dC	POP-S9	S9	משטר יחיד	549	PARTIAL	80	548	80/548 זוגות עוקבים בתוך משטר	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610	POP-S9	S9	משטר יחיד	549	PARTIAL	61	549	61/549 רשומות	not_included
++DS01	z — קידוד המצב / M4	MEA-0d27d610	MEA-0d27d610/dz_dC	POP-S9	S9	משטר יחיד	549	PARTIAL	80	548	80/548 זוגות עוקבים בתוך משטר	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-6b399903	MEA-6b399903	POP-S9	S9	משטר יחיד	549	ערך אחר (לא 31)	549	549	549/549; הערך N_A − 6 = [28] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
++DS09	s — וקטור ה-slack / Σs	MEA-d8f871a5	MEA-d8f871a5	POP-S9	S9	משטר יחיד	549	ערך אחר (לא 31)	549	549	549/549; הערך N_A − 6 = [28] — הזהות Σs = N_A − 6 מתקיימת, אבל הערך 31 שבטענה מתקיים רק כש-N_A = 37	not_included
+diff --git a/reports/deterministic_catalog/by_regime/SPACE.tsv b/reports/deterministic_catalog/by_regime/SPACE.tsv
+new file mode 100644
+index 0000000..88a5ec6
+--- /dev/null
++++ b/reports/deterministic_catalog/by_regime/SPACE.tsv
+@@ -0,0 +1,3 @@
++cat_id	name	meaning_row_id	test_id	population	regime	population_kind	population_n	verdict	hold	n	result	truth_section
++DS19	F1 — Total_Phase_Space	MEA-17919f27	MEA-17919f27	SPACE	-	אובייקט מתמטי (לא רשומות)	—	MATCH			המספר '16,273,488' חושב מחדש: |Δ| · 7 = 16,273,488; ציטוטים מאומתים 6/6	entries
++DS19	F1 — Total_Phase_Space	MEA-31160cba	MEA-31160cba	SPACE	-	אובייקט מתמטי (לא רשומות)	—	MATCH			המספר '16,273,488' חושב מחדש: |Δ| · 7 = 16,273,488; ציטוטים מאומתים 6/6	entries
+diff --git a/reports/deterministic_catalog/make_md.py b/reports/deterministic_catalog/make_md.py
+new file mode 100644
+index 0000000..ab51110
+--- /dev/null
++++ b/reports/deterministic_catalog/make_md.py
+@@ -0,0 +1,50 @@
++import csv,collections,sys
++O=sys.argv[1]
++M=list(csv.DictReader(open(f'{O}/DETERMINISTIC_CATALOG.tsv'),delimiter='\t'))
++V=list(csv.DictReader(open(f'{O}/VERDICTS_PER_POPULATION.tsv'),delimiter='\t'))
++X=list(csv.DictReader(open(f'{O}/EXCLUDED_MIXED_POPULATIONS.tsv'),delimiter='\t'))
++L=[]
++L+=['# קטלוג הפונקציות והנוסחאות הדטרמיניסטיות (מקור: truth_v2 בלבד)','',
++'**הקריטריון לפי תוכן ולא לפי תווית:** אובייקט נחשב דטרמיניסטי אם לכל קלט יש פלט אחד בדיוק. זה כולל פונקציה, נוסחה סגורה, זהות ונסיגה n→n+1.',
++'',
++'הקורפוס נתן לחלק מהאובייקטים האלה את התווית "חוק", לחלק "אסימון", ולחלק "לא מסווג". זה לא משנה את התוכן: כולם דטרמיניסטיים.',
++'',
++'**כלל האוכלוסיות:**',
++'- כל פסק דין מופיע רק בשורה של האוכלוסייה שלו (S1…S11 בנפרד, או SPACE).',
++'- לא מוזגו משטרים ולא חושב שום סיכום על פני כמה משטרים.',
++'- אוכלוסיות מעורבבות (POP-ALL, GRP-S9-S7-S2, POP-Z1966, מעברים 4557/4547 מאוחדים) הוצאו לקובץ נפרד וסומנו "לא בשימוש".',
++'',
++'**לא בוצע חישוב חדש.** כל ערך ופסק דין מועתקים מתוך TRUTH.json, MEANING_POPULATION_PAIRS.tsv ו-INVENTORY.tsv.',
++'',
++f'סה״כ: {len(M)} אובייקטים, {len(V)} פסקי דין באוכלוסייה יחידה, {len(X)} פסקי דין באוכלוסייה מעורבבת (הוצאו).','',
++'## 1. הקטלוג','','| # | שם | תווית לפי תוכן | הגדרה (קלט → פלט) | רכיבים/אסימונים | התווית שהקורפוס נתן | meaning_row_id |','|---|---|---|---|---|---|---|']
++for m in M:
++    L.append(f"| {m['cat_id']} | {m['name']} | {m['content_label']} | {m['definition']} | {m['components']} | {m['corpus_label_given']} | {m['meaning_row_ids']} |")
++regs=['S1','S2','S3','S4','S5','S6','S7','S8','S9','S10','S11']
++cell=collections.defaultdict(list)
++for v in V:
++    if v['regime'] in regs: cell[(v['cat_id'],v['test_id']),v['regime']].append(f"{v['verdict']} {v['result'].split(' ')[0]}")
++keys=sorted({k for (k,_) in cell})
++L+=['','## 2. פסקי דין לפי משטר — כל משטר בעמודה נפרדת, בלי מיזוג','',
++'| אובייקט | בדיקה | '+' | '.join(regs)+' |','|---|---|'+'---|'*len(regs)]
++for k in keys:
++    L.append(f"| {k[0]} | {k[1]} | "+' | '.join('; '.join(cell.get((k,r),['—'])) for r in regs)+' |')
++L+=['','פסקי דין על SPACE (אובייקט מתמטי, ללא רשומות):','']
++for v in V:
++    if v['regime']=='-': L.append(f"- {v['cat_id']} {v['test_id']}: {v['verdict']} — {v['result']}")
++L+=['','## 3. פסקי דין שהוצאו כי האוכלוסייה מעורבבת (לא בשימוש)','','| אובייקט | בדיקה | אוכלוסייה | פסק דין |','|---|---|---|---|']
++for x in X: L.append(f"| {x['cat_id']} | {x['test_id']} | {x['population']} | {x['verdict']} |")
++L+=['','## 4. הערות לפי התוכן',
++'- **DT13 (A1) ו-DD07 (D1/Γ):** שניהם קיימים כפונקציות דטרמיניסטיות לפי החוק. הבדיקה היחידה שלהם ב-TRUTH.json היא על POP-ALL, ולכן היא הוצאה. A1 עוסק בגבולות בין משטרים, כך שמטבעו הוא חוצה משטרים. ל-D1/Γ לא נקבעה בקבצים צורה מפורשת.',
++'- **DS01 (M4: z mod 7 = C − 1):** מתקיים 1749/1749 ב-S11. ב-S2 הוא נפסל (0/3), ובשאר המשטרים הוא חלקי. הבדיקה הופעלה כמו שהיא על כל משטר; ראו את הטבלה בסעיף 2. החוק מוגדר על K = 7.',
++'- **DS09 (Σs = N_A − 6):** הזהות מתקיימת בכל משטר בנפרד. הערך 31 שבניסוח המקורי נכון רק במשטרים שבהם N_A = 37, כלומר S10 ו-S11.',
++'- **DX01–DX04:** אלה מוסכמות חלופיות של אותה פונקציה φ. הן לא פונקציות אחרות. המוסכמה הקנונית היא DT01 (ראשון = 0).',
++'- **DD08 (T4):** הטענה היא שלא קיימת פונקציה על x בלבד. היא נרשמה כטענה, והיא לא מבטלת את הפונקציות על המצב המלא (DS02–DS04, DD01).',
++'- **DT01:** הציטוט המילולי ב-INVENTORY לאותה שורה מתאר את המוסכמה "שלישי = 0" (d_t). זה סותר את שם המשמעות "ראשון = 0", והציטוט מובא בקובץ ה-TSV כמו שהוא.',
++'','## 5. קבצים',
++'- `DETERMINISTIC_CATALOG.tsv`: שורה לכל אובייקט, כולל כינויים, אוכלוסיות מוצהרות וציטוטים מילוליים.',
++'- `VERDICTS_PER_POPULATION.tsv`: פסקי דין באוכלוסייה יחידה בלבד.',
++'- `by_regime/S1.tsv … S11.tsv, SPACE.tsv`: קובץ נפרד לכל משטר.',
++'- `EXCLUDED_MIXED_POPULATIONS.tsv`: פסקי הדין שהוצאו.',
++'- `build_catalog.py`, `make_md.py`: הסקריפטים.']
++open(f'{O}/CATALOG.md','w').write('\n'.join(L)+'\n')
+-- 
+2.43.0
+

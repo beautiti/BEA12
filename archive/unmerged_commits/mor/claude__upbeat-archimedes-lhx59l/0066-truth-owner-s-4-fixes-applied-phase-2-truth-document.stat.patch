@@ -1,0 +1,50 @@
+From 3191836139739ef08e00cf0743c9acc8e5ae75c4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 19:48:38 +0000
+Subject: [PATCH] truth: owner's 4 fixes applied, phase 2 truth document and
+ checker (N in = N out = 2372)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+
+ mapping/truth/INVENTORY.tsv                     |  4775 ++++++++++++++-------------
+ mapping/truth/README_PHASE1.md                  |    72 +-
+ mapping/truth/REGISTRY.tsv                      |  4965 ++++++++++++++--------------
+ mapping/truth/SCHEMA.json                       |   272 +-
+ mapping/truth/TRUTH.json                        | 25255 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ mapping/truth/TRUTH.md                          |   215 ++
+ mapping/truth/check_against_schema.py           |    30 +-
+ mapping/truth/raw/build_phase1_output.txt       |    56 +-
+ mapping/truth/raw/build_phase2_output.txt       |    66 +
+ mapping/truth/raw/check_output.txt              |     9 +-
+ mapping/truth/raw/dedup_removed.tsv             |   106 +
+ mapping/truth/raw/not_found.tsv                 |    44 +-
+ mapping/truth/raw/phase1_counts.json            |    56 +-
+ mapping/truth/raw/phase2_laws.json              |   292 ++
+ mapping/truth/raw/phase2_numbers.tsv            |    86 +
+ mapping/truth/raw/phase2_quote_verification.tsv |  4279 ++++++++++++++++++++++++
+ mapping/truth/raw/phase2_rerun02_compare.txt    |     1 +
+ mapping/truth/raw/phase2_tests.json             |    87 +
+ mapping/truth/raw/registry_diff_v2.tsv          |   129 +
+ mapping/truth/scripts/build_phase1.py           |    98 +-
+ mapping/truth/scripts/build_phase2.py           |   491 +++
+ mapping/truth/scripts/build_truth_md.py         |   114 +
+ mapping/truth/scripts/run_all.sh                |    10 +
+ mapping/truth/scripts/run_phase1.sh             |     8 -
+ 24 files changed, 36191 insertions(+), 5325 deletions(-)
+ create mode 100644 mapping/truth/TRUTH.json
+ create mode 100644 mapping/truth/TRUTH.md
+ create mode 100644 mapping/truth/raw/build_phase2_output.txt
+ create mode 100644 mapping/truth/raw/dedup_removed.tsv
+ create mode 100644 mapping/truth/raw/phase2_laws.json
+ create mode 100644 mapping/truth/raw/phase2_numbers.tsv
+ create mode 100644 mapping/truth/raw/phase2_quote_verification.tsv
+ create mode 100644 mapping/truth/raw/phase2_rerun02_compare.txt
+ create mode 100644 mapping/truth/raw/phase2_tests.json
+ create mode 100644 mapping/truth/raw/registry_diff_v2.tsv
+ create mode 100644 mapping/truth/scripts/build_phase2.py
+ create mode 100644 mapping/truth/scripts/build_truth_md.py
+ create mode 100755 mapping/truth/scripts/run_all.sh
+ delete mode 100755 mapping/truth/scripts/run_phase1.sh
+
+[Kim3 archive note] Full diff omitted: patch exceeded 2 MB (3496475 bytes). Commit 3191836139739ef08e00cf0743c9acc8e5ae75c4 remains reachable on its live remote branch; recover with: git format-patch -1 3191836139739ef08e00cf0743c9acc8e5ae75c4

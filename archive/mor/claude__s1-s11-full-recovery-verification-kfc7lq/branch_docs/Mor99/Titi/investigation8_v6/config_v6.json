@@ -1,0 +1,77 @@
+{
+ "_doc": "Investigation 8 v6: pure geometric-algebraic decision on time coupling (domain XI). Owner's instruction of 2026-11-21 (Sigma_N outside the decision) and owner's decisions of 2026-11-21 (time-induced partitions only, dimension thresholds, chronological sub-segments; no counting bounds in the decision). Every decision is exact (integers, Fractions, cddlib-GMP).",
+ "population": "S11, N = 1,749 (states identical to investigation8_v4/out/01_states.csv)",
+ "time_coordinates": "(phi_n, phi_{n+1}, floor(h_{n+1}/7)); identity h_{n+1} = (phi_{n+1} - phi_n) mod 7 + 7 floor(h/7); the 7 transitions with h >= 7 isolated explicitly",
+ "scopes": {
+  "B_state": "states m_n grouped by phi_n (cyclic modulation)",
+  "B_arrival": "arrival states m_{n+1} grouped by the transition class",
+  "B_step": "step vectors v_n = m_{n+1} - m_n in V_0 grouped by the transition class",
+  "B_theta": "next value (j, d, f, inner of m_{n+1}) given the state context (j_n, d_n) and the transition class",
+  "C_feedback": "departure states m_n grouped by the next time coordinate (phi_{n+1}, floor(h/7)) within the same phi_n: the state constrains the next time coordinate",
+  "A_operator": "time-free transition constraint (case A excludes any operator F linking consecutive states)"
+ },
+ "constraint_types": {
+  "universal_facet": "every member of a class lies on facet F of P_128 (hereditary)",
+  "universal_value": "every member of a class has the same order value (j, f or inner) (hereditary)",
+  "exclusive_item": "an item (facet, minimal face, face dimension, j, f, inner, step sign pattern, cell or face transition) is occupied only by one class (non-hereditary: checked in each of the 4 blocks)",
+  "separation": "an integer hyperplane strictly separates two classes (hereditary); its absence is exactly equivalent to intersecting convex hulls",
+  "inclusion": "conv(E_a) is contained in conv(E_b) (non-hereditary: checked in each block)",
+  "cone": "the step vectors of a class lie in a closed half-space of V_0, i.e. their cone is not all of V_0 (hereditary)",
+  "theta_absent": "given state context s and class c, a next value present after s is never reached under c (hereditary)",
+  "trans_absent": "a transition a -> b of an order or lattice feature never occurs (time-free, hereditary)"
+ },
+ "decision": {
+  "enters_iff": [
+   "defined on a class induced by the time coordinates (phi_n, phi_{n+1}, floor(h/7))",
+   "class above the dimension threshold",
+   "holds in 100% of cases and in every valid sub-segment",
+   "integer coefficients on the lattice (A_7 / P128 facets) for lattice items",
+   "does not follow from a time-blind invariant or from L1-L4"
+  ],
+  "theta_baseline": "L1 v in A7; L2 non-expansion; L3 intra-cell isometry; L4 f=1 on S_dup, f>=j'+1 on S_dist (identities of Phi: no reduction of S)",
+  "theta_reduction_kinds": [
+   "facet/face restriction or exclusion of m_{n+1}",
+   "integer half-space separation of m_{n+1} between time classes",
+   "lattice cone K for v_n",
+   "order restriction on j_{n+1} or stratum given (time class, j_n)"
+  ],
+  "case_A": "no entering constraint",
+  "case_B": "entering constraints only in B scopes (state, arrival, Theta)",
+  "case_C": "an entering constraint in C_feedback (the departure state constrains the next time coordinate)",
+  "counting_bounds": "NOT part of the decision (owner's decision); not computed"
+ },
+ "set_invariants_excluded": [
+  "I(S_n; S_n+1) = log2(1748)",
+  "RR",
+  "overall supports and overall distributions of |T|, dim, class, j, f"
+ ],
+ "order_only": [
+  "j",
+  "f",
+  "inner (C in x)"
+ ],
+ "lattice_dependent": [
+  "m",
+  "P_128 facets and faces",
+  "face dimension",
+  "step vectors and their signs",
+  "hulls, separations, cones"
+ ],
+ "partitions": {
+  "states": "the 63 nontrivial binary partitions of the weekday classes {E_0..E_6}",
+  "transitions": "the 4 main classes (Sat->Tue, Tue->Sat, Tue->Thu, Thu->Sat; floor(h/7)=0) + the 7 transitions with floor(h/7)>=1 isolated + the other floor(h/7)=0 transitions (6 parts; 31 binary partitions)",
+  "C_feedback": "within phi_n in {Tue, Sat, Thu}: main next time coordinate vs the others",
+  "not_counted": "no counting over the 2^(N-1) partitions of the points, nor over Sigma_N"
+ },
+ "thresholds": {
+  "separation": "each side M >= 9 points with full affine span (dim 7)",
+  "cone": "M >= 8 vectors spanning V_0",
+  "supports": "class >= 9 points",
+  "theta_context": "context (part, j_n) >= 8 transitions"
+ },
+ "consistency": {
+  "hereditary": "universal facet/value, half-space, cone, separation: hold on every subset once they hold on the whole",
+  "non_hereditary": "intersection, (non-)inclusion, exclusive item, exclusion: re-checked on every chronological partition into k = 2, 3, 4 equal contiguous sub-segments where the class meets the threshold; at least one valid sub-segment required",
+  "segments": "9 sub-segments (k=2: 2, k=3: 3, k=4: 4)"
+ }
+}

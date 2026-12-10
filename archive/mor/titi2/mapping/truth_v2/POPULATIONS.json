@@ -1,0 +1,84 @@
+{
+ "populations": {
+  "POP-ALL": {
+   "predicate": "כל הרשומות במשטרים S1..S11 (input_from_raw_S.csv)",
+   "n": 4558,
+   "file": "populations/POP_ALL_4558.tsv"
+  },
+  "POP-S1": {
+   "predicate": "segment == S1 (תאריך ב-[1968-09-03, 1971-11-30], 06 §3.2 שורה 422)",
+   "n": 170,
+   "file": "populations/POP_S1.tsv"
+  },
+  "POP-S2": {
+   "predicate": "segment == S2 (תאריך ב-[1971-12-07, 1971-12-21], 06 §3.2 שורה 423)",
+   "n": 3,
+   "file": "populations/POP_S2.tsv"
+  },
+  "POP-S3": {
+   "predicate": "segment == S3 (תאריך ב-[1972-01-04, 1982-01-12], 06 §3.2 שורה 424)",
+   "n": 521,
+   "file": "populations/POP_S3.tsv"
+  },
+  "POP-S4": {
+   "predicate": "segment == S4 (תאריך ב-[1982-01-19, 1986-06-10], 06 §3.2 שורה 425)",
+   "n": 230,
+   "file": "populations/POP_S4.tsv"
+  },
+  "POP-S5": {
+   "predicate": "segment == S5 (תאריך ב-[1986-06-17, 1990-11-06], 06 §3.2 שורה 426)",
+   "n": 230,
+   "file": "populations/POP_S5.tsv"
+  },
+  "POP-S6": {
+   "predicate": "segment == S6 (תאריך ב-[1990-11-13, 1993-09-07], 06 §3.2 שורה 427)",
+   "n": 147,
+   "file": "populations/POP_S6.tsv"
+  },
+  "POP-S7": {
+   "predicate": "segment == S7 (תאריך ב-[1993-09-14, 2000-07-04], 06 §3.2 שורה 428)",
+   "n": 354,
+   "file": "populations/POP_S7.tsv"
+  },
+  "POP-S8": {
+   "predicate": "segment == S8 (תאריך ב-[2000-07-08, 2004-03-09], 06 §3.2 שורה 429)",
+   "n": 384,
+   "file": "populations/POP_S8.tsv"
+  },
+  "POP-S9": {
+   "predicate": "segment == S9 (תאריך ב-[2004-03-12, 2009-02-24], 06 §3.2 שורה 430)",
+   "n": 549,
+   "file": "populations/POP_S9.tsv"
+  },
+  "POP-S10": {
+   "predicate": "segment == S10 (תאריך ב-[2009-02-28, 2011-03-01], 06 §3.2 שורה 431)",
+   "n": 221,
+   "file": "populations/POP_S10.tsv"
+  },
+  "POP-S11": {
+   "predicate": "segment == S11 (תאריך ב-[2011-03-05, 2026-11-07], 06 §3.2 שורה 432)",
+   "n": 1749,
+   "file": "populations/POP_S11.tsv"
+  },
+  "POP-Z1966": {
+   "predicate": "z mod 7 = C−1, z = K_r·colex(sorted x) + (C−1), על כל 4,558",
+   "n": 1966,
+   "file": "populations/POP_Z1966.tsv"
+  },
+  "GRP-S9-S7-S2": {
+   "predicate": "segment ∈ {S9, S7, S2} (ערבוב משטרים)",
+   "n": 906,
+   "file": "populations/GROUP_S9_S7_S2.tsv"
+  }
+ },
+ "other_population_tokens": [
+  "OTHER:1748-מעברים-ב-S11",
+  "OTHER:4547-מעברים-בתוך-משטרים",
+  "OTHER:4557-מעברים",
+  "OTHER:W328/328",
+  "OTHER:327",
+  "OTHER:SYS/2505",
+  "OTHER:R1..R9"
+ ],
+ "note": "POP-* = אוכלוסיות שחושבו מהקובץ הגולמי. OTHER:* = מחרוזות בטקסט שמציינות אוכלוסייה אחרת (מעברים, מדגם W328, SYS, חלוקת R1..R9); הן לא אוחדו עם אף POP-*."
+}

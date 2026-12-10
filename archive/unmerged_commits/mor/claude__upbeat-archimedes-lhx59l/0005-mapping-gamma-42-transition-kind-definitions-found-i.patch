@@ -1,0 +1,100 @@
+From 2e857b7c2c93acfa6c2c6525b620a3dafe38047e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Dec 2026 07:16:43 +0000
+Subject: [PATCH 05/72] =?UTF-8?q?mapping/gamma:=20=CE=93-42=20transition-k?=
+ =?UTF-8?q?ind=20definitions=20found=20in=20Mor99=20r1=20script?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/gamma/GAMMA_LEDGER.tsv        | 2 +-
+ mapping/gamma/README.md               | 2 +-
+ mapping/gamma/TREE_1_GAMMA_CURRENT.md | 4 ++--
+ mapping/gamma/code/ledger.py          | 2 +-
+ mapping/gamma/gamma_ledger.json       | 4 ++--
+ 5 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/mapping/gamma/GAMMA_LEDGER.tsv b/mapping/gamma/GAMMA_LEDGER.tsv
+index 19a2526..fdb5d45 100644
+--- a/mapping/gamma/GAMMA_LEDGER.tsv
++++ b/mapping/gamma/GAMMA_LEDGER.tsv
+@@ -40,7 +40,7 @@ id	tree	node	type	status	claim	evidence(file:line)	quotes	conformance	note
+ Γ-39	2	מ.5 החלטות שסגרו כיוון	נסגר	הכרעה	d_P (מרחק בגרף הצלעות של P₁₂₈) לא מריצים על S11: קוטר 3, ו-1,669 מתוך 1,748 מעברים במרחק 0.	robot/06_LAWS_DEFINITIONS_S.md:803	בגלל קוטר 3		
+ Γ-40	1	Γ.9 סטטיסטיקות היסטוריה (העבודה הבאה)	עובדה (שלילית)	מחושב	בתוך המרחב החוקי F(m_n) (גודל 16,057,545–16,222,857), מרחק הצעד L₁(m_{n+1}, m_n) והמרחק ממרכז הכובד של F מתפלגים אחיד בעשירונים ([182, 180, 165, 166, 179, 168, 165, 178, 173, 192] מול 174.8). התנהגות השפה ניטרלית: מתוך 929 צעדים שנוגעים בפאה, 711 חוזרים פנימה, מול 718.8 בייחוס הנפחי. כלומר אורך הצעד ונגיעה בפאות לא מבחינים בין המצב האמיתי למצב אקראי מ-F.	branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f1_f4_out.txt:24 | branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f1_f4_out.txt:33 | branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md:507 | branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md:531 | branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f1_f4_out.txt:18 | branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f1_f4_out.txt:23	all steps: [182, 180, 165 | 929 | התפלגות מרחקים אחידה | 718.8 | 16057545 | 174.8	F נבנה עם מעטפת שנקראה מאותן 1,749 רשומות (in-sample, כפי שהפלט עצמו מציין בשורה 19); 1,748 הצעדים כוללים 7 מעברי איפוס	
+ Γ-41	1	Γ.9 סטטיסטיקות היסטוריה (העבודה הבאה)	עובדה (שלילית)	מחושב	מבחן walk-forward ראשון על סטטיסטיקות היסטוריה כבר בוצע (titi2, f5): 669 תכונות חלון (W1–W50, U10–U100) על 10 יעדים; 29,979 כללים מועמדים, 15,510 עברו את שליש הבדיקה. בבקרה עם LAG = 400 (תכונות מרשומה i−400) עברו 15,528 מתוך 29,761. לכן הכללים האלה לא נושאים מידע על הרשומה הבאה.	branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f5_out.txt:5 | branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f5_control_lag400_out.txt:6 | branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f5_control_lag400_out.txt:3 | branch_reports/3_titi2/REPORT.md:52 | branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f5_out.txt:3 | branch_docs/Mor99/titi2/angel33/s11_feasible/computations/f5_out.txt:22	15510 | 15528 | CONTROL RUN | הכללים אינם נושאים מידע | features: 669 | U100_u7	החלוקה לאימון ובדיקה לפי אינדקס (50–1164 / 1165–1747), לא לפי בלוקי A1a; בקרת LAG = 400 כמו בפרוטוקול §10.9	חשוב למניעת כפילות מחקר: Γ-25 (סטטיסטיקות S(H_n)) כבר נוסה בצורת כללי סף על חלונות, והתוצאה שלילית. מה שעוד לא נוסה: walk-forward בתוך כל בלוק, וסטטיסטיקות מ-beg(n) ולא מחלון קבוע
+-Γ-42	1	Γ.3 אי-אוטונומיות ותלות בזיכרון	עובדה	מחושב, תוויות לא מוגדרות	מספר ערכי x שעוברים מרשומה לרשומה (|x_n ∩ x_{n+1}|) קרוב לייחוס של המרחב (Σ 36/N_A) בכל סוגי המעברים: 'none' 1,538 מול 1,491.7; 'W' 2,738 מול 2,689.1; 'Y' 29 מול 23.1; 'G' 11 מול 14.0; 'B' 8 מול 9.0.	branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt:15 | branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt:16 | branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt:17 | branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt:18 | branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt:19	none: transitions=1542 | W: transitions=2963 | Y: transitions=27 | G: transitions=15 | B: transitions=10	על S1–S11 כולם	התוויות W/Y/G/B לא מוגדרות במקורות שעברתי והסקריפט לא נמצא במאגר. לפני שימוש בממצא צריך לאתר את ההגדרות
++Γ-42	1	Γ.3 אי-אוטונומיות ותלות בזיכרון	עובדה	מחושב	מספר ערכי x שעוברים מרשומה לרשומה (|x_n ∩ x_{n+1}|) קרוב לייחוס של המרחב (Σ 36/N_A) בכל סוגי המעברים: 'none' 1,538 מול 1,491.7; 'W' 2,738 מול 2,689.1; 'Y' 29 מול 23.1; 'G' 11 מול 14.0; 'B' 8 מול 9.0.	branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt:15 | branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt:16 | branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt:17 | branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt:18 | branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt:19	none: transitions=1542 | W: transitions=2963 | Y: transitions=27 | G: transitions=15 | B: transitions=10	על S1–S11 כולם	ההגדרות בסקריפט r1_reset_tests.py (Mor99 33479fe, שורות 2, 11–18): B = חילוף משטר; G = מרווח ארוך (h ≥ 14 ב-S1–S7, h ≥ 7 ב-S8–S11); Y = 1 בינואר לפני 1999-08-31; W = תחילת שבוע עברי בגרסה B (השבוע מתחיל בשבת). כל מעבר מקבל את הסוג הראשון שמתקיים, בסדר B, G, Y, W. תיקון: בגרסה הקודמת כתבתי שהסקריפט חסר. הוא חסר רק בעותק שב-titi3
+ Γ-43	2	מ.2 מודלים שסותרים את A1a	הוחלף	הוחלף	מבחני serene-meitner (T4 = Mealy, ‏LCG, ‏QCG, ‏GF(2), ‏P2) רצו ברצף אחד על 1,748 המעברים, בלי חלוקה לבלוקים ובלי אתחול בכל בלוק. הוחלפו במבחנים בכל בלוק (Tomi1 3א.1 / P171) ובמתמר בבלוקים (Tomi2 N18).	branch_docs/Mor/serene-meitner-ufbwlj/unified_units/18_SUMMARY_EPISTEMIC.md:73 | branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md:44 | branch_docs/Mor/serene-meitner-ufbwlj/unified_units/18_SUMMARY_EPISTEMIC.md:43 | branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md:221	אף מבחן לא חולק | כל המבחנים רצו ברצף אחד | מתמר סופי עם k ≤ 13 | | P171 |	נכשל ב-A1	תעודת k ≤ 13 של serene-meitner עצמה נשארת תקפה כשלילה על הרצף המלא, ותואמת את N18
+ Γ-44	2	מ.2 מודלים שסותרים את A1a	תוקן	תוקן	'בדיוק 5 פערים' ב-S11. יש 7 מעברי איפוס (h ≥ 7) ו-8 בלוקים: 1,001 / 1 / 48 / 345 / 191 / 1 / 82 / 80. ה-5 הם המעברים עם h > 7 בלבד.	branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md:43	בדיוק 5 פערים		
+ Γ-45	2	מ.4 טענות שהוצגו בחוזקה יתרה	הוחלש	לא מתועד / לא עבר כיול	הכרעות הצימוד לזמן Θ (A / B / C / NOT A, ‏investigation8 v2–v6, ‏MASTER, ‏comparison) נשענות על כללי ספירה מול ערבוב או הזזות, ולפי Tomi1 אינן מתועדות. v6 עצמו מסייג: ההכרעה 'C' נכונה רק ביחס לכלל כפי שנוסח, שלא מבחין בין הדרה שנכפית מגודל המדגם לבין הגבלה מבנית. מה שנשאר: 4 קונוסים ו-2 הפרדות בתעודת LP, אבל בכיול של final_decisions גם הם לא חורגים מקו הבסיס (Γ-20).	branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md:78 | branch_docs/Mor99/Titi/investigation8_v6/REPORT.md:61	הכרעות הצימוד לזמן Θ | ההכרעה "C" נכונה רק ביחס לכלל כפי שנוסח		הקישור בין סייג v6 לבין תוצאת הכיול הוא הסקה שלי [C]: הכיול נעשה על 217 ההדרות של 4_time_layer_v6, לא על 326 האילוצים של v6
+diff --git a/mapping/gamma/README.md b/mapping/gamma/README.md
+index 169caa1..77d82f5 100644
+--- a/mapping/gamma/README.md
++++ b/mapping/gamma/README.md
+@@ -19,7 +19,7 @@
+ ## דורש הכרעה שלך
+ 1. **Γ-29: סתירה.** 06 §10.8 (וטבלת המקורות, שורה 1092, בסיווג A) מציג את N17/N18 כמחושבים. ‏AUDIT_77 פוסל את הקוד שמאחוריהם (t2_c1 = פסול, ‏t2_c1b = חלקי).
+ 2. **Γ-30: ההסקה שלי.** הסיבה "C מנותק מ-x" לא מבטלת את השלילה, כי היטל של מכונה על s הוא מכונה על C עם אותו מספר מצבים. מה שנשאר פתוח באמת: קלט עם hd_{n+1} ומחלקה קנונית (Γ-27).
+-3. **Γ-42:** התוויות W/Y/G/B ב-`reset/r1` לא מוגדרות במאגר.
++3. **Γ-42 (נסגר):** ההגדרות של W/Y/G/B נמצאו בסקריפט המקורי ב-Mor99 (commit `33479fe`).
+ 
+ ## ממצא שמונע כפילות מחקר
+ **Γ-41:** הצעד הבא ב-06 §10.9 (סטטיסטיקות היסטוריה) כבר נוסה פעם אחת ב-titi2 (`s11_feasible/f5`). ‏15,510 כללים עברו, מול 15,528 בבקרת LAG = 400, כלומר הכללים לא נושאים מידע. מה שלא נוסה: walk-forward בתוך כל בלוק, וסטטיסטיקות מ-beg(n).
+diff --git a/mapping/gamma/TREE_1_GAMMA_CURRENT.md b/mapping/gamma/TREE_1_GAMMA_CURRENT.md
+index 823d231..8ad25bb 100644
+--- a/mapping/gamma/TREE_1_GAMMA_CURRENT.md
++++ b/mapping/gamma/TREE_1_GAMMA_CURRENT.md
+@@ -26,10 +26,10 @@
+   - **Γ-05** [עובדה · מחושב] 5 ערכי x חוזרים בקובץ, וכל החמישה עם המשך שונה. לכן אין העתקה f: D → D ואין העתקה אוטונומית מסדר ראשון על x; חוק המעבר לא-אוטונומי או בעל זיכרון.  
+     מקור: [`TOMI2_REPORT2_POSITIVE_ADDITIONS.md:18`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md#L18), [`TOMI2_REPORT2_POSITIVE_ADDITIONS.md:19`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md#L19), [`06_LAWS_DEFINITIONS_S.md:673`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L673)  
+     בדיקות: עצמאי ממוסכמות הזמן: טענה על חזרות x בלבד
+-  - **Γ-42** [עובדה · מחושב, תוויות לא מוגדרות] מספר ערכי x שעוברים מרשומה לרשומה (|x_n ∩ x_{n+1}|) קרוב לייחוס של המרחב (Σ 36/N_A) בכל סוגי המעברים: 'none' 1,538 מול 1,491.7; 'W' 2,738 מול 2,689.1; 'Y' 29 מול 23.1; 'G' 11 מול 14.0; 'B' 8 מול 9.0.  
++  - **Γ-42** [עובדה · מחושב] מספר ערכי x שעוברים מרשומה לרשומה (|x_n ∩ x_{n+1}|) קרוב לייחוס של המרחב (Σ 36/N_A) בכל סוגי המעברים: 'none' 1,538 מול 1,491.7; 'W' 2,738 מול 2,689.1; 'Y' 29 מול 23.1; 'G' 11 מול 14.0; 'B' 8 מול 9.0.  
+     מקור: [`r1_reset_tests_out.txt:15`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt#L15), [`r1_reset_tests_out.txt:16`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt#L16), [`r1_reset_tests_out.txt:17`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt#L17), [`r1_reset_tests_out.txt:18`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt#L18), [`r1_reset_tests_out.txt:19`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt#L19)  
+     בדיקות: על S1–S11 כולם  
+-    הערה: התוויות W/Y/G/B לא מוגדרות במקורות שעברתי והסקריפט לא נמצא במאגר. לפני שימוש בממצא צריך לאתר את ההגדרות
++    הערה: ההגדרות בסקריפט r1_reset_tests.py (Mor99 33479fe, שורות 2, 11–18): B = חילוף משטר; G = מרווח ארוך (h ≥ 14 ב-S1–S7, h ≥ 7 ב-S8–S11); Y = 1 בינואר לפני 1999-08-31; W = תחילת שבוע עברי בגרסה B (השבוע מתחיל בשבת). כל מעבר מקבל את הסוג הראשון שמתקיים, בסדר B, G, Y, W. תיקון: בגרסה הקודמת כתבתי שהסקריפט חסר. הוא חסר רק בעותק שב-titi3
+ 
+ ## Γ.4 משפחות העתקה שנשללו
+ 
+diff --git a/mapping/gamma/code/ledger.py b/mapping/gamma/code/ledger.py
+index a6fe40c..c06aeff 100644
+--- a/mapping/gamma/code/ledger.py
++++ b/mapping/gamma/code/ledger.py
+@@ -66,7 +66,7 @@ I8="branch_docs/Mor99/Titi/investigation8_v6/REPORT.md"
+ X+=[
+ F("Γ-40","Γ.9 סטטיסטיקות היסטוריה (העבודה הבאה)","1","עובדה (שלילית)","מחושב","בתוך המרחב החוקי F(m_n) (גודל 16,057,545–16,222,857), מרחק הצעד L₁(m_{n+1}, m_n) והמרחק ממרכז הכובד של F מתפלגים אחיד בעשירונים ([182, 180, 165, 166, 179, 168, 165, 178, 173, 192] מול 174.8). התנהגות השפה ניטרלית: מתוך 929 צעדים שנוגעים בפאה, 711 חוזרים פנימה, מול 718.8 בייחוס הנפחי. כלומר אורך הצעד ונגיעה בפאות לא מבחינים בין המצב האמיתי למצב אקראי מ-F.",[E(FS+"f1_f4_out.txt",24,"all steps: [182, 180, 165"),E(FS+"f1_f4_out.txt",33,"929"),E(S,507,"התפלגות מרחקים אחידה"),E(S,531,"718.8")],"F נבנה עם מעטפת שנקראה מאותן 1,749 רשומות (in-sample, כפי שהפלט עצמו מציין בשורה 19); 1,748 הצעדים כוללים 7 מעברי איפוס"),
+ F("Γ-41","Γ.9 סטטיסטיקות היסטוריה (העבודה הבאה)","1","עובדה (שלילית)","מחושב","מבחן walk-forward ראשון על סטטיסטיקות היסטוריה כבר בוצע (titi2, f5): 669 תכונות חלון (W1–W50, U10–U100) על 10 יעדים; 29,979 כללים מועמדים, 15,510 עברו את שליש הבדיקה. בבקרה עם LAG = 400 (תכונות מרשומה i−400) עברו 15,528 מתוך 29,761. לכן הכללים האלה לא נושאים מידע על הרשומה הבאה.",[E(FS+"f5_out.txt",5,"15510"),E(FS+"f5_control_lag400_out.txt",6,"15528"),E(FS+"f5_control_lag400_out.txt",3,"CONTROL RUN"),E(BR,52,"הכללים אינם נושאים מידע")],"החלוקה לאימון ובדיקה לפי אינדקס (50–1164 / 1165–1747), לא לפי בלוקי A1a; בקרת LAG = 400 כמו בפרוטוקול §10.9","חשוב למניעת כפילות מחקר: Γ-25 (סטטיסטיקות S(H_n)) כבר נוסה בצורת כללי סף על חלונות, והתוצאה שלילית. מה שעוד לא נוסה: walk-forward בתוך כל בלוק, וסטטיסטיקות מ-beg(n) ולא מחלון קבוע"),
+-F("Γ-42","Γ.3 אי-אוטונומיות ותלות בזיכרון","1","עובדה","מחושב, תוויות לא מוגדרות","מספר ערכי x שעוברים מרשומה לרשומה (|x_n ∩ x_{n+1}|) קרוב לייחוס של המרחב (Σ 36/N_A) בכל סוגי המעברים: 'none' 1,538 מול 1,491.7; 'W' 2,738 מול 2,689.1; 'Y' 29 מול 23.1; 'G' 11 מול 14.0; 'B' 8 מול 9.0.",[E(RS+"r1_reset_tests_out.txt",15,"none: transitions=1542")],"על S1–S11 כולם","התוויות W/Y/G/B לא מוגדרות במקורות שעברתי והסקריפט לא נמצא במאגר. לפני שימוש בממצא צריך לאתר את ההגדרות"),
++F("Γ-42","Γ.3 אי-אוטונומיות ותלות בזיכרון","1","עובדה","מחושב","מספר ערכי x שעוברים מרשומה לרשומה (|x_n ∩ x_{n+1}|) קרוב לייחוס של המרחב (Σ 36/N_A) בכל סוגי המעברים: 'none' 1,538 מול 1,491.7; 'W' 2,738 מול 2,689.1; 'Y' 29 מול 23.1; 'G' 11 מול 14.0; 'B' 8 מול 9.0.",[E(RS+"r1_reset_tests_out.txt",15,"none: transitions=1542")],"על S1–S11 כולם","ההגדרות בסקריפט r1_reset_tests.py (Mor99 33479fe, שורות 2, 11–18): B = חילוף משטר; G = מרווח ארוך (h ≥ 14 ב-S1–S7, h ≥ 7 ב-S8–S11); Y = 1 בינואר לפני 1999-08-31; W = תחילת שבוע עברי בגרסה B (השבוע מתחיל בשבת). כל מעבר מקבל את הסוג הראשון שמתקיים, בסדר B, G, Y, W. תיקון: בגרסה הקודמת כתבתי שהסקריפט חסר. הוא חסר רק בעותק שב-titi3"),
+ F("Γ-24","מ.4 טענות שהוצגו בחוזקה יתרה","2","הופרך","הופרך (E7, E23)","'דחייה גאומטרית' כמנגנון של Γ (cos ממוצע −0.459 בין צעדים עוקבים). הקוסינוס לא תלוי ברציפות: הייחוס המבני למצבים בלתי תלויים הוא −0.5 בדיוק, ובין רשומות רחוקות (L = 200) הוא −0.4696, כמעט כמו ב-L = 1 (−0.4659). אי-ההתרחבות ב-L₁ היא זהות. הפרשנות הורדה מהסינתזה (D-4).",[E(S,393,"\\overline{\\cos} = -0.459"),E(RS+"r2_reset_dynamics_out.txt",12,"mean cos = -0.5 exactly"),E(RS+"r2b_reference_out.txt",1,"mean cos=-0.4659"),E(RS+"r2b_reference_out.txt",4,"mean cos=-0.4696"),E(L,1006,"| E7 |"),E(L,1027,"| E23 |")],"נכשל בבדיקה Γ (זהות או מבנה סטטי מוצגים כמחולל)"),
+ F("Γ-43","מ.2 מודלים שסותרים את A1a","2","הוחלף","הוחלף","מבחני serene-meitner (T4 = Mealy, ‏LCG, ‏QCG, ‏GF(2), ‏P2) רצו ברצף אחד על 1,748 המעברים, בלי חלוקה לבלוקים ובלי אתחול בכל בלוק. הוחלפו במבחנים בכל בלוק (Tomi1 3א.1 / P171) ובמתמר בבלוקים (Tomi2 N18).",[E(SM,73,"אף מבחן לא חולק"),E(G1,44,"כל המבחנים רצו ברצף אחד"),E(SM,43,"מתמר סופי עם k ≤ 13")],"נכשל ב-A1","תעודת k ≤ 13 של serene-meitner עצמה נשארת תקפה כשלילה על הרצף המלא, ותואמת את N18"),
+ F("Γ-44","מ.2 מודלים שסותרים את A1a","2","תוקן","תוקן","'בדיוק 5 פערים' ב-S11. יש 7 מעברי איפוס (h ≥ 7) ו-8 בלוקים: 1,001 / 1 / 48 / 345 / 191 / 1 / 82 / 80. ה-5 הם המעברים עם h > 7 בלבד.",[E(G1,43,"בדיוק 5 פערים")]),
+diff --git a/mapping/gamma/gamma_ledger.json b/mapping/gamma/gamma_ledger.json
+index ad3caf9..680d9d3 100644
+--- a/mapping/gamma/gamma_ledger.json
++++ b/mapping/gamma/gamma_ledger.json
+@@ -1101,7 +1101,7 @@
+   "node": "Γ.3 אי-אוטונומיות ותלות בזיכרון",
+   "tree": "1",
+   "type": "עובדה",
+-  "status": "מחושב, תוויות לא מוגדרות",
++  "status": "מחושב",
+   "claim": "מספר ערכי x שעוברים מרשומה לרשומה (|x_n ∩ x_{n+1}|) קרוב לייחוס של המרחב (Σ 36/N_A) בכל סוגי המעברים: 'none' 1,538 מול 1,491.7; 'W' 2,738 מול 2,689.1; 'Y' 29 מול 23.1; 'G' 11 מול 14.0; 'B' 8 מול 9.0.",
+   "evidence": [
+    {
+@@ -1136,7 +1136,7 @@
+    }
+   ],
+   "check": "על S1–S11 כולם",
+-  "note": "התוויות W/Y/G/B לא מוגדרות במקורות שעברתי והסקריפט לא נמצא במאגר. לפני שימוש בממצא צריך לאתר את ההגדרות",
++  "note": "ההגדרות בסקריפט r1_reset_tests.py (Mor99 33479fe, שורות 2, 11–18): B = חילוף משטר; G = מרווח ארוך (h ≥ 14 ב-S1–S7, h ≥ 7 ב-S8–S11); Y = 1 בינואר לפני 1999-08-31; W = תחילת שבוע עברי בגרסה B (השבוע מתחיל בשבת). כל מעבר מקבל את הסוג הראשון שמתקיים, בסדר B, G, Y, W. תיקון: בגרסה הקודמת כתבתי שהסקריפט חסר. הוא חסר רק בעותק שב-titi3",
+   "numbers_not_in_cited_lines": []
+  },
+  {
+-- 
+2.43.0
+

@@ -1,0 +1,8 @@
+
+=== CONTROL: planted 3-state machine
+  input symbols 22; train steps 1400; train data bits 3930; MDL limit: k <= 22
+  k =  1: unsat    (0s)  machine bits 66
+  k =  2: unsat    (1s)  machine bits 176
+  k =  3: sat      (1s)  machine bits 330
+  minimal consistent machine: k = 3; compression: True
+  test: outputs forced (same in every consistent 3-state machine) 0 of 348, of them correct 0; one particular machine: correct 167 of 348

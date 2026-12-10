@@ -1,0 +1,26 @@
+== P_R (stage1 R1–R9)
+  R1   1968-09-03..1982-01-12 n= 694 K=49 N_A=49 | M1 694/694 | M3 694/694 | M4 type I: records with C in x = 1
+  R2   1982-01-19..1986-06-10 n= 230 K=49 N_A=49 | M1 230/230 | M3 230/230 | M4 type I: records with C in x = 0
+  R3   1986-06-17..1990-11-06 n= 230 K=49 N_A=49 | M1 230/230 | M3 230/230 | M4 type I: records with C in x = 0
+  R4   1990-11-13..1993-09-07 n= 147 K=49 N_A=49 | M1 147/147 | M3 147/147 | M4 type I: records with C in x = 0
+  R5   1993-09-14..2000-07-04 n= 354 K=49 N_A=49 | M1 354/354 | M3 354/354 | M4 type I: records with C in x = 0
+  R6   2000-07-08..2004-03-09 n= 384 K=49 N_A=49 | M1 384/384 | M3 384/384 | M4 type I: records with C in x = 0
+  R7   2004-03-12..2009-02-05 n= 543 K=10 N_A=34 | M1 543/543 | M3 543/543 | M4 type II: smallest k with C <= x_k in all records = 5
+  R8   2009-02-07..2011-03-01 n= 227 K= 8 N_A=37 | M1 227/227 | M3 227/227 | M4 type II: smallest k with C <= x_k in all records = 5
+  R9   2011-03-03..2026-12-31 n=1749 K= 7 N_A=37 | M1 1749/1749 | M3 1749/1749 | M4 type II: smallest k with C <= x_k in all records = 4
+== P_S (structural_breaks S1–S11)
+  S1   1968-09-03..1971-11-30 n= 170 K=39 N_A=39 | M1 170/170 | M3 170/170 | M4 type I: records with C in x = 0
+  S2   1971-12-07..1971-12-21 n=   3 K= 8 N_A=36 | M1 3/3 | M3 3/3 | M4 type II: smallest k with C <= x_k in all records = 2
+  S3   1972-01-04..1982-01-12 n= 521 K=39 N_A=39 | M1 521/521 | M3 521/521 | M4 type I: records with C in x = 0
+  S4   1982-01-19..1986-06-10 n= 230 K=40 N_A=40 | M1 230/230 | M3 230/230 | M4 type I: records with C in x = 0
+  S5   1986-06-17..1990-11-06 n= 230 K=42 N_A=42 | M1 230/230 | M3 230/230 | M4 type I: records with C in x = 0
+  S6   1990-11-13..1993-09-07 n= 147 K=45 N_A=45 | M1 147/147 | M3 147/147 | M4 type I: records with C in x = 0
+  S7   1993-09-14..2000-07-04 n= 354 K=49 N_A=49 | M1 354/354 | M3 354/354 | M4 type I: records with C in x = 0
+  S8   2000-07-08..2004-03-09 n= 384 K=45 N_A=45 | M1 384/384 | M3 384/384 | M4 type I: records with C in x = 0
+  S9   2004-03-12..2009-02-24 n= 549 K=10 N_A=34 | M1 549/549 | M3 549/549 | M4 type II: smallest k with C <= x_k in all records = 5
+  S10  2009-02-28..2011-03-01 n= 221 K= 8 N_A=37 | M1 221/221 | M3 221/221 | M4 type II: smallest k with C <= x_k in all records = 4
+  S11  2011-03-05..2026-11-07 n=1749 K= 7 N_A=37 | M1 1749/1749 | M3 1749/1749 | M4 type II: smallest k with C <= x_k in all records = 4
+== transitions whose inside-regime status differs between P_R and P_S: 4 -> [('1971-11-30', '1971-12-07'), ('1971-12-21', '1972-01-04'), ('2009-02-05', '2009-02-07'), ('2009-02-24', '2009-02-28')]
+== E10 on raw S11 records (n=1749)
+  observed ranges [(1, 24), (2, 32), (3, 34), (4, 35), (7, 36), (11, 37)] holes [[], [29, 30, 31], [], [], [8], [12, 14]]
+  x=(1,2,3,4,7,12),C=1: inside observed ranges True | x6=12 is a hole True | M4 C<=x4 True | C range 1 7

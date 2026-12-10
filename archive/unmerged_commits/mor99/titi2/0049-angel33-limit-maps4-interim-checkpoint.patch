@@ -1,0 +1,397 @@
+From c035f6b1a83e8186706f6c07cea68c7140fcc1ad Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 08:45:39 +0000
+Subject: [PATCH 49/77] angel33/limit: maps4 interim checkpoint
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa4Uw6PSd9FwstGsaHr
+---
+ angel33/limit/maps4/LOG.md         |   3 +
+ angel33/limit/maps4/code/common.py | 151 +++++++++++++++++++++++++++++
+ angel33/limit/maps4/code/engine.py | 117 ++++++++++++++++++++++
+ angel33/limit/maps4/code/fwd.py    |  47 +++++++++
+ angel33/limit/maps4/code/logrun.py |  26 +++++
+ 5 files changed, 344 insertions(+)
+ create mode 100644 angel33/limit/maps4/LOG.md
+ create mode 100644 angel33/limit/maps4/code/common.py
+ create mode 100644 angel33/limit/maps4/code/engine.py
+ create mode 100644 angel33/limit/maps4/code/fwd.py
+ create mode 100644 angel33/limit/maps4/code/logrun.py
+
+diff --git a/angel33/limit/maps4/LOG.md b/angel33/limit/maps4/LOG.md
+new file mode 100644
+index 0000000..15d4731
+--- /dev/null
++++ b/angel33/limit/maps4/LOG.md
+@@ -0,0 +1,3 @@
++# LOG — maps4 (סוכן limit)
++קלט: `angel33/data/stage2_colex_formal.csv`, SHA-256 `fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e`.
++אובייקטי המערכת נלקחים מהמאגר (ראה ACK.md). הסביבה: python3, numpy, scipy 1.18.1 (qhull מציע הצעות בלבד, וכל החלטה נבדקת במדויק בשברים, כמו ב-`investigation8_v4/code/03_P128.py`). pycddlib אינו ניתן להתקנה כאן (הבנייה נכשלה). לכן חרוטי הצעדים נבנים בשיטה מדויקת עצמאית: qhull מציע, ואימות מדויק נעשה בשברים. התוצאה מושווית למספרי המערכת ב-S11.
+diff --git a/angel33/limit/maps4/code/common.py b/angel33/limit/maps4/code/common.py
+new file mode 100644
+index 0000000..eafdae7
+--- /dev/null
++++ b/angel33/limit/maps4/code/common.py
+@@ -0,0 +1,151 @@
++"""common.py -- load angel33 data, verify SHA-256, derive every working column.
++
++All derived quantities are deterministic functions of the CSV.
++Conventions (documented in LOG.md / REPORT.md):
++  t      = proleptic Gregorian ordinal (date.toordinal()); t mod 7: 0=Sun,1=Mon,2=Tue,...,6=Sat
++  phi    = t mod 7
++  slots  = {2} (Tue) in S1..S7 ; {2,6} (Tue,Sat) in S8..S11
++  h      = t_{n+1} - t_n  (inside the regime; undefined for the last record of a regime)
++  tr     = transition n->n+1 nominal (N) iff phi_n in slots and t_{n+1} is the first slot day after t_n; else shifted (S)
++  cls    = regular (R) if phi in slots; otherwise added (A) / replaced (P) by the Saturday-to-Friday week rule:
++           in a week (Sat..Fri) with r records of which o are off-slot, the number of added records is
++           min(o, max(0, r-|slots|)); the rest of the off-slot records of the week are replaced.
++  type I = K == N_A (C is a 7th number, C not in x) ; type II = K < N_A (C in [K] separately)
++  j      = #{i : x_i < C}
++  y,m    : type I  -> y = sort(x u {C}) (7 numbers), m = 8 gaps (y1-1, y2-y1-1, ..., N_A-y7), sum N_A-7
++           type II -> m = 7 gaps of x (x1-1, ..., N_A-x6), sum N_A-6 ; C kept as a separate coordinate
++"""
++import hashlib, os, json, datetime as dt
++import numpy as np
++import pandas as pd
++
++ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))  # angel33/
++DATA = os.path.join(ROOT, 'data', 'stage2_colex_formal.csv')
++SUMS = os.path.join(ROOT, 'data', 'SHA256SUMS')
++OUT = os.path.join(ROOT, 'limit', 'maps4', 'out')
++REGIMES = ['S%d' % i for i in range(1, 12)]
++YT = {(7, 1), (7, 2), (7, 10), (7, 15), (7, 22), (1, 15), (1, 21), (3, 6)}  # Torah Yom Tov, Israel (pyluach month: Nisan=1, Tishrei=7)
++
++
++def sha256(path):
++    h = hashlib.sha256()
++    with open(path, 'rb') as f:
++        for b in iter(lambda: f.read(1 << 20), b''):
++            h.update(b)
++    return h.hexdigest()
++
++
++def verify_sha():
++    want = None
++    for line in open(SUMS):
++        p = line.split()
++        if p and p[1].endswith('stage2_colex_formal.csv'):
++            want = p[0]
++    got = sha256(DATA)
++    if got != want:
++        raise SystemExit('SHA-256 mismatch: %s != %s' % (got, want))
++    return got
++
++
++def comb(n, k):
++    from math import comb as c
++    return c(n, k) if n >= k >= 0 else 0
++
++
++def hebrew(o):
++    from pyluach import dates
++    return dates.GregorianDate.from_pydate(dt.date.fromordinal(int(o))).to_heb()
++
++
++def load():
++    verify_sha()
++    raw = pd.read_csv(DATA)
++    d = pd.DataFrame({
++        'id': raw['id'].astype(int), 'date': raw['date'], 'reg': raw['segment'],
++        'NA': raw['N_A'].astype(int), 'K': raw['K'].astype(int),
++        'C': raw['Abc'].astype(int), 'rank': raw['rank'].astype(np.int64), 'z': raw['z=K*rank+d'].astype(np.int64),
++    })
++    # x = the SET {Q,W,E,R,T,y}, sorted. (Row id 8316 is stored as 6,12,13,31,34,33 -- not ascending;
++    # the file's own rank/c-columns use the sorted set. Recorded in d.attrs['unsorted_rows'].)
++    R6 = raw[['Q', 'W', 'E', 'R', 'T', 'y']].to_numpy().astype(int)
++    d.attrs['unsorted_rows'] = [int(i) for i, r in zip(raw['id'], R6) if any(r[k] >= r[k + 1] for k in range(5))]
++    R6 = np.sort(R6, axis=1)
++    for k in range(6):
++        d['x%d' % (k + 1)] = R6[:, k]
++    d['pos'] = np.arange(len(d))
++    d['t'] = pd.to_datetime(d['date']).map(lambda v: v.toordinal()).astype(int)
++    d['phi'] = d['t'] % 7
++    d['type'] = np.where(d['K'] == d['NA'], 'I', 'II')
++    d['nslot'] = np.where(d['reg'].str[1:].astype(int) <= 7, 1, 2)
++    d['onslot'] = [(p == 2) if ns == 1 else (p in (2, 6)) for p, ns in zip(d['phi'], d['nslot'])]
++    X = d[['x1', 'x2', 'x3', 'x4', 'x5', 'x6']].to_numpy()
++    d['j'] = (X < d['C'].to_numpy()[:, None]).sum(1)
++    d['sumx'] = X.sum(1)
++    # regime-internal neighbours
++    d['ri'] = d.groupby('reg', sort=False).cumcount()
++    d['rn'] = d.groupby('reg', sort=False)['id'].transform('size')
++    last = d['ri'] == d['rn'] - 1
++    tnext = d['t'].shift(-1)
++    d['h'] = np.where(last, -1, tnext - d['t']).astype(int)
++    # transitions
++    trs = []
++    for i in range(len(d)):
++        if last.iloc[i]:
++            trs.append('-'); continue
++        t = d['t'].iat[i]; S = {2} if d['nslot'].iat[i] == 1 else {2, 6}
++        u = t + 1
++        while u % 7 not in S:
++            u += 1
++        ok = (d['phi'].iat[i] in S) and (d['t'].iat[i + 1] == u)
++        trs.append('N' if ok else 'S')
++    d['tr'] = trs
++    # classes (Saturday..Friday week)
++    d['week'] = (d['t'] + 1) // 7  # Saturday (t%7==6) starts a week
++    cls = np.array(['R'] * len(d), dtype=object)
++    amb = []
++    for (reg, wk), g in d.groupby(['reg', 'week'], sort=False):
++        ns = g['nslot'].iat[0]
++        off = g.index[~g['onslot'].to_numpy()]
++        if len(off) == 0:
++            continue
++        nadd = min(len(off), max(0, len(g) - ns))
++        if 0 < nadd < len(off):
++            amb.append((reg, int(wk), [int(v) for v in g['id']]))
++        # deterministic assignment when ambiguous: the latest off-slot records are 'added'
++        for k, ix in enumerate(off):
++            cls[ix] = 'A' if k >= len(off) - nadd else 'P'
++    d['cls'] = cls
++    d.attrs['class_ambiguous_weeks'] = amb
++    # geometry
++    ms = []
++    for row in d.itertuples():
++        x = [row.x1, row.x2, row.x3, row.x4, row.x5, row.x6]
++        if row.type == 'I':
++            y = sorted(x + [row.C])
++        else:
++            y = list(x)
++        g = [y[0] - 1] + [y[i] - y[i - 1] - 1 for i in range(1, len(y))] + [row.NA - y[-1]]
++        ms.append(tuple(int(v) for v in g))
++    d['m'] = ms
++    d['xt'] = [tuple(int(v) for v in r) for r in X]
++    d['rankK'] = d['rank'] % d['K']
++    # hebrew (version A: the date; version B: date+1)
++    hA, hB = [], []
++    for o in d['t']:
++        a = hebrew(o); b = hebrew(o + 1)
++        hA.append((a.month, a.day)); hB.append((b.month, b.day))
++    d['ytA'] = [v in YT for v in hA]
++    d['ytB'] = [v in YT for v in hB]
++    d['hebA'] = ['%d-%02d' % v for v in hA]
++    return d
++
++
++def regime(d, s):
++    return d[d['reg'] == s].reset_index(drop=True)
++
++
++def dump(obj, path):
++    os.makedirs(os.path.dirname(path), exist_ok=True)
++    with open(path, 'w') as f:
++        json.dump(obj, f, ensure_ascii=False, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
++    return sha256(path)
+diff --git a/angel33/limit/maps4/code/engine.py b/angel33/limit/maps4/code/engine.py
+new file mode 100644
+index 0000000..c8a13ff
+--- /dev/null
++++ b/angel33/limit/maps4/code/engine.py
+@@ -0,0 +1,117 @@
++"""engine.py -- deterministic determination tests.
++
++defect(a, b): a, b integer label arrays of equal length n.
++    D(a->b) = n - sum over classes c of a of (max multiplicity of a b-value inside c)
++            = minimum number of records that must be removed so that a->b becomes a well-defined function.
++    D = 0  <=>  a determines b on the records (no contradiction).
++    ncontra(a,b) = number of a-classes in which b is not constant (contradicting classes).
++shift_defects(a, b): D(a -> b shifted cyclically by s) for every s = 0..n-1 (s=0 is the observed value).
++    Split control: the target sequence is decoupled from the key by every cyclic shift inside the domain;
++    the partition of the key (number of classes and their sizes) is unchanged.  A zero defect that is also
++    reached under some shift s != 0 is reported as split closure (not information).
++"""
++import numpy as np
++
++
++def codes(seq):
++    """dense integer codes for a sequence of hashable values"""
++    m = {}
++    return np.fromiter((m.setdefault(v, len(m)) for v in seq), dtype=np.int64, count=len(seq)), len(m)
++
++
++def combine(*arrs):
++    """dense codes of the tuple of several label arrays"""
++    if len(arrs) == 1:
++        return codes(arrs[0].tolist())
++    return codes(list(zip(*[a.tolist() for a in arrs])))
++
++
++def defect(a, b):
++    n = len(a)
++    if n == 0:
++        return 0, 0
++    nb = int(b.max()) + 1
++    c = a * nb + b
++    u, cnt = np.unique(c, return_counts=True)
++    cls = u // nb
++    # per class: max count and number of distinct b values
++    bnd = np.flatnonzero(np.r_[True, cls[1:] != cls[:-1]])
++    mx = np.maximum.reduceat(cnt, bnd)
++    nvals = np.diff(np.r_[bnd, len(cls)])
++    return int(n - mx.sum()), int((nvals > 1).sum())
++
++
++def shift_defects(a, b):
++    n = len(a)
++    if n == 0:
++        return np.zeros(0, dtype=np.int64)
++    nb = int(b.max()) + 1
++    na = int(a.max()) + 1
++    idx = (np.arange(n)[None, :] + np.arange(n)[:, None]) % n
++    B = b[idx]                                   # row s = target shifted by s
++    code = a[None, :] * nb + B                   # < na*nb
++    BIG = na * nb
++    flat = (np.arange(n, dtype=np.int64)[:, None] * BIG + code).ravel()
++    flat.sort()
++    u, cnt = np.unique(flat, return_counts=True)
++    grp = u // nb                                # (row, class) combined, sorted
++    bnd = np.flatnonzero(np.r_[True, grp[1:] != grp[:-1]])
++    mx = np.maximum.reduceat(cnt, bnd)
++    row = grp[bnd] // na
++    tot = np.bincount(row, weights=mx, minlength=n)
++    return (n - tot).astype(np.int64)
++
++
++def class_sizes(a):
++    _, cnt = np.unique(a, return_counts=True)
++    return cnt
++
++
++def valid_shifts(n, excl=(1, 2, 3)):
++    """cyclic shifts s=1..n-1 of the target, excluding s = n-e (e in excl): those put the target of transition n
++    on record n, n-1, n-2, i.e. on a record the key itself reads."""
++    bad = {(n - e) % n for e in excl}
++    return np.array([s for s in range(1, n) if s not in bad], dtype=np.int64)
++
++
++def ctrl_defects(a, b):
++    """defects under every valid shift (array aligned with valid_shifts(len(a)))"""
++    n = len(a)
++    vs = valid_shifts(n)
++    if len(vs) == 0:
++        return vs, vs
++    return vs, shift_defects(a, b)[vs]
++
++
++def zero_shifts(a, b):
++    """number of valid shifts s with D(a -> b shifted by s) = 0, computed from the within-class chains only
++    (D_s = 0 iff b_{i+s} = b_{i'+s} for every consecutive pair i<i' of the same class)."""
++    n = len(a)
++    vs = valid_shifts(n)
++    if len(vs) == 0:
++        return 0, 0
++    order = np.lexsort((np.arange(n), a))
++    sa = a[order]
++    same = sa[1:] == sa[:-1]
++    I = order[:-1][same]; J = order[1:][same]
++    if len(I) == 0:
++        return len(vs), len(vs)
++    ok = np.ones(len(vs), dtype=bool)
++    for k0 in range(0, len(I), 256):
++        i = I[k0:k0 + 256, None]; j = J[k0:k0 + 256, None]
++        ok &= np.all(b[(i + vs[None, :]) % n] == b[(j + vs[None, :]) % n], axis=0)
++    return int(ok.sum()), len(vs)
++
++
++def multi_defect(a, na, b, nb, shifts):
++    """D(a -> b) and D(a -> b shifted by s) for each s in shifts, exact; one bincount when the table is small."""
++    n = len(a)
++    k = len(shifts) + 1
++    if k * na * nb <= 4_000_000:
++        B = np.empty((k, n), dtype=np.int64); B[0] = b
++        for r, s in enumerate(shifts):
++            B[r + 1] = np.roll(b, -int(s))
++        code = (np.arange(k, dtype=np.int64)[:, None] * (na * nb) + a[None, :] * nb + B).ravel()
++        cnt = np.bincount(code, minlength=k * na * nb).reshape(k, na, nb)
++        return (n - cnt.max(2).sum(1)).tolist()
++    return [defect(a, b)[0]] + [defect(a, np.roll(b, -int(s)))[0] for s in shifts]
+diff --git a/angel33/limit/maps4/code/fwd.py b/angel33/limit/maps4/code/fwd.py
+new file mode 100644
+index 0000000..1027be3
+--- /dev/null
++++ b/angel33/limit/maps4/code/fwd.py
+@@ -0,0 +1,47 @@
++"""fwd.py -- shared helpers for forward tests (maps3).
++count_ball(k, S, p, r, lo=0): exact number of integer vectors m in Z^k with m_i >= lo, sum m = S and ||m - p||_1 <= r (DP).
++Type II states (m^x, C): count_ball_II adds the C coordinate in [1, K]."""
++from functools import lru_cache
++from math import comb
++
++
++def count_ball(S, p, r):
++    import numpy as np
++    r = int(min(r, 2 * S + 2))
++    if r < 0:
++        return 0
++    k = len(p)
++    dp = np.zeros((S + 1, r + 1), dtype=np.int64); dp[0, 0] = 1
++    for i in range(k):
++        nd = np.zeros_like(dp)
++        for v in range(S + 1):
++            dv = abs(v - int(p[i]))
++            if dv > r:
++                continue
++            nd[v:, dv:] += dp[:S + 1 - v, :r + 1 - dv]
++        dp = nd
++    return int(dp[S].sum())
++
++
++def count_ball_II(S, p, r, K):
++    """p = (m^x (7), C)"""
++    tot = 0
++    for c in range(1, K + 1):
++        rr = r - abs(c - p[-1])
++        if rr >= 0:
++            tot += count_ball(S, p[:-1], rr)
++    return tot
++
++
++def n_simplex(k, S):
++    return comb(S + k - 1, k - 1)
++
++
++def n_steps(k, S):
++    """number of v in Z^k with sum v = 0 and sum|v|/2 <= S (all differences of two points of Delta(k,S)); closed form"""
++    tot = 1
++    for r in range(1, S + 1):
++        for a in range(1, k):
++            for b in range(1, k - a + 1):
++                tot += comb(k, a) * comb(k - a, b) * comb(r - 1, a - 1) * comb(r - 1, b - 1)
++    return tot
+diff --git a/angel33/limit/maps4/code/logrun.py b/angel33/limit/maps4/code/logrun.py
+new file mode 100644
+index 0000000..444442c
+--- /dev/null
++++ b/angel33/limit/maps4/code/logrun.py
+@@ -0,0 +1,26 @@
++"""logrun.py SCRIPT [args...] -- run a unit, then append command/time/status/SHA-256 of each output to LOG.md.
++Scripts print lines 'OUT: <path>' for every file they write. A non-zero exit stops (status FAIL logged)."""
++import subprocess, sys, time, os, hashlib, datetime
++HERE = os.path.dirname(os.path.abspath(__file__))
++LOG = os.path.join(HERE, '..', 'LOG.md')
++
++
++def sha(p):
++    h = hashlib.sha256(); h.update(open(p, 'rb').read()); return h.hexdigest()
++
++
++cmd = [sys.executable, os.path.join(HERE, sys.argv[1])] + sys.argv[2:]
++t0 = time.time(); start = datetime.datetime.now().isoformat(timespec='seconds')
++p = subprocess.run(cmd, capture_output=True, text=True)
++dt = time.time() - t0
++outs = [l[5:].strip() for l in p.stdout.splitlines() if l.startswith('OUT: ')]
++with open(LOG, 'a') as f:
++    f.write('\n### %s `%s`\n- start %s, %.1f s, status **%s** (exit %d)\n' % (
++        sys.argv[1], ' '.join(['python3', 'code/' + sys.argv[1]] + sys.argv[2:]), start, dt,
++        'OK' if p.returncode == 0 else 'FAIL', p.returncode))
++    for o in outs:
++        f.write('- `%s` sha256 `%s`\n' % (os.path.relpath(o, os.path.join(HERE, '..')), sha(o)))
++    if p.returncode != 0:
++        f.write('```\n%s\n```\n' % p.stderr[-3000:])
++sys.stdout.write(p.stdout[-6000:]); sys.stderr.write(p.stderr[-6000:])
++sys.exit(p.returncode)
+-- 
+2.43.0
+

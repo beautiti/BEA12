@@ -1,0 +1,47 @@
+{
+ "closed": true,
+ "policy": "אסור להמציא תווית. פריט שלא מתאים מסומן \"לא מסווג\" ואינו מקבל שם חדש. ההגדרות מצוטטות מילולית מהקורפוס המתמטי בלבד; כשאין ציטוט נכתב \"לא נמצא\".",
+ "labels": [
+  {
+   "label": "חוק",
+   "en": "law",
+   "definition_verbatim": "לא נמצא",
+   "source": null,
+   "attempt": "ניסיון שליפה ב-2026-12-06 נחסם ברשת הסשן: en.wikipedia.org, encyclopediaofmath.org, mathworld.wolfram.com, ncatlab.org (proxy 403 / DNS). בקורפוס של המאגר אין ציטוט מילולי של הגדרה מספר/מאמר עבור המונח."
+  },
+  {
+   "label": "אילוץ",
+   "en": "constraint",
+   "definition_verbatim": "לא נמצא",
+   "source": null,
+   "attempt": "ניסיון שליפה ב-2026-12-06 נחסם ברשת הסשן: en.wikipedia.org, encyclopediaofmath.org, mathworld.wolfram.com, ncatlab.org (proxy 403 / DNS). בקורפוס של המאגר אין ציטוט מילולי של הגדרה מספר/מאמר עבור המונח."
+  },
+  {
+   "label": "אסימון",
+   "en": "token",
+   "definition_verbatim": "לא נמצא",
+   "source": null,
+   "attempt": "ניסיון שליפה ב-2026-12-06 נחסם ברשת הסשן: en.wikipedia.org, encyclopediaofmath.org, mathworld.wolfram.com, ncatlab.org (proxy 403 / DNS). בקורפוס של המאגר אין ציטוט מילולי של הגדרה מספר/מאמר עבור המונח."
+  },
+  {
+   "label": "דטרמיניסטיות",
+   "en": "determinism",
+   "definition_verbatim": "לא נמצא",
+   "source": null,
+   "attempt": "ניסיון שליפה ב-2026-12-06 נחסם ברשת הסשן: en.wikipedia.org, encyclopediaofmath.org, mathworld.wolfram.com, ncatlab.org (proxy 403 / DNS). בקורפוס של המאגר אין ציטוט מילולי של הגדרה מספר/מאמר עבור המונח."
+  }
+ ],
+ "fallback": {
+  "label": "לא מסווג",
+  "is_label": false,
+  "meaning": "פריט שלא מתאים לאף תווית במילון"
+ },
+ "assignment_rules_builder_decision": {
+  "meaning_rows": "חוק אם בשם המשמעות מופיע /חוק|law/; אחרת אילוץ אם /אילוץ|constraint/; אחרת דטרמיניסטיות אם /דטרמיניסט|determinis/; אחרת אסימון אם kind=token; אחרת לא מסווג",
+  "string_rows": "אסימון אם kind=token (לפי METHOD.md §2 של המבקר הקודם); אחרת לא מסווג",
+  "all_other_rows": "לא מסווג"
+ },
+ "not_requested_candidates_seen_in_repo": [
+  "הקורפוס מזכיר את Sipser Def. 1.5 ואת Hopcroft–Motwani–Ullman ch. 2 (אוטומט דטרמיניסטי) ואת Kalman–Falb–Arbib §1.2, אבל רק בניסוח של סוכן, לא כציטוט מילולי."
+ ]
+}

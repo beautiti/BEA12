@@ -1,0 +1,601 @@
+{
+ "regime": "S1",
+ "type": "I",
+ "N_A": 39,
+ "K": 39,
+ "Omega": 15380937,
+ "transitions": 169,
+ "A1": {
+  "group": "Aff(Z_K) = Z_K x| Z_K^*, |G| = 936",
+  "composition_law_verified_exhaustively": true,
+  "time_part": "Z_7 acting on phi by phi -> phi + h (mod 7)",
+  "time_law_phi_n+1=phi_n+h_n_mod7": "169/169",
+  "C_orbit_under_full_group": 39,
+  "cyclic_subgroups": {
+   "elements_tested": 936,
+   "transitions": 169,
+   "valid_shifts": 165,
+   "elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K": 2,
+   "family_control(same count when a shift plays the observed role): min,max over shifts": [
+    0,
+    78
+   ],
+   "family_verdict": "family split: shifted targets produce as many such elements",
+   "example": {
+    "g=(a,u)": [
+     27,
+     17
+    ],
+    "mean_orbit_size": "17/3",
+    "coverage": 35,
+    "ctrl_max": 33
+   },
+   "all_elements_full_coverage": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "full_coverage_needs_mean_orbit": "39"
+  },
+  "forward": {
+   "before": {
+    "C": 39,
+    "j": 7,
+    "phi": 7,
+    "joint": 1911
+   },
+   "after_full_group_orbit": {
+    "C": 39,
+    "j": 7,
+    "phi": 1,
+    "joint": 273
+   },
+   "true_n+1_inside": "169/169 (phi via h exactly; C, j: orbit = whole set)",
+   "reduction": "phi only (7 -> 1, given h_n); C and j: none"
+  }
+ },
+ "A2": {
+  "combinations": 125,
+  "any_exact_hit": 0,
+  "best_by_max_residual": {
+   "alpha,beta,gamma,delta(centroid)": [
+    0,
+    0,
+    0.5,
+    0.5
+   ],
+   "exact_hits_canonical": 0,
+   "exact_hits_babai_root_basis": 0,
+   "residual_L1_min": 10,
+   "residual_L1_max": 44,
+   "transitions": 167
+  },
+  "lll_note": "the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so \"reduction to the Voronoi cell\" = exact hit",
+  "forward": {
+   "before": 15380937,
+   "balls": {
+    "centroid": {
+     "online": {
+      "tested": 168,
+      "true_inside": 164,
+      "first_outside": {
+       "id_n+1": 6803,
+       "residual": 28,
+       "online_radius": 22
+      },
+      "candidate_size_min": 6402797,
+      "candidate_size_max": 15379977
+     },
+     "in_sample_radius_R": 48,
+     "in_sample_ball_size_at_last_prediction": 15379977,
+     "ctrl_shift_radius_min_max": [
+      48,
+      48
+     ]
+    },
+    "previous_state": {
+     "online": {
+      "tested": 168,
+      "true_inside": 163,
+      "first_outside": {
+       "id_n+1": 6804,
+       "residual": 48,
+       "online_radius": 38
+      },
+      "candidate_size_min": 10677440,
+      "candidate_size_max": 15380911
+     },
+     "in_sample_radius_R": 56,
+     "in_sample_ball_size_at_last_prediction": 15378178,
+     "ctrl_shift_radius_min_max": [
+      50,
+      62
+     ]
+    }
+   }
+  }
+ },
+ "A3": {
+  "faces_of_Delta(proper nonempty minimal faces)": 255,
+  "D(Z_n -> Z_n+1)": 103,
+  "classes": 56,
+  "contra_classes": 26,
+  "counterexample": {
+   "pair1": [
+    6803,
+    6804
+   ],
+   "pair2": [
+    6806,
+    6807
+   ],
+   "Z_n": [
+    3
+   ],
+   "Z_n+1 (pair1, pair2)": [
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     2,
+     6
+    ]
+   ],
+   "m (pair1 n, n+1)": [
+    [
+     7,
+     3,
+     13,
+     0,
+     6,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     12,
+     2,
+     8,
+     1,
+     6,
+     3,
+     0
+    ]
+   ],
+   "m (pair2 n, n+1)": [
+    [
+     3,
+     2,
+     1,
+     0,
+     6,
+     5,
+     10,
+     5
+    ],
+    [
+     0,
+     4,
+     0,
+     15,
+     5,
+     3,
+     0,
+     5
+    ]
+   ]
+  },
+  "online": {
+   "tested(Z_n seen before)": 113,
+   "true_face_in_candidate_faces": 23,
+   "first_outside": {
+    "id_n": 6806,
+    "Z_n": [
+     3
+    ],
+    "Z_n+1": [
+     0,
+     2,
+     6
+    ],
+    "candidate_faces": [
+     [
+      0,
+      7
+     ]
+    ]
+   },
+   "candidate_states_min": 31465,
+   "candidate_states_max": 9061021
+  },
+  "before_states": 15380937,
+  "ctrl_online_inside_min_max": [
+   14,
+   28
+  ],
+  "lifting": "lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: 2629575 states for |Z|=0"
+ },
+ "A4": {
+  "facets": {
+   "facet m_1=0": {
+    "first_leaving(id_n,id_n+1,m_n,m_n+1)": [
+     6805,
+     6806,
+     [
+      0,
+      2,
+      2,
+      0,
+      0,
+      1,
+      18,
+      9
+     ],
+     [
+      3,
+      2,
+      1,
+      0,
+      6,
+      5,
+      10,
+      5
+     ]
+    ],
+    "size_facet": 2760681,
+    "size_Delta": 15380937,
+    "transitions_from_facet": 28,
+    "stay_on_facet": 4,
+    "ctrl_stay_min_max": [
+     1,
+     8
+    ],
+    "restricted_dynamics_D": 0,
+    "restricted_keys_distinct": true
+   },
+   "facet m_2=0": {
+    "first_leaving(id_n,id_n+1,m_n,m_n+1)": [
+     6801,
+     6802,
+     [
+      1,
+      0,
+      10,
+      3,
+      3,
+      2,
+      7,
+      6
+     ],
+     [
+      12,
+      6,
+      2,
+      5,
+      2,
+      1,
+      0,
+      4
+     ]
+    ],
+    "size_facet": 2760681,
+    "size_Delta": 15380937,
+    "transitions_from_facet": 31,
+    "stay_on_facet": 5,
+    "ctrl_stay_min_max": [
+     2,
+     10
+    ],
+    "restricted_dynamics_D": 0,
+    "restricted_keys_distinct": true
+   },
+   "facet m_3=0": {
+    "first_leaving(id_n,id_n+1,m_n,m_n+1)": [
+     6807,
+     6808,
+     [
+      0,
+      4,
+      0,
+      15,
+      5,
+      3,
+      0,
+      5
+     ],
+     [
+      1,
+      10,
+      5,
+      0,
+      3,
+      0,
+      1,
+      12
+     ]
+    ],
+    "size_facet": 2760681,
+    "size_Delta": 15380937,
+    "transitions_from_facet": 34,
+    "stay_on_facet": 9,
+    "ctrl_stay_min_max": [
+     2,
+     13
+    ],
+    "restricted_dynamics_D": 0,
+    "restricted_keys_distinct": true
+   },
+   "facet m_4=0": {
+    "first_leaving(id_n,id_n+1,m_n,m_n+1)": [
+     6803,
+     6804,
+     [
+      7,
+      3,
+      13,
+      0,
+      6,
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      12,
+      2,
+      8,
+      1,
+      6,
+      3,
+      0
+     ]
+    ],
+    "size_facet": 2760681,
+    "size_Delta": 15380937,
+    "transitions_from_facet": 27,
+    "stay_on_facet": 6,
+    "ctrl_stay_min_max": [
+     1,
+     8
+    ],
+    "restricted_dynamics_D": 0,
+    "restricted_keys_distinct": true
+   },
+   "facet m_5=0": {
+    "first_leaving(id_n,id_n+1,m_n,m_n+1)": [
+     6805,
+     6806,
+     [
+      0,
+      2,
+      2,
+      0,
+      0,
+      1,
+      18,
+      9
+     ],
+     [
+      3,
+      2,
+      1,
+      0,
+      6,
+      5,
+      10,
+      5
+     ]
+    ],
+    "size_facet": 2760681,
+    "size_Delta": 15380937,
+    "transitions_from_facet": 33,
+    "stay_on_facet": 7,
+    "ctrl_stay_min_max": [
+     3,
+     11
+    ],
+    "restricted_dynamics_D": 0,
+    "restricted_keys_distinct": true
+   },
+   "facet m_6=0": {
+    "first_leaving(id_n,id_n+1,m_n,m_n+1)": [
+     6808,
+     6809,
+     [
+      1,
+      10,
+      5,
+      0,
+      3,
+      0,
+      1,
+      12
+     ],
+     [
+      0,
+      1,
+      5,
+      16,
+      5,
+      1,
+      1,
+      3
+     ]
+    ],
+    "size_facet": 2760681,
+    "size_Delta": 15380937,
+    "transitions_from_facet": 27,
+    "stay_on_facet": 5,
+    "ctrl_stay_min_max": [
+     1,
+     9
+    ],
+    "restricted_dynamics_D": 0,
+    "restricted_keys_distinct": true
+   },
+   "facet m_7=0": {
+    "first_leaving(id_n,id_n+1,m_n,m_n+1)": [
+     6802,
+     6803,
+     [
+      12,
+      6,
+      2,
+      5,
+      2,
+      1,
+      0,
+      4
+     ],
+     [
+      7,
+      3,
+      13,
+      0,
+      6,
+      1,
+      1,
+      1
+     ]
+    ],
+    "size_facet": 2760681,
+    "size_Delta": 15380937,
+    "transitions_from_facet": 32,
+    "stay_on_facet": 5,
+    "ctrl_stay_min_max": [
+     0,
+     11
+    ],
+    "restricted_dynamics_D": 0,
+    "restricted_keys_distinct": true
+   },
+   "facet m_8=0": {
+    "first_leaving(id_n,id_n+1,m_n,m_n+1)": [
+     6804,
+     6805,
+     [
+      0,
+      12,
+      2,
+      8,
+      1,
+      6,
+      3,
+      0
+     ],
+     [
+      0,
+      2,
+      2,
+      0,
+      0,
+      1,
+      18,
+      9
+     ]
+    ],
+    "size_facet": 2760681,
+    "size_Delta": 15380937,
+    "transitions_from_facet": 29,
+    "stay_on_facet": 8,
+    "ctrl_stay_min_max": [
+     1,
+     10
+    ],
+    "restricted_dynamics_D": 0,
+    "restricted_keys_distinct": true
+   }
+  },
+  "boundary": {
+   "first_leaving(id_n,id_n+1)": [
+    6818,
+    6901
+   ],
+   "size_boundary": 12751362,
+   "size_Delta": 15380937,
+   "records_on_boundary": 145,
+   "transitions_boundary_to_boundary": 122,
+   "from_boundary": 144,
+   "ctrl_min_max": [
+    119,
+    127
+   ]
+  }
+ },
+ "A5": {
+  "transitions": 169,
+  "distinct_steps(minimal B covering all = the observed set)": 169,
+  "S-S_size(all possible steps)": 26222628497,
+  "online_exact_step_reuse": {
+   "steps_already_seen": 0,
+   "first_new_step": {
+    "id_n": 6802,
+    "id_n+1": 6803,
+    "step": [
+     -5,
+     -3,
+     11,
+     -5,
+     4,
+     0,
+     1,
+     -3
+    ],
+    "steps_seen_before": 1
+   }
+  },
+  "online_L1_ball": {
+   "tested": 168,
+   "true_inside": 163,
+   "first_outside": {
+    "id_n": 6803,
+    "L1_step": 48,
+    "online_radius": 38
+   },
+   "candidate_size_min": 10677440,
+   "candidate_size_max": 15380911,
+   "before": 15380937
+  },
+  "in_sample_max_L1_step": 56,
+  "ctrl_shift_max_L1_min_max": [
+   50,
+   62
+  ],
+  "by_h": {
+   "7": {
+    "transitions": 169,
+    "distinct_steps": 169,
+    "max_L1_step": 56
+   }
+  }
+ },
+ "A6": {
+  "GC_closure": "Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the Gomory-Chvatal closure P' satisfies P_I <= P' <= P = P_I: P' = P. No state and no step is removed. [proved]",
+  "cone_of_steps": {
+   "transitions": 169,
+   "first_prefix_length_whose_cone_is_the_whole_space": 9,
+   "meaning": "from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction"
+  },
+  "sublattice": "see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice"
+ }
+}

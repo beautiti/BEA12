@@ -1,0 +1,3 @@
+31:    for tok in re.findall(r"(?<![A-Za-z_\d.א-ת])\d+(?:[.,/]\d+)*", ln2):                # a digit glued to a letter is a label (A1, ג1)
+6:XLSX="$ROOT/analysis_scripts/blind_audit/agent_workspace/data/jspreadsheet.xlsx"
+13:python3 -I "$I/i3_space.py" "$R" 2000 space.json > "$R/space_output.txt"

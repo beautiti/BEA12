@@ -1,0 +1,21 @@
+T17 -- lattice (Delta, componentwise <=)
+(a) S11 all pairs (i<=j incl. i=j): pairs=1530375, meet not in Delta=0, join not in Delta=0
+(b) 10^6 random pairs (seed 12345): meet not in Delta=0, join not in Delta=0
+r(x)=sum(x_k-k): min = 0  max = 186
+bottom = [1, 2, 3, 4, 5, 6]  colex rank = 0 ; top = [32, 33, 34, 35, 36, 37]  colex rank = 2324783
+elements attaining min r: 1 ; max r: 1
+bases: [(1, 2, 3, 4, 5, 6), (5, 6, 7, 8, 9, 10), (3, 4, 10, 11, 20, 21), (1, 4, 7, 10, 13, 16), (2, 17, 19, 21, 26, 31), (10, 11, 12, 20, 25, 30), (30, 31, 32, 33, 34, 35)]
+Mobius intervals tested = 1866 ; disagreements with claimed formula = 50
+   x=(1, 2, 3, 4, 5, 6) y=(1, 2, 3, 4, 6, 7) mu(recursion)=0 mu(claim)=1
+   x=(1, 2, 3, 4, 5, 6) y=(1, 2, 3, 5, 6, 7) mu(recursion)=0 mu(claim)=-1
+   x=(1, 2, 3, 4, 5, 6) y=(1, 2, 4, 5, 6, 7) mu(recursion)=0 mu(claim)=1
+   x=(1, 2, 3, 4, 5, 6) y=(1, 3, 4, 5, 6, 7) mu(recursion)=0 mu(claim)=-1
+   x=(1, 2, 3, 4, 5, 6) y=(2, 3, 4, 5, 6, 7) mu(recursion)=0 mu(claim)=1
+   x=(5, 6, 7, 8, 9, 10) y=(5, 6, 7, 8, 10, 11) mu(recursion)=0 mu(claim)=1
+   x=(5, 6, 7, 8, 9, 10) y=(5, 6, 7, 9, 10, 11) mu(recursion)=0 mu(claim)=-1
+   x=(5, 6, 7, 8, 9, 10) y=(5, 6, 8, 9, 10, 11) mu(recursion)=0 mu(claim)=1
+   x=(5, 6, 7, 8, 9, 10) y=(5, 7, 8, 9, 10, 11) mu(recursion)=0 mu(claim)=-1
+   x=(5, 6, 7, 8, 9, 10) y=(6, 7, 8, 9, 10, 11) mu(recursion)=0 mu(claim)=1
+interval size |[x,y]| vs prod(y_k-x_k+1):
+   group x_{k+1} > y_k for all k: agree = 1170  disagree = 0
+   group condition fails:          agree = 0  disagree = 696

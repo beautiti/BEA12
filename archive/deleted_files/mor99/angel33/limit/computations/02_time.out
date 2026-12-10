@@ -1,0 +1,412 @@
+== weekday counts per segment (exact) ==
+S1 {'Tue': 170} | h multiset {7: 169}
+S2 {'Tue': 3} | h multiset {7: 3}
+S3 {'Tue': 521} | h multiset {7: 518, 14: 2, 21: 1}
+S4 {'Mon': 2, 'Tue': 222, 'Wed': 1, 'Thu': 4, 'Fri': 1} | h multiset {3: 1, 4: 1, 5: 1, 6: 2, 7: 221, 8: 2, 9: 1, 14: 1}
+S5 {'Mon': 2, 'Tue': 213, 'Wed': 6, 'Thu': 9} | h multiset {2: 1, 5: 5, 6: 6, 7: 205, 8: 8, 9: 4, 12: 1}
+S6 {'Mon': 1, 'Tue': 135, 'Wed': 6, 'Thu': 5} | h multiset {5: 3, 6: 6, 7: 129, 8: 4, 9: 4, 14: 1}
+S7 {'Mon': 1, 'Tue': 323, 'Wed': 7, 'Thu': 23} | h multiset {5: 14, 6: 7, 7: 310, 8: 6, 9: 15, 13: 1, 14: 1}
+S8 {'Tue': 187, 'Wed': 5, 'Thu': 1, 'Fri': 11, 'Sat': 177, 'Sun': 3} | h multiset {2: 5, 3: 188, 4: 187, 5: 3, 7: 1}
+S9 {'Mon': 1, 'Tue': 246, 'Wed': 12, 'Thu': 34, 'Fri': 6, 'Sat': 246, 'Sun': 4} | h multiset {2: 72, 3: 251, 4: 218, 5: 6, 7: 2}
+S10 {'Tue': 101, 'Wed': 4, 'Thu': 11, 'Sat': 102, 'Sun': 3} | h multiset {2: 25, 3: 102, 4: 91, 5: 3}
+S11 {'Mon': 9, 'Tue': 760, 'Wed': 21, 'Thu': 164, 'Fri': 1, 'Sat': 757, 'Sun': 37} | h multiset {2: 346, 3: 737, 4: 595, 5: 64, 7: 2, 9: 1, 11: 1, 21: 1, 33: 1, 39: 1}
+first Sat record: 2000-07-08  first Thu record: 1985-09-19
+Thu records per year: {1985: 4, 1986: 2, 1987: 1, 1988: 4, 1989: 1, 1990: 1, 1992: 3, 1993: 2, 1994: 4, 1995: 4, 1996: 5, 1997: 6, 1998: 2, 2000: 2, 2003: 1, 2005: 3, 2006: 12, 2007: 13, 2008: 4, 2009: 9, 2010: 4, 2012: 16, 2017: 12, 2018: 14, 2019: 15, 2020: 13, 2021: 16, 2022: 16, 2023: 16, 2024: 15, 2025: 17, 2026: 14}
+
+nominal slots 4411 | filled 4163 | empty 248 | off-slot records 395
+SHIFT 208 ADD 187
+SHIFT with Hebrew-calendar date at emptied slot (+-1 day): 172 of 208
+SHIFT per segment: {'S4': 7, 'S5': 16, 'S6': 12, 'S7': 31, 'S8': 19, 'S9': 24, 'S10': 7, 'S11': 92}  explained per segment: {'S4': 6, 'S5': 12, 'S6': 11, 'S7': 23, 'S8': 11, 'S9': 20, 'S10': 7, 'S11': 82}
+ADD by weekday: {'Fri': 1, 'Thu': 183, 'Sun': 3}  ADD per segment: {'S4': 1, 'S5': 1, 'S8': 1, 'S9': 33, 'S10': 11, 'S11': 140}
+ADD with Hebrew date at record (+-1): 0
+
+SHIFT list without calendar date at slot (+-1):
+   1985-10-30 Wed S4 slot 1985-10-29 Tue hol+-3: []
+   1986-09-18 Thu S5 slot 1986-09-16 Tue hol+-3: []
+   1988-11-02 Wed S5 slot 1988-11-01 Tue hol+-3: []
+   1989-02-22 Wed S5 slot 1989-02-21 Tue hol+-3: []
+   1989-03-01 Wed S5 slot 1989-02-28 Tue hol+-3: []
+   1992-06-24 Wed S6 slot 1992-06-23 Tue hol+-3: []
+   1996-04-18 Thu S7 slot 1996-04-16 Tue hol+-3: []
+   1996-09-19 Thu S7 slot 1996-09-17 Tue hol+-3: ['RoshHashana1(-3)', 'RoshHashana2(-2)']
+   1997-07-31 Thu S7 slot 1997-07-29 Tue hol+-3: []
+   1997-10-09 Thu S7 slot 1997-10-07 Tue hol+-3: ['ErevYomKippur(+3)']
+   1997-11-13 Thu S7 slot 1997-11-11 Tue hol+-3: []
+   1998-04-02 Thu S7 slot 1998-03-31 Tue hol+-3: []
+   1998-11-04 Wed S7 slot 1998-11-03 Tue hol+-3: []
+   2000-05-03 Wed S7 slot 2000-05-02 Tue hol+-3: []
+   2004-01-09 Fri S8 slot 2004-01-10 Sat hol+-3: []
+   2004-01-16 Fri S8 slot 2004-01-17 Sat hol+-3: []
+   2004-01-23 Fri S8 slot 2004-01-24 Sat hol+-3: []
+   2004-01-30 Fri S8 slot 2004-01-31 Sat hol+-3: []
+   2004-02-06 Fri S8 slot 2004-02-07 Sat hol+-3: []
+   2004-02-13 Fri S8 slot 2004-02-14 Sat hol+-3: []
+   2004-02-20 Fri S8 slot 2004-02-21 Sat hol+-3: []
+   2004-02-27 Fri S8 slot 2004-02-28 Sat hol+-3: []
+   2004-03-12 Fri S9 slot 2004-03-13 Sat hol+-3: []
+   2004-12-31 Fri S9 slot 2005-01-01 Sat hol+-3: []
+   2007-06-28 Thu S9 slot 2007-06-30 Sat hol+-3: []
+   2007-12-31 Mon S9 slot 2008-01-01 Tue hol+-3: []
+   2011-10-23 Sun S11 slot 2011-10-22 Sat hol+-3: ['ErevSheminiAtzeret(-3)', 'SheminiAtzeret(-2)']
+   2011-12-11 Sun S11 slot 2011-12-10 Sat hol+-3: []
+   2023-10-26 Thu S11 slot 2023-10-28 Sat hol+-3: []
+   2023-11-02 Thu S11 slot 2023-11-04 Sat hol+-3: []
+   2023-11-09 Thu S11 slot 2023-11-11 Sat hol+-3: []
+   2023-11-16 Thu S11 slot 2023-11-18 Sat hol+-3: []
+   2023-11-23 Thu S11 slot 2023-11-25 Sat hol+-3: []
+   2023-11-30 Thu S11 slot 2023-12-02 Sat hol+-3: []
+   2025-06-12 Thu S11 slot 2025-06-14 Sat hol+-3: []
+   2025-10-05 Sun S11 slot 2025-10-04 Sat hol+-3: ['ErevYomKippur(-3)', 'YomKippur(-2)', 'ErevSukkot(+2)', 'Sukkot(+3)']
+
+empty slots not compensated: 40
+   1971-12-28 Tue hol: []
+   1973-12-18 Tue hol: []
+   1973-12-25 Tue hol: []
+   1978-12-26 Tue hol: ['Hanukkah1(-1)']
+   1985-12-31 Tue hol: []
+   1986-07-01 Tue hol: []
+   1991-01-15 Tue hol: []
+   1995-10-03 Tue hol: ['ErevYomKippur(+0)', 'YomKippur(+1)']
+   1998-09-29 Tue hol: ['ErevYomKippur(+0)', 'YomKippur(+1)']
+   2003-12-13 Sat hol: []
+   2005-09-24 Sat hol: []
+   2006-12-09 Sat hol: []
+   2020-03-21 Sat hol: []
+   2020-03-24 Tue hol: []
+   2020-03-28 Sat hol: []
+   2020-03-31 Tue hol: []
+   2020-04-04 Sat hol: []
+   2020-04-07 Tue hol: ['ErevPesach1(+1)']
+   2020-04-11 Sat hol: []
+   2020-04-14 Tue hol: ['ErevPesach7(+0)', 'Pesach7(+1)']
+   2020-04-18 Sat hol: []
+   2020-04-21 Tue hol: []
+   2020-04-28 Tue hol: ['YomHaZikaron(+0)', 'YomHaAtzmaut(+1)']
+   2020-09-22 Tue hol: []
+   2020-09-26 Sat hol: ['ErevYomKippur(+1)']
+   2020-09-29 Tue hol: ['YomKippur(-1)']
+   2020-10-03 Sat hol: ['ErevSukkot(-1)', 'Sukkot(+0)']
+   2020-10-06 Tue hol: []
+   2020-10-10 Sat hol: ['ErevSheminiAtzeret(-1)', 'SheminiAtzeret(+0)']
+   2020-10-13 Tue hol: []
+   2020-10-17 Sat hol: []
+   2023-10-07 Sat hol: ['ErevSheminiAtzeret(-1)', 'SheminiAtzeret(+0)']
+   2023-10-10 Tue hol: []
+   2023-10-14 Sat hol: []
+   2023-10-17 Tue hol: []
+   2023-10-21 Sat hol: []
+   2025-06-17 Tue hol: []
+   2025-06-24 Tue hol: []
+   2026-02-28 Sat hol: []
+   2026-03-03 Tue hol: ['Purim(+0)']
+
+Thursday spacing in weeks (consecutive Thursday records): {np.int64(1): 30, np.int64(2): 54, np.int64(3): 44, np.int64(4): 44, np.int64(5): 33, np.int64(6): 8, np.int64(7): 6, np.int64(9): 3, np.int64(10): 1, np.int64(12): 1, np.int64(13): 1, np.int64(14): 1, np.int64(20): 1, np.int64(21): 4, np.int64(25): 2, np.int64(26): 1, np.int64(30): 1, np.int64(31): 3, np.int64(37): 1, np.int64(39): 1, np.int64(46): 1, np.int64(47): 1, np.int64(51): 1, np.int64(73): 1, np.int64(79): 1, np.int64(83): 1, np.int64(92): 1, np.int64(105): 1, np.int64(189): 1, np.int64(222): 1}
+Thursday clusters (spacing<=2 weeks): 167
+   1985-09-19 -> 1985-10-10 n= 4 spacing 111
+   1986-06-26 -> 1986-06-26 n= 1 spacing 
+   1986-09-18 -> 1986-09-18 n= 1 spacing 
+   1987-04-23 -> 1987-04-23 n= 1 spacing 
+   1988-09-15 -> 1988-10-06 n= 4 spacing 111
+   1989-05-11 -> 1989-05-11 n= 1 spacing 
+   1990-05-03 -> 1990-05-03 n= 1 spacing 
+   1992-05-07 -> 1992-05-07 n= 1 spacing 
+   1992-10-01 -> 1992-10-08 n= 2 spacing 1
+   1993-04-08 -> 1993-04-08 n= 1 spacing 
+   1993-05-27 -> 1993-05-27 n= 1 spacing 
+   1994-04-14 -> 1994-04-14 n= 1 spacing 
+   1994-09-08 -> 1994-09-29 n= 3 spacing 21
+   1995-05-04 -> 1995-05-04 n= 1 spacing 
+   1995-09-28 -> 1995-10-19 n= 3 spacing 21
+   1996-04-11 -> 1996-04-25 n= 3 spacing 11
+   1996-09-19 -> 1996-09-26 n= 2 spacing 1
+   1997-04-24 -> 1997-05-01 n= 2 spacing 1
+   1997-06-12 -> 1997-06-12 n= 1 spacing 
+   1997-07-31 -> 1997-07-31 n= 1 spacing 
+   1997-10-09 -> 1997-10-09 n= 1 spacing 
+   1997-11-13 -> 1997-11-13 n= 1 spacing 
+   1998-04-02 -> 1998-04-02 n= 1 spacing 
+   1998-09-24 -> 1998-09-24 n= 1 spacing 
+   2000-04-27 -> 2000-05-11 n= 2 spacing 2
+   2003-12-25 -> 2003-12-25 n= 1 spacing 
+   2005-09-29 -> 2005-09-29 n= 1 spacing 
+   2005-12-01 -> 2005-12-01 n= 1 spacing 
+   2005-12-29 -> 2005-12-29 n= 1 spacing 
+   2006-02-02 -> 2006-02-02 n= 1 spacing 
+   2006-03-02 -> 2006-03-02 n= 1 spacing 
+   2006-04-06 -> 2006-04-06 n= 1 spacing 
+   2006-05-11 -> 2006-05-11 n= 1 spacing 
+   2006-06-08 -> 2006-06-08 n= 1 spacing 
+   2006-07-06 -> 2006-07-06 n= 1 spacing 
+   2006-08-10 -> 2006-08-10 n= 1 spacing 
+   2006-09-07 -> 2006-09-07 n= 1 spacing 
+   2006-10-19 -> 2006-10-19 n= 1 spacing 
+   2006-11-09 -> 2006-11-09 n= 1 spacing 
+   2006-11-30 -> 2006-11-30 n= 1 spacing 
+   2006-12-28 -> 2007-01-04 n= 2 spacing 1
+   2007-02-01 -> 2007-02-01 n= 1 spacing 
+   2007-03-08 -> 2007-03-08 n= 1 spacing 
+   2007-04-12 -> 2007-04-12 n= 1 spacing 
+   2007-05-03 -> 2007-05-03 n= 1 spacing 
+   2007-06-07 -> 2007-06-07 n= 1 spacing 
+   2007-06-28 -> 2007-07-05 n= 2 spacing 1
+   2007-08-02 -> 2007-08-02 n= 1 spacing 
+   2007-09-06 -> 2007-09-06 n= 1 spacing 
+   2007-10-11 -> 2007-10-11 n= 1 spacing 
+   2007-11-01 -> 2007-11-01 n= 1 spacing 
+   2007-12-06 -> 2007-12-06 n= 1 spacing 
+   2008-10-30 -> 2008-11-06 n= 2 spacing 1
+   2008-12-04 -> 2008-12-04 n= 1 spacing 
+   2008-12-25 -> 2009-01-01 n= 2 spacing 1
+   2009-02-05 -> 2009-02-05 n= 1 spacing 
+   2009-03-05 -> 2009-03-05 n= 1 spacing 
+   2009-04-02 -> 2009-04-02 n= 1 spacing 
+   2009-05-07 -> 2009-05-07 n= 1 spacing 
+   2009-06-04 -> 2009-07-02 n= 3 spacing 22
+   2009-08-06 -> 2009-08-06 n= 1 spacing 
+   2010-05-06 -> 2010-05-06 n= 1 spacing 
+   2010-06-03 -> 2010-06-03 n= 1 spacing 
+   2010-06-24 -> 2010-07-01 n= 2 spacing 1
+   2012-01-05 -> 2012-01-05 n= 1 spacing 
+   2012-02-02 -> 2012-02-02 n= 1 spacing 
+   2012-03-01 -> 2012-03-01 n= 1 spacing 
+   2012-03-29 -> 2012-03-29 n= 1 spacing 
+   2012-05-03 -> 2012-05-03 n= 1 spacing 
+   2012-06-07 -> 2012-07-05 n= 3 spacing 22
+   2012-08-02 -> 2012-08-02 n= 1 spacing 
+   2012-09-06 -> 2012-09-27 n= 3 spacing 21
+   2012-10-18 -> 2012-11-01 n= 2 spacing 2
+   2012-12-06 -> 2012-12-20 n= 2 spacing 2
+   2017-03-23 -> 2017-04-06 n= 2 spacing 2
+   2017-05-11 -> 2017-05-11 n= 1 spacing 
+   2017-06-15 -> 2017-06-15 n= 1 spacing 
+   2017-07-06 -> 2017-07-06 n= 1 spacing 
+   2017-08-03 -> 2017-08-03 n= 1 spacing 
+   2017-08-24 -> 2017-09-07 n= 2 spacing 2
+   2017-10-19 -> 2017-11-02 n= 2 spacing 2
+   2017-12-07 -> 2017-12-07 n= 1 spacing 
+   2017-12-28 -> 2018-01-04 n= 2 spacing 1
+   2018-02-01 -> 2018-02-01 n= 1 spacing 
+   2018-03-08 -> 2018-03-08 n= 1 spacing 
+   2018-04-26 -> 2018-05-10 n= 2 spacing 2
+   2018-06-07 -> 2018-07-05 n= 3 spacing 22
+   2018-08-02 -> 2018-08-02 n= 1 spacing 
+   2018-09-06 -> 2018-09-06 n= 1 spacing 
+   2018-10-04 -> 2018-10-04 n= 1 spacing 
+   2018-11-01 -> 2018-11-01 n= 1 spacing 
+   2018-12-13 -> 2019-01-03 n= 3 spacing 21
+   2019-02-07 -> 2019-02-07 n= 1 spacing 
+   2019-03-07 -> 2019-03-07 n= 1 spacing 
+   2019-04-04 -> 2019-04-04 n= 1 spacing 
+   2019-05-16 -> 2019-05-16 n= 1 spacing 
+   2019-06-06 -> 2019-07-04 n= 3 spacing 22
+   2019-08-08 -> 2019-08-08 n= 1 spacing 
+   2019-09-05 -> 2019-09-05 n= 1 spacing 
+   2019-10-10 -> 2019-10-10 n= 1 spacing 
+   2019-11-07 -> 2019-12-19 n= 4 spacing 222
+   2020-01-16 -> 2020-01-16 n= 1 spacing 
+   2020-02-06 -> 2020-02-06 n= 1 spacing 
+   2020-03-05 -> 2020-03-05 n= 1 spacing 
+   2020-05-07 -> 2020-05-07 n= 1 spacing 
+   2020-06-04 -> 2020-07-02 n= 3 spacing 22
+   2020-08-06 -> 2020-09-17 n= 4 spacing 222
+   2020-11-19 -> 2020-12-03 n= 2 spacing 2
+   2021-03-04 -> 2021-03-04 n= 1 spacing 
+   2021-03-25 -> 2021-03-25 n= 1 spacing 
+   2021-04-22 -> 2021-05-06 n= 2 spacing 2
+   2021-06-03 -> 2021-07-01 n= 3 spacing 22
+   2021-07-22 -> 2021-08-05 n= 2 spacing 2
+   2021-09-02 -> 2021-09-09 n= 2 spacing 1
+   2021-10-14 -> 2021-10-14 n= 1 spacing 
+   2021-11-04 -> 2021-12-16 n= 4 spacing 222
+   2022-01-13 -> 2022-01-13 n= 1 spacing 
+   2022-02-10 -> 2022-02-10 n= 1 spacing 
+   2022-03-17 -> 2022-03-17 n= 1 spacing 
+   2022-04-07 -> 2022-04-07 n= 1 spacing 
+   2022-05-19 -> 2022-06-16 n= 3 spacing 22
+   2022-07-14 -> 2022-07-28 n= 2 spacing 2
+   2022-09-15 -> 2022-10-06 n= 3 spacing 21
+   2022-10-27 -> 2022-10-27 n= 1 spacing 
+   2022-11-17 -> 2022-12-15 n= 3 spacing 22
+   2023-03-23 -> 2023-03-23 n= 1 spacing 
+   2023-04-13 -> 2023-05-11 n= 3 spacing 22
+   2023-06-01 -> 2023-06-01 n= 1 spacing 
+   2023-06-22 -> 2023-06-22 n= 1 spacing 
+   2023-07-13 -> 2023-07-13 n= 1 spacing 
+   2023-08-10 -> 2023-08-10 n= 1 spacing 
+   2023-09-07 -> 2023-09-07 n= 1 spacing 
+   2023-10-26 -> 2023-12-07 n= 7 spacing 111111
+   2024-01-25 -> 2024-01-25 n= 1 spacing 
+   2024-02-15 -> 2024-02-15 n= 1 spacing 
+   2024-03-14 -> 2024-03-14 n= 1 spacing 
+   2024-04-11 -> 2024-04-11 n= 1 spacing 
+   2024-05-23 -> 2024-05-23 n= 1 spacing 
+   2024-06-13 -> 2024-06-20 n= 2 spacing 1
+   2024-07-11 -> 2024-07-25 n= 2 spacing 2
+   2024-08-22 -> 2024-08-22 n= 1 spacing 
+   2024-09-12 -> 2024-09-26 n= 2 spacing 2
+   2024-10-31 -> 2024-10-31 n= 1 spacing 
+   2024-11-21 -> 2024-11-21 n= 1 spacing 
+   2024-12-26 -> 2024-12-26 n= 1 spacing 
+   2025-01-16 -> 2025-01-16 n= 1 spacing 
+   2025-02-13 -> 2025-02-13 n= 1 spacing 
+   2025-03-20 -> 2025-03-20 n= 1 spacing 
+   2025-04-10 -> 2025-04-10 n= 1 spacing 
+   2025-05-15 -> 2025-05-15 n= 1 spacing 
+   2025-06-12 -> 2025-06-12 n= 1 spacing 
+   2025-07-03 -> 2025-07-03 n= 1 spacing 
+   2025-07-24 -> 2025-07-24 n= 1 spacing 
+   2025-08-14 -> 2025-10-23 n= 6 spacing 22222
+   2025-11-13 -> 2025-11-13 n= 1 spacing 
+   2025-12-04 -> 2025-12-04 n= 1 spacing 
+   2025-12-25 -> 2026-01-08 n= 2 spacing 2
+   2026-01-29 -> 2026-01-29 n= 1 spacing 
+   2026-02-19 -> 2026-02-19 n= 1 spacing 
+   2026-03-12 -> 2026-04-23 n= 4 spacing 222
+   2026-05-14 -> 2026-05-14 n= 1 spacing 
+   2026-06-04 -> 2026-06-04 n= 1 spacing 
+   2026-06-25 -> 2026-06-25 n= 1 spacing 
+   2026-07-16 -> 2026-07-16 n= 1 spacing 
+   2026-08-13 -> 2026-08-13 n= 1 spacing 
+   2026-09-03 -> 2026-09-03 n= 1 spacing 
+   2026-10-15 -> 2026-10-15 n= 1 spacing 
+
+== intervals above nominal (weekly era: h>7; Tue/Sat era: h>4) ==
+  1971-12-21 -> 1972-01-04 h=14 seg S2->S3 missed_slots=1 hol:[]
+  1973-12-11 -> 1974-01-01 h=21 seg S3->S3 missed_slots=2 hol:[]
+  1978-12-19 -> 1979-01-02 h=14 seg S3->S3 missed_slots=1 hol:['Hanukkah1(-1)']
+  1985-09-10 -> 1985-09-19 h=9 seg S4->S4 missed_slots=1 hol:['RoshHashana1(-1)', 'RoshHashana2(+0)']
+  1985-10-22 -> 1985-10-30 h=8 seg S4->S4 missed_slots=1 hol:[]
+  1985-12-24 -> 1986-01-07 h=14 seg S4->S4 missed_slots=1 hol:[]
+  1986-04-28 -> 1986-05-06 h=8 seg S4->S4 missed_slots=1 hol:['ErevPesach7(+0)', 'Pesach7(+1)']
+  1986-06-26 -> 1986-07-08 h=12 seg S5->S5 missed_slots=1 hol:[]
+  1986-09-09 -> 1986-09-18 h=9 seg S5->S5 missed_slots=1 hol:[]
+  1986-10-07 -> 1986-10-15 h=8 seg S5->S5 missed_slots=1 hol:['YomKippur(-1)']
+  1987-04-07 -> 1987-04-15 h=8 seg S5->S5 missed_slots=1 hol:['ErevPesach1(-1)', 'Pesach1(+0)']
+  1987-04-15 -> 1987-04-23 h=8 seg S5->S5 missed_slots=1 hol:['Pesach7(-1)']
+  1987-04-28 -> 1987-05-06 h=8 seg S5->S5 missed_slots=1 hol:['YomHaAtzmaut(-1)']
+  1987-06-01 -> 1987-06-09 h=8 seg S5->S5 missed_slots=1 hol:['ErevShavuot(+0)', 'Shavuot(+1)']
+  1987-09-21 -> 1987-09-29 h=8 seg S5->S5 missed_slots=1 hol:['ErevRoshHashana1(+1)']
+  1988-09-06 -> 1988-09-15 h=9 seg S5->S5 missed_slots=1 hol:['RoshHashana1(-1)', 'RoshHashana2(+0)']
+  1988-10-25 -> 1988-11-02 h=8 seg S5->S5 missed_slots=1 hol:[]
+  1989-02-14 -> 1989-02-22 h=8 seg S5->S5 missed_slots=1 hol:[]
+  1989-05-02 -> 1989-05-11 h=9 seg S5->S5 missed_slots=1 hol:['YomHaAtzmaut(+1)', 'YomHaZikaron(+0)']
+  1990-04-24 -> 1990-05-03 h=9 seg S5->S5 missed_slots=1 hol:['YomHaAtzmaut(-1)']
+  1991-01-08 -> 1991-01-22 h=14 seg S6->S6 missed_slots=1 hol:[]
+  1991-09-03 -> 1991-09-11 h=8 seg S6->S6 missed_slots=1 hol:['RoshHashana1(-1)', 'RoshHashana2(+0)']
+  1991-09-16 -> 1991-09-24 h=8 seg S6->S6 missed_slots=1 hol:['ErevYomKippur(+0)', 'YomKippur(+1)']
+  1992-04-28 -> 1992-05-07 h=9 seg S6->S6 missed_slots=1 hol:['YomHaZikaron(+1)']
+  1992-06-16 -> 1992-06-24 h=8 seg S6->S6 missed_slots=1 hol:[]
+  1992-09-22 -> 1992-10-01 h=9 seg S6->S6 missed_slots=1 hol:['RoshHashana1(-1)', 'RoshHashana2(+0)']
+  1993-03-30 -> 1993-04-08 h=9 seg S6->S6 missed_slots=1 hol:['ErevPesach1(-1)', 'Pesach1(+0)']
+  1993-04-20 -> 1993-04-28 h=8 seg S6->S6 missed_slots=1 hol:['YomHaAtzmaut(-1)']
+  1993-05-18 -> 1993-05-27 h=9 seg S6->S6 missed_slots=1 hol:['ErevShavuot(+0)', 'Shavuot(+1)']
+  1994-04-05 -> 1994-04-14 h=9 seg S7->S7 missed_slots=1 hol:['YomHaZikaron(+1)']
+  1994-08-30 -> 1994-09-08 h=9 seg S7->S7 missed_slots=1 hol:['ErevRoshHashana1(-1)', 'RoshHashana1(+0)', 'RoshHashana2(+1)']
+  1994-09-13 -> 1994-09-22 h=9 seg S7->S7 missed_slots=1 hol:['ErevSukkot(-1)', 'Sukkot(+0)']
+  1995-04-25 -> 1995-05-04 h=9 seg S7->S7 missed_slots=1 hol:['YomHaZikaron(+1)']
+  1995-09-19 -> 1995-09-28 h=9 seg S7->S7 missed_slots=1 hol:['RoshHashana1(-1)', 'RoshHashana2(+0)']
+  1995-09-28 -> 1995-10-12 h=14 seg S7->S7 missed_slots=2 hol:['ErevYomKippur(+0)', 'Sukkot(-1)', 'YomKippur(+1)']
+  1996-04-02 -> 1996-04-11 h=9 seg S7->S7 missed_slots=1 hol:['ErevPesach7(+0)', 'Pesach7(+1)']
+  1996-09-10 -> 1996-09-19 h=9 seg S7->S7 missed_slots=1 hol:[]
+  1997-04-15 -> 1997-04-24 h=9 seg S7->S7 missed_slots=1 hol:['ErevPesach1(-1)', 'Pesach1(+0)']
+  1997-06-03 -> 1997-06-12 h=9 seg S7->S7 missed_slots=1 hol:['ErevShavuot(+0)', 'Shavuot(+1)']
+  1997-07-22 -> 1997-07-31 h=9 seg S7->S7 missed_slots=1 hol:[]
+  1997-08-05 -> 1997-08-13 h=8 seg S7->S7 missed_slots=1 hol:['TishaBav(+0)']
+  1997-09-30 -> 1997-10-09 h=9 seg S7->S7 missed_slots=1 hol:[]
+  1997-11-04 -> 1997-11-13 h=9 seg S7->S7 missed_slots=1 hol:[]
+  1998-03-24 -> 1998-04-02 h=9 seg S7->S7 missed_slots=1 hol:[]
+  1998-04-27 -> 1998-05-05 h=8 seg S7->S7 missed_slots=1 hol:['YomHaZikaron(+1)']
+  1998-09-15 -> 1998-09-24 h=9 seg S7->S7 missed_slots=1 hol:['RoshHashana1(-1)', 'RoshHashana2(+0)']
+  1998-09-24 -> 1998-10-07 h=13 seg S7->S7 missed_slots=2 hol:['ErevYomKippur(+0)', 'Sukkot(-1)', 'YomKippur(+1)']
+  1998-10-27 -> 1998-11-04 h=8 seg S7->S7 missed_slots=1 hol:[]
+  1999-03-30 -> 1999-04-07 h=8 seg S7->S7 missed_slots=1 hol:['ErevPesach7(+0)', 'Pesach7(+1)']
+  1999-04-13 -> 1999-04-21 h=8 seg S7->S7 missed_slots=1 hol:['YomHaAtzmaut(+1)', 'YomHaZikaron(+0)']
+  2000-04-18 -> 2000-04-27 h=9 seg S7->S7 missed_slots=1 hol:['ErevPesach7(+0)', 'Pesach7(+1)']
+  2000-05-03 -> 2000-05-11 h=8 seg S7->S7 missed_slots=1 hol:['YomHaAtzmaut(+1)', 'YomHaZikaron(+0)']
+  2000-09-26 -> 2000-10-01 h=5 seg S8->S8 missed_slots=1 hol:['ErevRoshHashana1(-1)', 'RoshHashana1(+0)', 'RoshHashana2(+1)']
+  2002-09-03 -> 2002-09-08 h=5 seg S8->S8 missed_slots=1 hol:['ErevRoshHashana1(-1)', 'RoshHashana1(+0)', 'RoshHashana2(+1)']
+  2003-09-23 -> 2003-09-28 h=5 seg S8->S8 missed_slots=1 hol:['ErevRoshHashana1(-1)', 'RoshHashana1(+0)', 'RoshHashana2(+1)']
+  2003-12-09 -> 2003-12-16 h=7 seg S8->S8 missed_slots=1 hol:[]
+  2004-09-14 -> 2004-09-19 h=5 seg S9->S9 missed_slots=1 hol:['RoshHashana2(-1)']
+  2005-09-20 -> 2005-09-27 h=7 seg S9->S9 missed_slots=1 hol:[]
+  2006-09-19 -> 2006-09-24 h=5 seg S9->S9 missed_slots=1 hol:['ErevRoshHashana1(-1)', 'RoshHashana1(+0)', 'RoshHashana2(+1)']
+  2006-12-05 -> 2006-12-12 h=7 seg S9->S9 missed_slots=1 hol:[]
+  2007-06-28 -> 2007-07-03 h=5 seg S9->S9 missed_slots=1 hol:[]
+  2007-09-11 -> 2007-09-16 h=5 seg S9->S9 missed_slots=1 hol:['RoshHashana2(-1)']
+  2007-09-18 -> 2007-09-23 h=5 seg S9->S9 missed_slots=1 hol:['ErevYomKippur(-1)', 'YomKippur(+0)']
+  2007-12-31 -> 2008-01-05 h=5 seg S9->S9 missed_slots=1 hol:[]
+  2009-09-15 -> 2009-09-20 h=5 seg S10->S10 missed_slots=1 hol:['ErevRoshHashana1(-1)', 'RoshHashana1(+0)', 'RoshHashana2(+1)']
+  2010-09-07 -> 2010-09-12 h=5 seg S10->S10 missed_slots=1 hol:['RoshHashana2(-1)']
+  2010-09-14 -> 2010-09-19 h=5 seg S10->S10 missed_slots=1 hol:['ErevYomKippur(-1)', 'YomKippur(+0)']
+  2011-09-27 -> 2011-10-02 h=5 seg S11->S11 missed_slots=1 hol:['RoshHashana2(-1)']
+  2011-10-04 -> 2011-10-09 h=5 seg S11->S11 missed_slots=1 hol:['ErevYomKippur(-1)', 'YomKippur(+0)']
+  2011-10-18 -> 2011-10-23 h=5 seg S11->S11 missed_slots=1 hol:[]
+  2011-12-06 -> 2011-12-11 h=5 seg S11->S11 missed_slots=1 hol:[]
+  2012-04-03 -> 2012-04-08 h=5 seg S11->S11 missed_slots=1 hol:['ErevPesach1(-1)', 'Pesach1(+0)']
+  2012-04-10 -> 2012-04-15 h=5 seg S11->S11 missed_slots=1 hol:['Pesach7(-1)']
+  2012-04-23 -> 2012-04-28 h=5 seg S11->S11 missed_slots=1 hol:['YomHaZikaron(+1)']
+  2012-05-22 -> 2012-05-27 h=5 seg S11->S11 missed_slots=1 hol:['ErevShavuot(+0)', 'Shavuot(+1)']
+  2012-09-15 -> 2012-09-20 h=5 seg S11->S11 missed_slots=1 hol:['RoshHashana1(-1)', 'RoshHashana2(+0)']
+  2012-09-22 -> 2012-09-27 h=5 seg S11->S11 missed_slots=1 hol:['ErevYomKippur(+0)', 'YomKippur(+1)']
+  2013-09-03 -> 2013-09-08 h=5 seg S11->S11 missed_slots=1 hol:['RoshHashana2(-1)']
+  2013-09-10 -> 2013-09-15 h=5 seg S11->S11 missed_slots=1 hol:['ErevYomKippur(-1)', 'YomKippur(+0)']
+  2014-09-23 -> 2014-09-28 h=5 seg S11->S11 missed_slots=1 hol:['RoshHashana2(-1)']
+  2014-09-30 -> 2014-10-05 h=5 seg S11->S11 missed_slots=1 hol:['ErevYomKippur(-1)', 'YomKippur(+0)']
+  2015-04-07 -> 2015-04-12 h=5 seg S11->S11 missed_slots=1 hol:['Pesach7(-1)']
+  2015-05-19 -> 2015-05-24 h=5 seg S11->S11 missed_slots=1 hol:['ErevShavuot(+0)', 'Shavuot(+1)']
+  2015-07-21 -> 2015-07-26 h=5 seg S11->S11 missed_slots=1 hol:['TishaBav(+1)']
+  2015-09-21 -> 2015-09-26 h=5 seg S11->S11 missed_slots=1 hol:['ErevYomKippur(+0)', 'YomKippur(+1)']
+  2016-04-26 -> 2016-05-01 h=5 seg S11->S11 missed_slots=1 hol:['Pesach7(-1)']
+  2016-06-07 -> 2016-06-12 h=5 seg S11->S11 missed_slots=1 hol:['ErevShavuot(+0)', 'Shavuot(+1)']
+  2016-08-09 -> 2016-08-14 h=5 seg S11->S11 missed_slots=1 hol:['TishaBav(+1)']
+  2016-10-10 -> 2016-10-15 h=5 seg S11->S11 missed_slots=1 hol:['ErevYomKippur(+0)', 'YomKippur(+1)']
+  2017-09-19 -> 2017-09-24 h=5 seg S11->S11 missed_slots=1 hol:['RoshHashana2(-1)']
+  2017-09-26 -> 2017-10-01 h=5 seg S11->S11 missed_slots=1 hol:['ErevYomKippur(-1)', 'YomKippur(+0)']
+  2018-04-03 -> 2018-04-08 h=5 seg S11->S11 missed_slots=1 hol:['Pesach7(-1)']
+  2018-04-16 -> 2018-04-21 h=5 seg S11->S11 missed_slots=1 hol:['YomHaZikaron(+1)']
+  2018-05-15 -> 2018-05-20 h=5 seg S11->S11 missed_slots=1 hol:['ErevShavuot(+0)', 'Shavuot(+1)']
+  2018-07-17 -> 2018-07-22 h=5 seg S11->S11 missed_slots=1 hol:['TishaBav(+1)']
+  2018-09-17 -> 2018-09-22 h=5 seg S11->S11 missed_slots=1 hol:['ErevYomKippur(+0)', 'YomKippur(+1)']
+  2019-04-23 -> 2019-04-28 h=5 seg S11->S11 missed_slots=1 hol:['Pesach7(-1)']
+  2019-05-06 -> 2019-05-11 h=5 seg S11->S11 missed_slots=1 hol:['YomHaZikaron(+1)']
+  2019-10-05 -> 2019-10-10 h=5 seg S11->S11 missed_slots=1 hol:['ErevYomKippur(+0)', 'YomKippur(+1)']
+  2020-03-17 -> 2020-04-25 h=39 seg S11->S11 missed_slots=10 hol:['ErevPesach1(+1)', 'ErevPesach7(+0)', 'Pesach7(+1)']
+  2020-04-25 -> 2020-05-02 h=7 seg S11->S11 missed_slots=1 hol:['YomHaAtzmaut(+1)', 'YomHaZikaron(+0)']
+  2020-09-17 -> 2020-10-20 h=33 seg S11->S11 missed_slots=9 hol:['ErevRoshHashana1(-1)', 'ErevSheminiAtzeret(-1)', 'ErevSukkot(-1)', 'ErevYomKippur(+1)', 'RoshHashana1(+0)', 'RoshHashana2(+1)', 'SheminiAtzeret(+0)', 'Sukkot(+0)', 'YomKippur(-1)']
+  2021-02-23 -> 2021-02-28 h=5 seg S11->S11 missed_slots=1 hol:['Purim(-1)']
+  2021-03-25 -> 2021-03-30 h=5 seg S11->S11 missed_slots=1 hol:['ErevPesach1(+0)', 'Pesach1(+1)']
+  2021-04-12 -> 2021-04-17 h=5 seg S11->S11 missed_slots=1 hol:['YomHaZikaron(+1)']
+  2021-07-13 -> 2021-07-18 h=5 seg S11->S11 missed_slots=1 hol:['TishaBav(+1)']
+  2021-09-04 -> 2021-09-09 h=5 seg S11->S11 missed_slots=1 hol:['ErevRoshHashana1(-1)', 'RoshHashana1(+0)', 'RoshHashana2(+1)']
+  2022-04-19 -> 2022-04-24 h=5 seg S11->S11 missed_slots=1 hol:['Pesach7(-1)']
+  2022-05-02 -> 2022-05-07 h=5 seg S11->S11 missed_slots=1 hol:['YomHaZikaron(+1)']
+  2022-06-02 -> 2022-06-07 h=5 seg S11->S11 missed_slots=1 hol:['ErevShavuot(+0)', 'Shavuot(+1)']
+  2022-08-02 -> 2022-08-07 h=5 seg S11->S11 missed_slots=1 hol:['TishaBav(+1)']
+  2022-09-24 -> 2022-09-29 h=5 seg S11->S11 missed_slots=1 hol:['RoshHashana1(-1)', 'RoshHashana2(+0)']
+  2022-10-01 -> 2022-10-06 h=5 seg S11->S11 missed_slots=1 hol:['ErevYomKippur(+0)', 'YomKippur(+1)']
+  2023-04-08 -> 2023-04-13 h=5 seg S11->S11 missed_slots=1 hol:['ErevPesach7(+0)', 'Pesach7(+1)']
+  2023-04-22 -> 2023-04-27 h=5 seg S11->S11 missed_slots=1 hol:['YomHaAtzmaut(+1)', 'YomHaZikaron(+0)']
+  2023-09-12 -> 2023-09-17 h=5 seg S11->S11 missed_slots=1 hol:['ErevRoshHashana1(-1)', 'RoshHashana1(+0)', 'RoshHashana2(+1)']
+  2023-10-03 -> 2023-10-24 h=21 seg S11->S11 missed_slots=5 hol:['ErevSheminiAtzeret(-1)', 'SheminiAtzeret(+0)']
+  2023-10-26 -> 2023-10-31 h=5 seg S11->S11 missed_slots=1 hol:[]
+  2023-11-02 -> 2023-11-07 h=5 seg S11->S11 missed_slots=1 hol:[]
+  2023-11-09 -> 2023-11-14 h=5 seg S11->S11 missed_slots=1 hol:[]
+  2023-11-16 -> 2023-11-21 h=5 seg S11->S11 missed_slots=1 hol:[]
+  2023-11-23 -> 2023-11-28 h=5 seg S11->S11 missed_slots=1 hol:[]
+  2023-11-30 -> 2023-12-05 h=5 seg S11->S11 missed_slots=1 hol:[]
+  2023-12-07 -> 2023-12-12 h=5 seg S11->S11 missed_slots=1 hol:['Hanukkah1(-1)']
+  2024-06-08 -> 2024-06-13 h=5 seg S11->S11 missed_slots=1 hol:['ErevShavuot(+0)', 'Shavuot(+1)']
+  2024-10-01 -> 2024-10-06 h=5 seg S11->S11 missed_slots=1 hol:['RoshHashana2(-1)']
+  2024-10-08 -> 2024-10-13 h=5 seg S11->S11 missed_slots=1 hol:['ErevYomKippur(-1)', 'YomKippur(+0)']
+  2025-04-28 -> 2025-05-03 h=5 seg S11->S11 missed_slots=1 hol:['YomHaZikaron(+1)']
+  2025-06-12 -> 2025-06-21 h=9 seg S11->S11 missed_slots=2 hol:[]
+  2025-06-21 -> 2025-06-28 h=7 seg S11->S11 missed_slots=1 hol:[]
+  2025-07-29 -> 2025-08-03 h=5 seg S11->S11 missed_slots=1 hol:['TishaBav(+1)']
+  2025-09-20 -> 2025-09-25 h=5 seg S11->S11 missed_slots=1 hol:['ErevRoshHashana1(-1)', 'RoshHashana1(+0)', 'RoshHashana2(+1)']
+  2025-09-30 -> 2025-10-05 h=5 seg S11->S11 missed_slots=1 hol:[]
+  2026-02-24 -> 2026-03-07 h=11 seg S11->S11 missed_slots=2 hol:['Purim(+0)']
+  2026-04-04 -> 2026-04-09 h=5 seg S11->S11 missed_slots=1 hol:['ErevPesach7(+0)', 'Pesach7(+1)']
+  2026-04-18 -> 2026-04-23 h=5 seg S11->S11 missed_slots=1 hol:['YomHaAtzmaut(+1)', 'YomHaZikaron(+0)']
+  2026-05-19 -> 2026-05-24 h=5 seg S11->S11 missed_slots=1 hol:['Shavuot(-1)']
+  2026-09-08 -> 2026-09-13 h=5 seg S11->S11 missed_slots=1 hol:['ErevRoshHashana1(-1)', 'RoshHashana1(+0)', 'RoshHashana2(+1)']
+DONE exit=0

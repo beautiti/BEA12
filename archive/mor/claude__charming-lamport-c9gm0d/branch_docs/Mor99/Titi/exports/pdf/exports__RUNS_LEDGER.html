@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>exports__RUNS_LEDGER</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1 id="יומן-ההרצות-בפועל-runs-ledger">יומן ההרצות בפועל (Runs
+Ledger)</h1>
+<p><strong>מה יש כאן:</strong> כל הרצה שביצעתי בפועל על הקבצים שסיפקת,
+וכל קוד שסופק ולא הורץ, יחד עם הסיבה. - <strong>טביעות אצבע:</strong>
+SHA-256, 16 התווים הראשונים. - <strong>המניפסט המלא</strong> (194
+קבצים): <code>master_synthesis/out/03_MANIFEST.json</code>.</p>
+<h2 id="א.-הרצות-של-הקוד-שלך-קודי-v5-של-הסוכן-ועל-אותם-קלטים">א. הרצות
+של <strong>הקוד שלך</strong> (קודי v5 של הסוכן), ועל אותם קלטים</h2>
+<p><strong>איפה:</strong> <code>investigation8_v5_audit/rerun/</code>.
+<strong>איך:</strong> ההרצה נעשתה עם <code>OUT=rerun/out</code>, על אותם
+קלטים (<code>01_states.csv</code>, <code>03_P128.json</code>,
+<code>06_state_geometry.json</code>), שזהים בייט אחר בייט לקלטים של v4.
+<strong>ההשוואה:</strong> בוצעה גודל אחר גודל
+ב-<code>code/compare_rerun.py</code>, והתוצאה
+ב-<code>out/compare_rerun.json</code>.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>קוד</th>
+<th>sha הקוד</th>
+<th>פלט ההרצה</th>
+<th>sha הפלט</th>
+<th>מה מחושב</th>
+<th>מול הפלט שסיפקת</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td><code>investigation8_v5_audit/agent_code/05_permutations.py</code></td>
+<td><code>1c699728862d0e8d</code></td>
+<td><code>investigation8_v5_audit/rerun/out/05_permutations.npz</code></td>
+<td><code>ff28ce3ab57b7f6b</code></td>
+<td>Σ_N: ‏999 תמורות, seed 20261121, במלא ובבלוקים</td>
+<td>זהה בייט אחר בייט ✔ זהה לקובץ שלך</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td><code>investigation8_v5_audit/agent_code/07_facets_boundary.py</code></td>
+<td><code>fe3c9a82435ce140</code></td>
+<td><code>investigation8_v5_audit/rerun/out/07_facets_boundary.json</code></td>
+<td><code>d6967fe2fe01b23e</code></td>
+<td>פאות ושפה מול Σ_N</td>
+<td>120/120 ערכים זהים ✔ זהה לקובץ שלך</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td><code>investigation8_v5_audit/agent_code/08_hulls_barycenter.py</code></td>
+<td><code>9c2c57ca7c1bb1b4</code></td>
+<td><code>investigation8_v5_audit/rerun/out/08_hulls_barycenter.json</code></td>
+<td><code>a78d9e577dd9b201</code></td>
+<td>קליפות, בריצנטרים ואינרציה מול Σ_N</td>
+<td>192/192 (32 דקות; ההרצה הראשונה נעצרה על מגבלת זמן) ✔ זהה לקובץ
+שלך</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td><code>investigation8_v5_audit/agent_code/09_steps_lags.py</code></td>
+<td><code>6f4ff8b51cfcf429</code></td>
+<td><code>investigation8_v5_audit/rerun/out/09_steps_lags.json</code></td>
+<td><code>ed2cbab4f84bfdb0</code></td>
+<td>צעדים, פיגורים, D1 מול Σ_N</td>
+<td>1,493/1,493 ✔ זהה לקובץ שלך</td>
+</tr>
+<tr class="odd">
+<td>A5</td>
+<td><code>investigation8_v5_audit/agent_code/10_skeleton.py</code></td>
+<td><code>616774ffad2b0abe</code></td>
+<td><code>investigation8_v5_audit/rerun/out/10_skeleton.json</code></td>
+<td><code>5626b1f62511f5ba</code></td>
+<td>מרחקי שלד מול Σ_N</td>
+<td>101/101 ✔ זהה לקובץ שלך</td>
+</tr>
+<tr class="even">
+<td>A6</td>
+<td><code>investigation8_v5_audit/agent_code/11_cells_fibers_rho.py</code></td>
+<td><code>a2f0c826defbf792</code></td>
+<td><code>investigation8_v5_audit/rerun/out/11_cells_fibers_rho.json</code></td>
+<td><code>67ca6a8adef04300</code></td>
+<td>תאי j, סיבים, ρ מול Σ_N</td>
+<td>336/336 ✔ זהה לקובץ שלך</td>
+</tr>
+<tr class="odd">
+<td>A7</td>
+<td><code>investigation8_v5_audit/agent_code/12_transition_operator.py</code></td>
+<td><code>c86e085403d65129</code></td>
+<td><code>investigation8_v5_audit/rerun/out/12_transition_operator.json</code></td>
+<td><code>7e235963ba2bd671</code></td>
+<td>אופרטור מעבר ומרקוביות מול Σ_N</td>
+<td>45/45 ✔ זהה לקובץ שלך</td>
+</tr>
+<tr class="even">
+<td>A8</td>
+<td><code>investigation8_v5_audit/agent_code/13_theta_caseB.py</code></td>
+<td><code>16e19e269509dfb3</code></td>
+<td><code>investigation8_v5_audit/rerun/out/13_theta_caseB.json</code></td>
+<td><code>75432d5f9a7fbce7</code></td>
+<td>Θ (מקרה B) מול Σ_N</td>
+<td>20/20 ✔ זהה לקובץ שלך</td>
+</tr>
+<tr class="odd">
+<td>A9</td>
+<td><code>investigation8_v5_audit/agent_code/14_feedback_caseC.py</code></td>
+<td><code>c02f5d491b46d2bc</code></td>
+<td><code>investigation8_v5_audit/rerun/out/14_feedback_caseC.json</code></td>
+<td><code>b51797105909b3ff</code></td>
+<td>משוב (מקרה C) מול Σ_N</td>
+<td>25/25 ✔ זהה לקובץ שלך</td>
+</tr>
+</tbody>
+</table>
+<p><strong>סיכום א’:</strong> קודים 07–14 הורצו כולם. <strong>2,332 מתוך
+2,332 ערכים זהים לפלטים שסיפקת.</strong> ההכרעה שמחושבת מתוך ההרצה: 495
+גדלים, 0 חריגות עקביות, כלומר <strong>A</strong> לפי המפרט המקורי
+(<code>out/compare_rerun.json</code>, sha
+<code>2dc8d7a746e82f26</code>).</p>
+<p><strong>לא הורץ מתוך v5:</strong> -
+<strong><code>15_decision.py</code>:</strong> הלוגיקה שלו מומשה מחדש
+ב-<code>compare_rerun.py</code>, והתוצאה זהה לקובץ ההכרעה. הקוד עצמו לא
+הורץ. - <strong><code>02</code>, <code>03</code>,
+<code>06</code>:</strong> זהים בייט אחר בייט, או בתוכן, לקודי v4, ולכן
+לא הורצו. - <strong><code>01</code>, <code>04</code>:</strong> הקודים לא
+נמסרו. התקבלו רק הפלטים, והם זהים בייט אחר בייט.</p>
+<h2 id="ב.-הרצות-של-קוד-שכתבתי-על-הקבצים-שסיפקת">ב. הרצות של <strong>קוד
+שכתבתי</strong> על הקבצים שסיפקת</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>קוד</th>
+<th>sha הקוד</th>
+<th>פלטים (sha)</th>
+<th>מה מחושב</th>
+<th>תוצאה מרכזית</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B1</td>
+<td><code>investigation8_v5_audit/code/verify_nonaffinity.py</code></td>
+<td><code>e8aa5010d9f6b447</code></td>
+<td><code>investigation8_v5_audit/out/verify_nonaffinity.json</code>
+<code>5cd4645d37537046</code></td>
+<td>אימות מידע הצ’אט על אי-אפיניות (V12/V13)</td>
+<td>נכון בעיקרו. טעות אחת (y של C = 2) ודיוק אחד בדרגה</td>
+</tr>
+<tr class="even">
+<td>B2</td>
+<td><code>investigation8_v5_audit/code/compare_rerun.py</code></td>
+<td><code>eae259e8942c062a</code></td>
+<td><code>investigation8_v5_audit/out/compare_rerun.json</code>
+<code>2dc8d7a746e82f26</code></td>
+<td>השוואת ההרצה העצמאית לפלטים שלך, וחישוב ההכרעה מחדש</td>
+<td>2,332/2,332; ‏A</td>
+</tr>
+<tr class="odd">
+<td>B3</td>
+<td><code>system_report/code/01_space.py</code></td>
+<td><code>1b682cd644904994</code></td>
+<td><code>system_report/out/01_space.json</code>
+<code>999b202f155cb3e0</code></td>
+<td>מנייה ממצה של D, ‏S, שכבות, תאים, סיבים</td>
+<td>כל המשפטים מתקיימים</td>
+</tr>
+<tr class="even">
+<td>B4</td>
+<td><code>system_report/code/02_polytope.py</code></td>
+<td><code>1617d1c85044ac8c</code></td>
+<td><code>system_report/out/02_polytope.json</code>
+<code>22048a2ac9ab3bdc</code><br><code>system_report/out/02_vertex_facet_incidence.csv</code>
+<code>07cf7adf62db3e72</code></td>
+<td>P₁₂₈: חלות, גרף, טריאנגולציה, משפחות פאות, עידון צבעים</td>
+<td>Aut = {id}</td>
+</tr>
+<tr class="odd">
+<td>B5</td>
+<td><code>system_report/code/03_S_strata.py</code></td>
+<td><code>cfc6ec472651cd9a</code></td>
+<td><code>system_report/out/03_S_strata.json</code>
+<code>7abfc396e65e4cca</code></td>
+<td>ריבוד כל S לפי סריג הפאות</td>
+<td>954 פאות נושאות; פנים = h*₇</td>
+</tr>
+<tr class="even">
+<td>B6</td>
+<td><code>system_report/code/04_data.py</code></td>
+<td><code>3758cce75d90550a</code></td>
+<td><code>system_report/out/04_data.json</code>
+<code>ffdd76816a936a36</code><br><code>system_report/out/04_fibres.csv</code>
+<code>8118b289b8431c47</code><br><code>system_report/out/04_state_facet_incidence.csv</code>
+<code>a2b8b01915c16aaa</code></td>
+<td>שיכון S11, סיבים, מרחקים, גרפי מעבר</td>
+<td>1,749 שונים; 77 פאות</td>
+</tr>
+<tr class="odd">
+<td>B7</td>
+<td><code>system_report/code/05_findings.py</code></td>
+<td><code>f23c8e04a6243491</code></td>
+<td><code>system_report/out/05_findings.json</code>
+<code>e20255e47b48cf68</code><br><code>system_report/out/05_incidence_B.csv</code>
+<code>057d23a126c19fc9</code><br><code>system_report/out/05_relation_G.csv</code>
+<code>6118a12e298fb828</code></td>
+<td>מטריצות B ו-G, ורישום הממצאים</td>
+<td>ΣB = tr G</td>
+</tr>
+<tr class="even">
+<td>B8</td>
+<td><code>investigation8_v6/code/01_time.py</code></td>
+<td><code>30370234868388e7</code></td>
+<td><code>investigation8_v6/out/01_time.json</code>
+<code>fabb2e2a91c1587a</code></td>
+<td>זהות הזמן, 22 מחלקות, 7 מעברים עם h ≥ 7</td>
+<td>✔</td>
+</tr>
+<tr class="odd">
+<td>B9</td>
+<td><code>investigation8_v6/code/02_supports.py</code></td>
+<td><code>83c079614f06b619</code></td>
+<td><code>investigation8_v6/out/02_supports.json</code>
+<code>62c1cbeaa3dd68fc</code></td>
+<td>תומכים, הדרות ופריטים בלעדיים, 9 תתי-קטעים</td>
+<td>326 עקביים, כולם הדרות</td>
+</tr>
+<tr class="even">
+<td>B10</td>
+<td><code>investigation8_v6/code/03_separation_hulls.py</code></td>
+<td><code>781edecc3cfc9946</code></td>
+<td><code>investigation8_v6/out/03_separation_hulls.json</code>
+<code>c50e64cd754247a1</code></td>
+<td>63+31+3 חלוקות, הפרדה מדויקת עם סף לכל צד, הכלות</td>
+<td>0 הפרדות מעל הסף</td>
+</tr>
+<tr class="odd">
+<td>B11</td>
+<td><code>investigation8_v6/code/04_cones.py</code></td>
+<td><code>47f2e10feaecedcb</code></td>
+<td><code>investigation8_v6/out/04_cones.json</code>
+<code>e52564a80ad9dfa6</code></td>
+<td>קונוסים על 6 חלקים</td>
+<td>אין קונוס אמיתי מעל הסף</td>
+</tr>
+<tr class="even">
+<td>B12</td>
+<td><code>investigation8_v6/code/05_theta.py</code></td>
+<td><code>d4840dba089ca4ac</code></td>
+<td><code>investigation8_v6/out/05_theta.json</code>
+<code>2ffbccabf550e3c5</code></td>
+<td>הדרות Θ בהקשר (חלק, j_n)</td>
+<td>80 עקביות</td>
+</tr>
+<tr class="odd">
+<td>B13</td>
+<td><code>investigation8_v6/code/06_decision.py</code></td>
+<td><code>7091f22bdcfa9f40</code></td>
+<td><code>investigation8_v6/out/06_decision.json</code>
+<code>b4e727a41f9c7bb9</code></td>
+<td>הכרעה מכנית</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>B14</td>
+<td><code>investigation8_v6/code/07_pigeonhole.py</code></td>
+<td><code>3af9a4c55d87d62c</code></td>
+<td><code>investigation8_v6/out/07_pigeonhole.json</code>
+<code>f5e3fbc272a64bf6</code></td>
+<td>כפייה מעוצמה</td>
+<td>307/307 כפויות</td>
+</tr>
+<tr class="odd">
+<td>B15</td>
+<td><code>investigation8_v6/code/08_gate.py</code></td>
+<td><code>14dc987a3159037f</code></td>
+<td><code>investigation8_v6/out/08_gate.json</code>
+<code>65223bd380701c2e</code></td>
+<td>כלל השער</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>B16</td>
+<td><code>investigation8_v6/code/09_fine_classes.py</code></td>
+<td><code>3ca81e32e9a5cb67</code></td>
+<td><code>investigation8_v6/out/09_fine_classes.json</code>
+<code>be5d7a058cd96aaa</code></td>
+<td>22 מחלקות, סף לכל צד</td>
+<td>4 קונוסים ו-2 הפרדות</td>
+</tr>
+<tr class="odd">
+<td>B17</td>
+<td><code>investigation8_v6/code/10_functional.py</code></td>
+<td><code>9cd97c439c509a19</code></td>
+<td><code>investigation8_v6/out/10_functional.json</code>
+<code>dbaba1ace8b9b6e8</code></td>
+<td>האם המעבר הוא פונקציה במנות גסות</td>
+<td>לא, בשום מנה</td>
+</tr>
+<tr class="even">
+<td>B18</td>
+<td><code>master_synthesis/code/01_verify_S11_claims.py</code></td>
+<td><code>70c7184bd721d34f</code></td>
+<td><code>master_synthesis/out/01_verify_S11_claims.json</code>
+<code>5731e14fb1753357</code></td>
+<td>אימות כל מספר שמופיע בהנחיה למסמך המאסטר</td>
+<td>3 אי-התאמות (Σv, ‏d_M, ‏1.85)</td>
+</tr>
+<tr class="odd">
+<td>B19</td>
+<td><code>master_synthesis/code/02_ledger.py</code></td>
+<td><code>7c4815863516767e</code></td>
+<td><code>master_synthesis/out/02_ledger.json</code>
+<code>39389ea22ea7862b</code></td>
+<td>ספר הזהויות</td>
+<td>45/45</td>
+</tr>
+<tr class="even">
+<td>B20</td>
+<td><code>master_synthesis/code/03_manifest.py</code></td>
+<td><code>4201ac06d2e151a4</code></td>
+<td><code>master_synthesis/out/03_MANIFEST.json</code>
+<code>4e6ec80cfebfc8c3</code></td>
+<td>מניפסט SHA-256</td>
+<td>194 קבצים</td>
+</tr>
+</tbody>
+</table>
+<p><strong>קודים משותפים ומוחלפים ב-v6:</strong> -
+<code>investigation8_v6/code/common.py</code> (sha
+<code>30f2e2504d749862</code>): טעינה וכלי LP מדויקים, ללא פלט משלו. -
+<code>config_v6.json</code> (sha <code>e55daad742f09b03</code>). -
+<code>superseded_05_theta_trans.py</code>
+ו-<code>out/superseded_*</code>: העיצוב הקודם, עם חסמי מנייה. הוחלף
+ואינו חלק מההכרעה. - <strong>שחזור של system_report:</strong> קודי 01–05
+הורצו שוב ב-2026-11-22, ו-10/10 הפלטים יצאו זהים בייט אחר בייט.</p>
+<h2 id="ג.-קבצים-שסיפקת-ולא-הורצו-והסיבה">ג. קבצים שסיפקת <strong>ולא
+הורצו</strong> (והסיבה)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קבצים</th>
+<th>סיבה</th>
+<th>מה נעשה במקום</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>geometric_study/1_hull_certificate.py</code>,
+<code>2_verify_certificate.py</code>, <code>3_space_identity.py</code>,
+<code>4_time_layer.py</code></td>
+<td>כולם קוראים את <code>R1/data/jspreadsheet.xlsx</code>, שלא נמסר. ‏(2
+משתמש בו רק לשורת ה-sha, אבל דורש גם lrs ו-Normaliz, שלא מותקנים
+כאן)</td>
+<td>קריאה מלאה. בדיקת טביעות אצבע ושרשרת משמורת. <strong>התעודה אומתה
+בעקיפין:</strong> הקודקודים זהים, ו-system_report שחזר כל ספירה
+ממצה</td>
+</tr>
+<tr class="even">
+<td><code>comparison_v6/other/4_time_layer_v6.py</code></td>
+<td>אותו קובץ נתונים חסר</td>
+<td>קריאה מלאה. <strong>4 הקונוסים ו-2 ההפרדות שוחזרו באופן
+בלתי-תלוי</strong> (B, ‏<code>09_fine_classes</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>simplex_identity/hull_convS.py</code>,
+<code>space_identity_E2505_fragment.py</code></td>
+<td>נתונים חסרים, וקטע של קוד בלבד</td>
+<td>התעודה שוחזרה מהתעודה הקיימת, בלי הרצה (sha
+<code>6138ff19…</code>)</td>
+</tr>
+<tr class="even">
+<td><code>investigation8_v4/code/01–18</code> (קודי v4)</td>
+<td>לא הורצו מחדש. הפלטים שלהם (01, 03, 05) שימשו כקלט לכל העבודה,
+ואומתו מול <code>18_MANIFEST.json</code> ומול v5 (זהים)</td>
+<td>ניתוח קוד מול פלט ב-<code>investigation8_v4/SUMMARY.md</code></td>
+</tr>
+<tr class="odd">
+<td><code>investigation8_v5_audit/agent_code/15_decision.py</code>, ‏02,
+‏03, ‏06</td>
+<td>ראו סעיף א’</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

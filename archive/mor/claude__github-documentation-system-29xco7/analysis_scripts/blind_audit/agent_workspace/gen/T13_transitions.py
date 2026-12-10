@@ -1,0 +1,48 @@
+def corr(a, b):
+    a = np.asarray(a, float); b = np.asarray(b, float)
+    return float(np.corrcoef(a, b)[0, 1])
+
+def analyze(lab, sub):
+    X = sub[COLS6].to_numpy(dtype=np.int64); A = sub["Abc"].to_numpy(dtype=np.int64)
+    Ks = sub["K"].to_numpy(dtype=np.int64)
+    n = len(X)
+    z = np.array([int(k) * rank_x(x) + int(a) - 1 for x, a, k in zip(X, A, Ks)], dtype=np.int64)
+    G = G_np(X)
+    dz = np.diff(z).astype(float)
+    dx = np.diff(X, axis=0)
+    d2z = (z[2:] - 2 * z[1:-1] + z[:-2]).astype(float)
+    print(f"--- {lab}: n rows = {n}, first date {sub['date'].iloc[0]}, last date {sub['date'].iloc[-1]}, K values {sorted(set(Ks.tolist()))}")
+    print("steps =", len(dz))
+    print(f"mean dz = {dz.mean():.12f}")
+    print(f"std dz ddof0 = {dz.std(ddof=0):.12f}  ddof1 = {dz.std(ddof=1):.12f}")
+    print("min dz =", int(dz.min()), " max dz =", int(dz.max()))
+    l1 = np.abs(dx).sum(1); li = np.abs(dx).max(1)
+    print(f"||dx||_1 mean = {l1.mean():.12f} min = {l1.min()} max = {l1.max()}")
+    print(f"||dx||_inf mean = {li.mean():.12f} min = {li.min()} max = {li.max()}")
+    print("steps with 1^T(G_{t+1}-G_t) != 0 =", int((np.diff(G, axis=0).sum(1) != 0).sum()))
+    print(f"Corr(z_t, dz_t) = {corr(z[:-1], dz):.12f}")
+    print(f"Corr(dz_t, dz_t+1) = {corr(dz[:-1], dz[1:]):.12f}")
+    print(f"Corr(z_t - mean(z), d2z_t) = {corr(z[1:-1] - z.mean(), d2z):.12f}")
+    ix = np.arange(len(dz))
+    print(f"mean dz at even step index = {dz[ix % 2 == 0].mean():.12f}  odd = {dz[ix % 2 == 1].mean():.12f}")
+    f = np.fft.rfftfreq(len(dz))
+    P = np.abs(np.fft.rfft(dz - dz.mean())) ** 2
+    nz = f > 0
+    s1 = P[nz & (f > 0.25)].sum() / P[nz].sum()
+    s2 = P[nz & (f >= 0.25)].sum() / P[nz].sum()
+    P3 = np.abs(np.fft.rfft(dz)) ** 2
+    s3 = P3[f > 0.25].sum() / P3.sum()
+    print(f"HF share (i) DC excluded, f>0.25  = {s1:.12f}")
+    print(f"HF share (ii) DC excluded, f>=0.25 = {s2:.12f}")
+    print(f"HF share (iii) no mean removal, DC included, f>0.25 = {s3:.12f}")
+    print("number of rfft bins =", len(f), "; bins exactly at f=0.25:", int((f == 0.25).sum()))
+
+def main():
+    xl, sp = get_args()
+    df, segs, issues = load_data(xl, sp)
+    print("T13 -- transitions")
+    s = seg_rows(df, "S11")
+    analyze("S11 chronological", s)
+    w = chrono(window_w328(df))
+    analyze("W328 (a) chronological", w)
+    analyze("W328 (b) reverse-chronological", w.iloc[::-1].reset_index(drop=True))

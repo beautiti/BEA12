@@ -1,0 +1,282 @@
+From d772615f6986f38d0a3b288db233c0281607a66b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 21:09:58 +0000
+Subject: [PATCH 12/77] Separate structural-generative laws from dynamic laws
+ (S1-S11)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel33/COMPLETIONS_REPORT.md                 |   1 +
+ angel33/README.md                             |   1 +
+ angel33/SUPERVISOR_LOG.md                     |   1 +
+ angel33/exports/angel33_package.zip           | Bin 545347 -> 552010 bytes
+ angel33/laws_separation/LAWS_SEPARATION.md    | 129 ++++++++++++++++++
+ .../computations/l1_dynamic_checks.py         |  34 +++++
+ .../computations/l1_dynamic_checks_out.txt    |  41 ++++++
+ 7 files changed, 207 insertions(+)
+ create mode 100644 angel33/laws_separation/LAWS_SEPARATION.md
+ create mode 100644 angel33/laws_separation/computations/l1_dynamic_checks.py
+ create mode 100644 angel33/laws_separation/computations/l1_dynamic_checks_out.txt
+
+diff --git a/angel33/COMPLETIONS_REPORT.md b/angel33/COMPLETIONS_REPORT.md
+index e21070d..9a364e6 100644
+--- a/angel33/COMPLETIONS_REPORT.md
++++ b/angel33/COMPLETIONS_REPORT.md
+@@ -93,6 +93,7 @@
+ | `DEFINITIONS_AND_FORMULAS.md` | כל ההגדרות והנוסחאות, עם דוגמאות |
+ | `COMPLETIONS_REPORT.md` | הדוח הזה |
+ | `system_profile/SYSTEM_PROFILE_S1_S11.md` | פרופיל הרכיבים: זמן, C, ‏x, ‏id, שעה |
++| `laws_separation/LAWS_SEPARATION.md` | הפרדת החוקים: מבניים־מחוללים ודינמיים |
+ | `system_map/SYSTEM_MAP.md` | המיפוי השיטתי: שכבות, זמן, איברים, תנועה וצימוד |
+ | `claude_parallel/CLAUDE_PARALLEL_REPORT.md` | המחקר המקביל הראשון |
+ | `*/computations/*.py`, `*_out.txt` | כל הקוד וכל הפלטים |
+diff --git a/angel33/README.md b/angel33/README.md
+index 43f4b44..3cf3daa 100644
+--- a/angel33/README.md
++++ b/angel33/README.md
+@@ -11,6 +11,7 @@
+ | `COMPLETIONS_REPORT.md` | דוח מסכם של כל ההשלמות עבור S1–S11 |
+ | `system_profile/` | פרופיל הרכיבים: זמן, C, ‏x, ‏id ושעה, ובדיקות מעשיות |
+ | `system_map/` | מיפוי שיטתי של המערכת |
++| `laws_separation/` | הפרדת החוקים: מבניים־מחוללים ודינמיים |
+ | `exports/angel33_package.zip` | כל התיקייה, ארוזה |
+ | `SUPERVISOR_LOG.md` | יומן ריצה |
+ 
+diff --git a/angel33/SUPERVISOR_LOG.md b/angel33/SUPERVISOR_LOG.md
+index ace5da5..7d6f249 100644
+--- a/angel33/SUPERVISOR_LOG.md
++++ b/angel33/SUPERVISOR_LOG.md
+@@ -12,3 +12,4 @@
+ | 2026-12-01 20:40 | המכונה הופעלה מחדש. 9 ריצות Mealy של limit נעצרו באמצע. הפלטים שלהן סומנו INTERRUPTED. |
+ | 2026-12-01 20:45 | Claude: פרופיל הרכיבים לכל S1–S11 (system_profile/, ‏p1, p1b, p2, p2g). כל הריצות הסתיימו (DONE). ההגדרות משחזרות במדויק את מספרי S11 של המשתמשת. |
+ | 2026-12-01 21:07 | נוספו DEFINITIONS_AND_FORMULAS.md ו-COMPLETIONS_REPORT.md. כל angel33 נארז לקובץ exports/angel33_package.zip. |
++| 2026-12-01 21:09 | הפרדת החוקים (laws_separation/, ‏l1). הריצה הסתיימה (DONE). החבילה נארזה מחדש. |
+diff --git a/angel33/exports/angel33_package.zip b/angel33/exports/angel33_package.zip
+index 22d7066..1c3cab2 100644
+Binary files a/angel33/exports/angel33_package.zip and b/angel33/exports/angel33_package.zip differ
+diff --git a/angel33/laws_separation/LAWS_SEPARATION.md b/angel33/laws_separation/LAWS_SEPARATION.md
+new file mode 100644
+index 0000000..cd5ab58
+--- /dev/null
++++ b/angel33/laws_separation/LAWS_SEPARATION.md
+@@ -0,0 +1,129 @@
++# הפרדת החוקים של המערכת S1–S11: מבניים־מחוללים ודינמיים
++
++**ההבחנה, בלשון ההגדרה שלך:**
++- **חוק מבני־מחולל:** מה המערכת היא, ואיך נוצרת רשומה. הוא מגדיר את המרחב, את הקלט ואת הקידוד. חוק כזה הוא חוק גם אם הוא מצמצם את מספר המועמדים לצעד הבא ב-0.
++- **חוק דינמי:** מה קובע את הרשומה הבאה (n+1) מתוך הרשומה הקודמת (n). כלומר יחס בין שתי רשומות עוקבות.
++
++**היקף:** 4,558 רשומות ו-4,557 מעברים. מתוכם 4,547 מעברים בתוך משטר.
++
++**תגי מעמד:**
++- **[הגדרה]**
++- **[הוכח]**, כשהטענה נובעת מההגדרות.
++- **[חושב a/b]**: מתקיים ב-a מתוך b מקרים בנתונים.
++- **[נשלל]**
++
++**היכן נמצאים החישובים:**
++- כל הסימנים מוגדרים ב-`../DEFINITIONS_AND_FORMULAS.md`.
++- החישובים החדשים של המסמך הזה נמצאים ב-`computations/l1_dynamic_checks_out.txt`.
++- שאר החישובים מופיעים בהפניות לקבצים הקודמים.
++
++---
++
++## חלק 1: חוקים מבניים־מחוללים
++
++### 1.א חוקי המרחב: מה היא רשומה
++
++| # | החוק | נוסחה | היקף | מעמד |
++|---|---|---|---|---|
++| G1 | **שרשרת וטווח** (החוק שלך מספר 2) | ‏`x₁ < x₂ < … < x₆` ו-`k ≤ x_k ≤ N_A − 6 + k` | כל המשטרים | [חושב 4,557/4,558]. החריג: ב-1983-04-19 מופיע T = 34 לפני y = 33 |
++| G2 | **תחום C** (החוק שלך מספר 3) | ‏`1 ≤ C ≤ K` | כל המשטרים | [חושב 4,558/4,558] |
++| G3 | **פרמטרי המשטר** | ‏(N_A, K) קבועים בתוך משטר. הערכים: S1 (39,39), ‏S2 (36,8), ‏S3 (39,39), ‏S4 (40,40), ‏S5 (42,42), ‏S6 (45,45), ‏S7 (49,49), ‏S8 (45,45), ‏S9 (34,10), ‏S10 (37,8), ‏S11 (37,7) | 11 משטרים | [הגדרה] |
++| G4 | **הפרדת C מ-x בסוג I** | אם K = N_A, אז C ∉ x. כלומר x ∪ {C} הוא 7 ערכים שונים | S1, ‏S3–S8 | [חושב 2,036/2,036] |
++| G5 | **חסם C בתוך השרשרת, בסוג II** | ‏`C ≤ x₄`, כלומר `R ≥ C` ו-`j ≤ 3` | S10, ‏S11 | [חושב 221/221, ‏1,749/1,749] |
++| G5′ | | ‏`C ≤ x₅`, כלומר `j ≤ 4` | S9 | [חושב 549/549]. החסם C ≤ x₄ לא מתקיים ב-S9: ‏547/549 |
++| G6 | **סימפלקס הפערים** | ‏`g ∈ ℤ≥0⁷` ו-`Σg = N_A − 6` | כל המשטרים | [הוכח], [חושב 4,558/4,558] |
++| G7 | **גודל מרחב המצבים** | סוג I: ‏`C(N_A,6)·(N_A−6)`. סוג II: ‏`C(N_A,6)·K` | לכל משטר | [הוכח] |
++| G8 | **סימטריה** | ‏`x_k ↦ N_A+1−x_{7−k}`. בסוג II גם `C ↦ K+1−C`. לכן ℤ₂×ℤ₂ בסוג II, ו-ℤ₂ אלכסוני בסוג I | לכל משטר | [הוכח] |
++| G9 | **קידוד** | ‏`rank = Σ C(x_k−1, k)` היא התאמה חד-חד-ערכית ועל אל [0, C(N_A,6)). ‏`z = K·rank + C − 1` היא התאמה חד-חד-ערכית ועל. ‏`z mod K = C − 1` | כל המשטרים | [הוכח], [חושב 4,558/4,558] |
++
++### 1.ב חוקי יצירה בזמן: מתי נוצרת רשומה (החוק שלך מספר 1)
++
++| # | החוק | נוסחה | היקף | מעמד |
++|---|---|---|---|---|
++| G10 | **משבצות נומינליות** | ב-S1–S7: ‏φ ∈ {1} (שלישי). ב-S8–S11: ‏φ ∈ {1, 5} (שלישי ושבת) | לפי משטר | [הגדרה]. מתקיים ב-4,163 רשומות regular |
++| G11 | **תוספת חמישי** | ב-S9–S11 נוספת רשומה בחמישי (φ = 3), בין שלישי לשבת | S9–S11 | [חושב]. ב-S11: שלישי→חמישי 151 פעמים, וחמישי→שבת 151 פעמים |
++| G12 | **הזזה וחזרה** | רשומה שלא נמצאת במשבצת נומינלית מוחלפת או מתווספת, והרשומה שאחריה חוזרת למשבצת נומינלית | S4–S11 | [חושב]. ‏197 רשומות replaced ו-198 added. ב-S1–S3 אין אף הזזה |
++| G13 | **הלוח העברי, גרסה B** | אין רשומה ביום טוב כשהתאריך העברי הוא date + 1 | S6–S11 | [חושב: 0 רשומות ביום טוב מתוך 3,404 רשומות]. ב-S1–S5 לא מתקיים, באף גרסה |
++| G14 | **תחום h** | ‏`h_n ∈ [2, 39]` | כל המעברים | [חושב 4,557/4,557] |
++
++### 1.ג חוק הכתובת
++
++| # | החוק | נוסחה | מעמד |
++|---|---|---|---|
++| G15 | **id: הכתובת של הרשומה בזמן** | עד 1999-08-24: ‏`id = 100·(YY) + r`, כש-r הוא המספר הסידורי של הרשומה בשנה. מ-1999-08-31: ‏`id = n − 575` | [חושב 4,558/4,558]. חסר מספר אחד, 9540 |
++
++---
++
++## חלק 2: חוקים דינמיים (רשומה n ← רשומה n+1)
++
++### 2.א הדינמיקה של השעונים: חוקים שנמצאו, כולם דטרמיניסטיים
++
++| # | החוק | נוסחה | מעמד |
++|---|---|---|---|
++| D1 | **התקדמות הזמן** | ‏`t_{n+1} = t_n + h_n` | [הגדרה] |
++| D2 | **משוואת המעבר של היום בשבוע** | ‏`φ_{n+1} ≡ φ_n + h_n (mod 7)` | [הוכח], [חושב 4,557/4,557] |
++| D3 | **פירוק h** | ‏`h_n = r_n + 7·w_n`, כש-`r_n = (φ_{n+1} − φ_n) mod 7` ו-`w_n` הוא מספר השבועות השלמים. **ההבדל בין יום השבוע של הרשומה הבאה לזה של הנוכחית קובע את h_n עד כדי כפולה של 7** | [הוכח] |
++| D4 | **סדר קפדני** | ‏`h_n ≥ 2`, כלומר `t_{n+1} > t_n` | [חושב 4,557/4,557] |
++| D5 | **id בתקופה השנתית** | ‏`id_{n+1} = id_n + 1` כשהשנה זהה, ו-`id_{n+1} = 100·(YY_{n+1}) + 1` בשנה חדשה | [חושב 1,608/1,609]. החריג היחיד: 9539 → 9541, כי 9540 חסר |
++| D6 | **id בתקופת המונה** | ‏`id_{n+1} = id_n + 1` | [חושב 2,947/2,947] |
++| D7 | **החלפת השעון** | ‏1999-08-24, ‏id 9934 → 1999-08-31, ‏id 1035 | [חושב]. קורה פעם אחת |
++
++**הערך של h_n בכל מעבר נומינלי** [חושב, `l1` D6]:
++- ‏שבת → שלישי: ‏h = 3, ב-1,215 מתוך 1,215 מעברים.
++- ‏שלישי → שבת: ‏h = 4, ב-1,027 מתוך 1,029 מעברים. בשניים הנותרים h = 11 ו-h = 39, כלומר w > 0.
++- ‏שלישי → שלישי, במשטרים שבועיים: ‏h = 7, ב-1,533 מתוך 1,537 מעברים. בשאר יש הפסקה של 14 או 21 ימים.
++
++**אירועי איפוס.** אלה חוקים דינמיים של השעונים:
++
++| אירוע | מה מתאפס | מספר אירועים |
++|---|---|---|
++| 1 בינואר, בתקופה השנתית | ‏r של id חוזר ל-1 | 31 |
++| גבול בין משטרים | ‏(N_A, K), ומכאן כל מרחב המצבים | 10 |
++| הפסקה: h ≥ 14 במשטר שבועי, או h ≥ 7 במשטר דו-שבועי | בלוק חדש מתחיל. אצלך זה עיקרון 8, ‏E_valid | 15 |
++
++### 2.ב הדינמיקה של המצב (x, C): לא נמצא חוק
++
++**אף משפחה שנבדקה לא נותנת חוק דינמי למצב.** כל הבדיקות רצו על כל S1–S11, וגם בכל בלוק עם איפוס:
++
++| משפחה | מעמד | מקור |
++|---|---|---|
++| רקורסיה ליניארית מעל GF(p), מכל סדר, ב-11 ראשוניים | [נשלל] | cp2, ‏cp3 |
++| ‏`x_{n+1} = T(x_n)`, ‏`T_{C_n}`, ‏`F^{h_n}`, ‏`T_slot`, ‏`T_{C_n,h_n}`, ‏`T_{C_n,slot}`, ‏`T_{id mod 7}` (תמורות) | [נשלל] | p2 2E |
++| תמורות על x ∪ {C} בסוג I | [נשלל] | p2 2E |
++| ‏`C_{n+1} ≡ a·C_n + c·h_n + e (mod K)` | [נשלל]. ב-S2 לא הוכרע | p2 2F |
++| ‏`C_{n+1} = f(C_n, h_n, slot)` | [נשלל]. ב-S2 לא הוכרע | p2 2F |
++| ‏`g_{n+1} = π(g_n)` (תמורת פערים) | [נשלל] ב-4,542 מתוך 4,547 מעברים | p2 2H |
++| ‏`g_{n+1} = A·g_n + b` מעל ℚ | [נשלל] ב-23 מתוך 23 בלוקים | p2 2H |
++
++**מה שנמצא בנתונים ביחס בין רשומות עוקבות. ספירה, לא חוק:**
++- ‏`|x_n ∩ x_{n+1}| ∈ {0, 1, 2, 3, 4}` ב-4,546 מתוך 4,547 מעברים.
++- הערך 5 **לא מופיע אף פעם**. הערך 6 מופיע פעם אחת, ברשומה הזהה מ-1981-12-22 ו-1981-12-29.
++- התפלגות הספירות: 0: 1,488, ‏1: 2,020, ‏2: 836, ‏3: 190, ‏4: 12. [חושב, `l1` D5]
++
++**ספירה זו לא הוכחה כחוק.**
++
++**זהות שאינה חוק דינמי:** ‏`ΔC ≡ Δz (mod K)`. היא נובעת מהקידוד (G9), ולא מהמערכת.
++
++### 2.ג צימוד זמן ← מצב: לא נמצא חוק
++
++| משפחה | מעמד | מקור |
++|---|---|---|
++| ‏`y ≡ a·t + b (mod M)` לכל M > 1, עבור y ∈ {z, rank, C, x₁, x₆, g₀}. גם כש-id במקום t | [נשלל]. ב-S2 לא הוכרע | p2 2G, ‏p2g |
++| רכיב כפונקציה של (N_A, t mod m) או של (N_A, id mod m), לכל m בין 2 ל-2000 | [נשלל] | cp4 |
++
++---
++
++## חלק 3: טבלה מסכמת
++
++| רכיב | חוקים מבניים־מחוללים | חוקים דינמיים |
++|---|---|---|
++| **זמן (t, ‏φ, ‏h)** | G10 עד G14: משבצות, תוספת חמישי, הזזה וחזרה, הלוח העברי, תחום h | D1 עד D4: ‏`t_{n+1} = t_n + h_n`, ‏`φ_{n+1} ≡ φ_n + h_n (mod 7)`, ‏`h_n = r_n + 7w_n`. ‏**נמצאו** |
++| **id** | G15: כתובת בשתי תקופות | D5 עד D7: ‏+1, איפוס שנתי, החלפת שעון. ‏**נמצאו** |
++| **פרמטרים (N_A, K)** | G3 | איפוס בגבולות המשטרים, 10 אירועים |
++| **x** | G1, ‏G6, ‏G8, ‏G9 | **לא נמצא.** כל המשפחות שנבדקו נשללו (2.ב). נשארת עובדה נצפית: אין חפיפה של 5 |
++| **C** | G2, ‏G4, ‏G5, ‏G5′, ‏G9 | **לא נמצא.** כל המשפחות שנבדקו נשללו (2.ב) |
++
++**המבנה שעולה מההפרדה:**
++- **השעונים:** לכל השעונים במערכת (זמן, יום בשבוע ו-id) יש חוקים דינמיים מלאים ודטרמיניסטיים, עם אירועי איפוס מוגדרים.
++- **המצב (x, C):** כל החוקים שנמצאו למצב הם מבניים־מחוללים. הם מגדירים את המרחב, את הטווחים, את החסמים שבתוך הרשומה, את הסימטריה ואת הקידוד.
++- **המעבר מ-(x_n, C_n) ל-(x_{n+1}, C_{n+1}):** לא נמצא לו חוק דינמי באף אחת מהמשפחות שנבדקו.
+diff --git a/angel33/laws_separation/computations/l1_dynamic_checks.py b/angel33/laws_separation/computations/l1_dynamic_checks.py
+new file mode 100644
+index 0000000..424091b
+--- /dev/null
++++ b/angel33/laws_separation/computations/l1_dynamic_checks.py
+@@ -0,0 +1,34 @@
++# Verification of candidate DYNAMIC laws (relations between record n and record n+1) over the whole system S1-S11.
++import csv,sys,datetime as dt,collections as co
++R=list(csv.DictReader(open(sys.argv[1]))); N=len(R)
++D=[dt.date.fromisoformat(r['date']) for r in R]; T=[d.toordinal() for d in D]; PH=[d.weekday() for d in D]
++I=[int(r['id']) for r in R]; S=[r['segment'] for r in R]
++X=[set(int(r[k]) for k in ('Q','W','E','R','T','y')) for r in R]
++SW=dt.date(1999,8,31)
++P=print
++# D1 time recurrence
++P('D1 t_{n+1}=t_n+h_n and phi_{n+1} = (phi_n + h_n) mod 7 :',sum((PH[n]+T[n+1]-T[n])%7==PH[n+1] for n in range(N-1)),'of',N-1)
++# D2 dates strictly increasing
++P('D2 h_n >= 1 (strict time order):',sum(T[n+1]>T[n] for n in range(N-1)),'of',N-1,'| min h',min(T[n+1]-T[n] for n in range(N-1)),'max h',max(T[n+1]-T[n] for n in range(N-1)))
++# D3 id recurrence, yearly era
++ok=bad=0; ex=[]
++for n in range(N-1):
++    if D[n+1]>=SW: continue
++    exp = I[n]+1 if D[n+1].year==D[n].year else 100*(D[n+1].year%100)+1
++    if I[n+1]==exp: ok+=1
++    else: bad+=1; ex.append((str(D[n]),I[n],str(D[n+1]),I[n+1],exp))
++P('D3 yearly era: id_{n+1} = id_n+1 (same year) or 100*(YY_{n+1})+1 (new year):',ok,'hold,',bad,'exceptions',ex)
++# D4 id recurrence, counter era (including the switch step)
++c=[n for n in range(N-1) if D[n]>=SW]
++P('D4 counter era: id_{n+1} = id_n + 1:',sum(I[n+1]==I[n]+1 for n in c),'of',len(c))
++sw=[n for n in range(N-1) if D[n]<SW<=D[n+1]][0]; P('D4b switch step:',str(D[sw]),I[sw],'->',str(D[sw+1]),I[sw+1])
++# D5 overlap of consecutive 6-sets within regime
++ov=co.Counter(len(X[n]&X[n+1]) for n in range(N-1) if S[n]==S[n+1]); P('D5 |x_n ∩ x_{n+1}| counts (within regime):',dict(sorted(ov.items())))
++# D6 nominal h by phi within regime
++tw={'S1','S2','S3','S4','S5','S6','S7'}
++hs=co.defaultdict(co.Counter)
++for n in range(N-1):
++    if S[n]==S[n+1]: hs[('weekly' if S[n] in tw else 'two-slot',PH[n],PH[n+1])][T[n+1]-T[n]]+=1
++P('D6 h_n by (regime kind, phi_n, phi_{n+1}) -> h counts:')
++for k in sorted(hs): P('   ',k,dict(sorted(hs[k].items())))
++P('DONE')
+diff --git a/angel33/laws_separation/computations/l1_dynamic_checks_out.txt b/angel33/laws_separation/computations/l1_dynamic_checks_out.txt
+new file mode 100644
+index 0000000..bc9828b
+--- /dev/null
++++ b/angel33/laws_separation/computations/l1_dynamic_checks_out.txt
+@@ -0,0 +1,41 @@
++D1 t_{n+1}=t_n+h_n and phi_{n+1} = (phi_n + h_n) mod 7 : 4557 of 4557
++D2 h_n >= 1 (strict time order): 4557 of 4557 | min h 2 max h 39
++D3 yearly era: id_{n+1} = id_n+1 (same year) or 100*(YY_{n+1})+1 (new year): 1608 hold, 1 exceptions [('1995-09-28', 9539, '1995-10-12', 9541, 9540)]
++D4 counter era: id_{n+1} = id_n + 1: 2947 of 2947
++D4b switch step: 1999-08-24 9934 -> 1999-08-31 1035
++D5 |x_n ∩ x_{n+1}| counts (within regime): {0: 1488, 1: 2020, 2: 836, 3: 190, 4: 12, 6: 1}
++D6 h_n by (regime kind, phi_n, phi_{n+1}) -> h counts:
++    ('two-slot', 0, 5) {5: 10}
++    ('two-slot', 1, 1) {7: 3, 21: 1}
++    ('two-slot', 1, 3) {2: 197}
++    ('two-slot', 1, 4) {3: 17}
++    ('two-slot', 1, 5) {4: 1027, 11: 1, 39: 1}
++    ('two-slot', 1, 6) {5: 44}
++    ('two-slot', 2, 5) {3: 42}
++    ('two-slot', 3, 1) {5: 10, 33: 1}
++    ('two-slot', 3, 5) {2: 195, 9: 1}
++    ('two-slot', 3, 6) {3: 3}
++    ('two-slot', 4, 1) {4: 18}
++    ('two-slot', 5, 0) {2: 10}
++    ('two-slot', 5, 1) {3: 1215}
++    ('two-slot', 5, 2) {4: 42}
++    ('two-slot', 5, 3) {5: 12}
++    ('two-slot', 5, 5) {7: 2}
++    ('two-slot', 6, 1) {2: 46}
++    ('two-slot', 6, 3) {4: 1}
++    ('weekly', 0, 0) {7: 1}
++    ('weekly', 0, 1) {8: 5}
++    ('weekly', 1, 0) {6: 4}
++    ('weekly', 1, 1) {7: 1533, 14: 3, 21: 1}
++    ('weekly', 1, 2) {8: 13}
++    ('weekly', 1, 3) {2: 1, 9: 24}
++    ('weekly', 1, 4) {3: 1}
++    ('weekly', 2, 0) {5: 1}
++    ('weekly', 2, 1) {6: 14}
++    ('weekly', 2, 2) {7: 3}
++    ('weekly', 2, 3) {8: 2}
++    ('weekly', 3, 1) {5: 22, 12: 1}
++    ('weekly', 3, 2) {6: 3, 13: 1}
++    ('weekly', 3, 3) {7: 13, 14: 1}
++    ('weekly', 4, 1) {4: 1}
++DONE
+-- 
+2.43.0
+

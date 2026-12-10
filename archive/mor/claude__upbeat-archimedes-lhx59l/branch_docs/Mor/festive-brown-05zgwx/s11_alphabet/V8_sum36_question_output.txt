@@ -1,0 +1,17 @@
+/usr/local/lib/python3.13/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+SYS records: 2505
+
+Q1  sum(s) = 31 on 2505 of 2505 records
+Q2  merged vector (8 parts) has all parts >= 0 and sum 36 (a point of Delta_7(36)) on 2505 of 2505 records
+
+Q3  is C constant and equal to 5?  values of C and their counts: {1: 345, 2: 363, 3: 362, 4: 353, 5: 368, 6: 363, 7: 351} ; records with C = 5: 368 of 2505
+    sum(s) + C = 36 holds on 368 of 2505 records
+    replacing C by EVERY value 1..7 in every record, the merged sum stays 36 in all 17535 cases: True
+    -> the sum 36 does not depend on the value of C
+
+Q4  exact conservation law between s and C?  rank of [s1..s7, C, 1] over Q = 8 of 9 columns -> number of independent affine relations = 1
+    the single relation is sum(s) = 31 (it does not contain C), so no affine law a.s + b.C = const with b != 0 holds
+
+Q5  where 36 comes from: G = weak gaps of QWERTY alone (no C): sum(G) = 36 on 2505 of 2505 ; G = s + (0,1,1,1,1,1,0) on 2505 of 2505
+    merged vector = G with the one part that contains C split into two parts (sum unchanged): 2505 of 2505

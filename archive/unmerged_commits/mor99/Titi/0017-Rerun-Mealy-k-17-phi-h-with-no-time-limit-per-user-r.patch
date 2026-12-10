@@ -1,0 +1,33 @@
+From acf7a105f34f30aeb243d3dec6eed5686e66e345 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 16:17:35 +0000
+Subject: [PATCH 17/20] Rerun Mealy k=17 (phi,h) with no time limit, per user
+ request
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel/SUPERVISOR_LOG.md                                  | 1 +
+ angel/Tomi2/computations/t2_c1e_out_k17_v0_notimeout.txt | 1 +
+ 2 files changed, 2 insertions(+)
+ create mode 100644 angel/Tomi2/computations/t2_c1e_out_k17_v0_notimeout.txt
+
+diff --git a/angel/SUPERVISOR_LOG.md b/angel/SUPERVISOR_LOG.md
+index 7ed5895..f1b36e0 100644
+--- a/angel/SUPERVISOR_LOG.md
++++ b/angel/SUPERVISOR_LOG.md
+@@ -10,3 +10,4 @@
+ | 2026-12-01 15:51 | Tomi2 סיים. נשמרו: TOMI2_REPORT1_GAPS_ZEROED.md, TOMI2_REPORT2_POSITIVE_ADDITIONS.md, TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md, TOMI2_RUN_RECORD.md, computations/. ריצת k=17 (לוח B) של Tomi2 עדיין רצה ברקע; הפלט יישמר בסיומה. |
+ | 2026-12-01 15:51 | לבקשת המשתמשת Tomi1 הוחזר להשלמת הבדיקות שדרשו python-sat (בתיקייה Tomi1 בלבד, ללא קריאת Tomi2/Tomi3). |
+ | 2026-12-01 16:10 | ריצת הרקע של Tomi2 (k=17, לוח B) הסתיימה; Tomi2 עדכן את הדוחות שלו בהתאם. נשמר. |
++| 2026-12-01 16:17 | לבקשת המשתמשת הופעלה מחדש ריצת Mealy k=17 קלט (φ,h) של Tomi2 ללא מגבלת זמן, כתהליך מנותק. פלט: Tomi2/computations/t2_c1e_out_k17_v0_notimeout.txt. מגבלת 1,200 השניות המקורית נקבעה בסקריפט של Tomi2. |
+diff --git a/angel/Tomi2/computations/t2_c1e_out_k17_v0_notimeout.txt b/angel/Tomi2/computations/t2_c1e_out_k17_v0_notimeout.txt
+new file mode 100644
+index 0000000..927c0a1
+--- /dev/null
++++ b/angel/Tomi2/computations/t2_c1e_out_k17_v0_notimeout.txt
+@@ -0,0 +1 @@
++# הרצה חוזרת לבקשת המשתמשת, ללא מגבלת זמן (תהליך מנותק). התחלה: 2026-12-01 16:17:26 UTC
+-- 
+2.43.0
+

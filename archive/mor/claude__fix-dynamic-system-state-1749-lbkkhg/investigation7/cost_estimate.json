@@ -1,0 +1,302 @@
+{
+ "S11": {
+  "n": 1749,
+  "span_days": 5726,
+  "weeks": 819,
+  "projections": 55,
+  "distinct_differences": 5706,
+  "items": {
+   "2.2": {
+    "rules": 227920,
+    "unit_seconds": 0.00011906100007763598,
+    "cpu_hours": 0.00753788420491522,
+    "note": ""
+   },
+   "2.3": {
+    "rules": 15128300,
+    "unit_seconds": 2.631629123528586e-07,
+    "cpu_hours": 0.0011058909685965975,
+    "note": "every polynomial of degree 1 and 2 for every prime q <= 37"
+   },
+   "2.4": {
+    "rules": 33000,
+    "unit_seconds": 0.00011906100007763598,
+    "cpu_hours": 0.0010913925007116632,
+    "note": ""
+   },
+   "2.5_worst_case": {
+    "rules": 179637590,
+    "unit_seconds": 0.00011906100007763598,
+    "cpu_hours": 5.941064199148983,
+    "note": "levels 1 and 2 exhaustive; level 2 needs recomputation only for level-1 periods that fill some class (identical residual otherwise): worst case shown"
+   },
+   "2.6": {
+    "rules": 1773495,
+    "unit_seconds": 0.00011906100007763598,
+    "cpu_hours": 0.0586539134257464,
+    "note": ""
+   },
+   "2.7": {
+    "rules": 202885288867978,
+    "unit_seconds": 9.022281705806521e-10,
+    "cpu_hours": 50.84689528141211,
+    "note": "array elements processed; per base: k2: s<=5, k3: s<=4, k4: s<=3, k5: s<=3, k6: s<=3, k7: s<=2, k8: s<=2, k9: s<=2, k10: s<=2",
+    "per_base_cpu_hours": {
+     "k2": 0.2621375079947651,
+     "k3": 1.0824078329948452,
+     "k4": 0.08977167254137054,
+     "k5": 2.0758620760767186,
+     "k6": 46.701212459446026,
+     "k7": 0.003950143082968502,
+     "k8": 0.01579984908321676,
+     "k9": 0.05055893846736785,
+     "k10": 0.2022351752705456
+    }
+   },
+   "2.8": {
+    "rules": 715830859920,
+    "unit_seconds": 5.413369023483913e-09,
+    "cpu_hours": 1.076404611984661,
+    "note": "machine-steps; s = 1, 2, 3; inputs slot (4) and gap (5)"
+   },
+   "2.9": {
+    "rules": 660,
+    "unit_seconds": 0.00011906100007763598,
+    "cpu_hours": 2.1827850014233262e-05,
+    "note": ""
+   },
+   "2.10": {
+    "rules": 0,
+    "unit_seconds": 0,
+    "cpu_hours": 0.0,
+    "note": "every class 2.1-2.9 inside every segment of 1.6: about the cost of 2.1-2.9 once more (segments partition the data)"
+   },
+   "3.1": {
+    "rules": 34236,
+    "unit_seconds": 6.0864000261062756e-05,
+    "cpu_hours": 0.0005788166424827068,
+    "note": "plus one exact dynamic programme per measure for the space distributions"
+   },
+   "3.2": {
+    "rules": 313830,
+    "unit_seconds": 6.0864000261062756e-05,
+    "cpu_hours": 0.005305819222758146,
+    "note": ""
+   },
+   "3.3a": {
+    "rules": 405126,
+    "unit_seconds": 0.0004,
+    "cpu_hours": 0.045014,
+    "note": "one elimination per output per h (measured order of magnitude on S11)"
+   },
+   "3.3b": {
+    "rules": 1332,
+    "unit_seconds": 0.023953956999321235,
+    "cpu_hours": 0.008862964089748857,
+    "note": "per group element: all pairs, every h at once"
+   },
+   "3.3c": {
+    "rules": 11412,
+    "unit_seconds": 0.0005,
+    "cpu_hours": 0.001585,
+    "note": ""
+   },
+   "3.5": {
+    "rules": 157575,
+    "unit_seconds": 0.00011906100007763598,
+    "cpu_hours": 0.005211399190898192,
+    "note": ""
+   },
+   "3.6": {
+    "rules": 660,
+    "unit_seconds": 0.00011906100007763598,
+    "cpu_hours": 2.1827850014233262e-05,
+    "note": ""
+   },
+   "4": {
+    "rules": 50,
+    "unit_seconds": 0.00011906100007763598,
+    "cpu_hours": 1.6536250010782776e-06,
+    "note": ""
+   },
+   "5": {
+    "rules": 13320,
+    "unit_seconds": 0.004790791399864247,
+    "cpu_hours": 0.017725928179497714,
+    "note": ""
+   },
+   "7": {
+    "rules": 100,
+    "unit_seconds": 0.00011906100007763598,
+    "cpu_hours": 3.307250002156555e-06,
+    "note": ""
+   },
+   "6.1": {
+    "rules": 0,
+    "unit_seconds": 0,
+    "cpu_hours": 0.0,
+    "note": "number of closed sets of time attributes is not known in advance: it is counted first (cheap), then shown to you before the full run"
+   },
+   "6.2": {
+    "rules": 114294784,
+    "unit_seconds": 2e-08,
+    "cpu_hours": 0.0006349710222222222,
+    "note": "linear-extension DP, vectorised; plus Dilworth/Mirsky matching"
+   }
+  },
+  "stages_2_to_7_cpu_hours": 58.01772068856836,
+  "stages_2_to_7_wall_hours_4_cores": 14.50443017214209,
+  "validation_cpu_hours": "every item x every clock x 5 percentages: about 5 x the cost of stages 2-7 for this dataset",
+  "validation_wall_hours_4_cores": 72.52215086071045
+ },
+ "FULL": {
+  "n": 4558,
+  "span_days": 21249,
+  "weeks": 3036,
+  "projections": 67,
+  "distinct_differences": 20408,
+  "items": {
+   "2.2": {
+    "rules": 966073,
+    "unit_seconds": 0.00042603699876053724,
+    "cpu_hours": 0.11432856708433013,
+    "note": ""
+   },
+   "2.3": {
+    "rules": 18429020,
+    "unit_seconds": 3.401102600001784e-07,
+    "cpu_hours": 0.001741082995485691,
+    "note": "every polynomial of degree 1 and 2 for every prime q <= 37"
+   },
+   "2.4": {
+    "rules": 40200,
+    "unit_seconds": 0.00042603699876053724,
+    "cpu_hours": 0.0047574131528259995,
+    "note": ""
+   },
+   "2.5_worst_case": {
+    "rules": 1970197779,
+    "unit_seconds": 0.00042603699876053724,
+    "cpu_hours": 233.16031909162118,
+    "note": "levels 1 and 2 exhaustive; level 2 needs recomputation only for level-1 periods that fill some class (identical residual otherwise): worst case shown"
+   },
+   "2.6": {
+    "rules": 1920267,
+    "unit_seconds": 0.00042603699876053724,
+    "cpu_hours": 0.22725133041636128,
+    "note": ""
+   },
+   "2.7": {
+    "rules": 772466742596325,
+    "unit_seconds": 9.115685483035393e-10,
+    "cpu_hours": 195.59899643369337,
+    "note": "array elements processed; per base: k2: s<=5, k3: s<=4, k4: s<=3, k5: s<=3, k6: s<=3, k7: s<=2, k8: s<=2, k9: s<=2, k10: s<=2",
+    "per_base_cpu_hours": {
+     "k2": 0.9701673328095163,
+     "k3": 4.339807972337877,
+     "k4": 0.3290795065777608,
+     "k5": 7.768100905939092,
+     "k6": 179.75417070388244,
+     "k7": 0.015204202560207002,
+     "k8": 0.05067835536508424,
+     "k9": 0.2027111016247312,
+     "k10": 0.810842086663319
+    }
+   },
+   "2.8": {
+    "rules": 2272516482016,
+    "unit_seconds": 5.469411289821235e-09,
+    "cpu_hours": 3.4525909175119853,
+    "note": "machine-steps; s = 1, 2, 3; inputs slot (4) and gap (5)"
+   },
+   "2.9": {
+    "rules": 804,
+    "unit_seconds": 0.00042603699876053724,
+    "cpu_hours": 9.514826305651998e-05,
+    "note": ""
+   },
+   "2.10": {
+    "rules": 0,
+    "unit_seconds": 0,
+    "cpu_hours": 0.0,
+    "note": "every class 2.1-2.9 inside every segment of 1.6: about the cost of 2.1-2.9 once more (segments partition the data)"
+   },
+   "3.1": {
+    "rules": 122448,
+    "unit_seconds": 9.500400119577534e-05,
+    "cpu_hours": 0.0032314027606723055,
+    "note": "plus one exact dynamic programme per measure for the space distributions"
+   },
+   "3.2": {
+    "rules": 1367336,
+    "unit_seconds": 9.500400119577534e-05,
+    "cpu_hours": 0.036083997494174076,
+    "note": ""
+   },
+   "3.3a": {
+    "rules": 1448968,
+    "unit_seconds": 0.0004,
+    "cpu_hours": 0.16099644444444447,
+    "note": "one elimination per output per h (measured order of magnitude on S11)"
+   },
+   "3.3b": {
+    "rules": 1332,
+    "unit_seconds": 0.23170303699953365,
+    "cpu_hours": 0.08573012368982745,
+    "note": "per group element: all pairs, every h at once"
+   },
+   "3.3c": {
+    "rules": 40816,
+    "unit_seconds": 0.0005,
+    "cpu_hours": 0.005668888888888889,
+    "note": ""
+   },
+   "3.5": {
+    "rules": 711942,
+    "unit_seconds": 0.00042603699876053724,
+    "cpu_hours": 0.08425378693654845,
+    "note": ""
+   },
+   "3.6": {
+    "rules": 804,
+    "unit_seconds": 0.00042603699876053724,
+    "cpu_hours": 9.514826305651998e-05,
+    "note": ""
+   },
+   "4": {
+    "rules": 50,
+    "unit_seconds": 0.00042603699876053724,
+    "cpu_hours": 5.9171805383407954e-06,
+    "note": ""
+   },
+   "5": {
+    "rules": 13320,
+    "unit_seconds": 0.04634060739990673,
+    "cpu_hours": 0.1714602473796549,
+    "note": ""
+   },
+   "7": {
+    "rules": 100,
+    "unit_seconds": 0.00042603699876053724,
+    "cpu_hours": 1.1834361076681591e-05,
+    "note": ""
+   },
+   "6.1": {
+    "rules": 0,
+    "unit_seconds": 0,
+    "cpu_hours": 0.0,
+    "note": "number of closed sets of time attributes is not known in advance: it is counted first (cheap), then shown to you before the full run"
+   },
+   "6.2": {
+    "rules": 297795584,
+    "unit_seconds": 2e-08,
+    "cpu_hours": 0.001654419911111111,
+    "note": "linear-extension DP, vectorised; plus Dilworth/Mirsky matching"
+   }
+  },
+  "stages_2_to_7_cpu_hours": 433.1092721960486,
+  "stages_2_to_7_wall_hours_4_cores": 108.27731804901215,
+  "validation_cpu_hours": "every item x every clock x 5 percentages: about 5 x the cost of stages 2-7 for this dataset",
+  "validation_wall_hours_4_cores": 541.3865902450608
+ }
+}

@@ -1,0 +1,17 @@
+x_{n+1} = f(x_n)                                             keys= 4552 conflicting_keys=    5 -> NOT a function
+x_{n+1} = f(x_n, C_n)                                        keys= 4556 conflicting_keys=    1 -> NOT a function
+x_{n+1} = f(x_n, C_n, N_A, K)                                keys= 4556 conflicting_keys=    1 -> NOT a function
+C_{n+1} = f(C_n)                                             keys=   49 conflicting_keys=   49 -> NOT a function
+C_{n+1} = f(C_n, K, weekday_{n+1}, h)                        keys=  658 conflicting_keys=  426 -> NOT a function
+C_{n+1} = f(x_n, C_n)                                        keys= 4556 conflicting_keys=    1 -> NOT a function
+C_{n+1} = f(id_n mod 7, C_n, K)                              keys= 1239 conflicting_keys=  713 -> NOT a function
+x1_{n+1} = f(x_n)                                            keys= 4552 conflicting_keys=    4 -> NOT a function
+x1_{n+1} = f(x1_n, x6_n, C_n, NA)                            keys= 3351 conflicting_keys=  569 -> NOT a function
+gaps_{n+1} = f(gaps_n)                                       keys= 4554 conflicting_keys=    3 -> NOT a function
+distinct x over S1-S11: 4553  x occurring more than once: 5
+  (1, 11, 15, 16, 23, 32) 2 [('S3', '1978-04-25', (4, 7, 9, 11, 19, 36)), ('S11', '2014-01-18', (18, 22, 30, 34, 35, 37))]
+  (4, 7, 19, 28, 31, 32) 2 [('S3', '1981-12-22', (4, 7, 19, 28, 31, 32)), ('S3', '1981-12-29', (4, 7, 12, 15, 27, 29))]
+  (10, 21, 28, 30, 31, 35) 2 [('S8', '2002-06-25', (1, 11, 16, 35, 38, 44)), ('S11', '2014-04-08', (11, 16, 19, 24, 27, 35))]
+  (5, 14, 15, 23, 25, 34) 2 [('S9', '2005-11-15', (1, 4, 15, 22, 24, 33)), ('S9', '2008-12-02', (4, 7, 18, 21, 28, 30))]
+  (13, 14, 26, 32, 33, 36) 2 [('S10', '2010-09-21', (4, 15, 20, 21, 27, 32)), ('S10', '2010-10-16', (8, 9, 21, 28, 32, 33))]
+DONE

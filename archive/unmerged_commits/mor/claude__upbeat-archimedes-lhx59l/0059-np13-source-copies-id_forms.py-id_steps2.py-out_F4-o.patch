@@ -1,0 +1,528 @@
+From c59c50c38acdf57f5149a0b39b02ff160a421605 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 14:26:24 +0000
+Subject: [PATCH 59/72] np13: source copies id_forms.py, id_steps2.py, out_F4,
+ out_F5 (statistical-order)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/np13/source_id_forms.py  | 175 +++++++++++++++++++++++++++++++
+ mapping/np13/source_id_steps2.py | 127 ++++++++++++++++++++++
+ mapping/np13/source_out_F4.txt   |  58 ++++++++++
+ mapping/np13/source_out_F5.txt   | 122 +++++++++++++++++++++
+ 4 files changed, 482 insertions(+)
+ create mode 100644 mapping/np13/source_id_forms.py
+ create mode 100644 mapping/np13/source_id_steps2.py
+ create mode 100644 mapping/np13/source_out_F4.txt
+ create mode 100644 mapping/np13/source_out_F5.txt
+
+diff --git a/mapping/np13/source_id_forms.py b/mapping/np13/source_id_forms.py
+new file mode 100644
+index 0000000..8715187
+--- /dev/null
++++ b/mapping/np13/source_id_forms.py
+@@ -0,0 +1,175 @@
++"""Forms 1-6 of id (transaction number) against ABC, QWERTY and time, on S11.
++Approved by the researcher on 2026-11-30: run all six forms in order, document after each.
++usage: python3 -I id_component/id_forms.py <form 1..6> <xlsx> <cert.json> <hebrew_timeline_S11.csv> <hebrew_holidays_verified.csv>
++Language: exact counts and deterministic consistency only (no shuffling, no null model, no probability)."""
++import sys, io, contextlib, runpy
++from collections import Counter, defaultdict
++FORM = int(sys.argv[1]); ARGS = sys.argv[2:6]
++sys.argv = ['id_days.py'] + ARGS
++with contextlib.redirect_stdout(io.StringIO()):
++    g = runpy.run_path('id_component/id_days.py')
++ID, D, X, C, M, T, DIM, wd, phase, nominal, cls, NV = (g[k] for k in
++    ('ID', 'D', 'X', 'C', 'M', 'T', 'DIM', 'wd', 'phase', 'nominal', 'cls', 'NV'))
++G0 = g['g']  # namespace of id_component.py
++rank, jj, phi, unrank_z, tight, QS = (G0[k] for k in ('rank', 'jj', 'phi', 'unrank_z', 'tight', 'QS'))
++N = len(ID)
++Z = [7 * rank(x) + c - 1 for x, c in zip(X, C)]
++H = [None] + [(D[k] - D[k - 1]).days for k in range(1, N)]
++TARGETS = {'C (ABC)': C, 'Q': [x[0] for x in X], 'W': [x[1] for x in X], 'E': [x[2] for x in X],
++           'R': [x[3] for x in X], 'T': [x[4] for x in X], 'Y': [x[5] for x in X],
++           'rank(x)': [rank(x) for x in X], 'z': Z, 'j': [jj(x, c) for x, c in zip(X, C)],
++           **{f'm{i}': [m[i] for m in M] for i in range(8)}}
++FEAT = {'C (ABC)': C, 'Q': TARGETS['Q'], 'Y': TARGETS['Y'], 'rank mod 7': [r % 7 for r in TARGETS['rank(x)']],
++        'j': TARGETS['j'], 'C in x': [c in x for x, c in zip(X, C)], 'boundary': [len(t) > 0 for t in T],
++        'dim F': [int(v) for v in DIM]}
++def sec(s): print('\n==== ' + s)
++
++def consistency(keys, vals, idx=None):
++    """deterministic: is vals a function of keys on the records idx ?  returns (keys with >=2 records,
++    of them consistent, contradictory keys, records covered by keys with >=2)"""
++    idx = range(N) if idx is None else idx
++    grp = defaultdict(list)
++    for k in idx:
++        if keys[k] is not None: grp[keys[k]].append(vals[k])
++    multi = {k: v for k, v in grp.items() if len(v) >= 2}
++    cons = sum(1 for v in multi.values() if len(set(v)) == 1)
++    return len(grp), len(multi), cons, len(multi) - cons, sum(len(v) for v in multi.values())
++
++def report(label, keys, vals, idx=None):
++    nk, nm, cons, bad, cov = consistency(keys, vals, idx)
++    verdict = 'FUNCTION' if bad == 0 and nm > 0 else ('vacuous (no key repeats)' if nm == 0 else 'not a function')
++    print(f'   {label:55s} keys {nk:5d} | keys with >=2 records {nm:5d} (records {cov:5d}) | consistent {cons:5d} | contradictory {bad:5d} -> {verdict}')
++    return bad == 0 and nm > 0
++
++# ======================================================================
++if FORM == 1:
++    sec('F1a exact polynomial in id over Q: (d+1)-th finite difference along id (step 1) identically 0 ?')
++    for name, t in TARGETS.items():
++        d = list(t); found = None
++        for deg in range(0, 11):
++            d = [d[k + 1] - d[k] for k in range(len(d) - 1)]
++            if all(v == 0 for v in d): found = deg; break
++        print(f'   {name:10s}: ' + (f'polynomial of degree {found}' if found is not None else 'no polynomial of degree <= 10'))
++    sec('F1b affine in id over Z/q: t_n = a*id_n + b (mod q)  <=>  t_(n+1) - t_n constant mod q  (q | |D| or |S|, q <= 874)')
++    for name, t in TARGETS.items():
++        ok = [q for q in QS if len({(t[k + 1] - t[k]) % q for k in range(N - 1)}) == 1]
++        print(f'   {name:10s}: q with an affine law: {ok if ok else "none"}')
++    sec('F1c polynomial in id over F_p, p prime in {2,3,7,11,17,37}, degree d < p, d <= 6:  (d+1)-th difference = 0 mod p')
++    for name, t in TARGETS.items():
++        res = []
++        for p in (2, 3, 7, 11, 17, 37):
++            d = [v % p for v in t]; hit = None
++            for deg in range(0, min(p - 1, 6) + 1):
++                d = [(d[k + 1] - d[k]) % p for k in range(len(d) - 1)]
++                if all(v == 0 for v in d): hit = deg; break
++            if hit is not None: res.append((p, hit))
++        print(f'   {name:10s}: (p, degree) with a law: {res if res else "none"}')
++    sec('F1d already in the repository: z = A*id + B (mod N) inside 213 calendar groups (step1749_rebuild/out_P3_counter.txt): max excess support 1')
++
++# ======================================================================
++if FORM == 2:
++    sec('F2a z (colex code) along id: consecutive ups/downs, longest increasing / decreasing subsequence')
++    up = sum(Z[k + 1] > Z[k] for k in range(N - 1)); print('   consecutive increases', up, 'decreases', N - 1 - up)
++    import bisect
++    def lis(a):
++        tails = []
++        for v in a:
++            i = bisect.bisect_left(tails, v)
++            tails[i:i + 1] = [v]
++        return len(tails)
++    print('   LIS', lis(Z), 'LDS', lis([-v for v in Z]), '(repository M-B184: 74 / 79)')
++    def chain(vecs):
++        """longest chain s1<s2<... in id order with vecs componentwise <= (weak) ; O(N^2)"""
++        best = [1] * N
++        for b in range(N):
++            vb = vecs[b]
++            for a in range(b):
++                if best[a] + 1 > best[b] and all(x <= y for x, y in zip(vecs[a], vb)): best[b] = best[a] + 1
++        return max(best)
++    for name, vecs in (('x (QWERTY) componentwise', X), ('m (merged 36D7) componentwise', M), ('(x, C) product order', [x + [c] for x, c in zip(X, C)])):
++        le = sum(all(a <= b for a, b in zip(vecs[k], vecs[k + 1])) for k in range(N - 1))
++        ge = sum(all(a >= b for a, b in zip(vecs[k], vecs[k + 1])) for k in range(N - 1))
++        print(f'   {name}: consecutive  <= {le} ; >= {ge} ; incomparable {N - 1 - le - ge}')
++        print(f'      longest increasing chain along id: {chain(vecs)} ; longest decreasing chain: {chain([[-v for v in w] for w in vecs])}  (of {N})')
++    upc = sum(C[k + 1] > C[k] for k in range(N - 1)); eqc = sum(C[k + 1] == C[k] for k in range(N - 1))
++    print(f'   C (ABC) consecutive: up {upc} equal {eqc} down {N - 1 - upc - eqc}')
++    print('   isotone map id -> state (every later id above every earlier): requires a chain of length', N, '-> see the chain lengths above')
++    sec('F2b already in the repository: time vs lattice order (investigation5 D_dilworth_mirsky: time_and_lattice 260,162 comparable pairs, height 12, width 475) ; isotone f refuted (M-B191: 109,617 violating of 118,074)')
++
++# ======================================================================
++if FORM == 3:
++    sec('F3 does (id mod q, time) determine ABC / QWERTY features, when time alone does not ?')
++    keyfams = {'weekday': lambda k, q: (wd[k],), 'weekday,h': lambda k, q: (wd[k], H[k]),
++               'id mod q': lambda k, q: (ID[k] % q,), 'id mod q,weekday': lambda k, q: (ID[k] % q, wd[k]),
++               'id mod q,weekday,h': lambda k, q: (ID[k] % q, wd[k], H[k])}
++    QQ = [q for q in QS if q <= 98]
++    for fname, f in FEAT.items():
++        print(f'-- target {fname}')
++        report('weekday (no id)', [keyfams['weekday'](k, 0) for k in range(N)], f)
++        report('weekday,h (no id)', [keyfams['weekday,h'](k, 0) if H[k] else None for k in range(N)], f)
++        anyf = []
++        for q in QQ:
++            for kn in ('id mod q,weekday', 'id mod q,weekday,h'):
++                keys = [keyfams[kn](k, q) if H[k] or kn == 'id mod q,weekday' else None for k in range(N)]
++                nk, nm, cons, bad, cov = consistency(keys, f)
++                if bad == 0 and nm > 0: anyf.append((kn, q, nm))
++        print(f'   (id mod q, weekday[,h]) for q in {QQ}: functions found: {anyf if anyf else "none"}')
++        q = 7
++        report('id mod 7, weekday', [(ID[k] % 7, wd[k]) for k in range(N)], f)
++        report('id mod 7, weekday, h', [(ID[k] % 7, wd[k], H[k]) if H[k] else None for k in range(N)], f)
++
++# ======================================================================
++if FORM == 4:
++    sec('F4 the phase of id (added records so far) and the other counters: do they determine ABC / QWERTY features ?')
++    A = []; a = 0
++    for k in range(N):
++        if cls[k] == 'added': a += 1
++        A.append(a)
++    Rr = []; r = 0
++    for k in range(N):
++        if cls[k] == 'replaced': r += 1
++        Rr.append(r)
++    for fname, f in FEAT.items():
++        print(f'-- target {fname}')
++        report('phase of id (Tue/Sat records)', [phase.get(k) for k in range(N)], f)
++        report('(phase, weekday)', [(phase[k], wd[k]) if k in phase else None for k in range(N)], f)
++        report('added so far mod 2', [A[k] % 2 for k in range(N)], f)
++        report('added so far mod 7', [A[k] % 7 for k in range(N)], f)
++        report('(added mod 7, replaced mod 7)', [(A[k] % 7, Rr[k] % 7) for k in range(N)], f)
++        report('(added so far, replaced so far)', [(A[k], Rr[k]) for k in range(N)], f)
++
++# ======================================================================
++if FORM == 5:
++    sec('F5 id with the past: is the next value a function of (id mod q, current [, previous]) ?')
++    QQ = [2, 3, 4, 7, 14, 49]
++    for fname, f in FEAT.items():
++        print(f'-- target {fname} at n+1')
++        nxt = [f[k + 1] for k in range(N - 1)] + [None]
++        def keys1(q): return [((ID[k] % q) if q else 0, f[k]) if k < N - 1 else None for k in range(N)]
++        def keys2(q): return [((ID[k] % q) if q else 0, f[k], f[k - 1]) if 0 < k < N - 1 else None for k in range(N)]
++        report('current (no id)', keys1(0), nxt)
++        report('current, previous (no id)', keys2(0), nxt)
++        for q in QQ:
++            report(f'id mod {q}, current', keys1(q), nxt)
++            report(f'id mod {q}, current, previous', keys2(q), nxt)
++
++# ======================================================================
++if FORM == 6:
++    sec('F6 the state m_n against the point that represents its own id: m\'(id) = Phi(unrank(id)) (R1) and m\'(n) (R0)')
++    for lab, zz in (('R1 z := id', ID), ('R0 z := n', [a - 2234 for a in ID])):
++        P = [tuple(phi(*unrank_z(z))) for z in zz]
++        dm = [sum(abs(a - b) for a, b in zip(M[k], P[k])) // 2 for k in range(N)]
++        print(f'-- {lab}')
++        print('   d_M(m_n, m\'): min', min(dm), 'max', max(dm), '; distinct values', len(set(dm)), '; distribution', dict(sorted(Counter(dm).items())))
++        diff = Counter(tuple(a - b for a, b in zip(M[k], P[k])) for k in range(N))
++        print('   distinct difference vectors m_n - m\':', len(diff), '; most repeated', diff.most_common(3))
++        TP = [tight(p) for p in P]
++        sh = Counter(len(set(T[k]) & set(TP[k])) for k in range(N))
++        print('   facets tight at both m_n and m\':', dict(sorted(sh.items())))
++        inface = sum(1 for k in range(N) if TP[k] and set(TP[k]) <= set(T[k]))
++        print('   m_n lies on the minimal face of m\' (all facets tight at m\' are tight at m_n):', inface, 'of', sum(1 for t in TP if t), "(m' on the boundary)")
++        report('d_M is a function of id mod 7', [ID[k] % 7 for k in range(N)], dm)
++        anyq = [q for q in QS if consistency([ID[k] % q for k in range(N)], dm)[3] == 0 and consistency([ID[k] % q for k in range(N)], dm)[1] > 0]
++        print('   d_M a function of id mod q for q in:', anyq if anyq else 'none')
++        rp = Counter(len(set(T[k])) - len(set(TP[k])) for k in range(N))
++        print('   (#tight facets at m_n) - (#tight at m\'):', dict(sorted(rp.items())))
+diff --git a/mapping/np13/source_id_steps2.py b/mapping/np13/source_id_steps2.py
+new file mode 100644
+index 0000000..9b88335
+--- /dev/null
++++ b/mapping/np13/source_id_steps2.py
+@@ -0,0 +1,127 @@
++"""The researcher's 4-step plan of 2026-11-30 (second version): base_slot, calendar states, day gaps, selection inside M_t.
++usage: python3 -I id_component/id_steps2.py <step 1..4> <xlsx> <cert.json> <hebrew_timeline_S11.csv> <hebrew_holidays_verified.csv>
++Exact counts and deterministic consistency only."""
++import sys, io, contextlib, runpy, datetime
++from collections import Counter, defaultdict
++STEP = sys.argv[1]; ARGS = sys.argv[2:6]
++sys.argv = ['id_days.py'] + ARGS
++with contextlib.redirect_stdout(io.StringIO()):
++    g = runpy.run_path('id_component/id_days.py')
++G0 = g['g']
++ID, D, X, C, M, T, DIM, wd, cls, hol, tl, nominal = (g[k] for k in ('ID', 'D', 'X', 'C', 'M', 'T', 'DIM', 'wd', 'cls', 'hol', 'tl', 'nominal'))
++rank, jj = G0['rank'], G0['jj']
++N = len(ID); dn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
++FEAT = {'C (ABC)': C, 'Q': [x[0] for x in X], 'Y': [x[5] for x in X], 'rank mod 7': [rank(x) % 7 for x in X],
++        'j': [jj(x, c) for x, c in zip(X, C)], 'C in x': [c in x for x, c in zip(X, C)],
++        'boundary': [len(t) > 0 for t in T], 'dim F': [int(v) for v in DIM]}
++DD = [None] + [(D[k] - D[k - 1]).days for k in range(1, N)]           # Delta d_n (= h of the earlier outputs)
++def sec(s): print('\n==== ' + s)
++def consistency(keys, vals, idx):
++    grp = defaultdict(list)
++    for k in idx:
++        if keys.get(k) is not None and vals.get(k) is not None: grp[keys[k]].append(vals[k])
++    multi = [v for v in grp.values() if len(v) >= 2]
++    bad = sum(1 for v in multi if len(set(v)) > 1)
++    return len(grp), len(multi), len(multi) - bad, bad
++def line(label, keys, vals, idx):
++    nk, nm, cons, bad = consistency(keys, vals, idx)
++    v = 'FUNCTION' if bad == 0 and nm > 0 else ('vacuous' if nm == 0 else 'not a function')
++    print(f'   {label:58s} keys {nk:4d} | repeated {nm:4d} | consistent {cons:4d} | contradictory {bad:4d} -> {v}')
++
++# base_slot: the researcher's definition (n minus added records so far) and the calendar slot index
++added_sofar = []; a = 0
++for k in range(N):
++    if cls[k] == 'added': a += 1
++    added_sofar.append(a)
++BASE = [k - added_sofar[k] for k in range(N)]
++d0 = D[0]
++def slot_index(day):  # number of Tue/Sat days in (d0, day]
++    return sum(1 for t in range(1, (day - d0).days + 1) if (d0 + datetime.timedelta(t)).weekday() in (1, 5))
++CAL = []
++for k in range(N):
++    if wd[k] in (1, 5): CAL.append(slot_index(D[k]))
++    elif cls[k] == 'replaced':
++        a_ = max(i for i in nominal if i < k); nominal_wd = 5 if wd[a_] == 1 else 1
++        CAL.append(slot_index(D[a_] + datetime.timedelta(days=(nominal_wd - wd[a_]) % 7)))
++    else: CAL.append(CAL[-1])                      # added: same slot as the record before it
++
++if STEP == '1':
++    sec('1a base_slot = n - (added records so far)  [researcher\'s definition]; CAL = index of the Tue/Sat calendar slot of the record')
++    TSR = [k for k in range(N) if cls[k] in ('Tue', 'Sat', 'replaced')]
++    slot_day = {k: ('Sat' if (wd[k] == 5 or (cls[k] == 'replaced' and wd[max(i for i in nominal if i < k)] == 1)) else 'Tue') for k in TSR}
++    for lab, B in (('base_slot', BASE), ('CAL', CAL)):
++        agree = Counter((B[k] - B[0]) % 2 == (0 if slot_day[k] == slot_day[0] else 1) for k in TSR)
++        print(f'   {lab}: parity agrees with the Tue/Sat slot of the record in {agree[True]} of {len(TSR)} (Tue, Sat, replaced records)')
++    breaks = [k for k in range(1, N) if BASE[k] - CAL[k] != BASE[k - 1] - CAL[k - 1]]
++    print('   base_slot - CAL changes at', len(breaks), 'records; dates:', [D[k].isoformat() for k in breaks][:40])
++    sec('1b F3 / F5 consistency re-run on base_slot mod 2, base_slot mod 7, CAL mod 2, CAL mod 7')
++    idx = list(range(N)); idxn = list(range(N - 1))
++    for fname, f in FEAT.items():
++        fv = {k: f[k] for k in idx}; nx = {k: f[k + 1] for k in idxn}
++        print(f'-- {fname}')
++        for lab, B in (('base_slot', BASE), ('CAL', CAL)):
++            for q in (2, 7):
++                line(f'F3: {lab} mod {q}', {k: B[k] % q for k in idx}, fv, idx)
++                line(f'F3: ({lab} mod {q}, weekday, Delta d)', {k: (B[k] % q, wd[k], DD[k]) for k in idx if DD[k]}, fv, idx)
++                line(f'F5: next from ({lab} mod {q}, current)', {k: (B[k] % q, f[k]) for k in idxn}, nx, idxn)
++                line(f'F5: next from ({lab} mod {q}, current, previous)', {k: (B[k] % q, f[k], f[k - 1]) for k in idxn if k}, nx, idxn)
++
++if STEP == '2':
++    sec('2a every record classified: regular (Tue/Sat) / replaced (holiday tag on the Hebrew day of the skipped evening, shift in days) / added')
++    rows = []
++    for a_, b_ in zip(nominal, nominal[1:]):
++        for k in range(a_ + 1, b_):
++            if cls[k] == 'replaced':
++                nominal_wd = 5 if wd[a_] == 1 else 1
++                skipped = D[a_] + datetime.timedelta(days=(nominal_wd - wd[a_]) % 7)
++                tag = hol.get(skipped + datetime.timedelta(days=1), []) or ['(no calendar entry)']
++                rows.append((ID[k], D[k].isoformat(), dn[wd[k]], dn[skipped.weekday()], (D[k] - skipped).days, ' / '.join(tag)))
++    print('   replaced records: id, date, weekday, skipped slot, shift (days), calendar entry on the Hebrew day of the skipped evening')
++    for r in rows: print('    ', r)
++    print('   shift distribution:', dict(sorted(Counter(r[4] for r in rows).items())))
++    sec('2b transition laws n -> n+1 separately by the class of record n+1 (regular / replaced / added)')
++    for c in ('regular', 'replaced', 'added'):
++        idxn = [k for k in range(N - 1) if (cls[k + 1] in ('Tue', 'Sat')) == (c == 'regular') and (c == 'regular' or cls[k + 1] == c)]
++        print(f'-- class of n+1 = {c}: {len(idxn)} transitions')
++        for fname, f in FEAT.items():
++            nx = {k: f[k + 1] for k in idxn}
++            line(f'{fname}: next from current', {k: f[k] for k in idxn}, nx, idxn)
++            line(f'{fname}: next from (current, CAL mod 2)', {k: (f[k], CAL[k] % 2) for k in idxn}, nx, idxn)
++
++if STEP == '3':
++    sec('3a the day-gap vector (Delta d_(n-1), Delta d_n) along id, against the Hebrew calendar (variant B)')
++    pairs = Counter((DD[k - 1], DD[k]) for k in range(2, N)); print('   distinct pairs', len(pairs), ':', dict(pairs.most_common()))
++    hk = Counter()
++    for k in range(2, N):
++        onhol = bool(hol.get(D[k] + datetime.timedelta(days=1)))
++        hk[((DD[k - 1], DD[k]) in ((3, 4), (4, 3)), onhol)] += 1
++    print('   (pair is the nominal (3,4)/(4,3), record on a Hebrew holiday day):', dict(sorted(hk.items())))
++    sec('3b C unchanged (C_(n+1) = C_n) against the off-schedule records')
++    eq = [k for k in range(N - 1) if C[k + 1] == C[k]]
++    off = {k for k in range(N) if cls[k] in ('replaced', 'added')}
++    touch = sum(1 for k in eq if k in off or k + 1 in off)
++    print('   steps with C unchanged:', len(eq), '; of them touching an off-schedule record (n or n+1):', touch,
++          '; steps touching an off-schedule record overall:', sum(1 for k in range(N - 1) if k in off or k + 1 in off))
++    print('   C unchanged by step gap (Delta d_(n+1)):', dict(sorted(Counter(DD[k + 1] for k in eq).items())),
++          ' vs all steps:', dict(sorted(Counter(DD[k + 1] for k in range(N - 1)).items())))
++    for lab, keys in (('(Delta d_(n-1), Delta d_n)', {k: (DD[k - 1], DD[k]) for k in range(2, N - 1)}),
++                      ('(Delta d_(n-1), Delta d_n, holiday on n)', {k: (DD[k - 1], DD[k], bool(hol.get(D[k] + datetime.timedelta(days=1)))) for k in range(2, N - 1)})):
++        line(f'C unchanged at n->n+1 from {lab}', keys, {k: C[k + 1] == C[k] for k in range(2, N - 1)}, list(range(2, N - 1)))
++        line(f'C_n from {lab}', keys, {k: C[k] for k in range(2, N - 1)}, list(range(2, N - 1)))
++
++if STEP == '4':
++    sec('4a pigeonhole bound: a rule key -> chosen candidate, with M_t = S for every t (the repository: L1-L4 do not reduce S)')
++    nxt = len(set(map(tuple, M[1:])))
++    for lab, keys in (('(CAL mod 2, class, Delta d)', [(CAL[k] % 2, cls[k], DD[k]) for k in range(1, N)]),
++                      ('(base_slot mod 2, class, Delta d)', [(BASE[k] % 2, cls[k], DD[k]) for k in range(1, N)])):
++        print(f'   key {lab}: {len(set(keys))} distinct values ; distinct next states: {nxt} -> a rule from the key alone can give at most {len(set(keys))} distinct states')
++    sec('4b with the current state in M_t (selection depends on m_n): is the step size d_M = 1/2 |m_(n+1) - m_n|_1, or its sign pattern, a function of the key?')
++    dm = {k: sum(abs(a - b) for a, b in zip(M[k + 1], M[k])) // 2 for k in range(N - 1)}
++    sign = {k: tuple((a > b) - (a < b) for a, b in zip(M[k + 1], M[k])) for k in range(N - 1)}
++    idxn = list(range(N - 1))
++    for lab, keys in (('(CAL mod 2, class of n+1, Delta d_(n+1))', {k: (CAL[k + 1] % 2, cls[k + 1], DD[k + 1]) for k in idxn}),
++                      ('(base_slot mod 2, class of n+1, Delta d_(n+1))', {k: (BASE[k + 1] % 2, cls[k + 1], DD[k + 1]) for k in idxn}),
++                      ('(CAL mod 7, class of n+1, Delta d_(n+1))', {k: (CAL[k + 1] % 7, cls[k + 1], DD[k + 1]) for k in idxn})):
++        line(f'step size d_M from {lab}', keys, dm, idxn)
++        line(f'sign pattern of m_(n+1)-m_n from {lab}', keys, sign, idxn)
++        line(f'j_(n+1) from {lab}', keys, {k: FEAT["j"][k + 1] for k in idxn}, idxn)
+diff --git a/mapping/np13/source_out_F4.txt b/mapping/np13/source_out_F4.txt
+new file mode 100644
+index 0000000..f69a0b6
+--- /dev/null
++++ b/mapping/np13/source_out_F4.txt
+@@ -0,0 +1,58 @@
++
++==== F4 the phase of id (added records so far) and the other counters: do they determine ABC / QWERTY features ?
++-- target C (ABC)
++   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
++   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
++   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
++   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
++   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
++   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent     6 | contradictory   223 -> not a function
++-- target Q
++   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
++   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
++   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
++   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
++   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
++   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent     1 | contradictory   228 -> not a function
++-- target Y
++   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
++   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
++   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
++   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
++   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
++   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent     2 | contradictory   227 -> not a function
++-- target rank mod 7
++   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
++   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
++   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
++   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
++   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
++   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent     8 | contradictory   221 -> not a function
++-- target j
++   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
++   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
++   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
++   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
++   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
++   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent    33 | contradictory   196 -> not a function
++-- target C in x
++   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
++   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
++   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
++   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
++   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     1 | contradictory    46 -> not a function
++   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent    78 | contradictory   151 -> not a function
++-- target boundary
++   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
++   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
++   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
++   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
++   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
++   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent    25 | contradictory   204 -> not a function
++-- target dim F
++   phase of id (Tue/Sat records)                           keys     2 | keys with >=2 records     2 (records  1517) | consistent     0 | contradictory     2 -> not a function
++   (phase, weekday)                                        keys     4 | keys with >=2 records     4 (records  1517) | consistent     0 | contradictory     4 -> not a function
++   added so far mod 2                                      keys     2 | keys with >=2 records     2 (records  1749) | consistent     0 | contradictory     2 -> not a function
++   added so far mod 7                                      keys     7 | keys with >=2 records     7 (records  1749) | consistent     0 | contradictory     7 -> not a function
++   (added mod 7, replaced mod 7)                           keys    47 | keys with >=2 records    47 (records  1749) | consistent     0 | contradictory    47 -> not a function
++   (added so far, replaced so far)                         keys   233 | keys with >=2 records   229 (records  1745) | consistent    12 | contradictory   217 -> not a function
+diff --git a/mapping/np13/source_out_F5.txt b/mapping/np13/source_out_F5.txt
+new file mode 100644
+index 0000000..8ac94a6
+--- /dev/null
++++ b/mapping/np13/source_out_F5.txt
+@@ -0,0 +1,122 @@
++
++==== F5 id with the past: is the next value a function of (id mod q, current [, previous]) ?
++-- target C (ABC) at n+1
++   current (no id)                                         keys     7 | keys with >=2 records     7 (records  1748) | consistent     0 | contradictory     7 -> not a function
++   current, previous (no id)                               keys    49 | keys with >=2 records    49 (records  1747) | consistent     0 | contradictory    49 -> not a function
++   id mod 2, current                                       keys    14 | keys with >=2 records    14 (records  1748) | consistent     0 | contradictory    14 -> not a function
++   id mod 2, current, previous                             keys    98 | keys with >=2 records    98 (records  1747) | consistent     0 | contradictory    98 -> not a function
++   id mod 3, current                                       keys    21 | keys with >=2 records    21 (records  1748) | consistent     0 | contradictory    21 -> not a function
++   id mod 3, current, previous                             keys   147 | keys with >=2 records   147 (records  1747) | consistent     0 | contradictory   147 -> not a function
++   id mod 4, current                                       keys    28 | keys with >=2 records    28 (records  1748) | consistent     0 | contradictory    28 -> not a function
++   id mod 4, current, previous                             keys   196 | keys with >=2 records   196 (records  1747) | consistent     0 | contradictory   196 -> not a function
++   id mod 7, current                                       keys    49 | keys with >=2 records    49 (records  1748) | consistent     0 | contradictory    49 -> not a function
++   id mod 7, current, previous                             keys   341 | keys with >=2 records   331 (records  1737) | consistent     4 | contradictory   327 -> not a function
++   id mod 14, current                                      keys    98 | keys with >=2 records    98 (records  1748) | consistent     0 | contradictory    98 -> not a function
++   id mod 14, current, previous                            keys   632 | keys with >=2 records   494 (records  1609) | consistent    25 | contradictory   469 -> not a function
++   id mod 49, current                                      keys   341 | keys with >=2 records   333 (records  1740) | consistent     4 | contradictory   329 -> not a function
++   id mod 49, current, previous                            keys  1230 | keys with >=2 records   404 (records   921) | consistent    40 | contradictory   364 -> not a function
++-- target Q at n+1
++   current (no id)                                         keys    24 | keys with >=2 records    23 (records  1747) | consistent     0 | contradictory    23 -> not a function
++   current, previous (no id)                               keys   280 | keys with >=2 records   195 (records  1662) | consistent     6 | contradictory   189 -> not a function
++   id mod 2, current                                       keys    47 | keys with >=2 records    41 (records  1742) | consistent     0 | contradictory    41 -> not a function
++   id mod 2, current, previous                             keys   441 | keys with >=2 records   279 (records  1585) | consistent     9 | contradictory   270 -> not a function
++   id mod 3, current                                       keys    67 | keys with >=2 records    58 (records  1739) | consistent     0 | contradictory    58 -> not a function
++   id mod 3, current, previous                             keys   571 | keys with >=2 records   328 (records  1504) | consistent    10 | contradictory   318 -> not a function
++   id mod 4, current                                       keys    85 | keys with >=2 records    74 (records  1737) | consistent     0 | contradictory    74 -> not a function
++   id mod 4, current, previous                             keys   664 | keys with >=2 records   363 (records  1446) | consistent    14 | contradictory   349 -> not a function
++   id mod 7, current                                       keys   141 | keys with >=2 records   118 (records  1725) | consistent     2 | contradictory   116 -> not a function
++   id mod 7, current, previous                             keys   882 | keys with >=2 records   375 (records  1240) | consistent    18 | contradictory   357 -> not a function
++   id mod 14, current                                      keys   250 | keys with >=2 records   200 (records  1698) | consistent     4 | contradictory   196 -> not a function
++   id mod 14, current, previous                            keys  1154 | keys with >=2 records   357 (records   950) | consistent    23 | contradictory   334 -> not a function
++   id mod 49, current                                      keys   627 | keys with >=2 records   404 (records  1525) | consistent     6 | contradictory   398 -> not a function
++   id mod 49, current, previous                            keys  1507 | keys with >=2 records   205 (records   445) | consistent    21 | contradictory   184 -> not a function
++-- target Y at n+1
++   current (no id)                                         keys    25 | keys with >=2 records    24 (records  1747) | consistent     0 | contradictory    24 -> not a function
++   current, previous (no id)                               keys   275 | keys with >=2 records   191 (records  1663) | consistent     3 | contradictory   188 -> not a function
++   id mod 2, current                                       keys    49 | keys with >=2 records    40 (records  1739) | consistent     0 | contradictory    40 -> not a function
++   id mod 2, current, previous                             keys   433 | keys with >=2 records   273 (records  1587) | consistent     7 | contradictory   266 -> not a function
++   id mod 3, current                                       keys    68 | keys with >=2 records    57 (records  1737) | consistent     0 | contradictory    57 -> not a function
++   id mod 3, current, previous                             keys   562 | keys with >=2 records   318 (records  1503) | consistent    13 | contradictory   305 -> not a function
++   id mod 4, current                                       keys    86 | keys with >=2 records    72 (records  1734) | consistent     0 | contradictory    72 -> not a function
++   id mod 4, current, previous                             keys   648 | keys with >=2 records   355 (records  1454) | consistent    11 | contradictory   344 -> not a function
++   id mod 7, current                                       keys   138 | keys with >=2 records   114 (records  1724) | consistent     1 | contradictory   113 -> not a function
++   id mod 7, current, previous                             keys   862 | keys with >=2 records   391 (records  1276) | consistent    11 | contradictory   380 -> not a function
++   id mod 14, current                                      keys   240 | keys with >=2 records   190 (records  1698) | consistent     2 | contradictory   188 -> not a function
++   id mod 14, current, previous                            keys  1118 | keys with >=2 records   385 (records  1014) | consistent    15 | contradictory   370 -> not a function
++   id mod 49, current                                      keys   617 | keys with >=2 records   396 (records  1527) | consistent    13 | contradictory   383 -> not a function
++   id mod 49, current, previous                            keys  1513 | keys with >=2 records   200 (records   434) | consistent    14 | contradictory   186 -> not a function
++-- target rank mod 7 at n+1
++   current (no id)                                         keys     7 | keys with >=2 records     7 (records  1748) | consistent     0 | contradictory     7 -> not a function
++   current, previous (no id)                               keys    49 | keys with >=2 records    49 (records  1747) | consistent     0 | contradictory    49 -> not a function
++   id mod 2, current                                       keys    14 | keys with >=2 records    14 (records  1748) | consistent     0 | contradictory    14 -> not a function
++   id mod 2, current, previous                             keys    98 | keys with >=2 records    98 (records  1747) | consistent     0 | contradictory    98 -> not a function
++   id mod 3, current                                       keys    21 | keys with >=2 records    21 (records  1748) | consistent     0 | contradictory    21 -> not a function
++   id mod 3, current, previous                             keys   147 | keys with >=2 records   147 (records  1747) | consistent     0 | contradictory   147 -> not a function
++   id mod 4, current                                       keys    28 | keys with >=2 records    28 (records  1748) | consistent     0 | contradictory    28 -> not a function
++   id mod 4, current, previous                             keys   196 | keys with >=2 records   196 (records  1747) | consistent     0 | contradictory   196 -> not a function
++   id mod 7, current                                       keys    49 | keys with >=2 records    49 (records  1748) | consistent     0 | contradictory    49 -> not a function
++   id mod 7, current, previous                             keys   341 | keys with >=2 records   336 (records  1742) | consistent     2 | contradictory   334 -> not a function
++   id mod 14, current                                      keys    98 | keys with >=2 records    98 (records  1748) | consistent     0 | contradictory    98 -> not a function
++   id mod 14, current, previous                            keys   637 | keys with >=2 records   495 (records  1605) | consistent    16 | contradictory   479 -> not a function
++   id mod 49, current                                      keys   343 | keys with >=2 records   338 (records  1743) | consistent     3 | contradictory   335 -> not a function
++   id mod 49, current, previous                            keys  1251 | keys with >=2 records   390 (records   886) | consistent    39 | contradictory   351 -> not a function
++-- target j at n+1
++   current (no id)                                         keys     4 | keys with >=2 records     4 (records  1748) | consistent     0 | contradictory     4 -> not a function
++   current, previous (no id)                               keys    15 | keys with >=2 records    15 (records  1747) | consistent     1 | contradictory    14 -> not a function
++   id mod 2, current                                       keys     8 | keys with >=2 records     8 (records  1748) | consistent     0 | contradictory     8 -> not a function
++   id mod 2, current, previous                             keys    29 | keys with >=2 records    27 (records  1745) | consistent     2 | contradictory    25 -> not a function
++   id mod 3, current                                       keys    12 | keys with >=2 records    12 (records  1748) | consistent     1 | contradictory    11 -> not a function
++   id mod 3, current, previous                             keys    41 | keys with >=2 records    38 (records  1744) | consistent     4 | contradictory    34 -> not a function
++   id mod 4, current                                       keys    16 | keys with >=2 records    16 (records  1748) | consistent     0 | contradictory    16 -> not a function
++   id mod 4, current, previous                             keys    54 | keys with >=2 records    48 (records  1741) | consistent     4 | contradictory    44 -> not a function
++   id mod 7, current                                       keys    28 | keys with >=2 records    26 (records  1746) | consistent     1 | contradictory    25 -> not a function
++   id mod 7, current, previous                             keys    87 | keys with >=2 records    75 (records  1735) | consistent    10 | contradictory    65 -> not a function
++   id mod 14, current                                      keys    53 | keys with >=2 records    49 (records  1744) | consistent     3 | contradictory    46 -> not a function
++   id mod 14, current, previous                            keys   151 | keys with >=2 records   117 (records  1713) | consistent    14 | contradictory   103 -> not a function
++   id mod 49, current                                      keys   162 | keys with >=2 records   135 (records  1721) | consistent    13 | contradictory   122 -> not a function
++   id mod 49, current, previous                            keys   378 | keys with >=2 records   252 (records  1621) | consistent    37 | contradictory   215 -> not a function
++-- target C in x at n+1
++   current (no id)                                         keys     2 | keys with >=2 records     2 (records  1748) | consistent     0 | contradictory     2 -> not a function
++   current, previous (no id)                               keys     4 | keys with >=2 records     4 (records  1747) | consistent     0 | contradictory     4 -> not a function
++   id mod 2, current                                       keys     4 | keys with >=2 records     4 (records  1748) | consistent     0 | contradictory     4 -> not a function
++   id mod 2, current, previous                             keys     8 | keys with >=2 records     8 (records  1747) | consistent     0 | contradictory     8 -> not a function
++   id mod 3, current                                       keys     6 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
++   id mod 3, current, previous                             keys    12 | keys with >=2 records    12 (records  1747) | consistent     0 | contradictory    12 -> not a function
++   id mod 4, current                                       keys     8 | keys with >=2 records     8 (records  1748) | consistent     0 | contradictory     8 -> not a function
++   id mod 4, current, previous                             keys    16 | keys with >=2 records    16 (records  1747) | consistent     0 | contradictory    16 -> not a function
++   id mod 7, current                                       keys    14 | keys with >=2 records    14 (records  1748) | consistent     0 | contradictory    14 -> not a function
++   id mod 7, current, previous                             keys    28 | keys with >=2 records    28 (records  1747) | consistent     0 | contradictory    28 -> not a function
++   id mod 14, current                                      keys    28 | keys with >=2 records    28 (records  1748) | consistent     0 | contradictory    28 -> not a function
++   id mod 14, current, previous                            keys    56 | keys with >=2 records    54 (records  1745) | consistent     4 | contradictory    50 -> not a function
++   id mod 49, current                                      keys    98 | keys with >=2 records    97 (records  1747) | consistent    12 | contradictory    85 -> not a function
++   id mod 49, current, previous                            keys   183 | keys with >=2 records   158 (records  1722) | consistent    49 | contradictory   109 -> not a function
++-- target boundary at n+1
++   current (no id)                                         keys     2 | keys with >=2 records     2 (records  1748) | consistent     0 | contradictory     2 -> not a function
++   current, previous (no id)                               keys     4 | keys with >=2 records     4 (records  1747) | consistent     0 | contradictory     4 -> not a function
++   id mod 2, current                                       keys     4 | keys with >=2 records     4 (records  1748) | consistent     0 | contradictory     4 -> not a function
++   id mod 2, current, previous                             keys     8 | keys with >=2 records     8 (records  1747) | consistent     0 | contradictory     8 -> not a function
++   id mod 3, current                                       keys     6 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
++   id mod 3, current, previous                             keys    12 | keys with >=2 records    12 (records  1747) | consistent     0 | contradictory    12 -> not a function
++   id mod 4, current                                       keys     8 | keys with >=2 records     8 (records  1748) | consistent     0 | contradictory     8 -> not a function
++   id mod 4, current, previous                             keys    16 | keys with >=2 records    16 (records  1747) | consistent     0 | contradictory    16 -> not a function
++   id mod 7, current                                       keys    14 | keys with >=2 records    14 (records  1748) | consistent     0 | contradictory    14 -> not a function
++   id mod 7, current, previous                             keys    28 | keys with >=2 records    28 (records  1747) | consistent     0 | contradictory    28 -> not a function
++   id mod 14, current                                      keys    28 | keys with >=2 records    28 (records  1748) | consistent     0 | contradictory    28 -> not a function
++   id mod 14, current, previous                            keys    56 | keys with >=2 records    56 (records  1747) | consistent     0 | contradictory    56 -> not a function
++   id mod 49, current                                      keys    98 | keys with >=2 records    98 (records  1748) | consistent     0 | contradictory    98 -> not a function
++   id mod 49, current, previous                            keys   196 | keys with >=2 records   196 (records  1747) | consistent     2 | contradictory   194 -> not a function
++-- target dim F at n+1
++   current (no id)                                         keys     6 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
++   current, previous (no id)                               keys    27 | keys with >=2 records    27 (records  1747) | consistent     2 | contradictory    25 -> not a function
++   id mod 2, current                                       keys    12 | keys with >=2 records    12 (records  1748) | consistent     0 | contradictory    12 -> not a function
++   id mod 2, current, previous                             keys    52 | keys with >=2 records    47 (records  1742) | consistent     4 | contradictory    43 -> not a function
++   id mod 3, current                                       keys    18 | keys with >=2 records    17 (records  1747) | consistent     1 | contradictory    16 -> not a function
++   id mod 3, current, previous                             keys    73 | keys with >=2 records    61 (records  1735) | consistent     7 | contradictory    54 -> not a function
++   id mod 4, current                                       keys    23 | keys with >=2 records    22 (records  1747) | consistent     0 | contradictory    22 -> not a function
++   id mod 4, current, previous                             keys    94 | keys with >=2 records    79 (records  1732) | consistent     3 | contradictory    76 -> not a function
++   id mod 7, current                                       keys    39 | keys with >=2 records    37 (records  1746) | consistent     2 | contradictory    35 -> not a function
++   id mod 7, current, previous                             keys   147 | keys with >=2 records   125 (records  1725) | consistent    13 | contradictory   112 -> not a function
++   id mod 14, current                                      keys    75 | keys with >=2 records    68 (records  1741) | consistent     3 | contradictory    65 -> not a function
++   id mod 14, current, previous                            keys   260 | keys with >=2 records   190 (records  1677) | consistent    28 | contradictory   162 -> not a function
++   id mod 49, current                                      keys   223 | keys with >=2 records   189 (records  1714) | consistent    18 | contradictory   171 -> not a function
++   id mod 49, current, previous                            keys   596 | keys with >=2 records   374 (records  1525) | consistent    54 | contradictory   320 -> not a function
+-- 
+2.43.0
+

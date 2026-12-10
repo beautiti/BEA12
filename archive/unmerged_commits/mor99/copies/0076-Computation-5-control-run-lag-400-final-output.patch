@@ -1,0 +1,89 @@
+From 070bcb6403422cc30fefadfb3291f90c57260e31 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 13:17:32 +0000
+Subject: [PATCH 076/100] Computation 5 control run (lag 400): final output
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel33/SUPERVISOR_LOG.md                     |  1 +
+ .../computations/f5_control_lag400_out.txt    | 57 +++++++++++++++++++
+ 2 files changed, 58 insertions(+)
+
+diff --git a/angel33/SUPERVISOR_LOG.md b/angel33/SUPERVISOR_LOG.md
+index 39bb01b..94e4660 100644
+--- a/angel33/SUPERVISOR_LOG.md
++++ b/angel33/SUPERVISOR_LOG.md
+@@ -25,3 +25,4 @@
+ | 2026-12-01 22:55 | limit run2 סיים. נשמרו LIMIT_RUN2_REPORT.md, LIMIT_RUN2_RECORD.md ו-computations 01–10 (כולם DONE). |
+ | 2026-12-01 22:55 | תיקון בדוח של Claude: הביקורת של id mod q (‏i1 §3) הייתה פגומה. limit זיהה זאת. |
+ | 2026-12-02 13:02 | ריצת הבקרה של חישוב 5 (LAG=400) נקטעה בהפעלה מחדש של המכונה. הפלט החלקי סומן INTERRUPTED, והריצה הופעלה מחדש. |
++| 2026-12-02 13:17 | ריצת הבקרה של חישוב 5 (LAG=400) הסתיימה (DONE): 29,761 מועמדים ו-15,528 כללים שעברו. בריצה האמיתית: 29,979 ו-15,510. |
+diff --git a/angel33/s11_feasible/computations/f5_control_lag400_out.txt b/angel33/s11_feasible/computations/f5_control_lag400_out.txt
+index c979663..35239d1 100644
+--- a/angel33/s11_feasible/computations/f5_control_lag400_out.txt
++++ b/angel33/s11_feasible/computations/f5_control_lag400_out.txt
+@@ -2,3 +2,60 @@ S11 records 1749; training steps i in [50,1164] (1115), walk-forward test steps
+ |F0| = 16222857
+ CONTROL RUN: every feature is taken from record i-400 (circular shift inside S11), so it carries no information about record i+1 beyond chance
+ features: 669  targets: 10
++candidate rules tighter than the unconditional training bound: 29761
++accepted by walk-forward (0 violations on the test third, >=1 triggered test step, removes states from F0): 15528
++unconditional training bounds (control) and their walk-forward violations on the test third:
++  m0: [0,6] violations on test = 0
++  m1: [0,20] violations on test = 0
++  m2: [0,25] violations on test = 0
++  m3: [0,26] violations on test = 0
++  m4: [0,24] violations on test = 0
++  m5: [1,25] violations on test = 1
++  m6: [1,22] violations on test = 0
++  m7: [0,24] violations on test = 1
++  C: [1,7] violations on test = 0
++  j: [0,3] violations on test = 0
++top accepted rules by number of F0 states removed (removed, feature, cond, θ, target, side, bound, train support, test triggered):
++   (699692, 'W26_m1', 'ge', 120.0, 'm6', 'upper', 14, 119, 2)
++   (699692, 'W25_m6', 'le', 104.0, 'm6', 'upper', 14, 114, 11)
++   (699692, 'W24_m6', 'le', 100.0, 'm6', 'upper', 14, 123, 15)
++   (699692, 'W22_m5', 'le', 90.0, 'm6', 'upper', 14, 120, 13)
++   (699692, 'W22_m1', 'ge', 104.0, 'm6', 'upper', 14, 119, 5)
++   (699692, 'W20_m5', 'le', 80.0, 'm6', 'upper', 14, 114, 13)
++   (675712, 'W30_j2', 'ge', 5.0, 'm2', 'upper', 13, 116, 1)
++   (587777, 'W48_m3', 'ge', 299.0, 'm1', 'upper', 11, 119, 23)
++   (587777, 'W47_m3', 'ge', 293.0, 'm1', 'upper', 11, 118, 24)
++   (587777, 'W46_m3', 'ge', 287.0, 'm1', 'upper', 11, 114, 27)
++   (587777, 'W45_m3', 'ge', 281.0, 'm1', 'upper', 11, 119, 29)
++   (587777, 'W43_m3', 'ge', 270.6, 'm1', 'upper', 11, 112, 25)
++   (587777, 'W22_m1', 'le', 56.0, 'm1', 'upper', 11, 117, 63)
++   (587777, 'W21_m1', 'le', 54.0, 'm1', 'upper', 11, 127, 76)
++   (587777, 'W15_m1', 'le', 37.0, 'm1', 'upper', 11, 120, 71)
++   (519544, 'W37_m3', 'ge', 237.0, 'm5', 'upper', 15, 116, 17)
++   (519544, 'W36_m3', 'ge', 231.60000000000002, 'm5', 'upper', 15, 112, 14)
++   (519544, 'W35_m3', 'ge', 225.0, 'm5', 'upper', 15, 116, 21)
++   (519544, 'W34_m3', 'ge', 219.0, 'm5', 'upper', 15, 113, 22)
++   (515956, 'W49_m5', 'ge', 303.0, 'm6', 'upper', 15, 115, 97)
++   (515956, 'W40_m6', 'le', 174.0, 'm6', 'upper', 15, 116, 8)
++   (515956, 'W24_m5', 'le', 99.0, 'm6', 'upper', 15, 124, 16)
++   (515956, 'W23_m1', 'ge', 108.0, 'm6', 'upper', 15, 117, 6)
++   (515956, 'W19_m6', 'le', 78.0, 'm6', 'upper', 15, 122, 21)
++   (515956, 'W18_m6', 'le', 73.0, 'm6', 'upper', 15, 113, 28)
++   (515956, 'W18_m1', 'ge', 87.0, 'm6', 'upper', 15, 115, 8)
++   (515956, 'W12_m4', 'ge', 83.0, 'm6', 'upper', 15, 120, 53)
++   (515547, 'W5_m0', 'ge', 15.0, 'm4', 'upper', 15, 121, 69)
++   (515547, 'W26_m2', 'le', 93.4, 'm4', 'upper', 15, 112, 19)
++   (515547, 'W19_m2', 'le', 65.0, 'm4', 'upper', 15, 113, 17)
++   (515547, 'W17_m2', 'le', 57.0, 'm4', 'upper', 15, 119, 17)
++   (477389, 'U50_u4', 'le', 0.12611111111112677, 'm3', 'upper', 15, 113, 54)
++   (374094, 'W7_m5', 'le', 23.0, 'm6', 'upper', 16, 119, 28)
++   (374094, 'W7_m4', 'ge', 53.0, 'm6', 'upper', 16, 122, 48)
++   (374094, 'W6_m4', 'ge', 46.0, 'm6', 'upper', 16, 123, 51)
++   (374094, 'W5_m4', 'ge', 39.0, 'm6', 'upper', 16, 124, 55)
++   (374094, 'W34_m4', 'ge', 216.0, 'm6', 'upper', 16, 119, 30)
++   (374094, 'W33_m4', 'ge', 210.0, 'm6', 'upper', 16, 119, 30)
++   (374094, 'W31_m4', 'ge', 197.0, 'm6', 'upper', 16, 119, 38)
++   (374094, 'W30_m4', 'ge', 192.0, 'm6', 'upper', 16, 122, 33)
++accepted rules per target: {'m6': 1916, 'm2': 3235, 'm1': 1210, 'm5': 1577, 'm4': 4547, 'm3': 1280, 'm7': 1643, 'j': 120}
++DONE
++DONE exit=0
+-- 
+2.43.0
+

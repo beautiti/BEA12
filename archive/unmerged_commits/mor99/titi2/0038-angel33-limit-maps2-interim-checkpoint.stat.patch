@@ -1,0 +1,105 @@
+From 23809a4a0c59d875536c0dc083eca08e5a9a383c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 08:17:25 +0000
+Subject: [PATCH] angel33/limit: maps2 interim checkpoint
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa4Uw6PSd9FwstGsaHr
+
+ angel33/limit/maps2/LOG.md                    |   119 +
+ angel33/limit/maps2/code/common.py            |   151 +
+ angel33/limit/maps2/code/engine.py            |   117 +
+ angel33/limit/maps2/code/logrun.py            |    26 +
+ angel33/limit/maps2/code/m1.py                |   150 +
+ angel33/limit/maps2/code/m2.py                |   138 +
+ angel33/limit/maps2/code/m3.py                |    98 +
+ angel33/limit/maps2/code/rerun_and_verify.sh  |    10 +
+ angel33/limit/maps2/code/states.py            |    22 +
+ angel33/limit/maps2/out/SHA256SUMS            |    37 +
+ angel33/limit/maps2/out/m1/m1_S1.json         | 19962 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/limit/maps2/out/m1/m1_S10.json        | 21027 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/limit/maps2/out/m1/m1_S11.json        | 27119 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/limit/maps2/out/m1/m1_S2.json         |  7771 ++++++++++++++++++++++++++++++++++++++
+ angel33/limit/maps2/out/m1/m1_S3.json         | 29966 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/limit/maps2/out/m1/m1_S4.json         | 21221 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/limit/maps2/out/m1/m1_S5.json         | 20066 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/limit/maps2/out/m1/m1_S6.json         | 17673 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/limit/maps2/out/m1/m1_S7.json         | 19909 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/limit/maps2/out/m1/m1_S8.json         | 20296 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/limit/maps2/out/m1/m1_S9.json         | 25466 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ angel33/limit/maps2/out/m1/m1_boundaries.json |   636 ++++
+ angel33/limit/maps2/out/m1/m1_summary.json    |   165 +
+ angel33/limit/maps2/out/m2/m2_S1.json         |   215 ++
+ angel33/limit/maps2/out/m2/m2_S10.json        |   205 +
+ angel33/limit/maps2/out/m2/m2_S11.json        |   206 +
+ angel33/limit/maps2/out/m2/m2_S2.json         |    89 +
+ angel33/limit/maps2/out/m2/m2_S3.json         |   215 ++
+ angel33/limit/maps2/out/m2/m2_S4.json         |   215 ++
+ angel33/limit/maps2/out/m2/m2_S5.json         |   215 ++
+ angel33/limit/maps2/out/m2/m2_S6.json         |   215 ++
+ angel33/limit/maps2/out/m2/m2_S7.json         |   215 ++
+ angel33/limit/maps2/out/m2/m2_S8.json         |   215 ++
+ angel33/limit/maps2/out/m2/m2_S9.json         |   208 +
+ angel33/limit/maps2/out/m2/m2_summary.json    |   222 ++
+ angel33/limit/maps2/out/m3/m3_S1.json         |  1005 +++++
+ angel33/limit/maps2/out/m3/m3_S10.json        |  1293 +++++++
+ angel33/limit/maps2/out/m3/m3_S11.json        |  1731 +++++++++
+ angel33/limit/maps2/out/m3/m3_S2.json         |   369 ++
+ angel33/limit/maps2/out/m3/m3_S3.json         |  1077 ++++++
+ angel33/limit/maps2/out/m3/m3_S4.json         |  1365 +++++++
+ angel33/limit/maps2/out/m3/m3_S5.json         |  1425 +++++++
+ angel33/limit/maps2/out/m3/m3_S6.json         |  1353 +++++++
+ angel33/limit/maps2/out/m3/m3_S7.json         |  1419 +++++++
+ angel33/limit/maps2/out/m3/m3_S8.json         |  1377 +++++++
+ angel33/limit/maps2/out/m3/m3_S9.json         |  1473 ++++++++
+ angel33/limit/maps2/out/m3/m3_summary.json    |  7308 +++++++++++++++++++++++++++++++++++
+ 47 files changed, 255775 insertions(+)
+ create mode 100644 angel33/limit/maps2/LOG.md
+ create mode 100644 angel33/limit/maps2/code/common.py
+ create mode 100644 angel33/limit/maps2/code/engine.py
+ create mode 100644 angel33/limit/maps2/code/logrun.py
+ create mode 100644 angel33/limit/maps2/code/m1.py
+ create mode 100644 angel33/limit/maps2/code/m2.py
+ create mode 100644 angel33/limit/maps2/code/m3.py
+ create mode 100755 angel33/limit/maps2/code/rerun_and_verify.sh
+ create mode 100644 angel33/limit/maps2/code/states.py
+ create mode 100644 angel33/limit/maps2/out/SHA256SUMS
+ create mode 100644 angel33/limit/maps2/out/m1/m1_S1.json
+ create mode 100644 angel33/limit/maps2/out/m1/m1_S10.json
+ create mode 100644 angel33/limit/maps2/out/m1/m1_S11.json
+ create mode 100644 angel33/limit/maps2/out/m1/m1_S2.json
+ create mode 100644 angel33/limit/maps2/out/m1/m1_S3.json
+ create mode 100644 angel33/limit/maps2/out/m1/m1_S4.json
+ create mode 100644 angel33/limit/maps2/out/m1/m1_S5.json
+ create mode 100644 angel33/limit/maps2/out/m1/m1_S6.json
+ create mode 100644 angel33/limit/maps2/out/m1/m1_S7.json
+ create mode 100644 angel33/limit/maps2/out/m1/m1_S8.json
+ create mode 100644 angel33/limit/maps2/out/m1/m1_S9.json
+ create mode 100644 angel33/limit/maps2/out/m1/m1_boundaries.json
+ create mode 100644 angel33/limit/maps2/out/m1/m1_summary.json
+ create mode 100644 angel33/limit/maps2/out/m2/m2_S1.json
+ create mode 100644 angel33/limit/maps2/out/m2/m2_S10.json
+ create mode 100644 angel33/limit/maps2/out/m2/m2_S11.json
+ create mode 100644 angel33/limit/maps2/out/m2/m2_S2.json
+ create mode 100644 angel33/limit/maps2/out/m2/m2_S3.json
+ create mode 100644 angel33/limit/maps2/out/m2/m2_S4.json
+ create mode 100644 angel33/limit/maps2/out/m2/m2_S5.json
+ create mode 100644 angel33/limit/maps2/out/m2/m2_S6.json
+ create mode 100644 angel33/limit/maps2/out/m2/m2_S7.json
+ create mode 100644 angel33/limit/maps2/out/m2/m2_S8.json
+ create mode 100644 angel33/limit/maps2/out/m2/m2_S9.json
+ create mode 100644 angel33/limit/maps2/out/m2/m2_summary.json
+ create mode 100644 angel33/limit/maps2/out/m3/m3_S1.json
+ create mode 100644 angel33/limit/maps2/out/m3/m3_S10.json
+ create mode 100644 angel33/limit/maps2/out/m3/m3_S11.json
+ create mode 100644 angel33/limit/maps2/out/m3/m3_S2.json
+ create mode 100644 angel33/limit/maps2/out/m3/m3_S3.json
+ create mode 100644 angel33/limit/maps2/out/m3/m3_S4.json
+ create mode 100644 angel33/limit/maps2/out/m3/m3_S5.json
+ create mode 100644 angel33/limit/maps2/out/m3/m3_S6.json
+ create mode 100644 angel33/limit/maps2/out/m3/m3_S7.json
+ create mode 100644 angel33/limit/maps2/out/m3/m3_S8.json
+ create mode 100644 angel33/limit/maps2/out/m3/m3_S9.json
+ create mode 100644 angel33/limit/maps2/out/m3/m3_summary.json
+
+[Kim3 archive note] Full diff omitted: patch exceeded 2 MB (4335768 bytes). Commit 23809a4a0c59d875536c0dc083eca08e5a9a383c remains reachable on its live remote branch; recover with: git format-patch -1 23809a4a0c59d875536c0dc083eca08e5a9a383c

@@ -1,0 +1,18 @@
+# `investigation8_v5_audit/rerun/out` (12 קבצים)
+
+[חזרה למפה](../FILES_MAP.md)
+
+| # | קובץ | סוג | גודל | commit אחרון |
+|---|---|---|---|---|
+| 1 | [01_states.csv](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/investigation8_v5_audit/rerun/out/01_states.csv) | נתונים | 121.1 KB | 2026-11-21 ‏`91c5d69` investigation8_v5_audit: independent rerun workspace (in progress) |
+| 2 | [03_P128.json](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/investigation8_v5_audit/rerun/out/03_P128.json) | פלט/נתונים | 101.3 KB | 2026-11-21 ‏`91c5d69` investigation8_v5_audit: independent rerun workspace (in progress) |
+| 3 | [05_permutations.npz](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/investigation8_v5_audit/rerun/out/05_permutations.npz) | .npz | 13.3 MB | 2026-11-21 ‏`91c5d69` investigation8_v5_audit: independent rerun workspace (in progress) |
+| 4 | [06_state_geometry.json](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/investigation8_v5_audit/rerun/out/06_state_geometry.json) | פלט/נתונים | 564.7 KB | 2026-11-21 ‏`91c5d69` investigation8_v5_audit: independent rerun workspace (in progress) |
+| 5 | [07_facets_boundary.json](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/investigation8_v5_audit/rerun/out/07_facets_boundary.json) | פלט/נתונים | 21.0 KB | 2026-11-21 ‏`91c5d69` investigation8_v5_audit: independent rerun workspace (in progress) |
+| 6 | [08_hulls_barycenter.json](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/investigation8_v5_audit/rerun/out/08_hulls_barycenter.json) | פלט/נתונים | 37.9 KB | 2026-11-21 ‏`a233b1f` v5 audit: full no-timeout rerun of agent's 08 (192/192 identical), compare updat |
+| 7 | [09_steps_lags.json](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/investigation8_v5_audit/rerun/out/09_steps_lags.json) | פלט/נתונים | 238.0 KB | 2026-11-21 ‏`d12acac` investigation8_v5_audit: rerun of 07,09,10,12,13,14 reproduces agent outputs exa |
+| 8 | [10_skeleton.json](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/investigation8_v5_audit/rerun/out/10_skeleton.json) | פלט/נתונים | 12.7 KB | 2026-11-21 ‏`d12acac` investigation8_v5_audit: rerun of 07,09,10,12,13,14 reproduces agent outputs exa |
+| 9 | [11_cells_fibers_rho.json](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/investigation8_v5_audit/rerun/out/11_cells_fibers_rho.json) | פלט/נתונים | 56.4 KB | 2026-11-22 ‏`aad8988` v6: owner's gate rule (08_gate, verdict A; 2 borderline items documented); v5 au |
+| 10 | [12_transition_operator.json](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/investigation8_v5_audit/rerun/out/12_transition_operator.json) | פלט/נתונים | 7.1 KB | 2026-11-21 ‏`d12acac` investigation8_v5_audit: rerun of 07,09,10,12,13,14 reproduces agent outputs exa |
+| 11 | [13_theta_caseB.json](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/investigation8_v5_audit/rerun/out/13_theta_caseB.json) | פלט/נתונים | 3.1 KB | 2026-11-21 ‏`d12acac` investigation8_v5_audit: rerun of 07,09,10,12,13,14 reproduces agent outputs exa |
+| 12 | [14_feedback_caseC.json](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/investigation8_v5_audit/rerun/out/14_feedback_caseC.json) | פלט/נתונים | 4.1 KB | 2026-11-21 ‏`d12acac` investigation8_v5_audit: rerun of 07,09,10,12,13,14 reproduces agent outputs exa |

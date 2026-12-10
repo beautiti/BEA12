@@ -1,0 +1,202 @@
+From 56f4436118dd3f30b34c18348581d5c0333d9306 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 10:33:28 +0000
+Subject: [PATCH 50/72] Read CLAUDE_RUN3B and owner brief run3b (owner items
+ O28-O35); raw checks (time-key conflicts, C memory k=1..8)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/sources_inventory/FULL_LIST.tsv       | 17 +++++++++++++
+ mapping/sources_inventory/FULL_LIST.tsv.sig   |  2 +-
+ mapping/sources_inventory/build_full_list.py  |  2 ++
+ .../sources_inventory/build_full_list.py.sig  |  2 +-
+ mapping/sources_inventory/check_run3b.py      | 25 +++++++++++++++++++
+ mapping/sources_inventory/check_run3b.py.sig  |  1 +
+ mapping/sources_inventory/check_run3b_out.txt | 14 +++++++++++
+ .../sources_inventory/check_run3b_out.txt.sig |  1 +
+ mapping/sources_inventory/owner_items.tsv     |  8 ++++++
+ mapping/sources_inventory/owner_items.tsv.sig |  2 +-
+ mapping/sources_inventory/run3b_items.tsv     | 10 ++++++++
+ mapping/sources_inventory/run3b_items.tsv.sig |  1 +
+ 12 files changed, 82 insertions(+), 3 deletions(-)
+ create mode 100644 mapping/sources_inventory/check_run3b.py
+ create mode 100644 mapping/sources_inventory/check_run3b.py.sig
+ create mode 100644 mapping/sources_inventory/check_run3b_out.txt
+ create mode 100644 mapping/sources_inventory/check_run3b_out.txt.sig
+ create mode 100644 mapping/sources_inventory/run3b_items.tsv
+ create mode 100644 mapping/sources_inventory/run3b_items.tsv.sig
+
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv b/mapping/sources_inventory/FULL_LIST.tsv
+index fc0ca99..2c66410 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv
++++ b/mapping/sources_inventory/FULL_LIST.tsv
+@@ -59,6 +59,14 @@ O24	owner_items.tsv (owner text)	pasted piecewise_combinatorial_outputs (blob c8
+ O25	owner_items.tsv (owner text)	pasted tightenings_meta_mechanisms (blob c5585ce1db)	owner text (שלך)	4,558	three kinds of tightening: edge, internal, sweeping/global; four meta-mechanisms: inertia (r≈0.53), Δz momentum/repulsion (r≈−0.47), time drift (r≈−0.27), bottom-to-top gradient	numbers are the z/dz figures of O23; raw values in O23. Classification into 3 tightenings / 4 mechanisms is a statement of the text, not computable.
+ O26	owner_items.tsv (owner text)	investigation7/spec_frozen.json (blob 6187f0b395), status 'APPROVED by the user: every item runs exactly as written'	owner text (שלך)	S11 1,749 / FULL 4,558	datasets: S11 = 1,749 records after the last record with Abc > 7; FULL = all 4,558. Law criteria: 'law iff consistent' (3.3a), 'raw gain > log2(R)' with R = combinations actually tried (MDL with selection cost), 'law iff shorter' on second-half refit (9)	raw check: last Abc>7 is id 2233 on 2011-03-01; 1,749 records after it = S11 rows of the S-partition input. Items 0.1–10 are computation specs (clocks C1–C5, projections, classes 2.1–2.10, 3.1–7.3) — listed in the file, not laws.
+ O27	owner_items.tsv (owner text)	05_UNIT_MAP_ALL_INFORMATION.md part ב, l.245–277 (blob fd07457e24): 'המידע שמסרת בהודעות הקודמות (יחידות U)'	owner text (שלך)	S11 and W328 (last 328 records of S11)	U1–U27, e.g. U1 'כל רשומה נופלת בשלישי או בשבת. אם יש מועד או חג עברי, הרשומה מוזזת'; U13 'השעה 23:00–23:40, כהנחה שלך'; U26 'לא חייב להיות חוק גלובלי אחד אחיד'; U27 'המידע הוא עובדה סופית ומוחלטת, ולא הנחה לאימות'	owner information as recorded by that document (not the owner's verbatim messages). Raw checks of U5, U6, U11, U12, U15 in doc_claims_raw_checks.tsv: 4 exact, U12 differs by one record.
++O28	owner_items.tsv (owner text)	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	owner text (שלך)	S1–S11 (4,558)	את המערכת שלי היא סה״כ כול האוכלוסין S1-S11 באופן מלא וסופי .. / שיחבר בין בין המבנים S1-S11 - סה״כ כול המידע של סה״כ המערכת באופן מלא ולא עבור משטר !	owner scope: the system = all S1–S11 jointly, not per regime; "עד היום חקרתי אך ורק את מבנה S11"
++O29	owner_items.tsv (owner text)	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	owner text (שלך)	S1–S11	תחומי הכיסוי היו סטטיסטיקה והסתברות - מה שאינו רלוונטי מאחר המערכת היא אלגברית קומבינטורית גיאומטרית - והכי חשוב מערכת דטרמיניסטית	owner characterisation of the system: algebraic-combinatorial-geometric, deterministic; statistics/probability not relevant
++O30	owner_items.tsv (owner text)	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	owner text (שלך)	S1–S11	שלושת החוקים הם חוקי המערכת: ב-S1–S7 המשבצת היחידה היא שלישי. ב-S8–S11 יש שתי משבצות, שלישי ושבת. בכל המערכת: 3,775 מעברים נומינליים ו-772 מוזזים. 4,163 רשומות regular, ‏198 added ו-197 replaced. ב-S1–S3 אין אף הזזה.	RAW: nominal 3,775 / shifted 772 (757 day shifts + 15 breaks); classes 4,163/198/197; S1–S3 day shifts 0 (S3 has 2 breaks) — all reproduced (check_limit_run2)
++O31	owner_items.tsv (owner text)	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	owner text (שלך)	S1–S11 by regime	C: הזהות z mod K = C−1 מתקיימת בכל 4,558 הרשומות. R ≥ C, ולכן גם j ≤ 3, מתקיים רק ב-S10 וב-S11. ב-S9 החסם הוא x₅, כי יש שתי רשומות עם j=4. במשטרים מסוג I אין ל-C חסם בתוך השרשרת.	RAW: z mod K = C−1 4,558/4,558 (identity of z); R ≥ C S10 221/221, S11 1,749/1,749, S9 547/549 (two records j = 4), S9 C ≤ x₅ 549/549; type I C ∉ x 2,036/2,036 — reproduced
++O32	owner_items.tsv (owner text)	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	owner text (שלך)	S1–S11 (two id periods)	id: סופר רשומות ולא ימים, בשתי התקופות שלו. על פני כל הפסקה בתוך שנה הוא עולה ב-1. החריג היחיד הוא המספר 9540, שחסר.	RAW: within-regime id steps +1 4,515, year resets 30, one +2 (9539→9541, 1995, on a 14-day break), period change 9934→1035 (1999-08-31); formula 100·yy + r / n − 575 holds 4,546/4,558, 12 exceptions all 1995 after 9540 — reproduced
++O33	owner_items.tsv (owner text)	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	owner text (שלך)	S1–S11	השעה: 23:00	owner states the hour as 23:00 (no hour field in the raw file). Side by side: O27/U13 "השעה 23:00–23:40, כהנחה שלך"; RUN3B: hour/calendar convention in S1–S5 unknown
++O34	owner_items.tsv (owner text)	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	owner text (שלך)	S1–S11	*** מי מעביר מידע בפועל מרשומה n לרשומה n+1.*** ***מי מעביר מידע בפועל מנקודה לנקודה במרחב הסימפלקס*** ***מה החוקים הדינמיים של המערכת***	owner research questions for run 3b; answers recorded in LR-* (LIMIT_RUN2) and R3B-* (CLAUDE_RUN3B), which disagree on the number of dynamic laws (3 vs 1)
++O35	owner_items.tsv (owner text)	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	owner text (שלך)	S1–S11	table of claims the owner gave to be decided (component / information / status): t selects Ω_n …; השעה בוחרת את היום העברי: גרסה B, כלומר התאריך ועוד יום …; id …; x מגביל את C …; C מיקום בתוך Ω_n; claims C→x, weekday→C ("לא ידוע"), id mod q→C ("לא ידוע יש לבדוק בפועל"); channels table	owner definition of "version B": Hebrew day = civil date + 1 (this is the evening reading I used in check_audit77 / check_limit_run2 — so my reading coincides with the owner wording)
+ CL-U001	coverage_ledger.tsv (all units, status as written)	Mor:modest-cray-17n6ig:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/system_model/coverage_ledger.tsv ← usermsg 0002 (export complete_export/A_conversation.../user_messages)	הגדרת משתמשת	(none written)	המערכת אינה הגרלה; כל קישור להגרלה מחייב הוכחה מהקורפוס	-
+ CL-U002	coverage_ledger.tsv (all units, status as written)	Mor:modest-cray-17n6ig:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/system_model/coverage_ledger.tsv ← usermsg 0004	הגדרת משתמשת	(none written)	המערכת דטרמיניסטית	-
+ CL-U003	coverage_ledger.tsv (all units, status as written)	Mor:modest-cray-17n6ig:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/system_model/coverage_ledger.tsv ← usermsg 0006	הגדרת משתמשת	(none written)	המטרה: לזהות את הצעד הבא / הצירוף הבא; המערכת מתקיימת במרחב	-
+@@ -21683,3 +21691,12 @@ LR-Q2	limit_run2_items.tsv (read; checked on raw)	C__LIMIT_RUN2_REPORT.md §2 Q2
+ LR-Q3	limit_run2_items.tsv (read; checked on raw)	C__LIMIT_RUN2_REPORT.md §2 Q3	as written (classification: dynamic law / identity / definition / bound / event)	S1–S11	dynamic laws: (1) id_{n+1} = id_n + 1 (4,515/4,547); (2) until 1999 at year start id_{n+1} = 100·(yy mod 100) + 1 (30); (3) nominal transition (regime, φ_n) → (φ_{n+1}, h_n): S1–S7 (1→1, h=7), S8–S11 (1→5, h=4) or (5→1, h=3), 3,775, 0 contradictions; identities: t_{n+1} = t_n + h_n, φ_{n+1} ≡ φ_n + h_n, z mod K = C−1; events: shift (772 = 757 day shifts + 15 breaks; none in S1–S3, S3s two "shifted" are breaks of 21, 14), regime change (10), 9539→9541, period change, breaks (15; 26 blocks); bound: nominal slot whose Hebrew date (version B) is Yom Tov holds no record — S6–S11 0 of 55 such slots, S4–S5 only YK, S1–S3 none; definitions: k ≤ x_k ≤ N_A−6+k, regular/added/replaced 4,163/198/197; C ∉ x / j ≤ 4 / j ≤ 3 bounds; no dynamic law for C or x	nominal 3,775 / shifted 772 (757 + 15); classes 4,163/198/197; 55 Yom-Tov-evening slots in S6–S11, 0 held; 26 blocks → REPRODUCED (with the S4–S5 caveat of LR-T3). This is a fourth status scheme (dynamic law / identity / definition / bound / event) — kept side by side
+ LR-3	limit_run2_items.tsv (read; checked on raw)	C__LIMIT_RUN2_REPORT.md §3	as written (contradictions resolved)	S1–S11	(1) t_n does not fix h or added/replaced; (2) direction x↔C not decidable; (3) "C ≤ x₄ 1,749/1,749" is automatic in 1,743 records (x₄ ≥ 7 ≥ C): informative only in 6 S11 records, 1 in S10, 1 in S9 (C ≤ x₅); excludes 0.06% of Ω in S11; (4) id mod q equality 448 = 448 is an identity; (5) hour "inconsistent" in S1–S5: in version B all 19 records on Yom Tov are regular Tuesdays; avoidance is a law of S6–S11; (6) 9540 missing: +2 once, exactly on a 14-day break in a weekly regime (1991 14-day break gives +1) ⇒ id does not count days; (7) S3 "shifted" are breaks; (8) S3 duplicate record is a data fact, undecidable if real	informative records: S11 6 (x₄ < 7), S10 1 (x₄ < 8), S9 1 (x₅ < 10); 19 records on YT-evening in S1–S5 (check_audit77); 10,202/16,273,488 = 0.063% → REPRODUCED
+ LR-4	limit_run2_items.tsv (read; checked on raw)	C__LIMIT_RUN2_REPORT.md §4	open as written	S1–S11	open: (1) function (x_n,C_n) → next in S1, S2, S4–S11 (no key repeats — data limitation); (2) exact minimal hidden state (≥ 519 / 504 / 760; ≤ 4,557); (3) encryption/keyed generator undecidable; (4) where a shifted record goes (no rule; S11 has 71 of 120 empty nominal slots that are not Yom Tov in any version); (5) hour in S1–S5; (6) S3 duplicate and record 9540 need an external source; (7) missing C values: S1 37; S6 9, 14, 43; Wednesday S9 3, 7, 9; Thursday S10 5, 7; Wednesday S11 3 — neither constraint nor refuted	S11 empty nominal slots 120, of which 71 not Yom Tov on D or D+1; missing C S1 37, S6 9/14/43 reproduced earlier (check_report_explanatory) → REPRODUCED (71/120, missing C per segment); items stay OPEN
++R3B-0	run3b_items.tsv (read; checked on raw)	C__CLAUDE_RUN3B_REPORT.md declarations	as written ("system laws kept")	S1–S11	laws kept throughout: slots Tue (S1–S7), Tue+Sat (S8–S11); nominal/shifted 3,775/772; regular/added/replaced 4,163/198/197; no shift in S1–S3; z mod K = C−1; C bounds R ≥ C (S10–S11), x₅ ≥ C (S9), C ∉ x (type I); id counts records; the hour is 23:00	all counts reproduced (check_limit_run2); "hour 23:00" is not in the raw file → REPRODUCED (counts); hour 23:00 = source statement, no raw field — kept as written
++R3B-1	run3b_items.tsv (read; checked on raw)	C__CLAUDE_RUN3B_REPORT.md §1–§2	as written	S1–S11	time t selects Ω_n (each regime a contiguous disjoint date interval); hour selects Hebrew day by version B: S6–S11 0/3,404 on Yom Tov; S1–S5 consistent with neither A nor B ⇒ hour/calendar convention in S1–S5 unknown; no hour field in data. Weekday does not determine C: no forbidden C value per day (missing values only where records per day are few vs K); C_{n+1} = f(C_n, h_n, slot) refuted in every regime except S2	0/3,404 and S1–S5 19/1,154 (evening reading) reproduced → REPRODUCED (Yom Tov counts)
++R3B-3.1	run3b_items.tsv (read; checked on raw)	C__CLAUDE_RUN3B_REPORT.md §3.1	[חושב]	S1–S11 (within-regime transitions)	record n does not determine the time of n+1: conflicting keys for φ_{n+1} / h_n: (regime, φ_n) 23/45, 24/45; + class_n 24/50, 25/50; + C_n 115/543, 121/543; + x_n 0/4,546 (empty test, every key unique) ⇒ time enters as external input	identical: 23/45, 24/45; 24/50, 25/50; 115/543, 121/543; 0/4,546 → REPRODUCED
++R3B-3.2	run3b_items.tsv (read; checked on raw)	C__CLAUDE_RUN3B_REPORT.md §3.2	[הוכח]	S1–S11	integer lattice of steps Δg and Δ(x,C): rank 6 (resp. 7), all Smith invariant factors 1, in every regime with ≥ 3 transitions and jointly; states g_n − g_0 rank 6, factors 1 ⇒ no linear congruence a·Δ ≡ 0 (mod q), no sublattice; only linear constraint Σg = const (structural)	not recomputed (agrees with LIMIT Q2 root-lattice statement) → RECORDED AS WRITTEN
++R3B-3.3	run3b_items.tsv (read; checked on raw)	C__CLAUDE_RUN3B_REPORT.md §3.3	[חושב]	S1–S11	finite memory of C: C_{n+1} = f(regime, C_{n−k+1..n}): conflicting keys k=1 311/322, k=4 379/3,973, k=7 2/4,483, k=8 0/4,475 — contradictions vanish only when every key is unique ⇒ no discoverable finite memory of C	k=1 311/322, k=2 371/2,043, k=3 451/2,965, k=4 379/3,973, k=5 73/4,413, k=6 16/4,477, k=7 2/4,483, k=8 0/4,475 → REPRODUCED
++R3B-3.4	run3b_items.tsv (read; checked on raw)	C__CLAUDE_RUN3B_REPORT.md §3.4	[r3: permutation test, statistical language — flagged by source]	S1–S11 regular transitions (n = 1,536)	after conditioning on (regime, φ_{n+1}, h_n), 10 dependence measures between S_n and S_{n+1} (overlap, C kept, j kept, cell kept, place kept, distance, cosine, dCor, mutual information) within control range (999 permutations), smallest p 0.10	not recomputed (statistical; the source itself flags it as the only statistical item) → RECORDED AS WRITTEN — statistical item, labelled
++R3B-3.5	run3b_items.tsv (read; checked on raw)	C__CLAUDE_RUN3B_REPORT.md §3.5	as written	S1–S11 / S11	hidden-state classes: linear over GF(p) (11 primes) refuted; C-history state k ≤ 8 none; Mealy on C with calendar input refuted in S11 to k = 17, with (φ,h) to k = 16 (other regimes: limit runs cut); substitution cipher (permutation of x values keyed by C_n, h_n, slot or id mod 7) refuted; shift cipher x_{n+1} ≡ x_n + k(t_n) (mod N_A) covered when key is a function of (φ,h), NOT tested with key from full Hebrew date; general non-linear hidden state with large key undecidable	gap permutation refuted in 4,542/4,547 transitions (5 preserve the gap multiset) → PARTLY REPRODUCED; shift cipher keyed by Hebrew date OPEN
++R3B-4	run3b_items.tsv (read; checked on raw)	C__CLAUDE_RUN3B_REPORT.md §4–§5	as written (classification)	S1–S11	what passes n → n+1: id (+1, the ONLY dynamic law; 2,947/2,947 and 1,608/1,609), regime (N_A, K and structural laws, except 10 boundaries), Hebrew week (which slots already filled ⇒ class of n+1), time t does NOT pass (input); x, C pass nothing found. Classification: id counter = dynamic law; t_{n+1} = t_n + h_n, φ law = identities; h_n = r_n + 7w_n definition; h_n ≥ 2 bound; Sat→Tue h=3 / Tue→Sat h=4 conditional law, not dynamic (record n does not determine nominality); class rule definition; regime switch and Jan-1 id reset events	id +1 within-regime post-1999 2,943/2,943 (+4 regime boundaries = 2,947); pre-1999 1,602/1,603 within regime (+6 boundaries = 1,609; the failure = 9539→9541); min h = 2 → REPRODUCED — CONFLICT with LIMIT_RUN2 Q3, which counts the nominal time law as a dynamic law (3 dynamic laws) while RUN3B counts only id (1); both kept
++R3B-6	run3b_items.tsv (read; checked on raw)	C__CLAUDE_RUN3B_REPORT.md §6 + correction	open / correction as written	S1–S11	open: hour in S1–S5; general non-linear hidden state; Mealy in S1–S10; shift cipher keyed by full Hebrew date; S2 (3 records). Correction after limit run2: the id mod q control was flawed (control used id of next record = relabelling, 448 = 448 identity); still valid: C ≡ a·id + b (mod K) no solution in any regime; C as function of (N_A, id mod m), 2 ≤ m ≤ 2000, refuted; open: whether id mod q with (C_n, φ) adds information (smallest closing q in S11 = 1,645, where keys are almost all unique)	— → OPEN / RECORDED
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv.sig b/mapping/sources_inventory/FULL_LIST.tsv.sig
+index 6a57651..b1295ad 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv.sig
++++ b/mapping/sources_inventory/FULL_LIST.tsv.sig
+@@ -1 +1 @@
+-46ceb81eab7396d117c50c0fafa5f6e9f2a4c57eca732b5ee382ed8f87de6616386f53dc1abe462790f7e86fd57ea522cd0dcd94972057c1086cc7eae4aa500c
++8cc5a2074f1bd15230fcd65a52f818a13ec63ea8d0969a5fc4ae1f5b324448614a098cb0ddcb20a505e3a47c00221e7f8e3bf63d7ad9606df799e5d5c52da208
+diff --git a/mapping/sources_inventory/build_full_list.py b/mapping/sources_inventory/build_full_list.py
+index cd71112..0a870c9 100644
+--- a/mapping/sources_inventory/build_full_list.py
++++ b/mapping/sources_inventory/build_full_list.py
+@@ -91,6 +91,8 @@ for r in csv.DictReader(open('epistemic18_items.tsv'),delimiter='	',quoting=csv.
+     add(item=r['item'],origin_table='epistemic18_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ for r in csv.DictReader(open('limit_run2_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
+     add(item=r['item'],origin_table='limit_run2_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
++for r in csv.DictReader(open('run3b_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
++    add(item=r['item'],origin_table='run3b_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
+ with open('FULL_LIST.tsv','w') as f:
+     f.write('\t'.join(cols)+'\n')
+diff --git a/mapping/sources_inventory/build_full_list.py.sig b/mapping/sources_inventory/build_full_list.py.sig
+index 748c700..fe08fda 100644
+--- a/mapping/sources_inventory/build_full_list.py.sig
++++ b/mapping/sources_inventory/build_full_list.py.sig
+@@ -1 +1 @@
+-035640aa743e8968de63181f8983d837f6e90c7ce7212a5b147c1225c6c10d95016321fde29a08566c55c4e62475a35a795a9005e8fed39563ab686b22c39d04
++e915f1172c3287e4f8595741f545dc9be05bc44e9aa71f84a1b7d7150515603acd073ae1d83e732d9e958fe5f0a7ee46d5f4f4ef8c156a3ddb74dfce8b572e0d
+diff --git a/mapping/sources_inventory/check_run3b.py b/mapping/sources_inventory/check_run3b.py
+new file mode 100644
+index 0000000..09c98eb
+--- /dev/null
++++ b/mapping/sources_inventory/check_run3b.py
+@@ -0,0 +1,25 @@
++"""C__CLAUDE_RUN3B_REPORT.md numeric claims on raw (all S1-S11, within-regime transitions).
++Readings (mine): phi = weekday (any fixed convention gives the same partition); class = per-regime SMF 2.6 rule from check_limit_run2.py;
++key 'conflicting' = more than one distinct target value. Memory k: key (regime, C_{n-k+1..n}) using only records of the same regime."""
++import csv, datetime as dt, collections as co
++LR=open('check_limit_run2.py').read()
++exec(LR[:LR.index("nom=sum")])
++exec(LR[LR.index("cls={}"):LR.index("print('classes")])
++idx={id(r):i for i,r in enumerate(R)}
++def conf(pairs):
++    d=co.defaultdict(set)
++    for k,v in pairs: d[k].add(v)
++    return '%d/%d'%(sum(len(v)>1 for v in d.values()),len(d))
++ph=lambda r:r['d'].weekday()
++for name,key in (('(regime,phi_n)',lambda a:(a['segment'],ph(a))),('(regime,phi_n,class_n)',lambda a:(a['segment'],ph(a),cls[idx[id(a)]])),('(regime,phi_n,class_n,C_n)',lambda a:(a['segment'],ph(a),cls[idx[id(a)]],a['C'])),('(..,x_n,C_n)',lambda a:(a['segment'],ph(a),cls[idx[id(a)]],tuple(a['x']),a['C']))):
++    print('3.1',name,'phi_{n+1}:',conf((key(a),ph(b)) for a,b in T),'| h_n:',conf((key(a),(b['d']-a['d']).days) for a,b in T))
++for k in range(1,9):
++    pairs=[]
++    for s,L in seg.items():
++        for j in range(k,len(L)):
++            pairs.append(((s,)+tuple(R[L[q]]['C'] for q in range(j-k,j)),R[L[j]]['C']))
++    print('3.3 memory k=%d'%k,conf(pairs))
++def gaps(r): x=r['x']; return sorted([x[0]-1]+[x[k+1]-x[k]-1 for k in range(5)]+[r['NA']-x[5]])
++print('gap-permutation refuted in',sum(gaps(a)!=gaps(b) for a,b in T),'of',len(T))
++pre=[(a,b) for a,b in T if b['d']<=dt.date(1999,8,24)]; post=[(a,b) for a,b in T if a['d']>=dt.date(1999,8,31)]
++print('id+1 post-1999:',sum(b['i']-a['i']==1 for a,b in post),'/',len(post),'| pre-1999 (+1 or year reset):',sum(b['i']-a['i']==1 or (b['d'].year>a['d'].year and b['i']==100*(b['d'].year%100)+1) for a,b in pre),'/',len(pre))
+diff --git a/mapping/sources_inventory/check_run3b.py.sig b/mapping/sources_inventory/check_run3b.py.sig
+new file mode 100644
+index 0000000..a0d5df7
+--- /dev/null
++++ b/mapping/sources_inventory/check_run3b.py.sig
+@@ -0,0 +1 @@
++bc6943eec5ff54468beb30773bb6e9f3253b7ead2a105fe8ae7c987333be135d57ab572fc29f53bba37a668e35a93bb680b3bf1fd969c2832bf7a9d368f5ba08
+diff --git a/mapping/sources_inventory/check_run3b_out.txt b/mapping/sources_inventory/check_run3b_out.txt
+new file mode 100644
+index 0000000..9e90753
+--- /dev/null
++++ b/mapping/sources_inventory/check_run3b_out.txt
+@@ -0,0 +1,14 @@
++3.1 (regime,phi_n) phi_{n+1}: 23/45 | h_n: 24/45
++3.1 (regime,phi_n,class_n) phi_{n+1}: 24/50 | h_n: 25/50
++3.1 (regime,phi_n,class_n,C_n) phi_{n+1}: 115/543 | h_n: 121/543
++3.1 (..,x_n,C_n) phi_{n+1}: 0/4546 | h_n: 0/4546
++3.3 memory k=1 311/322
++3.3 memory k=2 371/2043
++3.3 memory k=3 451/2965
++3.3 memory k=4 379/3973
++3.3 memory k=5 73/4413
++3.3 memory k=6 16/4477
++3.3 memory k=7 2/4483
++3.3 memory k=8 0/4475
++gap-permutation refuted in 4542 of 4547
++id+1 post-1999: 2943 / 2943 | pre-1999 (+1 or year reset): 1602 / 1603
+diff --git a/mapping/sources_inventory/check_run3b_out.txt.sig b/mapping/sources_inventory/check_run3b_out.txt.sig
+new file mode 100644
+index 0000000..53584d2
+--- /dev/null
++++ b/mapping/sources_inventory/check_run3b_out.txt.sig
+@@ -0,0 +1 @@
++5ccff7dc2b471195fcc02e871ca9f2beb8628e6626dd3abbc59d300adb7c0b19834d1f558c86a06fda1abb2b98efc29eda05b1b212b897cb0f4f0b40f6e66001
+diff --git a/mapping/sources_inventory/owner_items.tsv b/mapping/sources_inventory/owner_items.tsv
+index 4f350ba..f155834 100644
+--- a/mapping/sources_inventory/owner_items.tsv
++++ b/mapping/sources_inventory/owner_items.tsv
+@@ -26,3 +26,11 @@ O24	pasted piecewise_combinatorial_outputs (blob c8725ffb76)	historical (to Apri
+ O25	pasted tightenings_meta_mechanisms (blob c5585ce1db)	three kinds of tightening: edge, internal, sweeping/global; four meta-mechanisms: inertia (r≈0.53), Δz momentum/repulsion (r≈−0.47), time drift (r≈−0.27), bottom-to-top gradient	4,558	numbers are the z/dz figures of O23; raw values in O23. Classification into 3 tightenings / 4 mechanisms is a statement of the text, not computable.
+ O26	investigation7/spec_frozen.json (blob 6187f0b395), status 'APPROVED by the user: every item runs exactly as written'	datasets: S11 = 1,749 records after the last record with Abc > 7; FULL = all 4,558. Law criteria: 'law iff consistent' (3.3a), 'raw gain > log2(R)' with R = combinations actually tried (MDL with selection cost), 'law iff shorter' on second-half refit (9)	S11 1,749 / FULL 4,558	raw check: last Abc>7 is id 2233 on 2011-03-01; 1,749 records after it = S11 rows of the S-partition input. Items 0.1–10 are computation specs (clocks C1–C5, projections, classes 2.1–2.10, 3.1–7.3) — listed in the file, not laws.
+ O27	05_UNIT_MAP_ALL_INFORMATION.md part ב, l.245–277 (blob fd07457e24): 'המידע שמסרת בהודעות הקודמות (יחידות U)'	U1–U27, e.g. U1 'כל רשומה נופלת בשלישי או בשבת. אם יש מועד או חג עברי, הרשומה מוזזת'; U13 'השעה 23:00–23:40, כהנחה שלך'; U26 'לא חייב להיות חוק גלובלי אחד אחיד'; U27 'המידע הוא עובדה סופית ומוחלטת, ולא הנחה לאימות'	S11 and W328 (last 328 records of S11)	owner information as recorded by that document (not the owner's verbatim messages). Raw checks of U5, U6, U11, U12, U15 in doc_claims_raw_checks.tsv: 4 exact, U12 differs by one record.
++O28	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	את המערכת שלי היא סה״כ כול האוכלוסין S1-S11 באופן מלא וסופי .. / שיחבר בין בין המבנים S1-S11 - סה״כ כול המידע של סה״כ המערכת באופן מלא ולא עבור משטר !	S1–S11 (4,558)	owner scope: the system = all S1–S11 jointly, not per regime; "עד היום חקרתי אך ורק את מבנה S11"
++O29	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	תחומי הכיסוי היו סטטיסטיקה והסתברות - מה שאינו רלוונטי מאחר המערכת היא אלגברית קומבינטורית גיאומטרית - והכי חשוב מערכת דטרמיניסטית	S1–S11	owner characterisation of the system: algebraic-combinatorial-geometric, deterministic; statistics/probability not relevant
++O30	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	שלושת החוקים הם חוקי המערכת: ב-S1–S7 המשבצת היחידה היא שלישי. ב-S8–S11 יש שתי משבצות, שלישי ושבת. בכל המערכת: 3,775 מעברים נומינליים ו-772 מוזזים. 4,163 רשומות regular, ‏198 added ו-197 replaced. ב-S1–S3 אין אף הזזה.	S1–S11	RAW: nominal 3,775 / shifted 772 (757 day shifts + 15 breaks); classes 4,163/198/197; S1–S3 day shifts 0 (S3 has 2 breaks) — all reproduced (check_limit_run2)
++O31	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	C: הזהות z mod K = C−1 מתקיימת בכל 4,558 הרשומות. R ≥ C, ולכן גם j ≤ 3, מתקיים רק ב-S10 וב-S11. ב-S9 החסם הוא x₅, כי יש שתי רשומות עם j=4. במשטרים מסוג I אין ל-C חסם בתוך השרשרת.	S1–S11 by regime	RAW: z mod K = C−1 4,558/4,558 (identity of z); R ≥ C S10 221/221, S11 1,749/1,749, S9 547/549 (two records j = 4), S9 C ≤ x₅ 549/549; type I C ∉ x 2,036/2,036 — reproduced
++O32	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	id: סופר רשומות ולא ימים, בשתי התקופות שלו. על פני כל הפסקה בתוך שנה הוא עולה ב-1. החריג היחיד הוא המספר 9540, שחסר.	S1–S11 (two id periods)	RAW: within-regime id steps +1 4,515, year resets 30, one +2 (9539→9541, 1995, on a 14-day break), period change 9934→1035 (1999-08-31); formula 100·yy + r / n − 575 holds 4,546/4,558, 12 exceptions all 1995 after 9540 — reproduced
++O33	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	השעה: 23:00	S1–S11	owner states the hour as 23:00 (no hour field in the raw file). Side by side: O27/U13 "השעה 23:00–23:40, כהנחה שלך"; RUN3B: hour/calendar convention in S1–S5 unknown
++O34	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	*** מי מעביר מידע בפועל מרשומה n לרשומה n+1.*** ***מי מעביר מידע בפועל מנקודה לנקודה במרחב הסימפלקס*** ***מה החוקים הדינמיים של המערכת***	S1–S11	owner research questions for run 3b; answers recorded in LR-* (LIMIT_RUN2) and R3B-* (CLAUDE_RUN3B), which disagree on the number of dynamic laws (3 vs 1)
++O35	C__USER_BRIEF_run3b.md (owner directive for run 3b, copied word for word; titi2 angel33)	table of claims the owner gave to be decided (component / information / status): t selects Ω_n …; השעה בוחרת את היום העברי: גרסה B, כלומר התאריך ועוד יום …; id …; x מגביל את C …; C מיקום בתוך Ω_n; claims C→x, weekday→C ("לא ידוע"), id mod q→C ("לא ידוע יש לבדוק בפועל"); channels table	S1–S11	owner definition of "version B": Hebrew day = civil date + 1 (this is the evening reading I used in check_audit77 / check_limit_run2 — so my reading coincides with the owner wording)
+diff --git a/mapping/sources_inventory/owner_items.tsv.sig b/mapping/sources_inventory/owner_items.tsv.sig
+index 42dcb34..eb71cd7 100644
+--- a/mapping/sources_inventory/owner_items.tsv.sig
++++ b/mapping/sources_inventory/owner_items.tsv.sig
+@@ -1 +1 @@
+-cf7c8be79543ebf8402ee0be3b0091ef10fd83fad42fff55c1d09ed50178cbabcf5d47ca34661c1a3c0d9b2be486676e33c1463c317073da1a223935d3220b0d
++8002eef4e7a7831892e10ecc36c8dd14c070f8c0304f18f66c590e6701e711c0a11139876dded1c24cfebcdec0989307255c22d31b0a62508d766317a3aac905
+diff --git a/mapping/sources_inventory/run3b_items.tsv b/mapping/sources_inventory/run3b_items.tsv
+new file mode 100644
+index 0000000..69d1098
+--- /dev/null
++++ b/mapping/sources_inventory/run3b_items.tsv
+@@ -0,0 +1,10 @@
++item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
++R3B-0	C__CLAUDE_RUN3B_REPORT.md declarations	as written ("system laws kept")	S1–S11	laws kept throughout: slots Tue (S1–S7), Tue+Sat (S8–S11); nominal/shifted 3,775/772; regular/added/replaced 4,163/198/197; no shift in S1–S3; z mod K = C−1; C bounds R ≥ C (S10–S11), x₅ ≥ C (S9), C ∉ x (type I); id counts records; the hour is 23:00	all counts reproduced (check_limit_run2); "hour 23:00" is not in the raw file	REPRODUCED (counts); hour 23:00 = source statement, no raw field — kept as written
++R3B-1	C__CLAUDE_RUN3B_REPORT.md §1–§2	as written	S1–S11	time t selects Ω_n (each regime a contiguous disjoint date interval); hour selects Hebrew day by version B: S6–S11 0/3,404 on Yom Tov; S1–S5 consistent with neither A nor B ⇒ hour/calendar convention in S1–S5 unknown; no hour field in data. Weekday does not determine C: no forbidden C value per day (missing values only where records per day are few vs K); C_{n+1} = f(C_n, h_n, slot) refuted in every regime except S2	0/3,404 and S1–S5 19/1,154 (evening reading) reproduced	REPRODUCED (Yom Tov counts)
++R3B-3.1	C__CLAUDE_RUN3B_REPORT.md §3.1	[חושב]	S1–S11 (within-regime transitions)	record n does not determine the time of n+1: conflicting keys for φ_{n+1} / h_n: (regime, φ_n) 23/45, 24/45; + class_n 24/50, 25/50; + C_n 115/543, 121/543; + x_n 0/4,546 (empty test, every key unique) ⇒ time enters as external input	identical: 23/45, 24/45; 24/50, 25/50; 115/543, 121/543; 0/4,546	REPRODUCED
++R3B-3.2	C__CLAUDE_RUN3B_REPORT.md §3.2	[הוכח]	S1–S11	integer lattice of steps Δg and Δ(x,C): rank 6 (resp. 7), all Smith invariant factors 1, in every regime with ≥ 3 transitions and jointly; states g_n − g_0 rank 6, factors 1 ⇒ no linear congruence a·Δ ≡ 0 (mod q), no sublattice; only linear constraint Σg = const (structural)	not recomputed (agrees with LIMIT Q2 root-lattice statement)	RECORDED AS WRITTEN
++R3B-3.3	C__CLAUDE_RUN3B_REPORT.md §3.3	[חושב]	S1–S11	finite memory of C: C_{n+1} = f(regime, C_{n−k+1..n}): conflicting keys k=1 311/322, k=4 379/3,973, k=7 2/4,483, k=8 0/4,475 — contradictions vanish only when every key is unique ⇒ no discoverable finite memory of C	k=1 311/322, k=2 371/2,043, k=3 451/2,965, k=4 379/3,973, k=5 73/4,413, k=6 16/4,477, k=7 2/4,483, k=8 0/4,475	REPRODUCED
++R3B-3.4	C__CLAUDE_RUN3B_REPORT.md §3.4	[r3: permutation test, statistical language — flagged by source]	S1–S11 regular transitions (n = 1,536)	after conditioning on (regime, φ_{n+1}, h_n), 10 dependence measures between S_n and S_{n+1} (overlap, C kept, j kept, cell kept, place kept, distance, cosine, dCor, mutual information) within control range (999 permutations), smallest p 0.10	not recomputed (statistical; the source itself flags it as the only statistical item)	RECORDED AS WRITTEN — statistical item, labelled
++R3B-3.5	C__CLAUDE_RUN3B_REPORT.md §3.5	as written	S1–S11 / S11	hidden-state classes: linear over GF(p) (11 primes) refuted; C-history state k ≤ 8 none; Mealy on C with calendar input refuted in S11 to k = 17, with (φ,h) to k = 16 (other regimes: limit runs cut); substitution cipher (permutation of x values keyed by C_n, h_n, slot or id mod 7) refuted; shift cipher x_{n+1} ≡ x_n + k(t_n) (mod N_A) covered when key is a function of (φ,h), NOT tested with key from full Hebrew date; general non-linear hidden state with large key undecidable	gap permutation refuted in 4,542/4,547 transitions (5 preserve the gap multiset)	PARTLY REPRODUCED; shift cipher keyed by Hebrew date OPEN
++R3B-4	C__CLAUDE_RUN3B_REPORT.md §4–§5	as written (classification)	S1–S11	what passes n → n+1: id (+1, the ONLY dynamic law; 2,947/2,947 and 1,608/1,609), regime (N_A, K and structural laws, except 10 boundaries), Hebrew week (which slots already filled ⇒ class of n+1), time t does NOT pass (input); x, C pass nothing found. Classification: id counter = dynamic law; t_{n+1} = t_n + h_n, φ law = identities; h_n = r_n + 7w_n definition; h_n ≥ 2 bound; Sat→Tue h=3 / Tue→Sat h=4 conditional law, not dynamic (record n does not determine nominality); class rule definition; regime switch and Jan-1 id reset events	id +1 within-regime post-1999 2,943/2,943 (+4 regime boundaries = 2,947); pre-1999 1,602/1,603 within regime (+6 boundaries = 1,609; the failure = 9539→9541); min h = 2	REPRODUCED — CONFLICT with LIMIT_RUN2 Q3, which counts the nominal time law as a dynamic law (3 dynamic laws) while RUN3B counts only id (1); both kept
++R3B-6	C__CLAUDE_RUN3B_REPORT.md §6 + correction	open / correction as written	S1–S11	open: hour in S1–S5; general non-linear hidden state; Mealy in S1–S10; shift cipher keyed by full Hebrew date; S2 (3 records). Correction after limit run2: the id mod q control was flawed (control used id of next record = relabelling, 448 = 448 identity); still valid: C ≡ a·id + b (mod K) no solution in any regime; C as function of (N_A, id mod m), 2 ≤ m ≤ 2000, refuted; open: whether id mod q with (C_n, φ) adds information (smallest closing q in S11 = 1,645, where keys are almost all unique)	—	OPEN / RECORDED
+diff --git a/mapping/sources_inventory/run3b_items.tsv.sig b/mapping/sources_inventory/run3b_items.tsv.sig
+new file mode 100644
+index 0000000..eda8407
+--- /dev/null
++++ b/mapping/sources_inventory/run3b_items.tsv.sig
+@@ -0,0 +1 @@
++d036c1a2ef61d94177aa5eded1d5c03e298b3fc4461f1347fb663d01f38ffaf6864d032336927890cfec8156bb9cf7bbc699f7e5422e7528c8ac80087b83950a
+-- 
+2.43.0
+

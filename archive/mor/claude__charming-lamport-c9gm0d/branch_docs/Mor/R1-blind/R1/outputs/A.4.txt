@@ -1,0 +1,12 @@
+CHECK A.4
+TASK: A.4 לבנות את פונקציית החתימה z שממפה כל מצב (x, ABC) למספר שלם יחיד, ולמצוא את הטווח שלה.
+
+=== Definition ===
+z(x, Abc) = K * rank(x) + (Abc - 1)
+
+=== Computation ===
+z_min = K*0 + 0 = 0 ; z_max = K*(C(N_A,6)-1) + (K-1) = K*C(N_A,6) - 1 = 16273487
+S11 rows: z min = 3102  max = 16271725
+
+=== Result ===
+range(z) = [0, 16273487]

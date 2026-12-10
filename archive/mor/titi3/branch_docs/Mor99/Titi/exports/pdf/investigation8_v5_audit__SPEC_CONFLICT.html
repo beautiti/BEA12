@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>investigation8_v5_audit__SPEC_CONFLICT</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1
+id="הוראת-הכרעה-גאומטרית-אלגברית-טהורה-תחום-xi-מול-המפרט-המקורי-v4-ו-v5">הוראת
+“הכרעה גאומטרית-אלגברית טהורה” (תחום XI) מול המפרט המקורי, v4 ו-v5</h1>
+<p><strong>מקור</strong>: הוראה שהודבקה בצ’אט ב-2026-11-21 ונרשמה ביומן,
+שורה 17.</p>
+<h2 id="הסתירה-המרכזית-σ_n-בתוך-ההכרעה-או-מחוצה-לה">1. הסתירה המרכזית:
+Σ_N בתוך ההכרעה או מחוצה לה</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מסמך</th>
+<th>מה כתוב על Σ_N</th>
+<th>‏v4</th>
+<th>‏v5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>המפרט המקורי, סעיף 4</strong></td>
+<td>‏Σ_N היא קבוצת הבקרה, וקריטריון ההכרעה הוא “אי-חריגה מתחום התמורות
+Σ_N ⇒ מקרה א’”</td>
+<td>✘ הוציא את Σ_N מההכרעה</td>
+<td>✔ ‏<strong>ההכרעה כולה לפי Σ_N</strong></td>
+</tr>
+<tr class="even">
+<td><strong>ההוראה החדשה (תחום XI)</strong></td>
+<td>“אל תבסס את ההכרעה על Σ_N (ציין במפורש ש-Σ_N מחוץ להכרעה,
+<strong>בניגוד ל-v2</strong>)”</td>
+<td>✔ ‏(Σ_N מחוץ להכרעה)</td>
+<td>✘ ‏<strong>מנוגד להוראה</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>שני המסמכים סותרים זה את זה.</strong> לכן אף גרסה לא יכולה
+למלא את שניהם: - ‏<strong>v4 מימשה את ההוראה החדשה</strong>: הכרעה
+גאומטרית בלבד, בלי Σ_N. מכאן נבעו סף רדון, ארבעת החרוטים ו-TRANS. -
+‏<strong>v5 מימשה את המפרט המקורי</strong>: ההכרעה לפי Σ_N.</p>
+<p><strong>תיקון לדוח שלי.</strong> ב-<code>AUDIT.md</code> כתבתי שהסוכן
+“תיקן כמו שצריך”. הקביעה הזו נכונה <strong>ביחס למפרט המקורי</strong>
+בלבד. <strong>ביחס להוראה החדשה, ב-v5 הוא עשה בדיוק את ההפך בנקודה
+הזו.</strong></p>
+<p><strong>על v2:</strong> ההוראה מציינת ש-v2 ביססה את ההכרעה על Σ_N. את
+קובצי v2 לא קיבלתי, ולכן אני לא יכול לאמת זאת.</p>
+<h2 id="הבעיה-המושגית-והצעה-לגישור">2. הבעיה המושגית, והצעה לגישור</h2>
+<p>הכרעה “גאומטרית טהורה”, כלומר קיום של תומך, הכלה, הפרדה או חרוט,
+צריכה אמת מידה שקובעת מתי אילוץ שנמצא הוא <strong>מאפיין של הזיווג
+לזמן</strong> ולא של קבוצת הנקודות. בלי אמת מידה כזו, כל קבוצה קטנה
+מספיק נותנת אילוץ: זה מה שקרה ב-v4.</p>
+<p>אמת המידה הזו <strong>יכולה להיות דטרמיניסטית לחלוטין</strong> בלי
+לקרוא לה “Σ_N”:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>סוג אילוץ</th>
+<th>אמת מידה צירופית מדויקת, בלי דגימה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>חרוט של n צעדים ב-V₀</td>
+<td>מתוך 2ⁿ השמות של סימנים, מספר ההשמות שנותנות חרוט אמיתי הוא
+2·Σ_{k&lt;7} C(n−1, k) (‏Wendel כמשפט מנייה)</td>
+</tr>
+<tr class="even">
+<td>הפרדה של n_a + n_b נקודות</td>
+<td>מספר הדיכוטומיות הניתנות להפרדה הוא 2·Σ_{k≤7} C(n−1, k) (‏Cover)</td>
+</tr>
+<tr class="odd">
+<td>הכלה conv(E_a) ⊆ conv(E_b)</td>
+<td>מבין החלוקות עם הגדלים הנתונים, החלק שבהן אף נקודה של a אינה קודקוד
+של conv(E_a ∪ E_b) הוא C(n − f₀, n_a)/C(n, n_a)</td>
+</tr>
+<tr class="even">
+<td>פריט בלעדי (פאה, תא או סיב) עם k מופעים</td>
+<td>‏C(n_c, k)/C(N, k)</td>
+</tr>
+<tr class="odd">
+<td>מעבר j שלא מופיע (a → a)</td>
+<td>‏C(N − k + 1, k)/C(N, k)</td>
+</tr>
+</tbody>
+</table>
+<p>אלה <strong>משפטי מנייה על הקבוצה הנתונה</strong>, לא דגימה. הם
+מאפשרים “הכרעה גאומטרית-אלגברית טהורה” שמקיימת את ההוראה החדשה, כי היא
+לא נשענת על Σ_N שנדגם, ועדיין נמנעת מהכשל של v4.</p>
+<p><strong>ההכרעה בין שתי האפשרויות היא שלך:</strong> -
+<strong>(א)</strong> המפרט המקורי: ‏Σ_N בתוך ההכרעה, כמו ב-v5. -
+<strong>(ב)</strong> ההוראה החדשה: ‏Σ_N בחוץ, וההכרעה לפי ספי מנייה
+מדויקים מהטבלה.</p>
+<h2 id="בדיקה-סעיף-אחר-סעיף-של-ההוראה-החדשה">3. בדיקה סעיף אחר סעיף של
+ההוראה החדשה</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>דרישה</th>
+<th>‏v4</th>
+<th>‏v5</th>
+<th>בדיקה שלי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>הזהות h_{n+1} ≡ φ_{n+1} − φ_n (mod 7). כש-h &lt; 7, ‏h נקבע על ידי
+(φ_n, φ_{n+1}). בידוד מפורש של 7 המעברים עם h ≥ 7</td>
+<td>✔ (‏04)</td>
+<td>✔ (‏04)</td>
+<td>✔ <strong>שבעת המעברים</strong> (n, ‏φ_n→φ_{n+1}, ‏h): (1000,
+שלישי→שבת, 39), (1001, שבת→שבת, 7), (1049, חמישי→שלישי, 33), (1394,
+שלישי→שלישי, 21), (1585, חמישי→שבת, 9), (1586, שבת→שבת, 7), (1668,
+שלישי→שבת, 11)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>השוואת קבוצות: תומך, הכלות וחיתוכים בין קליפות, הפרדה בעל-מישור עם
+מקדמים שלמים</td>
+<td>✔ (‏06, ‏08, ‏09; הכלה וחיתוך בנקודה צפה; הפרדה של <strong>מצבי
+הגעה</strong> ולא של v_n)</td>
+<td>✘ לא ככלי הכרעה. קליפות, בריצנטר ואינרציה מופיעים כגדלים מול
+Σ_N</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>2א</td>
+<td>תומך של m_n, ‏m_{n+1} ו-<strong>v_n</strong> לכל מחלקת זמן, על פאות,
+תאים D_j וסיבים f</td>
+<td>חלקי: מצבים ומעברי j/פאה, <strong>בלי תומך של v_n</strong></td>
+<td>חלקי (התפלגויות מול Σ_N)</td>
+<td>לתומך של v_n על פאות אין הגדרה ישירה (v_n ∈ V₀ אינו נקודה ב-P₁₂₈).
+צריך להגדיר מה נדרש</td>
+</tr>
+<tr class="even">
+<td>2ב</td>
+<td>קונוסים ב-V₀ שמכילים את כל v_n של מחלקה</td>
+<td>✔ (‏10, LP בנקודה צפה)</td>
+<td>✘</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>הוצאת אינווריאנטים של הקבוצה. ‏I(S_n; S_{n+1}) = log₂ 1748, ו-RR</td>
+<td>✔ (‏14, ‏16)</td>
+<td>✔ (לא נכללו)</td>
+<td>✔ <strong>הוכחה</strong>: כל 1,749 המצבים שונים, ולכן בין 1,748
+הזוגות (S_n, S_{n+1}) כל ערך מופיע פעם אחת. מכאן H(S_n) = H(S_{n+1}) =
+H(S_n, S_{n+1}) = log₂ 1748, ‏H(S_{n+1} | S_n) = 0, ולכן I = log₂ 1748.
+זו תכונה של הקבוצה ולא של הסדר</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>טענה תורשתית (“לכל n עם φ_n = a, ‏m_n ∈ F”, “לכל h = 3, ‏v_n ∈ K”)
+נבדקת בכל הסדרה ובכל חלק שלה</td>
+<td>✔ (‏07, ‏10)</td>
+<td>✘ כטענה. קיים רק כגדלים מול Σ_N</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>ספירות (φ_n, φ_{n+1})</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔ <strong>אומת</strong>: שלישי→חמישי 151, ‏שלישי→שבת 571, ‏חמישי→שבת
+150, ‏שבת→שלישי 712, ושאר הצירופים 1–36 כל אחד (‏18 מחלקות נוספות)</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>“Σ_N מחוץ להכרעה; ציין במפורש. האם ההכרעה ב-v2 נשענה על Σ_N?”</td>
+<td>✔ צוין</td>
+<td>✘ ‏Σ_N <strong>בתוך</strong> ההכרעה</td>
+<td>‏v2 לא נמסרה, ולכן לא אומת</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td>סדר בלבד: j, ‏f ו-[C ∈ x], כי הם בנויים מהשוואות ומשוויון בלבד</td>
+<td>✔ (‏14, נבדק עם g(v) = v²)</td>
+<td>—</td>
+<td>✔ <strong>הוכחה</strong>: לכל g עולה ממש, sort(g(x) ∪ {g(C)}) =
+g(sort(x ∪ {C})), ולכן j ו-[C ∈ x] נשמרים. ‏f נשמר בתנאי שהסף K = 7 מועתק
+ל-g(7) (כך נבדק ב-v4: ‏K ↦ 49)</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>גדלים תלויי שריג: m, ‏Q, ‏P₁₂₈, פאות, נורמות ו-Δ. “49 משתנים תחת העתקה
+עולה, ו-7 מוגדרים דרך P₁₂₈” (12.2–12.3)</td>
+<td>‏v4 14: מתוך 56 גדלים, 27 של סדר ו-29 תלויי שריג</td>
+<td>—</td>
+<td>⚠ <strong>המספרים 49 ו-7 לא תואמים</strong> את v4 (27 ו-29). הם
+כנראה מגרסה אחרת (v2 או v3), שלא נמסרה לי. לא אומת</td>
+</tr>
+<tr class="odd">
+<td>16</td>
+<td>“הגאומטריה של P₁₂₈ מניחה את מבנה השריג של הערכים”</td>
+<td>✔ (‏config)</td>
+<td>✔</td>
+<td>✔ כן, ואני מציין זאת במפורש בכל הדוחות (הנחה A1
+ב-<code>system_report</code>, ‏<code>investigation8_v4/SUMMARY</code>).
+בלי מבנה שריג, ‏m (הפרשים), ‏P₁₂₈, הפאות, הנורמות ו-ρ חסרי משמעות. נשארים
+רק j, ‏f ו-[C ∈ x]</td>
+</tr>
+<tr class="even">
+<td>Θ</td>
+<td>צמצום דטרמיניסטי עקבי של המועמדים m_{n+1} ∈ S, בהינתן (φ_n, ‏φ_{n+1},
+‏⌊h/7⌋, ‏m_n, ‏j_n), מעבר ללמות L1–L4</td>
+<td>✘ לא נבדק</td>
+<td>חלקי (‏13: הקשר גס (j, d), ‏4 גדלים)</td>
+<td><strong>הערה מהותית</strong>: כל 1,749 המצבים שונים, ולכן ההקשר המלא
+(עם m_n) מופיע <strong>פעם אחת בדיוק</strong>. כל “צמצום” על ההקשר המלא
+טריוויאלי (יש מועמד יחיד שנצפה). לכן בדיקה בעלת תוכן חייבת לעבור דרך
+גרעון גס (j, ‏d, פאה, תא) או דרך אמת מידה צירופית</td>
+</tr>
+</tbody>
+</table>
+<h2 id="בתמצית">4. בתמצית</h2>
+<ul>
+<li><strong>לשאלה אם ההוראה הזו בוצעה</strong>: ‏v4 ביצעה אותה ברובה,
+ומשם באו הכשלים שזיהינו. ‏v5 <strong>לא</strong> ביצעה אותה בנקודה
+המרכזית (Σ_N), אלא חזרה למפרט המקורי.</li>
+<li><strong>אני לא הרצתי הכרעה על צימוד.</strong>
+ב-<code>system_report</code> תחום XI מסומן “פתוח”. את v5 בדקתי כביקורת
+על עבודת הסוכן.</li>
+<li><strong>נדרשת הכרעה שלך</strong> בין המפרט המקורי לבין ההוראה החדשה,
+לפי סעיף 2. אם תבחרי בהוראה החדשה, אוכל לבנות v6 עם ספי מנייה מדויקים,
+כך שההכרעה תישאר “גאומטרית-אלגברית טהורה” בלי Σ_N, ובלי הכשל של v4.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,28 @@
+From 71dd6300cf476f1bae1ba78528fcaf6fff7cd4cd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 09:27:37 +0000
+Subject: [PATCH 34/64] owner items: FRAMEWORK, 328-window sentence, raw checks
+ of pasted numeric claims
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/sources_inventory/owner_items.tsv | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/mapping/sources_inventory/owner_items.tsv b/mapping/sources_inventory/owner_items.tsv
+index f5b9192..d85400a 100644
+--- a/mapping/sources_inventory/owner_items.tsv
++++ b/mapping/sources_inventory/owner_items.tsv
+@@ -15,3 +15,8 @@ O13	same	encoding_invariance_ENC: forbidden_as_feature_or_target [z, rank]; cano
+ O14	same	calendar_contract: hebrew_day_convention variant_B_sunset_ordinal_plus_1; diaspora false	S11	
+ O15	same	state_space: ambient_D_size 16,273,488; combinations_37_6 2,324,784; C_alphabet_size 7; S_lattice_size 10,898,616; j_valid_values [0,1,2,3]; min_legal_candidates_M_t 51,965	S11	
+ O16	same	empirical_step_envelope: l1 6..60; linf 2..26; nnz 4..8	S11	
++O17	FRAMEWORK.md (Mor:modest-cray-17n6ig:discrete_combinatorial_system/FRAMEWORK.md; header: "מקור ההגדרה: המשתמשת (2026-11-12). המסגרת הזו מחייבת")	המערכת היא מערכת דיסקרטית־קומבינטורית, סופית ודטרמיניסטית ... אין מודל הסתברותי, מודל אפס או "רעש"	D = Δ × [7] (S11 window, 328 rows at the time)	
++O18	same	המסלול γ ... כישות דטרמיניסטית עצמאית. המגבלות משמשות כתחום תוחם (Bounding Constraints) בלבד, ולא כגורם מנווט	—	the document says: "ההבחנה שלך בין תחימה לניווט היא משפט במערכת"
++O19	pasted_4558_regimes_k1_generator.md (pasted 2026-11-10)	אני בחרתי להגביל לכן יצרתי חלון של 328	328 rows	owner's own sentence inside the pasted text
++O20	pasted_formulas_7_components.md / pasted_gap_completion_final.md (pasted 2026-11-10)	ABC_(t+1) = 0.5027 * ABC_t + 6.11 ; y_(t+1) = 0.3649 * y_t + 21.86 ; ... Q_(t+1) = -0.0053 * Q_t + 5.09	4,558	raw check (input built from xlsx): Abc lag-1 slope 0.5069, intercept 6.0585; y 0.3685/21.7363; T 0.2061; R 0.1221; E 0.0663; W 0.0355; Q 0.0000 — close, not identical
++O21	pasted_full_stats_markov_mod7.md (pasted 2026-11-10)	ΔABC mod 7: 0:654, 1:648, 2:651, 3:659, 4:650, 5:647, 6:649 (χ² = 0.21)	4,558	raw check: 0:623, 1:707, 2:614, 3:645, 4:620, 5:661, 6:687 (4,557 differences) — does not match
+-- 
+2.43.0
+

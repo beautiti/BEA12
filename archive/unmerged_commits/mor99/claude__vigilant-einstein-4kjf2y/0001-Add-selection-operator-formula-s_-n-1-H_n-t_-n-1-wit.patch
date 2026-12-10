@@ -1,0 +1,45 @@
+From 2316d4016e03918978547bca745e40a1e7de3bf9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 15:56:10 +0000
+Subject: [PATCH 1/6] =?UTF-8?q?Add=20selection-operator=20formula=20s=5F{n?=
+ =?UTF-8?q?+1}=20=3D=20=CE=93(H=5Fn,=20t=5F{n+1})=20with=20cross-links?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa3afqUVZpSTTCkAQ8C
+---
+ master_synthesis/MASTER_SYNTHESIS.md | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/master_synthesis/MASTER_SYNTHESIS.md b/master_synthesis/MASTER_SYNTHESIS.md
+index ffb5e85..4f4644e 100644
+--- a/master_synthesis/MASTER_SYNTHESIS.md
++++ b/master_synthesis/MASTER_SYNTHESIS.md
+@@ -423,6 +423,22 @@
+ 
+ **אופרטור הבחירה עצמו:** הכלל שבוחר m_{n+1} בתוך 𝒞_{n+1} **לא נמצא** [פתוח]. היחס אינו פונקציה של אף מנה גסה (E11). לכן אין כרגע בסיס מאומת ל"דירוג" נקודות. מה שניתן הוא קבוצת המועמדים המותרת וגודלה.
+ 
++<a id="gamma-operator"></a>
++**הניסוח הפורמלי של אופרטור הבחירה** [פתוח, סימון בלבד]:
++
++s_{n+1} = Γ(H_n, t_{n+1})
++
++| סמל | משמעות | קישור |
++|---|---|---|
++| s_n | המצב ברגע n: הנקודה m_n = Φ(x_n, C_n), ובשחזור מלא גם j_n | [§1.4](#14-הגדרת-הסדרה-הנצפית-והאינדקסים-הגדרות-בלבד-התוכן-בשכבה-iii); ‏[§11.2](#112-שחזור-הצירוף) |
++| H_n | ההיסטוריה עד n: ‏((t_k, m_k))_{k ≤ n} | [§1.4](#14-הגדרת-הסדרה-הנצפית-והאינדקסים-הגדרות-בלבד-התוכן-בשכבה-iii) |
++| t_{n+1} | זמן הרשומה הבאה. דרכו נקבעים φ_{n+1}, ‏h_{n+1} ומחלקת הזמן c_n | [§1.4](#14-הגדרת-הסדרה-הנצפית-והאינדקסים-הגדרות-בלבד-התוכן-בשכבה-iii); ‏[§11.1](#111-מרחב-המועמדים-הנוסחה-המפורשת) |
++| Γ | אופרטור הבחירה. חייב לקיים Γ(H_n, t_{n+1}) ∈ 𝒞_{n+1} | [§11.1](#111-מרחב-המועמדים-הנוסחה-המפורשת); ‏[§11.3](#113-גודל-מרחב-המועמדים-אחרי-כל-אילוץ-מאומת-נמסר-4_time_layer_v6-410-actual-m_n1-תמיד-בפנים) |
++
++- **מה ידוע על Γ:** רק התחום שלו. הוא מציית ל-L1–L4 ([§2](#2-שכבה-ii-אילוצי-שיכון-וחוקי-שימור-של-התנועה-kinematic-constraints)), ולאילוצים המותנים על 39 המעברים ([§8](#8-מילון-האילוצים-על-הצעד-הבא-constraint-dictionary)).
++- **מה לא ידוע:** Γ עצמו, כולל אורך הזיכרון שלו בתוך H_n ([§4.3](#43-גבול-הידע-צק-ליסט-n4)).
++- **במאגר Mor:** אותו אובייקט מופיע ככלל המעבר f או δ, פריטים U5, ‏U6, ‏U9 ו-U11 ב-[`examiner_review/KNOWLEDGE_MAP.md`](https://github.com/beautiti/Mor/blob/HEAD/examiner_review/KNOWLEDGE_MAP.md).
++
+ ---
+ 
+ ## 12. עוגנים, עקיבות וגבולות (Known מול Open)
+-- 
+2.43.0
+

@@ -1,0 +1,164 @@
+{
+ "raw_sha256": "92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a",
+ "S11": {
+  "n": 1749,
+  "first": "2011-03-05",
+  "last": "2026-11-07",
+  "every_state_in_D": true
+ },
+ "D": {
+  "simplex_lattice_points": 2324784,
+  "equals_C37_6": true,
+  "D_size": 16273488
+ },
+ "Q1_closure": {
+  "coordinate_closure": {
+   "fiber_size_over_each_simplex_point": 7,
+   "H_state_given_s_bits": 2.807355,
+   "H_state_given_s_and_c_bits": 0.0,
+   "statement": "D = simplex x {1..7} is a product; s alone leaves a fiber of 7 states (log2 7 bits); (s,c) fixes the state: H = 0"
+  },
+  "dynamical_closure": {
+   "distinct_s_in_S11": 1749,
+   "distinct_states_in_S11": 1749,
+   "date_pairs": 1528626,
+   "date_pairs_whose_source_state_repeats": 0,
+   "statement": "the claim s(d+h) = F_h(s(d)) needs two dates with the same state to be contradicted; S11 has none, on s alone or on (s,c)"
+  }
+ },
+ "Q2_symmetry": {
+  "simplex_point_set": {
+   "group": "S7 acting by permuting the 7 coordinates of s",
+   "order": 5040
+  },
+  "simplex_lattice_order": {
+   "automorphisms": "{id}",
+   "anti_automorphism": "mu: s -> (s6,...,s0)",
+   "mu_on_all_simplex_points_is_reversal": true
+  },
+  "D_product_order": "Z2 = {id, (mu, c -> 8-c)}",
+  "S11_set": {
+   "max_states_kept_by_a_nonidentity_S7_permutation": 188,
+   "that_permutation": [
+    0,
+    3,
+    2,
+    1,
+    4,
+    5,
+    6
+   ],
+   "kept_by_mu": 2
+  }
+ },
+ "Q3_coding_invariance": {
+  "convention": "orientation mu: v -> 38 - v on x (reverses s), c -> 8 - c",
+  "day_difference_for_pair_quantities": 7,
+  "date_pairs": 1456,
+  "values_original_vs_mu": {
+   "|x(d) cap x(d+7)| (mean)": {
+    "original": 0.9910714285714286,
+    "after_mu": 0.9910714285714286,
+    "invariant": true
+   },
+   "|lattice rank(d+7) - rank(d)| (mean)": {
+    "original": 28.626373626373628,
+    "after_mu": 28.626373626373628,
+    "invariant": true
+   },
+   "multiset of slack values {s_i} equal at d and d+7 (count)": {
+    "original": 0,
+    "after_mu": 0,
+    "invariant": true
+   },
+   "c(d) = c(d+7) (count)": {
+    "original": 193,
+    "after_mu": 193,
+    "invariant": true
+   },
+   "distinct states": {
+    "original": 1749,
+    "after_mu": 1749,
+    "invariant": true
+   },
+   "mean first coordinate Q": {
+    "original": 5.480274442538594,
+    "after_mu": 5.376214979988565,
+    "invariant": false
+   },
+   "mean lattice rank": {
+    "original": 93.1412235563179,
+    "after_mu": 92.8587764436821,
+    "invariant": false
+   },
+   "mean c": {
+    "original": 4.017152658662092,
+    "after_mu": 3.9828473413379073,
+    "invariant": false
+   },
+   "mean s0 (first slack coordinate)": {
+    "original": 4.480274442538594,
+    "after_mu": 4.376214979988565,
+    "invariant": false
+   }
+  }
+ },
+ "Q4": {
+  "spatial_identities_hold_on_every_point_of_D": {
+   "sum s = 31": true,
+   "sum g = 36": true,
+   "|x| = 6": true,
+   "y - Q = g1+...+g5": true,
+   "1^T (g(d') - g(d)) = 0 for any two states": true
+  },
+  "candidates": 1002,
+  "exact_conservation_laws_found": [],
+  "closest": [
+   [
+    "c mod 2",
+    2,
+    749,
+    749,
+    0
+   ],
+   [
+    "s6 mod 2",
+    2,
+    750,
+    750,
+    0
+   ],
+   [
+    "s5 mod 2",
+    2,
+    779,
+    779,
+    0
+   ],
+   [
+    "s0 mod 2",
+    2,
+    788,
+    788,
+    0
+   ],
+   [
+    "s3 mod 2",
+    2,
+    794,
+    794,
+    0
+   ]
+  ],
+  "columns": "[phi, modulus, exceptions (constant on all dates), exceptions (phi0 + kappa*day), best kappa]"
+ },
+ "Q5": {
+  "max_distinct_states_on_one_orbit": {
+   "S7 on s, with S7 or AGL(1,7) on c": 84,
+   "linear 0/1 column-stochastic on s, same on c": 89,
+   "AGL(1,37) on the elements of x, same on c": 444
+  },
+  "source": "facts_symmetry_operators_output.txt",
+  "distinct_states_S11": 1749
+ }
+}

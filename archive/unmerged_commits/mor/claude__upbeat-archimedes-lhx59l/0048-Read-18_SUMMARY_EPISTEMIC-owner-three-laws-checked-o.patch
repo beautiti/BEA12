@@ -1,0 +1,193 @@
+From bbb76ef8e918681cd79b96921a69fb4eca964f82 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 10:30:00 +0000
+Subject: [PATCH 48/72] Read 18_SUMMARY_EPISTEMIC; owner three laws checked on
+ S11; 22/68 non-Thursday shifts reproduced with own Hebrew calendar
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/sources_inventory/FULL_LIST.tsv       |  9 +++++
+ mapping/sources_inventory/FULL_LIST.tsv.sig   |  2 +-
+ mapping/sources_inventory/build_full_list.py  |  2 +
+ .../sources_inventory/build_full_list.py.sig  |  2 +-
+ .../sources_inventory/check_epistemic18.py    | 33 +++++++++++++++++
+ .../check_epistemic18.py.sig                  |  1 +
+ .../check_epistemic18_out.txt                 | 37 +++++++++++++++++++
+ .../check_epistemic18_out.txt.sig             |  1 +
+ .../sources_inventory/epistemic18_items.tsv   | 10 +++++
+ .../epistemic18_items.tsv.sig                 |  1 +
+ 10 files changed, 96 insertions(+), 2 deletions(-)
+ create mode 100644 mapping/sources_inventory/check_epistemic18.py
+ create mode 100644 mapping/sources_inventory/check_epistemic18.py.sig
+ create mode 100644 mapping/sources_inventory/check_epistemic18_out.txt
+ create mode 100644 mapping/sources_inventory/check_epistemic18_out.txt.sig
+ create mode 100644 mapping/sources_inventory/epistemic18_items.tsv
+ create mode 100644 mapping/sources_inventory/epistemic18_items.tsv.sig
+
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv b/mapping/sources_inventory/FULL_LIST.tsv
+index 636d108..30c79df 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv
++++ b/mapping/sources_inventory/FULL_LIST.tsv
+@@ -21665,3 +21665,12 @@ T2-V	tomi2_report3_items.tsv (read; checked on raw)	C__TOMI2_REPORT3_VERIFICATIO
+ T2-MAP	tomi2_report3_items.tsv (read; checked on raw)	C__TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md §C	as written	S1–S11	status of owner list of 9 rejected maps after Tomi2: (1) Mealy: q₀ reset any k [מוכח], arbitrary start k ≤ 16 [פותר] (k=17 calendar B UNSAT, (φ,h) undecided), table switch k ≤ 13; (2) LCG/QCG rejected in every block 20/23; (3) GF(2) 20/23, 3 short undecidable; (4) affine on m every block ≥ 10 records (22/23); (5)–(8) also with reset and regime parameters; (9) counters with reset undecided (definition of 233 counter states not found); (+) any first-order autonomous map on x rejected in the whole system	not recomputed beyond items above → RECORDED AS WRITTEN
+ T2-OPEN	tomi2_report3_items.tsv (read; checked on raw)	C__TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md §E	open for agent 3 (as written)	S11 / S3	(1) counters with reset need exact definition of 233 states from owner; (2) Thursday-alternation and holiday-shift rules: 164 Thursday records in S11, 137 with both Tue before and Sat after in the week, 14 only Tue, 13 only Sat; (3) is the 1981-12-22/29 duplicate a recording error (only N06 on (x,C) in S3 depends on it); (4) k = 17 with arbitrary start under (φ,h) input undecided in 1,200 s	Thursdays 164: both 137, only Tue 14, only Sat 13, neither 0 (Tue = Thu−2, Sat = Thu+2) → REPRODUCED (Thursday facts); the four items stay OPEN
+ T2-SAT	tomi2_report3_items.tsv (read; checked on raw)	C__TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md §F	[פותר] log as written	S11	SAT log k=14..17 arbitrary start gaps h ≥ 7, sb on: v0 K14 UNSAT 31s, v2 K14 26s, v0 K15 112s, v2 K15 106s, v0 K16 339s, v2 K16 450s, v0 K17 TIMEOUT 1200s, v2 K17 UNSAT 1163s; k=13 without symmetry breaking v0 75s, v2 77s UNSAT	not reproducible here → RECORDED AS WRITTEN
++E18-LAWS	epistemic18_items.tsv (read; checked on raw)	C__18_SUMMARY_EPISTEMIC.md final paragraph (owner laws 1–3 as quoted; same wording of law 2 quoted in TOMI2 Z11)	"שלושת החוקים הם חוקי המערכת" (as written)	S11 (K = 7)	three system laws: (1) time law: Tuesday and Saturday, Thursday alternately, and shifts by Hebrew-calendar dates; (2) six coordinates in increasing chain, each cell range k ≤ x_k ≤ 31+k mathematically, and observed range Q 1–24 to Y 11–37; (3) extra component C ∈ {1..7}. They were not declared laws because the method defined "law" a priori as a transition map f: state_n → state_{n+1}; laws 2–3 entered as the definition of the state space (reduce candidates by 0) and law 1 was verified only in its skeleton	law 1 skeleton: 1,283 nominal, classes 1,517/144/88 (reproduced); law 2: x_k bounds and observed ranges hold on all 1,749 (D_obs contains all records, T2-N08); law 3: C ∈ [1..7] all S11 → REPRODUCED (laws 2–3 hold on S11; law 1 skeleton reproduced, Thursday alternation and holiday-shift rules OPEN). Constitutive — must appear as nodes in the list; status wording is the agents quoting the owner
++E18-ERR	epistemic18_items.tsv (read; checked on raw)	C__18_SUMMARY_EPISTEMIC.md final paragraph	as written (agent self-correction)	—	the essential error: mixing two kinds of laws — structural-generating (what the system is, how a record is produced) and dynamic (what determines the next record from the previous); measuring every law by how much it narrows candidates gave space-defining laws status 0; correct tests must separate the components (3a.2), treat the time law as input and gaps as reset (3a.1), and only then look for a map	epistemic → RECORDED AS WRITTEN — distinction structural vs dynamic laws offered as a classification option, not adopted by me
++E18-A	epistemic18_items.tsv (read; checked on raw)	C__18_SUMMARY_EPISTEMIC.md part A 1	as written	S11	model: discrete non-autonomous dynamical system with input; D = Δ × {1..7}, |D| = 16,273,488; colex z = 7·rank + C − 1; projection Φ: D → S ⊂ 36Δ₇, |S| = 10,898,616; base-fibre split: 294 boundary points with single fibre and 1,454 transitions into the interior	|D| reproduced; 294 = number of S11 records with C ∈ x (and 294 + 1,454 = 1,748 transitions); |S| not recomputed → PARTLY REPRODUCED
++E18-A2	epistemic18_items.tsv (read; checked on raw)	C__18_SUMMARY_EPISTEMIC.md part A 2–10	[תעודה] / [פותר] / [חושב בסשן]	S11	Mealy identification: k = 13 UNSAT with 11 DRAT certificates checked by an in-session RUP checker (covers k < 13); k = 14–17 [פותר]; GARP: in all 5 calendar-B classes all steps lie in one strongly connected component ⇒ no utility argmax on N_J1; LCG/QCG via determinant gcd, Hensel, CRT; GF(2) linear complexity and ranks; affine on m over ℚ/GF(7)/GF(37); functional dependence on 270 keys (doc 10) and 189 cyclic keys; cones: classes of ≤ 12 steps are cones, consistent with Wendel W(9,7) = 494/512; planted controls; blind reproduction 100% after one bug fix (C′ ≤ 7)	Wendel: Σ_{k<7} C(8,k)/2^8 = 247/256 = 494/512 (arithmetic check); rest not recomputed → PARTLY REPRODUCED (Wendel arithmetic)
++E18-B1	epistemic18_items.tsv (read; checked on raw)	C__18_SUMMARY_EPISTEMIC.md part B §1	[תעודה]/[פותר]/[חושב בסשן]	S11 (1,749)	refuted maps on S11: Mealy k ≤ 13 (output C, input (φ,Δ) or calendar B, plus each of 7 calendar parameters) [certificate]; 14 ≤ k ≤ 17 [solver]; LCG on z any M > 1 (gcd = 1, also per day/cls/nominal-vs-shifted); QCG M > 2 (G₂ = 2, not solvable mod 12 prime powers); LCG on colex and lex rank; GF(2) on 24 bits (rank[v_n | v_{n+1}] = 48 > 24); affine on m; 27-coefficient affine formula (calendar params, φ, h, C_n) for C_{n+1}, ΔC, j, Q; utility (preference cycle, 1,231 steps); 12 fibre rules (1,002 transitions); cyclic calendar keys (270 + 189); id mod q; counters (233 states)	id mod q reproduced (TG-C); rest not recomputed → PARTLY REPRODUCED
++E18-B2	epistemic18_items.tsv (read; checked on raw)	C__18_SUMMARY_EPISTEMIC.md part B §2	as written (not refuted)	S11	not refuted: Mealy 18 ≤ k ≤ 26 (machine still compresses the data by T4 description-length formula); transducer whose output includes x; polynomials degree 3–5, lattice ops with parameter, non-colex/lex encodings; any map whose internal state exceeds the information in the sequence (practical bound ≈ 4,907 bits on C = 1,748·log₂7)	1,748·log₂7 = 4,907.3 → REPRODUCED (arithmetic); OPEN families
++E18-3A	epistemic18_items.tsv (read; checked on raw)	C__18_SUMMARY_EPISTEMIC.md part B §3א	as written (recommendations; [מאגר]/[נימוק])	S11	maps that should have been tested: (1) reset at every gap — C003 / principle 8 "memory and state reset at every gap Δ ≥ 7 days (E_valid)"; "exactly 5 gaps": 2020-03-17→04-25 (39, corona), 2020-09-17→10-20 (33), 2023-10-03→10-24 (21), 2025-06-12→06-21 (9), 2026-02-24→03-07 (11); (2) C separately from x (owner laws 2–3: two components); (3) F^{h_n} (id continuous across 39 days: 3234 → 3235; M-B089 composition f_a∘f_b = f_{a+b} undecided); (4) counter maps z_n = G(id_n) / Weyl; (5) order-3 memory on C with calendar input (S004/S005)	the 5 gaps with h > 7 and their dates identical; ids 3234→3235, 3283→3284, 3628→3629, 3819→3820, 3902→3903 (step +1 across every gap); the two h = 7 gaps not in this list (C003 counts 7) → REPRODUCED
++E18-3B	epistemic18_items.tsv (read; checked on raw)	C__18_SUMMARY_EPISTEMIC.md part B §3ב	as written ([מאגר]/[נימוק])	S11 / S1–S11	better maps from the repo not proposed: skew product Θ(b,x) = (θ(b), T_b(x)) varying with Hebrew calendar (owner mechanism hypothesis S017); x_{n+1} = T_{C_n}(x_n) (C selects the map; T7-18 not tested); unrank → permutation → rank calendar-dependent (K005, K013, C007: m_t = A_{j_t}·u_t + b_{j_t}); two base regimes K = 49 vs K = 7 (CO-C1: z = K·rank + (Abc−1) with K time-dependent 49 → 48..8 → 7); principle 9 (C001) "encoding invariance: z and rank forbidden as feature or target" vs tests run on z	executed later by Tomi1 part D (3b.1–3b.5) → RECORDED AS WRITTEN
++E18-SHIFT	epistemic18_items.tsv (read; checked on raw)	C__18_SUMMARY_EPISTEMIC.md final paragraph ("holiday-shift rule: for 22 of 68 shifts not on Thursday no nearby date was found") + check_epistemic18.py	as written: law 1 "fact in part"	S11	holiday-shift rule not formulated: 22 of 68 non-Thursday shifts have no nearby holiday date; no Thursday records 2013–2016; corona gap 39 days and gaps 33, 21	68 = S11 records on Sun 37 / Wed 21 / Mon 9 / Fri 1. With my own Hebrew calendar and the Israel Yom Tov list: no Yom Tov within ±2 days for exactly 22 (±1: 40; ±3..7: 21). The 22 by Hebrew date (my observation, interpretation not adopted): 9/10 Av Sunday ×7 (2015, 2016, 2018, 2019, 2021, 2022, 2025) + 8 Av Friday 2012; 7 Iyar Wednesday ×5 (2011, 2013, 2014, 2017, 2024); 1 Iyar / 30 Nisan Monday ×6 (2012, 2018, 2019, 2021, 2022, 2025); others: 2011-10-23 (25 Tishrei), 2011-12-11 (15 Kislev), 2021-02-28 (16 Adar) → REPRODUCED (22 with ±2-day window, window is mine). New explanatory observation: the 22 cluster on non-Yom-Tov Israeli calendar days (Tisha BAv, Iyar dates); offered for the owner to judge — not a law
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv.sig b/mapping/sources_inventory/FULL_LIST.tsv.sig
+index dbc7925..8bae2e3 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv.sig
++++ b/mapping/sources_inventory/FULL_LIST.tsv.sig
+@@ -1 +1 @@
+-533a0e6b281d41686ddf873790bff13a45a2b7c3541b60e489c03b20d7bcc6c867fe908d7a5990d9365a2a1192d14a898904c869abc1889a2a36ce2195039400
++ddfe311f0448bbc4018b365a30d48924ec58a8e262bfe03f2143e85ad7929c435cbedf35f044a05a5a7becb07dce3ec5b9fb0df1a2f36d5e36a6eacab38c8703
+diff --git a/mapping/sources_inventory/build_full_list.py b/mapping/sources_inventory/build_full_list.py
+index cf10593..290dec3 100644
+--- a/mapping/sources_inventory/build_full_list.py
++++ b/mapping/sources_inventory/build_full_list.py
+@@ -87,6 +87,8 @@ for r in csv.DictReader(open('tomi2_report1_items.tsv'),delimiter='	',quoting=cs
+     add(item=r['item'],origin_table='tomi2_report1_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ for r in csv.DictReader(open('tomi2_report3_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
+     add(item=r['item'],origin_table='tomi2_report3_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
++for r in csv.DictReader(open('epistemic18_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
++    add(item=r['item'],origin_table='epistemic18_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
+ with open('FULL_LIST.tsv','w') as f:
+     f.write('\t'.join(cols)+'\n')
+diff --git a/mapping/sources_inventory/build_full_list.py.sig b/mapping/sources_inventory/build_full_list.py.sig
+index c7ed093..6cbe19e 100644
+--- a/mapping/sources_inventory/build_full_list.py.sig
++++ b/mapping/sources_inventory/build_full_list.py.sig
+@@ -1 +1 @@
+-2436fe79d73daecf8bb29b5465e0959342adaa7c26dc480818648c89d7b74ca483ca734890109666855148fd04124163dbb421b46eaad40cb4507c5560a93800
++2abdd9a35381e621ce2194c0aac5593a1e0a9c8c38c64ff6d83a0c92df61b4e39d2d8cb0edcdb4f294eb9967b9c6872bcda67ab9f1328d2fdd15e1f054947b05
+diff --git a/mapping/sources_inventory/check_epistemic18.py b/mapping/sources_inventory/check_epistemic18.py
+new file mode 100644
+index 0000000..77e9555
+--- /dev/null
++++ b/mapping/sources_inventory/check_epistemic18.py
+@@ -0,0 +1,33 @@
++"""C__18_SUMMARY_EPISTEMIC.md numeric claims on raw. Uses the Hebrew-calendar functions of check_audit77.py (imported by exec of
++its function block only). '68 shifts not on Thursday' read (mine) as S11 records on a weekday other than Tue/Sat/Thu.
++'nearby holiday date' is not defined in the source: I report the distance to the nearest Israel Yom Tov day for each of them
++and the count with no Yom Tov within +-d days for d = 1..7 (window is mine; no window is adopted)."""
++import csv, datetime as dt, collections as co
++src=open('check_audit77.py').read()
++exec(src[src.index('EPOCH='):src.index('# sanity')])
++IL=[(7,1),(7,2),(7,10),(7,15),(7,22),(1,15),(1,21),(3,6)]
++yt=set(fixed(y,m,d) for y in range(5725,5790) for m,d in IL)
++R=list(csv.DictReader(open('../decisions/input_from_raw_S.csv'))); S=[r for r in R if r['segment']=='S11']
++for r in S: r['d']=dt.date.fromisoformat(r['date'])
++print('5 gaps h>7 with endpoints:',[(S[i-1]['date'],S[i]['date'],(S[i]['d']-S[i-1]['d']).days,S[i-1]['id'],S[i]['id']) for i in range(1,len(S)) if (S[i]['d']-S[i-1]['d']).days>7])
++odd=[r for r in S if r['d'].weekday() not in (1,5,3)]
++print('S11 records not Tue/Sat/Thu:',len(odd),co.Counter(r['d'].strftime('%a') for r in odd))
++dist=[min(abs(r['d'].toordinal()-f) for f in yt) for r in odd]
++print('distance to nearest Israel Yom Tov:',sorted(co.Counter(dist).items()))
++for w in range(1,8): print(' no Yom Tov within +-%d days:'%w,sum(x>w for x in dist))
++def heb(o):
++    y=dt.date.fromordinal(o).year+3760
++    while newyear(y+1)<=o: y+=1
++    while newyear(y)>o: y-=1
++    for m in list(range(7,months(y)+1))+list(range(1,7)):
++        if fixed(y,m,1)<=o<fixed(y,m,1)+mlen(y,m): return (y,m,o-fixed(y,m,1)+1)
++far=[(r['date'],r['d'].strftime('%a'),heb(r['d'].toordinal()),d) for r,d in zip(odd,dist) if d>2]
++print('the records with no Israel Yom Tov within +-2 days (date, weekday, Hebrew y/m/d [m: 1=Nisan..7=Tishrei..12/13=Adar], distance):')
++for f in far: print(' ',f)
++X=[[int(r[c]) for c in 'Q W E R T y'.split()] for r in S]
++print('law 2 math bounds k<=x_k<=31+k on S11:',sum(all(k+1<=x[k]<=32+k for k in range(6)) for x in X),'/',len(X),'| strictly increasing:',sum(all(x[k]<x[k+1] for k in range(5)) for x in X))
++print('law 2 observed ranges per coordinate:',[(min(x[k] for x in X),max(x[k] for x in X)) for k in range(6)])
++print('law 3 C in 1..7:',sum(1<=int(r['Abc'])<=7 for r in S),'/',len(S))
++from math import comb,log2
++from fractions import Fraction as F
++print('Wendel W(9,7) =',F(sum(comb(8,k) for k in range(7)),2**8),'| 1748*log2(7) =',round(1748*log2(7),1))
+diff --git a/mapping/sources_inventory/check_epistemic18.py.sig b/mapping/sources_inventory/check_epistemic18.py.sig
+new file mode 100644
+index 0000000..8f1826c
+--- /dev/null
++++ b/mapping/sources_inventory/check_epistemic18.py.sig
+@@ -0,0 +1 @@
++3455e1249cfce824c155ee8c1ceef7a9dbd9730da6c22c324dbf746442dfec143ec20ad70c43508ea93935e7903310ddabb93c54b9523a9c9cb6b01de8ac4e0e
+diff --git a/mapping/sources_inventory/check_epistemic18_out.txt b/mapping/sources_inventory/check_epistemic18_out.txt
+new file mode 100644
+index 0000000..0dd7b57
+--- /dev/null
++++ b/mapping/sources_inventory/check_epistemic18_out.txt
+@@ -0,0 +1,37 @@
++5 gaps h>7 with endpoints: [('2020-03-17', '2020-04-25', 39, '3234', '3235'), ('2020-09-17', '2020-10-20', 33, '3283', '3284'), ('2023-10-03', '2023-10-24', 21, '3628', '3629'), ('2025-06-12', '2025-06-21', 9, '3819', '3820'), ('2026-02-24', '2026-03-07', 11, '3902', '3903')]
++S11 records not Tue/Sat/Thu: 68 Counter({'Sun': 37, 'Wed': 21, 'Mon': 9, 'Fri': 1})
++distance to nearest Israel Yom Tov: [(0, 12), (1, 16), (2, 18), (3, 1), (9, 2), (10, 4), (16, 5), (28, 1), (50, 5), (51, 2), (52, 2)]
++ no Yom Tov within +-1 days: 40
++ no Yom Tov within +-2 days: 22
++ no Yom Tov within +-3 days: 21
++ no Yom Tov within +-4 days: 21
++ no Yom Tov within +-5 days: 21
++ no Yom Tov within +-6 days: 21
++ no Yom Tov within +-7 days: 21
++the records with no Israel Yom Tov within +-2 days (date, weekday, Hebrew y/m/d [m: 1=Nisan..7=Tishrei..12/13=Adar], distance):
++  ('2011-05-11', 'Wed', (5771, 2, 7), 16)
++  ('2011-10-23', 'Sun', (5772, 7, 25), 3)
++  ('2011-12-11', 'Sun', (5772, 9, 15), 52)
++  ('2012-04-23', 'Mon', (5772, 2, 1), 10)
++  ('2012-07-27', 'Fri', (5772, 5, 8), 52)
++  ('2013-04-17', 'Wed', (5773, 2, 7), 16)
++  ('2014-05-07', 'Wed', (5774, 2, 7), 16)
++  ('2015-07-26', 'Sun', (5775, 5, 10), 50)
++  ('2016-08-14', 'Sun', (5776, 5, 10), 50)
++  ('2017-05-03', 'Wed', (5777, 2, 7), 16)
++  ('2018-04-16', 'Mon', (5778, 2, 1), 10)
++  ('2018-07-22', 'Sun', (5778, 5, 10), 50)
++  ('2019-05-06', 'Mon', (5779, 2, 1), 10)
++  ('2019-08-11', 'Sun', (5779, 5, 10), 50)
++  ('2021-02-28', 'Sun', (5781, 12, 16), 28)
++  ('2021-04-12', 'Mon', (5781, 1, 30), 9)
++  ('2021-07-18', 'Sun', (5781, 5, 9), 51)
++  ('2022-05-02', 'Mon', (5782, 2, 1), 10)
++  ('2022-08-07', 'Sun', (5782, 5, 10), 50)
++  ('2024-05-15', 'Wed', (5784, 2, 7), 16)
++  ('2025-04-28', 'Mon', (5785, 1, 30), 9)
++  ('2025-08-03', 'Sun', (5785, 5, 9), 51)
++law 2 math bounds k<=x_k<=31+k on S11: 1749 / 1749 | strictly increasing: 1749
++law 2 observed ranges per coordinate: [(1, 24), (2, 32), (3, 34), (4, 35), (7, 36), (11, 37)]
++law 3 C in 1..7: 1749 / 1749
++Wendel W(9,7) = 247/256 | 1748*log2(7) = 4907.3
+diff --git a/mapping/sources_inventory/check_epistemic18_out.txt.sig b/mapping/sources_inventory/check_epistemic18_out.txt.sig
+new file mode 100644
+index 0000000..3c68be5
+--- /dev/null
++++ b/mapping/sources_inventory/check_epistemic18_out.txt.sig
+@@ -0,0 +1 @@
++363156c93877aff00a67b15565b173767a9b7335f3187710fbb06bdbc14a2bc32e8d16a55cde3df568ce8b86806e1128bb702c26964cfa13b58e87d2ef03e90f
+diff --git a/mapping/sources_inventory/epistemic18_items.tsv b/mapping/sources_inventory/epistemic18_items.tsv
+new file mode 100644
+index 0000000..b64faf0
+--- /dev/null
++++ b/mapping/sources_inventory/epistemic18_items.tsv
+@@ -0,0 +1,10 @@
++item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
++E18-LAWS	C__18_SUMMARY_EPISTEMIC.md final paragraph (owner laws 1–3 as quoted; same wording of law 2 quoted in TOMI2 Z11)	"שלושת החוקים הם חוקי המערכת" (as written)	S11 (K = 7)	three system laws: (1) time law: Tuesday and Saturday, Thursday alternately, and shifts by Hebrew-calendar dates; (2) six coordinates in increasing chain, each cell range k ≤ x_k ≤ 31+k mathematically, and observed range Q 1–24 to Y 11–37; (3) extra component C ∈ {1..7}. They were not declared laws because the method defined "law" a priori as a transition map f: state_n → state_{n+1}; laws 2–3 entered as the definition of the state space (reduce candidates by 0) and law 1 was verified only in its skeleton	law 1 skeleton: 1,283 nominal, classes 1,517/144/88 (reproduced); law 2: x_k bounds and observed ranges hold on all 1,749 (D_obs contains all records, T2-N08); law 3: C ∈ [1..7] all S11	REPRODUCED (laws 2–3 hold on S11; law 1 skeleton reproduced, Thursday alternation and holiday-shift rules OPEN). Constitutive — must appear as nodes in the list; status wording is the agents quoting the owner
++E18-ERR	C__18_SUMMARY_EPISTEMIC.md final paragraph	as written (agent self-correction)	—	the essential error: mixing two kinds of laws — structural-generating (what the system is, how a record is produced) and dynamic (what determines the next record from the previous); measuring every law by how much it narrows candidates gave space-defining laws status 0; correct tests must separate the components (3a.2), treat the time law as input and gaps as reset (3a.1), and only then look for a map	epistemic	RECORDED AS WRITTEN — distinction structural vs dynamic laws offered as a classification option, not adopted by me
++E18-A	C__18_SUMMARY_EPISTEMIC.md part A 1	as written	S11	model: discrete non-autonomous dynamical system with input; D = Δ × {1..7}, |D| = 16,273,488; colex z = 7·rank + C − 1; projection Φ: D → S ⊂ 36Δ₇, |S| = 10,898,616; base-fibre split: 294 boundary points with single fibre and 1,454 transitions into the interior	|D| reproduced; 294 = number of S11 records with C ∈ x (and 294 + 1,454 = 1,748 transitions); |S| not recomputed	PARTLY REPRODUCED
++E18-A2	C__18_SUMMARY_EPISTEMIC.md part A 2–10	[תעודה] / [פותר] / [חושב בסשן]	S11	Mealy identification: k = 13 UNSAT with 11 DRAT certificates checked by an in-session RUP checker (covers k < 13); k = 14–17 [פותר]; GARP: in all 5 calendar-B classes all steps lie in one strongly connected component ⇒ no utility argmax on N_J1; LCG/QCG via determinant gcd, Hensel, CRT; GF(2) linear complexity and ranks; affine on m over ℚ/GF(7)/GF(37); functional dependence on 270 keys (doc 10) and 189 cyclic keys; cones: classes of ≤ 12 steps are cones, consistent with Wendel W(9,7) = 494/512; planted controls; blind reproduction 100% after one bug fix (C′ ≤ 7)	Wendel: Σ_{k<7} C(8,k)/2^8 = 247/256 = 494/512 (arithmetic check); rest not recomputed	PARTLY REPRODUCED (Wendel arithmetic)
++E18-B1	C__18_SUMMARY_EPISTEMIC.md part B §1	[תעודה]/[פותר]/[חושב בסשן]	S11 (1,749)	refuted maps on S11: Mealy k ≤ 13 (output C, input (φ,Δ) or calendar B, plus each of 7 calendar parameters) [certificate]; 14 ≤ k ≤ 17 [solver]; LCG on z any M > 1 (gcd = 1, also per day/cls/nominal-vs-shifted); QCG M > 2 (G₂ = 2, not solvable mod 12 prime powers); LCG on colex and lex rank; GF(2) on 24 bits (rank[v_n | v_{n+1}] = 48 > 24); affine on m; 27-coefficient affine formula (calendar params, φ, h, C_n) for C_{n+1}, ΔC, j, Q; utility (preference cycle, 1,231 steps); 12 fibre rules (1,002 transitions); cyclic calendar keys (270 + 189); id mod q; counters (233 states)	id mod q reproduced (TG-C); rest not recomputed	PARTLY REPRODUCED
++E18-B2	C__18_SUMMARY_EPISTEMIC.md part B §2	as written (not refuted)	S11	not refuted: Mealy 18 ≤ k ≤ 26 (machine still compresses the data by T4 description-length formula); transducer whose output includes x; polynomials degree 3–5, lattice ops with parameter, non-colex/lex encodings; any map whose internal state exceeds the information in the sequence (practical bound ≈ 4,907 bits on C = 1,748·log₂7)	1,748·log₂7 = 4,907.3	REPRODUCED (arithmetic); OPEN families
++E18-3A	C__18_SUMMARY_EPISTEMIC.md part B §3א	as written (recommendations; [מאגר]/[נימוק])	S11	maps that should have been tested: (1) reset at every gap — C003 / principle 8 "memory and state reset at every gap Δ ≥ 7 days (E_valid)"; "exactly 5 gaps": 2020-03-17→04-25 (39, corona), 2020-09-17→10-20 (33), 2023-10-03→10-24 (21), 2025-06-12→06-21 (9), 2026-02-24→03-07 (11); (2) C separately from x (owner laws 2–3: two components); (3) F^{h_n} (id continuous across 39 days: 3234 → 3235; M-B089 composition f_a∘f_b = f_{a+b} undecided); (4) counter maps z_n = G(id_n) / Weyl; (5) order-3 memory on C with calendar input (S004/S005)	the 5 gaps with h > 7 and their dates identical; ids 3234→3235, 3283→3284, 3628→3629, 3819→3820, 3902→3903 (step +1 across every gap); the two h = 7 gaps not in this list (C003 counts 7)	REPRODUCED
++E18-3B	C__18_SUMMARY_EPISTEMIC.md part B §3ב	as written ([מאגר]/[נימוק])	S11 / S1–S11	better maps from the repo not proposed: skew product Θ(b,x) = (θ(b), T_b(x)) varying with Hebrew calendar (owner mechanism hypothesis S017); x_{n+1} = T_{C_n}(x_n) (C selects the map; T7-18 not tested); unrank → permutation → rank calendar-dependent (K005, K013, C007: m_t = A_{j_t}·u_t + b_{j_t}); two base regimes K = 49 vs K = 7 (CO-C1: z = K·rank + (Abc−1) with K time-dependent 49 → 48..8 → 7); principle 9 (C001) "encoding invariance: z and rank forbidden as feature or target" vs tests run on z	executed later by Tomi1 part D (3b.1–3b.5)	RECORDED AS WRITTEN
++E18-SHIFT	C__18_SUMMARY_EPISTEMIC.md final paragraph ("holiday-shift rule: for 22 of 68 shifts not on Thursday no nearby date was found") + check_epistemic18.py	as written: law 1 "fact in part"	S11	holiday-shift rule not formulated: 22 of 68 non-Thursday shifts have no nearby holiday date; no Thursday records 2013–2016; corona gap 39 days and gaps 33, 21	68 = S11 records on Sun 37 / Wed 21 / Mon 9 / Fri 1. With my own Hebrew calendar and the Israel Yom Tov list: no Yom Tov within ±2 days for exactly 22 (±1: 40; ±3..7: 21). The 22 by Hebrew date (my observation, interpretation not adopted): 9/10 Av Sunday ×7 (2015, 2016, 2018, 2019, 2021, 2022, 2025) + 8 Av Friday 2012; 7 Iyar Wednesday ×5 (2011, 2013, 2014, 2017, 2024); 1 Iyar / 30 Nisan Monday ×6 (2012, 2018, 2019, 2021, 2022, 2025); others: 2011-10-23 (25 Tishrei), 2011-12-11 (15 Kislev), 2021-02-28 (16 Adar)	REPRODUCED (22 with ±2-day window, window is mine). New explanatory observation: the 22 cluster on non-Yom-Tov Israeli calendar days (Tisha BAv, Iyar dates); offered for the owner to judge — not a law
+diff --git a/mapping/sources_inventory/epistemic18_items.tsv.sig b/mapping/sources_inventory/epistemic18_items.tsv.sig
+new file mode 100644
+index 0000000..5ecce1c
+--- /dev/null
++++ b/mapping/sources_inventory/epistemic18_items.tsv.sig
+@@ -0,0 +1 @@
++cde444d5d4090c1adc88796defe13c997f95370a19bdff760128c049722083ee10179a013776feb8910f0e9af6ee3765d6d85e56abb21377dd9a2bacff60b809
+-- 
+2.43.0
+

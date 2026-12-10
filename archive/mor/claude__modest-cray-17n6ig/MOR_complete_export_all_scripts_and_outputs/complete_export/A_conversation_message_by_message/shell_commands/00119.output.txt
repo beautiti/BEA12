@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+"""Checker: every marked number must equal the JSON value it cites; no digit may appear outside a marker,
+except inside test/metric labels (a digit glued to a Latin letter) and the definitional constants inside code spans.
+Usage: python3 -I i3_check.py <results_dir> <marked.md>"""
+import sys, os, re, json
+1 734201 5

@@ -1,0 +1,127 @@
+{
+ "regime": "S1",
+ "n": 170,
+ "type": "I",
+ "N_A": 39,
+ "K": 39,
+ "date_first": "1968-09-03",
+ "date_last": "1971-11-30",
+ "id_first": 6801,
+ "id_last": 7148,
+ "slot_weekdays_tmod7": [
+  2
+ ],
+ "phi_counts": {
+  "2": 170
+ },
+ "h_counts": {
+  "7": 169
+ },
+ "onslot_records": 170,
+ "offslot_records": 0,
+ "transitions": 169,
+ "tr_counts": {
+  "N": 169,
+  "S": 0
+ },
+ "shifted_by_definition": {
+  "D_main(phi_n in slots and t_n+1 = next slot day)": 0,
+  "D1(phi_n+1 not in slots)": 0,
+  "D2(t_n+1 != next slot day after t_n)": 0,
+  "D3(either endpoint off-slot)": 0,
+  "D4(phi_n in slots and h = nominal gap of phi_n), same as D_main": 0
+ },
+ "shifted_list": [],
+ "skips_between_onslot_records": [],
+ "cls_counts": {
+  "R": 170
+ },
+ "class_ambiguous_weeks": [],
+ "added_by_definition": {
+  "week starting t%7==0: added": 0,
+  "week starting t%7==1: added": 0,
+  "week starting t%7==2: added": 0,
+  "week starting t%7==3: added": 0,
+  "week starting t%7==4: added": 0,
+  "week starting t%7==5: added": 0,
+  "week starting t%7==6: added": 0
+ },
+ "slot_days_in_span": 170,
+ "slot_days_without_record": 0,
+ "x_sorted_strict": 1,
+ "x_in_1_NA": 1,
+ "rank_equals_colex": 170,
+ "z_equals_K_rank_plus_C_minus_1": 170,
+ "z_mod_K_equals_C_minus_1": 170,
+ "C_in_1_K": 170,
+ "C_in_x": 0,
+ "j_counts": {
+  "0": 20,
+  "1": 26,
+  "2": 27,
+  "3": 21,
+  "4": 27,
+  "5": 32,
+  "6": 17
+ },
+ "records_R_ge_C": 94,
+ "records_x5_ge_C": 121,
+ "records_j4": [
+  6804,
+  6810,
+  6904,
+  6905,
+  6910,
+  6924,
+  6925,
+  6932,
+  6940,
+  6950,
+  7001,
+  7003,
+  7013,
+  7016,
+  7019,
+  7020,
+  7026,
+  7036,
+  7045,
+  7102,
+  7103,
+  7106,
+  7111,
+  7120,
+  7121,
+  7134,
+  7140
+ ],
+ "id_jumps": [
+  {
+   "id": 6818,
+   "date": "1968-12-31",
+   "id_next": 6901,
+   "date_next": "1969-01-07",
+   "diff": 83,
+   "kind": "year boundary"
+  },
+  {
+   "id": 6952,
+   "date": "1969-12-30",
+   "id_next": 7001,
+   "date_next": "1970-01-06",
+   "diff": 49,
+   "kind": "year boundary"
+  },
+  {
+   "id": 7052,
+   "date": "1970-12-29",
+   "id_next": 7101,
+   "date_next": "1971-01-05",
+   "diff": 49,
+   "kind": "year boundary"
+  }
+ ],
+ "gaps_within_year_and_id_diff": [],
+ "rows_stored_unsorted_in_file": [],
+ "hour_23": "no time column in the file: not verifiable from the data"
+}

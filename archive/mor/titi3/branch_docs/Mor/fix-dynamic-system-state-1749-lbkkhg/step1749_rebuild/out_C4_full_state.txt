@@ -1,0 +1,45 @@
+=== A. (x, C) -> (m, j): exact row uniqueness over all of D
+  m coordinate ranges over D: min [0, 0, 0, 0, 0, 0, 0, 0]  max [6, 31, 32, 32, 32, 32, 32, 31]
+  distinct rows (m_0..m_7, j): 16,273,488   |D| = 16,273,488   bijection: True
+  distinct m alone           : 10,898,616   (Phi alone is not injective)
+
+=== B. full calendar vector omega for every record
+  fields: ['phi', 'Delta', 'g_day', 'g_month', 'g_leap', 'g_400', 'h_month_nisan', 'h_month_tishri', 'h_day', 'h_adar', 'metonic', 'h_leap', 'h_len', 'rh_phi']
+  record 1748 (2026-11-07): {'phi': 6, 'Delta': 4, 'g_day': 7, 'g_month': 11, 'g_leap': 0, 'g_400': 26, 'h_month_nisan': 8, 'h_month_tishri': 2, 'h_day': 27, 'h_adar': 0, 'metonic': 11, 'h_leap': 1, 'h_len': 385, 'rh_phi': 6}
+  target 1749 (2026-11-10): phi 2, Delta 3, hebrew 30/8/5787 (Nisan-numbered), year length 385, metonic 11, rh_phi 6
+  distinct full omega vectors over the 1,748 targets: 1748
+
+=== C. contradiction test with the full state; causal split train <= 1400 < test
+  key -> target                                          contexts recurring contradict test seen test right
+  (X_n, X_n-1, X_n-2, omega) -> X_n+1  [reviewer's key]      1746         0          0         0          0
+  (X_n, omega)               -> X_n+1                        1746         0          0         0          0
+  (X_n)                      -> X_n+1                        1746         0          0         0          0
+  (omega)                    -> X_n+1                        1746         0          0         0          0
+  (x_n, x_n-1, x_n-2, omega) -> C_n+1                        1746         0          0         0          0
+  (x_n, omega)               -> C_n+1                        1746         0          0         0          0
+  (x_n)                      -> C_n+1                        1746         0          0         0          0
+  (omega)                    -> C_n+1                        1746         0          0         0          0
+  (C_n, omega)               -> C_n+1                        1746         0          0         0          0
+  (sum x_n mod 7, C_n, omega)-> C_n+1                        1746         0          0         0          0
+  reading: 'recurring' = contexts seen at least twice; a context seen once can never contradict,
+  so 0 contradictions with 0 recurring contexts is consistent with every possible map (no test).
+  omega fields one at a time, target C_n+1, key (C_n, field):
+     phi              contexts   42 recurring   37 contradictory   36
+     Delta            contexts   35 recurring   28 contradictory   28
+     g_day            contexts  217 recurring  216 contradictory  215
+     g_month          contexts   84 recurring   84 contradictory   84
+     g_leap           contexts   14 recurring   14 contradictory   14
+     g_400            contexts  112 recurring  112 contradictory  112
+     h_month_nisan    contexts   91 recurring   91 contradictory   91
+     h_month_tishri   contexts   91 recurring   91 contradictory   91
+     h_day            contexts  210 recurring  210 contradictory  210
+     h_adar           contexts   21 recurring   21 contradictory   21
+     metonic          contexts  119 recurring  117 contradictory  116
+     h_leap           contexts   14 recurring   14 contradictory   14
+     h_len            contexts   42 recurring   42 contradictory   42
+     rh_phi           contexts   28 recurring   28 contradictory   28
+
+=== D. is C_n determined by x_n inside the same record?
+  distinct x: 1749 of 1749; x seen more than once: 0; x with two different C: 0
+  best linear form  C - 1 = a . x_sorted + b (mod 7), over all 7^6 a and 7 b: 319 of 1749  a = (0, 5, 3, 2, 4, 1)
+  C - 1 = sum(x) mod 7 holds on 233 of 1749

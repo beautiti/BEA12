@@ -1,0 +1,9 @@
+distinct expressions (by train values): size1 23, size3 1799, size5 216994   (13s)
+train rows 1398, test rows 348
+
+target                         best train  its test  #ties  mode-const tr/te  expression (first among ties)
+planted (z_t + Delta) mod 7      1398/1398   348/348      1            222/62  ((z_t + Delta) mod 7)
+planted (x_t3 xor phi_t) - 2     1398/1398   348/348      1             86/14  ((x_t3 xor phi_t) - 2)
+  mode-const = the single most frequent train value used as a constant prediction (train count / test count)
+
+elapsed 17s

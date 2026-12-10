@@ -1,0 +1,233 @@
+5b384f1 | 2026-11-22 12:45:08 +0000 | Claude | final_decisions: status report (codes 3, 6 rerun on raw data identical; calibration done; 2, 4, 1 running)
+
+A	final_decisions/STATUS.md
+A	final_decisions/run/geometric_study/2_verify_certificate.txt
+M	final_decisions/run/geometric_study/3_space_identity.txt
+A	final_decisions/run/geometric_study/6_layer_checks.txt
+M	final_decisions/runs.log
+96578ac | 2026-11-22 12:41:13 +0000 | Claude | final_decisions: rerun setup on the raw data (xlsx sha 92ef2eb4...), documented patch for archive quotes, run log in progress
+
+A	.gitignore
+A	final_decisions/delivered_1_hull_certificate.json
+A	final_decisions/run/R1/data/jspreadsheet.xlsx
+A	final_decisions/run/geometric_study/1_hull_certificate.delivered.json
+A	final_decisions/run/geometric_study/1_hull_certificate.json
+A	final_decisions/run/geometric_study/1_hull_certificate.py
+A	final_decisions/run/geometric_study/2_verify_certificate.py
+A	final_decisions/run/geometric_study/3_space_identity.py
+A	final_decisions/run/geometric_study/3_space_identity.txt
+A	final_decisions/run/geometric_study/4_time_layer_v6.patched.py
+A	final_decisions/run/geometric_study/4_time_layer_v6.py
+A	final_decisions/run/geometric_study/6_layer_checks.py
+A	final_decisions/run/geometric_study/config.json
+A	final_decisions/runs.log
+a0af25d | 2026-11-22 12:40:46 +0000 | Claude | final_decisions: circular-shift reference set computed under the locked rule (T_geo 686/1748, T_excl 204/1748)
+
+A	final_decisions/calibration/__pycache__/circular_shift.cpython-313.pyc
+A	final_decisions/calibration/circular_shift.py
+A	final_decisions/calibration/shift_results.json
+9d95571 | 2026-11-22 12:38:57 +0000 | Claude | final_decisions: lock the circular-shift calibration rule before computing it
+
+A	final_decisions/calibration/LOCKED_RULE.json
+c9cfa86 | 2026-11-22 12:21:53 +0000 | Claude | batch9: 8 more files (18 total); 7_policy_checks rerun identical; exclusion audit (217 reproduced, all forced by cardinality); scientific report + PDF
+
+M	batch9_geometric_study/LOG.md
+A	batch9_geometric_study/REPORT.md
+A	batch9_geometric_study/export/REPORT.html
+A	batch9_geometric_study/export/REPORT.pdf
+A	batch9_geometric_study/files/00_INTAKE_LOG.md
+A	batch9_geometric_study/files/01_CHECKLIST.md
+A	batch9_geometric_study/files/02_DECISION_LOG.md
+A	batch9_geometric_study/files/6_layer_checks.py
+A	batch9_geometric_study/files/6_layer_checks.txt
+A	batch9_geometric_study/files/7_policy_checks.py
+A	batch9_geometric_study/files/7_policy_checks.txt
+A	batch9_geometric_study/files/config.json
+A	batch9_geometric_study/rerun/geometric_study/7_policy_checks.txt
+A	investigation8_v6/code/11_exclusion_audit.py
+A	investigation8_v6/out/11_exclusion_audit.json
+4481d19 | 2026-11-22 11:16:59 +0000 | Claude | batch9_geometric_study: 10 files logged and compared; 4_time_layer_v6 new version (per-side threshold, exclusions); 5_dynamics_checks rerun byte-identical
+
+A	batch9_geometric_study/LOG.md
+A	batch9_geometric_study/files/1_hull_certificate.json
+A	batch9_geometric_study/files/1_hull_certificate.py
+A	batch9_geometric_study/files/2_verify_certificate.py
+A	batch9_geometric_study/files/2_verify_certificate.txt
+A	batch9_geometric_study/files/3_space_identity.py
+A	batch9_geometric_study/files/3_space_identity.txt
+A	batch9_geometric_study/files/4_time_layer_v6.py
+A	batch9_geometric_study/files/4_time_layer_v6.txt
+A	batch9_geometric_study/files/5_dynamics_checks.py
+A	batch9_geometric_study/files/5_dynamics_checks.txt
+A	batch9_geometric_study/rerun/geometric_study/5_dynamics_checks.txt
+1a8449d | 2026-11-22 10:53:55 +0000 | Claude | master_synthesis LOG: self-audit - verdict flipped without new evidence; misleading pre-specification claim corrected; stable facts listed
+
+M	master_synthesis/LOG.md
+79d850e | 2026-11-22 10:50:17 +0000 | Claude | master_synthesis: correction - under the owner's multi-layer model hereditary constraints are consistent by definition; decision NOT CASE A, B/C indistinguishable
+
+M	master_synthesis/LOG.md
+M	master_synthesis/MASTER_SYNTHESIS.md
+M	master_synthesis/export/MASTER_SYNTHESIS.html
+M	master_synthesis/export/MASTER_SYNTHESIS.pdf
+2634200 | 2026-11-22 10:38:32 +0000 | Claude | master_synthesis LOG: three decisions resolved by the owner's multi-layer model; verdict undecided
+
+M	master_synthesis/LOG.md
+9fe3d0d | 2026-11-22 10:36:32 +0000 | Claude | master_synthesis LOG: owner's Exact Multi-Layer Reference Model applied - undecided
+
+M	master_synthesis/LOG.md
+887950e | 2026-11-22 10:21:12 +0000 | Claude | master_synthesis: re-examination under strict standards - time coupling undecided/not verifiable with current data; B recommendation withdrawn as a scientific conclusion
+
+M	master_synthesis/LOG.md
+M	master_synthesis/MASTER_SYNTHESIS.md
+M	master_synthesis/export/MASTER_SYNTHESIS.html
+M	master_synthesis/export/MASTER_SYNTHESIS.pdf
+0c604b7 | 2026-11-22 10:05:28 +0000 | Claude | master_synthesis LOG: methodological recommendations on the two open decisions (22 classes + per-side: yes; M=9 cone: no, Wendel/Cover capacity thresholds), with verifiability
+
+M	master_synthesis/LOG.md
+cfe7c5f | 2026-11-22 09:45:57 +0000 | Claude | exports/focused: export of only the requested items (v6 REPORT §5, v5 AUDIT §ח, comparison report+log, v6 code/output pairs with hashes)
+
+A	exports/focused/FOCUSED_EXPORT.pdf
+A	exports/focused/FOCUSED_EXPORT.zip
+A	exports/focused/FOCUSED_RUNS.md
+A	exports/focused/build_focused.py
+A	exports/focused/comparison_v6__COMPARISON.pdf
+A	exports/focused/comparison_v6__LOG.pdf
+A	exports/focused/exports__focused__FOCUSED_RUNS.pdf
+A	exports/focused/files.txt
+A	exports/focused/investigation8_v5_audit__AUDIT.pdf
+A	exports/focused/investigation8_v6__REPORT.pdf
+M	master_synthesis/LOG.md
+33ac9f8 | 2026-11-22 09:39:27 +0000 | Claude | exports: runs ledger (actual runs, hashes, not-run list), all reports and logs as PDF + combined ALL_REPORTS.pdf, zip bundles
+
+A	exports/ALL_REPORTS_AND_LOGS.zip
+A	exports/RUNS_CODE_AND_OUTPUTS.zip
+A	exports/RUNS_LEDGER.md
+A	exports/build_runs_ledger.py
+A	exports/export_all.py
+A	exports/pdf/ALL_REPORTS.html
+A	exports/pdf/ALL_REPORTS.pdf
+A	exports/pdf/comparison_v6__COMPARISON.html
+A	exports/pdf/comparison_v6__COMPARISON.pdf
+A	exports/pdf/comparison_v6__LOG.html
+A	exports/pdf/comparison_v6__LOG.pdf
+A	exports/pdf/exports__RUNS_LEDGER.html
+A	exports/pdf/exports__RUNS_LEDGER.pdf
+A	exports/pdf/geometric_study__LOG.html
+A	exports/pdf/geometric_study__LOG.pdf
+A	exports/pdf/geometric_study__SUMMARY.html
+A	exports/pdf/geometric_study__SUMMARY.pdf
+A	exports/pdf/investigation8_v4__LOG.html
+A	exports/pdf/investigation8_v4__LOG.pdf
+A	exports/pdf/investigation8_v4__SUMMARY.html
+A	exports/pdf/investigation8_v4__SUMMARY.pdf
+A	exports/pdf/investigation8_v4__out__17_REPORT_v4.html
+A	exports/pdf/investigation8_v4__out__17_REPORT_v4.pdf
+A	exports/pdf/investigation8_v5_audit__AUDIT.html
+A	exports/pdf/investigation8_v5_audit__AUDIT.pdf
+A	exports/pdf/investigation8_v5_audit__LOG.html
+A	exports/pdf/investigation8_v5_audit__LOG.pdf
+A	exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.html
+A	exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.pdf
+A	exports/pdf/investigation8_v6__LOG.html
+A	exports/pdf/investigation8_v6__LOG.pdf
+A	exports/pdf/investigation8_v6__REPORT.html
+A	exports/pdf/investigation8_v6__REPORT.pdf
+A	exports/pdf/master_synthesis__CHECKLIST.html
+A	exports/pdf/master_synthesis__CHECKLIST.pdf
+A	exports/pdf/master_synthesis__LOG.html
+A	exports/pdf/master_synthesis__LOG.pdf
+A	exports/pdf/master_synthesis__MASTER_SYNTHESIS.html
+A	exports/pdf/master_synthesis__MASTER_SYNTHESIS.pdf
+A	exports/pdf/simplex_identity__LOG.html
+A	exports/pdf/simplex_identity__LOG.pdf
+A	exports/pdf/simplex_identity_review__LOG.html
+A	exports/pdf/simplex_identity_review__LOG.pdf
+A	exports/pdf/simplex_identity_review__S11_REPORT.html
+A	exports/pdf/simplex_identity_review__S11_REPORT.pdf
+A	exports/pdf/simplex_identity_review__SUMMARY.html
+A	exports/pdf/simplex_identity_review__SUMMARY.pdf
+A	exports/pdf/system_report__LOG.html
+A	exports/pdf/system_report__LOG.pdf
+A	exports/pdf/system_report__REPORT.html
+A	exports/pdf/system_report__REPORT.pdf
+M	master_synthesis/LOG.md
+e75b6c1 | 2026-11-22 06:47:58 +0000 | Claude | master_synthesis: decision per the latest study's rule (section_4_v6 wording): NOT CASE A on 6 constraints, B/C not separable
+
+M	master_synthesis/CHECKLIST.md
+M	master_synthesis/LOG.md
+M	master_synthesis/MASTER_SYNTHESIS.md
+M	master_synthesis/export/MASTER_SYNTHESIS.html
+M	master_synthesis/export/MASTER_SYNTHESIS.pdf
+573baca | 2026-11-22 01:36:04 +0000 | Claude | master_synthesis: fix empty-note formatting in checklist rows
+
+M	master_synthesis/CHECKLIST.md
+8bb8130 | 2026-11-22 01:35:54 +0000 | Claude | master_synthesis: fix T.2 checklist note
+
+M	master_synthesis/CHECKLIST.md
+a00b5f6 | 2026-11-22 01:35:45 +0000 | Claude | master_synthesis: MASTER_SYNTHESIS.md (4+6 layers, status table, 45-identity ledger, bidirectional map, constraint dictionary, candidate space), PDF export; checklist complete
+
+M	master_synthesis/CHECKLIST.md
+M	master_synthesis/LOG.md
+A	master_synthesis/MASTER_SYNTHESIS.md
+D	master_synthesis/code/__pycache__/mark.cpython-313.pyc
+A	master_synthesis/export/MASTER_SYNTHESIS.html
+A	master_synthesis/export/MASTER_SYNTHESIS.pdf
+94f9db5 | 2026-11-22 01:31:26 +0000 | Claude | master_synthesis: checklist marks after verification, ledger and manifest
+
+M	master_synthesis/CHECKLIST.md
+A	master_synthesis/code/__pycache__/mark.cpython-313.pyc
+A	master_synthesis/code/mark.py
+5f2fc28 | 2026-11-22 01:31:06 +0000 | Claude | master_synthesis: S11 claim verification, 45-identity closure ledger, unified manifest; checklist updated
+
+M	master_synthesis/LOG.md
+A	master_synthesis/code/01_verify_S11_claims.py
+A	master_synthesis/code/02_ledger.py
+A	master_synthesis/code/03_manifest.py
+A	master_synthesis/out/01_verify_S11_claims.json
+A	master_synthesis/out/02_ledger.json
+A	master_synthesis/out/03_MANIFEST.json
+7b70c7d | 2026-11-22 01:26:49 +0000 | Claude | master_synthesis: full file inventory (86 uploads/71 contents) and methodology checklist
+
+A	master_synthesis/CHECKLIST.md
+A	master_synthesis/LOG.md
+5ad4376 | 2026-11-22 00:45:24 +0000 | Claude | v6: 10_functional (next state is not a function of coarse state, with or without time input)
+
+M	investigation8_v6/LOG.md
+A	investigation8_v6/code/10_functional.py
+A	investigation8_v6/out/10_functional.json
+32a9142 | 2026-11-22 00:40:22 +0000 | Claude | comparison_v6 LOG: full inventory of the 9 received files, my code/output pairs and the reports (sha256, sizes, roles)
+
+M	comparison_v6/LOG.md
+4cc2a15 | 2026-11-22 00:31:12 +0000 | Claude | comparison_v6: scientific comparison with geometric_study/4_time_layer_v6; v6 09_fine_classes sensitivity (22 classes: 4 cones + 2 separations)
+
+A	comparison_v6/COMPARISON.md
+A	comparison_v6/LOG.md
+A	comparison_v6/other/1_hull_certificate.json
+A	comparison_v6/other/1_hull_certificate.py
+A	comparison_v6/other/2_verify_certificate.py
+A	comparison_v6/other/2_verify_certificate.txt
+A	comparison_v6/other/3_space_identity.py
+A	comparison_v6/other/3_space_identity.txt
+A	comparison_v6/other/4_time_layer_v6.py
+A	comparison_v6/other/4_time_layer_v6.txt
+A	comparison_v6/other/config.json
+M	investigation8_v6/LOG.md
+A	investigation8_v6/code/09_fine_classes.py
+A	investigation8_v6/out/09_fine_classes.json
+aad8988 | 2026-11-22 00:17:10 +0000 | Claude | v6: owner's gate rule (08_gate, verdict A; 2 borderline items documented); v5 audit: batch 4, code 11 rerun 336/336, 07-14 complete
+
+M	investigation8_v5_audit/AUDIT.md
+M	investigation8_v5_audit/LOG.md
+A	investigation8_v5_audit/agent_code/11_cells_fibers_rho.py
+A	investigation8_v5_audit/batch4/01_states.csv
+A	investigation8_v5_audit/batch4/04_time_classes.json
+M	investigation8_v5_audit/code/compare_rerun.py
+M	investigation8_v5_audit/out/compare_rerun.json
+A	investigation8_v5_audit/rerun/code/11_cells_fibers_rho.py
+D	investigation8_v5_audit/rerun/code/__pycache__/08_hulls_barycenter.cpython-313.pyc
+A	investigation8_v5_audit/rerun/out/11_cells_fibers_rho.json
+A	investigation8_v5_audit/rerun/out11.log
+M	investigation8_v6/LOG.md
+M	investigation8_v6/REPORT.md
+A	investigation8_v6/code/08_gate.py
+A	investigation8_v6/out/08_gate.json

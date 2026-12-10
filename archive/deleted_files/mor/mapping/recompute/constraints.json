@@ -1,0 +1,1166 @@
+{
+ "n": 328,
+ "subsets": 342,
+ "rows": [
+  {
+   "code": "P1",
+   "kind": "יסוד",
+   "name": "תחום ערכים",
+   "statement": "1 ≤ Q, … , Y ≤ 37",
+   "derivation": "אקסיומה של המבנה",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 107,
+    "rows": [
+     1,
+     4,
+     7,
+     10,
+     11,
+     16
+    ]
+   },
+   "bind_desc": "שורות שבהן החסם מושג: Q=1 או Y=37",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R1": "עמודות",
+    "R7": "x→38−x שומר על 1..37",
+    "R8": "Q−1 ≥ 0 ו־37−Y ≥ 0",
+    "R9": "37 עמודות 0/1"
+   },
+   "bits": null
+  },
+  {
+   "code": "P2",
+   "kind": "יסוד",
+   "name": "שרשרת סדר חזקה",
+   "statement": "Q < W < E < R < T < Y",
+   "derivation": "אקסיומה של המבנה",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 205,
+    "rows": [
+     2,
+     3,
+     6,
+     9,
+     10,
+     11
+    ]
+   },
+   "bind_desc": "שורות שבהן לפחות הפרש סמוך אחד שווה 1 (האילוץ הדוק)",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R1": "X_k < X_(k+1)",
+    "R7": "שרשרת הפוכה, נשמרת",
+    "R8": "5 מרווחים פנימיים ≥ 1",
+    "R9": "בדיוק 6 אחדות בשורה"
+   },
+   "bits": null
+  },
+  {
+   "code": "P3",
+   "kind": "יסוד",
+   "name": "תחום ABC",
+   "statement": "1 ≤ ABC ≤ 7",
+   "derivation": "אקסיומה של המבנה",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 81,
+    "rows": [
+     1,
+     12,
+     19,
+     22,
+     24,
+     27
+    ]
+   },
+   "bind_desc": "שורות שבהן ABC=1 או ABC=7",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R1": "עמודה",
+    "R4": "S1 ≤ 7"
+   },
+   "bits": null
+  },
+  {
+   "code": "D1.1",
+   "kind": "נגזר",
+   "name": "תחום לפי מקום: Q",
+   "statement": "1 ≤ Q ≤ 32",
+   "derivation": "P1+P2: מתחת ל־Q יש 0 ערכים שונים ≥1, ומעליו 5 ערכים שונים ≤37",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 67,
+    "rows": [
+     4,
+     7,
+     10,
+     16,
+     17,
+     20
+    ]
+   },
+   "bind_desc": "שורות שבהן Q=1 או Q=32",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R1": "1..32",
+    "R7": "38−Q ∈ 6..37"
+   },
+   "bits": null
+  },
+  {
+   "code": "D1.2",
+   "kind": "נגזר",
+   "name": "תחום לפי מקום: W",
+   "statement": "2 ≤ W ≤ 33",
+   "derivation": "P1+P2: מתחת ל־W יש 1 ערכים שונים ≥1, ומעליו 4 ערכים שונים ≤37",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 10,
+    "rows": [
+     16,
+     63,
+     89,
+     91,
+     128,
+     176
+    ]
+   },
+   "bind_desc": "שורות שבהן W=2 או W=33",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R1": "2..33",
+    "R7": "38−W ∈ 5..36"
+   },
+   "bits": null
+  },
+  {
+   "code": "D1.3",
+   "kind": "נגזר",
+   "name": "תחום לפי מקום: E",
+   "statement": "3 ≤ E ≤ 34",
+   "derivation": "P1+P2: מתחת ל־E יש 2 ערכים שונים ≥1, ומעליו 3 ערכים שונים ≤37",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 1,
+    "rows": [
+     291
+    ]
+   },
+   "bind_desc": "שורות שבהן E=3 או E=34",
+   "survive": "342/342",
+   "binding_survive": "338/342",
+   "reps": {
+    "R1": "3..34",
+    "R7": "38−E ∈ 4..35"
+   },
+   "bits": null
+  },
+  {
+   "code": "D1.4",
+   "kind": "נגזר",
+   "name": "תחום לפי מקום: R",
+   "statement": "4 ≤ R ≤ 35",
+   "derivation": "P1+P2: מתחת ל־R יש 3 ערכים שונים ≥1, ומעליו 2 ערכים שונים ≤37",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 2,
+    "rows": [
+     127,
+     151
+    ]
+   },
+   "bind_desc": "שורות שבהן R=4 או R=35",
+   "survive": "342/342",
+   "binding_survive": "340/342",
+   "reps": {
+    "R1": "4..35",
+    "R7": "38−R ∈ 3..34"
+   },
+   "bits": null
+  },
+  {
+   "code": "D1.5",
+   "kind": "נגזר",
+   "name": "תחום לפי מקום: T",
+   "statement": "5 ≤ T ≤ 36",
+   "derivation": "P1+P2: מתחת ל־T יש 4 ערכים שונים ≥1, ומעליו 1 ערכים שונים ≤37",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 5,
+    "rows": [
+     104,
+     127,
+     151,
+     177,
+     216
+    ]
+   },
+   "bind_desc": "שורות שבהן T=5 או T=36",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R1": "5..36",
+    "R7": "38−T ∈ 2..33"
+   },
+   "bits": null
+  },
+  {
+   "code": "D1.6",
+   "kind": "נגזר",
+   "name": "תחום לפי מקום: Y",
+   "statement": "6 ≤ Y ≤ 37",
+   "derivation": "P1+P2: מתחת ל־Y יש 5 ערכים שונים ≥1, ומעליו 0 ערכים שונים ≤37",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 50,
+    "rows": [
+     1,
+     7,
+     11,
+     32,
+     33,
+     34
+    ]
+   },
+   "bind_desc": "שורות שבהן Y=6 או Y=37",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R1": "6..37",
+    "R7": "38−Y ∈ 1..32"
+   },
+   "bits": null
+  },
+  {
+   "code": "D2",
+   "kind": "נגזר",
+   "name": "זהות הסכום",
+   "statement": "(Q−1)+(W−Q)+(E−W)+(R−E)+(T−R)+(Y−T)+(37−Y) = 36",
+   "derivation": "זהות טלסקופית",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 328,
+    "rows": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "bind_desc": "השוויון מתקיים בכל שורה",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R8": "סכום שבעת המרווחים = 36",
+    "R9": "36 = 37 − 1"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.QW",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי Q–W",
+   "statement": "W − Q ≥ 1",
+   "derivation": "P2: 1 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 53,
+    "rows": [
+     3,
+     6,
+     16,
+     19,
+     29,
+     30
+    ]
+   },
+   "bind_desc": "שורות שבהן W−Q = 1",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R8": "סכום 1 מרווחים פנימיים ≥ 1"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.QE",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי Q–E",
+   "statement": "E − Q ≥ 2",
+   "derivation": "P2: 2 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 7,
+    "rows": [
+     19,
+     29,
+     62,
+     137,
+     167,
+     240
+    ]
+   },
+   "bind_desc": "שורות שבהן E−Q = 2",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R8": "סכום 2 מרווחים פנימיים ≥ 2"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.QR",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי Q–R",
+   "statement": "R − Q ≥ 3",
+   "derivation": "P2: 3 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 1,
+    "rows": [
+     62
+    ]
+   },
+   "bind_desc": "שורות שבהן R−Q = 3",
+   "survive": "342/342",
+   "binding_survive": "338/342",
+   "reps": {
+    "R8": "סכום 3 מרווחים פנימיים ≥ 3"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.QT",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי Q–T",
+   "statement": "T − Q ≥ 4",
+   "derivation": "P2: 4 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 0,
+    "rows": []
+   },
+   "bind_desc": "שורות שבהן T−Q = 4",
+   "survive": "342/342",
+   "binding_survive": "0/342",
+   "reps": {
+    "R8": "סכום 4 מרווחים פנימיים ≥ 4"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.QY",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי Q–Y",
+   "statement": "Y − Q ≥ 5",
+   "derivation": "P2: 5 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 0,
+    "rows": []
+   },
+   "bind_desc": "שורות שבהן Y−Q = 5",
+   "survive": "342/342",
+   "binding_survive": "0/342",
+   "reps": {
+    "R8": "סכום 5 מרווחים פנימיים ≥ 5"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.WE",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי W–E",
+   "statement": "E − W ≥ 1",
+   "derivation": "P2: 1 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 44,
+    "rows": [
+     11,
+     19,
+     27,
+     29,
+     34,
+     40
+    ]
+   },
+   "bind_desc": "שורות שבהן E−W = 1",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R8": "סכום 1 מרווחים פנימיים ≥ 1"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.WR",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי W–R",
+   "statement": "R − W ≥ 2",
+   "derivation": "P2: 2 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 4,
+    "rows": [
+     62,
+     79,
+     255,
+     284
+    ]
+   },
+   "bind_desc": "שורות שבהן R−W = 2",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R8": "סכום 2 מרווחים פנימיים ≥ 2"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.WT",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי W–T",
+   "statement": "T − W ≥ 3",
+   "derivation": "P2: 3 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 1,
+    "rows": [
+     255
+    ]
+   },
+   "bind_desc": "שורות שבהן T−W = 3",
+   "survive": "342/342",
+   "binding_survive": "338/342",
+   "reps": {
+    "R8": "סכום 3 מרווחים פנימיים ≥ 3"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.WY",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי W–Y",
+   "statement": "Y − W ≥ 4",
+   "derivation": "P2: 4 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 0,
+    "rows": []
+   },
+   "bind_desc": "שורות שבהן Y−W = 4",
+   "survive": "342/342",
+   "binding_survive": "0/342",
+   "reps": {
+    "R8": "סכום 4 מרווחים פנימיים ≥ 4"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.ER",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי E–R",
+   "statement": "R − E ≥ 1",
+   "derivation": "P2: 1 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 65,
+    "rows": [
+     2,
+     3,
+     15,
+     18,
+     35,
+     52
+    ]
+   },
+   "bind_desc": "שורות שבהן R−E = 1",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R8": "סכום 1 מרווחים פנימיים ≥ 1"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.ET",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי E–T",
+   "statement": "T − E ≥ 2",
+   "derivation": "P2: 2 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 10,
+    "rows": [
+     61,
+     66,
+     136,
+     142,
+     237,
+     255
+    ]
+   },
+   "bind_desc": "שורות שבהן T−E = 2",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R8": "סכום 2 מרווחים פנימיים ≥ 2"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.EY",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי E–Y",
+   "statement": "Y − E ≥ 3",
+   "derivation": "P2: 3 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 2,
+    "rows": [
+     66,
+     290
+    ]
+   },
+   "bind_desc": "שורות שבהן Y−E = 3",
+   "survive": "342/342",
+   "binding_survive": "341/342",
+   "reps": {
+    "R8": "סכום 3 מרווחים פנימיים ≥ 3"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.RT",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי R–T",
+   "statement": "T − R ≥ 1",
+   "derivation": "P2: 1 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 65,
+    "rows": [
+     9,
+     10,
+     12,
+     20,
+     28,
+     29
+    ]
+   },
+   "bind_desc": "שורות שבהן T−R = 1",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R8": "סכום 1 מרווחים פנימיים ≥ 1"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.RY",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי R–Y",
+   "statement": "Y − R ≥ 2",
+   "derivation": "P2: 2 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 10,
+    "rows": [
+     31,
+     66,
+     82,
+     118,
+     127,
+     134
+    ]
+   },
+   "bind_desc": "שורות שבהן Y−R = 2",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R8": "סכום 2 מרווחים פנימיים ≥ 2"
+   },
+   "bits": null
+  },
+  {
+   "code": "D3.TY",
+   "kind": "נגזר",
+   "name": "מרחק מינימלי T–Y",
+   "statement": "Y − T ≥ 1",
+   "derivation": "P2: 1 צעדים, כל צעד ≥1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 55,
+    "rows": [
+     2,
+     3,
+     13,
+     17,
+     21,
+     26
+    ]
+   },
+   "bind_desc": "שורות שבהן Y−T = 1",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R8": "סכום 1 מרווחים פנימיים ≥ 1"
+   },
+   "bits": null
+  },
+  {
+   "code": "D4",
+   "kind": "נגזר",
+   "name": "אין חזרות בשורה",
+   "statement": "#{Q,…,Y} = 6",
+   "derivation": "P2 (סדר חזק ⇒ שונים)",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 328,
+    "rows": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "bind_desc": "מתקיים בכל שורה",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R9": "סכום שורה = 6"
+   },
+   "bits": null
+  },
+  {
+   "code": "D5",
+   "kind": "נגזר",
+   "name": "ABC ≤ Y",
+   "statement": "ABC ≤ Y (פרט ל־A={1..6}, ABC=7)",
+   "derivation": "P2: Y ≥ 6; P3: ABC ≤ 7",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 1,
+    "rows": [
+     72
+    ]
+   },
+   "bind_desc": "שורות עם Y−ABC מינימלי",
+   "survive": "342/342",
+   "binding_survive": "338/342",
+   "reps": {
+    "R4": "S7 = Y"
+   },
+   "bits": null
+  },
+  {
+   "code": "D6",
+   "kind": "נגזר",
+   "name": "לכל היותר שוויון אחד בין ABC ל־Q..Y",
+   "statement": "#{k: X_k = ABC} ≤ 1",
+   "derivation": "D4",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 57,
+    "rows": [
+     1,
+     5,
+     6,
+     14,
+     17,
+     20
+    ]
+   },
+   "bind_desc": "שורות שבהן ABC שווה לאחד מששת הערכים",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R4": "שוויון סמוך אחד לכל היותר ב־S",
+    "R5*": "X(k): 6 או 7 ערכים שונים"
+   },
+   "bits": null
+  },
+  {
+   "code": "D7",
+   "kind": "נגזר",
+   "name": "מקום ABC ≤ ABC",
+   "statement": "1 + #{k: X_k < ABC} ≤ ABC",
+   "derivation": "P1+D4: מתחת ל־ABC יש רק ערכים שונים מ־1..ABC−1",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 53,
+    "rows": [
+     4,
+     12,
+     16,
+     19,
+     22,
+     33
+    ]
+   },
+   "bind_desc": "שורות שבהן מקום ABC = ABC",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R4": "מיקום ABC בתוך S"
+   },
+   "bits": null
+  },
+  {
+   "code": "D8",
+   "kind": "נגזר",
+   "name": "Q > 7 ⇒ ABC < Q",
+   "statement": "Q > 7 ⇒ ABC < Q",
+   "derivation": "P3",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 92,
+    "rows": [
+     2,
+     9,
+     11,
+     26,
+     28,
+     29
+    ]
+   },
+   "bind_desc": "שורות שבהן Q>7 (האילוץ פעיל)",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R4": "S1 = ABC"
+   },
+   "bits": null
+  },
+  {
+   "code": "D9",
+   "kind": "נגזר",
+   "name": "S1 ≤ 7",
+   "statement": "S1 = min(Q, ABC) ≤ 7",
+   "derivation": "P3",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 11,
+    "rows": [
+     38,
+     75,
+     78,
+     137,
+     157,
+     191
+    ]
+   },
+   "bind_desc": "שורות שבהן S1 = 7",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R4": "S1"
+   },
+   "bits": null
+  },
+  {
+   "code": "D10",
+   "kind": "נגזר",
+   "name": "מספר ערכים שונים בשורה",
+   "statement": "#{Q..Y, ABC} ∈ {6, 7}",
+   "derivation": "D4+D6",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 57,
+    "rows": [
+     1,
+     5,
+     6,
+     14,
+     17,
+     20
+    ]
+   },
+   "bind_desc": "שורות עם 6 ערכים שונים",
+   "survive": "342/342",
+   "binding_survive": "342/342",
+   "reps": {
+    "R5*": "X(7) קיים ב־271 שורות"
+   },
+   "bits": null
+  },
+  {
+   "code": "D11",
+   "kind": "נגזר",
+   "name": "טווח סכום שורה",
+   "statement": "21 ≤ Q+…+Y ≤ 207",
+   "derivation": "P1+P2: 1+…+6 ≤ Σ ≤ 32+…+37",
+   "holds": 328,
+   "violations": 0,
+   "binding": {
+    "count": 0,
+    "rows": []
+   },
+   "bind_desc": "שורות שבהן החסם מושג",
+   "survive": "342/342",
+   "binding_survive": "0/342",
+   "reps": {
+    "R9": "Σ v·1[v]"
+   },
+   "bits": null
+  }
+ ],
+ "agg": [
+  {
+   "code": "G1.1",
+   "name": "שרשרת דרגות Q–W",
+   "statement": "Q₍ᵣ₎ < W₍ᵣ₎ לכל r",
+   "derivation": "P2 (משפט A)",
+   "holds": "328/328 דרגות",
+   "min_diff": 1,
+   "bind_ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "survive": "342/342"
+  },
+  {
+   "code": "G1.2",
+   "name": "שרשרת דרגות W–E",
+   "statement": "W₍ᵣ₎ < E₍ᵣ₎ לכל r",
+   "derivation": "P2 (משפט A)",
+   "holds": "328/328 דרגות",
+   "min_diff": 1,
+   "bind_ranks": [
+    1
+   ],
+   "survive": "342/342"
+  },
+  {
+   "code": "G1.3",
+   "name": "שרשרת דרגות E–R",
+   "statement": "E₍ᵣ₎ < R₍ᵣ₎ לכל r",
+   "derivation": "P2 (משפט A)",
+   "holds": "328/328 דרגות",
+   "min_diff": 2,
+   "bind_ranks": [
+    2,
+    328
+   ],
+   "survive": "342/342"
+  },
+  {
+   "code": "G1.4",
+   "name": "שרשרת דרגות R–T",
+   "statement": "R₍ᵣ₎ < T₍ᵣ₎ לכל r",
+   "derivation": "P2 (משפט A)",
+   "holds": "328/328 דרגות",
+   "min_diff": 1,
+   "bind_ranks": [
+    1,
+    5,
+    327,
+    328
+   ],
+   "survive": "342/342"
+  },
+  {
+   "code": "G1.5",
+   "name": "שרשרת דרגות T–Y",
+   "statement": "T₍ᵣ₎ < Y₍ᵣ₎ לכל r",
+   "derivation": "P2 (משפט A)",
+   "holds": "328/328 דרגות",
+   "min_diff": 1,
+   "bind_ranks": [
+    324,
+    325,
+    326,
+    327,
+    328
+   ],
+   "survive": "342/342"
+  },
+  {
+   "code": "G2.1",
+   "name": "שרשרת התפלגויות Q–W",
+   "statement": "#(Q≤t) ≥ #(W≤t) לכל t",
+   "derivation": "P2",
+   "holds": "37/37 ערכי t",
+   "min_diff": 0,
+   "bind_ranks": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+   ],
+   "survive": "342/342"
+  },
+  {
+   "code": "G2.2",
+   "name": "שרשרת התפלגויות W–E",
+   "statement": "#(W≤t) ≥ #(E≤t) לכל t",
+   "derivation": "P2",
+   "holds": "37/37 ערכי t",
+   "min_diff": 0,
+   "bind_ranks": [
+    1,
+    33,
+    34,
+    35,
+    36,
+    37
+   ],
+   "survive": "342/342"
+  },
+  {
+   "code": "G2.3",
+   "name": "שרשרת התפלגויות E–R",
+   "statement": "#(E≤t) ≥ #(R≤t) לכל t",
+   "derivation": "P2",
+   "holds": "37/37 ערכי t",
+   "min_diff": 0,
+   "bind_ranks": [
+    1,
+    2,
+    35,
+    36,
+    37
+   ],
+   "survive": "342/342"
+  },
+  {
+   "code": "G2.4",
+   "name": "שרשרת התפלגויות R–T",
+   "statement": "#(R≤t) ≥ #(T≤t) לכל t",
+   "derivation": "P2",
+   "holds": "37/37 ערכי t",
+   "min_diff": 0,
+   "bind_ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    36,
+    37
+   ],
+   "survive": "342/342"
+  },
+  {
+   "code": "G2.5",
+   "name": "שרשרת התפלגויות T–Y",
+   "statement": "#(T≤t) ≥ #(Y≤t) לכל t",
+   "derivation": "P2",
+   "holds": "37/37 ערכי t",
+   "min_diff": 0,
+   "bind_ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    37
+   ],
+   "survive": "342/342"
+  },
+  {
+   "code": "G3.1",
+   "name": "פער ממוצעים Q–W",
+   "statement": "mean(W) − mean(Q) ≥ 1",
+   "derivation": "P2: ממוצע של הפרשים ≥1",
+   "holds": "5.3232 ≥ 1",
+   "min_diff": 5.3232,
+   "bind_ranks": [],
+   "survive": "342/342"
+  },
+  {
+   "code": "G3.2",
+   "name": "פער ממוצעים W–E",
+   "statement": "mean(E) − mean(W) ≥ 1",
+   "derivation": "P2: ממוצע של הפרשים ≥1",
+   "holds": "5.7165 ≥ 1",
+   "min_diff": 5.7165,
+   "bind_ranks": [],
+   "survive": "342/342"
+  },
+  {
+   "code": "G3.3",
+   "name": "פער ממוצעים E–R",
+   "statement": "mean(R) − mean(E) ≥ 1",
+   "derivation": "P2: ממוצע של הפרשים ≥1",
+   "holds": "5.1159 ≥ 1",
+   "min_diff": 5.1159,
+   "bind_ranks": [],
+   "survive": "342/342"
+  },
+  {
+   "code": "G3.4",
+   "name": "פער ממוצעים R–T",
+   "statement": "mean(T) − mean(R) ≥ 1",
+   "derivation": "P2: ממוצע של הפרשים ≥1",
+   "holds": "5.2287 ≥ 1",
+   "min_diff": 5.2287,
+   "bind_ranks": [],
+   "survive": "342/342"
+  },
+  {
+   "code": "G3.5",
+   "name": "פער ממוצעים T–Y",
+   "statement": "mean(Y) − mean(T) ≥ 1",
+   "derivation": "P2: ממוצע של הפרשים ≥1",
+   "holds": "5.4604 ≥ 1",
+   "min_diff": 5.4604,
+   "bind_ranks": [],
+   "survive": "342/342"
+  }
+ ],
+ "emp": [
+  {
+   "code": "E1",
+   "name": "אין שורות כפולות",
+   "statement": "xᵢ ≠ xⱼ",
+   "holds": "53,628/53,628 זוגות",
+   "violations": 0,
+   "survive": "342/342",
+   "note": "המבנה מתיר כפילות"
+  },
+  {
+   "code": "E2",
+   "name": "ABC אינו שווה ל־R, T או Y",
+   "statement": "ABC ∉ {R,T,Y}",
+   "holds": 328,
+   "violations": 0,
+   "survive": "342/342",
+   "note": "מותר מבנית כש־R≤7 / T≤7 / Y≤7"
+  },
+  {
+   "code": "E3",
+   "name": "מקום ABC ≤ 4",
+   "statement": "1+#{X_k<ABC} ≤ 4",
+   "holds": 328,
+   "violations": 0,
+   "survive": "342/342",
+   "note": "מבנית מותר עד 7"
+  },
+  {
+   "code": "E4",
+   "name": "Q ≤ 23",
+   "statement": "Q ≤ 23",
+   "holds": 328,
+   "violations": 0,
+   "survive": "342/342",
+   "note": "מבנית מותר עד 32"
+  },
+  {
+   "code": "E5",
+   "name": "Y ≥ 11",
+   "statement": "Y ≥ 11",
+   "holds": 328,
+   "violations": 0,
+   "survive": "342/342",
+   "note": "מבנית מותר מ־6"
+  },
+  {
+   "code": "E6",
+   "name": "רצף עוקבים ≤ 4",
+   "statement": "אין 5 ערכים עוקבים",
+   "holds": 328,
+   "violations": 0,
+   "survive": "342/342",
+   "note": "מבנית מותר עד 6 עוקבים"
+  },
+  {
+   "code": "E7",
+   "name": "סכום שורה 41..182",
+   "statement": "41 ≤ Σ ≤ 182",
+   "holds": 328,
+   "violations": 0,
+   "survive": "342/342",
+   "note": "מבנית 21..207"
+  }
+ ],
+ "bits": [
+  {
+   "step": "ללא אילוץ: 7 שדות בטווח 1..37",
+   "space": 94931877133,
+   "bits": 36.46617355940265,
+   "saved": 0
+  },
+  {
+   "step": "+ P3: ABC בטווח 1..7",
+   "space": 17960084863,
+   "bits": 34.06407511583131,
+   "saved": 2.40209844357134
+  },
+  {
+   "step": "+ D4: ששת הערכים שונים",
+   "space": 11716911360,
+   "bits": 33.44787326668263,
+   "saved": 0.6162018491486805
+  },
+  {
+   "step": "+ P2: סדר חזק (מבטל 6! סידורים)",
+   "space": 16273488,
+   "bits": 23.956020170352954,
+   "saved": 9.491853096329674
+  },
+  {
+   "step": "+ D1, D2, D3, D5–D11 (נגזרים, אינם מצמצמים עוד)",
+   "space": 16273488,
+   "bits": 23.956020170352954,
+   "saved": 0.0
+  }
+ ],
+ "total_saved": 12.510153389049695
+}

@@ -1,0 +1,35 @@
+id	type	p_c_refs	corpus_evidence	summary
+V-001	coverage gap	P-122..P-144	Mor/pm8w4q domain_documentation_K7/02_PG, 01_DS, 03_CO, registry/A1-A6_report.md, V_summary.md (bbf8a6d)	K7 domain reports and independent verifier (87 key + 60 sample claims, 0 wrong; threshold-violation counts for spec and R1) not covered
+V-002	coverage gap	C-038	Mor/pm8w4q domain_documentation_K7/interim_report/* (registry_interim.tsv 13.7MB)	Interim registry and domain reports content read by neither agent
+V-003	coverage gap	P-101,P-102,P-122..P-138	Mor/admiring-babbage master_synthesis/05_S11_FILE_COVERAGE.md, outputs/space_closure_output.txt, aut_p128_output.txt (a72c552)	S11 facts missing: |D_phase|=113,914,416; D_nom 1,284/465; 2 cross-regime repeated sextuples; Smith invariants = D in 12 systems; sum w=5,730; 819 Tue weeks; 1,304 boundary states
+V-004	coverage gap	P-187,C-013,C-033	Mor/serene-meitner unified_units/04_REVIEWER_INTEGRATION_FULL.md (a0ef39e)	232=232 decided (freeze is a fiber phenomenon: 184/48, <=47 anomalous); walls m0+m1<=23, m7<=26, m6+m7<=30; 4,103,247 points f>1; Theta on 39 transitions only
+V-005	coverage gap	C-008,C-029,C-030	Mor/serene-meitner unified_units/10_REPEATS_CALENDAR_DECIDABILITY.md s1-s3.2; docs 03,05,07,11,12,14	Decidability boundary; determinism logically undecidable from data; 7 verified DRAT certs k=13 with calendar parameter
+V-006	coverage gap	-	Mor/statistical-order SYSTEM_LAWS_READING.md, LEDGER_units_by_law.tsv (2bd2733)	Laws h1-h8; 1,273-unit ledger (974/153/146), 963 (76%) tied to laws; marked superseded draft
+V-007	coverage gap	C-001,C-002,C-008,P-197	Mor99 master_synthesis/LOG.md row 23; commit 1a8449d; batch9_geometric_study/files/5_dynamics_checks.txt [D1]	Interpretation-independent stable core (a)-(e); repo self-audit 'verdict flipped without new evidence'; determinism neither confirmed nor refuted
+V-008	coverage gap	P-172,P-200	Mor/fix-dynamic step1749_rebuild/out_H_crosscheck.txt, out_C4_full_state.txt, REPRODUCE.md, PREREG_T1-T5.md	Hebrew calendar validated on 6,574 days vs pyluach/convertdate (0 mismatches); full omega vector for record 1748 and target 1749 (30/8/5787, len 385, metonic 11, rh_phi 6)
+V-009	coverage gap	C-010	Mor/stoic-cannon discrete_combinatorial_system/REGISTRY_LOG.md; mapping/recompute/ (149 files); mapping/LOG.md, CHECKLIST.md	Recomputations, examiner reports and registry log not read by either agent
+V-010	coverage gap	C-038	Mor/29xco7 domain_filter_documentation/agents/G3-G6_claims.md	Claims registers (e.g. G4-065 label theorem) not recorded; A1 read 22 G1 rows only
+V-011	coverage gap	P-012,P-165,P-198	Mor/statistical-order SYSTEM_UNDERSTANDING.md s9 (06ed78b)	Six source-disagreement points; #1-#3 absent from all C items (see V-021..V-023)
+V-012	coverage gap	-	Mor/simplex-merge 00_INTAKE_LOG, 01_CHECKLIST; Mor99 batch9 files/3_space_identity.txt, 6_layer_checks.txt, comparison_v6/LOG.md, investigation8_v6/LOG+out, exports/RUNS_LEDGER.md, zip investigation8_v4	Infrastructure/log files unread; e.g. |T cap Z^8| = 23,876,434 (low severity)
+V-013	inaccuracy	A1 scope table, appendix	COMMITS_IN_RANGE.txt of each branch; scope_index	Commit counts wrong (36/52/37/24 vs 35/50/35/25; sum 182 vs 177); appendix says 6 items but has 7
+V-014	inaccuracy	P-070	Mor/pm8w4q deterministic_system_map/00_MAP.md s V.4-V.5	pos distribution labelled S11 but sums to 2,501 (filtered cloud S1-S11); pi row value differs from source (|S|)
+V-015	inaccuracy	A1 appendix (Mealy), C-029	Mor/serene-meitner 17_CRITIC_REPORT_raw.md s A.1-A.3; Mor/fix-dynamic out_T4_mealy.txt	k>=14 with k<=12 'proved' is the weak/outdated bound; DRAT k=13 covers k<=13; solver k_min>=18
+V-016	inaccuracy	C-010	Mor/stoic-cannon mapping/FINDINGS.md	Status counts are 28 'requires clarification' / 496 / 529, not 30 / 497
+V-017	inaccuracy	C-037	Mor/pm8w4q 00_MAP.md s II.4.6; s11.json	Six w>=1 classes (incl. Sat->Sat,w=1 x2), not five
+V-018	inaccuracy	C-011,P-100	s11.json (2 records with C=R); SYSTEM_LAWS_READING h4; SYSTEM_UNDERSTANDING s9 #4; 05_S11_FILE_COVERAGE T05	Tie convention not closed by j: strict R>ABC / spec E2 is violated by 2 S11 rows
+V-019	inaccuracy	C-002	Mor99 commits 9fe3d0d, 2634200, 1a8449d	Sequence incomplete (two 'undecided' commits and the self-audit omitted); title says five, table has six
+V-020	inaccuracy	P-054,P-057,P-059,P-161	Mor/statistical-order id_component/SUMMARY.md, STEP_W.md, PLAN2_STEP2.md	Replacement counts 86/87/88 and 1,516/1,517 left unreconciled; not flagged by A2
+V-021	contradiction	P-001,P-012,P-043,P-050,P-117	SYSTEM_UNDERSTANDING s9 #1; SYSTEM_MODEL s2.3; 00_MAP I.1	Time as input vs as state component; recorded both ways by A1, unflagged by A2
+V-022	contradiction	P-059,P-165,P-167	SYSTEM_UNDERSTANDING s9 #2; id_component/STEP_W.md W4	465 'shifted around holidays' vs additions (mostly Thursday) 128/144 not holiday, seasonal
+V-023	contradiction	P-198,P-197,P-108,C-005	SYSTEM_UNDERSTANDING s9 #3; Mor99 final_decisions/calibration/LOCKED_RULE.json	Calibration/permutation baselines rejected by user criterion K1; not mentioned by either agent
+V-024	contradiction	P-072,P-110,P-023	MY_SYSTEM s4.5 (K011), s3.2 (B002); FINDINGS F0182	Pooled-memory coefficients presented as stable structure vs pooled correlations explained as regime-concatenation artefact
+V-025	contradiction	P-101,P-102,C-020	05_S11_FILE_COVERAGE s1.3, s7.2 #1 (K8)	R1 thresholds derived from S11 itself (tautological 1,749/1,749; original gives 1,743) vs 'two correct facts'
+V-026	contradiction	P-116,C-037	contract_2026/spec_frozen.json; ALL_REPORTS zip SPEC_CONFLICT.md s3; s11.json	Gap transitions indexed by target (1001..) vs source (1000..) without stating the convention
+V-027	contradiction	C-008	10_REPEATS s3.1a; Mor99 5_dynamics_checks [D1]	C-008 presented as unresolved although the in-range corpus resolves its logical status
+V-028	indecision	P-109,P-153,C-020	SYSTEM_LAWS_READING s8 #1-#2; s11.json (max Q 24; sum x 39..187)	Which envelope is the law (328-window vs S11) and status of 6 anomalous rows: open, recorded by neither
+V-029	indecision	P-116	contract_2026/spec_frozen.json; SYSTEM_MODEL s8.7; 02_GAP_UNITS_v2	Contract number min_legal_candidates_M_t = 51,965 (next-step size) has unknown source; omitted by both
+V-030	indecision	19 A1 units citing SU	SYSTEM_UNDERSTANDING.md header (draft for approval, 06ed78b); SYSTEM_LAWS_READING (2bd2733 superseded draft)	Draft status of central sources not decided or recorded
+V-031	mandate	P-088,P-121,P-175,P-206a, appendix; C-017,C-032,C-033	17_CRITIC_REPORT_raw.md s C	A1 exclusion of refutations applied inconsistently (some impossibility results kept, equivalent positive-form ones dropped)
+V-032	mandate	P-048,P-072,P-117	mapping/FINDINGS.md F0207, F0216	Pasted texts/hypotheses recorded as positive units without registry recompute status
+V-033	mandate	C-027,C-037,C-038,C-032; C-017/C-031, C-024/C-036, C-006/C-027, C-007/C-037	AGENT2 file	Gap-reporting items outside mandate; overlapping items inflate 38 to ~33 distinct topics
+V-034	mandate	P-008,P-025,P-144	MFP s1.1; MYS s1; MSA s11 (11.4)	Pre-range content relayed through in-range syntheses not marked as relayed (low)

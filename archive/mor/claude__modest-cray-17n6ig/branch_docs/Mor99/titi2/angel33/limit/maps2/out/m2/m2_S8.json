@@ -1,0 +1,215 @@
+{
+ "regime": "S8",
+ "type": "I",
+ "transitions": 383,
+ "tie_records(C in x)": 0,
+ "j_values": {
+  "0": 51,
+  "1": 42,
+  "2": 53,
+  "3": 68,
+  "4": 58,
+  "5": 54,
+  "6": 58
+ },
+ "a": {
+  "Delta_j_counts": {
+   "-6": 7,
+   "-5": 17,
+   "-4": 22,
+   "-3": 32,
+   "-2": 44,
+   "-1": 50,
+   "0": 44,
+   "1": 40,
+   "2": 51,
+   "3": 31,
+   "4": 22,
+   "5": 13,
+   "6": 10
+  },
+  "violations(|Dj|>1)": 249,
+  "counterexample_first": {
+   "id_n": 1080,
+   "id_n+1": 1081,
+   "x_n": [
+    6,
+    13,
+    31,
+    32,
+    33,
+    37
+   ],
+   "C_n": 10,
+   "j_n": 1,
+   "x_n+1": [
+    1,
+    8,
+    9,
+    20,
+    24,
+    42
+   ],
+   "C_n+1": 21,
+   "j_n+1": 4
+  },
+  "counterexample_largest": {
+   "id_n": 1106,
+   "id_n+1": 1107,
+   "j_n": 6,
+   "j_n+1": 0
+  },
+  "verdict": "refuted"
+ },
+ "b": {
+  "w_kinds": {
+   "other": 249,
+   "identity": 44,
+   "adjacent transposition": 90
+  },
+  "distinct_w": 37,
+  "counterexample": {
+   "id_n": 1080,
+   "id_n+1": 1081,
+   "j_n": 1,
+   "j_n+1": 4,
+   "g_n(label->position)": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    2
+   ],
+   "g_n+1": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    5
+   ],
+   "w=g_n+1 g_n^-1": [
+    1,
+    5,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "w_cycle": "cycle of positions 2..5 (length 4)"
+  },
+  "generated_subgroup_order": 5040,
+  "is_S7": true,
+  "verdict_adjacent": "refuted",
+  "verdict_proper_subgroup": "refuted (generated group = S_7, order 5040)"
+ },
+ "c": {
+  "transitions_with_C_position_preserved": 44,
+  "not_preserved": 339,
+  "counterexample": {
+   "id_n": 1080,
+   "id_n+1": 1081,
+   "y_n": [
+    6,
+    10,
+    13,
+    31,
+    32,
+    33,
+    37
+   ],
+   "C_n": 10,
+   "j_n": 1,
+   "y_n+1": [
+    1,
+    8,
+    9,
+    20,
+    21,
+    24,
+    42
+   ],
+   "C_n+1": 21,
+   "j_n+1": 4
+  },
+  "verdict": "refuted"
+ },
+ "d": {
+  "(j_n,phi_n,h_n,cls_n)": {
+   "classes": 44,
+   "transitions": 383,
+   "D": 259,
+   "contra_classes": 22,
+   "counterexample": {
+    "key": [
+     4,
+     2,
+     4,
+     "R"
+    ],
+    "pair1": [
+     1081,
+     1082,
+     6
+    ],
+    "pair2": [
+     1083,
+     1084,
+     4
+    ]
+   },
+   "verdict": "refuted"
+  },
+  "(j_n,phi_n+1,h_n,cls_n+1)": {
+   "classes": 44,
+   "transitions": 383,
+   "D": 259,
+   "contra_classes": 21,
+   "counterexample": {
+    "key": [
+     4,
+     6,
+     4,
+     "R"
+    ],
+    "pair1": [
+     1081,
+     1082,
+     6
+    ],
+    "pair2": [
+     1083,
+     1084,
+     4
+    ]
+   },
+   "verdict": "refuted"
+  },
+  "j_n": {
+   "classes": 7,
+   "transitions": 383,
+   "D": 302,
+   "contra_classes": 7,
+   "counterexample": {
+    "key": [
+     4
+    ],
+    "pair1": [
+     1081,
+     1082,
+     6
+    ],
+    "pair2": [
+     1083,
+     1084,
+     4
+    ]
+   },
+   "verdict": "refuted"
+  }
+ }
+}

@@ -1,0 +1,45 @@
+From 4cdef56ad960a824a6e24a4a724df2146a27a585 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 09:26:25 +0000
+Subject: [PATCH] sources_inventory: fresh index of Mor+mor99 (all branches,
+ ZIP members), marker scan, unit extraction, document families, registry;
+ owner items from repo (74 messages, pasted texts, contract)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+
+ mapping/sources_inventory/build_index.py       |    37 +
+ mapping/sources_inventory/build_registry.py    |    24 +
+ mapping/sources_inventory/doc_families.tsv     |   385 ++
+ mapping/sources_inventory/extract_units.py     |    44 +
+ mapping/sources_inventory/family_classes.tsv   |   385 ++
+ mapping/sources_inventory/family_titles.tsv    |   385 ++
+ mapping/sources_inventory/files_by_markers.tsv |  4562 +++++++++++++++++++
+ mapping/sources_inventory/index.tsv            | 23148 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ mapping/sources_inventory/index.tsv.sig        |     1 +
+ mapping/sources_inventory/marker_lines.tsv     | 34615 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ mapping/sources_inventory/owner_items.tsv      |    17 +
+ mapping/sources_inventory/owner_items.tsv.sig  |     1 +
+ mapping/sources_inventory/registry.tsv         | 10589 ++++++++++++++++++++++++++++++++++++++++++++
+ mapping/sources_inventory/registry.tsv.sig     |     1 +
+ mapping/sources_inventory/scan_markers.py      |    36 +
+ mapping/sources_inventory/units.tsv            | 10589 ++++++++++++++++++++++++++++++++++++++++++++
+ 16 files changed, 84819 insertions(+)
+ create mode 100644 mapping/sources_inventory/build_index.py
+ create mode 100644 mapping/sources_inventory/build_registry.py
+ create mode 100644 mapping/sources_inventory/doc_families.tsv
+ create mode 100644 mapping/sources_inventory/extract_units.py
+ create mode 100644 mapping/sources_inventory/family_classes.tsv
+ create mode 100644 mapping/sources_inventory/family_titles.tsv
+ create mode 100644 mapping/sources_inventory/files_by_markers.tsv
+ create mode 100644 mapping/sources_inventory/index.tsv
+ create mode 100644 mapping/sources_inventory/index.tsv.sig
+ create mode 100644 mapping/sources_inventory/marker_lines.tsv
+ create mode 100644 mapping/sources_inventory/owner_items.tsv
+ create mode 100644 mapping/sources_inventory/owner_items.tsv.sig
+ create mode 100644 mapping/sources_inventory/registry.tsv
+ create mode 100644 mapping/sources_inventory/registry.tsv.sig
+ create mode 100644 mapping/sources_inventory/scan_markers.py
+ create mode 100644 mapping/sources_inventory/units.tsv
+
+[Kim3 archive note] Full diff omitted: patch exceeded 2 MB (30846965 bytes). Commit 4cdef56ad960a824a6e24a4a724df2146a27a585 remains reachable on its live remote branch; recover with: git format-patch -1 4cdef56ad960a824a6e24a4a724df2146a27a585

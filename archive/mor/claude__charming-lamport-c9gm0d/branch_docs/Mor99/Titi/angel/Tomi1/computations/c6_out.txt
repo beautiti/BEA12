@@ -1,0 +1,158 @@
+############ PART A: S11 rejections tested on every segment S1..S11
+A2 LCG/QCG on regime-adapted z=K*rank+C-1 and on rank (per segment)
+S1 LCG gcd z 1 rank 1 | QCG G2 z 2 rank 2 | small M>2 dividing G2(z) with solution: []
+S2 records 3 too short (undecidable)
+S3 LCG gcd z 1 rank 1 | QCG G2 z 2 rank 2 | small M>2 dividing G2(z) with solution: []
+S4 LCG gcd z 1 rank 1 | QCG G2 z 2 rank 2 | small M>2 dividing G2(z) with solution: []
+S5 LCG gcd z 1 rank 1 | QCG G2 z 2 rank 2 | small M>2 dividing G2(z) with solution: []
+S6 LCG gcd z 1 rank 1 | QCG G2 z 2 rank 2 | small M>2 dividing G2(z) with solution: []
+S7 LCG gcd z 1 rank 1 | QCG G2 z 2 rank 2 | small M>2 dividing G2(z) with solution: []
+S8 LCG gcd z 1 rank 1 | QCG G2 z 2 rank 2 | small M>2 dividing G2(z) with solution: []
+S9 LCG gcd z 1 rank 1 | QCG G2 z 2 rank 2 | small M>2 dividing G2(z) with solution: []
+S10 LCG gcd z 1 rank 1 | QCG G2 z 2 rank 2 | small M>2 dividing G2(z) with solution: []
+S11 LCG gcd z 1 rank 1 | QCG G2 z 2 rank 2 | small M>2 dividing G2(z) with solution: []
+A3 GF(2) affine map on the b-bit binary vector of z (b = bitlength(|D_s|-1)), per segment
+S1 bits 27 consistent output bits 0 of 27 rank[v|1] 28
+S3 bits 27 consistent output bits 0 of 27 rank[v|1] 28
+S4 bits 28 consistent output bits 0 of 28 rank[v|1] 29
+S5 bits 28 consistent output bits 0 of 28 rank[v|1] 29
+S6 bits 29 consistent output bits 0 of 29 rank[v|1] 30
+S7 bits 30 consistent output bits 0 of 30 rank[v|1] 31
+S8 bits 29 consistent output bits 0 of 29 rank[v|1] 30
+S9 bits 24 consistent output bits 0 of 24 rank[v|1] 25
+S10 bits 25 consistent output bits 0 of 25 rank[v|1] 26
+S11 bits 24 consistent output bits 0 of 24 rank[v|1] 25
+A4 affine m_{n+1}=A m_n+b over Q, GF(7), GF(37) (m = 8 gaps of sort(x+{C}) in [0,N_A])
+S1 Q 0 GF7 0 GF37 0 (consistent coords of 8)
+S3 Q 0 GF7 0 GF37 0 (consistent coords of 8)
+S4 Q 0 GF7 0 GF37 0 (consistent coords of 8)
+S5 Q 0 GF7 0 GF37 0 (consistent coords of 8)
+S6 Q 0 GF7 0 GF37 0 (consistent coords of 8)
+S7 Q 0 GF7 0 GF37 0 (consistent coords of 8)
+S8 Q 0 GF7 0 GF37 0 (consistent coords of 8)
+S9 Q 0 GF7 0 GF37 0 (consistent coords of 8)
+S10 Q 0 GF7 0 GF37 0 (consistent coords of 8)
+S11 Q 0 GF7 0 GF37 0 (consistent coords of 8)
+A4b same, S11 split by 22 weekday classes and by Hebrew cls (classes with >=20 transitions)
+('cls', 'regular') 1516 Q 0 GF7 0 GF37 0
+('c', ('Sat', 'Tue', 0)) 712 Q 0 GF7 0 GF37 0
+('c', ('Tue', 'Sat', 0)) 571 Q 0 GF7 0 GF37 0
+('c', ('Tue', 'Thu', 0)) 151 Q 0 GF7 0 GF37 0
+('c', ('Thu', 'Sat', 0)) 150 Q 0 GF7 0 GF37 0
+('cls', 'added') 144 Q 0 GF7 0 GF37 0
+('cls', 'replaced') 88 Q 0 GF7 0 GF37 0
+('c', ('Sun', 'Tue', 0)) 36 Q 0 GF7 0 GF37 0
+('c', ('Tue', 'Sun', 0)) 34 Q 0 GF7 0 GF37 0
+('c', ('Sat', 'Wed', 0)) 21 Q 0 GF7 0 GF37 0
+('c', ('Wed', 'Sat', 0)) 21 Q 0 GF7 0 GF37 0
+A8 id mod q (alone / with C_n) -> C_{n+1}: functional-dependency contradictions; S11 and all within-segment transitions of S1..S11
+q 2 S11 alone: contradicting keys (2, 2) with C_n: (14, 14)
+q 2 S1-S11 alone: contradicting keys (2, 2) with C_n: (98, 98)
+q 3 S11 alone: contradicting keys (3, 3) with C_n: (21, 21)
+q 3 S1-S11 alone: contradicting keys (3, 3) with C_n: (143, 147)
+q 7 S11 alone: contradicting keys (7, 7) with C_n: (49, 49)
+q 7 S1-S11 alone: contradicting keys (7, 7) with C_n: (316, 333)
+q 14 S11 alone: contradicting keys (14, 14) with C_n: (98, 98)
+q 14 S1-S11 alone: contradicting keys (14, 14) with C_n: (539, 620)
+q 49 S11 alone: contradicting keys (49, 49) with C_n: (329, 341)
+q 49 S1-S11 alone: contradicting keys (49, 49) with C_n: (811, 1521)
+A7 cyclic calendar keys (weekday_n, weekday_n+1, h, C_n) -> C_{n+1}, all S1..S11
+S11 contradicting keys / keys (62, 92)
+S1-S11 contradicting keys / keys (225, 360)
+############ PART B: recommended mappings
+3a.1 mappings that reset at every gap (C003: 7 reset transitions, 8 E_valid blocks)
+2011-03-05 .. 2020-03-17 records 1001 LCG gcd 1 QCG G2 2 QCG sol M>2 [] GF2 bits ok 0 /24 m-affine Q/7/37 0 0 0 /8 BM-GF7(C) L 501
+2020-04-25 records 1 (no test possible: fewer than 6 records)
+2020-05-02 .. 2020-09-17 records 48 LCG gcd 1 QCG G2 2 QCG sol M>2 [] GF2 bits ok 0 /24 m-affine Q/7/37 0 0 0 /8 BM-GF7(C) L 24
+2020-10-20 .. 2023-10-03 records 345 LCG gcd 1 QCG G2 2 QCG sol M>2 [] GF2 bits ok 0 /24 m-affine Q/7/37 0 0 0 /8 BM-GF7(C) L 173
+2023-10-24 .. 2025-06-12 records 191 LCG gcd 1 QCG G2 2 QCG sol M>2 [] GF2 bits ok 0 /24 m-affine Q/7/37 0 0 0 /8 BM-GF7(C) L 96
+2025-06-21 records 1 (no test possible: fewer than 6 records)
+2025-06-28 .. 2026-02-24 records 82 LCG gcd 1 QCG G2 2 QCG sol M>2 [] GF2 bits ok 0 /24 m-affine Q/7/37 0 0 0 /8 BM-GF7(C) L 41
+2026-03-07 .. 2026-11-07 records 80 LCG gcd 1 QCG G2 2 QCG sol M>2 [] GF2 bits ok 0 /24 m-affine Q/7/37 0 0 0 /8 BM-GF7(C) L 41
+3a.2 C separately from x
+S1 BM over GF(41) on C-1: length 170 linear complexity 85
+S3 BM over GF(41) on C-1: length 521 linear complexity 261
+S4 BM over GF(41) on C-1: length 230 linear complexity 115
+S5 BM over GF(43) on C-1: length 230 linear complexity 115
+S6 BM over GF(47) on C-1: length 147 linear complexity 74
+S7 BM over GF(53) on C-1: length 354 linear complexity 178
+S8 BM over GF(47) on C-1: length 384 linear complexity 192
+S9 BM over GF(11) on C-1: length 549 linear complexity 275
+S10 BM over GF(11) on C-1: length 221 linear complexity 111
+S11 BM over GF(7) on C-1: length 1749 linear complexity 875
+S1 x alone: permutation of [N_A] with s(x_n)=x_{n+1}: False (elements with empty candidate set: 39 ) | affine x over Q 0 /6 GF37 0 /6 | affine gap vector g over Q 0 /7 | coordinate permutation of g: False
+S3 x alone: permutation of [N_A] with s(x_n)=x_{n+1}: False (elements with empty candidate set: 39 ) | affine x over Q 0 /6 GF37 0 /6 | affine gap vector g over Q 0 /7 | coordinate permutation of g: False
+S4 x alone: permutation of [N_A] with s(x_n)=x_{n+1}: False (elements with empty candidate set: 40 ) | affine x over Q 0 /6 GF37 0 /6 | affine gap vector g over Q 0 /7 | coordinate permutation of g: False
+S5 x alone: permutation of [N_A] with s(x_n)=x_{n+1}: False (elements with empty candidate set: 42 ) | affine x over Q 0 /6 GF37 0 /6 | affine gap vector g over Q 0 /7 | coordinate permutation of g: False
+S6 x alone: permutation of [N_A] with s(x_n)=x_{n+1}: False (elements with empty candidate set: 45 ) | affine x over Q 0 /6 GF37 0 /6 | affine gap vector g over Q 0 /7 | coordinate permutation of g: False
+S7 x alone: permutation of [N_A] with s(x_n)=x_{n+1}: False (elements with empty candidate set: 49 ) | affine x over Q 0 /6 GF37 0 /6 | affine gap vector g over Q 0 /7 | coordinate permutation of g: False
+S8 x alone: permutation of [N_A] with s(x_n)=x_{n+1}: False (elements with empty candidate set: 45 ) | affine x over Q 0 /6 GF37 0 /6 | affine gap vector g over Q 0 /7 | coordinate permutation of g: False
+S9 x alone: permutation of [N_A] with s(x_n)=x_{n+1}: False (elements with empty candidate set: 34 ) | affine x over Q 0 /6 GF37 0 /6 | affine gap vector g over Q 0 /7 | coordinate permutation of g: False
+S10 x alone: permutation of [N_A] with s(x_n)=x_{n+1}: False (elements with empty candidate set: 37 ) | affine x over Q 0 /6 GF37 0 /6 | affine gap vector g over Q 0 /7 | coordinate permutation of g: False
+S11 x alone: permutation of [N_A] with s(x_n)=x_{n+1}: False (elements with empty candidate set: 37 ) | affine x over Q 0 /6 GF37 0 /6 | affine gap vector g over Q 0 /7 | coordinate permutation of g: False
+whole system, one permutation of [49] for all within-segment transitions of S1..S11: (False, 49)
+3a.3 F^{h_n}: generator advancing by days
+C_{n+1}=F^{h_n}(C_n), F in S7 (all 5040): max transitions satisfied (293, (5, 6, 1, 0, 2, 4, 3)) of 1748; for F^1: (304, (1, 0, 2, 4, 3, 6, 5))
+x_{n+1}=F^{h_n}(x_n), F in AGL(1,37) (1332 maps): max transitions satisfied (0, None) of 1748
+necessary condition for F in S37: exists rho=F^3 with rho(x_n)=x_{n+1} on all 737 transitions with h=3: (False, 37)
+necessary condition for F in S37: exists rho=F^4 with rho(x_n)=x_{n+1} on all 594 transitions with h=4: (False, 37)
+3b.1 skew product T_b per base state b (one permutation of [37] / affine map on m per b)
+base b = (weekday_n, weekday_n+1, floor(h/7)) : classes with >=10 transitions: 9 | S37 exists in 0 | affine-m over Q exists in 0 | S8 on m exists in 0
+    (712, ('Sat', 'Tue', 0), False, 0, False)
+    (571, ('Tue', 'Sat', 0), False, 0, False)
+    (151, ('Tue', 'Thu', 0), False, 0, False)
+    (150, ('Thu', 'Sat', 0), False, 0, False)
+    (36, ('Sun', 'Tue', 0), False, 0, False)
+    (34, ('Tue', 'Sun', 0), False, 0, False)
+    (21, ('Sat', 'Wed', 0), False, 0, False)
+    (21, ('Wed', 'Sat', 0), False, 0, False)
+    (12, ('Sat', 'Thu', 0), False, 0, False)
+base b = Hebrew cls_{n+1} (regular/added/replaced) : classes with >=10 transitions: 3 | S37 exists in 0 | affine-m over Q exists in 0 | S8 on m exists in 0
+    (1516, 'regular', False, 0, False)
+    (144, 'added', False, 0, False)
+    (88, 'replaced', False, 0, False)
+3b.2 IFS x_{n+1}=T_{C_n}(x_n)
+symbol C_n : classes with >=10 transitions: 7 | S37 exists in 0 | affine-m over Q exists in 0 | S8 on m exists in 0
+    (265, 6, False, 0, False)
+    (262, 5, False, 0, False)
+    (256, 3, False, 0, False)
+    (248, 2, False, 0, False)
+    (242, 1, False, 0, False)
+    (239, 7, False, 0, False)
+    (236, 4, False, 0, False)
+3b.3 calendar-dependent permutations inside the simplex (Unrank->perm->Rank)
+key (class, cls, C_n) : classes with >=10 transitions: 28 | S37 exists in 0 | affine-m over Q exists in 0 | S8 on m exists in 0
+    (123, (('Sat', 'Tue', 0), 'regular', 6), False, 0, False)
+    (111, (('Sat', 'Tue', 0), 'regular', 1), False, 0, False)
+    (106, (('Sat', 'Tue', 0), 'regular', 7), False, 0, False)
+    (99, (('Sat', 'Tue', 0), 'regular', 3), False, 0, False)
+    (96, (('Sat', 'Tue', 0), 'regular', 5), False, 0, False)
+    (95, (('Tue', 'Sat', 0), 'regular', 2), False, 0, False)
+    (95, (('Tue', 'Sat', 0), 'regular', 5), False, 0, False)
+    (94, (('Sat', 'Tue', 0), 'regular', 2), False, 0, False)
+    (85, (('Tue', 'Sat', 0), 'regular', 4), False, 0, False)
+    (83, (('Sat', 'Tue', 0), 'regular', 4), False, 0, False)
+    (81, (('Tue', 'Sat', 0), 'regular', 3), False, 0, False)
+    (74, (('Tue', 'Sat', 0), 'regular', 1), False, 0, False)
+    (72, (('Tue', 'Sat', 0), 'regular', 6), False, 0, False)
+    (69, (('Tue', 'Sat', 0), 'regular', 7), False, 0, False)
+    (32, (('Tue', 'Thu', 0), 'added', 6), False, 0, False)
+    (28, (('Thu', 'Sat', 0), 'regular', 5), False, 0, False)
+    (27, (('Thu', 'Sat', 0), 'regular', 2), False, 0, False)
+    (23, (('Thu', 'Sat', 0), 'regular', 4), False, 0, False)
+    (23, (('Tue', 'Thu', 0), 'added', 3), False, 0, False)
+    (21, (('Tue', 'Thu', 0), 'added', 5), False, 0, False)
+    (20, (('Thu', 'Sat', 0), 'regular', 3), False, 0, False)
+    (20, (('Tue', 'Thu', 0), 'added', 1), False, 0, False)
+    (19, (('Tue', 'Thu', 0), 'added', 7), False, 0, False)
+    (19, (('Thu', 'Sat', 0), 'regular', 7), False, 0, False)
+    (17, (('Thu', 'Sat', 0), 'regular', 1), False, 0, False)
+    (16, (('Thu', 'Sat', 0), 'regular', 6), False, 0, False)
+    (16, (('Tue', 'Thu', 0), 'added', 4), False, 0, False)
+    (12, (('Tue', 'Thu', 0), 'added', 2), False, 0, False)
+3b.4 two base regimes: type I (K=N_A) vs type II (K<N_A), all 4,558 rows
+type I transitions 2029 one permutation of [49] for x: (False, 49) | one permutation of [49] on the 7-set x+{C}: (False, 49)
+type II transitions 2518 one permutation of [49] for x: (False, 37) | one permutation of [49] on the 7-set x+{C}: 
+3b.5 encoding-invariant objects
+S11 j_{n+1} from (j_n, calendar): (30, 47) from (j_n,C_n,calendar): (89, 168)
+S1-S11 j_{n+1} from (j_n, calendar): (89, 130) from (j_n,C_n,calendar): (368, 743)

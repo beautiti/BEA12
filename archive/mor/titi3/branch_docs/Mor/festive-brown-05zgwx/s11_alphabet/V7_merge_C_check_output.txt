@@ -1,0 +1,8 @@
+/usr/local/lib/python3.13/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+SYS records: 2505
+example id 3982: x [2, 27, 28, 32, 35, 36] C 3 s [1, 24, 0, 3, 2, 0, 1] G [1, 25, 1, 4, 3, 1, 1] merged [1, 1, 24, 1, 4, 3, 1, 1]
+sum s = 31: 2505/2505 ; sum G = 36: 2505/2505 ; G = s + (0,1,1,1,1,1,0): 2505/2505 ; merged vector >= 0 with sum 36: 2505/2505
+records with C equal to an element of QWERTY (SYS): 405 of 2505
+distinct merged points: 2505 ; merged points shared by different (QWERTY, C): 0 -> merged point alone identifies (QWERTY, C) on SYS: True
+general fact (not data): the merged point alone does not always identify C, e.g. x = (2,4,6,8,10,12) with C = 3 and x = (3,4,6,8,10,12) with C = 2 give the same merged point: True

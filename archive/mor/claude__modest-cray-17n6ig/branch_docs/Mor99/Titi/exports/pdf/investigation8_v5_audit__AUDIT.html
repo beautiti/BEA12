@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>investigation8_v5_audit__AUDIT</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1 id="בדיקה-האם-הסוכן-תיקן-כמו-שצריך">בדיקה: האם הסוכן תיקן כמו
+שצריך?</h1>
+<p><strong>בקצרה: כן, ברוב המהותי.</strong> הטעות המרכזית תוקנה:
+קריטריון ההכרעה הוא עכשיו בקרת התמורות Σ_N, כפי שכתוב בסעיף 4 של המפרט.
+ההכרעה החדשה היא A, וכל רכיבי הצימוד לא מצומדים. <strong>אבל האימות
+חלקי</strong>: קיבלתי פלטים בלבד, בלי אף קוד, ובלי הפלטים 01–04, 06
+ו-10. לכן אפשר לבדוק את <strong>מה</strong> שחושב, אבל לא את
+<strong>איך</strong>.</p>
+<hr />
+<h2 id="א.-מול-הטעויות-שזיהינו-ב-v4">א. מול הטעויות שזיהינו ב-v4</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>הטעות ב-v4</th>
+<th>מה רואים בפלטים החדשים</th>
+<th>סטטוס</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>שורש 1</td>
+<td>ההכרעה לפי “קיום אילוץ מעל סף רדון”, ו-Σ_N מחוץ להכרעה</td>
+<td>‏<strong>495 גדלים</strong>, כל אחד מושווה ל-[min, max] של 999 תמורות
+(seed ו-sha זהים ל-v4), גם על הנתונים המלאים וגם בכל אחד מ-4 הבלוקים
+(תמורות בתוך כל בלוק)</td>
+<td><strong>תוקן</strong></td>
+</tr>
+<tr class="even">
+<td>—</td>
+<td>סף n ≥ 8 (רדון)</td>
+<td>אין עוד סף גודל. מחלקות קטנות מקבלות <code>degenerate</code> או
+<code>undefined</code></td>
+<td><strong>תוקן</strong></td>
+</tr>
+<tr class="odd">
+<td>—</td>
+<td>כימות ישי: אילוץ אחד מספיק</td>
+<td>ממצא נחשב רק אם הוא “עקבי”: חורג בנתונים המלאים <strong>ונשאר חורג
+בבלוקים</strong></td>
+<td><strong>תוקן</strong> (את הגדרת “עקבי” המדויקת אי אפשר לבדוק בלי
+הקוד)</td>
+</tr>
+<tr class="even">
+<td>שורש 2</td>
+<td>‏TRANS (3→3 נעדר) הכריע לבדו</td>
+<td>‏<code>#(j 3-&gt;3)</code> = 0, והטווח הוא [0, 3]: <strong>בתוך
+הטווח</strong>. ‏TRANS הוא עכשיו רכיב שבודק את אופרטור המעבר F (מקרה א’
+במפרט) מול Σ_N</td>
+<td><strong>תוקן</strong></td>
+</tr>
+<tr class="odd">
+<td>—</td>
+<td>השוואת קבוצות (תומכים) במקום התפלגויות</td>
+<td>הסטטיסטיקות הן “L1 dist … by φ / by h”, כלומר מרחק בין
+<strong>התפלגויות</strong> המחלקות</td>
+<td><strong>תוקן</strong></td>
+</tr>
+<tr class="even">
+<td>3א.1</td>
+<td>אין השוואה לפי h</td>
+<td>נוספו: ‏<code>07 H: L1 dist |T(m_{n+1})| by h</code>, ‏dim, ‏128
+פאות</td>
+<td><strong>תוקן</strong></td>
+</tr>
+<tr class="odd">
+<td>3א.2</td>
+<td>בריצנטר ואינרציה הושמטו</td>
+<td>‏<code>08</code>: בריצנטר ואינרציה מדויקים (שברים), וגם ‖bary −
+bary_all‖² ו-trace מול Σ_N</td>
+<td><strong>תוקן</strong></td>
+</tr>
+<tr class="even">
+<td>3א.3</td>
+<td>אין סדרות שפה/פנים</td>
+<td>‏<code>07 TRANS: bnd/inner transitions 00/01/10/11, #runs, max run</code></td>
+<td><strong>תוקן</strong></td>
+</tr>
+<tr class="odd">
+<td>3ג.2</td>
+<td>‏ρ הוחלף בשקט מ-L1 ל-L2</td>
+<td>שני המדדים מחושבים: <code>sum rho_L1</code>
+ו-<code>sum rho_L2</code></td>
+<td><strong>תוקן</strong></td>
+</tr>
+<tr class="even">
+<td>2.ב</td>
+<td>מקרה ב’ (Θ תלוי ב-m_n ו-j_n) לא נבדק</td>
+<td>‏<code>13 THETA</code>: הקשרים κ, ‏Sup(κ), ‏j_{n+1} ו-d_{n+1} לפי מחלקת
+זמן. 4 גדלים</td>
+<td><strong>תוקן חלקית</strong>. ההתניה גסה (על j ו-d, לא על המיקום
+ב-P₁₂₈). הגדרת κ לא ניתנת לבדיקה בלי קוד</td>
+</tr>
+<tr class="odd">
+<td>2.ג</td>
+<td>מקרה ג’ לא נבדק</td>
+<td>‏<code>14 FEEDBACK</code>: התפלגות j, ‏d, ‏</td>
+<td>T</td>
+</tr>
+<tr class="even">
+<td>—</td>
+<td>ייחוס הרכיבים</td>
+<td>הרכיבים PHI, ‏H ו-TRANS תואמים את שלושת הייחוסים במפרט.
+‏<code>attribution: {}</code> ריק, כי אין צימוד</td>
+<td><strong>תוקן</strong></td>
+</tr>
+<tr class="odd">
+<td>3ב.3</td>
+<td>שלד</td>
+<td>27 גדלים של d_P ו-d_T לפי h מופיעים בהכרעה</td>
+<td><strong>לא ניתן לבדיקה</strong>: פלט <code>10</code> לא נמסר</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ב.-מה-רואים-בתוצאות">ב. מה רואים בתוצאות</h2>
+<ul>
+<li><strong>בנתונים המלאים</strong>: מתוך 495 גדלים, 483 בתוך הטווח, 11
+מנוונים, ו-<strong>1 מעל</strong>: <code>09 H: D1(dt=60) sum</code> =
+23,776 &gt; 23,762. הוא לא עקבי בבלוקים, ולכן לא נחשב.</li>
+<li><strong>בבלוקים</strong>: חריגה אחת,
+<code>07 H: tight counts(m_{n+1}) by h</code> בבלוק 3. גם היא לא
+עקבית.</li>
+<li><strong>בשפה של מנייה</strong>: לפי סימטריית הדירוג, אם כל 1,000
+הערכים (הנצפה ו-999 התמורות) ניתנים להחלפה, החלק מהמקרים שבו הנצפה הוא
+הקיצוני מבין כולם הוא 2/1,000 לכל גודל. זה נותן כ-1 חריגה צפויה על 495
+גדלים, וכ-3.6 על כ-1,788 הערכות בבלוקים. <strong>נצפו 1 ו-1. כלומר, מספר
+החריגות בדיוק במה שצפוי בלי שום צימוד.</strong></li>
+<li><strong>11 הגדלים המנוונים</strong> הם אינווריאנטים מבניים, ולכן
+נכון להוציא אותם. למשל:
+<ul>
+<li><code>#P-vertices in E_φ</code> תמיד 0, כי אף מצב של S11 אינו קודקוד
+של P₁₂₈ (הממד המינימלי הוא 2).</li>
+<li><code>phi=4 #vertices</code> תמיד 9, כי 9 נקודות במצב כללי הן כולן
+קודקודים.</li>
+</ul></li>
+<li><strong>אישור לניתוח הקודם</strong>: ‏<code>cos(k=1) sum</code> =
+−802.2, בטווח [−852.8, −776.3]. התמורות משמרות את ה-‎−½ בפיגור 1, ולכן זו
+תכונה מבנית של קבוצת המצבים ולא של הזמן.</li>
+</ul>
+<h2 id="ג.-מידע-הצאט-על-אי-אפיניות-אימות-outverify_nonaffinity.json">ג.
+מידע הצ’אט על אי-אפיניות: אימות
+(<code>out/verify_nonaffinity.json</code>)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>טענה</th>
+<th>בדיקה</th>
+<th>סטטוס</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>שלב 1, ‏(s, C) → (x, C), אפיני</td>
+<td>‏x_k = k + s₁ + … + s_k. דרגה: [s, C, 1] = 8 = [s, C, 1, x]</td>
+<td>✔</td>
+</tr>
+<tr class="even">
+<td>שלב 2, ‏(x, C) → y = sorted, לא אפיני</td>
+<td>‏S11: ‏[x, C, 1] = 8, ‏[x, C, 1, y] = <strong>11</strong>. בתוך כל תא
+j: ‏8 = 8 (אפיני)</td>
+<td>✔ (הממצא נכון; הערך המדויק בסעיף הבא)</td>
+</tr>
+<tr class="odd">
+<td>שלב 3, ‏y → m, אפיני</td>
+<td>‏[y, 1] = 8 = [y, 1, m]. ‏m = A·y + b, סכום כל עמודה ב-A הוא 0, ‏Σb =
+36</td>
+<td>✔</td>
+</tr>
+<tr class="even">
+<td>ההרכבה (s, C) → m לא אפינית</td>
+<td>‏[s, C, 1, m] = 11 על S11</td>
+<td>✔</td>
+</tr>
+<tr class="odd">
+<td>V12, ‏C = 1</td>
+<td>‏y = [1, 2, 27, 28, 32, 35, 36], ‏m = [0, 1, 25, 1, 4, 3, 1, 1], ‏j =
+0</td>
+<td>✔</td>
+</tr>
+<tr class="even">
+<td>V12, ‏C = 2</td>
+<td>הטקסט כותב y = [1, 2, 2, 27, …], <strong>כלומר 8 איברים, וזה
+שגוי</strong>. הנכון: y = [2, 2, 27, 28, 32, 35, 36]. ‏m = [1, 0, 25, 1,
+4, 3, 1, 1] נכון, ‏j = 0. ‏(כאן C ∈ x, נקודת הגבול בין התאים)</td>
+<td>⚠ <strong>טעות הקלדה ב-y</strong></td>
+</tr>
+<tr class="odd">
+<td>V12, ‏C = 3</td>
+<td>‏y = [2, 3, 27, …], ‏m = [1, 1, 24, …], ‏j = 1. ההפרשים [1, −1, 0, …] ≠
+[0, 1, −1, …]</td>
+<td>✔ (‏m₁ עולה מ-0 ל-1, ו-m₂ יורד מ-25 ל-24)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>דיוק בעניין הדרגה (משפט, [מוכח]+[ממצה]).</strong> מבחינה
+מתמטית, Φ היא <strong>אפינית למקוטעין עם 7 תאים</strong>. בתוך תא j
+מתקיים y = (x₁..x_j, C, x_{j+1}..x₆), ולכן רק הקואורדינטות y₁..y_{j+1}
+מתחלפות בין התאים. בנוסף, Σy = Σx + C תמיד, כי מיון משמר סכום, וזה מוריד
+דרגה אחת. לכן:</p>
+<p><strong>rank[x, C, 1, y] = 8 + j_max</strong>, כאשר כל התאים 0..j_max
+מופיעים.</p>
+<ul>
+<li><strong>S11</strong>: ‏j_max = 3, ולכן הדרגה 11 (אומת).</li>
+<li><strong>כל D</strong>: ‏j_max = 6, ולכן הדרגה 14 (אומת במנייה ממצה על
+16,273,488 זוגות).</li>
+<li><strong>הדרגה 12 שדווחה על 2,505 הרשומות</strong> מתאימה ל-j_max =
+4. כלומר, ב-756 הרשומות שמחוץ ל-S11 יש לפחות רשומה אחת עם j = 4, ‏(4
+ערכים של x קטנים מ-C). זו <strong>ניבוי שאפשר לבדוק</strong> על קובץ
+הנתונים.</li>
+</ul>
+<h2 id="ד.-מה-עדיין-חסר-לאימות-מלא">ד. מה עדיין חסר לאימות מלא</h2>
+<ol type="1">
+<li><strong>הקודים 01–15</strong> (אף אחד לא נמסר). בלעדיהם אי אפשר
+לאמת:
+<ul>
+<li>את הגדרת “עקבי”;</li>
+<li>את הגדרת κ במקרה ב’;</li>
+<li>את כיוון הסטטיסטיקות;</li>
+<li>את האופן שבו נקבעים <code>degenerate</code>
+ו-<code>undefined</code>;</li>
+<li>שהבריצנטרים והנפחים חושבו בחשבון מדויק. הנפחים זהים לערכים המדויקים
+שאומתו קודם, למשל 6,933,801,436.</li>
+</ul></li>
+<li><strong>הפלטים 01–04, 06 ו-10.</strong></li>
+<li><strong>ניסוח המסקנה</strong>: A פירושו “הזיווג לזמן אינו מובחן
+מסידור טיפוסי במסלול Σ_N, ברזולוציה של 495 הגדלים”. זו לא הוכחה שאין
+צימוד. במקרה ב’ ההתניה גסה, ומחלקות קטנות מסומנות
+<code>undefined</code>.</li>
+</ol>
+<h2 id="ה.-מסקנה">ה. מסקנה</h2>
+<p>הסוכן <strong>תיקן את טעויות השורש</strong>: - ההכרעה לפי Σ_N, כפי
+שכתוב במפרט; - הסרת סף רדון; - בקרת ריבוי בדיקות דרך עקביות בבלוקים; -
+TRANS נבדק מול Σ_N; - השוואת התפלגויות; - השלמת סעיפים 3א.1–3א.3 ו-3ג.2;
+- מקרים ב’ וג’ קיבלו פירוש אופרטיבי.</p>
+<p>התוצאה, A, עקבית עם כל מה שראינו קודם. <strong>מה שנשאר
+פתוח</strong>: מסירת הקודים והפלטים החסרים לאימות, ותיקון טעות ההקלדה
+בהסבר של V12.</p>
+<hr />
+<h2 id="ו.-השלמה-אצווה-2-מה-שנבדק-עכשיו">ו. השלמה (אצווה 2): מה שנבדק
+עכשיו</h2>
+<p><strong>שכבת הנתונים והגאומטריה זהה ל-v4:</strong>
+‏<code>01_states.csv</code> ו-<code>03_P128.json</code> זהים בייט אחר
+בייט, ו-<code>02</code> ו-<code>06</code> זהים בתוכן. לכן התיקון לא שינה
+את האובייקטים, אלא רק את כלל ההכרעה ואת הגדלים הנבדקים. כך בדיוק
+צריך.</p>
+<p><strong><code>10_skeleton.json</code>:</strong> כל 27 הגדלים (d_P
+ו-d_T לפי h, ההתפלגויות לפי h ולפי φ, ‏<code>TRANS: sum d_P/d_T</code>,
+ו-<code>#(d_P = 0)</code> = 1,669) בתוך הטווח, בנתונים המלאים ובכל
+הבלוקים.</p>
+<p><strong>ההכרעה שוחזרה באופן עצמאי:</strong> הפעלתי את הלוגיקה של
+<code>15_decision.py</code> על 8 קבצי הגדלים. יצאו <strong>495 גדלים ו-0
+חריגות עקביות, זהה לקובץ ההכרעה, גודל אחר גודל.</strong></p>
+<p><strong>קריאת הקודים מול <code>config_v5.json</code>:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רכיב</th>
+<th>מה הקוד עושה</th>
+<th>הערכה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מעריך Σ_N (משותף ל-07–14)</td>
+<td>מחליף רק את מפתחות המצב (m, ‏u, ‏j, ‏f, ‏inner, ‏nT, ‏d, ‏Tm, ‏bnd, ‏sid).
+ציר הזמן (t, ‏φ, ‏h) קבוע. בבלוקים התמורות פנימיות לבלוק, ו-h מחושב בתוך
+הבלוק</td>
+<td>✔ תואם בדיוק לסעיף 4 במפרט (“ציר הזמנים קבוע, תמורות של אינדקס
+המצבים”)</td>
+</tr>
+<tr class="even">
+<td>פונקציונל ההתפלגות <code>L1dist</code></td>
+<td>‏Σ|n·c_{gv} − n_g·c_v|, בשלמים מדויקים</td>
+<td>✔ השוואת <strong>התפלגויות</strong> בלי שברים</td>
+</tr>
+<tr class="odd">
+<td>פונקציונל התלות <code>dep</code></td>
+<td>‏Σ|N·N_{ab} − N_a·N_b| על טבלת שכיחויות, בשלמים</td>
+<td>✔</td>
+</tr>
+<tr class="even">
+<td>סטטוסים</td>
+<td><code>degenerate</code> אם min = max = observed.
+‏<code>undefined</code> אם חסר ערך</td>
+<td>✔</td>
+</tr>
+<tr class="odd">
+<td>“עקבי” (15)</td>
+<td>חריגה בנתונים המלאים, <strong>וגם</strong> אותו סטטוס בכל בלוק מוגדר
+(לפחות אחד). בלוק <code>degenerate</code> נחשב מוגדר ושובר עקביות</td>
+<td>✔ שמרני, תואם ל-config</td>
+</tr>
+<tr class="even">
+<td>מקרה ב’ (13)</td>
+<td>ההקשר κ = (φ_n, ‏φ_{n+1}, ‏⌊h/7⌋, ‏j_n, ‏d(m_n)), והמצב הבא ν =
+(j_{n+1}, ‏d_{n+1}). הקוד מנמק במפורש: ההקשר המלא (עם m_n) ייחודי לכל n,
+כי כל המצבים שונים, ולכן ההתניה עוברת דרך תכונות גסות</td>
+<td>✔ ההנמקה נכונה. <strong>מגבלה מוצהרת</strong>: מקרה ב’ נבדק
+ברזולוציה של (j, d) בלבד</td>
+</tr>
+<tr class="odd">
+<td>מקרה ג’ (14)</td>
+<td>בהינתן φ_n, ההתפלגות של j, ‏d, ‏|T| ו-inner של מצב n לפי φ_{n+1},
+כלומר אם הזמן הבא תלוי במצב. ‏HQ: ‏‖v‖₁ לפי ⌊h/7⌋ בתוך כל זוג (φ_n,
+φ_{n+1})</td>
+<td>✔ תואם להגדרה בקונפיגורציה (“not a skew product”)</td>
+</tr>
+<tr class="even">
+<td>ייחוס ב’/ג’ (15)</td>
+<td>‏FEEDBACK מצומד ⇒ ג’. אחרת PHI, ‏H, ‏THETA או HQ ⇒ ב’. ‏TRANS בלבד ⇒
+“אופרטור מעבר בלי תלות בזמן”</td>
+<td>✔ תואם למפרט (מקרה א’ שולל גם F)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>מסקנה מעודכנת:</strong> כל הפלטים, הקונפיגורציה וקודי ההכרעה
+ומקרים ב’ וג’ עקביים זה עם זה ועם המפרט. <strong>מה שנותר לאימות מלא הוא
+הקודים 01–12</strong>: איך חושב כל אחד מ-466 הגדלים ב-07–12, ואיך נוצרו
+01–06 (‏01–03 ו-06 כבר זהים ל-v4 המאומת).</p>
+<h2 id="ז.-השלמה-הרצה-מלאה-של-08">ז. השלמה: הרצה מלאה של 08</h2>
+<ul>
+<li>ההרצה הקודמת “נכשלה” בקוד 124. זו לא הייתה שגיאה בקוד, אלא פקיעת
+המגבלה של 1,500 שניות.</li>
+<li>בהרצה בלי מגבלת זמן, 08 הסתיים אחרי 32 דקות, והפלט שלו זהה לפלט של
+הסוכן ערך אחר ערך: ‏192/192.</li>
+<li><strong>שחזור עצמאי של 07–14 (חוץ מ-11): ‏1,996 מתוך 1,996 ערכים
+זהים.</strong> ההכרעה שמחושבת מחדש מתוך ההרצה היא A, עם 0 סטיות עקביות
+ב-421 גדלים.</li>
+<li>זה <strong>אימות של שחזוריות</strong> ביחס למפרט המקורי, שבו Σ_N חלק
+מההכרעה. זה לא אימות מול ההוראה החדשה, שעבורה נבנה v6.</li>
+<li>עדיין חסרים הקודים 01, 04 ו-11.</li>
+</ul>
+<h2 id="ח.-השלמה-אצווה-4-קוד-11">ח. השלמה (אצווה 4): קוד 11</h2>
+<ul>
+<li>קוד 11 התקבל ושוחזר: 336/336 ערכים זהים. <strong>השחזור העצמאי של
+07–14 הושלם: ‏2,332 מתוך 2,332 ערכים זהים, וההכרעה המחושבת מחדש היא
+A</strong> (495 גדלים, 0 סטיות עקביות).</li>
+<li><code>01_states.csv</code> ו-<code>04_time_classes.json</code>
+שהתקבלו הם פלטים, וזהים לעותקים הקיימים. <strong>הקודים
+<code>01_states.py</code> ו-<code>04_time_classes.py</code> עדיין
+חסרים.</strong> הפלטים שלהם כבר אומתו בעקיפין: ‏01 זהה בייט אחר בייט
+ל-v4, ו-04 משוחזר על ידי
+<code>investigation8_v6/code/01_time.py</code>.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,118 @@
+From 16c85031166b53a4e3948a7cbabb8f095a75c0ad Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 10:34:28 +0000
+Subject: [PATCH 51/64] Read BRIEF, VOCABULARY, user_messages/0023 summary;
+ covering-pair count checked
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/sources_inventory/FULL_LIST.tsv            | 4 ++++
+ mapping/sources_inventory/FULL_LIST.tsv.sig        | 2 +-
+ mapping/sources_inventory/briefs_items.tsv         | 5 +++++
+ mapping/sources_inventory/briefs_items.tsv.sig     | 1 +
+ mapping/sources_inventory/build_full_list.py       | 2 ++
+ mapping/sources_inventory/build_full_list.py.sig   | 2 +-
+ mapping/sources_inventory/check_briefs.py          | 4 ++++
+ mapping/sources_inventory/check_briefs.py.sig      | 1 +
+ mapping/sources_inventory/check_briefs_out.txt     | 1 +
+ mapping/sources_inventory/check_briefs_out.txt.sig | 1 +
+ 10 files changed, 21 insertions(+), 2 deletions(-)
+ create mode 100644 mapping/sources_inventory/briefs_items.tsv
+ create mode 100644 mapping/sources_inventory/briefs_items.tsv.sig
+ create mode 100644 mapping/sources_inventory/check_briefs.py
+ create mode 100644 mapping/sources_inventory/check_briefs.py.sig
+ create mode 100644 mapping/sources_inventory/check_briefs_out.txt
+ create mode 100644 mapping/sources_inventory/check_briefs_out.txt.sig
+
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv b/mapping/sources_inventory/FULL_LIST.tsv
+index 2c66410..9e8c7de 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv
++++ b/mapping/sources_inventory/FULL_LIST.tsv
+@@ -21700,3 +21700,7 @@ R3B-3.4	run3b_items.tsv (read; checked on raw)	C__CLAUDE_RUN3B_REPORT.md §3.4	[
+ R3B-3.5	run3b_items.tsv (read; checked on raw)	C__CLAUDE_RUN3B_REPORT.md §3.5	as written	S1–S11 / S11	hidden-state classes: linear over GF(p) (11 primes) refuted; C-history state k ≤ 8 none; Mealy on C with calendar input refuted in S11 to k = 17, with (φ,h) to k = 16 (other regimes: limit runs cut); substitution cipher (permutation of x values keyed by C_n, h_n, slot or id mod 7) refuted; shift cipher x_{n+1} ≡ x_n + k(t_n) (mod N_A) covered when key is a function of (φ,h), NOT tested with key from full Hebrew date; general non-linear hidden state with large key undecidable	gap permutation refuted in 4,542/4,547 transitions (5 preserve the gap multiset) → PARTLY REPRODUCED; shift cipher keyed by Hebrew date OPEN
+ R3B-4	run3b_items.tsv (read; checked on raw)	C__CLAUDE_RUN3B_REPORT.md §4–§5	as written (classification)	S1–S11	what passes n → n+1: id (+1, the ONLY dynamic law; 2,947/2,947 and 1,608/1,609), regime (N_A, K and structural laws, except 10 boundaries), Hebrew week (which slots already filled ⇒ class of n+1), time t does NOT pass (input); x, C pass nothing found. Classification: id counter = dynamic law; t_{n+1} = t_n + h_n, φ law = identities; h_n = r_n + 7w_n definition; h_n ≥ 2 bound; Sat→Tue h=3 / Tue→Sat h=4 conditional law, not dynamic (record n does not determine nominality); class rule definition; regime switch and Jan-1 id reset events	id +1 within-regime post-1999 2,943/2,943 (+4 regime boundaries = 2,947); pre-1999 1,602/1,603 within regime (+6 boundaries = 1,609; the failure = 9539→9541); min h = 2 → REPRODUCED — CONFLICT with LIMIT_RUN2 Q3, which counts the nominal time law as a dynamic law (3 dynamic laws) while RUN3B counts only id (1); both kept
+ R3B-6	run3b_items.tsv (read; checked on raw)	C__CLAUDE_RUN3B_REPORT.md §6 + correction	open / correction as written	S1–S11	open: hour in S1–S5; general non-linear hidden state; Mealy in S1–S10; shift cipher keyed by full Hebrew date; S2 (3 records). Correction after limit run2: the id mod q control was flawed (control used id of next record = relabelling, 448 = 448 identity); still valid: C ≡ a·id + b (mod K) no solution in any regime; C as function of (N_A, id mod m), 2 ≤ m ≤ 2000, refuted; open: whether id mod q with (C_n, φ) adds information (smallest closing q in S11 = 1,645, where keys are almost all unique)	— → OPEN / RECORDED
++BR-1	briefs_items.tsv (read; checked where numeric)	C__BRIEF.md (Mor:modest-cray:branch_docs/Mor/github-documentation-system-29xco7/domain_filter_documentation/agents/BRIEF.md)	binding on every agent (as written)	S11 (and S1–S11 sub-populations)	A2 object statement: "S11, N=37, K=7, k_6=6, 𝒟={(x,C)}, |𝒟| = 7·C(37,6) = 16,273,488, Q = 36·Δ_7 (K=36,7; Abc is an element together with QWERTY and not separate)"; findings on K=31 / K=36 / N_A=49 go only to an "other objects" table; three domains DDS (f(A)⊆A, f^p, π∘f=g∘π, Lip(f)), POLY (f-vector, χ, facets, L_P(t), h*), COMB (integrality gap, slack, TUM/TDI, loop invariant, pigeonhole); status tags VERIFIED / PARTIAL / NOT-FOUND / OPEN-DECISION; derived documentation = SRC secondary	|𝒟| = 16,273,488 reproduced → RECORDED — CONFLICT on the encoding: BRIEF says Abc is an element together with x (36Δ₇, merged), owner law 3 / Tomi1 G1.1 / 18_SUMMARY say C is a separate component; Tomi1 calls them two encodings of one space — kept side by side
++VOC-1	briefs_items.tsv (read; checked where numeric)	C__VOCABULARY.md (Mor:modest-cray:branch_docs/Mor/stoic-cannon-9xo0uh/mapping/VOCABULARY.md)	binding vocabulary from 2026-11-24 (as written)	documentation registers	assumption: "if there is information on a finding, the information exists … no burden of proof: we do not test whether the finding exists and do not try to refute it"; two fields quote (verbatim) and finding (in the vocabulary of §1–8); statistical names re-expressed deterministically (§9, e.g. mean = exact quotient, permutation p = count of arrangements ≥ observed out of M); §11 words not written in the finding field (probability, random, noise, distribution, model, hypothesis, test, significant, threshold, proved, verified …); object vocabulary §8: segments S1–S11 / N_A / K, ordinal vector A=(Q,W,E,R,T,Y), Abc / c, merge relation (A,c)⟷(S,pos), membership bits b1..b37, gaps G / slack S / Σg=36 / Σg′=31, z / Δz, colex	Σg′ = 37 − 6 = 31 (slack of x alone) and Σg = 36 (gaps including the 7th point) are arithmetic identities on S11 → RECORDED AS WRITTEN — a documentation regime; its "no refutation" assumption differs from the verification regime you asked me to use (verify against raw); both kept
++D23-1	briefs_items.tsv (read; checked where numeric)	D__0023.txt (complete_export user_messages/0023.txt — a session summary containing owner quotes)	owner quotes inside a session summary	S11	owner demands quoted: "no hidden lottery assumptions and no working assumptions linking the data to a lottery"; "export outputs + full scripts without editing / make sure every number has an actual computational proof in code and matches machine output"; "I did not ask for only one step forward … I set no limits on the investigation"; tests must fit the system type: discrete mathematics, combinatorics, lattices; "I want everything to have a check mark"	quotes (not raw-checkable) → OWNER QUOTES (via summary) — methodological, consistent with the current instructions
++D23-2	briefs_items.tsv (read; checked where numeric)	D__0023.txt §2	definitions as written	S11	space: D = Δ×{1..7}, |D| = 16,273,488, Δ = 6-subsets of 1..37 (2,324,784); z = 7·colex(x) + Abc − 1; S = gap composition of 31 into 7 parts; G = S + (0,1,1,1,1,1,0); (Δ,≤) componentwise is a distributive lattice, rank r(x) = Σ(x_k − k) in 0..186, 11,686,752 covering pairs, Aut = {id}, μ(x)_k = 38 − x_{7−k}; metrics d_J = 6 − |x∩y|, d_L1x = Σ|x_k − y_k| (= covering distance, BFS), d_L1S, d_eq for Abc; critique of investigation 2: lookup table exists for 91% of sequences ⇒ not determinism; families encoding-dependent; 24-bit baseline smuggles a uniform model; gf2_solve rank bug (true ranks 25/49, augmented 26/50); check2.py circular	C(37,6) = 2,324,784; covering pairs 11,686,752 (computed exhaustively here); rank range 0..6·31 = 186 → REPRODUCED (counts); Aut = {id} and metric facts not recomputed
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv.sig b/mapping/sources_inventory/FULL_LIST.tsv.sig
+index b1295ad..37a214b 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv.sig
++++ b/mapping/sources_inventory/FULL_LIST.tsv.sig
+@@ -1 +1 @@
+-8cc5a2074f1bd15230fcd65a52f818a13ec63ea8d0969a5fc4ae1f5b324448614a098cb0ddcb20a505e3a47c00221e7f8e3bf63d7ad9606df799e5d5c52da208
++d9dbd3f449435bd2c88b1a8d603554831108bea321912951fabb563ef9f326b34fdf5787fa3e992ceac5c6c593f652a014a1ca9a82cad57c441c8263e6056f01
+diff --git a/mapping/sources_inventory/briefs_items.tsv b/mapping/sources_inventory/briefs_items.tsv
+new file mode 100644
+index 0000000..9e48f26
+--- /dev/null
++++ b/mapping/sources_inventory/briefs_items.tsv
+@@ -0,0 +1,5 @@
++item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
++BR-1	C__BRIEF.md (Mor:modest-cray:branch_docs/Mor/github-documentation-system-29xco7/domain_filter_documentation/agents/BRIEF.md)	binding on every agent (as written)	S11 (and S1–S11 sub-populations)	A2 object statement: "S11, N=37, K=7, k_6=6, 𝒟={(x,C)}, |𝒟| = 7·C(37,6) = 16,273,488, Q = 36·Δ_7 (K=36,7; Abc is an element together with QWERTY and not separate)"; findings on K=31 / K=36 / N_A=49 go only to an "other objects" table; three domains DDS (f(A)⊆A, f^p, π∘f=g∘π, Lip(f)), POLY (f-vector, χ, facets, L_P(t), h*), COMB (integrality gap, slack, TUM/TDI, loop invariant, pigeonhole); status tags VERIFIED / PARTIAL / NOT-FOUND / OPEN-DECISION; derived documentation = SRC secondary	|𝒟| = 16,273,488 reproduced	RECORDED — CONFLICT on the encoding: BRIEF says Abc is an element together with x (36Δ₇, merged), owner law 3 / Tomi1 G1.1 / 18_SUMMARY say C is a separate component; Tomi1 calls them two encodings of one space — kept side by side
++VOC-1	C__VOCABULARY.md (Mor:modest-cray:branch_docs/Mor/stoic-cannon-9xo0uh/mapping/VOCABULARY.md)	binding vocabulary from 2026-11-24 (as written)	documentation registers	assumption: "if there is information on a finding, the information exists … no burden of proof: we do not test whether the finding exists and do not try to refute it"; two fields quote (verbatim) and finding (in the vocabulary of §1–8); statistical names re-expressed deterministically (§9, e.g. mean = exact quotient, permutation p = count of arrangements ≥ observed out of M); §11 words not written in the finding field (probability, random, noise, distribution, model, hypothesis, test, significant, threshold, proved, verified …); object vocabulary §8: segments S1–S11 / N_A / K, ordinal vector A=(Q,W,E,R,T,Y), Abc / c, merge relation (A,c)⟷(S,pos), membership bits b1..b37, gaps G / slack S / Σg=36 / Σg′=31, z / Δz, colex	Σg′ = 37 − 6 = 31 (slack of x alone) and Σg = 36 (gaps including the 7th point) are arithmetic identities on S11	RECORDED AS WRITTEN — a documentation regime; its "no refutation" assumption differs from the verification regime you asked me to use (verify against raw); both kept
++D23-1	D__0023.txt (complete_export user_messages/0023.txt — a session summary containing owner quotes)	owner quotes inside a session summary	S11	owner demands quoted: "no hidden lottery assumptions and no working assumptions linking the data to a lottery"; "export outputs + full scripts without editing / make sure every number has an actual computational proof in code and matches machine output"; "I did not ask for only one step forward … I set no limits on the investigation"; tests must fit the system type: discrete mathematics, combinatorics, lattices; "I want everything to have a check mark"	quotes (not raw-checkable)	OWNER QUOTES (via summary) — methodological, consistent with the current instructions
++D23-2	D__0023.txt §2	definitions as written	S11	space: D = Δ×{1..7}, |D| = 16,273,488, Δ = 6-subsets of 1..37 (2,324,784); z = 7·colex(x) + Abc − 1; S = gap composition of 31 into 7 parts; G = S + (0,1,1,1,1,1,0); (Δ,≤) componentwise is a distributive lattice, rank r(x) = Σ(x_k − k) in 0..186, 11,686,752 covering pairs, Aut = {id}, μ(x)_k = 38 − x_{7−k}; metrics d_J = 6 − |x∩y|, d_L1x = Σ|x_k − y_k| (= covering distance, BFS), d_L1S, d_eq for Abc; critique of investigation 2: lookup table exists for 91% of sequences ⇒ not determinism; families encoding-dependent; 24-bit baseline smuggles a uniform model; gf2_solve rank bug (true ranks 25/49, augmented 26/50); check2.py circular	C(37,6) = 2,324,784; covering pairs 11,686,752 (computed exhaustively here); rank range 0..6·31 = 186	REPRODUCED (counts); Aut = {id} and metric facts not recomputed
+diff --git a/mapping/sources_inventory/briefs_items.tsv.sig b/mapping/sources_inventory/briefs_items.tsv.sig
+new file mode 100644
+index 0000000..dcb0cee
+--- /dev/null
++++ b/mapping/sources_inventory/briefs_items.tsv.sig
+@@ -0,0 +1 @@
++3432c4e801ec39616106285bd78ce834beeb83e763c06ff9bd2c62130c715ce71b54ce3b8f916c75d21aeeeec8351fcd45233f817ccb3172d661450b72c0a30c
+diff --git a/mapping/sources_inventory/build_full_list.py b/mapping/sources_inventory/build_full_list.py
+index 0a870c9..cad4265 100644
+--- a/mapping/sources_inventory/build_full_list.py
++++ b/mapping/sources_inventory/build_full_list.py
+@@ -93,6 +93,8 @@ for r in csv.DictReader(open('limit_run2_items.tsv'),delimiter='	',quoting=csv.Q
+     add(item=r['item'],origin_table='limit_run2_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ for r in csv.DictReader(open('run3b_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
+     add(item=r['item'],origin_table='run3b_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
++for r in csv.DictReader(open('briefs_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
++    add(item=r['item'],origin_table='briefs_items.tsv (read; checked where numeric)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
+ with open('FULL_LIST.tsv','w') as f:
+     f.write('\t'.join(cols)+'\n')
+diff --git a/mapping/sources_inventory/build_full_list.py.sig b/mapping/sources_inventory/build_full_list.py.sig
+index fe08fda..3de7384 100644
+--- a/mapping/sources_inventory/build_full_list.py.sig
++++ b/mapping/sources_inventory/build_full_list.py.sig
+@@ -1 +1 @@
+-e915f1172c3287e4f8595741f545dc9be05bc44e9aa71f84a1b7d7150515603acd073ae1d83e732d9e958fe5f0a7ee46d5f4f4ef8c156a3ddb74dfce8b572e0d
++14f7f57fc7f918a0789496aebeca85d306d72794aee547aef105f5465e5bba0925285e22836bb963c51438c8e030c4c813ec9dce087883dc4e35e13885b78905
+diff --git a/mapping/sources_inventory/check_briefs.py b/mapping/sources_inventory/check_briefs.py
+new file mode 100644
+index 0000000..fd13981
+--- /dev/null
++++ b/mapping/sources_inventory/check_briefs.py
+@@ -0,0 +1,4 @@
++"""Exhaustive count of covering pairs of the componentwise lattice (Delta,<=) of 6-subsets of [37] (D__0023 claim 11,686,752)."""
++import itertools as it, math
++cov=sum(1 for x in it.combinations(range(1,38),6) for k in range(6) if x[k]+1<(x[k+1] if k<5 else 38))
++print('C(37,6) =',math.comb(37,6),'| covering pairs =',cov,'| rank range 0..',6*31)
+diff --git a/mapping/sources_inventory/check_briefs.py.sig b/mapping/sources_inventory/check_briefs.py.sig
+new file mode 100644
+index 0000000..60cfae5
+--- /dev/null
++++ b/mapping/sources_inventory/check_briefs.py.sig
+@@ -0,0 +1 @@
++3e11d2a9ca9bc10260b582b08583a9a4b2821520583504d1e71978653b3115f91be61616449a7426b365e4f359d3bfdac3a3d8c064f7a1b391689b5b3b3f6808
+diff --git a/mapping/sources_inventory/check_briefs_out.txt b/mapping/sources_inventory/check_briefs_out.txt
+new file mode 100644
+index 0000000..41df798
+--- /dev/null
++++ b/mapping/sources_inventory/check_briefs_out.txt
+@@ -0,0 +1 @@
++C(37,6) = 2324784 | covering pairs = 11686752 | rank range 0.. 186
+diff --git a/mapping/sources_inventory/check_briefs_out.txt.sig b/mapping/sources_inventory/check_briefs_out.txt.sig
+new file mode 100644
+index 0000000..aff065e
+--- /dev/null
++++ b/mapping/sources_inventory/check_briefs_out.txt.sig
+@@ -0,0 +1 @@
++31673f6e67bff6419b33b2e1b946d0580a6723dbebb1da2c94a74830635761a7e790c7610119eeea9900789f32109847693928ce356a644a29e186efae220a0f
+-- 
+2.43.0
+

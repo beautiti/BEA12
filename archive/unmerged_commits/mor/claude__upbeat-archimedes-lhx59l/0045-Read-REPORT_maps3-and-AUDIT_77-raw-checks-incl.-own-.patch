@@ -1,0 +1,447 @@
+From 46036858906063162f56625011f461d96b557dfb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 10:19:49 +0000
+Subject: [PATCH 45/72] Read REPORT_maps3 and AUDIT_77; raw checks incl. own
+ Hebrew-calendar test of ZT3 and three Omega_S11 definitions
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/sources_inventory/FULL_LIST.tsv       | 28 ++++++
+ mapping/sources_inventory/FULL_LIST.tsv.sig   |  2 +-
+ mapping/sources_inventory/audit77_items.tsv   |  9 ++
+ .../sources_inventory/audit77_items.tsv.sig   |  1 +
+ mapping/sources_inventory/build_full_list.py  |  4 +
+ .../sources_inventory/build_full_list.py.sig  |  2 +-
+ mapping/sources_inventory/check_audit77.py    | 98 +++++++++++++++++++
+ .../sources_inventory/check_audit77.py.sig    |  1 +
+ .../sources_inventory/check_audit77_out.txt   | 47 +++++++++
+ .../check_audit77_out.txt.sig                 |  1 +
+ mapping/sources_inventory/check_maps3.py      | 51 ++++++++++
+ mapping/sources_inventory/check_maps3.py.sig  |  1 +
+ mapping/sources_inventory/check_maps3_out.txt | 36 +++++++
+ .../sources_inventory/check_maps3_out.txt.sig |  1 +
+ mapping/sources_inventory/maps3_items.tsv     | 21 ++++
+ mapping/sources_inventory/maps3_items.tsv.sig |  1 +
+ 16 files changed, 302 insertions(+), 2 deletions(-)
+ create mode 100644 mapping/sources_inventory/audit77_items.tsv
+ create mode 100644 mapping/sources_inventory/audit77_items.tsv.sig
+ create mode 100644 mapping/sources_inventory/check_audit77.py
+ create mode 100644 mapping/sources_inventory/check_audit77.py.sig
+ create mode 100644 mapping/sources_inventory/check_audit77_out.txt
+ create mode 100644 mapping/sources_inventory/check_audit77_out.txt.sig
+ create mode 100644 mapping/sources_inventory/check_maps3.py
+ create mode 100644 mapping/sources_inventory/check_maps3.py.sig
+ create mode 100644 mapping/sources_inventory/check_maps3_out.txt
+ create mode 100644 mapping/sources_inventory/check_maps3_out.txt.sig
+ create mode 100644 mapping/sources_inventory/maps3_items.tsv
+ create mode 100644 mapping/sources_inventory/maps3_items.tsv.sig
+
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv b/mapping/sources_inventory/FULL_LIST.tsv
+index ef34586..d9d813b 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv
++++ b/mapping/sources_inventory/FULL_LIST.tsv
+@@ -21564,3 +21564,31 @@ RI-1	reviewer_integration_items.tsv (read; checked on raw)	04_REVIEWER_INTEGRATI
+ RI-2	reviewer_integration_items.tsv (read; checked on raw)	04_REVIEWER_INTEGRATION_FULL.md §2	[עובדת מערכת]; [מאגר]; [חושב]	S11	fourteen laws in five layers: L1 calendar θ_cal (Tue/Sat skeleton, Thursday additions alternately, holiday shifts; hour 23:00–23:40 ⇒ variant B; 0 on Yom Tov; one record on Shabbat, Friday 2012-07-27); L2 phase; L3 interval; L4 groupoid; L5 regimes; L6 order and non-return (id=2234+n, no fixed point, ½‖v‖₁ ≥ 3, no repeats); L7 merge and modular identity (TOOL4); L8–L11 = L1–L4 of m-space; L12 bounds and ABC lock; L13 filter Θ; L14 selection g	phase 1,748/1,748 and 4,557/4,557; interval with 7 h≥7 {7:2,9:1,11:1,21:1,33:1,39:1}; id; d_M ≥ 3; 1,749 distinct; L2–L4; bounds S11/W328 table (all reproduced in this inventory) → MATCH for every numeric premise; layer structure AS WRITTEN
+ RI-3	reviewer_integration_items.tsv (read; checked on raw)	04_REVIEWER_INTEGRATION_FULL.md §2 law 12	[עובדת מערכת]; [חושב]	S11 / W328	E3 (R≥C) holds automatically for C ≤ 4 (W328: C ≤ 6) and constrains only C=5..7; E5 coincides with the Y bound; D₄–D₆ empty (j ≤ 3); dof ∈ [6,14]	R min 4 on S11, 6 on W328; Y min 11; j ≤ 3; dof 6..14 (B5 earlier) → MATCH
+ RI-4	reviewer_integration_items.tsv (read; checked on raw)	04_REVIEWER_INTEGRATION_FULL.md §3	[חושב]; decision	S11	232 = 232: three options (set equality / partial inclusion / independence). Data: 184 freezes inside 1,283 nominal, 48 in the other 465, 26 with abnormal source, 22 with abnormal target, 47 with either, 16 land on Thursday (of 164). Decision: options 1 and 2 refuted, option 3 holds — freeze is a fibre phenomenon, ΔC=0 ⇔ Δz ≡ 0 (mod 7)	184, 48, 26, 22, 47, 16/164 — all identical; ΔC=0 ⇔ Δz≡0 mod 7 is an identity of z → MATCH (G4 refutation of "232 = 232 same records" agrees)
++M3-1	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md §1	[מוכח]	S1–S11 per segment	φ_{n+1} = φ_n + h_n (mod 7): S1 169/169 … S11 1748/1748	all 11 segments n−1/n−1 with φ = ordinal mod 7, h = day gap → REPRODUCED — note (mine): with this φ/h definition it is an identity by construction, not an empirical finding
++M3-2	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md §1, Q8(2), B19	[מוכח] על id	S1–S11	id_{n+1} = id_n+1, single exception 9540, year transitions in YYNN	not re-run here; see agent1 id = 2234+n and id = row−575 checks (check_report_explanatory, check_agent1_positive) → PARTLY REPRODUCED ELSEWHERE; exception 9540 not rechecked here
++M3-3	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md §1, Q8(5)	[מוכח מעבר לבקרה]	type I: S1,S3–S8	C ∉ x; given x, C has N_A−6 values	C∉x: S1 170/170, S3 521/521, S4 230/230, S5 230/230, S6 147/147, S7 354/354, S8 384/384; type II: S2 2/3, S9 454/549, S10 167/221, S11 1455/1749 → REPRODUCED for type I; in type II C∈x occurs (S11: 294) — population-dependent
++M3-4	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md §1 table, Q12	[מוכח] סטטי (סוג II)	S9,S10,S11 (and S2)	j ≤ jmax: S9 ≤4, S10 ≤3, S11 ≤3; S2 C ≤ x_2; holds in every record but also in every shift → static	max j: S2 1, S9 4, S10 3, S11 3 → REPRODUCED (max); the shift-control claim not re-run
++M3-5	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md §1 table	as written (table)	S1–S11	|Ω| per segment: S1 15380937, S2 15582336, S3 15380937, S4 18643560, S5 26978328, S6 45379620, S7 85900584, S8 45379620, S9 13449040, S10 18598272, S11 16273488	= C(N_A,7) for type I (N_A=K), = C(N_A,6)·K for type II — all 11 equal → REPRODUCED (formula is mine, inferred; matches every value)
++M3-6	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md §1	as written (finding)	S1–S11	no forward content reduction: every one of 21 maps A1–B21 either drops the truth (counterexample) or covers ≈Ω like control	not recomputed (21 maps × 11 segments × shift control) → NOT RECOMPUTED — open
++M3-7	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md §2 table	[מופרך]	all segments (A3,B8,B18: S2 [לא ניתן להכרעה])	A2 unimodular rounding/Babai, A3 face lattice, A4 facets, A5 Minkowski lift, B8 contractions, B11 partitions, B12 monotone maps, B18 Gale lattice endomorphism: refuted as forward content reduction	not recomputed → NOT RECOMPUTED — statuses recorded as written
++M3-8	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md §2 table	[מוכח] (no reduction)	all segments	A6 Gomory–Chvátal closure = P (polytope integral), B10 canonical quotient = identity: proved but give no reduction	not recomputed → NOT RECOMPUTED
++M3-9	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md §2 B13	[מוכח] / [לא ניתן להכרעה]	per segment	B13 minimal Mealy automaton δ (input φ_{n+1},h_n,class_{n+1}; output C_{n+1}): S1 exact minimum 168 states for 169 outputs; S2 2 for 2; S3 undecidable (between bounds, no compression)	not recomputed → NOT RECOMPUTED (Mealy machine still open, as before)
++M3-10	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md §2 B14,B15,B17,B20	as written	per segment	B14 output map λ: undecidable/no reduction; B15 automaton homomorphism: refuted (no non-trivial congruence); B17 retraction: S2 proved (1913112 states, static), type I undecidable (j takes 0..6); B20 interior operator: refuted (interior empty, truth never inside)	j range type I: max j 6 in S1,S3–S8 (min 0) → PARTLY REPRODUCED (j range); rest not recomputed
++M3-11	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md §2 B7,B21	זמן [מוכח]; תוכן [מופרך]/[לא ניתן להכרעה]	per segment	B7 time-monoid endomorphism τ_h and B21 quantale t⊗x: time proved, content refuted (via B12) or undecidable (injective key)	time part = M3-1 identity → time part REPRODUCED (identity); content part not recomputed
++M3-12	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md §3 B16	[מוכח] קיום טריוויאלי; [לא ניתן להכרעה] כמידע	10 boundaries S1→S2 … S10→S11	what crosses a boundary: id step, days, φ, N_A/K; content does not. Table: ids 7148→7149 (7d, shared x 1), 7151→7201 (14d, 3), 8202→8203 (7d,1), 8623→8624 (7d,2), 9045→9046 (7d,0), 9336→9337 (7d,1), 1079→1080 (4d,0, φ 2→6), 1463→1464 (3d,0, φ 2→5), 2012→2013 (4d,0, φ 2→6), 2233→2234 (4d,0, φ 2→6)	all 10 rows identical on raw (ids, days, shared x, φ under my φ) → REPRODUCED
++M3-13	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md Q5/Q9 table	as written	S1–S11	C transition cells seen: S1 149/1521, S2 2/64, S3 439/1521, S4 215/1600, S5 218/1764, S6 141/2025, S7 333/2401, S8 341/2025, S9 100/100, S10 61/64, S11 49/49; j cells 48,2,49,49,48,48,49,49,19,11,15 /49	all equal on raw → REPRODUCED
++M3-14	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md Q9 table	as written	S1–S11	C graph strongly connected in all segments except S2; directed diameter 5,2,3,4,4,6,4,3,1,2,1; β₁ 100,0,311,158,151,84,253,261,36,21,15; state path simple except S3 (one repeated record)	all equal on raw (β₁ read as undirected simple graph without loops, E−V+components — my reading) → REPRODUCED
++M3-15	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md Q16 table	as written	S1–S11	C up/eq/down: 83/1/85, 1/0/1, 254/16/250, 109/5/115, 111/5/113, 69/4/73, 166/5/182, 197/4/182, 243/51/254, 95/30/95, 757/232/759; most/least frequent x value per segment (e.g. S11 25 (316) / 14 (246)); net flow enter−leave ∈ {−1,0,1}	up/eq/down and most/least values all equal on raw; net flow not rerun here (telescoping checked in agent1) → REPRODUCED
++M3-16	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md Q8(7), Q7	as written ("הלוח העברי, גרסה B מ-S6")	from S6	calendar: from S6 there is no draw on the eve of a Jewish holiday (יום טוב); Hebrew calendar determines which slot days do not occur	checked in check_audit77.py with own Hebrew-calendar arithmetic: records on eve of Yom Tov (Israel list) S6–S11 0/3,404, S1–S5 19/1,154 (last 1990-05-29; S6 starts 1990-11-13); diaspora list 39/3,404 → REPRODUCED (Israel list, eve reading) — see A77-8
++M3-17	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md Q8(4), Q12	as written	all	internal conditions every record: x sorted distinct in [N_A]; C∈[K]; type I C∉x; Σm = N_A−7; z = K·rank + C−1 ⇒ z mod K = C−1	C∉x see M3-3; N_A=max(x), K=max(Abc) checked in agent1; Σm: the S11 documents use Σm = 36 (8 gaps of y), while maps3 writes Σm = N_A−7 (= 30 for N_A = 37): two gap conventions, not reconciled here → PARTLY REPRODUCED; Σm convention differs between documents (type I vs type II m) — kept side by side
++M3-18	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md Q13	as written	type I / type II	state vector: type I s_n = m ∈ ℤ⁸ (8 gaps of y); type II (m^x, C) ∈ ℤ⁷×[K]; plus time vector (t, φ, h, class, id)	definition → DEFINITION AS WRITTEN — two state spaces by population
++M3-19	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md Q14	as written	all	date range 1968-09-03 to 2026-11-07	raw first/last date 1968-09-03 / 2026-11-07 → REPRODUCED
++M3-20	maps3_items.tsv (read; checked on raw)	C__REPORT_maps3.md Q11,Q15,Q18	as written (finding)	all	dynamics: deterministic time axis with calendar shifts; content: every step new (no step repeats), steps generate the whole lattice, no verified transition function or bound beyond control	repeated full states: 0 everywhere except S3 (1); step-generation claim not recomputed → PARTLY REPRODUCED
++A77-1	audit77_items.tsv (read; checked on raw)	C__AUDIT_77.md §1 (spec 𝓢 from titi2 angel33/formal_map/SYSTEM_MAP_FORMAL.md)	spec as written (titi2 = reference point)	all	𝓢 = (𝒯, r, {Ω_r}, {M1–M4}, {SH1–SH5}, AP1, Θ); 10 audit checks derived from it: Z1 (t_n,h_n not row index; ZT1–ZT2), Z3 (time input must include hd_{n+1}; ZT3, def 2.4), CLS (Hebrew-week class, defs 2.5–2.6, canonical records.csv rule), Z4 (id split 1999-08-24/1999-08-31; ZT4, def 2.7), R (no mixing regimes / type I vs II; defs 3.2–3.3, SH5), A1 (cut at reset events, ρ_beg ∈ H_n; AP1, def 9.1), Ω (compute on Ω_r not D_r, do not decompose x, C not detached from x; M1–M4, defs 1.3, 4.1, 4.2), SH (Σg, Σm, ΣΔg=0, ΣΔm=0, ΔC ≡ Δz mod K), ERR (errata: μ(x)=39−x, old Dual_Rank, Möbius without x_k+1<x_{k+1}, wrong simplex volume), Γ (DN1: static structure P₁₂₈, A₇, cones, exclusion, container properties must not be presented as generator of s_{n+1})	definitions/criteria → CONSTITUTIVE SPEC AS WRITTEN — audit criteria; source SYSTEM_MAP_FORMAL only partly read by me (§0, §10, §12–18)
++A77-2	audit77_items.tsv (read; checked on raw)	C__AUDIT_77.md §1 AP1 table	definition as written (titi2 AP1)	per regime	reset events: regime change resets N_A, K, Ω, M1–M4; 1 January (annual period) resets ord of id (not S11); new Hebrew week resets slot counter and class; break h ≥ 7 (S8–S11) or h ≥ 14 (S1–S7) = block boundary H_n	breaks with these thresholds: S3 2, S4 1, S6 1, S7 1, S8 1, S9 2, S11 7, others 0; total 15 → REPRODUCED (E8: 15 breaks)
++A77-3	audit77_items.tsv (read; checked on raw)	C__AUDIT_77.md §4 (E1, E8)	as written	S11	S11: 8 AP1 blocks, 7 break-crossing transitions out of 1,748; two breaks with h = 7 exactly (2020-05-02, 2025-06-28) that code using h > 7 misses	S11 breaks: 2020-04-25 (39d), 2020-05-02 (7), 2020-10-20 (33), 2023-10-24 (21), 2025-06-21 (9), 2025-06-28 (7), 2026-03-07 (11) → 8 blocks → REPRODUCED
++A77-4	audit77_items.tsv (read; checked on raw)	C__AUDIT_77.md §4 (def 9.1)	as written	S11	reset to a single q₀ ignores ρ_beg: 5 conflicting start pairs, same input (Sat,3), outputs C = 3/1/6/6	block starts with first input (Sat,3): next-record C = 3,1,6,6 → 5 conflicting pairs → REPRODUCED
++A77-5	audit77_items.tsv (read; checked on raw)	C__AUDIT_77.md §4 (E6, E5, 232)	as written	S11	465 shifted transitions of 1,748 (time input without hd_{n+1}); class by comp1 differs from canonical records.csv rule on 22 records; 232 replaced/added records; output C ≤ x₄ in S11	465 shifted and 232 replaced+added reproduced earlier (check_freeze_calendar, check_final_synthesis); 22 classes reproduced in agent1 check; j ≤ 3 ⇔ C ≤ x₄: max j = 3 (check_maps3) → REPRODUCED (via earlier checks)
++A77-6	audit77_items.tsv (read; checked on raw)	C__AUDIT_77.md §5	as written (verdicts)	77 automaton files (Mor99 Titi, B01/B02)	verdicts: invalid 55, partial 6, valid 16; failure categories: 1 time-axis blindness 137 findings / 60 files; 2 regime mixing 1/1; 3 Markov/continuity without reset 63/55; 4 C detached from x, D_r instead of Ω_r, decomposing x 66/53; 5 static structure as generator of Θ 3/3	meta-result on files, not on raw → RECORDED AS WRITTEN (not recomputed)
++A77-7	audit77_items.tsv (read; checked on raw)	C__AUDIT_77.md §6 N1	as written (spec note)	S11	x₆ = 12 and x₆ = 14 never occur in S11 (range 11–37): holes Hol_{x₆} = {12,14} by M2, missing from titi2 which lists holes only for x₂ and x₅; |Ω_S11| = 16,211,398 with these holes, 16,222,857 without	raw holes S11: x₂ {29,30,31}, x₅ {8}, x₆ {12,14}, none for x₁,x₃,x₄. |Ω| = coordinate ranges ∧ j ≤ 3 ∧ holes x₂,x₅ = 16,222,857; adding x₆ holes = 16,211,398. Unconstrained C(37,6)·7 = 16,273,488 (maps3 value) → REPRODUCED — three Ω_S11 definitions side by side (maps3 16,273,488 / titi2 16,222,857 / with x₆ holes 16,211,398); which Ω is the system Ω is not decided by me
++A77-8	audit77_items.tsv (read; checked on raw)	C__AUDIT_77.md §6 N2 (ZT3) + C__REPORT_maps3.md Q8(7)	[holds in data] (ZT3: no record on Yom Tov, 0/3,404); maps3: from S6 no draw on eve of Yom Tov	S6–S11 (3,404 records)	ZT3: no record on Yom Tov in S6–S11 (0/3,404); maps3: from S6 there is no draw on the eve of Yom Tov	Own Hebrew-calendar arithmetic (checked on 4 known dates). Yom Tov list Israel (1–2,10,15,22 Tishrei; 15,21 Nisan; 6 Sivan). Civil date of record = eve of YT (equivalently, evening draw falls on Hebrew YT day): S6–S11 0/3,404; S1–S5 19/1,154, last 1990-05-29; S6 starts 1990-11-13. Records on the civil YT date itself: 60 in S6–S11 (evening after YT). Diaspora list: 39/3,404 → does not hold → REPRODUCED with Israel holiday list and evening/eve reading; both doc formulations (ZT3 "on YT" and maps3 "eve of YT") describe the same 0/3,404 under the evening convention. Holiday list and day-boundary convention are my reading — stated
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv.sig b/mapping/sources_inventory/FULL_LIST.tsv.sig
+index 505c5b3..b46c418 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv.sig
++++ b/mapping/sources_inventory/FULL_LIST.tsv.sig
+@@ -1 +1 @@
+-459649cec2007079b7ac80738d9760678468e3a83693cb558e27769eee256cff0fa1dbc82ad9d4a34fece0fa195f51f23e87f3d4b543931041ae3e5dcc11af09
++c1cb6c68113f3f210accde2bcda907d4c9657f02546c4ab2c0582aaafedb6d674997c066b039f6bfe1c7291ec20b0f9a7971d110fda052dbc93437ecdd845f04
+diff --git a/mapping/sources_inventory/audit77_items.tsv b/mapping/sources_inventory/audit77_items.tsv
+new file mode 100644
+index 0000000..d609ad3
+--- /dev/null
++++ b/mapping/sources_inventory/audit77_items.tsv
+@@ -0,0 +1,9 @@
++item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
++A77-1	C__AUDIT_77.md §1 (spec 𝓢 from titi2 angel33/formal_map/SYSTEM_MAP_FORMAL.md)	spec as written (titi2 = reference point)	all	𝓢 = (𝒯, r, {Ω_r}, {M1–M4}, {SH1–SH5}, AP1, Θ); 10 audit checks derived from it: Z1 (t_n,h_n not row index; ZT1–ZT2), Z3 (time input must include hd_{n+1}; ZT3, def 2.4), CLS (Hebrew-week class, defs 2.5–2.6, canonical records.csv rule), Z4 (id split 1999-08-24/1999-08-31; ZT4, def 2.7), R (no mixing regimes / type I vs II; defs 3.2–3.3, SH5), A1 (cut at reset events, ρ_beg ∈ H_n; AP1, def 9.1), Ω (compute on Ω_r not D_r, do not decompose x, C not detached from x; M1–M4, defs 1.3, 4.1, 4.2), SH (Σg, Σm, ΣΔg=0, ΣΔm=0, ΔC ≡ Δz mod K), ERR (errata: μ(x)=39−x, old Dual_Rank, Möbius without x_k+1<x_{k+1}, wrong simplex volume), Γ (DN1: static structure P₁₂₈, A₇, cones, exclusion, container properties must not be presented as generator of s_{n+1})	definitions/criteria	CONSTITUTIVE SPEC AS WRITTEN — audit criteria; source SYSTEM_MAP_FORMAL only partly read by me (§0, §10, §12–18)
++A77-2	C__AUDIT_77.md §1 AP1 table	definition as written (titi2 AP1)	per regime	reset events: regime change resets N_A, K, Ω, M1–M4; 1 January (annual period) resets ord of id (not S11); new Hebrew week resets slot counter and class; break h ≥ 7 (S8–S11) or h ≥ 14 (S1–S7) = block boundary H_n	breaks with these thresholds: S3 2, S4 1, S6 1, S7 1, S8 1, S9 2, S11 7, others 0; total 15	REPRODUCED (E8: 15 breaks)
++A77-3	C__AUDIT_77.md §4 (E1, E8)	as written	S11	S11: 8 AP1 blocks, 7 break-crossing transitions out of 1,748; two breaks with h = 7 exactly (2020-05-02, 2025-06-28) that code using h > 7 misses	S11 breaks: 2020-04-25 (39d), 2020-05-02 (7), 2020-10-20 (33), 2023-10-24 (21), 2025-06-21 (9), 2025-06-28 (7), 2026-03-07 (11) → 8 blocks	REPRODUCED
++A77-4	C__AUDIT_77.md §4 (def 9.1)	as written	S11	reset to a single q₀ ignores ρ_beg: 5 conflicting start pairs, same input (Sat,3), outputs C = 3/1/6/6	block starts with first input (Sat,3): next-record C = 3,1,6,6 → 5 conflicting pairs	REPRODUCED
++A77-5	C__AUDIT_77.md §4 (E6, E5, 232)	as written	S11	465 shifted transitions of 1,748 (time input without hd_{n+1}); class by comp1 differs from canonical records.csv rule on 22 records; 232 replaced/added records; output C ≤ x₄ in S11	465 shifted and 232 replaced+added reproduced earlier (check_freeze_calendar, check_final_synthesis); 22 classes reproduced in agent1 check; j ≤ 3 ⇔ C ≤ x₄: max j = 3 (check_maps3)	REPRODUCED (via earlier checks)
++A77-6	C__AUDIT_77.md §5	as written (verdicts)	77 automaton files (Mor99 Titi, B01/B02)	verdicts: invalid 55, partial 6, valid 16; failure categories: 1 time-axis blindness 137 findings / 60 files; 2 regime mixing 1/1; 3 Markov/continuity without reset 63/55; 4 C detached from x, D_r instead of Ω_r, decomposing x 66/53; 5 static structure as generator of Θ 3/3	meta-result on files, not on raw	RECORDED AS WRITTEN (not recomputed)
++A77-7	C__AUDIT_77.md §6 N1	as written (spec note)	S11	x₆ = 12 and x₆ = 14 never occur in S11 (range 11–37): holes Hol_{x₆} = {12,14} by M2, missing from titi2 which lists holes only for x₂ and x₅; |Ω_S11| = 16,211,398 with these holes, 16,222,857 without	raw holes S11: x₂ {29,30,31}, x₅ {8}, x₆ {12,14}, none for x₁,x₃,x₄. |Ω| = coordinate ranges ∧ j ≤ 3 ∧ holes x₂,x₅ = 16,222,857; adding x₆ holes = 16,211,398. Unconstrained C(37,6)·7 = 16,273,488 (maps3 value)	REPRODUCED — three Ω_S11 definitions side by side (maps3 16,273,488 / titi2 16,222,857 / with x₆ holes 16,211,398); which Ω is the system Ω is not decided by me
++A77-8	C__AUDIT_77.md §6 N2 (ZT3) + C__REPORT_maps3.md Q8(7)	[holds in data] (ZT3: no record on Yom Tov, 0/3,404); maps3: from S6 no draw on eve of Yom Tov	S6–S11 (3,404 records)	ZT3: no record on Yom Tov in S6–S11 (0/3,404); maps3: from S6 there is no draw on the eve of Yom Tov	Own Hebrew-calendar arithmetic (checked on 4 known dates). Yom Tov list Israel (1–2,10,15,22 Tishrei; 15,21 Nisan; 6 Sivan). Civil date of record = eve of YT (equivalently, evening draw falls on Hebrew YT day): S6–S11 0/3,404; S1–S5 19/1,154, last 1990-05-29; S6 starts 1990-11-13. Records on the civil YT date itself: 60 in S6–S11 (evening after YT). Diaspora list: 39/3,404 → does not hold	REPRODUCED with Israel holiday list and evening/eve reading; both doc formulations (ZT3 "on YT" and maps3 "eve of YT") describe the same 0/3,404 under the evening convention. Holiday list and day-boundary convention are my reading — stated
+diff --git a/mapping/sources_inventory/audit77_items.tsv.sig b/mapping/sources_inventory/audit77_items.tsv.sig
+new file mode 100644
+index 0000000..8459af0
+--- /dev/null
++++ b/mapping/sources_inventory/audit77_items.tsv.sig
+@@ -0,0 +1 @@
++c2181b1a3fb376cf7e29d71de13388669007b83849547ac36846450843ef265552c25358bcf5d6c205e19175bc4f02447ffc77fdd10b1cf010013a19325adf0a
+diff --git a/mapping/sources_inventory/build_full_list.py b/mapping/sources_inventory/build_full_list.py
+index 2679ee8..53ea3e0 100644
+--- a/mapping/sources_inventory/build_full_list.py
++++ b/mapping/sources_inventory/build_full_list.py
+@@ -73,6 +73,10 @@ for r in csv.DictReader(open('agent2_contradictions_items.tsv'),delimiter='\t',q
+     add(item='A2-'+r['cid'],origin_table='agent2_contradictions_items.tsv (contradictions between sources, read; numeric ones checked)',source='AGENT2_CONTRADICTIONS_AND_INDECISION.md '+r['cid'],status_as_written='CONTRADICTION (as written): '+r['title'],population_as_written='(see text)',statement=r['text'],raw_check=r['raw_check'])
+ for r in csv.DictReader(open('reviewer_integration_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
+     add(item=r['item'],origin_table='reviewer_integration_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
++for r in csv.DictReader(open('maps3_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
++    add(item=r['item'],origin_table='maps3_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
++for r in csv.DictReader(open('audit77_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
++    add(item=r['item'],origin_table='audit77_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
+ with open('FULL_LIST.tsv','w') as f:
+     f.write('\t'.join(cols)+'\n')
+diff --git a/mapping/sources_inventory/build_full_list.py.sig b/mapping/sources_inventory/build_full_list.py.sig
+index acd3245..bc0fa6b 100644
+--- a/mapping/sources_inventory/build_full_list.py.sig
++++ b/mapping/sources_inventory/build_full_list.py.sig
+@@ -1 +1 @@
+-343cdb5db47b5acd9ec2c2691edb61b233bca3be8fc09ba6920d569d0ef398f615a928082bf9f8867f99d572175f905f9d1366df37b1990200cbd0b51b58b00e
++23c70d3a19a6e4c2ba29d3eef4a66d23e27592fe977dbfeb2f7b226a0870b820ea449e88eeca66e0356a1146a40b81b0350bc5efd8a40f4f6c1be771d60c230a
+diff --git a/mapping/sources_inventory/check_audit77.py b/mapping/sources_inventory/check_audit77.py
+new file mode 100644
+index 0000000..b3b85bf
+--- /dev/null
++++ b/mapping/sources_inventory/check_audit77.py
+@@ -0,0 +1,98 @@
++"""C__AUDIT_77.md numeric claims on raw input_from_raw_S.csv. Breaks per AP1 as written: h>=7 (S8-S11), h>=14 (S1-S7).
++Hebrew calendar: own arithmetic implementation (Dershowitz-Reingold fixed-date formulas, written here; mine) to test
++ZT3 'no record on Yom Tov' (N2: 0/3,404) and maps3 Q8(7) 'from S6 no draw on the eve of Yom Tov'. Yom Tov set (mine, stated):
++Israel list 1-2 Tishrei, 10 Tishrei, 15 Tishrei, 22 Tishrei, 15 Nisan, 21 Nisan, 6 Sivan; diaspora adds 23 Tishrei, 16 Nisan, 22 Nisan, 7 Sivan."""
++import csv, datetime as dt, collections as co, itertools as it, math
++R=list(csv.DictReader(open('../decisions/input_from_raw_S.csv')))
++for r in R:
++    r['d']=dt.date.fromisoformat(r['date']); r['C']=int(r['Abc']); r['x']=[int(r[c]) for c in 'Q W E R T y'.split()]
++seg=co.OrderedDict()
++for r in R: seg.setdefault(r['segment'],[]).append(r)
++# breaks
++tot=0
++for s,L in seg.items():
++    th=7 if s in ('S8','S9','S10','S11') else 14
++    b=[(L[i]['date'],(L[i]['d']-L[i-1]['d']).days) for i in range(1,len(L)) if (L[i]['d']-L[i-1]['d']).days>=th]
++    tot+=len(b); print(s,'breaks (h>=%d):'%th,len(b),b if s=='S11' else '')
++print('total breaks S1-S11:',tot,'(doc E8: 15)')
++S=seg['S11']
++bl=[0]+[i for i in range(1,len(S)) if (S[i]['d']-S[i-1]['d']).days>=7]
++print('S11 blocks:',len(bl),'(doc 8); break-crossing transitions:',len(bl)-1,'(doc E1: 7); h==7 breaks:',[S[i]['date'] for i in bl[1:] if (S[i]['d']-S[i-1]['d']).days==7])
++wd=lambda d:d.strftime('%a')
++starts=[(wd(S[i]['d']),(S[i+1]['d']-S[i]['d']).days if i+1<len(S) else None,S[i]['C'],S[i]['date']) for i in bl]
++print('block starts (weekday, h to next, C, date):',starts)
++# x6 holes S11, and per-coordinate holes
++for k in range(6):
++    vals={r['x'][k] for r in S}; lo,hi=min(vals),max(vals)
++    print('S11 x%d range %d-%d holes'%(k+1,lo,hi),sorted(set(range(lo,hi+1))-vals))
++# Hebrew calendar
++EPOCH=-1373427  # fixed date of 1 Tishrei AM 1 (R.D.)
++def leap(y): return (7*y+1)%19<7
++def months(y): return 13 if leap(y) else 12
++def elapsed(y):
++    m=(235*y-234)//19; p=12084+13753*m; d=m*29+p//25920
++    return d+1 if (3*(d+1))%7<3 else d
++def ny_delay(y):
++    a,b,c=elapsed(y-1),elapsed(y),elapsed(y+1)
++    return 2 if c-b==356 else (1 if b-a==382 else 0)
++def newyear(y): return EPOCH+elapsed(y)+ny_delay(y)
++def ylen(y): return newyear(y+1)-newyear(y)
++def mlen(y,m):
++    if m in (2,4,6,10,13): return 29
++    if m==12 and not leap(y): return 29
++    if m==8 and ylen(y)%10!=5: return 29
++    if m==9 and ylen(y)%10==3: return 29
++    return 30
++def fixed(y,m,d):
++    f=newyear(y)+d-1
++    if m<7:
++        for mm in range(7,months(y)+1): f+=mlen(y,mm)
++        for mm in range(1,m): f+=mlen(y,mm)
++    else:
++        for mm in range(7,m): f+=mlen(y,mm)
++    return f
++# sanity: known dates (Rosh Hashana 5785 = 2024-10-03; Pesach 5784 = 2024-04-23; Shavuot 5786 = 2026-05-22)
++rd=lambda g:g.toordinal()
++for (y,m,d),g in [((5785,7,1),dt.date(2024,10,3)),((5784,1,15),dt.date(2024,4,23)),((5786,3,6),dt.date(2026,5,22)),((5729,7,10),dt.date(1968,10,2))]:
++    print('sanity',y,m,d,dt.date.fromordinal(fixed(y,m,d)),'expected',g,fixed(y,m,d)==rd(g))
++IL=[(7,1),(7,2),(7,10),(7,15),(7,22),(1,15),(1,21),(3,6)]; DI=IL+[(7,23),(1,16),(1,22),(3,7)]
++def ytset(lst):
++    s=set()
++    for y in range(5725,5790):
++        for m,d in lst: s.add(fixed(y,m,d))
++    return s
++for name,lst in (('Israel',IL),('diaspora',DI)):
++    yt=ytset(lst); eve={f-1 for f in yt}
++    for grp in (('S1','S2','S3','S4','S5'),('S6','S7','S8','S9','S10','S11')):
++        recs=[r for g in grp for r in seg[g]]
++        on=[r['date'] for r in recs if rd(r['d']) in yt]; ev=[r['date'] for r in recs if rd(r['d']) in eve and rd(r['d']) not in yt]
++        print(name,grp[0]+'-'+grp[-1],'records',len(recs),'on Yom Tov:',len(on),on[:8],'| on eve (not itself YT):',len(ev),ev[:8])
++    # slots (Tue/Sat) in S6-S11 that fall on Yom Tov: how many such nominal slots exist in the date span
++    d0,d1=seg['S6'][0]['d'],seg['S11'][-1]['d']
++    sl=[d0+dt.timedelta(k) for k in range((d1-d0).days+1) if (d0+dt.timedelta(k)).weekday() in (1,5)]
++    print(name,'Tue/Sat slots S6..end falling on Yom Tov:',sum(rd(d) in yt for d in sl),'| on eve:',sum(rd(d) in eve for d in sl))
++print('-- evening-draw reading (mine, stated): an evening record on civil date D belongs to Hebrew day D+1; count records with D+1 in Yom Tov (incl. D itself YT)')
++for name,lst in (('Israel',IL),('diaspora',DI)):
++    yt=ytset(lst)
++    for grp in (('S1','S2','S3','S4','S5'),('S6','S7','S8','S9','S10','S11')):
++        recs=[r for g in grp for r in seg[g]]
++        hits=[r['date'] for r in recs if rd(r['d'])+1 in yt]
++        print(name,grp[0]+'-'+grp[-1],'records with Hebrew day (evening) = Yom Tov:',len(hits),'/',len(recs),hits[:20])
++    first=[r['date'] for r in R if rd(r['d'])+1 in yt]
++    print(name,'last such record in the whole file:',first[-1] if first else None)
++print('-- 5 conflicting start pairs: blocks whose first transition has input (Sat, h=3); output C of the 2nd record')
++outs=[S[i+1]['C'] for i in bl if i+1<len(S) and wd(S[i]['d'])=='Sat' and (S[i+1]['d']-S[i]['d']).days==3]
++print('outputs',outs,'conflicting pairs',sum(a!=b for a,b in it.combinations(outs,2)),'(doc: C = 3/1/6/6, 5 pairs)')
++print('-- |Omega_S11| variants (doc N1: 16,211,398 with x6 holes, 16,222,857 without; maps3: 16,273,488)')
++X=[r['x'] for r in S]; rng=[(min(x[k] for x in X),max(x[k] for x in X)) for k in range(6)]
++H={1:{29,30,31},4:{8},5:{12,14}}; res=co.Counter()
++for x in it.combinations(range(1,38),6):
++    inr=all(rng[k][0]<=x[k]<=rng[k][1] for k in range(6))
++    for C in range(1,8):
++        j=sum(v<C for v in x)
++        for key,ok in (('all',True),('range&j<=3',inr and j<=3)):
++            if not ok: continue
++            for hk,hs in (('noholes',{}),('holes x2,x5',{1:H[1],4:H[4]}),('holes x2,x5,x6',H)):
++                if not any(x[k] in v for k,v in hs.items()): res[(key,hk)]+=1
++for k,v in sorted(res.items()): print(k,v)
++print('S6 first date',seg['S6'][0]['date'])
+diff --git a/mapping/sources_inventory/check_audit77.py.sig b/mapping/sources_inventory/check_audit77.py.sig
+new file mode 100644
+index 0000000..f71485f
+--- /dev/null
++++ b/mapping/sources_inventory/check_audit77.py.sig
+@@ -0,0 +1 @@
++2698d4f61dcf73c30384548bec4d31de987f47dcab8b1db4db95daf60a3ab28a117d240ff81a514ffd31a933e8d26b14f5c41201d2a56cec4fd4179f2327d70d
+diff --git a/mapping/sources_inventory/check_audit77_out.txt b/mapping/sources_inventory/check_audit77_out.txt
+new file mode 100644
+index 0000000..b3f9e26
+--- /dev/null
++++ b/mapping/sources_inventory/check_audit77_out.txt
+@@ -0,0 +1,47 @@
++S1 breaks (h>=14): 0 
++S2 breaks (h>=14): 0 
++S3 breaks (h>=14): 2 
++S4 breaks (h>=14): 1 
++S5 breaks (h>=14): 0 
++S6 breaks (h>=14): 1 
++S7 breaks (h>=14): 1 
++S8 breaks (h>=7): 1 
++S9 breaks (h>=7): 2 
++S10 breaks (h>=7): 0 
++S11 breaks (h>=7): 7 [('2020-04-25', 39), ('2020-05-02', 7), ('2020-10-20', 33), ('2023-10-24', 21), ('2025-06-21', 9), ('2025-06-28', 7), ('2026-03-07', 11)]
++total breaks S1-S11: 15 (doc E8: 15)
++S11 blocks: 8 (doc 8); break-crossing transitions: 7 (doc E1: 7); h==7 breaks: ['2020-05-02', '2025-06-28']
++block starts (weekday, h to next, C, date): [('Sat', 3, 6, '2011-03-05'), ('Sat', 7, 4, '2020-04-25'), ('Sat', 3, 2, '2020-05-02'), ('Tue', 4, 3, '2020-10-20'), ('Tue', 2, 4, '2023-10-24'), ('Sat', 7, 7, '2025-06-21'), ('Sat', 3, 6, '2025-06-28'), ('Sat', 3, 7, '2026-03-07')]
++S11 x1 range 1-24 holes []
++S11 x2 range 2-32 holes [29, 30, 31]
++S11 x3 range 3-34 holes []
++S11 x4 range 4-35 holes []
++S11 x5 range 7-36 holes [8]
++S11 x6 range 11-37 holes [12, 14]
++sanity 5785 7 1 2024-10-03 expected 2024-10-03 True
++sanity 5784 1 15 2024-04-23 expected 2024-04-23 True
++sanity 5786 3 6 2026-05-22 expected 2026-05-22 True
++sanity 5729 7 10 1968-10-02 expected 1968-10-02 True
++Israel S1-S5 records 1154 on Yom Tov: 18 ['1968-09-24', '1970-04-21', '1971-09-21', '1973-04-17', '1974-09-17', '1974-10-01', '1974-10-08', '1977-09-13'] | on eve (not itself YT): 16 ['1968-10-01', '1969-04-08', '1970-06-09', '1971-09-28', '1972-04-04', '1973-06-05', '1975-04-01', '1976-04-20']
++Israel S6-S11 records 3404 on Yom Tov: 60 ['1999-04-07', '2000-10-01', '2000-10-14', '2000-10-21', '2001-04-14', '2001-09-19', '2001-10-02', '2001-10-09'] | on eve (not itself YT): 0 []
++Israel Tue/Sat slots S6..end falling on Yom Tov: 94 | on eve: 62
++diaspora S1-S5 records 1154 on Yom Tov: 31 ['1968-09-24', '1968-10-15', '1970-04-21', '1970-04-28', '1971-09-21', '1971-10-12', '1973-04-17', '1973-04-24'] | on eve (not itself YT): 16 ['1968-10-01', '1969-04-08', '1970-06-09', '1971-09-28', '1972-04-04', '1973-06-05', '1975-04-01', '1976-04-20']
++diaspora S6-S11 records 3404 on Yom Tov: 101 ['1991-10-01', '1993-05-27', '1994-05-17', '1996-04-11', '1997-06-12', '1999-04-07', '2000-04-27', '2000-10-01'] | on eve (not itself YT): 0 []
++diaspora Tue/Sat slots S6..end falling on Yom Tov: 140 | on eve: 104
++-- evening-draw reading (mine, stated): an evening record on civil date D belongs to Hebrew day D+1; count records with D+1 in Yom Tov (incl. D itself YT)
++Israel S1-S5 records with Hebrew day (evening) = Yom Tov: 19 / 1154 ['1968-10-01', '1969-04-08', '1970-06-09', '1971-09-28', '1972-04-04', '1973-06-05', '1974-09-17', '1975-04-01', '1976-04-20', '1977-09-13', '1978-10-10', '1979-04-17', '1980-05-20', '1981-09-29', '1982-04-13', '1983-05-17', '1984-06-05', '1989-04-25', '1990-05-29']
++Israel S6-S11 records with Hebrew day (evening) = Yom Tov: 0 / 3404 []
++Israel last such record in the whole file: 1990-05-29
++diaspora S1-S5 records with Hebrew day (evening) = Yom Tov: 28 / 1154 ['1968-10-01', '1969-04-08', '1970-04-21', '1970-06-09', '1971-09-28', '1972-04-04', '1973-04-17', '1973-06-05', '1974-09-17', '1974-10-08', '1975-04-01', '1976-04-20', '1977-09-13', '1977-10-04', '1978-10-10', '1979-04-17', '1980-04-01', '1980-05-20', '1981-09-29', '1981-10-20']
++diaspora S6-S11 records with Hebrew day (evening) = Yom Tov: 39 / 3404 ['1999-04-07', '2000-10-21', '2001-04-14', '2001-10-09', '2002-04-03', '2002-09-28', '2003-04-23', '2003-10-18', '2004-05-26', '2005-04-30', '2005-10-25', '2006-04-19', '2006-10-14', '2007-05-23', '2008-04-26', '2009-04-15', '2009-10-10', '2010-03-30', '2010-05-19', '2011-06-08']
++diaspora last such record in the whole file: 2026-10-03
++-- 5 conflicting start pairs: blocks whose first transition has input (Sat, h=3); output C of the 2nd record
++outputs [3, 1, 6, 6] conflicting pairs 5 (doc: C = 3/1/6/6, 5 pairs)
++-- |Omega_S11| variants (doc N1: 16,211,398 with x6 holes, 16,222,857 without; maps3: 16,273,488)
++('all', 'holes x2,x5') 16242408
++('all', 'holes x2,x5,x6') 16230655
++('all', 'noholes') 16273488
++('range&j<=3', 'holes x2,x5') 16222857
++('range&j<=3', 'holes x2,x5,x6') 16211398
++('range&j<=3', 'noholes') 16249065
++S6 first date 1990-11-13
+diff --git a/mapping/sources_inventory/check_audit77_out.txt.sig b/mapping/sources_inventory/check_audit77_out.txt.sig
+new file mode 100644
+index 0000000..8e8775c
+--- /dev/null
++++ b/mapping/sources_inventory/check_audit77_out.txt.sig
+@@ -0,0 +1 @@
++8d55b630e2e558f6d6a8c78e90e905d7b056a8e0a4c6d350623d47511b643580f66f25acfffce62eb208d0e4d6981105a84bc2ceb9caf337afd8be9cc365b20e
+diff --git a/mapping/sources_inventory/check_maps3.py b/mapping/sources_inventory/check_maps3.py
+new file mode 100644
+index 0000000..795325f
+--- /dev/null
++++ b/mapping/sources_inventory/check_maps3.py
+@@ -0,0 +1,51 @@
++"""REPORT_maps3 (C__REPORT_maps3.md) numeric claims checked on raw input_from_raw_S.csv.
++Definitions used (mine, stated): phi = date.toordinal() mod 7 ; h = day gap ; j = #{x < C} ; C = Abc ; x = Q..y.
++Each line prints doc value next to raw value; no decision taken."""
++import csv, datetime as dt, collections as co, math
++R=list(csv.DictReader(open('../decisions/input_from_raw_S.csv')))
++for r in R:
++    r['d']=dt.date.fromisoformat(r['date']); r['C']=int(r['Abc']); r['x']=[int(r[c]) for c in 'Q W E R T y'.split()]
++    r['NA']=int(r['N_A']); r['K']=int(r['K']); r['j']=sum(v<r['C'] for v in r['x'])
++seg=co.OrderedDict()
++for r in R: seg.setdefault(r['segment'],[]).append(r)
++print('seg | n | phi-law | C notin x | NA,K | |Omega| C(NA,7) or C(NA,6)*K | max j | C cells seen/K^2 | j cells | C up/eq/down | x most | x least')
++for s,L in seg.items():
++    ph=sum((L[i]['d'].toordinal()%7)==((L[i-1]['d'].toordinal()+(L[i]['d']-L[i-1]['d']).days)%7) for i in range(1,len(L)))
++    nin=sum(r['C'] not in r['x'] for r in L)
++    NA={r['NA'] for r in L}; K={r['K'] for r in L}
++    na=max(NA); k=max(K)
++    om=math.comb(na,7) if na==k else math.comb(na,6)*k
++    cc={(L[i-1]['C'],L[i]['C']) for i in range(1,len(L))}; jc={(L[i-1]['j'],L[i]['j']) for i in range(1,len(L))}
++    ud=co.Counter((L[i]['C']>L[i-1]['C'])-(L[i]['C']<L[i-1]['C']) for i in range(1,len(L)))
++    xf=co.Counter(v for r in L for v in r['x']); allv={v:xf.get(v,0) for v in range(1,na+1)}
++    mx=max(allv.items(),key=lambda t:(t[1],-t[0])); mn=min(allv.items(),key=lambda t:(t[1],t[0]))
++    print(s,len(L),'%d/%d'%(ph,len(L)-1),'%d/%d'%(nin,len(L)),sorted(NA),sorted(K),om,max(r['j'] for r in L),'%d/%d'%(len(cc),k*k),'%d/49'%len(jc),'%d/%d/%d'%(ud[1],ud[0],ud[-1]),mx,mn)
++print('-- boundaries: last id, first id, days, shared x')
++ks=list(seg)
++for a,b in zip(ks,ks[1:]):
++    p,q=seg[a][-1],seg[b][0]
++    print(a,'->',b,p['id'],q['id'],(q['d']-p['d']).days,len(set(p['x'])&set(q['x'])),'phi',p['d'].toordinal()%7,q['d'].toordinal()%7)
++print('date range',R[0]['date'],R[-1]['date'])
++print('-- C graph: strongly connected, directed diameter, beta1 (undirected simple, no loops: E-V+comp); repeated full states (x,C)')
++for s,L in seg.items():
++    E={(L[i-1]['C'],L[i]['C']) for i in range(1,len(L))}; V={r['C'] for r in L}
++    adj=co.defaultdict(set)
++    for a,b in E: adj[a].add(b)
++    def bfs(u):
++        D={u:0}; Q=[u]
++        for w in Q:
++            for v in adj[w]:
++                if v not in D: D[v]=D[w]+1; Q.append(v)
++        return D
++    Ds={u:bfs(u) for u in V}; sc=all(len(Ds[u])==len(V) for u in V)
++    diam=max(max(d.values()) for d in Ds.values())
++    U={frozenset(e) for e in E if e[0]!=e[1]}
++    par={v:v for v in V}
++    def f(v):
++        while par[v]!=v: v=par[v]
++        return v
++    for e in U:
++        a,b=tuple(e); par[f(a)]=f(b)
++    comp=len({f(v) for v in V})
++    st=co.Counter((tuple(r['x']),r['C']) for r in L)
++    print(s,'strong',sc,'diam',diam,'beta1',len(U)-len(V)+comp,'repeated states',sum(c>1 for c in st.values()))
+diff --git a/mapping/sources_inventory/check_maps3.py.sig b/mapping/sources_inventory/check_maps3.py.sig
+new file mode 100644
+index 0000000..8c14b9a
+--- /dev/null
++++ b/mapping/sources_inventory/check_maps3.py.sig
+@@ -0,0 +1 @@
++5d24561b3babe9dc14f04b6fa0abf9e7f58ac296cd2c5f021330d05e1fc88d5878caf7bb159589b9ecdb63c0d2f9738e46869476ac646e481f82992b5f602001
+diff --git a/mapping/sources_inventory/check_maps3_out.txt b/mapping/sources_inventory/check_maps3_out.txt
+new file mode 100644
+index 0000000..86dfbf0
+--- /dev/null
++++ b/mapping/sources_inventory/check_maps3_out.txt
+@@ -0,0 +1,36 @@
++seg | n | phi-law | C notin x | NA,K | |Omega| C(NA,7) or C(NA,6)*K | max j | C cells seen/K^2 | j cells | C up/eq/down | x most | x least
++S1 170 169/169 170/170 [39] [39] 15380937 6 149/1521 48/49 83/1/85 (22, 37) (18, 19)
++S2 3 2/2 2/3 [36] [8] 15582336 1 2/64 2/49 1/0/1 (23, 2) (1, 0)
++S3 521 520/520 521/521 [39] [39] 15380937 6 439/1521 49/49 254/16/250 (2, 100) (10, 62)
++S4 230 229/229 230/230 [40] [40] 18643560 6 215/1600 49/49 109/5/115 (10, 46) (24, 23)
++S5 230 229/229 230/230 [42] [42] 26978328 6 218/1764 48/49 111/5/113 (8, 43) (39, 25)
++S6 147 146/146 147/147 [45] [45] 45379620 6 141/2025 48/49 69/4/73 (3, 28) (16, 10)
++S7 354 353/353 354/354 [49] [49] 85900584 6 333/2401 49/49 166/5/182 (11, 53) (41, 24)
++S8 384 383/383 384/384 [45] [45] 45379620 6 341/2025 49/49 197/4/182 (40, 65) (34, 36)
++S9 549 548/548 454/549 [34] [10] 13449040 4 100/100 19/49 243/51/254 (3, 116) (13, 83)
++S10 221 220/220 167/221 [37] [8] 18598272 3 61/64 11/49 95/30/95 (11, 47) (5, 26)
++S11 1749 1748/1748 1455/1749 [37] [7] 16273488 3 49/49 15/49 757/232/759 (25, 316) (14, 246)
++-- boundaries: last id, first id, days, shared x
++S1 -> S2 7148 7149 7 1 phi 2 2
++S2 -> S3 7151 7201 14 3 phi 2 2
++S3 -> S4 8202 8203 7 1 phi 2 2
++S4 -> S5 8623 8624 7 2 phi 2 2
++S5 -> S6 9045 9046 7 0 phi 2 2
++S6 -> S7 9336 9337 7 1 phi 2 2
++S7 -> S8 1079 1080 4 0 phi 2 6
++S8 -> S9 1463 1464 3 0 phi 2 5
++S9 -> S10 2012 2013 4 0 phi 2 6
++S10 -> S11 2233 2234 4 0 phi 2 6
++date range 1968-09-03 2026-11-07
++-- C graph: strongly connected, directed diameter, beta1 (undirected simple, no loops: E-V+comp); repeated full states (x,C)
++S1 strong True diam 5 beta1 100 repeated states 0
++S2 strong False diam 2 beta1 0 repeated states 0
++S3 strong True diam 3 beta1 311 repeated states 1
++S4 strong True diam 4 beta1 158 repeated states 0
++S5 strong True diam 4 beta1 151 repeated states 0
++S6 strong True diam 6 beta1 84 repeated states 0
++S7 strong True diam 4 beta1 253 repeated states 0
++S8 strong True diam 3 beta1 261 repeated states 0
++S9 strong True diam 1 beta1 36 repeated states 0
++S10 strong True diam 2 beta1 21 repeated states 0
++S11 strong True diam 1 beta1 15 repeated states 0
+diff --git a/mapping/sources_inventory/check_maps3_out.txt.sig b/mapping/sources_inventory/check_maps3_out.txt.sig
+new file mode 100644
+index 0000000..cb667ac
+--- /dev/null
++++ b/mapping/sources_inventory/check_maps3_out.txt.sig
+@@ -0,0 +1 @@
++16f67a858a81480794b4abf179d6d72544951f4ccef8a571e2f3e9c03a16703175519567259ac11e11c4f36b79fb875f629ebe64b0cb41266ef586f6d427e20a
+diff --git a/mapping/sources_inventory/maps3_items.tsv b/mapping/sources_inventory/maps3_items.tsv
+new file mode 100644
+index 0000000..9ba5ee1
+--- /dev/null
++++ b/mapping/sources_inventory/maps3_items.tsv
+@@ -0,0 +1,21 @@
++item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
++M3-1	C__REPORT_maps3.md §1	[מוכח]	S1–S11 per segment	φ_{n+1} = φ_n + h_n (mod 7): S1 169/169 … S11 1748/1748	all 11 segments n−1/n−1 with φ = ordinal mod 7, h = day gap	REPRODUCED — note (mine): with this φ/h definition it is an identity by construction, not an empirical finding
++M3-2	C__REPORT_maps3.md §1, Q8(2), B19	[מוכח] על id	S1–S11	id_{n+1} = id_n+1, single exception 9540, year transitions in YYNN	not re-run here; see agent1 id = 2234+n and id = row−575 checks (check_report_explanatory, check_agent1_positive)	PARTLY REPRODUCED ELSEWHERE; exception 9540 not rechecked here
++M3-3	C__REPORT_maps3.md §1, Q8(5)	[מוכח מעבר לבקרה]	type I: S1,S3–S8	C ∉ x; given x, C has N_A−6 values	C∉x: S1 170/170, S3 521/521, S4 230/230, S5 230/230, S6 147/147, S7 354/354, S8 384/384; type II: S2 2/3, S9 454/549, S10 167/221, S11 1455/1749	REPRODUCED for type I; in type II C∈x occurs (S11: 294) — population-dependent
++M3-4	C__REPORT_maps3.md §1 table, Q12	[מוכח] סטטי (סוג II)	S9,S10,S11 (and S2)	j ≤ jmax: S9 ≤4, S10 ≤3, S11 ≤3; S2 C ≤ x_2; holds in every record but also in every shift → static	max j: S2 1, S9 4, S10 3, S11 3	REPRODUCED (max); the shift-control claim not re-run
++M3-5	C__REPORT_maps3.md §1 table	as written (table)	S1–S11	|Ω| per segment: S1 15380937, S2 15582336, S3 15380937, S4 18643560, S5 26978328, S6 45379620, S7 85900584, S8 45379620, S9 13449040, S10 18598272, S11 16273488	= C(N_A,7) for type I (N_A=K), = C(N_A,6)·K for type II — all 11 equal	REPRODUCED (formula is mine, inferred; matches every value)
++M3-6	C__REPORT_maps3.md §1	as written (finding)	S1–S11	no forward content reduction: every one of 21 maps A1–B21 either drops the truth (counterexample) or covers ≈Ω like control	not recomputed (21 maps × 11 segments × shift control)	NOT RECOMPUTED — open
++M3-7	C__REPORT_maps3.md §2 table	[מופרך]	all segments (A3,B8,B18: S2 [לא ניתן להכרעה])	A2 unimodular rounding/Babai, A3 face lattice, A4 facets, A5 Minkowski lift, B8 contractions, B11 partitions, B12 monotone maps, B18 Gale lattice endomorphism: refuted as forward content reduction	not recomputed	NOT RECOMPUTED — statuses recorded as written
++M3-8	C__REPORT_maps3.md §2 table	[מוכח] (no reduction)	all segments	A6 Gomory–Chvátal closure = P (polytope integral), B10 canonical quotient = identity: proved but give no reduction	not recomputed	NOT RECOMPUTED
++M3-9	C__REPORT_maps3.md §2 B13	[מוכח] / [לא ניתן להכרעה]	per segment	B13 minimal Mealy automaton δ (input φ_{n+1},h_n,class_{n+1}; output C_{n+1}): S1 exact minimum 168 states for 169 outputs; S2 2 for 2; S3 undecidable (between bounds, no compression)	not recomputed	NOT RECOMPUTED (Mealy machine still open, as before)
++M3-10	C__REPORT_maps3.md §2 B14,B15,B17,B20	as written	per segment	B14 output map λ: undecidable/no reduction; B15 automaton homomorphism: refuted (no non-trivial congruence); B17 retraction: S2 proved (1913112 states, static), type I undecidable (j takes 0..6); B20 interior operator: refuted (interior empty, truth never inside)	j range type I: max j 6 in S1,S3–S8 (min 0)	PARTLY REPRODUCED (j range); rest not recomputed
++M3-11	C__REPORT_maps3.md §2 B7,B21	זמן [מוכח]; תוכן [מופרך]/[לא ניתן להכרעה]	per segment	B7 time-monoid endomorphism τ_h and B21 quantale t⊗x: time proved, content refuted (via B12) or undecidable (injective key)	time part = M3-1 identity	time part REPRODUCED (identity); content part not recomputed
++M3-12	C__REPORT_maps3.md §3 B16	[מוכח] קיום טריוויאלי; [לא ניתן להכרעה] כמידע	10 boundaries S1→S2 … S10→S11	what crosses a boundary: id step, days, φ, N_A/K; content does not. Table: ids 7148→7149 (7d, shared x 1), 7151→7201 (14d, 3), 8202→8203 (7d,1), 8623→8624 (7d,2), 9045→9046 (7d,0), 9336→9337 (7d,1), 1079→1080 (4d,0, φ 2→6), 1463→1464 (3d,0, φ 2→5), 2012→2013 (4d,0, φ 2→6), 2233→2234 (4d,0, φ 2→6)	all 10 rows identical on raw (ids, days, shared x, φ under my φ)	REPRODUCED
++M3-13	C__REPORT_maps3.md Q5/Q9 table	as written	S1–S11	C transition cells seen: S1 149/1521, S2 2/64, S3 439/1521, S4 215/1600, S5 218/1764, S6 141/2025, S7 333/2401, S8 341/2025, S9 100/100, S10 61/64, S11 49/49; j cells 48,2,49,49,48,48,49,49,19,11,15 /49	all equal on raw	REPRODUCED
++M3-14	C__REPORT_maps3.md Q9 table	as written	S1–S11	C graph strongly connected in all segments except S2; directed diameter 5,2,3,4,4,6,4,3,1,2,1; β₁ 100,0,311,158,151,84,253,261,36,21,15; state path simple except S3 (one repeated record)	all equal on raw (β₁ read as undirected simple graph without loops, E−V+components — my reading)	REPRODUCED
++M3-15	C__REPORT_maps3.md Q16 table	as written	S1–S11	C up/eq/down: 83/1/85, 1/0/1, 254/16/250, 109/5/115, 111/5/113, 69/4/73, 166/5/182, 197/4/182, 243/51/254, 95/30/95, 757/232/759; most/least frequent x value per segment (e.g. S11 25 (316) / 14 (246)); net flow enter−leave ∈ {−1,0,1}	up/eq/down and most/least values all equal on raw; net flow not rerun here (telescoping checked in agent1)	REPRODUCED
++M3-16	C__REPORT_maps3.md Q8(7), Q7	as written ("הלוח העברי, גרסה B מ-S6")	from S6	calendar: from S6 there is no draw on the eve of a Jewish holiday (יום טוב); Hebrew calendar determines which slot days do not occur	checked in check_audit77.py with own Hebrew-calendar arithmetic: records on eve of Yom Tov (Israel list) S6–S11 0/3,404, S1–S5 19/1,154 (last 1990-05-29; S6 starts 1990-11-13); diaspora list 39/3,404	REPRODUCED (Israel list, eve reading) — see A77-8
++M3-17	C__REPORT_maps3.md Q8(4), Q12	as written	all	internal conditions every record: x sorted distinct in [N_A]; C∈[K]; type I C∉x; Σm = N_A−7; z = K·rank + C−1 ⇒ z mod K = C−1	C∉x see M3-3; N_A=max(x), K=max(Abc) checked in agent1; Σm: the S11 documents use Σm = 36 (8 gaps of y), while maps3 writes Σm = N_A−7 (= 30 for N_A = 37): two gap conventions, not reconciled here	PARTLY REPRODUCED; Σm convention differs between documents (type I vs type II m) — kept side by side
++M3-18	C__REPORT_maps3.md Q13	as written	type I / type II	state vector: type I s_n = m ∈ ℤ⁸ (8 gaps of y); type II (m^x, C) ∈ ℤ⁷×[K]; plus time vector (t, φ, h, class, id)	definition	DEFINITION AS WRITTEN — two state spaces by population
++M3-19	C__REPORT_maps3.md Q14	as written	all	date range 1968-09-03 to 2026-11-07	raw first/last date 1968-09-03 / 2026-11-07	REPRODUCED
++M3-20	C__REPORT_maps3.md Q11,Q15,Q18	as written (finding)	all	dynamics: deterministic time axis with calendar shifts; content: every step new (no step repeats), steps generate the whole lattice, no verified transition function or bound beyond control	repeated full states: 0 everywhere except S3 (1); step-generation claim not recomputed	PARTLY REPRODUCED
+diff --git a/mapping/sources_inventory/maps3_items.tsv.sig b/mapping/sources_inventory/maps3_items.tsv.sig
+new file mode 100644
+index 0000000..745105f
+--- /dev/null
++++ b/mapping/sources_inventory/maps3_items.tsv.sig
+@@ -0,0 +1 @@
++85cc39ae047268054234e17db9ee3f92369d5609f61beacdeeee8b33d16a8f6cc27b06fa27b85d92d2f00842f3b4684708d6c46cff130ecb9995ad0207cbfa0a
+-- 
+2.43.0
+

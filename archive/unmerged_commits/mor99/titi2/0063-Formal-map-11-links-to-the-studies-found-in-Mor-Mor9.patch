@@ -1,0 +1,45 @@
+From 6dd42208479af08fb154633ad3910c49a68e15e3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 15:29:34 +0000
+Subject: [PATCH 63/77] =?UTF-8?q?Formal=20map=20=C2=A711:=20links=20to=20t?=
+ =?UTF-8?q?he=20studies=20found=20in=20Mor/Mor99=20per=20topic?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel33/formal_map/SYSTEM_MAP_FORMAL.md | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/angel33/formal_map/SYSTEM_MAP_FORMAL.md b/angel33/formal_map/SYSTEM_MAP_FORMAL.md
+index ca67062..14e9b40 100644
+--- a/angel33/formal_map/SYSTEM_MAP_FORMAL.md
++++ b/angel33/formal_map/SYSTEM_MAP_FORMAL.md
+@@ -224,3 +224,22 @@ S   : Σg, Σm, ΣΔ = 0, z mod K = C−1, שימור המסגרת בתוך מש
+ A1  : איפוס על ידי הזמן בלבד
+ Γ   : s_{n+1} = Γ(H_n, t_{n+1}) ∈ Ω_{r(t_{n+1})}                 (D1)
+ ```
++
++---
++
++## 11. קישורים למחקרים שבוצעו בפועל במאגר (Mor ו-Mor99)
++
++**איך נבנתה הרשימה:** חיפוש טקסט בכל הענפים של שני הריפו, בעברית ובאנגלית. כשלא נמצא מחקר שמוקדש לנושא מסוים, זה נכתב במפורש.
++
++| נושא | מה נמצא | קישור |
++|---|---|---|
++| **עקרון שובך היונים** | חקירה 8 v6: הדרה שנכפית מעוצמה לפי עקרון שובך היונים, בכל 307 המקרים | https://github.com/beautiti/Mor99/blob/claude/fervent-bell-fnpcy4/investigation8_v6/REPORT.md <br>קוד: https://github.com/beautiti/Mor99/blob/claude/fervent-bell-fnpcy4/investigation8_v6/code/07_pigeonhole.py <br>פלט: https://github.com/beautiti/Mor99/blob/claude/fervent-bell-fnpcy4/investigation8_v6/out/07_pigeonhole.json <br>הנחה במסגרת: https://github.com/beautiti/Mor/blob/claude/admiring-babbage-6frgmj/discrete_combinatorial_system/FRAMEWORK.md |
++| **הרחבת המצב כדי לטפל בזיכרון** | זיכרון מסדר גבוה ומצב חבוי (‏T4/T1B); המונים, 233 מצבים, כמצב חבוי; אורך הזיכרון (U5) | https://github.com/beautiti/Mor/blob/claude/serene-meitner-ufbwlj/unified_units/07_T4_T1B_RERUN_AND_CHECKS.md <br>https://github.com/beautiti/Mor/blob/claude/serene-meitner-ufbwlj/unified_units/18_SUMMARY_EPISTEMIC.md <br>https://github.com/beautiti/Mor/blob/claude/admiring-babbage-6frgmj/examiner_review/KNOWLEDGE_MAP.md <br>בשיחה הזו: https://github.com/beautiti/Mor99/blob/Titi/angel/Tomi2/TOMI2_REPORT1_GAPS_ZEROED.md, ‏https://github.com/beautiti/Mor99/blob/titi2/angel33/limit/run2/computations/06_hidden_state.py |
++| **גרפים פונקציונליים ותורת האוטומטים** | Γ כקבוצת זוגות המעבר, כלומר גרף המעבר; המסלול הוא שביל פשוט; גרפי מעבר בין פאות ובין ערכי j; רכיבי האוטומט (K20); מערכות דינמיות בדידות | https://github.com/beautiti/Mor/blob/claude/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md <br>https://github.com/beautiti/Mor/blob/claude/github-documentation-system-pm8w4q/formal_system_mapping/00_MAPPING.md <br>https://github.com/beautiti/Mor/blob/claude/admiring-babbage-6frgmj/examiner_review/KNOWLEDGE_MAP.md <br>https://github.com/beautiti/Mor/blob/claude/github-documentation-system-pm8w4q/domain_documentation_K7/01_DS_discrete_dynamical_systems.md |
++| **מפה סטרובוסקופית (פואנקרה או פלוקה)** | **לא נמצא מחקר כזה.** כל ההופעות של "Poincaré" מתייחסות לנוסחת אוילר-פואנקרה של הפוליטופ (χ = 2), ולא למפת פואנקרה | (לדוגמה) https://github.com/beautiti/Mor99/blob/claude/fervent-bell-fnpcy4/master_synthesis/MASTER_SYNTHESIS.md, שורה I.13 |
++| **הצורה המפורשת של Γ** | **לא נמצאה צורה מפורשת.** במאגר Γ מוגדר כקבוצת 1,748 זוגות המעבר שנצפו, ולא כחוק | https://github.com/beautiti/Mor/blob/claude/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md, שורה 56 <br>https://github.com/beautiti/Mor/blob/claude/github-documentation-system-pm8w4q/formal_system_mapping/00_MAPPING.md, שורה 25 |
++| **פתרונות שמתאפסים מחדש** | במאגר Mor: העיקרון בלבד (עיקרון 8, ‏C003, ‏E_valid). הבדיקות עצמן נעשו בשיחה הזו: העתקות שמתאפסות בכל פער; מכונת Mealy עם איפוס; ‏r1 עד r3 | https://github.com/beautiti/Mor/blob/claude/fix-dynamic-system-state-1749-lbkkhg/system_model/MY_SYSTEM_FOUNDATION_PRINCIPLES_MECHANISMS.md <br>https://github.com/beautiti/Mor99/blob/Titi/angel/Tomi1/TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md <br>https://github.com/beautiti/Mor99/blob/Titi/angel/Tomi2/TOMI2_REPORT1_GAPS_ZEROED.md <br>https://github.com/beautiti/Mor99/tree/titi2/angel33/reset |
++| **מבוי סתום או יציאה מהתחום** | ‏AX3-NESTED: "no dead ends". לכל רישא חוקית יש לפחות השלמה אחת, ומספר ההשלמות הוא C(37−x_k, 6−k) | https://github.com/beautiti/Mor/blob/claude/admiring-babbage-6frgmj/analysis_scripts/PASS.md, שורה 74 <br>https://github.com/beautiti/Mor/blob/claude/admiring-babbage-6frgmj/discrete_combinatorial_system/FINDINGS_TABLE.md (‏M38) <br>https://github.com/beautiti/Mor/blob/claude/blissful-gauss-a9wsla/branch_mapping_report/02_brave-brown_ALL_CHECKS.md (בדיקה 107) |
++| **נקודת שבת של מפת המחזור** | מחזוריות ונקודות שבת, ‏f^p(x) = x ו-f(x*) = x*. אין נקודת שבת במסלול של S11 | https://github.com/beautiti/Mor/blob/claude/github-documentation-system-pm8w4q/domain_documentation_K7/01_DS_discrete_dynamical_systems.md, ‏§2.2 <br>https://github.com/beautiti/Mor/blob/claude/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md, שורות 305–307 |
++| **כמה מושכים במקביל (רב-יציבות)** | **לא נמצא מחקר כזה.** יש רק טענות על "בור פוטנציאל" ועל מעריך ליאפונוב. הביקורת העיוורת סימנה את המונח "אטרקטור" כפרשנות שאינה נתמכת | https://github.com/beautiti/Mor/blob/claude/admiring-babbage-6frgmj/analysis_scripts/full_4558/pasted_formulas_7_components.md <br>https://github.com/beautiti/Mor/blob/claude/admiring-babbage-6frgmj/AUDIT_REPORT_blind_audit.md, שורה 18 |
++| **מחזורים ארוכים (תת-הרמוניים)** | ‏f^p(x) = x לכל L ≤ 1,748: נמצאו 0 זוגות. חסם transient + period ≥ 1,748. אין מחזוריות של Δz עד חצי מאורך המקטע | https://github.com/beautiti/Mor/blob/claude/github-documentation-system-pm8w4q/domain_documentation_K7/registry/A3_report.md, שורות 59–60 <br>https://github.com/beautiti/Mor/blob/claude/github-documentation-system-pm8w4q/domain_documentation_K7/01_DS_discrete_dynamical_systems.md, שורה 42 |
+-- 
+2.43.0
+

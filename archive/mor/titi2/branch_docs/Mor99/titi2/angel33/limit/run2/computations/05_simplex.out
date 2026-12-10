@@ -1,0 +1,79 @@
+=== (a) linear invariants  L·(v_{n+1}−v_n) + a·h_n + b·φ-step ≡ c  (kernel dimension) ===
+columns: Δv (7 or 8 coords) | h_n | 1(per regime).  The trivial invariant Σ Δv = 0 always gives kernel dim ≥ 1.
+  v=g S1: kernel dim with h: {'Q': 2, 2: 2, 3: 2, 5: 2, 7: 2, 11: 2, 13: 2, 37: 2} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=g S3: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 2, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=g S4: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=g S5: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=g S6: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=g S7: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=g S8: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=g S9: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=g S10: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=g S11: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=g ALL: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=m S1: kernel dim with h: {'Q': 2, 2: 2, 3: 2, 5: 2, 7: 2, 11: 2, 13: 2, 37: 2} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=m S3: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 2, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=m S4: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=m S5: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=m S6: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=m S7: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=m S8: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=m S9: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=m S10: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=m S11: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+  v=m ALL: kernel dim with h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1} | without h: {'Q': 1, 2: 1, 3: 1, 5: 1, 7: 1, 11: 1, 13: 1, 37: 1}
+
+=== (b) affine map v_{n+1} = A·v_n + b (each output coordinate separately): solvable? ===
+  v=g S1 (transitions 169): solvable coordinates Q:0/6 2:0/6 3:0/6 5:0/6 7:0/6 11:0/6 13:0/6 37:0/6
+  v=g S3 (transitions 520): solvable coordinates Q:0/6 2:0/6 3:0/6 5:0/6 7:0/6 11:0/6 13:0/6 37:0/6
+  v=g S4 (transitions 229): solvable coordinates Q:0/6 2:0/6 3:0/6 5:0/6 7:0/6 11:0/6 13:0/6 37:0/6
+  v=g S5 (transitions 229): solvable coordinates Q:0/6 2:0/6 3:0/6 5:0/6 7:0/6 11:0/6 13:0/6 37:0/6
+  v=g S6 (transitions 146): solvable coordinates Q:0/6 2:0/6 3:0/6 5:0/6 7:0/6 11:0/6 13:0/6 37:0/6
+  v=g S7 (transitions 353): solvable coordinates Q:0/6 2:0/6 3:0/6 5:0/6 7:0/6 11:0/6 13:0/6 37:0/6
+  v=g S8 (transitions 383): solvable coordinates Q:0/6 2:0/6 3:0/6 5:0/6 7:0/6 11:0/6 13:0/6 37:0/6
+  v=g S9 (transitions 548): solvable coordinates Q:0/6 2:0/6 3:0/6 5:0/6 7:0/6 11:0/6 13:0/6 37:0/6
+  v=g S10 (transitions 220): solvable coordinates Q:0/6 2:0/6 3:0/6 5:0/6 7:0/6 11:0/6 13:0/6 37:0/6
+  v=g S11 (transitions 1748): solvable coordinates Q:0/6 2:0/6 3:0/6 5:0/6 7:0/6 11:0/6 13:0/6 37:0/6
+  v=g ALL (transitions 4547): solvable coordinates Q:0/6 2:0/6 3:0/6 5:0/6 7:0/6 11:0/6 13:0/6 37:0/6
+  v=m S1 (transitions 169): solvable coordinates Q:0/7 2:0/7 3:0/7 5:0/7 7:0/7 11:0/7 13:0/7 37:0/7
+  v=m S3 (transitions 520): solvable coordinates Q:0/7 2:0/7 3:0/7 5:0/7 7:0/7 11:0/7 13:0/7 37:0/7
+  v=m S4 (transitions 229): solvable coordinates Q:0/7 2:0/7 3:0/7 5:0/7 7:0/7 11:0/7 13:0/7 37:0/7
+  v=m S5 (transitions 229): solvable coordinates Q:0/7 2:0/7 3:0/7 5:0/7 7:0/7 11:0/7 13:0/7 37:0/7
+  v=m S6 (transitions 146): solvable coordinates Q:0/7 2:0/7 3:0/7 5:0/7 7:0/7 11:0/7 13:0/7 37:0/7
+  v=m S7 (transitions 353): solvable coordinates Q:0/7 2:0/7 3:0/7 5:0/7 7:0/7 11:0/7 13:0/7 37:0/7
+  v=m S8 (transitions 383): solvable coordinates Q:0/7 2:0/7 3:0/7 5:0/7 7:0/7 11:0/7 13:0/7 37:0/7
+  v=m S9 (transitions 548): solvable coordinates Q:0/7 2:0/7 3:0/7 5:0/7 7:0/7 11:0/7 13:0/7 37:0/7
+  v=m S10 (transitions 220): solvable coordinates Q:0/7 2:0/7 3:0/7 5:0/7 7:0/7 11:0/7 13:0/7 37:0/7
+  v=m S11 (transitions 1748): solvable coordinates Q:0/7 2:0/7 3:0/7 5:0/7 7:0/7 11:0/7 13:0/7 37:0/7
+  v=m ALL (transitions 4547): solvable coordinates Q:0/7 2:0/7 3:0/7 5:0/7 7:0/7 11:0/7 13:0/7 37:0/7
+
+=== (c) coordinate permutation v_{n+1} = π(v_n) (π ∈ S7 / S8): transitions with equal multiset ===
+  g: {'S1': 0, 'S2': 0, 'S3': 2, 'S4': 0, 'S5': 0, 'S6': 0, 'S7': 0, 'S8': 0, 'S9': 0, 'S10': 0, 'S11': 3} ALL 5 of 4547
+  m: {'S1': 0, 'S2': 0, 'S3': 1, 'S4': 0, 'S5': 0, 'S6': 0, 'S7': 1, 'S8': 0, 'S9': 0, 'S10': 0, 'S11': 0} ALL 2 of 4547
+
+=== (d) lattice generated by displacements Δg inside {v∈Z^7: Σv=0} (index 1 = everything reachable) ===
+  Δg S1: transitions=169 lattice index=1
+  Δg S2: transitions=2 lattice index=0
+  Δg S3: transitions=520 lattice index=1
+  Δg S4: transitions=229 lattice index=1
+  Δg S5: transitions=229 lattice index=1
+  Δg S6: transitions=146 lattice index=1
+  Δg S7: transitions=353 lattice index=1
+  Δg S8: transitions=383 lattice index=1
+  Δg S9: transitions=548 lattice index=1
+  Δg S10: transitions=220 lattice index=1
+  Δg S11: transitions=1748 lattice index=1
+  Δg ALL: transitions=4547 lattice index=1
+  Δm S1: transitions=169 lattice index=1
+  Δm S2: transitions=2 lattice index=0
+  Δm S3: transitions=520 lattice index=1
+  Δm S4: transitions=229 lattice index=1
+  Δm S5: transitions=229 lattice index=1
+  Δm S6: transitions=146 lattice index=1
+  Δm S7: transitions=353 lattice index=1
+  Δm S8: transitions=383 lattice index=1
+  Δm S9: transitions=548 lattice index=1
+  Δm S10: transitions=220 lattice index=1
+  Δm S11: transitions=1748 lattice index=1
+  Δm ALL: transitions=4547 lattice index=1
+DONE exit=0

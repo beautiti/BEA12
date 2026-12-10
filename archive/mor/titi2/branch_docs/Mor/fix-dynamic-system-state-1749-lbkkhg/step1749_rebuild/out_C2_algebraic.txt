@@ -1,0 +1,299 @@
+=== 0. the modulus
+  N = |D| = 7*C(37,6) = 16,273,488 = 2^4 * 3 * 7^2 * 11 * 17 * 37
+  z in [0, N) on all records: True ; all distinct: True
+  z mod 7 == C - 1 on all records: True
+  16,244,296 (= |C_1749|, not |D|)   = 2^3 * 79 * 25703
+  8*7*290077                         = 2^3 * 7 * 107 * 2711
+  290077                             = 107 * 2711
+  hebrew calendar: 6 reference dates exact, round trip on 6,574 days exact
+
+=== 1. real data: z_(n+1) mod q from (z_n..z_(n-k+1) mod q, omega_n)
+    q  k omega                          contexts recurring contradict test seen test right
+    2  1 none                                  2         2          2         0          0
+    2  1 Delta                                14         9          8         1          1
+    2  1 phi_n                                13        12         12         0          0
+    2  1 (phi_n, Delta)                       34        26         22         5          5
+    2  1 (phi_n, Delta, greg month)          186       132        118        20         14
+    2  1 (phi_n, Delta, heb month)           174       139        126         8          4
+    2  1 (phi_n, Delta, metonic pos)         219       151        130         0          0
+    2  1 (phi_n, Delta, heb yr length)       117        81         70         2          2
+    2  1 (phi_n, Delta, heb day)             333       252        211        37         19
+    2  2 none                                  4         4          4         0          0
+    2  2 Delta                                22        17         16         1          1
+    2  2 phi_n                                24        23         20         1          0
+    2  2 (phi_n, Delta)                       56        47         35         4          3
+    2  2 (phi_n, Delta, greg month)          301       200        174        34         18
+    2  2 (phi_n, Delta, heb month)           293       220        186        35         19
+    2  2 (phi_n, Delta, metonic pos)         343       242        204         0          0
+    2  2 (phi_n, Delta, heb yr length)       183       127        108        15          9
+    2  2 (phi_n, Delta, heb day)             539       354        277        58         29
+    2  3 none                                  8         8          8         0          0
+    2  3 Delta                                38        33         32         1          1
+    2  3 phi_n                                45        40         35         3          2
+    2  3 (phi_n, Delta)                       95        73         54        10          9
+    2  3 (phi_n, Delta, greg month)          478       299        250        56         29
+    2  3 (phi_n, Delta, heb month)           468       330        254        62         40
+    2  3 (phi_n, Delta, metonic pos)         548       357        275         1          1
+    2  3 (phi_n, Delta, heb yr length)       294       206        159        32         20
+    2  3 (phi_n, Delta, heb day)             810       458        320       101         51
+    3  1 none                                  3         3          3         0          0
+    3  1 Delta                                19        12         12         0          0
+    3  1 phi_n                                19        17         17         1          0
+    3  1 (phi_n, Delta)                       48        36         32         3          1
+    3  1 (phi_n, Delta, greg month)          248       179        162        30         15
+    3  1 (phi_n, Delta, heb month)           240       177        168        18          6
+    3  1 (phi_n, Delta, metonic pos)         290       200        181         0          0
+    3  1 (phi_n, Delta, heb yr length)       154       104         94         1          0
+    3  1 (phi_n, Delta, heb day)             435       306        279        38          5
+    3  2 none                                  9         9          9         0          0
+    3  2 Delta                                43        36         36         1          0
+    3  2 phi_n                                52        44         40         2          1
+    3  2 (phi_n, Delta)                      110        75         66         7          2
+    3  2 (phi_n, Delta, greg month)          523       321        286        41         17
+    3  2 (phi_n, Delta, heb month)           527       334        298        52         18
+    3  2 (phi_n, Delta, metonic pos)         592       376        333         1          0
+    3  2 (phi_n, Delta, heb yr length)       316       213        190        23          8
+    3  2 (phi_n, Delta, heb day)             874       447        362        81         20
+    3  3 none                                 27        27         27         0          0
+    3  3 Delta                               110        99         96         6          3
+    3  3 phi_n                               128        93         89         3          1
+    3  3 (phi_n, Delta)                      226       134        125         7          3
+    3  3 (phi_n, Delta, greg month)          968       440        337        69         29
+    3  3 (phi_n, Delta, heb month)           972       440        331        77         32
+    3  3 (phi_n, Delta, metonic pos)        1071       455        344         1          0
+    3  3 (phi_n, Delta, heb yr length)       620       359        310        56         15
+    3  3 (phi_n, Delta, heb day)            1339       317        229        69         21
+    4  1 none                                  4         4          4         0          0
+    4  1 Delta                                23        16         16         0          0
+    4  1 phi_n                                25        24         23         1          1
+    4  1 (phi_n, Delta)                       58        46         42         3          2
+    4  1 (phi_n, Delta, greg month)          301       214        200        29          7
+    4  1 (phi_n, Delta, heb month)           293       226        211        26          7
+    4  1 (phi_n, Delta, metonic pos)         350       236        218         0          0
+    4  1 (phi_n, Delta, heb yr length)       191       125        119        11          6
+    4  1 (phi_n, Delta, heb day)             537       354        321        46         14
+    4  2 none                                 16        16         16         0          0
+    4  2 Delta                                71        61         61         4          0
+    4  2 phi_n                                80        70         66         1          1
+    4  2 (phi_n, Delta)                      157       106         97         5          2
+    4  2 (phi_n, Delta, greg month)          719       413        377        57         15
+    4  2 (phi_n, Delta, heb month)           732       420        378        60         20
+    4  2 (phi_n, Delta, metonic pos)         819       443        380         2          0
+    4  2 (phi_n, Delta, heb yr length)       461       274        249        34          6
+    4  2 (phi_n, Delta, heb day)            1133       399        327        86         21
+    4  3 none                                 64        64         64         0          0
+    4  3 Delta                               236       208        200        10          1
+    4  3 phi_n                               241       187        179        16          4
+    4  3 (phi_n, Delta)                      376       239        221        29          5
+    4  3 (phi_n, Delta, greg month)         1281       352        297        76         14
+    4  3 (phi_n, Delta, heb month)          1293       349        286        73         18
+    4  3 (phi_n, Delta, metonic pos)        1377       299        244         2          0
+    4  3 (phi_n, Delta, heb yr length)       955       434        366        84         18
+    4  3 (phi_n, Delta, heb day)            1537       190        147        43         10
+    7  1 none                                  7         7          7         0          0
+    7  1 Delta                                35        28         28         0          0
+    7  1 phi_n                                42        36         36         2          0
+    7  1 (phi_n, Delta)                       92        64         62         6          1
+    7  1 (phi_n, Delta, greg month)          442       284        269        32          4
+    7  1 (phi_n, Delta, heb month)           445       296        286        32          3
+    7  1 (phi_n, Delta, metonic pos)         506       328        318         3          0
+    7  1 (phi_n, Delta, heb yr length)       269       188        183        15          1
+    7  1 (phi_n, Delta, heb day)             753       412        388        55          8
+    7  2 none                                 49        49         49         0          0
+    7  2 Delta                               196       161        159         2          0
+    7  2 phi_n                               192       156        154        14          1
+    7  2 (phi_n, Delta)                      324       207        203        22          2
+    7  2 (phi_n, Delta, greg month)         1195       394        348        83         17
+    7  2 (phi_n, Delta, heb month)          1218       386        335        79         19
+    7  2 (phi_n, Delta, metonic pos)        1309       348        310         0          0
+    7  2 (phi_n, Delta, heb yr length)       851       415        388        67          4
+    7  2 (phi_n, Delta, heb day)            1477       234        201        54         10
+    7  3 none                                341       328        326         8          1
+    7  3 Delta                               882       489        455        93         13
+    7  3 phi_n                               810       460        427        83         19
+    7  3 (phi_n, Delta)                      991       430        400        82         13
+    7  3 (phi_n, Delta, greg month)         1637       101         87        29          5
+    7  3 (phi_n, Delta, heb month)          1645        98         79        34          7
+    7  3 (phi_n, Delta, metonic pos)        1673        72         60         0          0
+    7  3 (phi_n, Delta, heb yr length)      1522       197        162        37          7
+    7  3 (phi_n, Delta, heb day)            1697        47         42        11          2
+    8  1 none                                  8         8          8         0          0
+    8  1 Delta                                39        32         31         0          0
+    8  1 phi_n                                45        42         41         1          1
+    8  1 (phi_n, Delta)                       98        73         68         2          2
+    8  1 (phi_n, Delta, greg month)          473       304        294        40          7
+    8  1 (phi_n, Delta, heb month)           481       322        305        39         10
+    8  1 (phi_n, Delta, metonic pos)         558       345        332         0          0
+    8  1 (phi_n, Delta, heb yr length)       303       200        192        21          3
+    8  1 (phi_n, Delta, heb day)             813       433        406        72          9
+    8  2 none                                 64        64         64         0          0
+    8  2 Delta                               239       203        199         6          0
+    8  2 phi_n                               238       186        185        13          1
+    8  2 (phi_n, Delta)                      380       234        225        29          5
+    8  2 (phi_n, Delta, greg month)         1288       352        312        71          9
+    8  2 (phi_n, Delta, heb month)          1305       339        301        77         14
+    8  2 (phi_n, Delta, metonic pos)        1391       294        257         3          0
+    8  2 (phi_n, Delta, heb yr length)       959       424        394        79         11
+    8  2 (phi_n, Delta, heb day)            1547       175        160        35          4
+    8  3 none                                493       442        427        49          5
+    8  3 Delta                              1063       459        423        89         12
+    8  3 phi_n                               997       474        432        83          9
+    8  3 (phi_n, Delta)                     1147       415        382        84         11
+    8  3 (phi_n, Delta, greg month)         1673        70         59        19          4
+    8  3 (phi_n, Delta, heb month)          1677        67         54        19          5
+    8  3 (phi_n, Delta, metonic pos)        1689        55         49         0          0
+    8  3 (phi_n, Delta, heb yr length)      1583       153        134        36          8
+    8  3 (phi_n, Delta, heb day)            1722        22         22         5          0
+   11  1 none                                 11        11         11         0          0
+   11  1 Delta                                51        44         44         0          0
+   11  1 phi_n                                60        52         52         3          0
+   11  1 (phi_n, Delta)                      124        85         85         6          0
+   11  1 (phi_n, Delta, greg month)          589       349        343        38          1
+   11  1 (phi_n, Delta, heb month)           595       379        374        46          2
+   11  1 (phi_n, Delta, metonic pos)         669       403        392         2          0
+   11  1 (phi_n, Delta, heb yr length)       361       236        232        29          2
+   11  1 (phi_n, Delta, heb day)             960       445        420        57          3
+   11  2 none                                121       121        121         0          0
+   11  2 Delta                               417       345        341        27          1
+   11  2 phi_n                               396       299        294        24          1
+   11  2 (phi_n, Delta)                      573       333        326        42          0
+   11  2 (phi_n, Delta, greg month)         1489       229        223        48          2
+   11  2 (phi_n, Delta, heb month)          1509       198        188        49          2
+   11  2 (phi_n, Delta, metonic pos)        1538       180        169         1          0
+   11  2 (phi_n, Delta, heb yr length)      1233       368        345        80          8
+   11  2 (phi_n, Delta, heb day)            1634       107         96        30          1
+   11  3 none                                976       484        460        94          7
+   11  3 Delta                              1431       268        248        55          5
+   11  3 phi_n                              1393       292        272        56          5
+   11  3 (phi_n, Delta)                     1476       233        215        44          3
+   11  3 (phi_n, Delta, greg month)         1727        19         17         4          1
+   11  3 (phi_n, Delta, heb month)          1728        17         16         4          0
+   11  3 (phi_n, Delta, metonic pos)        1724        22         20         0          0
+   11  3 (phi_n, Delta, heb yr length)      1684        61         56        14          0
+   11  3 (phi_n, Delta, heb day)            1736        10          8         1          0
+   16  1 none                                 16        16         16         0          0
+   16  1 Delta                                71        62         62         0          0
+   16  1 phi_n                                79        67         66         4          1
+   16  1 (phi_n, Delta)                      156       105        103         8          1
+   16  1 (phi_n, Delta, greg month)          727       411        405        57          5
+   16  1 (phi_n, Delta, heb month)           733       436        428        55          4
+   16  1 (phi_n, Delta, metonic pos)         833       431        416         2          0
+   16  1 (phi_n, Delta, heb yr length)       463       275        269        27          2
+   16  1 (phi_n, Delta, heb day)            1113       423        410        66          3
+   16  2 none                                256       254        254         6          0
+   16  2 Delta                               720       495        478        79          6
+   16  2 phi_n                               671       451        443        56          3
+   16  2 (phi_n, Delta)                      846       443        432        76          5
+   16  2 (phi_n, Delta, greg month)         1629       115        105        32          1
+   16  2 (phi_n, Delta, heb month)          1628       112        100        21          1
+   16  2 (phi_n, Delta, metonic pos)        1645        91         82         0          0
+   16  2 (phi_n, Delta, heb yr length)      1456       247        231        41          2
+   16  2 (phi_n, Delta, heb day)            1693        53         50        13          0
+   16  3 none                               1436       271        262        69          2
+   16  3 Delta                              1639       103        100        22          0
+   16  3 phi_n                              1605       134        128        27          0
+   16  3 (phi_n, Delta)                     1646        96         93        21          0
+   16  3 (phi_n, Delta, greg month)         1741         5          5         1          0
+   16  3 (phi_n, Delta, heb month)          1739         7          7         1          0
+   16  3 (phi_n, Delta, metonic pos)        1738         7          6         0          0
+   16  3 (phi_n, Delta, heb yr length)      1727        18         17         4          0
+   16  3 (phi_n, Delta, heb day)            1743         3          3         0          0
+   17  1 none                                 17        17         17         0          0
+   17  1 Delta                                74        66         66         1          0
+   17  1 phi_n                                88        69         69         4          0
+   17  1 (phi_n, Delta)                      166       109        108        11          0
+   17  1 (phi_n, Delta, greg month)          759       407        397        51          2
+   17  1 (phi_n, Delta, heb month)           784       425        410        62          4
+   17  1 (phi_n, Delta, metonic pos)         863       447        433         1          0
+   17  1 (phi_n, Delta, heb yr length)       477       286        282        13          0
+   17  1 (phi_n, Delta, heb day)            1140       398        379        75          6
+   17  2 none                                288       283        282        11          1
+   17  2 Delta                               780       480        471        62          2
+   17  2 phi_n                               729       447        443        60          0
+   17  2 (phi_n, Delta)                      908       420        410        60          2
+   17  2 (phi_n, Delta, greg month)         1618       125        115        21          0
+   17  2 (phi_n, Delta, heb month)          1623       119        109        19          0
+   17  2 (phi_n, Delta, metonic pos)        1644       101         97         1          0
+   17  2 (phi_n, Delta, heb yr length)      1475       226        216        37          1
+   17  2 (phi_n, Delta, heb day)            1691        56         53        13          1
+   17  3 none                               1479       237        222        57          5
+   17  3 Delta                              1646        97         94        21          0
+   17  3 phi_n                              1639       102         97        23          1
+   17  3 (phi_n, Delta)                     1666        77         74        16          0
+   17  3 (phi_n, Delta, greg month)         1732        14         12         2          0
+   17  3 (phi_n, Delta, heb month)          1731        15         13         2          0
+   17  3 (phi_n, Delta, metonic pos)        1742         4          3         0          0
+   17  3 (phi_n, Delta, heb yr length)      1729        17         15         3          0
+   17  3 (phi_n, Delta, heb day)            1742         4          4         1          0
+   37  1 none                                 37        37         37         0          0
+   37  1 Delta                               145       130        128        11          1
+   37  1 phi_n                               162       122        121         9          0
+   37  1 (phi_n, Delta)                      274       172        171        15          0
+   37  1 (phi_n, Delta, greg month)         1084       433        424        63          3
+   37  1 (phi_n, Delta, heb month)          1125       428        420        79          3
+   37  1 (phi_n, Delta, metonic pos)        1211       381        376         2          0
+   37  1 (phi_n, Delta, heb yr length)       746       378        374        53          1
+   37  1 (phi_n, Delta, heb day)            1407       282        279        70          1
+   37  2 none                                989       495        484        89          1
+   37  2 Delta                              1431       268        258        57          1
+   37  2 phi_n                              1394       293        285        66          1
+   37  2 (phi_n, Delta)                     1476       229        221        46          1
+   37  2 (phi_n, Delta, greg month)         1722        25         24         7          0
+   37  2 (phi_n, Delta, heb month)          1728        19         18         3          0
+   37  2 (phi_n, Delta, metonic pos)        1730        17         17         0          0
+   37  2 (phi_n, Delta, heb yr length)      1679        66         62        10          0
+   37  2 (phi_n, Delta, heb day)            1736        11         10         3          0
+   37  3 none                               1705        41         36         6          0
+   37  3 Delta                              1726        20         19         3          0
+   37  3 phi_n                              1727        19         18         3          0
+   37  3 (phi_n, Delta)                     1727        19         18         3          0
+   37  3 (phi_n, Delta, greg month)         1743         3          3         2          0
+   37  3 (phi_n, Delta, heb month)          1745         1          1         0          0
+   37  3 (phi_n, Delta, metonic pos)        1745         1          1         0          0
+   37  3 (phi_n, Delta, heb yr length)      1741         5          5         0          0
+   37  3 (phi_n, Delta, heb day)            1745         1          1         0          0
+   49  1 none                                 49        49         49         0          0
+   49  1 Delta                               194       166        166         8          0
+   49  1 phi_n                               201       149        148         4          0
+   49  1 (phi_n, Delta)                      332       196        195        11          0
+   49  1 (phi_n, Delta, greg month)         1198       398        395        77          1
+   49  1 (phi_n, Delta, heb month)          1216       388        383        87          2
+   49  1 (phi_n, Delta, metonic pos)        1282       362        357         2          0
+   49  1 (phi_n, Delta, heb yr length)       843       410        409        58          2
+   49  1 (phi_n, Delta, heb day)            1479       231        228        46          1
+   49  2 none                               1237       391        389        76          0
+   49  2 Delta                              1533       196        193        43          0
+   49  2 phi_n                              1512       212        208        47          0
+   49  2 (phi_n, Delta)                     1560       174        171        38          0
+   49  2 (phi_n, Delta, greg month)         1730        17         15         1          0
+   49  2 (phi_n, Delta, heb month)          1729        18         16         4          0
+   49  2 (phi_n, Delta, metonic pos)        1739         8          8         0          0
+   49  2 (phi_n, Delta, heb yr length)      1717        30         30         7          0
+   49  2 (phi_n, Delta, heb day)            1744         3          3         0          0
+   49  3 none                               1733        13         12         3          0
+   49  3 Delta                              1740         6          5         2          0
+   49  3 phi_n                              1741         5          4         1          0
+   49  3 (phi_n, Delta)                     1741         5          4         1          0
+   49  3 (phi_n, Delta, greg month)         1744         2          1         0          0
+   49  3 (phi_n, Delta, heb month)          1744         2          1         0          0
+   49  3 (phi_n, Delta, metonic pos)        1745         1          1         0          0
+   49  3 (phi_n, Delta, heb yr length)      1745         1          1         0          0
+   49  3 (phi_n, Delta, heb day)            1746         0          0         0          0
+
+  summary:
+  combinations tested: 270
+  with >= 1 contradiction (map disproved on the data): 269
+  with 0 contradictions: 1
+     q=49 k=3 omega=(phi_n, Delta, heb day) : contexts 1746, recurring 0, test seen 0, right 0
+
+=== 2. explicit witnesses (q = 7, i.e. the component C; order 3)
+  omega=(phi_n, Delta): transitions 2->3 (2011-03-15) and 46->47 (2011-08-16)
+     same inputs (z mod 7 at n, n-1, n-2) = (0, 2, 5), same omega (6, 3)
+     outputs differ: 1 vs 0   => no map of these inputs exists
+  omega=(phi_n, Delta, heb month): transitions 42->43 (2011-08-02) and 1373->1374 (2023-08-01)
+     same inputs (z mod 7 at n, n-1, n-2) = (5, 6, 1), same omega (6, 3, 5)
+     outputs differ: 1 vs 3   => no map of these inputs exists
+
+=== 3. controls (deterministic)
+  planted order-3 map over F_7 with omega=(phi,Delta): contradictions 0, recurring 276, test right 201/201  -> PASS=True
+  planted order-4 dependence, tested at order 3: contradictions 408 of 445 recurring  -> PASS=True

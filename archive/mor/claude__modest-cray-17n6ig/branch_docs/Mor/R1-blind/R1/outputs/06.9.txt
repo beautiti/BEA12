@@ -1,0 +1,17 @@
+CHECK 06.9
+TASK: 06.9 לחשב את Observed_Counterexamples_in_S11 לכל מסנן אמפירי (מספר שורות וערך קיצון).
+Empirical envelope derived from S11 rows (used as the empirical filter thresholds):
+  E4: Q <= 24   (max Q observed in S11)
+  E5: y >= 11   (min y observed in S11)
+  E6: longest run of consecutive integers in x <= 5   (max observed in S11)
+  E7: 39 <= sum(x) <= 187   (min/max row sum observed in S11)
+  E2: Abc not in {T, y}   (observed coincidences Abc==T: 0, Abc==y: 0)
+  E3: #{x_k < Abc} <= 3, i.e. Abc occupies one of the first 4 places of sorted(x U {Abc}); equivalent: Abc <= R (x_4)
+
+=== Counterexamples in S11 (rows violating each filter) and extreme value ===
+E4 Q>24: rows 0 ; extreme max Q = 24
+E5 y<11: rows 0 ; extreme min y = 11
+E6 run>5: rows 0 ; extreme max run = 5
+E7 sum outside [39,187]: rows 0 ; extremes 39, 187
+E2 Abc in {T,y}: rows 0
+E3 position > 3: rows 0 ; extreme max position = 3

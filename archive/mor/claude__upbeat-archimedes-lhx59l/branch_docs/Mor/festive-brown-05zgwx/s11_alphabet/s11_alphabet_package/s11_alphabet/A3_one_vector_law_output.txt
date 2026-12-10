@@ -1,0 +1,24 @@
+=== CLOCK: h as the point (h, 7-h) of 7*Delta_1, sigma(h) = 7 - h ===
+events on the nominal clock {(3,Tue),(4,Sat)}: 1284 of 1749
+clock law h_{t+1} = 7 - h_t : holds on 1103 of 1331 transitions leaving h in {3,4} ; of all 1748 transitions: 1103
+on the nominal clock the coordinates h and phase are one coordinate: h=3 <-> Tue, h=4 <-> Sat (one Z/2 clock bit)
+
+=== LAW over F_7, global (all 1748 transitions) ===
+  C' = w.s + alpha*C + beta                                  transitions 1748 unknowns  9 rank  8 -> NO solution over F_7 (inconsistent)
+  C' = w.x + alpha*C + beta  (x = sorted S)                  transitions 1748 unknowns  8 rank  8 -> NO solution over F_7 (inconsistent)
+  C' = w.s + alpha*C + gamma*h + delta*ph + beta             transitions 1748 unknowns 11 rank 10 -> NO solution over F_7 (inconsistent)
+
+=== LAW over F_7, per clock branch (skew product: one law per value of h) ===
+ branch Tue->Sat (from h=3,Tue)
+  C' = w.s + alpha*C + beta                                  transitions  712 unknowns  9 rank  8 -> NO solution over F_7 (inconsistent)
+  C' = w.x + alpha*C + beta  (x = sorted S)                  transitions  712 unknowns  8 rank  8 -> NO solution over F_7 (inconsistent)
+  C' = w.s + alpha*C + gamma*h + delta*ph + beta             transitions  712 unknowns 11 rank  8 -> NO solution over F_7 (inconsistent)
+ branch Sat->Tue (from h=4,Sat)
+  C' = w.s + alpha*C + beta                                  transitions  571 unknowns  9 rank  8 -> NO solution over F_7 (inconsistent)
+  C' = w.x + alpha*C + beta  (x = sorted S)                  transitions  571 unknowns  8 rank  8 -> NO solution over F_7 (inconsistent)
+  C' = w.s + alpha*C + gamma*h + delta*ph + beta             transitions  571 unknowns 11 rank  8 -> NO solution over F_7 (inconsistent)
+
+=== how many first transitions of each branch admit a common solution (first law) ===
+  Tue->Sat (from h=3,Tue)    longest consistent prefix: 8 of 712 transitions (9 unknowns)
+  Sat->Tue (from h=4,Sat)    longest consistent prefix: 8 of 571 transitions (9 unknowns)
+  all                        longest consistent prefix: 9 of 1748 transitions (9 unknowns)

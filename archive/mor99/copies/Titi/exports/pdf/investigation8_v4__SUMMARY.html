@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>investigation8_v4__SUMMARY</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1 id="סיכום-מחקרי-חקירה-8-גרסה-4-18-קודים-ו-18-פלטים">סיכום מחקרי:
+חקירה 8, גרסה 4 (18 קודים ו-18 פלטים)</h1>
+<p><strong>אוכלוסייה</strong>: S11, ‏N = 1,749 תצפיות, מ-2011-03-05 עד
+2026-11-07. קובץ המקור: <code>R1/data/stage2_colex_formal.csv</code>
+(sha256 <code>fd6e00da…eb7e</code>).</p>
+<p><strong>מוסכמת זמן</strong>: t = מספר הימים מאז 1970-01-01, ו-φ = t
+mod 7. לכן <strong>0 = חמישי, 1 = שישי, 2 = שבת, 3 = ראשון, 4 = שני, 5 =
+שלישי, 6 = רביעי</strong>. מחלקת מעבר נכתבת
+<code>φ_n-&gt;φ_{n+1}|⌊h/7⌋</code>. לדוגמה, <code>2-&gt;5|0</code> הוא
+מעבר משבת לשלישי עם h = 3.</p>
+<p><strong>שרשרת משמורת, אומתה בסשן הזה</strong>: - כל 18 הקודים ו-17
+הפלטים (המניפסט לא מכיל hash של עצמו) תואמים את
+<code>18_MANIFEST.json</code>, בלי אף אי-התאמה. - <strong>אימות צולב מול
+<code>geometric_study/</code>, מחקר נפרד שאומת בשלושה מנועים מדויקים
+(lrs, cddlib, Normaliz)</strong>: - <code>03_P128.json</code> זהה לתעודה
+שם: אותם 79 קודקודים באותו סדר, אותן 128 פאות, אותן 465 צלעות ואותה
+טריאנגולציה של 2,915 סימפלקסים. - <code>01_states.csv</code> זהה לטבלת
+המצבים שם, שורה אחר שורה (תאריך, m, j, f), אף שהיא נגזרה מקובץ מקור אחר
+(<code>jspreadsheet.xlsx</code>).</p>
+<hr />
+<h2 id="חלק-א-ניתוח-לכל-זוג-קוד-פלט">חלק א’: ניתוח לכל זוג קוד-פלט</h2>
+<p>תבנית: <strong>חישוב</strong> · <strong>מושאי המחקר</strong> ·
+<strong>טענות</strong> · <strong>משפטים</strong> · <strong>אקסיומות
+והנחות</strong> · <strong>הוכחות והפרכות</strong> ·
+<strong>הערכה</strong>.</p>
+<h3 id="states.py-01_states.csv">01 · <code>01_states.py</code> →
+<code>01_states.csv</code></h3>
+<ul>
+<li><strong>חישוב</strong>: קריאת 1,749 שורות S11. לכל תצפית: t, φ, x,
+C, m = Φ(x, C), j = #{x_k &lt; C}, f = |π⁻¹(m)| ו-inner = [C ∈ x]. הקוד
+בודק בעזרת <code>assert</code> ש-Ψ⁻¹ משחזר את (x, C), שסכום m הוא 36
+ושכל רכיביו ≥ 0, וש-inner ⇔ קיים k פנימי עם m_k = 0.</li>
+<li><strong>מושאי המחקר</strong>: התצפיות כנקודות בסריג Λ = 36Δ₇ ∩
+ℤ⁸.</li>
+<li><strong>טענות</strong>: הנתונים חוקיים ביחס למודל (D, Φ, Ψ).</li>
+<li><strong>משפטים</strong>: Ψ⁻¹∘Ψ = id, ו-[C ∈ x] ⇔ ∃k ∈ {1..6} עם m_k
+= 0. שניהם נבדקו על התצפיות.</li>
+<li><strong>אקסיומות והנחות</strong>: x ממוין ומכיל 6 ערכים שונים
+ב-1..37, ו-C ∈ 1..7. מוסכמת “before” לשבירת שוויון בחישוב f.</li>
+<li><strong>הוכחות והפרכות</strong>: אימות פרטני על כל N, בלי
+הפרכה.</li>
+<li><strong>הערכה</strong>: מוצק. זהה לסט הקודם.</li>
+</ul>
+<h3 id="space_d.py-02_space_d.json">02 · <code>02_space_D.py</code> →
+<code>02_space_D.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: ספירה ממצה של |D| = 7·C(37,6) = 16,273,488.
+נבדק ש-Ψ חד-חד-ערכית (קודים ייחודיים), ש-Ψ⁻¹∘Ψ = id, ושהשקילות של inner
+מתקיימת על כל D. התקבלו |S| = 10,898,616 והתפלגות הסיבים {1: 6,795,369,
+2: 2,992,626, 3: 959,175, 4: 142,100, 5: 9,135, 6: 210, 7: 1}, עם f_max
+= 7.</li>
+<li><strong>מושאי המחקר</strong>: מרחב התכנון D, הקבוצה S = Φ(D) והסיבים
+π⁻¹.</li>
+<li><strong>משפטים (מוכחים בספירה ממצה)</strong>:
+<ul>
+<li>Ψ: D → S × {0..6} חד-חד-ערכית.</li>
+<li>|S| = C(37,7) − C(30,7) + 7·C(36,5).</li>
+<li>Σ_f f·#{m : |π⁻¹(m)| = f} = |D|. אומת: 6,795,369 + 2·2,992,626 +
+3·959,175 + 4·142,100 + 5·9,135 + 6·210 + 7 = 16,273,488.</li>
+</ul></li>
+<li><strong>אקסיומות</strong>: אריתמטיקה של שלמים. ספירה סופית היא הוכחה
+מלאה.</li>
+<li><strong>הערכה</strong>: מוצק. אותם מספרים כמו
+ב-<code>3_space_identity.txt</code> מהסט הקודם.</li>
+</ul>
+<h3 id="p128.py-03_p128.json">03 · <code>03_P128.py</code> →
+<code>03_P128.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: S כולה (10.9 מיליון נקודות), ואחריה גיזום
+נקודות אמצע לאורך e_a − e_b, שמשאיר 79 קודקודים. Qhull מציע על-מישורים,
+וכל פאה <strong>משוחזרת במדויק</strong> (Fraction) כווקטור אפס של
+הקודקודים שעליה. נבדק שאין הפרה על כל S, נבנה סריג הפאות, טריאנגולציית
+pulling וחושב נפח מדויק (Bareiss). נספרו כל נקודות הסריג של P, ונבדק אם
+8 הפאות של 36Δ₇ הן פאות של P₁₂₈.</li>
+<li><strong>מושאי המחקר</strong>: P₁₂₈ = conv(S).</li>
+<li><strong>משפטים</strong>:
+<ul>
+<li>79 קודקודים, 128 פאות, 465 צלעות, f = (79, 465, 1224, 1775, 1476,
+665, 128) ו-χ = 2.</li>
+<li>7!·Vol = 33,693,524,850.</li>
+<li><strong>conv(S) ∩ ℤ⁸ = S</strong> (קמירות סריגית).</li>
+<li>כל 8 אי-השוויונות m_i ≥ 0 הם פאות של P₁₂₈.</li>
+</ul></li>
+<li><strong>אקסיומות</strong>: Qhull משמש כמקור הצעות בלבד, וכל החלטה
+מאומתת במדויק. הקוד גם קובע <code>assert</code> על ערכים ידועים (79,
+128, 465, 2915, 2). זו בדיקת רגרסיה, לא הוכחה עצמאית.</li>
+<li><strong>הוכחות</strong>: תעודה מדויקת. <strong>בנוסף, זהה לחלוטין
+לתעודה שאומתה בסט הקודם בשלושה מנועים חיצוניים.</strong></li>
+<li><strong>הערכה</strong>: מוצק לחלוטין.</li>
+</ul>
+<h3 id="time_classes.py-04_time_classes.json">04 ·
+<code>04_time_classes.py</code> → <code>04_time_classes.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: הזהות h ≡ φ_{n+1} − φ_n (mod 7) אומתה. 7
+מחלקות φ ו-22 מחלקות מעבר. תנאי הגודל: n ≥ 8 וממד אפיני 7, גם לכל אחד
+מ-4 הבלוקים (438, 437, 437, 437). 7 מעברים עם h ≥ 7.</li>
+<li><strong>מושאי המחקר</strong>: חלוקות זמניות של המצבים ושל
+המעברים.</li>
+<li><strong>טענות</strong>:
+<ul>
+<li>φ: 2 (שבת) 757, 5 (שלישי) 760, 0 (חמישי) 164, 3 (ראשון) 37, 6
+(רביעי) 21, 4 (שני) 9, 1 (שישי) 1.</li>
+<li>12 מחלקות מעבר עומדות בתנאי ו-10 לא.</li>
+<li>כל מחלקות h ≥ 7 מתחת לתנאי.</li>
+</ul></li>
+<li><strong>משפט</strong>: h mod 7 נקבע על ידי (φ_n, φ_{n+1}), ולכן עבור
+h &lt; 7 הערך h הוא פונקציה של הזוג. זו טאוטולוגיה אריתמטית.</li>
+<li><strong>אקסיומה, החלטת בעל המחקר</strong>: תנאי הגודל (רדון). ראו
+ביקורת ב-ב.3.</li>
+<li><strong>הערכה</strong>: חישוב נכון. דגש על הגדרה: במחלקות מעבר,
+הנקודות הנבדקות הן <strong>מצבי ההגעה</strong> m_{n+1}.</li>
+</ul>
+<h3 id="state_geometry.py-05_state_geometry.json">05 ·
+<code>05_state_geometry.py</code> →
+<code>05_state_geometry.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: לכל מצב חושבו הפאות ההדוקות T(m_n), |T|, ממד
+הפאה המינימלית d = 7 − rank(A_T), קודקודי הפאה המינימלית, הסימפלקס הנושא
+(הראשון בסדר הלקסיקוגרפי שמכיל את הנקודה, בהיפוך מטריצה בנקודה צפה עם סף
+1e-9) והפאה הנושאת בטריאנגולציה.</li>
+<li><strong>תוצאות</strong>: |T| = {0: 820, 1: 554, 2: 212, 3: 61, 4:
+63, 5: 17, 6: 6, 8: 11, 9: 3, 16: 2} ו-d = {7: 820, 6: 554, 5: 212, 4:
+117, 3: 40, 2: 6}. יש 133 פאות מינימליות שונות, 77 מתוך 128 הפאות הדוקות
+לפחות פעם אחת, ונעשה שימוש ב-91 סימפלקסים נושאים מתוך 2,915.</li>
+<li><strong>מושאי המחקר</strong>: מיקום כל מצב בסריג הפאות.</li>
+<li><strong>משפט שהופעל</strong>: הפאה המינימלית של נקודה = חיתוך הפאות
+ההדוקות, וממדה = 7 − rank.</li>
+<li><strong>הערכה</strong>: הגאומטריה מוצקה וזהה לסט הקודם. השיוך
+לסימפלקס הוא מוסכמה (“הראשון שמכיל”), וזה מטה אותו לסימפלקסים שמכילים את
+הקודקוד המינימלי. הוא לא משקף מבנה בנתונים.</li>
+</ul>
+<h3 id="support.py-06_support.json">06 · <code>06_support.py</code> →
+<code>06_support.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: לכל מחלקה (φ או מעבר) חושב התומך של כל סוג
+פריט: פאה, פאה מינימלית, j, f, סימפלקס נושא, מעבר j ומעבר פאה. “פריט
+בלעדי” הוא פריט שתפוס רק על ידי מחלקה אחת, מחזיק לפחות 8 נקודות שלה,
+והמחלקה עומדת בתנאי.</li>
+<li><strong>תוצאות</strong>: יש 471 פריטים בודדים במחלקה אחת אצל φ,
+ו-464 אצל מעברים. אבל <strong>אף אחד מהם לא עומד בתנאי</strong> (0 ו-0),
+ולכן 0 עקביים.</li>
+<li><strong>טענה</strong>: אין תפיסה בלעדית בעלת משמעות.</li>
+<li><strong>הפרכה</strong>: הטענה “יש פריט גאומטרי (פאה, פאה מינימלית,
+j, f) שמאפיין יום מסוים” מופרכת.</li>
+<li><strong>הערכה</strong>: התוצאה מוצקה. 471 הפריטים הבודדים הם כמעט
+כולם פריטים שמופיעים פעם אחת. זו תוצאה צפויה של זנב ארוך, לא אות.</li>
+</ul>
+<h3 id="universal_faces.py-07_universal_faces.json">07 ·
+<code>07_universal_faces.py</code> →
+<code>07_universal_faces.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: לכל מחלקה, T_∩ = ∩ T(m_n). כש-T_∩ ≠ ∅ חושבו
+ממד הפאה k ונקודות של מחלקות אחרות מחוץ לה. הטענה נספרת רק אם n ≥ k +
+2.</li>
+<li><strong>תוצאות</strong>: אצל כל המחלקות הגדולות T_∩ = ∅. T_∩ ≠ ∅ רק
+במחלקות עם n = 1: φ = 1 (שישי), <code>0-&gt;2|1</code>,
+<code>1-&gt;5|0</code>, <code>5-&gt;1|0</code>, <code>5-&gt;2|5</code>
+ו-<code>5-&gt;5|3</code>, וכולן לא נספרות.</li>
+<li><strong>הפרכה</strong>: אין פאה של P₁₂₈ שמכילה מחלקת זמן שלמה.</li>
+<li><strong>אקסיומה</strong>: תנאי k + 2 (נקודה אחת תמיד נמצאת בפאה
+המינימלית שלה. זו טריוויאליות שהתנאי מסנן נכון).</li>
+<li><strong>הערכה</strong>: מוצק ונכון.</li>
+</ul>
+<h3 id="hulls.py-08_hulls.json">08 · <code>08_hulls.py</code> →
+<code>08_hulls.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: למחלקות שעומדות בתנאי חושבו: קליפה (Qhull),
+נפח (det בנקודה צפה מעוגל לשלם, עם בדיקה צולבת מול Qhull), כמה קודקודים
+של P₁₂₈ נמצאים ב-E, ומרחק האוסדורף L1 מ-V_P. לכל זוג נבדקו הכלה (משוואות
+Qhull עם סף 1e-9) וחיתוך (LP היתכנות בנקודה צפה), גם לכל בלוק.</li>
+<li><strong>תוצאות</strong>:
+<ul>
+<li>φ: 6 קליפות. היחס vol/vol(P) הוא 0.572 לשלישי, 0.544 לשבת, 0.206
+לחמישי, 0.021 לראשון, 0.011 לרביעי ו-0.00001 לשני. אף קודקוד של P₁₂₈
+אינו ב-E, ומרחק האוסדורף 22–54.</li>
+<li>זוגות φ: <strong>הכלות 0/30, חיתוכים 30/30</strong>. “עקביים”:
+20.</li>
+<li>מעברים: הכלות 0/132, חיתוכים 132/132, “עקביים”: 56.</li>
+</ul></li>
+<li><strong>טענות</strong>: הקליפות של ימי השבוע נחתכות כולן, ואף אחת לא
+מכילה אחרת.</li>
+<li><strong>הפרכות</strong>: “הכלה” מופרכת לכל הזוגות. “קליפות זרות”
+מופרכת לכל הזוגות.</li>
+<li><strong>הערכה</strong>:
+<ol type="1">
+<li>כאן החיתוך הוא <strong>לא ריק</strong> ולא מלא-ממד. זה קריטריון חלש
+יותר מ-<code>4_time_layer.py</code>, שם הוצגה נקודה פנימית מדויקת.</li>
+<li>נקודות העד מעוגלות ל-6 ספרות ואינן מאומתות בחשבון רציונלי.</li>
+<li>“לא עקבי” (10 זוגות φ שכוללים את שני, n = 9) פירושו בפועל “אין בלוק
+שעומד בתנאי”, כלומר <strong>לא ניתן להכריע</strong>, ולא סתירה.</li>
+<li>הנפחים זהים במדויק לנפחים שנמדדו ב-Normaliz בסט הקודם
+(6,933,801,436; 18,321,030,219; …), כלומר העיגול לא פגע בהם.</li>
+</ol></li>
+</ul>
+<h3 id="separation.py-09_separation.json">09 ·
+<code>09_separation.py</code> → <code>09_separation.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: לכל זוג מחלקות שעומדות בתנאי נבדק על-מישור
+מפריד עם מקדמים שלמים: LP (highs), אחריו <code>limit_denominator</code>,
+ואחריו אימות מדויק בשלמים. בנוסף נבדקו “עובדות הסימפלקס” על 8 ו-9 נקודות
+אקראיות (seed 0).</li>
+<li><strong>תוצאות</strong>: φ: <strong>0/15 זוגות</strong> ניתנים
+להפרדה, ומעברים: <strong>0/66</strong>. עבור 8 נקודות, כל 127 החלוקות
+ניתנות להפרדה. עבור 9 נקודות נמצאה חלוקת רדון יחידה: {0, 1, 3, 5} | {2,
+4, 6, 7, 8}.</li>
+<li><strong>משפטים</strong>:
+<ul>
+<li><strong>רדון</strong>: כל d + 2 = 9 נקודות ב-ℝ⁷ ניתנות לחלוקה כך
+שהקליפות נחתכות. במצב כללי החלוקה יחידה, וזה מאומת כאן.</li>
+<li>d + 1 נקודות בלתי תלויות אפינית ניתנות להפרדה בכל חלוקה.</li>
+</ul></li>
+<li><strong>הפרכה</strong>: “יש על-מישור שמפריד בין ימים” מופרכת לכל
+הזוגות.</li>
+<li><strong>הערכה</strong>:
+<ol type="1">
+<li>כש”ניתן להפריד”, התעודה מדויקת. אבל “לא ניתן להפריד” נקבע לפי
+אי-היתכנות LP בנקודה צפה, <strong>בלי תעודת Farkas</strong>. בסט הקודם
+זה נעשה ב-cdd/GMP מדויק ונתן את אותה תוצאה למצבים.</li>
+<li>בדיקת המשפטים על נקודות אקראיות היא המחשה, לא הוכחה.</li>
+<li>כאן מופרדים <strong>מצבי הגעה</strong> ולא וקטורי צעד, ולכן יש 0
+הפרדות לעומת 2 בסט הקודם. ההבדל נובע מההגדרה.</li>
+</ol></li>
+</ul>
+<h3 id="steps.py-10_steps.json">10 · <code>10_steps.py</code> →
+<code>10_steps.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: v_n = m_{n+1} − m_n ∈ V₀. התפלגויות מדויקות
+של ‖v‖₁, ‖v‖₂² ו-‖v‖∞ לפי h ולפי מחלקה. השוואת h = 3, h = 4 ו-h ≥ 7
+בשברים מדויקים. ערכי נורמה בלעדיים. חרוט הצעדים לכל מחלקה עם n ≥ 8 ודרגה
+7: האם הוא כל V₀ (נבדק על ±14 כיווני בסיס ב-LP בנקודה צפה).</li>
+<li><strong>תוצאות</strong>:
+<ul>
+<li>ממוצעי ‖v‖₁: 31.85 (h = 2), 32.03 (h = 3), 32.20 (h = 4) ו-33.19 (h
+= 5). ההפרש h = 4 פחות h = 3 הוא 1160/6633 ≈ 0.17.</li>
+<li>אין ערכי נורמה בלעדיים (0).</li>
+<li><strong>חרוטים</strong>: 8 מחלקות גדולות (n ≥ 21) נותנות <strong>כל
+V₀</strong>. 4 מחלקות קטנות נותנות <strong>חרוט אמיתי</strong>:
+<code>0-&gt;5|0</code> (חמישי→שלישי, n = 9), <code>2-&gt;0|0</code>
+(שבת→חמישי, n = 12), <code>2-&gt;4|0</code> (שבת→שני, n = 9)
+ו-<code>4-&gt;2|0</code> (שני→שבת, n = 9).</li>
+</ul></li>
+<li><strong>טענה</strong>: מחלקות המעבר הקטנות “כלואות” בחרוט שרוב
+הצעדים האחרים חורגים ממנו.</li>
+<li><strong>משפט רלוונטי שהקוד לא מפעיל, Wendel (1962)</strong>: עבור n
+וקטורים במצב כללי עם התפלגות סימטרית ב-ℝ^d, P(כולם בחצי-מרחב) =
+2^{−(n−1)}·Σ_{k&lt;d} C(n−1,k). עבור d = 7: <strong>n = 9 נותן 247/256 =
+0.965</strong>, n = 12 נותן 743/1024 = 0.726, n = 21 נותן 0.058, ו-n ≥
+30 נותן פחות מ-0.0012.</li>
+<li><strong>הערכה</strong>: התמונה בדיוק כפי ש-Wendel צופה בלי שום תלות
+בזמן: מחלקות קטנות נותנות חרוט אמיתי, ומחלקות גדולות נותנות את כל המרחב.
+ההסתברות שכל ארבעת החרוטים יצאו אמיתיים במקרה היא ≈ 0.965³·0.726 ≈ 0.65.
+<strong>זה ממצא צפוי, לא ראיה.</strong></li>
+</ul>
+<h3 id="lags.py-11_lags.json">11 · <code>11_lags.py</code> →
+<code>11_lags.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: עבור k = 1..30, D₁ = ממוצע ‖m_{n+k} − m_n‖₁
+(שבר מדויק) ו-cos(v_n, v_{n+k}). אותו חישוב גם לפי Δt.</li>
+<li><strong>תוצאות</strong>: cos ב-k = 1 הוא <strong>−0.4592</strong>,
+ובכל k ≥ 2 מתקיים |cos| ≤ 0.019. D₁ ≈ 32 לכל k ולכל Δt. לפי Δt: עבור dt
+= 2, 3, 4 (צעדים עוקבים) cos ≈ −0.43, −0.48, −0.36, ועבור dt ≥ 6 cos ≈
+0.</li>
+<li><strong>משפט (שלי, אלמנטרי)</strong>: אם m_n בלתי תלויים ושווי
+התפלגות עם שונות Σ, אז E[v_n·v_{n+1}] = −tr Σ ו-E‖v‖² = 2 tr Σ. לכן
+הקורלציה הצפויה היא <strong>−½</strong> ב-lag 1 ו-0 ב-lag ≥ 2.</li>
+<li><strong>הערכה</strong>: הנתונים תואמים את המודל הבלתי תלוי כמעט
+במדויק. זו העדות הישירה החזקה ביותר בכל הסט נגד תלות זמנית.</li>
+</ul>
+<h3 id="skeleton.py-12_skeleton.json">12 · <code>12_skeleton.py</code> →
+<code>12_skeleton.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: BFS על גרף 465 הצלעות (הקוטר יצא 3). חושב
+d_P בין פאות מינימליות של מצבים עוקבים, ו-d_T בין פאות נושאות
+בטריאנגולציה, לפי h ולפי מחלקה.</li>
+<li><strong>תוצאות</strong>: d_P = {0: 1669, 1: 77, 2: 2} ו-d_T = {0:
+1490, 1: 243, 2: 15}. 424 מעברי פאות שונים.</li>
+<li><strong>הערכה</strong>: d_P = 0 נובע בעיקר מכך ש-820 מצבים פנימיים,
+ולכן הפאה המינימלית שלהם היא כל P₁₂₈ והמרחק טריוויאלי. מאחר שקוטר הגרף
+הוא 3, המדד כמעט חסר רזולוציה. לא נמצא הבדל בין מחלקות h.</li>
+</ul>
+<h3 id="cells_fibers_rho.py-13_cells_fibers_rho.json">13 ·
+<code>13_cells_fibers_rho.py</code> →
+<code>13_cells_fibers_rho.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: מטריצות מעבר j_n → j_{n+1} (בכל הנתונים, לפי
+h ולפי מחלקה), התפלגות j לפי φ, ρ = ‖Δm‖₂/‖Δu‖₂, ערכים סינגולריים של
+מטריצות התא A_j, f_{n+1} בהינתן (f_n, φ_n), f = 1 בתלות ב-[C ∈ x],
+ו-TRANS (מעברי j שלא מופיעים).</li>
+<li><strong>תוצאות</strong>:
+<ul>
+<li>j ∈ {0, 1, 2, 3} בלבד: 1073, 526, 126, 24.</li>
+<li>σ(A_j) = {2 sin(kπ/16)}_{k=1..7} ⊂ [0.390, 1.962], זהה לכל j.
+<strong>אומת אנליטית</strong>: A_j היא מטריצת הפרשים עוקבים, ולכן הערכים
+הסינגולריים שלה הם של לפלסיאן שרשרת.</li>
+<li>ρ בתוך תא בין σ_min ל-σ_max: True. max ρ = 1.85.</li>
+<li>C ∈ x ⇒ f = 1 (294/294).</li>
+<li>TRANS: 3→3 לא מופיע (24 צעדים בשורה 3, ו-24 מצבים עם j = 3).</li>
+</ul></li>
+<li><strong>משפטים</strong>:
+<ul>
+<li><ol type="i">
+<li>בתוך תא Φ לינארית: Δm = A_j·Δu, ולכן σ_min ≤ ρ ≤ σ_max.</li>
+</ol></li>
+<li><ol start="2" type="i">
+<li>C ∈ x ⇒ f = 1. זה משפט, כפי שהדוח עצמו מציין, ולכן מנוון.</li>
+</ol></li>
+<li><ol start="3" type="i">
+<li>ב-L2 ρ אינו חסום על ידי 1, בניגוד ל-L1 (שם ρ ≤ 1 בסט הקודם).
+<strong>“כיווץ” הוא תכונה שתלויה בנורמה.</strong></li>
+</ol></li>
+</ul></li>
+<li><strong>הערכה של TRANS</strong>: תחת אי-תלות, מספר המעברים 3→3 הצפוי
+הוא ≈ 24·24/1748 ≈ 0.33, ולכן P(0 מעברים) ≈ e^{−0.33} ≈
+<strong>0.72</strong>. היעדרות היא התוצאה הסבירה. בנוסף, TRANS מוגדר
+בקוד כחסר זמן (ראו 16).</li>
+</ul>
+<h3 id="invariance.py-14_invariance.json">14 ·
+<code>14_invariance.py</code> → <code>14_invariance.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: סיווג 56 גדלים: 6 אינווריאנטיים לקבוצה, 27
+של סדר בלבד ו-29 תלויי-סריג. בדיקה על 3 סידורים דטרמיניסטיים (היפוך,
+סיבוב, מיון לקסיקוגרפי). אינווריאנטיות של j, f ו-inner תחת g(v) = v² (עם
+K ↦ 49): True.</li>
+<li><strong>מושאי המחקר</strong>: מעמד אפיסטמי של כל גודל: עיוור לזמן,
+של סדר, או תלוי במבנה הסריג.</li>
+<li><strong>משפט</strong>: j, f ו-[C ∈ x] נשמרים תחת כל העתקה עולה ממש
+(נבדק על דוגמה אחת). גדלי “overall” תלויים רק במולטי-קבוצה של המצבים
+ולכן עיוורים לזמן (לפי ההגדרה).</li>
+<li><strong>הערכה</strong>: הסיווג נכון. בדיקה על 3 סידורים היא תנאי
+הכרחי בלבד, אבל עבור גדלי “overall” האינווריאנטיות נובעת מההגדרה, ולכן
+היא מוכחת.</li>
+</ul>
+<h3 id="sigman.py-15_sigman.json">15 · <code>15_sigmaN.py</code> →
+<code>15_sigmaN.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: 999 תמורות של אינדקס המצבים (seed 20261121,
+עם hash לתמורות). לכל מחלקה נמדד מספר הפאות, הפאות המינימליות, ערכי j
+וערכי f, ונבדק אם הערך הנצפה נמצא ב-[min, max] של התמורות.</li>
+<li><strong>תוצאות</strong>: <strong>בכל המחלקות, בכל 4 המדדים, הערך
+הנצפה בתוך הטווח.</strong> לדוגמה, שלישי: 64 פאות בטווח [42, 72]. שבת:
+57 בטווח [45, 71].</li>
+<li><strong>מעמד</strong>: מוגדר “descriptive only” ואינו משמש בהכרעה
+(16 לא קורא אותו).</li>
+<li><strong>הערכה</strong>: זה הניסוי היחיד בסט שמשווה ישירות לנתונים
+מעורבבים בסדר אקראי. הוא לא מגלה שום חריגה. זה עקבי לחלוטין עם היעדר
+צימוד. (הבדיקה משתמשת בדגימה, והמפרט מוציא אותה מההכרעה במפורש.)</li>
+</ul>
+<h3 id="decision.py-16_decision.json">16 · <code>16_decision.py</code> →
+<code>16_decision.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: איסוף אילוצים מ-07 (פאות), 09 (הפרדות), 08
+(הכלות עקביות), 06 ו-10 (בלעדיות עקבית) ו-10 (חרוטים אמיתיים), וגם TRANS
+מ-13. <strong>Verdict = A ⇔ אין אילוצי זמן ואין TRANS.</strong></li>
+<li><strong>תוצאה</strong>: <strong>“not A”</strong> עם 4 אילוצי זמן
+(כולם חרוטים מ-10) ו-1 אילוץ TRANS (3→3).</li>
+<li><strong>ביקורת</strong>:
+<ol type="1">
+<li><strong>כשל קטגוריאלי</strong>: TRANS מסומן “time-free”, ובכל זאת
+הוא לבדו מספיק ל”לא A”. אילוץ שלא תלוי בזמן אינו יכול להעיד על צימוד
+לזמן.</li>
+<li>ארבעת החרוטים צפויים לפי Wendel (ראו 10).</li>
+<li><strong>ללא TRANS וללא החרוטים</strong>: 0 הפרדות, 0 הכלות, 0 פאות
+אוניברסליות ו-0 פריטים בלעדיים. ⇒ <strong>לפי הנימוק התקין, מקרה
+A.</strong></li>
+</ol></li>
+</ul>
+<h3 id="report.py-17_report_v4.md">17 · <code>17_report.py</code> →
+<code>17_REPORT_v4.md</code></h3>
+<ul>
+<li><strong>חישוב</strong>: דוח עברי שנבנה רק מפלטים 01–16, בלי חישוב
+חדש.</li>
+<li><strong>הערכה</strong>: הדוח נאמן לפלטים (נבדק מול כל JSON). שתי
+הערות:
+<ol type="1">
+<li>φ מוצג כמספר, בלי שם היום, וזה מקשה על הקריאה.</li>
+<li>הדוח מציג את ההכרעה “לא A” בלי לסייג שהיא נשענת על מחלקות של n =
+9–12 ועל אילוץ חסר זמן.</li>
+</ol></li>
+</ul>
+<h3 id="manifest.py-18_manifest.json">18 · <code>18_manifest.py</code> →
+<code>18_MANIFEST.json</code></h3>
+<ul>
+<li><strong>חישוב</strong>: SHA-256 לכל קוד ופלט, ובדיקה
+(<code>assert</code>) שכל קוד ייצר פלט אחד בדיוק.</li>
+<li><strong>אימות שלי</strong>: 36 מתוך 36 קבצים תואמים. הנתונים:
+<code>stage2_colex_formal.csv</code>.</li>
+<li><strong>הערכה</strong>: שחזוריות מלאה ברמת הקבצים.</li>
+</ul>
+<hr />
+<h2 id="חלק-ב-סיכום-פורמלי-של-כל-18-הפלטים">חלק ב’: סיכום פורמלי של כל
+18 הפלטים</h2>
+<h3 id="ב.1-הגדרות">ב.1 הגדרות</h3>
+<ul>
+<li>D = {(x, C) : x ⊂ [37], |x| = 6, C ∈ [7]}.</li>
+<li>Φ: D → Λ = 36Δ₇ ∩ ℤ⁸, ו-Ψ = (Φ, j).</li>
+<li>S = Φ(D), ‏P₁₂₈ = conv(S).</li>
+<li>O = (m_n, t_n)<em>{n&lt;N} היא סדרת התצפיות. φ = t mod 7, ו-h_n =
+t</em>{n+1} − t_n.</li>
+<li>E_c = {m_n : n ∈ c} עבור מחלקת זמן c. ‏v_n = m_{n+1} − m_n ∈ V₀ = {v
+: Σv = 0}.</li>
+</ul>
+<h3 id="ב.2-אקסיומות-והנחות-יסוד">ב.2 אקסיומות והנחות יסוד</h3>
+<ul>
+<li><strong>A0</strong>: ZFC ואריתמטיקה של שלמים ורציונליים. כל ספירה
+סופית ממצה היא הוכחה.</li>
+<li><strong>A1 (מבנה הסריג)</strong>: לערכים 1..37 יש מבנה של סריג
+שלמים, כלומר להפרשים יש משמעות. כל הגאומטריה (m, P₁₂₈, נורמות, ρ) נשענת
+על כך. j, f ו-[C ∈ x] של סדר בלבד (14).</li>
+<li><strong>A2 (נאמנות הנתונים)</strong>: O הוא העתק נאמן של התצפיות.
+נתמך בכך ששני קובצי מקור שונים נותנים טבלה זהה.</li>
+<li><strong>A3 (כלל הכרעה, החלטה ולא אמת)</strong>: תנאי הגודל n ≥ 8 עם
+ממד 7, עקביות על פני 4 בלוקים, ו”A ⇔ אין אילוץ”.</li>
+</ul>
+<h3 id="ב.3-משפטים-מוכחים-שכבה-אנליטית-ודאות-מתמטית">ב.3 משפטים מוכחים
+(שכבה אנליטית: ודאות מתמטית)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>משפט</th>
+<th>מקור</th>
+<th>אופן ההוכחה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1</td>
+<td>Ψ חד-חד-ערכית על D, ו-Ψ⁻¹∘Ψ = id</td>
+<td>02</td>
+<td>ספירה ממצה של 16.27 מיליון זוגות</td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td></td>
+<td>S</td>
+<td>= 10,898,616, והתפלגות הסיבים כמפורט, עם Σ f·n_f =</td>
+</tr>
+<tr class="odd">
+<td>T3</td>
+<td>[C ∈ x] ⇔ ∃k פנימי עם m_k = 0</td>
+<td>01, 02</td>
+<td>ממצה על D</td>
+</tr>
+<tr class="even">
+<td>T4</td>
+<td>P₁₂₈: 79/128/465, f-וקטור, χ = 2, 7!·Vol = 33,693,524,850</td>
+<td>03</td>
+<td>תעודה מדויקת, זהה לתעודה מאומתת שלוש פעמים</td>
+</tr>
+<tr class="odd">
+<td>T5</td>
+<td>conv(S) ∩ ℤ⁸ = S</td>
+<td>03</td>
+<td>ספירת כל נקודות הסריג של P₁₂₈</td>
+</tr>
+<tr class="even">
+<td>T6</td>
+<td>הפאות של 36Δ₇ הן פאות של P₁₂₈</td>
+<td>03</td>
+<td>בדיקה מדויקת</td>
+</tr>
+<tr class="odd">
+<td>T7</td>
+<td>h ≡ φ_{n+1} − φ_n (mod 7)</td>
+<td>04</td>
+<td>אריתמטיקה</td>
+</tr>
+<tr class="even">
+<td>T8</td>
+<td>בתוך תא j: σ_min(A_j) ≤ ρ ≤ σ_max(A_j), ו-σ(A_j) = {2
+sin(kπ/16)}</td>
+<td>13</td>
+<td>אלגברה לינארית (אימתתי אנליטית)</td>
+</tr>
+<tr class="odd">
+<td>T9</td>
+<td>C ∈ x ⇒ f = 1</td>
+<td>13</td>
+<td>משפט (294/294 בנתונים)</td>
+</tr>
+<tr class="even">
+<td>T10</td>
+<td>רדון בממד 7, והפרדות של d + 1 נקודות</td>
+<td>09</td>
+<td>משפט ידוע (הקוד ממחיש)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ב.4-טענות-אמפיריות-על-הנתונים-מדויקות-כחישוב">ב.4 טענות אמפיריות
+על הנתונים (מדויקות כחישוב)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>טענה</th>
+<th>תוצאה</th>
+<th>מקור</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>כל 1,749 התצפיות ב-S, וכולן שונות</td>
+<td>✔</td>
+<td>01, 14</td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>פאה של P₁₂₈ שמכילה מחלקת זמן שלמה</td>
+<td><strong>מופרך</strong> (0)</td>
+<td>07</td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>פריט גאומטרי בלעדי ליום או למעבר</td>
+<td><strong>מופרך</strong> (0)</td>
+<td>06, 10</td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>על-מישור שמפריד בין מחלקות</td>
+<td><strong>מופרך</strong> (0/15 ו-0/66; עבור “לא” אין תעודה
+מדויקת)</td>
+<td>09</td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>הכלה בין קליפות של מחלקות</td>
+<td><strong>מופרך</strong> (0/30 ו-0/132)</td>
+<td>08</td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>קליפות זרות</td>
+<td><strong>מופרך</strong>: כל הזוגות נחתכים</td>
+<td>08</td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td>חרוט צעדים אמיתי</td>
+<td>✔ ב-4 מחלקות עם n = 9–12, ✘ בכל 8 המחלקות עם n ≥ 21</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>E8</td>
+<td>cos(v_n, v_{n+1})</td>
+<td>−0.459, צפוי ‎−½ תחת אי-תלות; ב-lag ≥ 2 ≈ 0</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>E9</td>
+<td>D₁ תלוי ב-k או ב-Δt</td>
+<td><strong>לא</strong>, D₁ ≈ 32 קבוע</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>E10</td>
+<td>הערכים הנצפים חורגים מטווח Σ_N</td>
+<td><strong>לא</strong>, אף מחלקה</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>E11</td>
+<td>מעבר j שלא מופיע</td>
+<td>3→3 (P(0) ≈ 0.72 תחת אי-תלות)</td>
+<td>13</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ב.5-ההכרעה-מה-הוצהר-ומה-מוצדק">ב.5 ההכרעה: מה הוצהר ומה
+מוצדק</h3>
+<ul>
+<li><strong>הוצהר (16)</strong>: “לא A” על סמך E7 (4 חרוטים) ו-E11
+(TRANS).</li>
+<li><strong>ניתוח</strong>:
+<ol type="1">
+<li><strong>E7 צפוי מגיאומטריה צירופית לבדה.</strong> לפי משפט Wendel,
+ההסתברות שחרוט ייצא אמיתי היא 0.965 עבור n = 9 ו-0.726 עבור n = 12, וכל
+המחלקות הגדולות יצאו “כל V₀”, בדיוק כצפוי. תנאי הגודל שנגזר מרדון (n ≥
+8) <strong>אינו רלוונטי לחרוטים</strong>: רדון מבטיח שקיימת חלוקה מסוימת
+עם קליפות נחתכות, ואינו אומר דבר על החלוקה הנתונה או על חרוטים.</li>
+<li><strong>E11 חסר זמן לפי ההגדרה</strong> (קטגוריאלית אינו יכול להעיד
+על צימוד לזמן), וגם צפוי סטטיסטית.</li>
+<li><strong>כל שאר הראיות</strong> (E2–E6, E8–E10) הן הפרכות של צימוד,
+או מתיישבות במדויק עם מצבים בלתי תלויים.</li>
+</ol></li>
+<li><strong>מסקנה מוצדקת: מקרה A.</strong> לא נמצא אילוץ גאומטרי
+תלוי-זמן שאינו צפוי מגיאומטריה צירופית בממד 7.</li>
+</ul>
+<h3 id="ב.6-התמונה-הסופית">ב.6 התמונה הסופית</h3>
+<ol type="1">
+<li><strong>השכבה האנליטית (T1–T10) מוצקה לחלוטין</strong> ומשוחזרת בשני
+מחקרים בלתי תלויים, עם שני קובצי מקור ושני מימושים, ותוצאות זהות עד הביט
+(P₁₂₈ ו-01_states).</li>
+<li><strong>השכבה האמפירית</strong>: ברמת המצבים, ימי השבוע וסוגי
+המעברים יוצרים <strong>ענן אחד בלתי מובחן</strong>: קליפות נחתכות, אין
+הפרדה, אין הכלה, אין פאה ייחודית, ותמורות של הסדר לא משנות דבר. ברמת
+הצעדים מופיעה החתימה הקלאסית של סדרה בלתי תלויה (cos = −½ ב-lag 1).</li>
+<li><strong>כלל ההכרעה הוא נקודת התורפה היחידה</strong>, משתי סיבות:
+<ul>
+<li>(א) סף רדון לא מתאים לחרוטים ולהפרדות.</li>
+<li>(ב) TRANS חסר זמן ונכלל בהכרעת צימוד לזמן.</li>
+</ul></li>
+<li><strong>המלצות (לשמירה על רוח המפרט: מדויק, בלי סטטיסטיקה)</strong>:
+<ul>
+<li>להחליף את n ≥ 8 בספים שנגזרים מגבולות מדויקים: Wendel לחרוטים (למשל
+n ≥ 30, שבו P &lt; 0.0012) ו-Cover להפרדות.</li>
+<li>להוציא את TRANS מהכרעת הצימוד לזמן, ולדווח עליו כממצא מבני
+נפרד.</li>
+<li>להחזיר תעודות מדויקות ל”לא ניתן להפריד” (Farkas ב-cdd/GMP) ולחיתוך
+מלא-ממד (נקודה רציונלית פנימית), כפי שנעשה
+ב-<code>4_time_layer.py</code>.</li>
+<li>לסמן “לא ניתן להכריע” במקום “לא עקבי” כשאין אף בלוק שעומד
+בתנאי.</li>
+</ul></li>
+</ol>
+</body>
+</html>

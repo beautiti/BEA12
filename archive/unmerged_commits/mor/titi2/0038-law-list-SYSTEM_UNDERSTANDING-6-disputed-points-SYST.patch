@@ -1,0 +1,74 @@
+From d3f57b62d7728a12b84885eb50bd067c75d0b847 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 09:50:35 +0000
+Subject: [PATCH 38/75] =?UTF-8?q?law=20list:=20SYSTEM=5FUNDERSTANDING=20(6?=
+ =?UTF-8?q?=20disputed=20points),=20SYSTEM=5FLAWS=5FREADING=20(=D7=971?=
+ =?UTF-8?q?=E2=80=93=D7=978:=20hold=20on=20W328,=20=D7=974/=D7=975=20fail?=
+ =?UTF-8?q?=20on=20S11)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ .../sources_inventory/check_understanding_out.txt |  6 ++++++
+ .../check_understanding_out.txt.sig               |  1 +
+ .../sources_inventory/doc_claims_raw_checks.tsv   | 15 +++++++++++++++
+ .../doc_claims_raw_checks.tsv.sig                 |  2 +-
+ 4 files changed, 23 insertions(+), 1 deletion(-)
+ create mode 100644 mapping/sources_inventory/check_understanding_out.txt
+ create mode 100644 mapping/sources_inventory/check_understanding_out.txt.sig
+
+diff --git a/mapping/sources_inventory/check_understanding_out.txt b/mapping/sources_inventory/check_understanding_out.txt
+new file mode 100644
+index 0000000..ec30391
+--- /dev/null
++++ b/mapping/sources_inventory/check_understanding_out.txt
+@@ -0,0 +1,6 @@
++['S11'] (Tue,4) then (Sat,3): 539 of 570 | (Sat,3) then (Tue,4): 539 of 712
++  d_M=l1/2 range check uses S11 only
++['S8', 'S9', 'S10', 'S11'] (Tue,4) then (Sat,3): 976 of 1028 | (Sat,3) then (Tue,4): 979 of 1215
++  d_M=l1/2 range check uses S11 only
++S11 n 1749 | R>ABC fails: [('2011-08-30', 5, 5), ('2021-04-12', 7, 7)] | maxQ 24 minY 11 | sum x 39 187 | 5 consecutive: 1
++W328 n 328 | R>ABC fails: [] | maxQ 23 minY 11 | sum x 41 182 | 5 consecutive: 0
+diff --git a/mapping/sources_inventory/check_understanding_out.txt.sig b/mapping/sources_inventory/check_understanding_out.txt.sig
+new file mode 100644
+index 0000000..8c69426
+--- /dev/null
++++ b/mapping/sources_inventory/check_understanding_out.txt.sig
+@@ -0,0 +1 @@
++b4a5501662ce67a8412e3eecbed21f89b9de1e700f8e53ff6eb4a36668f6f81c275985e08cd1ecef941df9e545c4904c9739846e2e7b5fbe4dca326a561d0807
+diff --git a/mapping/sources_inventory/doc_claims_raw_checks.tsv b/mapping/sources_inventory/doc_claims_raw_checks.tsv
+index fe2b696..492d55e 100644
+--- a/mapping/sources_inventory/doc_claims_raw_checks.tsv
++++ b/mapping/sources_inventory/doc_claims_raw_checks.tsv
+@@ -102,3 +102,18 @@ IDENTITY.md (festive-brown-05zgwx/s11_alphabet)	G3	Gale order on x: 516,111 comp
+ IDENTITY.md	A3	graph G (p,p⁺): no polynomial relation of degree 1–2 over ℚ; degree 3: 16 relations, all from the clock identity φ⁺ = φ + h⁺ − 7k	S11	not recomputed	NOT CHECKED (status as written: נשלל for deg ≤2)
+ REPORT_deg23.md (dazzling-edison-5c0ijv/simplx/deg23)	results	no exact polynomial transition law over ℚ of degree 2 or 3 for any of 9 targets × 7 weekday shifts (0/63 each), Bareiss certificates; weekday distribution {1:37,2:9,3:760,4:21,5:164,6:1,7:757}	S11	weekday counts identical to raw (Sun 37, Mon 9, Tue 760, Wed 21, Thu 164, Fri 1, Sat 757); ranks not recomputed	STATUS AS WRITTEN: נשלל (proof with certificate) — counts MATCH, proof NOT CHECKED
+ out_p2fiber.md (serene-meitner-ufbwlj/unified_units/EXT)	S11 fiber	valid fiber at n+1: boundary 294 all f=1; interior 1,454: 452/637/308/57/0; 182 selection rules per regime: best train ≈ 50%, test ≈ 41%	S11	fiber sizes over all 1,749 records (no D_bounded filter): boundary 294 f=1; interior f=1 452, f=2 638, f=3 308, f=4 56, f=5 1 — differs by the one record the document removes as outside D_bounded	MATCH up to the documented D_bounded filter; selection-rule scores NOT CHECKED
++SYSTEM_UNDERSTANDING.md (statistical-order-file-y5yu17) — "טיוטה לאישורך"	header	source priority as fixed in the repo (MY_SYSTEM_FOUNDATION §1): 1 owner words, 2 owner contracts, 3 repo summary/mapping docs, 4 investigation reports	—	—	RULE AS WRITTEN (carried; used for ordering only, not for deciding)
++SYSTEM_UNDERSTANDING.md (statistical-order-file-y5yu17) — "טיוטה לאישורך"	§3א, §4	jump length d_M = ½‖v‖₁ between 3 and 30, no unit edge; all 1,748 jumps distinct; diameter of S = 32	S11	l1 6..60 → d_M 3..30; 1,748 distinct; diameter not recomputed	MATCH (diameter NOT CHECKED)
++SYSTEM_UNDERSTANDING.md (statistical-order-file-y5yu17) — "טיוטה לאישורך"	§6ג	base groupoid: (Tue,4)∘(Sat,3) is a week loop in 719 of 759	S11?	S11: (Tue,4) followed by (Sat,3) 539 of 570; S8–S11: 976 of 1,028 — 719/759 not reproduced with either reading	NOT REPRODUCED (counting rule not stated)
++SYSTEM_UNDERSTANDING.md (statistical-order-file-y5yu17) — "טיוטה לאישורך"	§5 #9	"אין סטטוס נפסל לממצא" — collect and document, do not refute (mapping/SPEC §6; VOCABULARY "ברירת המחדל היא שיש מידע")	—	—	RULE CONFLICT KEPT SIDE BY SIDE: Lean-Blueprint statuses approved for the graph include "refuted"; many repo documents mark families נשלל. Not decided by me
++SYSTEM_UNDERSTANDING.md (statistical-order-file-y5yu17) — "טיוטה לאישורך"	§9 #1	time: component of the state or input? SYSTEM_MODEL §2.3 "input"; owner decision D2, S002, 00_MAP I.1 X=(x,C,φ,h) "part of the state"	—	—	OPEN DISPUTE IN SOURCES (owner decision D2 recorded there)
++SYSTEM_UNDERSTANDING.md (statistical-order-file-y5yu17) — "טיוטה לאישורך"	§9 #2	Thursdays: C002 "holiday shifts" vs T001 / system_report §7.2 "seasonal addition"	S11	Thursday records 2012:16, none 2011 and 2013–2016, 2017–2026 12–17/yr (raw); STEP_W: added records in holiday calendar 16/144	OPEN DISPUTE IN SOURCES (raw counts given, decision not mine)
++SYSTEM_UNDERSTANDING.md (statistical-order-file-y5yu17) — "טיוטה לאישורך"	§9 #3	time-coupling decisions rely on permutation/shuffle methods that the owner’s criteria (K1,K2) forbid	—	—	OPEN DISPUTE IN SOURCES
++SYSTEM_UNDERSTANDING.md (statistical-order-file-y5yu17) — "טיוטה לאישורך"	§9 #4	E3 convention: R ≥ ABC vs R > ABC; differ only when R = ABC (2 rows)	S11	records with x4 = C in S11: verify V080 reports 2	MATCH (2 rows)
++SYSTEM_UNDERSTANDING.md (statistical-order-file-y5yu17) — "טיוטה לאישורך"	§9 #5	threshold system: spec (Q ≤ 23, |D_eff| 16,202,683) vs R1 (Q ≤ 24, 16,242,723)	S11	S11 max Q = 24 (so spec Q ≤ 23 excludes S11 records: 1,743 pass)	OPEN DISPUTE IN SOURCES
++SYSTEM_UNDERSTANDING.md (statistical-order-file-y5yu17) — "טיוטה לאישורך"	§9 #6	status of E2, E4, E6, E7: repo "thresholds, not laws"; owner assumption: system laws as a working hypothesis	S11	C3b: hold on 1,743/1,749 (not recomputed — E definitions not in this document)	OPEN DISPUTE IN SOURCES — status per source kept side by side
++SYSTEM_LAWS_READING.md (statistical-order-file-y5yu17) — laws ח1–ח8 "מתקבלים כעובדה (הנחת עבודה)"	§1 ח1–ח3	ח1 1 ≤ Q<…<Y ≤ 37 (k ≤ x_k ≤ 31+k); ח2 local window, 7 degrees of freedom; ח3 1 ≤ ABC ≤ 7	S11	M1, M3 verify PASS on S11; dof 6..14 (B5)	MATCH
++SYSTEM_LAWS_READING.md (statistical-order-file-y5yu17) — laws ח1–ח8 "מתקבלים כעובדה (הנחת עבודה)"	§1 ח4	R > ABC (strict); hence ABC ∉ {R,T,Y}, j ≤ 3, pos ≤ 4	S11 / W328	W328: 0 failures. S11: fails on 2 records, 2011-08-30 (R=ABC=5) and 2021-04-12 (R=ABC=7) — both are in the C3b exception list. Non-strict R ≥ ABC (SMF M4) holds on all 1,749	HOLDS ON W328, FAILS ON S11 (2 records) — population decides; see SYSTEM_UNDERSTANDING §9 #4
++SYSTEM_LAWS_READING.md (statistical-order-file-y5yu17) — laws ח1–ח8 "מתקבלים כעובדה (הנחת עבודה)"	§1 ח5	envelope: Q ≤ 23 (W328) or Q ≤ 24 (S11); Y ≥ 11; 41 ≤ Σx ≤ 182; E6 (no 5 consecutive values)	S11 / W328	W328: Q ≤ 23, Y ≥ 11, Σx 41..182, 0 runs of 5 → all hold. S11: Q ≤ 24, Y ≥ 11 hold; Σx 39..187 (outside 41..182); 1 record with 5 consecutive values	HOLDS ON W328; Σx and E6 FAIL ON S11 — population decides
++SYSTEM_LAWS_READING.md (statistical-order-file-y5yu17) — laws ח1–ח8 "מתקבלים כעובדה (הנחת עבודה)"	§1 ח6–ח8	clock φ(n+1)=φ(n)+h (mod 7); schedule Tue/Sat with Hebrew holiday shifts; (N_A,K) by date, S11 ⊂ R9	S11	ZT1 PASS; nominal 1,283 / shifted 465; R-partition note as in 00_MAPPING	MATCH
++SYSTEM_LAWS_READING.md (statistical-order-file-y5yu17) — laws ח1–ח8 "מתקבלים כעובדה (הנחת עבודה)"	§0	status scheme: ידוע 974 / משוער 153 / מונח 146 of 1,273 ledger units (LEDGER_units_by_law.tsv); principle "אף ממצא לא נפסל"	—	—	STATUS SCHEME AS WRITTEN (ledger file not yet read)
+diff --git a/mapping/sources_inventory/doc_claims_raw_checks.tsv.sig b/mapping/sources_inventory/doc_claims_raw_checks.tsv.sig
+index 360f861..ece7d99 100644
+--- a/mapping/sources_inventory/doc_claims_raw_checks.tsv.sig
++++ b/mapping/sources_inventory/doc_claims_raw_checks.tsv.sig
+@@ -1 +1 @@
+-6e1f550eea22b21a2974b2bda381d622ec927f1ede34d1bab714cf8ba21e3bccf6be598ff72551ef64ff6de1c8692e8555266850e31252e1befda83e7737e604
++f5c0f975e41c80a29e8bfd1037220e079a7574156df41ae7e9b5697ec1d2d165b7e62baadd981fd3fcb681b5c02dc64303f0ab40f1f327e69fffe2fecda5be0a
+-- 
+2.43.0
+

@@ -1,0 +1,16 @@
+CHECK 02.3
+TASK: 02.3 לזהות ולנסח את E2: יחס בין Abc לבין הקואורדינטות המאוחרות.
+
+=== Identification ===
+Abc == Q :  189 rows ; Abc < Q :  884 ; Abc > Q :  676
+Abc == W :   84 rows ; Abc < W : 1515 ; Abc > W :  150
+Abc == E :   19 rows ; Abc < E : 1706 ; Abc > E :   24
+Abc == R :    2 rows ; Abc < R : 1747 ; Abc > R :    0
+Abc == T :    0 rows ; Abc < T : 1749 ; Abc > T :    0
+Abc == y :    0 rows ; Abc < y : 1749 ; Abc > y :    0
+
+=== Definition ===
+E2: Abc not in {T, y}  (Abc never coincides with the two late coordinates)
+
+=== Result ===
+S11 rows satisfying E2: 1749 of 1749

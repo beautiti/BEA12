@@ -1,0 +1,12 @@
+transitions n = 1748
+d=2: monomials M=   45; L(20)=  28; L(50)=  45; both < n: True; k_max(d) = 45 (L(k_max)=45, L(k_max+1)=-) (k=50 > M: "at most 50 terms" = all M monomials = the dense class)
+d=3: monomials M=  165; L(20)=  37; L(50)=  78; both < n: True; k_max(d) = 165 (L(k_max)=165, L(k_max+1)=-)
+d=4: monomials M=  495; L(20)=  43; L(50)=  95; both < n: True; k_max(d) = 495 (L(k_max)=495, L(k_max+1)=-)
+d=5: monomials M= 1287; L(20)=  48; L(50)= 108; both < n: True; k_max(d) = 1287 (L(k_max)=1287, L(k_max+1)=-)
+d=6: monomials M= 3003; L(20)=  53; L(50)= 120; both < n: True; k_max(d) = 1189 (L(k_max)=1747, L(k_max+1)=1748)
+d=7: monomials M= 6435; L(20)=  57; L(50)= 131; both < n: True; k_max(d) = 985 (L(k_max)=1747, L(k_max+1)=1749)
+
+DECISION: the criterion itself fixes the class: a k-term law is a law (not a memorisation) for every k <= k_max(d)
+computed above. 20 and 50 are both inside it, and "at most 50 terms" contains "at most 20 terms". Restricting the search
+to k <= 50 would make the class narrower than the criterion allows, so the sparse class is k <= k_max(d) for each degree
+(for d <= 5 that is the dense class itself). Every law found is reported with its actual k and L(k).

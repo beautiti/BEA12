@@ -1,0 +1,2108 @@
+{
+ "S0_dataset": "S11",
+ "S0_records": 1749,
+ "S0_first_last_date": [
+  "2011-03-05",
+  "2026-11-07"
+ ],
+ "S0_first_last_day_number": [
+  734201,
+  739927
+ ],
+ "S0_round_trip_errors": 0,
+ "S0_days_with_two_or_more_records": 0,
+ "S0_span_days": 5726,
+ "S0_strictly_increasing": true,
+ "S0_rows_whose_numbers_were_not_in_increasing_order_and_were_sorted": 0,
+ "S0_clocks": [
+  "c1_day: days since first record",
+  "c2_event: record index",
+  "c3: (week index, weekday slot)",
+  "c4: circular, derived from c1 (residues and rotations)",
+  "c5: calendar (year, month, day, date digits)"
+ ],
+ "S0_space_N_max": 37,
+ "S0_projections": {
+  "x1": {
+   "alphabet": 32
+  },
+  "x2": {
+   "alphabet": 32
+  },
+  "x3": {
+   "alphabet": 32
+  },
+  "x4": {
+   "alphabet": 32
+  },
+  "x5": {
+   "alphabet": 32
+  },
+  "x6": {
+   "alphabet": 32
+  },
+  "S1": {
+   "alphabet": 32
+  },
+  "S2": {
+   "alphabet": 32
+  },
+  "S3": {
+   "alphabet": 32
+  },
+  "S4": {
+   "alphabet": 32
+  },
+  "S5": {
+   "alphabet": 32
+  },
+  "S6": {
+   "alphabet": 32
+  },
+  "S7": {
+   "alphabet": 32
+  },
+  "Abc": {
+   "alphabet": 7
+  },
+  "rank": {
+   "alphabet": 187
+  },
+  "b1": {
+   "alphabet": 2
+  },
+  "b2": {
+   "alphabet": 2
+  },
+  "b3": {
+   "alphabet": 2
+  },
+  "b4": {
+   "alphabet": 2
+  },
+  "b5": {
+   "alphabet": 2
+  },
+  "b6": {
+   "alphabet": 2
+  },
+  "b7": {
+   "alphabet": 2
+  },
+  "b8": {
+   "alphabet": 2
+  },
+  "b9": {
+   "alphabet": 2
+  },
+  "b10": {
+   "alphabet": 2
+  },
+  "b11": {
+   "alphabet": 2
+  },
+  "b12": {
+   "alphabet": 2
+  },
+  "b13": {
+   "alphabet": 2
+  },
+  "b14": {
+   "alphabet": 2
+  },
+  "b15": {
+   "alphabet": 2
+  },
+  "b16": {
+   "alphabet": 2
+  },
+  "b17": {
+   "alphabet": 2
+  },
+  "b18": {
+   "alphabet": 2
+  },
+  "b19": {
+   "alphabet": 2
+  },
+  "b20": {
+   "alphabet": 2
+  },
+  "b21": {
+   "alphabet": 2
+  },
+  "b22": {
+   "alphabet": 2
+  },
+  "b23": {
+   "alphabet": 2
+  },
+  "b24": {
+   "alphabet": 2
+  },
+  "b25": {
+   "alphabet": 2
+  },
+  "b26": {
+   "alphabet": 2
+  },
+  "b27": {
+   "alphabet": 2
+  },
+  "b28": {
+   "alphabet": 2
+  },
+  "b29": {
+   "alphabet": 2
+  },
+  "b30": {
+   "alphabet": 2
+  },
+  "b31": {
+   "alphabet": 2
+  },
+  "b32": {
+   "alphabet": 2
+  },
+  "b33": {
+   "alphabet": 2
+  },
+  "b34": {
+   "alphabet": 2
+  },
+  "b35": {
+   "alphabet": 2
+  },
+  "b36": {
+   "alphabet": 2
+  },
+  "b37": {
+   "alphabet": 2
+  }
+ },
+ "S1_1_gap_alphabet_counts": {
+  "2": 346,
+  "3": 737,
+  "4": 594,
+  "5": 64,
+  "7": 2,
+  "9": 1,
+  "11": 1,
+  "21": 1,
+  "33": 1,
+  "39": 1
+ },
+ "S1_1_factor_complexity": {
+  "1": {
+   "p": 10,
+   "sturmian": 2,
+   "maximum": 10
+  },
+  "2": {
+   "p": 26,
+   "sturmian": 3,
+   "maximum": 100
+  },
+  "3": {
+   "p": 58,
+   "sturmian": 4,
+   "maximum": 1000
+  },
+  "4": {
+   "p": 103,
+   "sturmian": 5,
+   "maximum": 1745
+  },
+  "5": {
+   "p": 155,
+   "sturmian": 6,
+   "maximum": 1744
+  },
+  "6": {
+   "p": 208,
+   "sturmian": 7,
+   "maximum": 1743
+  },
+  "7": {
+   "p": 267,
+   "sturmian": 8,
+   "maximum": 1742
+  },
+  "8": {
+   "p": 334,
+   "sturmian": 9,
+   "maximum": 1741
+  },
+  "9": {
+   "p": 401,
+   "sturmian": 10,
+   "maximum": 1740
+  },
+  "10": {
+   "p": 474,
+   "sturmian": 11,
+   "maximum": 1739
+  },
+  "11": {
+   "p": 544,
+   "sturmian": 12,
+   "maximum": 1738
+  },
+  "12": {
+   "p": 616,
+   "sturmian": 13,
+   "maximum": 1737
+  },
+  "13": {
+   "p": 682,
+   "sturmian": 14,
+   "maximum": 1736
+  },
+  "14": {
+   "p": 745,
+   "sturmian": 15,
+   "maximum": 1735
+  },
+  "15": {
+   "p": 806,
+   "sturmian": 16,
+   "maximum": 1734
+  },
+  "16": {
+   "p": 868,
+   "sturmian": 17,
+   "maximum": 1733
+  },
+  "17": {
+   "p": 923,
+   "sturmian": 18,
+   "maximum": 1732
+  },
+  "18": {
+   "p": 974,
+   "sturmian": 19,
+   "maximum": 1731
+  },
+  "19": {
+   "p": 1025,
+   "sturmian": 20,
+   "maximum": 1730
+  },
+  "20": {
+   "p": 1072,
+   "sturmian": 21,
+   "maximum": 1729
+  },
+  "21": {
+   "p": 1117,
+   "sturmian": 22,
+   "maximum": 1728
+  },
+  "22": {
+   "p": 1158,
+   "sturmian": 23,
+   "maximum": 1727
+  },
+  "23": {
+   "p": 1195,
+   "sturmian": 24,
+   "maximum": 1726
+  },
+  "24": {
+   "p": 1230,
+   "sturmian": 25,
+   "maximum": 1725
+  },
+  "25": {
+   "p": 1263,
+   "sturmian": 26,
+   "maximum": 1724
+  },
+  "26": {
+   "p": 1294,
+   "sturmian": 27,
+   "maximum": 1723
+  },
+  "27": {
+   "p": 1320,
+   "sturmian": 28,
+   "maximum": 1722
+  },
+  "28": {
+   "p": 1347,
+   "sturmian": 29,
+   "maximum": 1721
+  },
+  "29": {
+   "p": 1372,
+   "sturmian": 30,
+   "maximum": 1720
+  },
+  "30": {
+   "p": 1391,
+   "sturmian": 31,
+   "maximum": 1719
+  },
+  "31": {
+   "p": 1407,
+   "sturmian": 32,
+   "maximum": 1718
+  },
+  "32": {
+   "p": 1422,
+   "sturmian": 33,
+   "maximum": 1717
+  },
+  "33": {
+   "p": 1435,
+   "sturmian": 34,
+   "maximum": 1716
+  },
+  "34": {
+   "p": 1445,
+   "sturmian": 35,
+   "maximum": 1715
+  },
+  "35": {
+   "p": 1452,
+   "sturmian": 36,
+   "maximum": 1714
+  },
+  "36": {
+   "p": 1458,
+   "sturmian": 37,
+   "maximum": 1713
+  },
+  "37": {
+   "p": 1464,
+   "sturmian": 38,
+   "maximum": 1712
+  },
+  "38": {
+   "p": 1468,
+   "sturmian": 39,
+   "maximum": 1711
+  },
+  "39": {
+   "p": 1472,
+   "sturmian": 40,
+   "maximum": 1710
+  },
+  "40": {
+   "p": 1475,
+   "sturmian": 41,
+   "maximum": 1709
+  },
+  "147": {
+   "p": 1602,
+   "sturmian": 148,
+   "maximum": 1602
+  }
+ },
+ "S1_1_first_k_all_factors_distinct": 147,
+ "S1_1_first_k_with_p_le_k": null,
+ "S1_2_smallest_period_whole_gap_word": 1742,
+ "S1_2_longest_factor_with_period_p": {
+  "1": {
+   "longest_factor_with_period": 3,
+   "starts_at_gap_index": 1089,
+   "start_date": "2021-02-28"
+  },
+  "2": {
+   "longest_factor_with_period": 61,
+   "starts_at_gap_index": 490,
+   "start_date": "2015-09-26"
+  },
+  "3": {
+   "longest_factor_with_period": 7,
+   "starts_at_gap_index": 735,
+   "start_date": "2017-12-23"
+  },
+  "4": {
+   "longest_factor_with_period": 61,
+   "starts_at_gap_index": 490,
+   "start_date": "2015-09-26"
+  },
+  "5": {
+   "longest_factor_with_period": 23,
+   "starts_at_gap_index": 952,
+   "start_date": "2019-10-26"
+  },
+  "6": {
+   "longest_factor_with_period": 61,
+   "starts_at_gap_index": 490,
+   "start_date": "2015-09-26"
+  },
+  "7": {
+   "longest_factor_with_period": 31,
+   "starts_at_gap_index": 1343,
+   "start_date": "2023-04-29"
+  },
+  "8": {
+   "longest_factor_with_period": 61,
+   "starts_at_gap_index": 490,
+   "start_date": "2015-09-26"
+  },
+  "9": {
+   "longest_factor_with_period": 36,
+   "starts_at_gap_index": 81,
+   "start_date": "2011-12-13"
+  },
+  "10": {
+   "longest_factor_with_period": 61,
+   "starts_at_gap_index": 490,
+   "start_date": "2015-09-26"
+  },
+  "11": {
+   "longest_factor_with_period": 27,
+   "starts_at_gap_index": 741,
+   "start_date": "2018-01-06"
+  },
+  "12": {
+   "longest_factor_with_period": 61,
+   "starts_at_gap_index": 490,
+   "start_date": "2015-09-26"
+  },
+  "13": {
+   "longest_factor_with_period": 25,
+   "starts_at_gap_index": 829,
+   "start_date": "2018-10-06"
+  },
+  "14": {
+   "longest_factor_with_period": 61,
+   "starts_at_gap_index": 490,
+   "start_date": "2015-09-26"
+  }
+ },
+ "S1_2_period_pairs_both_long_enough_for_Fine_Wilf": [
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   7
+  ],
+  [
+   2,
+   8
+  ],
+  [
+   2,
+   9
+  ],
+  [
+   2,
+   10
+  ],
+  [
+   2,
+   11
+  ],
+  [
+   2,
+   12
+  ],
+  [
+   2,
+   13
+  ],
+  [
+   2,
+   14
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   4,
+   9
+  ],
+  [
+   4,
+   10
+  ],
+  [
+   4,
+   11
+  ],
+  [
+   4,
+   12
+  ],
+  [
+   4,
+   13
+  ],
+  [
+   4,
+   14
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   10
+  ],
+  [
+   5,
+   11
+  ],
+  [
+   5,
+   12
+  ],
+  [
+   5,
+   13
+  ],
+  [
+   5,
+   14
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   6,
+   10
+  ],
+  [
+   6,
+   11
+  ],
+  [
+   6,
+   12
+  ],
+  [
+   6,
+   13
+  ],
+  [
+   6,
+   14
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   7,
+   9
+  ],
+  [
+   7,
+   10
+  ],
+  [
+   7,
+   11
+  ],
+  [
+   7,
+   12
+  ],
+  [
+   7,
+   13
+  ],
+  [
+   7,
+   14
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   8,
+   10
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   8,
+   12
+  ],
+  [
+   8,
+   13
+  ],
+  [
+   8,
+   14
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   9,
+   11
+  ],
+  [
+   9,
+   12
+  ],
+  [
+   9,
+   13
+  ],
+  [
+   9,
+   14
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   10,
+   12
+  ],
+  [
+   10,
+   13
+  ],
+  [
+   10,
+   14
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   11,
+   13
+  ],
+  [
+   11,
+   14
+  ],
+  [
+   12,
+   13
+  ],
+  [
+   12,
+   14
+  ]
+ ],
+ "S1_3_max_imbalance_k_le_50": 18,
+ "S1_3_balanced": false,
+ "S1_3_imbalance_attained_at_length_letter": [
+  49,
+  2
+ ],
+ "S1_4_residues_m_le_14": {
+  "2": {
+   "occupied_classes": 2,
+   "counts": [
+    882,
+    867
+   ]
+  },
+  "3": {
+   "occupied_classes": 3,
+   "counts": [
+    574,
+    595,
+    580
+   ]
+  },
+  "4": {
+   "occupied_classes": 4,
+   "counts": [
+    437,
+    433,
+    445,
+    434
+   ]
+  },
+  "5": {
+   "occupied_classes": 5,
+   "counts": [
+    356,
+    344,
+    366,
+    330,
+    353
+   ]
+  },
+  "6": {
+   "occupied_classes": 6,
+   "counts": [
+    294,
+    298,
+    291,
+    280,
+    297,
+    289
+   ]
+  },
+  "7": {
+   "occupied_classes": 7,
+   "counts": [
+    37,
+    9,
+    760,
+    21,
+    164,
+    1,
+    757
+   ]
+  },
+  "8": {
+   "occupied_classes": 8,
+   "counts": [
+    219,
+    212,
+    225,
+    218,
+    218,
+    221,
+    220,
+    216
+   ]
+  },
+  "9": {
+   "occupied_classes": 9,
+   "counts": [
+    194,
+    194,
+    191,
+    185,
+    201,
+    191,
+    195,
+    200,
+    198
+   ]
+  },
+  "10": {
+   "occupied_classes": 10,
+   "counts": [
+    180,
+    172,
+    188,
+    167,
+    179,
+    176,
+    172,
+    178,
+    163,
+    174
+   ]
+  },
+  "11": {
+   "occupied_classes": 11,
+   "counts": [
+    163,
+    161,
+    156,
+    155,
+    161,
+    161,
+    152,
+    158,
+    161,
+    154,
+    167
+   ]
+  },
+  "12": {
+   "occupied_classes": 12,
+   "counts": [
+    150,
+    147,
+    145,
+    144,
+    141,
+    150,
+    144,
+    151,
+    146,
+    136,
+    156,
+    139
+   ]
+  },
+  "13": {
+   "occupied_classes": 13,
+   "counts": [
+    143,
+    132,
+    137,
+    138,
+    123,
+    137,
+    125,
+    138,
+    130,
+    128,
+    141,
+    136,
+    141
+   ]
+  },
+  "14": {
+   "occupied_classes": 13,
+   "counts": [
+    20,
+    4,
+    383,
+    9,
+    83,
+    1,
+    379,
+    17,
+    5,
+    377,
+    12,
+    81,
+    0,
+    378
+   ]
+  }
+ },
+ "S1_4_moduli_with_fewest_occupied_share": [
+  {
+   "m": 2863,
+   "occupied": 1023,
+   "share_6dp": "0.357317"
+  },
+  {
+   "m": 2569,
+   "occupied": 921,
+   "share_6dp": "0.358505"
+  },
+  {
+   "m": 2800,
+   "occupied": 1007,
+   "share_6dp": "0.359643"
+  },
+  {
+   "m": 2695,
+   "occupied": 970,
+   "share_6dp": "0.359926"
+  },
+  {
+   "m": 2807,
+   "occupied": 1012,
+   "share_6dp": "0.360527"
+  },
+  {
+   "m": 2835,
+   "occupied": 1023,
+   "share_6dp": "0.360847"
+  },
+  {
+   "m": 2758,
+   "occupied": 996,
+   "share_6dp": "0.361131"
+  },
+  {
+   "m": 2779,
+   "occupied": 1004,
+   "share_6dp": "0.361281"
+  },
+  {
+   "m": 2849,
+   "occupied": 1030,
+   "share_6dp": "0.361530"
+  },
+  {
+   "m": 2751,
+   "occupied": 995,
+   "share_6dp": "0.361687"
+  }
+ ],
+ "S1_4_weekday_counts": {
+  "Sun": 37,
+  "Mon": 9,
+  "Tue": 760,
+  "Wed": 21,
+  "Thu": 164,
+  "Fri": 1,
+  "Sat": 757
+ },
+ "S1_5_distinct_differences": 5706,
+ "S1_5_max_difference": 5726,
+ "S1_5_smallest_difference": 2,
+ "S1_5_pairs_at_h_le_35": {
+  "1": 0,
+  "2": 346,
+  "3": 737,
+  "4": 733,
+  "5": 359,
+  "6": 56,
+  "7": 1456,
+  "8": 67,
+  "9": 334,
+  "10": 748,
+  "11": 733,
+  "12": 347,
+  "13": 67,
+  "14": 1475,
+  "15": 69,
+  "16": 340,
+  "17": 736,
+  "18": 734,
+  "19": 343,
+  "20": 67,
+  "21": 1462,
+  "22": 66,
+  "23": 343,
+  "24": 733,
+  "25": 733,
+  "26": 342,
+  "27": 64,
+  "28": 1469,
+  "29": 66,
+  "30": 340,
+  "31": 729,
+  "32": 730,
+  "33": 341,
+  "34": 71,
+  "35": 1435
+ },
+ "S1_5_differences_with_no_pair_le_35": [
+  1
+ ],
+ "S1_6_weekly_pattern_segments": [
+  {
+   "first_week_sunday": "2011-02-27",
+   "last_week_sunday": "2017-03-12",
+   "weeks": 316,
+   "weeks_with_slot": {
+    "Sun": 17,
+    "Mon": 3,
+    "Tue": 298,
+    "Wed": 12,
+    "Thu": 16,
+    "Fri": 1,
+    "Sat": 298
+   },
+   "canonical_slots": [
+    "Tue",
+    "Sat"
+   ],
+   "most_common_patterns": [
+    {
+     "slots": [
+      "Tue",
+      "Sat"
+     ],
+     "weeks": 253
+    },
+    {
+     "slots": [
+      "Tue",
+      "Thu",
+      "Sat"
+     ],
+     "weeks": 14
+    },
+    {
+     "slots": [
+      "Tue"
+     ],
+     "weeks": 13
+    },
+    {
+     "slots": [
+      "Sun",
+      "Tue",
+      "Sat"
+     ],
+     "weeks": 13
+    }
+   ]
+  },
+  {
+   "first_week_sunday": "2017-03-19",
+   "last_week_sunday": "2026-11-01",
+   "weeks": 503,
+   "weeks_with_slot": {
+    "Sun": 20,
+    "Mon": 6,
+    "Tue": 462,
+    "Wed": 9,
+    "Thu": 148,
+    "Fri": 0,
+    "Sat": 459
+   },
+   "canonical_slots": [
+    "Tue",
+    "Sat"
+   ],
+   "most_common_patterns": [
+    {
+     "slots": [
+      "Tue",
+      "Sat"
+     ],
+     "weeks": 290
+    },
+    {
+     "slots": [
+      "Tue",
+      "Thu",
+      "Sat"
+     ],
+     "weeks": 121
+    },
+    {
+     "slots": [
+      "Tue"
+     ],
+     "weeks": 18
+    },
+    {
+     "slots": [
+      "Sun",
+      "Tue",
+      "Sat"
+     ],
+     "weeks": 15
+    }
+   ]
+  }
+ ],
+ "S1_6_bits_segmented_3dp": "1676.219",
+ "S1_6_bits_one_segment_3dp": "1698.040",
+ "S1_6_segments": 2,
+ "S1_7_records_off_canonical_slot": 232,
+ "S1_7_off_slot_list": [
+  {
+   "date": "2011-04-20",
+   "slot": "Wed"
+  },
+  {
+   "date": "2011-04-27",
+   "slot": "Wed"
+  },
+  {
+   "date": "2011-05-11",
+   "slot": "Wed"
+  },
+  {
+   "date": "2011-06-08",
+   "slot": "Wed"
+  },
+  {
+   "date": "2011-10-02",
+   "slot": "Sun"
+  },
+  {
+   "date": "2011-10-09",
+   "slot": "Sun"
+  },
+  {
+   "date": "2011-10-23",
+   "slot": "Sun"
+  },
+  {
+   "date": "2011-12-11",
+   "slot": "Sun"
+  },
+  {
+   "date": "2012-01-05",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-02-02",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-03-01",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-03-29",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-04-08",
+   "slot": "Sun"
+  },
+  {
+   "date": "2012-04-15",
+   "slot": "Sun"
+  },
+  {
+   "date": "2012-04-23",
+   "slot": "Mon"
+  },
+  {
+   "date": "2012-05-03",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-05-27",
+   "slot": "Sun"
+  },
+  {
+   "date": "2012-06-07",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-06-21",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-07-05",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-07-27",
+   "slot": "Fri"
+  },
+  {
+   "date": "2012-08-02",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-09-06",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-09-20",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-09-27",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-10-18",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-11-01",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-12-06",
+   "slot": "Thu"
+  },
+  {
+   "date": "2012-12-20",
+   "slot": "Thu"
+  },
+  {
+   "date": "2013-03-27",
+   "slot": "Wed"
+  },
+  {
+   "date": "2013-04-17",
+   "slot": "Wed"
+  },
+  {
+   "date": "2013-05-15",
+   "slot": "Wed"
+  },
+  {
+   "date": "2013-09-08",
+   "slot": "Sun"
+  },
+  {
+   "date": "2013-09-15",
+   "slot": "Sun"
+  },
+  {
+   "date": "2014-04-16",
+   "slot": "Wed"
+  },
+  {
+   "date": "2014-05-07",
+   "slot": "Wed"
+  },
+  {
+   "date": "2014-06-04",
+   "slot": "Wed"
+  },
+  {
+   "date": "2014-09-28",
+   "slot": "Sun"
+  },
+  {
+   "date": "2014-10-05",
+   "slot": "Sun"
+  },
+  {
+   "date": "2015-04-12",
+   "slot": "Sun"
+  },
+  {
+   "date": "2015-05-24",
+   "slot": "Sun"
+  },
+  {
+   "date": "2015-07-26",
+   "slot": "Sun"
+  },
+  {
+   "date": "2015-09-16",
+   "slot": "Wed"
+  },
+  {
+   "date": "2015-09-21",
+   "slot": "Mon"
+  },
+  {
+   "date": "2016-05-01",
+   "slot": "Sun"
+  },
+  {
+   "date": "2016-06-12",
+   "slot": "Sun"
+  },
+  {
+   "date": "2016-08-14",
+   "slot": "Sun"
+  },
+  {
+   "date": "2016-10-05",
+   "slot": "Wed"
+  },
+  {
+   "date": "2016-10-10",
+   "slot": "Mon"
+  },
+  {
+   "date": "2017-03-23",
+   "slot": "Thu"
+  },
+  {
+   "date": "2017-04-06",
+   "slot": "Thu"
+  },
+  {
+   "date": "2017-04-12",
+   "slot": "Wed"
+  },
+  {
+   "date": "2017-05-03",
+   "slot": "Wed"
+  },
+  {
+   "date": "2017-05-11",
+   "slot": "Thu"
+  },
+  {
+   "date": "2017-05-31",
+   "slot": "Wed"
+  },
+  {
+   "date": "2017-06-15",
+   "slot": "Thu"
+  },
+  {
+   "date": "2017-07-06",
+   "slot": "Thu"
+  },
+  {
+   "date": "2017-08-03",
+   "slot": "Thu"
+  },
+  {
+   "date": "2017-08-24",
+   "slot": "Thu"
+  },
+  {
+   "date": "2017-09-07",
+   "slot": "Thu"
+  },
+  {
+   "date": "2017-09-24",
+   "slot": "Sun"
+  },
+  {
+   "date": "2017-10-01",
+   "slot": "Sun"
+  },
+  {
+   "date": "2017-10-19",
+   "slot": "Thu"
+  },
+  {
+   "date": "2017-11-02",
+   "slot": "Thu"
+  },
+  {
+   "date": "2017-12-07",
+   "slot": "Thu"
+  },
+  {
+   "date": "2017-12-28",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-01-04",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-02-01",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-03-08",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-04-08",
+   "slot": "Sun"
+  },
+  {
+   "date": "2018-04-16",
+   "slot": "Mon"
+  },
+  {
+   "date": "2018-04-26",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-05-10",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-05-20",
+   "slot": "Sun"
+  },
+  {
+   "date": "2018-06-07",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-06-21",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-07-05",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-07-22",
+   "slot": "Sun"
+  },
+  {
+   "date": "2018-08-02",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-09-06",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-09-12",
+   "slot": "Wed"
+  },
+  {
+   "date": "2018-09-17",
+   "slot": "Mon"
+  },
+  {
+   "date": "2018-10-04",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-11-01",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-12-13",
+   "slot": "Thu"
+  },
+  {
+   "date": "2018-12-27",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-01-03",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-02-07",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-03-07",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-04-04",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-04-28",
+   "slot": "Sun"
+  },
+  {
+   "date": "2019-05-06",
+   "slot": "Mon"
+  },
+  {
+   "date": "2019-05-16",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-06-06",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-06-09",
+   "slot": "Sun"
+  },
+  {
+   "date": "2019-06-20",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-07-04",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-08-08",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-08-11",
+   "slot": "Sun"
+  },
+  {
+   "date": "2019-09-05",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-10-02",
+   "slot": "Wed"
+  },
+  {
+   "date": "2019-10-10",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-11-07",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-11-21",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-12-05",
+   "slot": "Thu"
+  },
+  {
+   "date": "2019-12-19",
+   "slot": "Thu"
+  },
+  {
+   "date": "2020-01-16",
+   "slot": "Thu"
+  },
+  {
+   "date": "2020-02-06",
+   "slot": "Thu"
+  },
+  {
+   "date": "2020-03-05",
+   "slot": "Thu"
+  },
+  {
+   "date": "2020-05-07",
+   "slot": "Thu"
+  },
+  {
+   "date": "2020-06-04",
+   "slot": "Thu"
+  },
+  {
+   "date": "2020-06-18",
+   "slot": "Thu"
+  },
+  {
+   "date": "2020-07-02",
+   "slot": "Thu"
+  },
+  {
+   "date": "2020-08-06",
+   "slot": "Thu"
+  },
+  {
+   "date": "2020-08-20",
+   "slot": "Thu"
+  },
+  {
+   "date": "2020-09-03",
+   "slot": "Thu"
+  },
+  {
+   "date": "2020-09-17",
+   "slot": "Thu"
+  },
+  {
+   "date": "2020-11-19",
+   "slot": "Thu"
+  },
+  {
+   "date": "2020-12-03",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-02-28",
+   "slot": "Sun"
+  },
+  {
+   "date": "2021-03-04",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-03-25",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-04-12",
+   "slot": "Mon"
+  },
+  {
+   "date": "2021-04-22",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-05-06",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-06-03",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-06-17",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-07-01",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-07-18",
+   "slot": "Sun"
+  },
+  {
+   "date": "2021-07-22",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-08-05",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-09-02",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-09-09",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-09-22",
+   "slot": "Wed"
+  },
+  {
+   "date": "2021-09-29",
+   "slot": "Wed"
+  },
+  {
+   "date": "2021-10-14",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-11-04",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-11-18",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-12-02",
+   "slot": "Thu"
+  },
+  {
+   "date": "2021-12-16",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-01-13",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-02-10",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-03-17",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-04-07",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-04-24",
+   "slot": "Sun"
+  },
+  {
+   "date": "2022-05-02",
+   "slot": "Mon"
+  },
+  {
+   "date": "2022-05-19",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-06-02",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-06-16",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-07-14",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-07-28",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-08-07",
+   "slot": "Sun"
+  },
+  {
+   "date": "2022-09-15",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-09-29",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-10-06",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-10-27",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-11-17",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-12-01",
+   "slot": "Thu"
+  },
+  {
+   "date": "2022-12-15",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-03-23",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-04-13",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-04-27",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-05-11",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-06-01",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-06-22",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-07-13",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-08-10",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-09-07",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-09-17",
+   "slot": "Sun"
+  },
+  {
+   "date": "2023-10-26",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-11-02",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-11-09",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-11-16",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-11-23",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-11-30",
+   "slot": "Thu"
+  },
+  {
+   "date": "2023-12-07",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-01-25",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-02-15",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-03-14",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-04-11",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-05-15",
+   "slot": "Wed"
+  },
+  {
+   "date": "2024-05-23",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-06-13",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-06-20",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-07-11",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-07-25",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-08-22",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-09-12",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-09-26",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-10-06",
+   "slot": "Sun"
+  },
+  {
+   "date": "2024-10-13",
+   "slot": "Sun"
+  },
+  {
+   "date": "2024-10-31",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-11-21",
+   "slot": "Thu"
+  },
+  {
+   "date": "2024-12-26",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-01-16",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-02-13",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-03-20",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-04-10",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-04-13",
+   "slot": "Sun"
+  },
+  {
+   "date": "2025-04-28",
+   "slot": "Mon"
+  },
+  {
+   "date": "2025-05-15",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-06-12",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-07-03",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-07-24",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-08-03",
+   "slot": "Sun"
+  },
+  {
+   "date": "2025-08-14",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-08-28",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-09-11",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-09-25",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-10-05",
+   "slot": "Sun"
+  },
+  {
+   "date": "2025-10-09",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-10-23",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-11-13",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-12-04",
+   "slot": "Thu"
+  },
+  {
+   "date": "2025-12-25",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-01-08",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-01-29",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-02-19",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-03-12",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-03-26",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-04-09",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-04-23",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-05-14",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-05-24",
+   "slot": "Sun"
+  },
+  {
+   "date": "2026-06-04",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-06-25",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-07-16",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-08-13",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-09-03",
+   "slot": "Thu"
+  },
+  {
+   "date": "2026-09-13",
+   "slot": "Sun"
+  },
+  {
+   "date": "2026-09-23",
+   "slot": "Wed"
+  },
+  {
+   "date": "2026-10-15",
+   "slot": "Thu"
+  }
+ ],
+ "S1_7_gaps_larger_than_5": [
+  {
+   "after": "2020-03-17",
+   "gap": 39
+  },
+  {
+   "after": "2020-04-25",
+   "gap": 7
+  },
+  {
+   "after": "2020-09-17",
+   "gap": 33
+  },
+  {
+   "after": "2023-10-03",
+   "gap": 21
+  },
+  {
+   "after": "2025-06-12",
+   "gap": 9
+  },
+  {
+   "after": "2025-06-21",
+   "gap": 7
+  },
+  {
+   "after": "2026-02-24",
+   "gap": 11
+  }
+ ]
+}

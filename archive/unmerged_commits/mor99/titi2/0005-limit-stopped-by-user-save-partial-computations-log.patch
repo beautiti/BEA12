@@ -1,0 +1,92 @@
+From 88a845a4712a72b3c51f9fbbe23ddacafc905f5b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 20:20:13 +0000
+Subject: [PATCH 05/77] limit stopped by user: save partial computations, log
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel33/SUPERVISOR_LOG.md                        | 1 +
+ angel33/limit/computations/05_mealy.py           | 5 +++--
+ angel33/limit/computations/05b_mealy_ext_S10.out | 1 +
+ angel33/limit/computations/05b_mealy_ext_S7.out  | 1 +
+ angel33/limit/computations/05b_mealy_ext_S8.out  | 1 +
+ angel33/limit/computations/05b_mealy_ext_S9.out  | 1 +
+ angel33/limit/computations/runs.log              | 4 ++++
+ 7 files changed, 12 insertions(+), 2 deletions(-)
+ create mode 100644 angel33/limit/computations/05b_mealy_ext_S10.out
+ create mode 100644 angel33/limit/computations/05b_mealy_ext_S7.out
+ create mode 100644 angel33/limit/computations/05b_mealy_ext_S8.out
+ create mode 100644 angel33/limit/computations/05b_mealy_ext_S9.out
+
+diff --git a/angel33/SUPERVISOR_LOG.md b/angel33/SUPERVISOR_LOG.md
+index 65b3c38..5b7c316 100644
+--- a/angel33/SUPERVISOR_LOG.md
++++ b/angel33/SUPERVISOR_LOG.md
+@@ -5,3 +5,4 @@
+ | 2026-12-01 20:05 | נפתח הענף titi2 (מהענף הראשי של Mor99) ונוצרה התיקייה angel33. נשמרו ההנחיה (מילה במילה) והנתונים המלאים של S1–S11. הסוכן limit מופעל, ו-Claude מתחיל מחקר מקביל. |
+ | 2026-12-01 20:10 | Claude סיים את המחקר המקביל: CLAUDE_PARALLEL_REPORT.md ו-computations (cp0–cp3). כל הריצות רצו בלי מגבלת זמן וכולן הסתיימו (DONE). limit עדיין רץ. |
+ | 2026-12-01 20:19 | Claude: מבחן הזמן כקלט (cp4), בעקבות שאלת המשתמשת. הריצה הסתיימה (DONE). |
++| 2026-12-01 20:20 | המשתמשת עצרה את הסוכן limit. נשמרו קבצי החישוב שלו (00–07). דוח LIMIT_REPORT ותיעוד הריצה לא נכתבו. לא נשארו תהליכים פעילים. |
+diff --git a/angel33/limit/computations/05_mealy.py b/angel33/limit/computations/05_mealy.py
+index 18b0a61..5b46f70 100644
+--- a/angel33/limit/computations/05_mealy.py
++++ b/angel33/limit/computations/05_mealy.py
+@@ -44,11 +44,12 @@ def solve(k):
+     with Cadical153(bootstrap_with=cl) as sv:
+         res=sv.solve()
+     return res,P.top,len(cl)
+-for k in range(1,KMAX+1):
++KMIN=int(sys.argv[3]) if len(sys.argv)>3 else 1
++for k in range(KMIN,KMAX+1):
+     t0=pd.Timestamp.now()
+     res,nv,nc=solve(k)
+     print(f'  k={k}: {"SAT" if res else "UNSAT"}  vars={nv} clauses={nc}  time={(pd.Timestamp.now()-t0).total_seconds():.1f}s',flush=True)
+     if res:
+         print(f'RESULT {s}: minimal k = {k}  (output steps {nsteps})'); break
+ else:
+-    print(f'RESULT {s}: no machine with k <= {KMAX} states (all UNSAT, solver)')
++    print(f'RESULT {s}: no machine with {KMIN} <= k <= {KMAX} states (all UNSAT, solver)')
+diff --git a/angel33/limit/computations/05b_mealy_ext_S10.out b/angel33/limit/computations/05b_mealy_ext_S10.out
+new file mode 100644
+index 0000000..d454a88
+--- /dev/null
++++ b/angel33/limit/computations/05b_mealy_ext_S10.out
+@@ -0,0 +1 @@
++segment S10: blocks 1, output steps 220, inputs 8, output alphabet 8
+diff --git a/angel33/limit/computations/05b_mealy_ext_S7.out b/angel33/limit/computations/05b_mealy_ext_S7.out
+new file mode 100644
+index 0000000..050e7a2
+--- /dev/null
++++ b/angel33/limit/computations/05b_mealy_ext_S7.out
+@@ -0,0 +1 @@
++segment S7: blocks 3, output steps 351, inputs 10, output alphabet 49
+diff --git a/angel33/limit/computations/05b_mealy_ext_S8.out b/angel33/limit/computations/05b_mealy_ext_S8.out
+new file mode 100644
+index 0000000..9b1ed63
+--- /dev/null
++++ b/angel33/limit/computations/05b_mealy_ext_S8.out
+@@ -0,0 +1 @@
++segment S8: blocks 2, output steps 382, inputs 10, output alphabet 45
+diff --git a/angel33/limit/computations/05b_mealy_ext_S9.out b/angel33/limit/computations/05b_mealy_ext_S9.out
+new file mode 100644
+index 0000000..76be150
+--- /dev/null
++++ b/angel33/limit/computations/05b_mealy_ext_S9.out
+@@ -0,0 +1 @@
++segment S9: blocks 3, output steps 546, inputs 13, output alphabet 10
+diff --git a/angel33/limit/computations/runs.log b/angel33/limit/computations/runs.log
+index 5adb820..f2cf7b6 100644
+--- a/angel33/limit/computations/runs.log
++++ b/angel33/limit/computations/runs.log
+@@ -38,3 +38,7 @@
+ 06_regimes_clocks END 2026-12-01T20:19:02Z exit=DONE exit=0
+ 07_reset_conflict START 2026-12-01T20:19:33Z
+ 07_reset_conflict END 2026-12-01T20:19:34Z exit=DONE exit=0
++05b_mealy_ext_S7 START 2026-12-01T20:19:47Z (k=21..60)
++05b_mealy_ext_S8 START 2026-12-01T20:19:47Z (k=21..60)
++05b_mealy_ext_S9 START 2026-12-01T20:19:47Z (k=21..60)
++05b_mealy_ext_S10 START 2026-12-01T20:19:47Z (k=21..60)
+-- 
+2.43.0
+

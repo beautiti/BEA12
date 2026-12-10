@@ -1,0 +1,114 @@
+{
+ "regime": "S4",
+ "type": "I",
+ "n": 230,
+ "dim_parts_k": 8,
+ "sum_S": 33,
+ "lattice_points_Delta": 18643560,
+ "possible_steps_x_part": 32409090121,
+ "possible_steps_total": 32409090121,
+ "transitions": 229,
+ "distinct_observed_steps": 229,
+ "repeated_steps": [],
+ "negation_closed_pairs": 0,
+ "step_size_half_L1": {
+  "max": 28,
+  "min": 6,
+  "bound_S": 33
+ },
+ "lattice_rank": 7,
+ "lattice_dim": 7,
+ "lattice_index": 1,
+ "first_transition_index_full_lattice": 9,
+ "first_transition_id_full_lattice": 8212,
+ "zero_count_distribution": {
+  "0": 50,
+  "1": 94,
+  "2": 57,
+  "3": 28,
+  "4": 1
+ },
+ "zero_coordinate_counts": {
+  "0": 42,
+  "1": 42,
+  "2": 36,
+  "3": 32,
+  "4": 34,
+  "5": 36,
+  "6": 28,
+  "7": 46
+ },
+ "face_transition_counts(|Z_n|,|Z_n+1|)": {
+  "0->0": 6,
+  "0->1": 21,
+  "0->2": 13,
+  "0->3": 9,
+  "1->0": 23,
+  "1->1": 37,
+  "1->2": 23,
+  "1->3": 11,
+  "2->0": 11,
+  "2->1": 26,
+  "2->2": 16,
+  "2->3": 3,
+  "2->4": 1,
+  "3->0": 9,
+  "3->1": 10,
+  "3->2": 5,
+  "3->3": 4,
+  "4->0": 1
+ },
+ "steps_staying_on_a_common_face": {
+  "observed": 48,
+  "ctrl_min": 31,
+  "ctrl_max": 59,
+  "ctrl_valid_shifts": 225
+ },
+ "steps_changing_zero_set": 220,
+ "step_determination": {
+  "m_n": {
+   "classes": 229,
+   "transitions": 229,
+   "injective": true,
+   "D": 0,
+   "contra_classes": 0,
+   "ctrl_zero_shifts": 225,
+   "ctrl_valid_shifts": 225,
+   "verdict": "split closure"
+  },
+  "Z_n": {
+   "classes": 56,
+   "transitions": 229,
+   "injective": false,
+   "D": 173,
+   "contra_classes": 32,
+   "verdict": "does not determine"
+  },
+  "(Z_n,phi_n+1,h_n,cls_n)": {
+   "classes": 68,
+   "transitions": 229,
+   "injective": false,
+   "D": 161,
+   "contra_classes": 30,
+   "verdict": "does not determine"
+  },
+  "(phi_n+1,h_n,cls_n)": {
+   "classes": 12,
+   "transitions": 229,
+   "injective": false,
+   "D": 217,
+   "contra_classes": 2,
+   "verdict": "does not determine"
+  },
+  "(m_n,phi_n+1,h_n,cls_n)": {
+   "classes": 229,
+   "transitions": 229,
+   "injective": true,
+   "D": 0,
+   "contra_classes": 0,
+   "ctrl_zero_shifts": 225,
+   "ctrl_valid_shifts": 225,
+   "verdict": "split closure"
+  }
+ }
+}

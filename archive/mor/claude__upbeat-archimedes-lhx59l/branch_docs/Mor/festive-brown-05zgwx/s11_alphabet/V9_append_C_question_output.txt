@@ -1,0 +1,20 @@
+/usr/local/lib/python3.13/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+SYS records: 2505
+1  sum(s): distinct values [31] ; sum(s) = 31 on 2505 of 2505
+2  appended v = (s1..s7, C): all coordinates >= 0 on 2505 of 2505 ; sum(v) values and counts: {32: 345, 33: 363, 34: 362, 35: 353, 36: 368, 37: 363, 38: 351}
+   v in Delta_7(36) (sum = 36): 368 of 2505
+3  option A, C constant = 5: values of C {1: 345, 2: 363, 3: 362, 4: 353, 5: 368, 6: 363, 7: 351} ; C = 5 on 368 of 2505
+4  option B, C = 36 - sum(s): holds on 368 of 2505 ; sum(s) takes 1 value(s), so a compensating C would have to be constant
+5  affine relations of v = (s, C): rank[s, C, 1] = 8 of 9 -> 1 relation(s): sum(s) = 31 (C absent) ; affine dimension of the v-cloud = 7 (6 from s + 1 from C)
+   slice C = 1: 345 points, sum(v) = 32, affine dimension of s in the slice = 6
+   slice C = 2: 363 points, sum(v) = 33, affine dimension of s in the slice = 6
+   slice C = 3: 362 points, sum(v) = 34, affine dimension of s in the slice = 6
+   slice C = 4: 353 points, sum(v) = 35, affine dimension of s in the slice = 6
+   slice C = 5: 368 points, sum(v) = 36, affine dimension of s in the slice = 6
+   slice C = 6: 363 points, sum(v) = 37, affine dimension of s in the slice = 6
+   slice C = 7: 351 points, sum(v) = 38, affine dimension of s in the slice = 6
+6  one-to-one maps:
+   x (6 increasing values in 1..37) -> s in 31*Delta_6 : injective on SYS True (distinct x 2503, distinct s 2503)
+   (s, C) -> v = (s, C) : identity, distinct v 2505 of 2505
+   (s, C) -> (m, j) with m = gaps of sorted(QWERTY + [C]) in Delta_7(36) and j = position of C : sum(m) = 36 on 2505 of 2505 ; exact inverse on 2505 of 2505 ; distinct (m, j) 2505

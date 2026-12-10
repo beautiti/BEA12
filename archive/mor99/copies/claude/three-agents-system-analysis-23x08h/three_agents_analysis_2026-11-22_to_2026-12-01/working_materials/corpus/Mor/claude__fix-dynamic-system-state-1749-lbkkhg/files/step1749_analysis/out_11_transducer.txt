@@ -1,0 +1,25 @@
+=== A. how many values of x_(n+1) come from the 3-step window
+  transitions examined: 1746
+  |x_(n+1) ∩ (x_n ∪ x_(n-1) ∪ x_(n-2))| : {0: 56, 1: 259, 2: 574, 3: 546, 4: 247, 5: 60, 6: 4}
+  mean overlap: 2.4954  of 6
+  expected overlap if x_(n+1) were any 6-subset of 1..37 : 6*|U|/37 for mean |U| = 15.203  ->  2.4653
+
+=== B. per-coordinate source pattern tau_n
+  distinct tau patterns observed: 775 of 4^6 = 4096 possible
+  the 8 most frequent:
+     (0, 0, 0, 0, 0, 0)  x56
+     (0, 0, 0, 1, 0, 0)  x23
+     (0, 0, 1, 0, 0, 0)  x18
+     (0, 0, 0, 0, 0, 1)  x18
+     (0, 0, 0, 0, 0, 2)  x17
+     (0, 0, 0, 0, 2, 0)  x17
+     (0, 1, 0, 0, 0, 0)  x16
+     (1, 0, 0, 0, 0, 0)  x16
+  patterns occurring once: 468
+
+=== C. is tau_n determined by the window and omega ?  train/test
+key                                 ctx(train)  contradictory  test matched  test correct
+(phi_n, Delta)                              19             13             1             0
+(phi_n, Delta, |overlap|)                   55             40             4             0
+(x_n, phi_n, Delta)                       1498              0             0             0
+(x_n, x_(n-1), x_(n-2), omega)            1498              0             0             0

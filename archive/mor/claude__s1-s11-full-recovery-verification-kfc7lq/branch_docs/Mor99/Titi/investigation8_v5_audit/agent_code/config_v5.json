@@ -1,0 +1,21 @@
+{
+ "_doc": "Investigation 8 v5 configuration (input, not an output). Decision criterion of the spec: deviation from the range [min, max] of Sigma_N.",
+ "segment": "S11", "N_A": 37, "K": 7,
+ "time": {"t": "days since 1970-01-01", "phi": "t mod 7", "h": "t_{n+1} - t_n", "transition_class": "(phi_n, phi_{n+1}, floor(h/7))"},
+ "Sigma_N": {"B": 999, "seed": 20261121, "blocks": 4, "block_seed": "seed + 1 + block index", "datasets": ["full", "block0", "block1", "block2", "block3"]},
+ "contraction_ratio": {"rho_L1": "||Phi(u_{n+1}) - Phi(u_n)||_1 / ||u_{n+1} - u_n||_1",
+                       "rho_L2": "||Phi(u_{n+1}) - Phi(u_n)||_2 / ||u_{n+1} - u_n||_2",
+                       "u": "(x_1..x_6, C)", "note": "both formulas are computed and reported; neither replaces the other"},
+ "lags": {"k_max": 30, "dt_max_days": 105, "dt_rule": "all pairs n < n' with t_{n'} - t_n <= dt_max (no cap on k)"},
+ "distribution_functional": "L1 distance between the count vector of a class and the pooled vector scaled to the class size: sum |n * c_class - n_class * c_pooled| (exact integer; fixed denominator n * n_class)",
+ "dependence_functional": "sum over cells |N * N_ab - N_a * N_b| for a contingency table of N items (exact integer)",
+ "decision": {
+   "deviation": "observed outside [min, max] of the Sigma_N values of the same quantity",
+   "degenerate": "min = max = observed -> excluded",
+   "consistent": "deviation in the full sequence AND in every one of the 4 blocks (own Sigma_N) where the quantity is defined, same direction",
+   "case_A": "no consistent deviation in any component",
+   "attribution": {"PHI": "cyclic modulation / rotation", "H": "interval-dependent dynamics in V_0 (for h < 7 identical to (phi_n, phi_{n+1}))",
+                   "TRANS": "transition operator / constraint in the cells (m_n, j_n) -> (m_{n+1}, j_{n+1})",
+                   "THETA": "Theta(phi_n, h_{n+1}, m_n, j_n) restricts the next state (case B)",
+                   "FEEDBACK": "the next time coordinate depends on the state: not a skew product -> extended phase space with two-way coupling (case C)"}}
+}

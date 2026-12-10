@@ -1,0 +1,105 @@
+/usr/local/lib/python3.13/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+populations: ALL 4558 ; SYS 2505 ; S11 1749 ; native transitions: ALL 4557, SYS 2204, S11 1748
+
+################ OWNER'S CLAIMS ################
+H1    FALSE | every one of the 4,558 elements is a point with 10 defined integer coordinates (s,C,phi,h)
+             evidence: h defined on 4557 of 4558 (the earliest date has no predecessor)
+H2    FALSE | on all 4,558: s >= 0 and sum s = 31 (s in 31*Delta_6)
+             evidence: s6 = 37 - x6 < 0 on 1079 records (values up to 49)
+H3    FALSE | on all 4,558: C in {1..7}
+             evidence: C <= 7 on 2667 of 4558 ; max C 49
+H4    TRUE  | the data impose no structure on C: the C-transition relation (SYS native) is all 49 pairs and is invariant under all 5,040 bijections of C
+             evidence: pairs 49 of 49 ; invariant under all bijections: True
+H5    TRUE  | phi in Z/7 with phi+ = phi + (d+ - d) mod 7 on every native transition of ALL
+             evidence: 4557 of 4557
+H6    FALSE | on all 4,558: h takes exactly the 10 values {2,3,4,5,7,9,11,21,33,39}
+             evidence: observed 15 values [2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 21, 33, 39]
+H7    FALSE | the four components are independent (no component is determined by the others across points)
+             evidence: h+ is determined by (phi, phi+) via h+ = phi+ - phi mod 7 on 2940 of 2940 native transitions with h+ < 7 ; occupied (phi,h) cells 39 of 105
+H8    FALSE | all 4,558 vectors X are pairwise distinct
+             evidence: distinct 4557 of 4558 ; repeated: ['1981-12-22', '1981-12-29']
+H9    FALSE | the transition graph of the 4,558 elements has 4,558 vertices and 4,558 edges
+             evidence: edges 4557
+H9b   TRUE  | that graph has b0 = 1 and b1 = 0 (a simple path)
+             evidence: vertices 4558, edges 4557, every vertex degree <= 2, connected chain i -> i+1
+H10   TRUE  | base is deterministic: phi+ = phi + h+ (mod 7) on every native transition of ALL
+             evidence: 4557 of 4557
+H11a  TRUE  | the fibre (s,C) has NO affine law (SYS native): s+ = A s + b(C) mod 31 and C+ = w.s + aC + g.phi + b mod 7 both inconsistent
+             evidence: mod-31 coordinates with a solution: [] ; mod-7 C-law solvable: False
+H11b  FALSE | the fibre follows regime rules determined by the base: in some base cell (phi,h) of the arriving element the affine law s+ = A s + b(C) mod 31 holds
+             evidence: base cells with > 15 native transitions: 8 ; cells where the law holds: 0 (a law on any coarser regime would hold on its cells)
+H12   FALSE | the base point (phi,h) determines the regime (core / triple / shift) [SYS]
+             evidence: base points carrying more than one regime pattern: 11 of 27
+H13   FALSE | core / triple / shift, as written, is a partition (disjoint and covering) [SYS]
+             evidence: elements in more than one regime: 216 ; in none: 151
+H14   TRUE  | affine dimension of the cloud (s,C,phi,h) is 9 [SYS]
+             evidence: affine rank 9
+H14b  FALSE | the structure-preserving representation (s, one-hot C) of 14 coordinates has affine dimension 14 [SYS]
+             evidence: affine rank 12 (s gives 6, one-hot C gives 6)
+H15   FALSE | the 4,558 elements are concentrated in the Tue/Sat core (majority with (phi,h) in {(Tue,3),(Sat,4)})
+             evidence: core elements 2245 of 4558
+H15b  FALSE | the core K = {(Tue,3),(Sat,4)} is an attractor: forward-invariant under the native transitions [SYS]
+             evidence: transitions from K: 1640 ; leaving K: 243
+H15c  TRUE  | the 4,558 points are less than 0.01% of |X| = |31*Delta_6| x 7 x 7 x 10 = 1139144160
+             evidence: fraction 0.00000400
+H16   TRUE  | (s,C) maps one-to-one to a lattice point of 36*Delta_7 together with a position label (merge of x and C) [SYS]
+             evidence: 8 parts >= 0 with sum 36 on all: True ; exact round trip: True ; injective: True ; merged point alone injective: True
+H17   TRUE  | on all 4,558: every week holds 0..3 elements and the weekly patterns (4,3)={Tue,Sat} and (2,2,3)={Tue,Thu,Sat} occur
+             evidence: elements per non-empty week: {1: 1661, 2: 1156, 3: 195}
+H18   FALSE | in the downward-closure test of the weekly supports (S11) only the face {2} is missing
+             evidence: missing faces: [(0, 6), (1,), (1, 6), (2,), (2, 5), (3,), (4, 6), (5,), (6,)]
+H19   TRUE  | L31 = 31*A6 gives a quotient with 31^6 classes
+             evidence: 31^6 = 887503681 (index of 31*A6 in A6 = 31^rank(A6) = 31^6)
+H19b  FALSE | reduction mod L31 wraps every step that crosses the boundary back into 31*Delta_6 (step e0 - e6)
+             evidence: points of 31*Delta_6 whose image class lies outside it: 376981
+H20   FALSE | a set of states with no repetition cannot lie in a simplex
+             evidence: counterexample: SYS has 2505 points, s pairwise distinct except 2, and all lie in the lattice simplex 31*Delta_6
+H22   TRUE  | d_t = d_{t-1} + h_t on every native transition of ALL
+             evidence: 4557 of 4557
+
+################ MY CLAIMS ################
+M1    FALSE | C cannot enter the geometry of the cloud (no geometric quantity of the cloud involves C)
+             evidence: computed: hull volume of the s-cloud over each C value (C-labelled fibres): {1: 849715, 2: 1042040, 3: 926835, 4: 930485, 5: 937645, 6: 909311, 7: 873812}
+M2    TRUE  | the labelled-fibre measurement over C is computable on the cloud
+             evidence: see M1: 7 fibres, each a 6-dimensional hull
+M3    TRUE  | L1/2 on s equals the minimal number of lattice moves e_i - e_j (verified on all pairs of 4*Delta_6)
+             evidence: 210 points, all pairs by BFS
+M4    FALSE | my precedence rule (shift > triple > core) is forced by the data (all precedence orders give the same regimes)
+             evidence: distinct regime assignments over the 6 orders: 6 ; e.g. [(('shift', 'triple', 'core'), (('core', 1556), ('shift', 453), ('triple', 495))), (('shift', 'core', 'triple'), (('core', 1717), ('shift', 453), ('triple', 334)))]
+M5a   TRUE  | the common bound 49 (43*Delta_6) embeds all 4,558 points
+             evidence: max value 49
+M5b   FALSE | 43*Delta_6 agrees with the owner's definition s in 31*Delta_6
+             evidence: sum of s under bound 49 is 43, not 31
+M6    FALSE | the 2,504 consecutive pairs of SYS used in A9 are all native transitions of the system
+             evidence: pairs that skip excluded records: 300 of 2504
+M7a   TRUE  | reading S as an unordered set loses nothing on SYS (columns already increasing)
+             evidence: non-increasing records in SYS: 0
+M7b   FALSE | reading S as an unordered set loses nothing on ALL
+             evidence: non-increasing records in ALL: ['1983-04-19']
+M8    FALSE | the bound inferred from the observed maximum equals 37 on ALL
+             evidence: observed maximum 49
+M9    FALSE | the cloud is symmetric under the rotation x -> x+1 (mod 37) (my Z/37 recommendation is supported)
+             evidence: points mapped into the cloud: 2 of 2503
+M10   TRUE  | the arithmetic of the coverage fraction is correct
+             evidence: 2505 / 2324784 = 0.0010775
+M11   FALSE | the 'longest consistent prefix' is a property of the set of transitions (independent of their order) [S11]
+             evidence: date order 9, reversed order 8
+M12   TRUE  | the transition graph of S11 is a simple path (in/out degree <= 1, no cycle)
+             evidence: vertices 1749 edges 1748
+M13   TRUE  | phi+ = phi + h+ (mod 7) on all native transitions of SYS
+             evidence: 2204 of 2204
+M14   TRUE  | the data do not decide between chain and cycle for C (same computation as H4)
+             evidence: see H4
+M15   TRUE  | being a simplex is a property of the state space, not of repetition (counterexample computed)
+             evidence: see H20
+M16   TRUE  | no polynomial relation of degree <= 2 between p and p+ (SYS native)
+             evidence: rank 153 of 153 monomials on 2204 native transitions
+M17   TRUE  | the s-cloud hull fills more than 97% of 31*Delta_6 [SYS]
+             evidence: ratio 0.9724
+M19   FALSE | 'C, phi, h are functions of s' is a non-trivial finding (s repeats often enough to test it)
+             evidence: positions with more than one point: 2 of 2503 (with distinct s every label is trivially a function of s)
+M20   TRUE  | h+ adds information beyond (phi, phi+) only on transitions with h+ >= 7 [S11]
+             evidence: transitions with h+ >= 7: 7
+
+SUMMARY: owner TRUE 11 FALSE 16 ; mine TRUE 12 FALSE 9

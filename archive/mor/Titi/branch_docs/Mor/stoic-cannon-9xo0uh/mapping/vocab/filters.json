@@ -1,0 +1,613 @@
+{
+ "documents": 2509,
+ "filters": {
+  "A1 הגדרת המרחב Δ ו־D": {
+   "regex": "C\\(37,\\s*6\\)|2[,.]?324[,.]?784|16[,.]?273[,.]?488|Δ\\s*[×x]\\s*\\[7\\]|D\\s*=\\s*Δ",
+   "lines": 12040,
+   "files": 267,
+   "top_files": [
+    [
+     "analysis_scripts/generator/colex_steps.csv",
+     2154
+    ],
+    [
+     "analysis_scripts/stage2/stage2_colex.csv",
+     2154
+    ],
+    [
+     "R1/data/stage2_colex_formal.csv",
+     2148
+    ],
+    [
+     "analysis_scripts/stage2_formal/stage2_colex_formal.csv",
+     2148
+    ],
+    [
+     "discrete_combinatorial_system/sources/stage2_colex_formal/stage2_colex_formal.csv",
+     2148
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/results/sources.json",
+     50
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:6: 2. חישוב עצמאי שלי, שנכתב מאפס ולא משתמש בקוד של הסוכן: קריאה ישירה של `jspreadsheet.xlsx`, מנייה מלאה של Δ (2,324,784 שישיות) ושל D (16,273,488 מצבים), ומבחני תמורה (permutation tests)."
+  },
+  "A2 מניה מלאה של המרחב": {
+   "regex": "מני[י]?ה מלאה|exhaustive|על כל 16|over all 16|0 (mismatches|כשלים|אי־התאמות)|enumerat\\w* (all|D\\b)",
+   "lines": 378,
+   "files": 154,
+   "top_files": [
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/inv2/results/report2_marked.md",
+     9
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!inputs/investigation2_original/examiner_recomputation/inv2/results/report2_marked.md",
+     9
+    ],
+    [
+     "examiner_recomputation/inv2/results/report2_marked.md",
+     9
+    ],
+    [
+     "AUDIT_REPORT_blind_audit.md",
+     8
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation7/spec_frozen.json",
+     8
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!investigation7/spec_frozen.json",
+     8
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:6: 2. חישוב עצמאי שלי, שנכתב מאפס ולא משתמש בקוד של הסוכן: קריאה ישירה של `jspreadsheet.xlsx`, מנייה מלאה של Δ (2,324,784 שישיות) ושל D (16,273,488 מצבים), ומבחני תמורה (permutation tests)."
+  },
+  "A3 ייצוג חח״ע: colex, rank, unrank, z": {
+   "regex": "colex|unrank|roundtrip|z\\s*=\\s*7|z\\s*=\\s*K\\s*[·*]|bijecti|חח\\\"?ע|חד־חד־ערכי",
+   "lines": 1331,
+   "files": 332,
+   "top_files": [
+    [
+     "analysis_scripts/REGISTRY_LOG.md",
+     48
+    ],
+    [
+     "analysis_scripts/generator/STAGE2_STEPS.md",
+     46
+    ],
+    [
+     "analysis_scripts/stage2_formal/stage2_formal_traces.txt",
+     24
+    ],
+    [
+     "analysis_scripts/codec/verify_codec.py",
+     20
+    ],
+    [
+     "analysis_scripts/stage2/stage2_traces.txt",
+     20
+    ],
+    [
+     "discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/codec/verify_codec.py",
+     20
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:1: # דוח בחינה סופי: אימות חבילת `blind_audit` מול `stage2_colex_formal.csv`"
+  },
+  "A4 מבנה גאומטרי: סריג, סימפלקס, μ, Johnson, L1": {
+   "regex": "lattice|סריג|simplex|סימפלקס|meet|join|μ_?x|involution|אינבולוציה|johnson|\\bL1\\b|slack|ehrhart|ארהארט|נפח",
+   "lines": 4074,
+   "files": 672,
+   "top_files": [
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/results/report_marked.md",
+     54
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!inputs/investigation2_original/examiner_recomputation/results/report_marked.md",
+     54
+    ],
+    [
+     "examiner_recomputation/results/report_marked.md",
+     54
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/scripts/render.py",
+     51
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!inputs/investigation2_original/examiner_recomputation/scripts/render.py",
+     51
+    ],
+    [
+     "examiner_recomputation/scripts/render.py",
+     51
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:16: | ❌ שקר מספרי | **8**: נפח הסימפלקס, ספירת Q>23, סטיית התקן של סכום השורה, Corr(dz_t, dz_{t+1}) ב־S11, חמשת ערכי האנטרופיה, אחוז E7, נוסחת הדרגה הדואלית, נוסחת מוביוס |"
+  },
+  "A5 זהויות אלגבריות של המצב": {
+   "regex": "Σ\\s*g\\s*=\\s*36|ΣG\\s*=\\s*36|ΣS\\s*=\\s*31|Σg′\\s*=\\s*31|\\b703\\b|telescop|טלסקופ|A_gap",
+   "lines": 493,
+   "files": 184,
+   "top_files": [
+    [
+     "analysis_scripts/blind_audit.tar.gz!blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt",
+     12
+    ],
+    [
+     "analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt",
+     12
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/REPORT_corrected_research.md",
+     10
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/results/report_marked.md",
+     10
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!inputs/investigation2_original/examiner_recomputation/REPORT_corrected_research.md",
+     10
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!inputs/investigation2_original/examiner_recomputation/results/report_marked.md",
+     10
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:73: ### 04. מטריצות וזהויות טלסקופיות"
+  },
+  "A6 הגדרת המסגרת: סופית, דטרמיניסטית": {
+   "regex": "דטרמיניסטית|deterministic|סופית ודטרמיניסטית|finite",
+   "lines": 238,
+   "files": 137,
+   "top_files": [
+    [
+     "MANIFEST.txt",
+     7
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/MANIFEST.txt",
+     7
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!MANIFEST.txt",
+     7
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/examiner_review/CRITICAL_REVIEW_investigation2.md",
+     5
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/A_conversation_message_by_message/files_written/00016__home_user_Mor_examiner_review_CRITICAL_REVIEW_investigation2.md",
+     5
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!examiner_review/CRITICAL_REVIEW_investigation2.md",
+     5
+    ]
+   ],
+   "first_md_example": "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/CHECKLIST.md:262: **המטרה:** מעבר מהוכחת קיום (קיומה של העתקה דטרמיניסטית f: D → D, סעיף 21.3 בדוח) לבנייה מפורשת של נוסחה קומפקטית, ומציאת הצירוף של **הרשומה ה־1,750**, כלומר האינדקס t = 1749 בספירה t = 0..1748."
+  },
+  "B1 אילוצים P1–P3, D1–D11, χ_D": {
+   "regex": "\\bP[1-3]\\b|\\bD(1[01]|[1-9])\\b|χ_D|chi_D|constraint|אילוץ",
+   "lines": 2642,
+   "files": 450,
+   "top_files": [
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/C_scratchpad_files/rt/agg.json",
+     102
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation6/results/S11_stage2.json",
+     102
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation6/results/aggregate.json",
+     102
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!investigation6/results/S11_stage2.json",
+     102
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!investigation6/results/aggregate.json",
+     102
+    ],
+    [
+     "investigation6/results/S11_stage2.json",
+     102
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:167: | ‏D2: ממוצע 0.0074, מינימום −28, מקסימום 29 | ✅ |"
+  },
+  "B2 מסננים ו־D_eff": {
+   "regex": "E7|Φ_?Total|Phi_?Total|D_eff|Δ_eff|filter|מסנן",
+   "lines": 1716,
+   "files": 465,
+   "top_files": [
+    [
+     "MANIFEST.txt",
+     51
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/MANIFEST.txt",
+     51
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!MANIFEST.txt",
+     51
+    ],
+    [
+     "analysis_scripts/REGISTRY_LOG.md",
+     33
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/results/report_marked.md",
+     22
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!inputs/investigation2_original/examiner_recomputation/results/report_marked.md",
+     22
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:16: | ❌ שקר מספרי | **8**: נפח הסימפלקס, ספירת Q>23, סטיית התקן של סכום השורה, Corr(dz_t, dz_{t+1}) ב־S11, חמשת ערכי האנטרופיה, אחוז E7, נוסחת הדרגה הדואלית, נוסחת מוביוס |"
+  },
+  "B3 שייכות הנתונים למרחב": {
+   "regex": "328\\s*/\\s*328|1[,.]?749\\s*/\\s*1[,.]?749|values_in_1_37|in_D|∈\\s*D|rows_not_strictly_increasing|distinct_x",
+   "lines": 635,
+   "files": 202,
+   "top_files": [
+    [
+     "discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/constraints.txt",
+     15
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/results/sources.json",
+     14
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/results/report_marked.md",
+     14
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!inputs/investigation2_original/examiner_recomputation/results/sources.json",
+     14
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!inputs/investigation2_original/examiner_recomputation/results/report_marked.md",
+     14
+    ],
+    [
+     "examiner_recomputation/results/report_marked.md",
+     14
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:75: ‏A_gap, ‏rank=6, ‏1ᵀA_gap=0, ‏b_gap, ‏b_slack, ‏ΣG=36 ו־ΣS=31 ב־1,749/1,749 שורות וב־2,324,784/2,324,784 שישיות, וגם [0,1,1,1,1,1,0]·G = y−Q ב־1,749/1,749: **✅ הכל אומת.** (אלה זהויות אלגבריות שמתקיימות לכל x, ולכן אינן מלמדות דבר על הנתוני"
+  },
+  "B4 מקטעים D_s, N_A, K": {
+   "regex": "\\bS(1[01]|[1-9])\\b|N_A|D_s\\b|segment|מקטע",
+   "lines": 24500,
+   "files": 1335,
+   "top_files": [
+    [
+     "R1/data/stage2_colex_formal.csv",
+     4559
+    ],
+    [
+     "analysis_scripts/stage2_formal/stage2_colex_formal.csv",
+     4559
+    ],
+    [
+     "discrete_combinatorial_system/sources/stage2_colex_formal/stage2_colex_formal.csv",
+     4559
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/C_scratchpad_files/rt/agg.json",
+     178
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation6/results/aggregate.json",
+     178
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!investigation6/results/aggregate.json",
+     178
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:16: | ❌ שקר מספרי | **8**: נפח הסימפלקס, ספירת Q>23, סטיית התקן של סכום השורה, Corr(dz_t, dz_{t+1}) ב־S11, חמשת ערכי האנטרופיה, אחוז E7, נוסחת הדרגה הדואלית, נוסחת מוביוס |"
+  },
+  "B5 יחס המיזוג ו־pos(c)": {
+   "regex": "merge|מיזוג|pos\\(c\\)|c\\s*∈\\s*A|c\\s*∉\\s*A",
+   "lines": 147,
+   "files": 48,
+   "top_files": [
+    [
+     "discrete_combinatorial_system/verification/segments_checks_log.txt",
+     14
+    ],
+    [
+     "discrete_combinatorial_system/FRAMEWORK.md",
+     12
+    ],
+    [
+     "analysis_scripts/REGISTRY_LOG.md",
+     9
+    ],
+    [
+     "analysis_scripts/generator/GENERATOR_REPORT.md",
+     9
+    ],
+    [
+     "discrete_combinatorial_system/verification/segments_checks.py",
+     8
+    ],
+    [
+     "discrete_combinatorial_system/FINDINGS_TABLE.md",
+     7
+    ]
+   ],
+   "first_md_example": "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/README.md:7: computations disagree (consistency constraints, and `merge` in `make_all.sh`). Read the checklist for the exact status of every item;"
+  },
+  "B6 מצבים אסורים, תפוסים, חורים": {
+   "regex": "forbidden|occupied|unobserved|holes|אסור|תפוס|לא נצפ",
+   "lines": 2036,
+   "files": 258,
+   "top_files": [
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation7/outputs/S11_subset150/1.4.json",
+     245
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!investigation7/outputs/S11_subset150/1.4.json",
+     245
+    ],
+    [
+     "investigation7_interim.zip!investigation7/outputs/S11_subset150/1.4.json",
+     245
+    ],
+    [
+     "investigation7/outputs/S11_subset150/1.4.json",
+     245
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/C_scratchpad_files/rt/agg.json",
+     79
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation6/results/aggregate.json",
+     79
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:102: | **\"ללא מרווחים ריקים (Holes)\"** (נרטיב) | ❌ **שקר.** בטווח [min,max] יש ערכים שלא נצפו מעולם: **W: 29, 30, 31; T: 8; y: 12, 14** |"
+  },
+  "B7 נתון גולמי: 1983-04-19 ו־1981-12-22/29": {
+   "regex": "1983-04-19|1981-12-2[29]",
+   "lines": 83,
+   "files": 43,
+   "top_files": [
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/REPORT_corrected_research.md",
+     3
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/results/report_marked.md",
+     3
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation6/results/FULL_stage01.json",
+     3
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!investigation6/results/FULL_stage01.json",
+     3
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!inputs/investigation2_original/examiner_recomputation/REPORT_corrected_research.md",
+     3
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!inputs/investigation2_original/examiner_recomputation/results/report_marked.md",
+     3
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:226: Raw data defect                   = id 8316 (S4, 1983-04-19) not strictly increasing; CSV flags miss it"
+  },
+  "C1 הגדרת כלל מעבר F": {
+   "regex": "x_\\{?t\\+1\\}?\\s*=\\s*F|F\\(x|פונקציית הניווט|navigation|transition|כלל מעבר|memory_[1-4]|mealy|automat",
+   "lines": 5218,
+   "files": 649,
+   "top_files": [
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation3/results/rules.json",
+     343
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!investigation3/results/rules.json",
+     343
+    ],
+    [
+     "investigation3/results/rules.json",
+     343
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation6/results/S11_stage2.json",
+     315
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!investigation6/results/S11_stage2.json",
+     315
+    ],
+    [
+     "investigation6/results/S11_stage2.json",
+     315
+    ]
+   ],
+   "first_md_example": "HANDOFF.md:19: - **לא הושלמו:** שאר יחידות 2.7, סעיף 2.8 (Mealy), סעיף 2.10, ושלבים 3–10."
+  },
+  "C2 מה נשמר לאורך המעבר": {
+   "regex": "preserv|invariant|שמורה|נשמר|z\\s*mod\\s*7|conserv",
+   "lines": 618,
+   "files": 240,
+   "top_files": [
+    [
+     "analysis_scripts/REGISTRY_LOG.md",
+     31
+    ],
+    [
+     "analysis_scripts/expected_logs/math_axioms.txt",
+     9
+    ],
+    [
+     "discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_axioms.txt",
+     9
+    ],
+    [
+     "MANIFEST.txt",
+     8
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/MANIFEST.txt",
+     8
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!MANIFEST.txt",
+     8
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:131: | **‏\"Aut(Δ×K) ≅ Z₂×Z₂\"** | ❌ **שקר מבני.** ב־slack, Δ שקול ל־{s∈ℤ₊⁷ : Σs=31}, וכל תמורה של 7 קואורדינטות ה־slack היא סימטריה שלמה (lattice‑preserving) של הסימפלקס. חבורת הסימטריות של Δ לבדה מכילה עותק של S₇ (סדר 5,040). ‏Z₂×Z₂ היא רק תת־הח"
+  },
+  "C3 מה משתנה: Δz, צעדי סריג, הדרגה, ΔAbc": {
+   "regex": "Δz|\\bdz\\b|delta_z|d_L1|L1_prev|meet_prev|rank_drift|ΔABC|ΔAbc|step|צעד",
+   "lines": 3197,
+   "files": 536,
+   "top_files": [
+    [
+     "analysis_scripts/REGISTRY_LOG.md",
+     69
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation3/results/report_marked.md",
+     43
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!investigation3/results/report_marked.md",
+     43
+    ],
+    [
+     "investigation3/results/report_marked.md",
+     43
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation3/REPORT_investigation3_U1_U2.md",
+     41
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!investigation3/REPORT_investigation3_U1_U2.md",
+     41
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:117: | mean, std(ddof=1), min, max של dz | 5,139.65; 6,499,365.24; −16,189,066; 15,706,594 | זהה | ✅ |"
+  },
+  "C4 מעברי ימים: שלישי↔שבת, מרווחים, משבצות, משטרים": {
+   "regex": "\\bTue\\b|\\bSat\\b|שלישי|שבת|weekday|gap|מרווח|slot|משבצת|regime|משטר|2000-07-08",
+   "lines": 19736,
+   "files": 1115,
+   "top_files": [
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation6/results/FULL_stage01.json",
+     2125
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!investigation6/results/FULL_stage01.json",
+     2125
+    ],
+    [
+     "investigation6/results/FULL_stage01.json",
+     2125
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation6/results/FULL_stage3.json",
+     391
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!investigation6/results/FULL_stage3.json",
+     391
+    ],
+    [
+     "investigation6/results/FULL_stage3.json",
+     391
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:75: ‏A_gap, ‏rank=6, ‏1ᵀA_gap=0, ‏b_gap, ‏b_slack, ‏ΣG=36 ו־ΣS=31 ב־1,749/1,749 שורות וב־2,324,784/2,324,784 שישיות, וגם [0,1,1,1,1,1,0]·G = y−Q ב־1,749/1,749: **✅ הכל אומת.** (אלה זהויות אלגבריות שמתקיימות לכל x, ולכן אינן מלמדות דבר על הנתוני"
+  },
+  "C5 כיוון הזמן: כרונולוגי מול table7 הפוך": {
+   "regex": "chronolog|כרונולוג|table7|reversed|הפוך|אחורה",
+   "lines": 586,
+   "files": 224,
+   "top_files": [
+    [
+     "analysis_scripts/REGISTRY_LOG.md",
+     24
+    ],
+    [
+     "discrete_combinatorial_system/verification/segments_checks_log.txt",
+     15
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation3/results/report5_marked.md",
+     14
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!investigation3/results/report5_marked.md",
+     14
+    ],
+    [
+     "investigation3/results/report5_marked.md",
+     14
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/investigation3/results/structures.json",
+     12
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:35: | אי־רציפות ב־id | ‏33 קפיצות ב־id (למשל 3982→6801), וסדר הקובץ אינו כרונולוגי. לא נפגע דבר כי השיוך למקטע הוא לפי תאריך |"
+  },
+  "C6 טענות המחקר: טענה, הנחה, מסקנה, משפט": {
+   "regex": "claim|טענ|premise|conclusion|מסקנה|theorem|משפט|THM",
+   "lines": 5184,
+   "files": 319,
+   "top_files": [
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/results/report_marked.md",
+     326
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!inputs/investigation2_original/examiner_recomputation/results/report_marked.md",
+     326
+    ],
+    [
+     "examiner_recomputation/results/report_marked.md",
+     326
+    ],
+    [
+     "MOR_complete_export_all_scripts_and_outputs.zip!complete_export/B_repository_files_final_state/inputs_investigation2_original_branch/investigation2_original/examiner_recomputation/results/sources.json",
+     258
+    ],
+    [
+     "MOR_handoff_all_scripts_and_outputs.zip!inputs/investigation2_original/examiner_recomputation/results/sources.json",
+     258
+    ],
+    [
+     "examiner_recomputation/results/sources.json",
+     258
+    ]
+   ],
+   "first_md_example": "AUDIT_REPORT_blind_audit.md:4: **היקף:** כל הטענות בקובץ `submitted_findings/SUBMITTED_FINDINGS.txt` (15 הסעיפים הטכניים, הסעיפים בנרטיב העברי ונספח הנוסחאות) נבדקו מול:"
+  }
+ }
+}

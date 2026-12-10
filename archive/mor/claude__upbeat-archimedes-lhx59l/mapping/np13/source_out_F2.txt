@@ -1,0 +1,14 @@
+
+==== F2a z (colex code) along id: consecutive ups/downs, longest increasing / decreasing subsequence
+   consecutive increases 892 decreases 856
+   LIS 74 LDS 79 (repository M-B184: 74 / 79)
+   x (QWERTY) componentwise: consecutive  <= 322 ; >= 298 ; incomparable 1128
+      longest increasing chain along id: 12 ; longest decreasing chain: 14  (of 1749)
+   m (merged 36D7) componentwise: consecutive  <= 0 ; >= 0 ; incomparable 1748
+      longest increasing chain along id: 1 ; longest decreasing chain: 1  (of 1749)
+   (x, C) product order: consecutive  <= 184 ; >= 180 ; incomparable 1384
+      longest increasing chain along id: 10 ; longest decreasing chain: 10  (of 1749)
+   C (ABC) consecutive: up 757 equal 232 down 759
+   isotone map id -> state (every later id above every earlier): requires a chain of length 1749 -> see the chain lengths above
+
+==== F2b already in the repository: time vs lattice order (investigation5 D_dilworth_mirsky: time_and_lattice 260,162 comparable pairs, height 12, width 475) ; isotone f refuted (M-B191: 109,617 violating of 118,074)

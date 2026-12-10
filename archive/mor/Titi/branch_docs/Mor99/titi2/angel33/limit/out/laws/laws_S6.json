@@ -1,0 +1,282 @@
+{
+ "regime": "S6",
+ "pair_laws": [
+  {
+   "law": "x_{n+1} != x_n (no repeated 6-set)",
+   "checked": 146,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 142,
+   "ctrl_shifts_where_it_also_holds": 142,
+   "status": "holds, but also on decoupled pairs: population property (split)"
+  },
+  {
+   "law": "(x,C)_{n+1} != (x,C)_n",
+   "checked": 146,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 142,
+   "ctrl_shifts_where_it_also_holds": 142,
+   "status": "holds, but also on decoupled pairs: population property (split)"
+  },
+  {
+   "law": "C_{n+1} != C_n",
+   "checked": 146,
+   "exceptions": 4,
+   "counterexamples_first10": [
+    [
+     9135,
+     9136
+    ],
+    [
+     9138,
+     9139
+    ],
+    [
+     9140,
+     9141
+    ],
+    [
+     9249,
+     9250
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "|x_n & x_{n+1}| <= 3 (observed maximum)",
+   "checked": 146,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 142,
+   "ctrl_shifts_where_it_also_holds": 122,
+   "status": "holds, but also on decoupled pairs: population property (split)",
+   "overlap_counts": {
+    "0": 64,
+    "1": 59,
+    "2": 21,
+    "3": 2
+   }
+  },
+  {
+   "law": "|x_n & x_{n+1}| <= 2",
+   "checked": 146,
+   "exceptions": 2,
+   "counterexamples_first10": [
+    [
+     9212,
+     9213
+    ],
+    [
+     9226,
+     9227
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "C_{n+1} not in x_n",
+   "checked": 146,
+   "exceptions": 19,
+   "counterexamples_first10": [
+    [
+     9046,
+     9047
+    ],
+    [
+     9050,
+     9051
+    ],
+    [
+     9103,
+     9104
+    ],
+    [
+     9109,
+     9110
+    ],
+    [
+     9113,
+     9114
+    ],
+    [
+     9125,
+     9126
+    ],
+    [
+     9127,
+     9128
+    ],
+    [
+     9146,
+     9147
+    ],
+    [
+     9202,
+     9203
+    ],
+    [
+     9204,
+     9205
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "C_n not in x_{n+1}",
+   "checked": 146,
+   "exceptions": 33,
+   "counterexamples_first10": [
+    [
+     9046,
+     9047
+    ],
+    [
+     9051,
+     9052
+    ],
+    [
+     9108,
+     9109
+    ],
+    [
+     9115,
+     9116
+    ],
+    [
+     9116,
+     9117
+    ],
+    [
+     9120,
+     9121
+    ],
+    [
+     9128,
+     9129
+    ],
+    [
+     9133,
+     9134
+    ],
+    [
+     9137,
+     9138
+    ],
+    [
+     9141,
+     9142
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "no two consecutive shifted transitions (tr_n=S => tr_{n+1}!=S)",
+   "checked": 146,
+   "exceptions": 13,
+   "counterexamples_first10": [
+    [
+     9135,
+     9136
+    ],
+    [
+     9136,
+     9137
+    ],
+    [
+     9217,
+     9218
+    ],
+    [
+     9224,
+     9225
+    ],
+    [
+     9238,
+     9239
+    ],
+    [
+     9239,
+     9240
+    ],
+    [
+     9240,
+     9241
+    ],
+    [
+     9241,
+     9242
+    ],
+    [
+     9313,
+     9314
+    ],
+    [
+     9314,
+     9315
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "an off-slot record is followed by an on-slot record",
+   "checked": 146,
+   "exceptions": 5,
+   "counterexamples_first10": [
+    [
+     9136,
+     9137
+    ],
+    [
+     9239,
+     9240
+    ],
+    [
+     9240,
+     9241
+    ],
+    [
+     9241,
+     9242
+    ],
+    [
+     9314,
+     9315
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  }
+ ],
+ "id_law": {
+  "law": "id_{n+1} = id_n + 1 inside a calendar year (YYNN period) / always (running counter from id 1035, 1999-08-31)",
+  "checked": 146,
+  "exceptions": [],
+  "holds": true
+ },
+ "h_values": [
+  5,
+  6,
+  7,
+  8,
+  9,
+  14
+ ],
+ "class_pairs": {
+  "P->P": 5,
+  "P->R": 7,
+  "R->P": 7,
+  "R->R": 127
+ },
+ "max_records_per_Sat_Fri_week": 1,
+ "slots_per_week": 1,
+ "weeks_with_more_than_slots+1": []
+}

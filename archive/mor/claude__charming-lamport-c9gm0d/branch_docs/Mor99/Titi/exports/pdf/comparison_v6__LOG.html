@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>comparison_v6__LOG</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1
+id="יומן-רישום-ומעקב-comparison_v6-השוואה-בין-investigation8_v6-שלי-לבין-geometric_study4_time_layer_v6">יומן
+רישום ומעקב: comparison_v6 (השוואה בין investigation8_v6 שלי לבין
+geometric_study/4_time_layer_v6)</h1>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>תאריך</th>
+<th>פעולה</th>
+<th>תוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2026-11-22</td>
+<td>התקבלו 9 קבצים. הועתקו ל-<code>other/</code> בשמות המקוריים, בלי
+קידומת ההעלאה</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2026-11-22</td>
+<td>השוואה בייט אחר בייט מול <code>geometric_study/</code>: הקבצים
+1_hull_certificate (‏py ו-json), ‏2_verify (‏py ו-txt), ‏3_space_identity
+(‏py ו-txt)</td>
+<td><strong>כולם זהים</strong> לקבצים שכבר נותחו בשלב הראשון
+(geometric_study/SUMMARY.md)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2026-11-22</td>
+<td><code>config.json</code>: זהה לקודם, בתוספת הבלוק
+<code>section_4_v6</code>. ה-sha256 שלו <code>c844ff99…</code> מצוטט
+בשורה 1 של <code>4_time_layer_v6.txt</code></td>
+<td>שרשרת המשמורת תקינה</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2026-11-22</td>
+<td>הקודקודים של התעודה (79) זהים לקודקודים של
+<code>investigation8_v4/out/03_P128.json</code>, שעליו נשען v6 שלי</td>
+<td>אותו P_128</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>2026-11-22</td>
+<td>קראתי את <code>4_time_layer_v6.py</code> במלואו (612 שורות). מהפלט
+(5,824 שורות) חילצתי את סעיפים 4.6–4.11</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>2026-11-22</td>
+<td>ספרתי את 158 ההפרדות שלהם לפי גודל הצד הקטן</td>
+<td><strong>156 מתוך 158 עם צד שמכיל פחות מ-9 נקודות</strong>, רובן
+נקודה אחת. רק 2 הפרדות הן 9 מול 9</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>2026-11-22</td>
+<td><code>investigation8_v6/code/09_fine_classes.py</code>: בדיקה מדויקת
+על 22 המחלקות, עם סף לכל צד</td>
+<td>שחזור בלתי-תלוי <strong>בדיוק</strong> של 4 הקונוסים (Mon→Sat 9,
+‏Sat→Mon 9, ‏Thu→Tue 9, ‏Sat→Thu 12) ושל 2 הפרדות הצעדים (9 מול 9)
+שלהם</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>2026-11-22</td>
+<td>נכתב <code>COMPARISON.md</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>2026-11-22</td>
+<td>השלמת היומן, בעקבות שאלה של בעלת המחקר: מצאי מלא של 9 הקבצים, של
+זוגות קוד↔︎פלט ושל הדו”ח, עם sha256 (16 תווים ראשונים), גודל ותפקיד</td>
+<td>נוסף למטה</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מצאי-9-הקבצים-שהתקבלו-תיקייה-other">מצאי: 9 הקבצים שהתקבלו
+(תיקייה <code>other/</code>)</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>קובץ</th>
+<th>סוג</th>
+<th>sha256</th>
+<th>גודל (בתים)</th>
+<th>זוג</th>
+<th>מצב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>1_hull_certificate.py</code></td>
+<td>קוד</td>
+<td><code>450d342cb69b37ee</code></td>
+<td>16,291</td>
+<td>→ 2</td>
+<td>זהה ל-<code>geometric_study/</code> (נותח בשלב 1)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>1_hull_certificate.json</code></td>
+<td>פלט (תעודת P_128)</td>
+<td><code>955447d6546d6f0d</code></td>
+<td>99,422</td>
+<td>← 1</td>
+<td>זהה. 79 קודקודים, זהים
+ל-<code>investigation8_v4/out/03_P128.json</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>2_verify_certificate.py</code></td>
+<td>קוד</td>
+<td><code>467c83eae81f0b19</code></td>
+<td>16,311</td>
+<td>→ 4</td>
+<td>זהה (נותח בשלב 1)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>2_verify_certificate.txt</code></td>
+<td>פלט</td>
+<td><code>6815aed37a318474</code></td>
+<td>2,885</td>
+<td>← 3</td>
+<td>זהה. כל הבדיקות עוברות (lrs, ‏cdd, ‏Normaliz, Ehrhart)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>3_space_identity.py</code></td>
+<td>קוד</td>
+<td><code>46aeb1d143efdc83</code></td>
+<td>9,370</td>
+<td>→ 6</td>
+<td>זהה (נותח בשלב 1)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>3_space_identity.txt</code></td>
+<td>פלט</td>
+<td><code>4068c678c12da0d7</code></td>
+<td>2,301</td>
+<td>← 5</td>
+<td>זהה. ‏A1–E8 עוברות</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>4_time_layer_v6.py</code></td>
+<td>קוד (<strong>חדש</strong>)</td>
+<td><code>b64522259fef4eba</code></td>
+<td>52,740</td>
+<td>→ 8</td>
+<td>נקרא במלואו (612 שורות). ניתוח ב-<code>COMPARISON.md</code>
+§1–5</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>4_time_layer_v6.txt</code></td>
+<td>פלט (<strong>חדש</strong>)</td>
+<td><code>372bcfd54a1fdfa5</code></td>
+<td>881,602</td>
+<td>← 7</td>
+<td>5,824 שורות. חולצו סעיפים 4.6–4.11 וההכרעה (שורה 1671: “NOT CASE
+A”). ריצה של 643 שניות</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>config.json</code></td>
+<td>תצורה (<strong>מעודכן</strong>)</td>
+<td><code>c844ff9946146683</code></td>
+<td>7,764</td>
+<td>קלט ל-7</td>
+<td>הקודם בתוספת <code>section_4_v6</code>. ה-sha תואם לשורה 1 של קובץ
+8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>מה כל פלט חדש מכיל (קובץ 8):</strong> - <strong>סעיף
+1:</strong> אימות האובייקטים מתוך הנתונים הגולמיים. - <strong>סעיף
+3A–3C:</strong> גאומטריה, וקטורים, Φ ו-Ψ. - <strong>4.1:</strong>
+קואורדינטות הזמן. - <strong>4.2b:</strong> בדיקת סדר מול סריג
+בתוויות-מחדש. - <strong>4.3:</strong> תומכים. - <strong>4.4:</strong>
+יחס מעברי הפאות (לא פונקציה). - <strong>4.5:</strong> שילוש placing. -
+<strong>4.6:</strong> קליפות. 15/21 זוגות מצבים נחתכים, ובצעדים 82/231
+זוגות נחתכים ו-12 הכלות. - <strong>4.7:</strong> הפרדות: 6/21, ‏1/63,
+‏149/231, ‏2/22, ‏0/1. - <strong>4.8:</strong> קונוסים. -
+<strong>4.9:</strong> כלל ההכרעה. - <strong>4.10:</strong> אימות L1–L4
+על D, ו-227 צמצומי Θ. - <strong>4.11:</strong> הכרעה, 117 אילוצים: 113
+הפרדות ו-4 קונוסים.</p>
+<h2 id="מצאי-הצד-שלי-בהשוואה-investigation8_v6">מצאי: הצד שלי בהשוואה
+(<code>investigation8_v6/</code>)</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קוד</th>
+<th>sha256</th>
+<th>פלט</th>
+<th>sha256</th>
+<th>מה מחושב</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>common.py</code></td>
+<td><code>30f2e2504d749862</code></td>
+<td>—</td>
+<td>—</td>
+<td>טעינה, LP מדויק, חלקי זמן, תתי-קטעים</td>
+</tr>
+<tr class="even">
+<td><code>01_time.py</code></td>
+<td><code>30370234868388e7</code></td>
+<td><code>out/01_time.json</code></td>
+<td><code>fabb2e2a91c1587a</code></td>
+<td>זהות h, ‏22 מחלקות, 7 מעברים עם h≥7</td>
+</tr>
+<tr class="odd">
+<td><code>02_supports.py</code></td>
+<td><code>83c079614f06b619</code></td>
+<td><code>out/02_supports.json</code></td>
+<td><code>62c1cbeaa3dd68fc</code></td>
+<td>תומכים, הדרות ופריטים בלעדיים, עם 9 תתי-קטעים</td>
+</tr>
+<tr class="even">
+<td><code>03_separation_hulls.py</code></td>
+<td><code>781edecc3cfc9946</code></td>
+<td><code>out/03_separation_hulls.json</code></td>
+<td><code>c50e64cd754247a1</code></td>
+<td>63+31+3 חלוקות, סף לכל צד, הכלות</td>
+</tr>
+<tr class="odd">
+<td><code>04_cones.py</code></td>
+<td><code>47f2e10feaecedcb</code></td>
+<td><code>out/04_cones.json</code></td>
+<td><code>e52564a80ad9dfa6</code></td>
+<td>קונוסים על 6 חלקים</td>
+</tr>
+<tr class="even">
+<td>— (גרסה קודמת של 04)</td>
+<td>—</td>
+<td><code>out/04_cones_22classes_descriptive.json</code></td>
+<td><code>5aea57e04dcacc98</code></td>
+<td>קונוסים על 22 מחלקות (תיאורי)</td>
+</tr>
+<tr class="odd">
+<td><code>05_theta.py</code></td>
+<td><code>d4840dba089ca4ac</code></td>
+<td><code>out/05_theta.json</code></td>
+<td><code>2ffbccabf550e3c5</code></td>
+<td>הדרות Θ בהקשר (חלק, j_n)</td>
+</tr>
+<tr class="even">
+<td><code>06_decision.py</code></td>
+<td><code>7091f22bdcfa9f40</code></td>
+<td><code>out/06_decision.json</code></td>
+<td><code>b4e727a41f9c7bb9</code></td>
+<td>הכרעה מכנית (C)</td>
+</tr>
+<tr class="odd">
+<td><code>07_pigeonhole.py</code></td>
+<td><code>3af9a4c55d87d62c</code></td>
+<td><code>out/07_pigeonhole.json</code></td>
+<td><code>f5e3fbc272a64bf6</code></td>
+<td>כפייה מעוצמה (307/307)</td>
+</tr>
+<tr class="even">
+<td><code>08_gate.py</code></td>
+<td><code>14dc987a3159037f</code></td>
+<td><code>out/08_gate.json</code></td>
+<td><code>65223bd380701c2e</code></td>
+<td>כלל השער, הכרעה A</td>
+</tr>
+<tr class="odd">
+<td><code>09_fine_classes.py</code></td>
+<td><code>3ca81e32e9a5cb67</code></td>
+<td><code>out/09_fine_classes.json</code></td>
+<td><code>be5d7a058cd96aaa</code></td>
+<td>22 מחלקות עם סף לכל צד: 4 קונוסים ו-2 הפרדות, כלומר B</td>
+</tr>
+<tr class="even">
+<td><code>config_v6.json</code></td>
+<td><code>e55daad742f09b03</code></td>
+<td>—</td>
+<td>—</td>
+<td>תצורת ההכרעה</td>
+</tr>
+<tr class="odd">
+<td><code>superseded_05_theta_trans.py</code></td>
+<td><code>cfb3383a75965a88</code></td>
+<td><code>out/superseded_*</code> (3 קבצים)</td>
+<td>—</td>
+<td>העיצוב הקודם עם חסמי מנייה (לא בהכרעה)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מצאי-דוחות">מצאי: דוחות</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>דוח</th>
+<th>sha256</th>
+<th>גודל</th>
+<th>תוכן</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>comparison_v6/COMPARISON.md</code></td>
+<td><code>f0c3026094d8277c</code></td>
+<td>11,602</td>
+<td>ההשוואה: מה חושב, מושאי מחקר, מה ניסו לגלות, פערים, איזה קוד עדיף,
+החלטות שנדרשות</td>
+</tr>
+<tr class="even">
+<td><code>investigation8_v6/REPORT.md</code></td>
+<td><code>8e3607d364695e9d</code></td>
+<td>12,208</td>
+<td>הדו”ח של v6 (§0–5)</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

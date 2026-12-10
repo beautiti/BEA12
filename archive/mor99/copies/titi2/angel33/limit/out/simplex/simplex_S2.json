@@ -1,0 +1,99 @@
+{
+ "regime": "S2",
+ "type": "II",
+ "n": 3,
+ "dim_parts_k": 7,
+ "sum_S": 30,
+ "lattice_points_Delta": 1947792,
+ "possible_steps_x_part": 1037005243,
+ "possible_steps_total": 15555078645,
+ "transitions": 2,
+ "distinct_observed_steps": 2,
+ "repeated_steps": [],
+ "negation_closed_pairs": 0,
+ "step_size_half_L1": {
+  "max": 23,
+  "min": 20,
+  "bound_S": 30
+ },
+ "lattice_rank": 2,
+ "lattice_dim": 7,
+ "lattice_index": null,
+ "first_transition_index_full_lattice": null,
+ "first_transition_id_full_lattice": null,
+ "zero_count_distribution": {
+  "1": 2,
+  "2": 1
+ },
+ "zero_coordinate_counts": {
+  "0": 0,
+  "1": 1,
+  "2": 0,
+  "3": 1,
+  "4": 0,
+  "5": 0,
+  "6": 2
+ },
+ "face_transition_counts(|Z_n|,|Z_n+1|)": {
+  "1->2": 1,
+  "2->1": 1
+ },
+ "steps_staying_on_a_common_face": {
+  "observed": 0,
+  "ctrl_min": null,
+  "ctrl_max": null,
+  "ctrl_valid_shifts": 0
+ },
+ "steps_changing_zero_set": 2,
+ "C_boundary(C=1 or C=K)": 2,
+ "step_determination": {
+  "m_n": {
+   "classes": 2,
+   "transitions": 2,
+   "injective": true,
+   "D": 0,
+   "contra_classes": 0,
+   "ctrl_zero_shifts": 0,
+   "ctrl_valid_shifts": 0,
+   "verdict": "split closure"
+  },
+  "Z_n": {
+   "classes": 2,
+   "transitions": 2,
+   "injective": true,
+   "D": 0,
+   "contra_classes": 0,
+   "ctrl_zero_shifts": 0,
+   "ctrl_valid_shifts": 0,
+   "verdict": "split closure"
+  },
+  "(Z_n,phi_n+1,h_n,cls_n)": {
+   "classes": 2,
+   "transitions": 2,
+   "injective": true,
+   "D": 0,
+   "contra_classes": 0,
+   "ctrl_zero_shifts": 0,
+   "ctrl_valid_shifts": 0,
+   "verdict": "split closure"
+  },
+  "(phi_n+1,h_n,cls_n)": {
+   "classes": 1,
+   "transitions": 2,
+   "injective": false,
+   "D": 1,
+   "contra_classes": 1,
+   "verdict": "does not determine"
+  },
+  "(m_n,phi_n+1,h_n,cls_n)": {
+   "classes": 2,
+   "transitions": 2,
+   "injective": true,
+   "D": 0,
+   "contra_classes": 0,
+   "ctrl_zero_shifts": 0,
+   "ctrl_valid_shifts": 0,
+   "verdict": "split closure"
+  }
+ }
+}

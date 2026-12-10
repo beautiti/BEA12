@@ -1,0 +1,288 @@
+8bc276e | 2026-12-01 10:05:08 +0000 | Claude | 17: critic agent report (verbatim) and the exact prompt sent
+
+A	unified_units/17_CRITIC_PROMPT_SENT.txt
+A	unified_units/17_CRITIC_REPORT_raw.docx
+A	unified_units/17_CRITIC_REPORT_raw.md
+695913b | 2026-12-01 10:03:46 +0000 | Claude | 16: blind replication comparison (all identical; one bug in blind fiber: missing C'<=7)
+
+A	unified_units/16_BLIND_REPLICATION_COMPARISON.docx
+A	unified_units/16_BLIND_REPLICATION_COMPARISON.md
+A	unified_units/BLIND/SPEC_FOR_BLIND_AGENT.md
+A	unified_units/BLIND/work/REPORT.md
+A	unified_units/BLIND/work/RESULTS.json
+A	unified_units/BLIND/work/common.py
+A	unified_units/BLIND/work/defs.json
+A	unified_units/BLIND/work/defs.py
+A	unified_units/BLIND/work/p1cycle.json
+A	unified_units/BLIND/work/p1cycle.py
+A	unified_units/BLIND/work/p2fiber.json
+A	unified_units/BLIND/work/p2fiber.py
+A	unified_units/BLIND/work/p3ext.json
+A	unified_units/BLIND/work/p3ext.py
+A	unified_units/BLIND/work/report.py
+A	unified_units/BLIND/work_fixed/REPORT.md
+A	unified_units/BLIND/work_fixed/RESULTS.json
+A	unified_units/BLIND/work_fixed/common.py
+A	unified_units/BLIND/work_fixed/defs.json
+A	unified_units/BLIND/work_fixed/defs.py
+A	unified_units/BLIND/work_fixed/p1cycle.json
+A	unified_units/BLIND/work_fixed/p1cycle.py
+A	unified_units/BLIND/work_fixed/p2fiber.json
+A	unified_units/BLIND/work_fixed/p2fiber.py
+A	unified_units/BLIND/work_fixed/p3ext.json
+A	unified_units/BLIND/work_fixed/p3ext.py
+A	unified_units/BLIND/work_fixed/report.py
+6ecc2a3 | 2026-12-01 09:47:24 +0000 | Claude | 15: full spec execution (clause-to-code table, cls split, 613/1889, BM/ranks, f_valid edge/interior, P1 with 233 outside cls)
+
+A	unified_units/15_FULL_SPEC_EXECUTION.docx
+A	unified_units/15_FULL_SPEC_EXECUTION.html
+A	unified_units/15_FULL_SPEC_EXECUTION.md
+A	unified_units/LOCKED/complete_spec.py
+A	unified_units/LOCKED/ctrl_p1.txt
+A	unified_units/LOCKED/out_complete_spec.md
+A	unified_units/LOCKED/out_p1_locked.md
+A	unified_units/LOCKED/p1_locked.py
+65fb5cf | 2026-12-01 09:25:57 +0000 | Claude | 14: run under updated locked parameters (P3-ext.1/.2/.3, P2-fiber), all controls pass
+
+A	unified_units/14_LOCKED_PARAMS_REPORT.docx
+A	unified_units/14_LOCKED_PARAMS_REPORT.html
+A	unified_units/14_LOCKED_PARAMS_REPORT.md
+A	unified_units/LOCKED/ctrl_p2.txt
+A	unified_units/LOCKED/ctrl_p3e13.txt
+A	unified_units/LOCKED/ctrl_p3e2.txt
+A	unified_units/LOCKED/out_p2_locked.md
+A	unified_units/LOCKED/out_p3e13_locked.md
+A	unified_units/LOCKED/out_p3e2_locked.md
+A	unified_units/LOCKED/p2_locked.py
+A	unified_units/LOCKED/p3e13_locked.py
+A	unified_units/LOCKED/p3e2_locked.py
+A	unified_units/LOCKED/solvers.py
+c8a0513 | 2026-12-01 01:26:17 +0000 | Claude | 13: spec-to-code trace for run 12 (file:line), open decisions
+
+A	unified_units/13_SPEC_TRACE.docx
+A	unified_units/13_SPEC_TRACE.md
+12c596a | 2026-12-01 01:19:39 +0000 | Claude | 10: heb_day k=13 proof verified
+
+M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.docx
+M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.html
+M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.md
+10daf30 | 2026-12-01 01:19:28 +0000 | Claude | Update run outputs (heb_day proof check, regenerated p3ext output)
+
+M	unified_units/CAL_params/log_cal13.txt
+M	unified_units/CAL_params/out_check.txt
+87c9eb9 | 2026-12-01 01:18:59 +0000 | Claude | 12: exact-spec rerun of P3-ext, P2-fiber, P1-cycle (P3-ext.2 control fails under full-recovery criterion; S11 result withheld)
+
+A	unified_units/12_EXACT_SPEC_REPORT.docx
+A	unified_units/12_EXACT_SPEC_REPORT.html
+A	unified_units/12_EXACT_SPEC_REPORT.md
+A	unified_units/EXT/ctrl_exact_p2p1.txt
+A	unified_units/EXT/ctrl_exact_p3.txt
+A	unified_units/EXT/exact_spec.py
+A	unified_units/EXT/exact_spec_p2p1.py
+A	unified_units/EXT/out_exact_spec_p2p1.md
+A	unified_units/EXT/out_exact_spec_p3.md
+565bf27 | 2026-12-01 01:12:19 +0000 | Claude | Terminology: replace prediction wording with deterministic terms in 06, 07, 10
+
+M	unified_units/06_GAP_INDEX_PACKAGE.docx
+M	unified_units/06_GAP_INDEX_PACKAGE.html
+M	unified_units/06_GAP_INDEX_PACKAGE.md
+M	unified_units/07_T4_T1B_RERUN_AND_CHECKS.docx
+M	unified_units/07_T4_T1B_RERUN_AND_CHECKS.html
+M	unified_units/07_T4_T1B_RERUN_AND_CHECKS.md
+M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.docx
+M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.html
+M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.md
+M	unified_units/REPEATS/build10.py
+b402a7a | 2026-12-01 00:22:28 +0000 | Claude | 11: P3-ext (LCG/QCG/GF(2) per regime), P2-fiber (valid fibers, choice rules), P1-cycle (cyclic calendar keys), all with planted controls
+
+A	unified_units/11_EXT_P3_P2_P1_REPORT.docx
+A	unified_units/11_EXT_P3_P2_P1_REPORT.html
+A	unified_units/11_EXT_P3_P2_P1_REPORT.md
+A	unified_units/CAL_params/k13_B_heb_day_v2_full_constr-on_sb-on_cadical153.cnf.gz
+A	unified_units/CAL_params/k13_B_heb_day_v2_full_constr-on_sb-on_cadical153.drat.gz
+M	unified_units/CAL_params/log_cal13.txt
+M	unified_units/CAL_params/out_check.txt
+A	unified_units/EXT/common_ext.py
+A	unified_units/EXT/ctrl_p1cycle.txt
+A	unified_units/EXT/ctrl_p2fiber.txt
+A	unified_units/EXT/ctrl_p3ext.txt
+A	unified_units/EXT/out_p1cycle.md
+A	unified_units/EXT/out_p2fiber.md
+A	unified_units/EXT/out_p3ext.md
+A	unified_units/EXT/p1cycle.py
+A	unified_units/EXT/p2fiber.py
+A	unified_units/EXT/p3ext.py
+2c74512 | 2026-12-01 00:08:05 +0000 | Claude | Calendar-parameter k=13: further results and proof checks
+
+M	unified_units/CAL_params/out_check.txt
+5989940 | 2026-12-01 00:07:33 +0000 | Claude | 10: proof-status column fixed
+
+M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.docx
+M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.html
+M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.md
+M	unified_units/CAL_params/k13_B_metonic_year_v2_full_constr-on_sb-on_cadical153.cnf.gz
+A	unified_units/CAL_params/k13_B_metonic_year_v2_full_constr-on_sb-on_cadical153.drat.gz
+M	unified_units/CAL_params/log_cal13.txt
+M	unified_units/CAL_params/out_check.txt
+M	unified_units/REPEATS/build10.py
+547b082 | 2026-12-01 00:07:11 +0000 | Claude | 10: real-repetition tests, boundary/interior, operators per transition type (affine, LCG, modulus recovery) with positive controls; calendar parameters; decidability boundary
+
+A	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.docx
+A	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.html
+A	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.md
+A	unified_units/CAL_params/k13_B_heb_month_no(Nisan=1)_v2_full_constr-on_sb-on_cadical153.cnf.gz
+A	unified_units/CAL_params/k13_B_heb_month_no(Nisan=1)_v2_full_constr-on_sb-on_cadical153.drat.gz
+A	unified_units/CAL_params/k13_B_metonic_year_v2_full_constr-on_sb-on_cadical153.cnf.gz
+A	unified_units/CAL_params/k13_B_rosh_hashana_weekday_v2_full_constr-on_sb-on_cadical153.cnf.gz
+A	unified_units/CAL_params/k13_B_rosh_hashana_weekday_v2_full_constr-on_sb-on_cadical153.drat.gz
+M	unified_units/CAL_params/k13_B_year_kind_v2_full_constr-on_sb-on_cadical153.drat.gz
+A	unified_units/CAL_params/k13_B_year_length_v2_full_constr-on_sb-on_cadical153.cnf.gz
+A	unified_units/CAL_params/k13_B_year_length_v2_full_constr-on_sb-on_cadical153.drat.gz
+M	unified_units/CAL_params/log_cal13.txt
+M	unified_units/CAL_params/out_check.txt
+A	unified_units/REPEATS/build10.py
+A	unified_units/REPEATS/out_repeats.md
+A	unified_units/REPEATS/repeats.py
+1a3a033 | 2026-11-30 23:59:47 +0000 | Claude | Calendar-parameter k=13: B_year_kind result
+
+A	unified_units/CAL_params/k13_B_year_kind_v2_full_constr-on_sb-on_cadical153.cnf.gz
+A	unified_units/CAL_params/k13_B_year_kind_v2_full_constr-on_sb-on_cadical153.drat.gz
+M	unified_units/CAL_params/log_cal13.txt
+b75f595 | 2026-11-30 23:59:28 +0000 | Claude | Calendar-parameter k=13: B_leap proof verified
+
+M	unified_units/CAL_params/out_check.txt
+2807920 | 2026-11-30 23:58:29 +0000 | Claude | Calendar-parameter k=13 runs: interim log and proofs
+
+A	unified_units/CAL_params/k13_B_leap_v2_full_constr-on_sb-on_cadical153.cnf.gz
+A	unified_units/CAL_params/k13_B_leap_v2_full_constr-on_sb-on_cadical153.drat.gz
+M	unified_units/CAL_params/log_cal13.txt
+1c8db36 | 2026-11-30 23:58:17 +0000 | Claude | Calendar-parameter tests: FD, affine GF(7)/Q, k=13 Mealy runs (in progress)
+
+A	unified_units/CAL_params/cal_fd.py
+A	unified_units/CAL_params/log_cal13.txt
+A	unified_units/CAL_params/out_cal_fd.md
+A	unified_units/CAL_params/out_check.txt
+A	unified_units/CAL_params/runcal.sh
+A	unified_units/CAL_params/t4_cal13.py
+ba594f4 | 2026-11-30 23:53:20 +0000 | Claude | 08: no-symmetry-breaking k=13 proof verified; export
+
+A	unified_units/08_T4_k13_EXACT_PROOF.docx
+A	unified_units/08_T4_k13_EXACT_PROOF.html
+M	unified_units/08_T4_k13_EXACT_PROOF.md
+M	unified_units/T4_rerun/checker/out_check_k13.txt
+M	unified_units/T4_rerun/log_v0_full.txt
+M	unified_units/T4_rerun/log_v2_full.txt
+M	unified_units/T4_rerun/log_v2_split.txt
+d47abe2 | 2026-11-30 23:47:55 +0000 | Claude | 09: colex vs lex and D vs S space check; correct labels in 05
+
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.docx
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.html
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
+A	unified_units/09_SPACES_ORDER_CHECK.docx
+A	unified_units/09_SPACES_ORDER_CHECK.html
+A	unified_units/09_SPACES_ORDER_CHECK.md
+M	unified_units/T4_rerun/log_v0_split.txt
+A	unified_units/T4_rerun/out_space_check.txt
+A	unified_units/T4_rerun/space_check.py
+6ff98ac | 2026-11-30 23:32:15 +0000 | Claude | 08: T4 k=13 exact spec runs, DRAT proofs and independent RUP checker (no-SB check pending)
+
+A	unified_units/08_T4_k13_EXACT_PROOF.md
+A	unified_units/T4_rerun/build08.py
+A	unified_units/T4_rerun/checker/out_check_k13.txt
+A	unified_units/T4_rerun/checker/rupcheck
+A	unified_units/T4_rerun/checker/rupcheck.c
+A	unified_units/T4_rerun/checker/t1.cnf
+A	unified_units/T4_rerun/checker/t1.drat
+A	unified_units/T4_rerun/checker/t2.cnf
+A	unified_units/T4_rerun/checker/t2.drat
+A	unified_units/T4_rerun/k13_v0_split_constr-off_sb-off_cadical153.cnf.gz
+A	unified_units/T4_rerun/k13_v0_split_constr-off_sb-off_cadical153.drat.gz
+A	unified_units/T4_rerun/k13_v0_split_constr-off_sb-on_cadical153.cnf.gz
+A	unified_units/T4_rerun/k13_v0_split_constr-off_sb-on_cadical153.drat.gz
+A	unified_units/T4_rerun/k13_v2_full_constr-on_sb-on_cadical153.cnf.gz
+A	unified_units/T4_rerun/k13_v2_full_constr-on_sb-on_cadical153.drat.gz
+A	unified_units/T4_rerun/k13_v2_split_constr-on_sb-on_cadical153.cnf.gz
+A	unified_units/T4_rerun/k13_v2_split_constr-on_sb-on_cadical153.drat.gz
+M	unified_units/T4_rerun/log_k13_exact.txt
+M	unified_units/T4_rerun/log_v0_full.txt
+M	unified_units/T4_rerun/log_v0_split.txt
+M	unified_units/T4_rerun/log_v2_full.txt
+M	unified_units/T4_rerun/log_v2_split.txt
+08457b3 | 2026-11-30 23:09:04 +0000 | Claude | T4 k=13 exact run script (calendar B input, output constraints, freeze, symmetry breaking, DRAT proof) and log (in progress)
+
+A	unified_units/T4_rerun/log_k13_exact.txt
+A	unified_units/T4_rerun/run13.sh
+A	unified_units/T4_rerun/t4_exact13.py
+dd49ded | 2026-11-30 23:02:22 +0000 | Claude | 07: T4 rerun with symmetry breaking (k=13 decided UNSAT), T1B/N_J1 on bounded space with B classes, memory/cones/hidden-state/232 checks (interim)
+
+A	unified_units/07_T4_T1B_RERUN_AND_CHECKS.docx
+A	unified_units/07_T4_T1B_RERUN_AND_CHECKS.html
+A	unified_units/07_T4_T1B_RERUN_AND_CHECKS.md
+A	unified_units/T4_rerun/build07.py
+A	unified_units/T4_rerun/cones.py
+A	unified_units/T4_rerun/control_records.csv
+A	unified_units/T4_rerun/hidden.py
+A	unified_units/T4_rerun/log_t1b_B.txt
+A	unified_units/T4_rerun/log_v0_full.txt
+A	unified_units/T4_rerun/log_v0_split.txt
+A	unified_units/T4_rerun/log_v2_full.txt
+A	unified_units/T4_rerun/log_v2_split.txt
+A	unified_units/T4_rerun/out_cones.txt
+A	unified_units/T4_rerun/out_hidden.txt
+A	unified_units/T4_rerun/run.sh
+A	unified_units/T4_rerun/t1b_B.py
+A	unified_units/T4_rerun/t4_control.py
+A	unified_units/T4_rerun/t4_sb.py
+785f4fc | 2026-11-30 21:26:03 +0000 | Claude | 06: add HTML and DOCX exports
+
+A	unified_units/06_GAP_INDEX_PACKAGE.docx
+A	unified_units/06_GAP_INDEX_PACKAGE.html
+be6f3f9 | 2026-11-30 21:25:53 +0000 | Claude | 06: gap index package (per-index calendar B classification, values/encoding, T4/T1B exact status, families) + full CSVs
+
+A	unified_units/06_GAP_INDEX_PACKAGE.md
+A	unified_units/06_records_full.csv
+A	unified_units/06_transitions_full.csv
+5229b17 | 2026-11-30 21:20:13 +0000 | Claude | 05: add section Y (id status, epistemics, decisions, selection rule g, transition formulas); re-export
+
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.docx
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.html
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
+75f7596 | 2026-11-30 21:06:34 +0000 | Claude | 05: add section T (input/output, metrics, information flow, automaton/delta, algorithm); re-export
+
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.docx
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.html
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
+b41c551 | 2026-11-30 21:04:10 +0000 | Claude | 05: add section H (decision making, bit budget, crypto, automaton); re-export HTML/DOCX
+
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.docx
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.html
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
+cc5c896 | 2026-11-30 20:56:35 +0000 | Claude | 05: DOCX with RTL
+
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.docx
+7a4086a | 2026-11-30 20:56:27 +0000 | Claude | 05: add section Y (convexity, selection rule, next step/transition/state); export HTML and DOCX
+
+A	unified_units/05_UNIT_MAP_ALL_INFORMATION.docx
+A	unified_units/05_UNIT_MAP_ALL_INFORMATION.html
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
+d791a57 | 2026-11-30 20:48:01 +0000 | Claude | 05: add section X (coupling, maps, space-reduction sizes) with computed checks
+
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
+8656e54 | 2026-11-30 20:04:11 +0000 | Claude | 05: fix unit count (166)
+
+M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
+9ac2884 | 2026-11-30 20:03:58 +0000 | Claude | unified_units/05: complete unit map of reviewer text and user facts (units, domains, repeats, missing formulas)
+
+A	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
+a0ef39e | 2026-11-30 19:36:57 +0000 | Claude | unified_units/04: full section-by-section integration of reviewer text and user facts; 232=232 decided from data; bounded space counts
+
+A	unified_units/04_REVIEWER_INTEGRATION_FULL.md
+c3aa0fd | 2026-11-30 18:07:00 +0000 | Claude | unified_units v2: per-unit impact of new info (bounds, DOF, time law, hour, id) on both documents; new units/gaps; answers and full mapping
+
+A	unified_units/01_POSITIVE_UNITS_v2.md
+A	unified_units/02_GAP_UNITS_v2.md
+A	unified_units/03_ANSWERS_AND_MAPPING_v2.md
+d9fc6d0 | 2026-11-30 14:40:57 +0000 | Claude | unified_units: positive-only and gap-only information unit documents
+
+A	unified_units/01_POSITIVE_UNITS.md
+A	unified_units/02_GAP_UNITS.md

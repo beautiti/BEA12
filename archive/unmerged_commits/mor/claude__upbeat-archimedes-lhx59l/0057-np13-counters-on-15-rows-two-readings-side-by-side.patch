@@ -1,0 +1,66 @@
+From 8f9937a4d9107f078b88238f1b44d96e92617589 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 14:13:19 +0000
+Subject: [PATCH 57/72] np13: counters on 15 rows, two readings side by side
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/np13/np13_counters_15.py      | 21 +++++++++++++++++++++
+ mapping/np13/np13_counters_15_out.txt | 16 ++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 mapping/np13/np13_counters_15.py
+ create mode 100644 mapping/np13/np13_counters_15_out.txt
+
+diff --git a/mapping/np13/np13_counters_15.py b/mapping/np13/np13_counters_15.py
+new file mode 100644
+index 0000000..2eca55e
+--- /dev/null
++++ b/mapping/np13/np13_counters_15.py
+@@ -0,0 +1,21 @@
++"""NP13 — the counters, on 15 rows, under two readings, side by side. Nothing is decided.
++Input: the same file the source script reads (hidden.py line 2), copy in this repo:
++  branch_docs/Mor/serene-meitner-ufbwlj/unified_units/06_records_full.csv  (cls column as written there).
++Reading 1 — the source code (T4_rerun/hidden.py, lines 4-6, verbatim logic):
++  mu_n = (added_sofar, replaced_sofar), cumulative from S11 n=0, no reset, record n included.
++Reading 2 — MINE (assumption, not in any source): tau_{n+1} := cls of record n+1; H_n := records 0..n;
++  index k_{n+1} = k_n + 1[tau_{n+1} in {added, replaced}], k_0 = 1[cls_0 != regular].
++"""
++import csv, sys
++P='../../branch_docs/Mor/serene-meitner-ufbwlj/unified_units/06_records_full.csv'
++R=list(csv.DictReader(open(P,encoding='utf-8-sig')))
++N=int(sys.argv[1]) if len(sys.argv)>1 else 15
++a=r_=0; cnt=[]                                   # Reading 1: hidden.py lines 4-6
++for r in R:
++    a+=r['cls']=='added'; r_+=r['cls']=='replaced'; cnt.append((a,r_))
++k=[int(R[0]['cls']!='regular')]                  # Reading 2 (mine)
++for n in range(len(R)-1):
++    k.append(k[n]+int(R[n+1]['cls'] in ('added','replaced')))
++print('n | id | date | weekday | cls (as in file) | Reading1 mu_n=(added_sofar,replaced_sofar) | Reading2 k_n (mine)')
++for n in range(N):
++    r=R[n]; print(n,'|',r['id'],'|',r['date'],'|',r['weekday'],'|',r['cls'],'|',cnt[n],'|',k[n])
+diff --git a/mapping/np13/np13_counters_15_out.txt b/mapping/np13/np13_counters_15_out.txt
+new file mode 100644
+index 0000000..5e00b70
+--- /dev/null
++++ b/mapping/np13/np13_counters_15_out.txt
+@@ -0,0 +1,16 @@
++n | id | date | weekday | cls (as in file) | Reading1 mu_n=(added_sofar,replaced_sofar) | Reading2 k_n (mine)
++0 | 2234 | 2011-03-05 | Sat | regular | (0, 0) | 0
++1 | 2235 | 2011-03-08 | Tue | regular | (0, 0) | 0
++2 | 2236 | 2011-03-12 | Sat | regular | (0, 0) | 0
++3 | 2237 | 2011-03-15 | Tue | regular | (0, 0) | 0
++4 | 2238 | 2011-03-19 | Sat | regular | (0, 0) | 0
++5 | 2239 | 2011-03-22 | Tue | regular | (0, 0) | 0
++6 | 2240 | 2011-03-26 | Sat | regular | (0, 0) | 0
++7 | 2241 | 2011-03-29 | Tue | regular | (0, 0) | 0
++8 | 2242 | 2011-04-02 | Sat | regular | (0, 0) | 0
++9 | 2243 | 2011-04-05 | Tue | regular | (0, 0) | 0
++10 | 2244 | 2011-04-09 | Sat | regular | (0, 0) | 0
++11 | 2245 | 2011-04-12 | Tue | regular | (0, 0) | 0
++12 | 2246 | 2011-04-16 | Sat | regular | (0, 0) | 0
++13 | 2247 | 2011-04-20 | Wed | replaced | (0, 1) | 1
++14 | 2248 | 2011-04-23 | Sat | regular | (0, 1) | 1
+-- 
+2.43.0
+

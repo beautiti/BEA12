@@ -1,0 +1,40 @@
+/usr/local/lib/python3.13/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+rows 4558 S11 1749 W328 328
+
+=== (A) disputed values, independent recomputation ===
+Vol = 31^6/6! = 887503681/720 = 1232644.001388888806
+#Delta with Q>23 = C(14,6) = 3003  (C(13,6) = 1716 )
+  by enumeration: 3003
+S11 row sum mean=114.1412235563 std0=24.4683447707 std1=24.4753427244
+log2 C(37,6)=21.1486652483 log2 7=2.8073549221 log2|D|=23.9560201704 6log2 37=31.2567201938 sum=34.0640751158 diff=10.1080549455
+E7 pass% = 99.80849834
+S11 Corr(dz_t,dz_t+1) = -0.4841532826
+W328 Corr(dz_t,dz_t+1) = -0.4727778706
+38-x: [7, 12, 17, 19, 21, 36]  39-x: [8, 13, 18, 20, 22, 37]
+
+=== (4) Mobius function ===
+intervals tested = 1866 ; disagreements: claimed formula = 50 ; corrected formula = 0 ; intervals with mu != 0 = 158
+
+=== (5) dual rank ===
+|Delta| = 2324784
+claimed  rank(mu x) == C-1 - colex(x): 4 holds
+corrected rank(mu x) == C-1 - lex(x):   2324784 holds
+symmetric form lex(mu x) == C-1 - colex(x):  2324784 holds
+
+=== (6) ACF of z and identities ===
+S11 chrono: n=1749 rho1=0.036019 rho2=0.005078
+   Corr(z,dz):    observed -0.694170  identity -0.694255  diff +0.000086
+   Corr(dz,dz+1): observed -0.484153  identity -0.483952  diff -0.000202
+   Corr(z,d2z):   observed -0.806080  identity -0.805980  diff -0.000100
+   mean dz = 5139.652174 ; (z_last-z_first)/(n-1) = 5139.652174
+W328 chrono: n=328 rho1=0.026225 rho2=-0.026891
+   Corr(z,dz):    observed -0.697612  identity -0.697773  diff +0.000162
+   Corr(dz,dz+1): observed -0.472778  identity -0.472727  diff -0.000051
+   Corr(z,d2z):   observed -0.813289  identity -0.813146  diff -0.000144
+   mean dz = 37155.183486 ; (z_last-z_first)/(n-1) = 37155.183486
+W328 reverse: n=328 rho1=0.026225 rho2=-0.026891
+   Corr(z,dz):    observed -0.697822  identity -0.697773  diff -0.000049
+   Corr(dz,dz+1): observed -0.472778  identity -0.472727  diff -0.000051
+   Corr(z,d2z):   observed -0.813289  identity -0.813146  diff -0.000144
+   mean dz = -37155.183486 ; (z_last-z_first)/(n-1) = -37155.183486

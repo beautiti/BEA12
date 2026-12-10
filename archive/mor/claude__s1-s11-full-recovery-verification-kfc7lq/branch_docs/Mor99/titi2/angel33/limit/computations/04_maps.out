@@ -1,0 +1,120 @@
+transitions: all 4557  within segment 4547  within block 4530
+
+== A. functional collisions: same state, different successor ==
+  state X_n                              in-segment: distinct keys 4544, contradictions 3 [[('1981-12-22', '1981-12-29'), ('1981-12-29', '1982-01-05')], [('2005-11-15', '2005-11-19'), ('2008-12-02', '2008-12-04')], [('2010-09-21', '2010-09-25'), ('2010-10-16', '2010-10-19')]]
+  state X_n                              in-block  : distinct keys 4527, contradictions 3 [[('1981-12-22', '1981-12-29'), ('1981-12-29', '1982-01-05')], [('2005-11-15', '2005-11-19'), ('2008-12-02', '2008-12-04')], [('2010-09-21', '2010-09-25'), ('2010-10-16', '2010-10-19')]]
+  state (X_n,C_n)                        in-segment: distinct keys 4546, contradictions 1 [[('1981-12-22', '1981-12-29'), ('1981-12-29', '1982-01-05')]]
+  state (X_n,C_n)                        in-block  : distinct keys 4529, contradictions 1 [[('1981-12-22', '1981-12-29'), ('1981-12-29', '1982-01-05')]]
+  state (X_n,C_n,day_{n+1},h_{n+1})      in-segment: distinct keys 4546, contradictions 1 [[('1981-12-22', '1981-12-29'), ('1981-12-29', '1982-01-05')]]
+  state (X_n,C_n,day_{n+1},h_{n+1})      in-block  : distinct keys 4529, contradictions 1 [[('1981-12-22', '1981-12-29'), ('1981-12-29', '1982-01-05')]]
+
+  C alone: C_{n+1}=f(C_{n-k+1..n} [, day_{n+1}, h_{n+1}]) per segment, within blocks (reset at gaps)
+    S1 C only: k*=4, contexts=166, repeated contexts=0|with calendar: k*=4, contexts=166, repeated contexts=0
+    S2 too short 3
+    S3 C only: k*=5, contexts=506, repeated contexts=0|with calendar: k*=5, contexts=506, repeated contexts=0
+    S4 C only: k*=3, contexts=224, repeated contexts=0|with calendar: k*=3, contexts=224, repeated contexts=0
+    S5 C only: k*=3, contexts=224, repeated contexts=0|with calendar: k*=3, contexts=224, repeated contexts=0
+    S6 C only: k*=3, contexts=141, repeated contexts=0|with calendar: k*=3, contexts=141, repeated contexts=0
+    S7 C only: k*=3, contexts=345, repeated contexts=0|with calendar: k*=3, contexts=345, repeated contexts=0
+    S8 C only: k*=4, contexts=376, repeated contexts=0|with calendar: k*=3, contexts=378, repeated contexts=0
+    S9 C only: k*=6, contexts=531, repeated contexts=0|with calendar: k*=6, contexts=531, repeated contexts=0
+    S10 C only: k*=5, contexts=216, repeated contexts=0|with calendar: k*=5, contexts=216, repeated contexts=0
+    S11 C only: k*=8, contexts=1699, repeated contexts=0|with calendar: k*=8, contexts=1699, repeated contexts=0
+
+== B. affine congruential maps  v_{n+1} = a v_n + c (mod M) ==
+  [z] single generator for the whole system (consecutive, all 4557 transitions): G= 1  max value 683927084
+   per segment / per block (reset): S1: seg G=1, blocks G=[1] ; S2: seg G=None, blocks G=[] ; S3: seg G=1, blocks G=[1, 1, 1] ; S4: seg G=1, blocks G=[1, 1] ; S5: seg G=1, blocks G=[1] ; S6: seg G=1, blocks G=[2, 1] ; S7: seg G=1, blocks G=[1, 1, 1] ; S8: seg G=1, blocks G=[1, 1] ; S9: seg G=1, blocks G=[1, 1, 1] ; S10: seg G=1, blocks G=[1] ; S11: seg G=1, blocks G=[1, 1, 1, 1, 1, 1]
+   [z] affine per (segment,h) class within blocks, G per class: S1:7->1 ; S2: ; S3:7->1 ; S4:7->1 ; S5:5->1,6->1,7->1,8->1,9->4 ; S6:5->17036878511956400,6->1,7->1,8->4,9->4 ; S7:5->1,6->1,7->1,8->1,9->1 ; S8:2->1,3->1,4->1,5->15284519681477134 ; S9:2->1,3->1,4->1,5->2 ; S10:2->1,3->1,4->1,5->28279896187100 ; S11:2->1,3->1,4->1,5->1
+   [z] affine per (segment,day) class within blocks, G per class: S1:Tue->1 ; S2: ; S3:Tue->1 ; S4:Thu->1,Tue->1,oth->1 ; S5:Thu->1,Tue->1,oth->1 ; S6:Thu->2,Tue->1,oth->1 ; S7:Thu->1,Tue->1,oth->1 ; S8:Sat->1,Tue->1,oth->1 ; S9:Sat->1,Thu->1,Tue->1,oth->1 ; S10:Sat->1,Thu->1,Tue->1,oth->1 ; S11:Sat->1,Thu->1,Tue->1,oth->1
+   [z] affine per (segment,C_n) class within blocks, G per class: S1:11->78,12->3659814561361140,13->78,14->39,16->78,17->39,18->39,19->39,2->39,20->39,21->39,23->39,24->156,25->39,26->39,27->2826877560443703,28->39,29->156,3->39,30->117,31->39,32->39,33->39,34->156,35->3121562886869193,38->39,39->39,4->195,5->39,6->39,7->39,8->39 ; S2: ; S3:1->39,10->39,11->39,12->39,13->39,14->39,15->39,16->39,17->39,18->39,19->39,2->39,20->39,21->39,22->39,23->39,24->39,25->39,26->39,27->39,28->39,29->39,3->39,30->39,31->39,32->39,33->39,34->39,35->39,36->39,37->39,38->39,39->39,4->39,5->39,6->39,7->39,8->39,9->39 ; S4:1->40,10->200,11->40,14->40,15->1795415985342440,16->40,17->40,18->40,19->40,2->80,20->40,21->40,22->40,23->40,24->40,25->40,26->40,27->40,28->40,29->40,3->40,30->40,31->40,32->40,33->40,34->40,36->40,37->40,38->40,39->80,4->40,5->80,8->120,9->160 ; S5:1->1676586406813164,10->42,11->42,12->42,13->42,14->210,15->42,16->42,17->42,18->42,2->42,20->42,21->42,22->42,23->42,24->42,25->42,26->168,27->42,28->42,29->42,3->42,30->126,31->42,32->42,35->42,36->42,37->42,38->1848,39->42,4->42,40->42,41->42,42->9922635092160840,5->42,6->42,7->84 ; S6:1->45,11->45,12->45,13->3110685819191730,15->1662548306577975,17->8010946090320795,19->45,21->23191886751986970,22->90,23->37189708994225880,24->45,26->6019986950684865,28->62912080287288540,3->42264796899889485,30->12314371908094245,33->135,34->7964122865889195,36->45,37->45,38->45,39->15603014610664560,4->45,40->45,41->45,42->45,45->45,6->45 ; S7:1->49,10->49,11->49,12->49,13->49,14->49,15->49,16->49,17->49,18->49,19->49,2->35493932434441670,20->49,21->49,22->98,23->49,24->49,25->49,26->49,27->49,28->49,29->49,3->49,30->49,31->49,32->49,33->49,34->49,35->49,36->49,37->49,39->49,4->49,40->49,41->49,42->49,43->49,44->49,45->49,46->49,47->49,48->49,49->49,5->49,6->49,7->49,8->49,9->98 ; S8:1->90,10->45,11->45,12->45,13->45,14->45,15->45,16->45,17->45,18->45,19->45,2->45,20->38560092309808200,21->45,22->45,23->45,24->45,25->45,26->45,27->45,28->45,29->45,3->90,30->45,31->45,32->45,33->45,34->45,35->45,36->45,37->45,38->45,39->45,4->45,40->45,41->45,42->45,43->45,44->45,45->45,5->45,6->45,7->45,8->270,9->45 ; S9:1->10,10->10,2->10,3->10,4->10,5->10,6->10,7->10,8->10,9->10 ; S10:1->8,2->8,3->8,4->8,5->8,6->8,7->8,8->8 ; S11:1->7,2->7,3->7,4->7,5->7,6->7,7->7
+  [rk] single generator for the whole system (consecutive, all 4557 transitions): G= 1  max value 13957695
+   per segment / per block (reset): S1: seg G=1, blocks G=[1] ; S2: seg G=None, blocks G=[] ; S3: seg G=1, blocks G=[1, 1, 1] ; S4: seg G=1, blocks G=[1, 1] ; S5: seg G=1, blocks G=[1] ; S6: seg G=1, blocks G=[1, 1] ; S7: seg G=1, blocks G=[1, 1, 1] ; S8: seg G=1, blocks G=[1, 1] ; S9: seg G=1, blocks G=[1, 1, 1] ; S10: seg G=1, blocks G=[1] ; S11: seg G=1, blocks G=[1, 1, 1, 1, 1, 1]
+   [rk] affine per (segment,h) class within blocks, G per class: S1:7->1 ; S2: ; S3:7->1 ; S4:7->1 ; S5:5->2,6->3,7->1,8->1,9->25 ; S6:5->8413272379373,6->1,7->1,8->1,9->2 ; S7:5->1,6->1,7->1,8->1,9->1 ; S8:2->1,3->1,4->1,5->7547911541266 ; S9:2->1,3->1,4->1,5->1 ; S10:2->1,3->1,4->1,5->441873046622 ; S11:2->1,3->1,4->1,5->1
+   [rk] affine per (segment,day) class within blocks, G per class: S1:Tue->1 ; S2: ; S3:Tue->1 ; S4:Thu->4,Tue->1,oth->8 ; S5:Thu->1,Tue->1,oth->1 ; S6:Thu->2,Tue->1,oth->1 ; S7:Thu->1,Tue->1,oth->1 ; S8:Sat->1,Tue->1,oth->1 ; S9:Sat->1,Thu->1,Tue->1,oth->1 ; S10:Sat->1,Thu->1,Tue->1,oth->1 ; S11:Sat->1,Thu->1,Tue->1,oth->1
+   [rk] affine per (segment,C_n) class within blocks, G per class: S1:11->2,12->2406188682048,13->1,14->1,16->2,17->1,18->1,19->1,2->1,20->1,21->1,23->1,24->1,25->1,26->1,27->1858566765348,28->1,29->1,3->5,30->1,31->1,32->2,33->1,34->3,35->2052308682331,38->1,39->1,4->1,5->1,6->1,7->93,8->1 ; S2: ; S3:1->1,10->1,11->1,12->1,13->1,14->1,15->1,16->1,17->1,18->1,19->1,2->1,20->1,21->1,22->1,23->1,24->1,25->1,26->1,27->1,28->1,29->1,3->1,30->1,31->1,32->1,33->1,34->1,35->1,36->1,37->1,38->1,39->1,4->1,5->1,6->1,7->1,8->1,9->1 ; S4:1->1,10->1,11->1,14->1,15->1122133983508,16->1,17->1,18->1,19->1,2->2,20->1,21->1,22->1,23->4,24->1,25->1,26->1,27->1,28->1,29->1,3->1,30->1,31->2,32->1,33->1,34->1,36->2,37->1,38->1,39->1,4->1,5->2,8->36,9->4 ; S5:1->950445685221,10->1,11->1,12->1,13->1,14->5,15->1,16->1,17->1,18->1,2->1,20->1,21->1,22->1,23->1,24->14,25->2,26->4,27->1,28->1,29->5,3->1,30->1,31->1,32->1,35->4,36->1,37->1,38->1,39->1,4->1,40->1,41->1,42->5625077380081,5->1,6->1,7->1 ; S6:1->2,11->1,12->1,13->1536141105732,15->821011908452,17->3956023835820,19->4,21->11452786386180,22->1,23->18365288812344,24->1,26->2972832732800,28->31067692244974,3->20871505913757,30->6081170120047,33->1,34->3932899298674,36->1,37->1,38->1,39->7705191992909,4->1,40->1,41->1,42->1,45->2,6->3 ; S7:1->1,10->1,11->1,12->1,13->1,14->1,15->1,16->1,17->2,18->1,19->1,2->14782983518660,20->1,21->1,22->8,23->1,24->1,25->1,26->1,27->1,28->1,29->1,3->2,30->1,31->1,32->1,33->1,34->1,35->1,36->1,37->1,39->1,4->1,40->1,41->1,42->1,43->1,44->1,45->1,46->1,47->4,48->1,49->1,5->1,6->1,7->1,8->2,9->1 ; S8:1->1,10->1,11->1,12->1,13->1,14->1,15->1,16->1,17->1,18->1,19->1,2->1,20->19042018020211,21->1,22->1,23->1,24->1,25->1,26->1,27->1,28->1,29->1,3->2,30->1,31->1,32->1,33->1,34->1,35->1,36->1,37->1,38->1,39->1,4->1,40->1,41->1,42->1,43->1,44->1,45->1,5->1,6->1,7->1,8->2,9->1 ; S9:1->1,10->1,2->1,3->1,4->1,5->1,6->1,7->1,8->1,9->1 ; S10:1->1,2->1,3->1,4->1,5->1,6->1,7->1,8->1 ; S11:1->1,2->1,3->1,4->1,5->1,6->1,7->1
+
+  [C] C_{n+1} = a*C_n + b (mod K) exhaustive over a,b in Z_K (values C-1):
+   S1 K=39: transitions 169; max satisfied by one (a,b): 16; with (a,b) per h: 16  -> exact solution exists: False / per-h: False
+   S2 K=8: transitions 2; max satisfied by one (a,b): 2; with (a,b) per h: 2  -> exact solution exists: True / per-h: True
+   S3 K=39: transitions 518; max satisfied by one (a,b): 25; with (a,b) per h: 25  -> exact solution exists: False / per-h: False
+   S4 K=40: transitions 228; max satisfied by one (a,b): 17; with (a,b) per h: 23  -> exact solution exists: False / per-h: False
+   S5 K=42: transitions 228; max satisfied by one (a,b): 13; with (a,b) per h: 21  -> exact solution exists: False / per-h: False
+   S6 K=45: transitions 145; max satisfied by one (a,b): 13; with (a,b) per h: 21  -> exact solution exists: False / per-h: False
+   S7 K=49: transitions 351; max satisfied by one (a,b): 17; with (a,b) per h: 29  -> exact solution exists: False / per-h: False
+   S8 K=45: transitions 382; max satisfied by one (a,b): 20; with (a,b) per h: 27  -> exact solution exists: False / per-h: False
+   S9 K=10: transitions 546; max satisfied by one (a,b): 66; with (a,b) per h: 82  -> exact solution exists: False / per-h: False
+   S10 K=8: transitions 220; max satisfied by one (a,b): 37; with (a,b) per h: 47  -> exact solution exists: False / per-h: False
+   S11 K=7: transitions 1741; max satisfied by one (a,b): 281; with (a,b) per h: 307  -> exact solution exists: False / per-h: False
+
+== C. affine maps v_{n+1} = A v_n + b ; consistency = rank[V|1] == rank[V|1|V'] ==
+  x (6)              over Q            one map per segment, within blocks: S1:NO(7/13) S2:SOLV(2/2) S3:NO(7/13) S4:NO(7/13) S5:NO(7/13) S6:NO(7/13) S7:NO(7/13) S8:NO(7/13) S9:NO(7/13) S10:NO(7/13) S11:NO(7/13)
+  x (6)              over GF(2)        one map per segment, within blocks: S1:NO(7/13) S2:SOLV(2/2) S3:NO(7/13) S4:NO(7/13) S5:NO(7/13) S6:NO(7/13) S7:NO(7/13) S8:NO(7/13) S9:NO(7/13) S10:NO(7/13) S11:NO(7/13)
+  x (6)              over GF(7)        one map per segment, within blocks: S1:NO(7/13) S2:SOLV(2/2) S3:NO(7/13) S4:NO(7/13) S5:NO(7/13) S6:NO(7/13) S7:NO(7/13) S8:NO(7/13) S9:NO(7/13) S10:NO(7/13) S11:NO(7/13)
+  x (6)              over GF(37)       one map per segment, within blocks: S1:NO(7/13) S2:SOLV(2/2) S3:NO(7/13) S4:NO(7/13) S5:NO(7/13) S6:NO(7/13) S7:NO(7/13) S8:NO(7/13) S9:NO(7/13) S10:NO(7/13) S11:NO(7/13)
+  x (6)              over GF(49->p=53) one map per segment, within blocks: S1:NO(7/13) S2:SOLV(2/2) S3:NO(7/13) S4:NO(7/13) S5:NO(7/13) S6:NO(7/13) S7:NO(7/13) S8:NO(7/13) S9:NO(7/13) S10:NO(7/13) S11:NO(7/13)
+  (x,C) (7)          over Q            one map per segment, within blocks: S1:NO(8/15) S2:SOLV(2/2) S3:NO(8/15) S4:NO(8/15) S5:NO(8/15) S6:NO(8/15) S7:NO(8/15) S8:NO(8/15) S9:NO(8/15) S10:NO(8/15) S11:NO(8/15)
+  (x,C) (7)          over GF(2)        one map per segment, within blocks: S1:NO(8/15) S2:SOLV(2/2) S3:NO(8/15) S4:NO(8/15) S5:NO(8/15) S6:NO(8/15) S7:NO(8/15) S8:NO(8/15) S9:NO(8/15) S10:NO(8/15) S11:NO(8/15)
+  (x,C) (7)          over GF(7)        one map per segment, within blocks: S1:NO(8/15) S2:SOLV(2/2) S3:NO(8/15) S4:NO(8/15) S5:NO(8/15) S6:NO(8/15) S7:NO(8/15) S8:NO(8/15) S9:NO(8/15) S10:NO(8/15) S11:NO(8/15)
+  (x,C) (7)          over GF(37)       one map per segment, within blocks: S1:NO(8/15) S2:SOLV(2/2) S3:NO(8/15) S4:NO(8/15) S5:NO(8/15) S6:NO(8/15) S7:NO(8/15) S8:NO(8/15) S9:NO(8/15) S10:NO(8/15) S11:NO(8/15)
+  (x,C) (7)          over GF(49->p=53) one map per segment, within blocks: S1:NO(8/15) S2:SOLV(2/2) S3:NO(8/15) S4:NO(8/15) S5:NO(8/15) S6:NO(8/15) S7:NO(8/15) S8:NO(8/15) S9:NO(8/15) S10:NO(8/15) S11:NO(8/15)
+  gap vector g (7)   over Q            one map per segment, within blocks: S1:NO(7/13) S2:SOLV(2/2) S3:NO(7/13) S4:NO(7/13) S5:NO(7/13) S6:NO(7/13) S7:NO(7/13) S8:NO(7/13) S9:NO(7/13) S10:NO(7/13) S11:NO(7/13)
+  gap vector g (7)   over GF(2)        one map per segment, within blocks: S1:NO(7/13) S2:SOLV(2/2) S3:NO(7/13) S4:NO(7/13) S5:NO(7/13) S6:NO(7/13) S7:NO(7/13) S8:NO(7/13) S9:NO(7/13) S10:NO(7/13) S11:NO(7/13)
+  gap vector g (7)   over GF(7)        one map per segment, within blocks: S1:NO(7/13) S2:SOLV(2/2) S3:NO(7/13) S4:NO(7/13) S5:NO(7/13) S6:NO(7/13) S7:NO(7/13) S8:NO(7/13) S9:NO(7/13) S10:NO(7/13) S11:NO(7/13)
+  gap vector g (7)   over GF(37)       one map per segment, within blocks: S1:NO(7/13) S2:SOLV(2/2) S3:NO(7/13) S4:NO(7/13) S5:NO(7/13) S6:NO(7/13) S7:NO(7/13) S8:NO(7/13) S9:NO(7/13) S10:NO(7/13) S11:NO(7/13)
+  gap vector g (7)   over GF(49->p=53) one map per segment, within blocks: S1:NO(7/13) S2:SOLV(2/2) S3:NO(7/13) S4:NO(7/13) S5:NO(7/13) S6:NO(7/13) S7:NO(7/13) S8:NO(7/13) S9:NO(7/13) S10:NO(7/13) S11:NO(7/13)
+  (g,C) (8)          over Q            one map per segment, within blocks: S1:NO(8/15) S2:SOLV(2/2) S3:NO(8/15) S4:NO(8/15) S5:NO(8/15) S6:NO(8/15) S7:NO(8/15) S8:NO(8/15) S9:NO(8/15) S10:NO(8/15) S11:NO(8/15)
+  (g,C) (8)          over GF(2)        one map per segment, within blocks: S1:NO(8/15) S2:SOLV(2/2) S3:NO(8/15) S4:NO(8/15) S5:NO(8/15) S6:NO(8/15) S7:NO(8/15) S8:NO(8/15) S9:NO(8/15) S10:NO(8/15) S11:NO(8/15)
+  (g,C) (8)          over GF(7)        one map per segment, within blocks: S1:NO(8/15) S2:SOLV(2/2) S3:NO(8/15) S4:NO(8/15) S5:NO(8/15) S6:NO(8/15) S7:NO(8/15) S8:NO(8/15) S9:NO(8/15) S10:NO(8/15) S11:NO(8/15)
+  (g,C) (8)          over GF(37)       one map per segment, within blocks: S1:NO(8/15) S2:SOLV(2/2) S3:NO(8/15) S4:NO(8/15) S5:NO(8/15) S6:NO(8/15) S7:NO(8/15) S8:NO(8/15) S9:NO(8/15) S10:NO(8/15) S11:NO(8/15)
+  (g,C) (8)          over GF(49->p=53) one map per segment, within blocks: S1:NO(8/15) S2:SOLV(2/2) S3:NO(8/15) S4:NO(8/15) S5:NO(8/15) S6:NO(8/15) S7:NO(8/15) S8:NO(8/15) S9:NO(8/15) S10:NO(8/15) S11:NO(8/15)
+  (x,C) over Q, one affine map PER BLOCK: b0:NO b1:SOLV b2:NO b3:NO b4:NO b5:NO b6:NO b7:SOLV b8:NO b9:SOLV b10:NO b11:NO b12:NO b13:NO b14:NO b15:NO b16:NO b17:NO b18:NO b19:NO b20:NO b22:NO b23:NO b24:NO b26:NO b27:NO
+
+  GF(2) affine on indicator vector (N_A bits of X + K bits one-hot C + 1):
+   S1: dim_in=79, transitions=169, rank[V|1]=76, rank[V|1|V']=151 -> NO SOLUTION
+   S2: dim_in=45, transitions=2, rank[V|1]=2, rank[V|1|V']=2 -> SOLVABLE
+   S3: dim_in=79, transitions=518, rank[V|1]=77, rank[V|1|V']=153 -> NO SOLUTION
+   S4: dim_in=81, transitions=228, rank[V|1]=79, rank[V|1|V']=157 -> NO SOLUTION
+   S5: dim_in=85, transitions=228, rank[V|1]=83, rank[V|1|V']=165 -> NO SOLUTION
+   S6: dim_in=91, transitions=145, rank[V|1]=86, rank[V|1|V']=145 -> NO SOLUTION
+   S7: dim_in=99, transitions=351, rank[V|1]=97, rank[V|1|V']=193 -> NO SOLUTION
+   S8: dim_in=91, transitions=382, rank[V|1]=89, rank[V|1|V']=177 -> NO SOLUTION
+   S9: dim_in=45, transitions=546, rank[V|1]=43, rank[V|1|V']=85 -> NO SOLUTION
+   S10: dim_in=46, transitions=220, rank[V|1]=44, rank[V|1|V']=87 -> NO SOLUTION
+   S11: dim_in=45, transitions=1741, rank[V|1]=43, rank[V|1|V']=85 -> NO SOLUTION
+
+== D. symbol-driven maps (IFS) x_{n+1} = T_{c}(x_n), c = C_n ; affine T_c over Q on x ==
+   S1: symbols 38; classes with <=7 pairs (affinely free, vacuous) 35; testable 3; inconsistent 3
+   S2: symbols 2; classes with <=7 pairs (affinely free, vacuous) 2; testable 0; inconsistent 0
+   S3: symbols 39; classes with <=7 pairs (affinely free, vacuous) 4; testable 35; inconsistent 35
+   S4: symbols 40; classes with <=7 pairs (affinely free, vacuous) 34; testable 6; inconsistent 6
+   S5: symbols 42; classes with <=7 pairs (affinely free, vacuous) 37; testable 5; inconsistent 5
+   S6: symbols 42; classes with <=7 pairs (affinely free, vacuous) 41; testable 1; inconsistent 1
+   S7: symbols 49; classes with <=7 pairs (affinely free, vacuous) 28; testable 21; inconsistent 21
+   S8: symbols 45; classes with <=7 pairs (affinely free, vacuous) 17; testable 28; inconsistent 28
+   S9: symbols 10; classes with <=7 pairs (affinely free, vacuous) 0; testable 10; inconsistent 10
+   S10: symbols 8; classes with <=7 pairs (affinely free, vacuous) 0; testable 8; inconsistent 8
+   S11: symbols 7; classes with <=7 pairs (affinely free, vacuous) 0; testable 7; inconsistent 7
+
+== E. permutation maps: X_{n+1} = pi(X_n), pi in S_N (Unrank -> permutation -> Rank) ==
+  context none (one pi per segment)    classes with NO permutation / classes: S1:1/1(min prefix 2) S2:1/1(min prefix 2) S3:1/1(min prefix 2) S4:1/1(min prefix 3) S5:1/1(min prefix 2) S6:1/1(min prefix 2) S7:1/1(min prefix 2) S8:1/1(min prefix 3) S9:1/1(min prefix 3) S10:1/1(min prefix 2) S11:1/1(min prefix 5)
+  context h_{n+1}                      classes with NO permutation / classes: S1:1/1(min prefix 2) S2:1/1(min prefix 2) S3:1/1(min prefix 2) S4:3/7(min prefix 2) S5:5/6(min prefix 2) S6:5/5(min prefix 2) S7:5/5(min prefix 2) S8:4/4(min prefix 2) S9:4/4(min prefix 2) S10:4/4(min prefix 2) S11:4/4(min prefix 2)
+  context day_{n+1}                    classes with NO permutation / classes: S1:1/1(min prefix 2) S2:1/1(min prefix 2) S3:1/1(min prefix 2) S4:3/3(min prefix 3) S5:3/3(min prefix 2) S6:3/3(min prefix 2) S7:3/3(min prefix 2) S8:3/4(min prefix 2) S9:4/4(min prefix 2) S10:4/4(min prefix 2) S11:4/4(min prefix 2)
+  context C_n                          classes with NO permutation / classes: S1:33/38(min prefix 2) S2:0/2 S3:39/39(min prefix 2) S4:38/40(min prefix 2) S5:41/42(min prefix 2) S6:32/42(min prefix 2) S7:48/49(min prefix 2) S8:44/45(min prefix 2) S9:10/10(min prefix 2) S10:8/8(min prefix 2) S11:7/7(min prefix 2)
+  context (C_n,h_{n+1})                classes with NO permutation / classes: S1:33/38(min prefix 2) S2:0/2 S3:39/39(min prefix 2) S4:38/48(min prefix 2) S5:40/66(min prefix 2) S6:28/55(min prefix 2) S7:50/87(min prefix 2) S8:82/98(min prefix 2) S9:32/33(min prefix 2) S10:21/25(min prefix 2) S11:28/28(min prefix 2)
+  context (C_n,day_{n+1})              classes with NO permutation / classes: S1:33/38(min prefix 2) S2:0/2 S3:39/39(min prefix 2) S4:38/48(min prefix 2) S5:41/57(min prefix 2) S6:30/52(min prefix 2) S7:51/72(min prefix 2) S8:80/109(min prefix 2) S9:35/39(min prefix 2) S10:20/27(min prefix 2) S11:28/28(min prefix 2)
+  single pi in S_49 for all 4557 transitions: exists = False  first failing prefix 2
+
+== F. shortest linear recurrence (Berlekamp-Massey) over GF(p) ==
+   S1 (n=170, n/2=85): C mod 3: L=86, C mod 7: L=85, C mod 13: L=85, C mod 37: L=85, x1 mod 53: L=85, x2 mod 53: L=85, x3 mod 53: L=85, x4 mod 53: L=85, x5 mod 53: L=85, x6 mod 53: L=85
+   S2 (n=3, n/2=1): C mod 2: L=2, C mod 7: L=3, C mod 37: L=2, x1 mod 53: L=2, x2 mod 53: L=2, x3 mod 53: L=2, x4 mod 53: L=2, x5 mod 53: L=2, x6 mod 53: L=2
+   S3 (n=521, n/2=260): C mod 3: L=261, C mod 7: L=261, C mod 13: L=261, C mod 37: L=261, x1 mod 53: L=261, x2 mod 53: L=261, x3 mod 53: L=261, x4 mod 53: L=261, x5 mod 53: L=261, x6 mod 53: L=261
+   S4 (n=230, n/2=115): C mod 2: L=115, C mod 5: L=115, C mod 7: L=115, C mod 37: L=115, x1 mod 53: L=115, x2 mod 53: L=115, x3 mod 53: L=115, x4 mod 53: L=115, x5 mod 53: L=115, x6 mod 53: L=115
+   S5 (n=230, n/2=115): C mod 2: L=115, C mod 3: L=115, C mod 7: L=115, C mod 37: L=115, x1 mod 53: L=115, x2 mod 53: L=115, x3 mod 53: L=115, x4 mod 53: L=115, x5 mod 53: L=115, x6 mod 53: L=115
+   S6 (n=147, n/2=73): C mod 3: L=74, C mod 5: L=73, C mod 7: L=74, C mod 37: L=74, x1 mod 53: L=74, x2 mod 53: L=74, x3 mod 53: L=74, x4 mod 53: L=74, x5 mod 53: L=74, x6 mod 53: L=74
+   S7 (n=354, n/2=177): C mod 7: L=177, C mod 37: L=177, x1 mod 53: L=177, x2 mod 53: L=177, x3 mod 53: L=177, x4 mod 53: L=177, x5 mod 53: L=177, x6 mod 53: L=177
+   S8 (n=384, n/2=192): C mod 3: L=192, C mod 5: L=192, C mod 7: L=192, C mod 37: L=192, x1 mod 53: L=192, x2 mod 53: L=192, x3 mod 53: L=192, x4 mod 53: L=192, x5 mod 53: L=192, x6 mod 53: L=192
+   S9 (n=549, n/2=274): C mod 2: L=274, C mod 5: L=275, C mod 7: L=274, C mod 37: L=275, x1 mod 53: L=275, x2 mod 53: L=275, x3 mod 53: L=275, x4 mod 53: L=275, x5 mod 53: L=275, x6 mod 53: L=275
+   S10 (n=221, n/2=110): C mod 2: L=111, C mod 7: L=111, C mod 37: L=111, x1 mod 53: L=111, x2 mod 53: L=111, x3 mod 53: L=111, x4 mod 53: L=111, x5 mod 53: L=111, x6 mod 53: L=111
+   S11 (n=1749, n/2=874): C mod 7: L=875, C mod 37: L=875, x1 mod 53: L=875, x2 mod 53: L=875, x3 mod 53: L=875, x4 mod 53: L=875, x5 mod 53: L=875, x6 mod 53: L=875
+   whole system C (raw values) mod 53: L= 2279  n= 4558
+DONE exit=0

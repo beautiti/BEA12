@@ -1,0 +1,27 @@
+From e0e56837e6786e6580d2748a897eb1f588786662 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 12:19:19 +0000
+Subject: [PATCH 071/100] S11 feasible-set: partial outputs while computations
+ run
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel33/s11_feasible/computations/f1_f4_out.txt | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/angel33/s11_feasible/computations/f1_f4_out.txt b/angel33/s11_feasible/computations/f1_f4_out.txt
+index cfad936..dfed383 100644
+--- a/angel33/s11_feasible/computations/f1_f4_out.txt
++++ b/angel33/s11_feasible/computations/f1_f4_out.txt
+@@ -16,3 +16,7 @@ observed states violating P128: 0 | j distribution: {1: 526, 0: 1073, 2: 126, 3:
+ cones: investigation8_v6/out/04_cones.json -> entering_decision = [] (main classes Sat->Tue, Tue->Sat, Tue->Thu, Thu->Sat: cone = whole V0; q>=1: 7 vectors < threshold 8). No cone constraint is applied.
+ j-rule (j_n=3 => j_(n+1)≠3) applies on 24 steps and removes 165312 states there
+ |F(m_n)| over 1,748 steps: min=16057545 median=16222857 max=16222857 | distinct values: [16057545, 16222857]
++true state (x_{n+1},C_{n+1}) inside F(m_n): 1748 of 1748  NOTE: the envelope and the j-rule were read from these same 1,749 records (in-sample), so this containment is guaranteed by construction
++walk-forward envelope (values seen in first 1166 records, applied to last 583): records outside = 1 ['2026-03-28']
++
++================ COMPUTATION 3: true m_{n+1} against the uniform reference on F(m_n) ================
+-- 
+2.43.0
+

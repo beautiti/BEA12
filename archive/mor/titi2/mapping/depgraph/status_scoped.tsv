@@ -1,0 +1,85 @@
+id	type	pop	stated	can_state	notready	proved	can_prove	fully_proved	refuted	gap	gap_label	conditional_on	open_outside_population	checks	source	title
+T	definition	ALL	yes	yes	no	no	yes	yes	no						robot/06_LAWS_DEFINITIONS_S.md:253	זמן t (ordinal)
+PHI	decision	ALL	yes	yes	no	yes	yes	yes	no					V010,V012,V017	robot/06_LAWS_DEFINITIONS_S.md:260	היום בשבוע φ = t mod 7
+Z1	result	ALL	yes	yes	no	yes	yes	yes	no					V014,V015	robot/06_LAWS_DEFINITIONS_S.md:270	Z1: משוואת היום בשבוע
+P2	open	ALL	no	no	yes	no	yes	no	no	פער-הכרעה	פער-הכרעה · P2 · ALL · אין בדיקת V · משפיע על 19 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1036	P2: השלכות φ הקנוני
+Z2	result	ALL	yes	no	no	no	no	no	no	פער-תוצאה	פער-תוצאה · Z2 · ALL · אין בדיקת V · משפיע על 9 צאצאים · מותנה ב: P2	P2			robot/06_LAWS_DEFINITIONS_S.md:275	Z2: משבצות נומינליות
+SHIFT	result	ALL	yes	no	no	yes	no	no	no			P2		V020,V021,V022	robot/06_LAWS_DEFINITIONS_S.md:283	מעבר נומינלי / מוזז
+Z3	result	S6-S11	yes	yes	no	yes	yes	yes	no					V027	robot/06_LAWS_DEFINITIONS_S.md:302	Z3: הלוח העברי
+WEEK	result	ALL	yes	no	no	yes	no	no	no			P2		V028,V029,V030	robot/06_LAWS_DEFINITIONS_S.md:309	השבוע העברי (מתחיל בשבת)
+P3	open	ALL	no	no	yes	no	yes	no	no	פער-הכרעה	פער-הכרעה · P3 · ALL · אין בדיקת V · משפיע על 7 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1037	P3: נוסח הגדרה 2.6
+CLS	decision	ALL	yes	no	no	yes	no	no	no			P2,P3		V032,V033,V034	robot/06_LAWS_DEFINITIONS_S.md:319	מחלקת הרשומה (כלל הסמיכות)
+Z4	envelope	ALL	yes	yes	no	no	yes	no	no	פער-מעטפת	פער-מעטפת · Z4 · ALL · אין בדיקת V · משפיע על 5 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:349	Z4: מונה הרשומות
+REG	definition	ALL	yes	yes	no	no	yes	yes	no					V003,V004,V005	robot/06_LAWS_DEFINITIONS_S.md:417	המשטר r(t)
+STATE	definition	ALL	yes	yes	no	no	yes	yes	no						robot/06_LAWS_DEFINITIONS_S.md:444	מצב s = (x, C)
+M1	envelope	ALL	yes	yes	no	yes	yes	yes	no					V070	robot/06_LAWS_DEFINITIONS_S.md:448	M1: שרשרת וטווח
+P6	open	S1-S8	no	no	yes	no	yes	no	no	פער-הכרעה	פער-הכרעה · P6 · S1-S8 · אין בדיקת V · משפיע על 12 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1040	P6: טווחים וחורים של S2 ומשטרים מוקדמים
+M2	envelope	ALL	yes	no	no	yes	no	no	no			P6		V072	robot/06_LAWS_DEFINITIONS_S.md:451	M2: טווח נצפה וחורים
+M3	envelope	ALL	yes	yes	no	yes	yes	yes	no					V071	robot/06_LAWS_DEFINITIONS_S.md:513	M3: רכיב C
+M4	envelope	ALL	yes	yes	no	yes	yes	yes	no					V076,V077	robot/06_LAWS_DEFINITIONS_S.md:515	M4: C קובע את x
+OMEGA	definition	ALL	yes	yes	no	no	yes	no	no			P6		V084	robot/06_LAWS_DEFINITIONS_S.md:532	המרחב Ω_r
+S3	result	ALL	yes	yes	no	yes	yes	yes	no					V103	robot/06_LAWS_DEFINITIONS_S.md:584	S3: שימור (זהות קידוד)
+S4	result	ALL	yes	yes	no	yes	yes	yes	no					V104,V105	robot/06_LAWS_DEFINITIONS_S.md:585	S4: z mod K = C − 1 (זהות)
+Y2	result	ALL	yes	yes	no	yes	yes	yes	no					V107	robot/06_LAWS_DEFINITIONS_S.md:597	Y2: גבול משטר
+A1	envelope	ALL	yes	yes	no	yes	yes	no	no			P2		V050,V051,V052	robot/06_LAWS_DEFINITIONS_S.md:604	A1: אירועי האיפוס
+DEC_D1	decision	ALL	yes	yes	no	no	yes	no	no	פער-החלטה	פער-החלטה · DEC_D1 · ALL · אין בדיקת V · משפיע על 17 צאצאים				robot/04_DECISIONS.md:11	D-1: רק משטר+הפסקה מאפסים זיכרון
+P1	open	S1-S7	no	no	yes	no	yes	no	no	פער-הכרעה	פער-הכרעה · P1 · S1-S7 · אין בדיקת V · משפיע על 17 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1035	P1: 1 בינואר — A1a או A1b
+A1a	decision	ALL	yes	no	no	no	no	no	no	פער-החלטה	פער-החלטה · A1a · ALL · אין בדיקת V · משפיע על 15 צאצאים · מותנה ב: P1	P1			robot/06_LAWS_DEFINITIONS_S.md:618	A1a: איפוס זיכרון beg(n)
+A1b	decision	ALL	yes	no	no	no	no	no	no	פער-החלטה	פער-החלטה · A1b · ALL · אין בדיקת V · משפיע על 0 צאצאים · מותנה ב: P1,P2	P1,P2			robot/06_LAWS_DEFINITIONS_S.md:619	A1b: איפוס מונה
+BLK16	result	ALL	yes	yes	no	yes	yes	yes	no					V052,V053	robot/06_LAWS_DEFINITIONS_S.md:630	16 בלוקי זמן לפי הפסקות (כל המערכת)
+SEG26	result	ALL	yes	yes	no	yes	yes	no	no			P1		V054,V055	robot/06_LAWS_DEFINITIONS_S.md:631	26 מקטעים משולבים (§9.3)
+MEMS11	result	S11	yes	yes	no	yes	yes	no	no				P1	V056,V057,V058	robot/06_LAWS_DEFINITIONS_S.md:632	8 בלוקי זיכרון ב-S11
+HN	definition	ALL	yes	yes	no	no	yes	no	no			P1			robot/06_LAWS_DEFINITIONS_S.md:644	H_n: ההיסטוריה מאז beg(n)
+D1	envelope	ALL	yes	yes	no	no	yes	no	no	פער-מעטפת	פער-מעטפת · D1 · ALL · אין בדיקת V · משפיע על 4 צאצאים · מותנה ב: P1,P2,P3,P6	P1,P2,P3,P6			robot/06_LAWS_DEFINITIONS_S.md:645	D1: s_{n+1} = Γ(H_n, t_{n+1})
+L2	result	S11	yes	yes	no	yes	yes	yes	no					V110	robot/06_LAWS_DEFINITIONS_S.md:663	L2: אי-התרחבות (זהות)
+L3	result	S11	yes	yes	no	yes	yes	yes	no					V111,V112	robot/06_LAWS_DEFINITIONS_S.md:664	L3: איזומטריה כש-j נשמר (זהות)
+NEG	result	S11	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · NEG · S11 · אין בדיקת V · משפיע על 1 צאצאים · מותנה ב: P2,P3	P2,P3	P1,P6		robot/06_LAWS_DEFINITIONS_S.md:675	9 משפחות העתקה שנשללו
+N23	result	ALL	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · N23 · ALL · אין בדיקת V · משפיע על 0 צאצאים · מותנה ב: P1,P2,P3,P6	P1,P2,P3,P6			robot/06_LAWS_DEFINITIONS_S.md:690	משפט הצמצום: שלילה ב-S11 חלה על הכול
+LMAX	decision	S11	yes	yes	no	yes	yes	no	no				P6	V091	robot/06_LAWS_DEFINITIONS_S.md:697	L_max = 2,000 ביט
+P5	open	S11	no	no	yes	no	yes	no	no	פער-הכרעה	פער-הכרעה · P5 · S11 · אין בדיקת V · משפיע על 1 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1039	P5: משקולות w_k, λ
+P9	open	S11	no	no	yes	no	yes	no	no	פער-הכרעה	פער-הכרעה · P9 · S11 · בדיקות: V120 · משפיע על 1 צאצאים			V120	robot/06_LAWS_DEFINITIONS_S.md:1043	P9: (rank mod K)+1 ≤ x₄ — פוסל 2 רשומות
+P10	open	S11	no	no	yes	no	yes	no	no	פער-הכרעה	פער-הכרעה · P10 · S11 · אין בדיקת V · משפיע על 1 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1044	P10: I_j כפונקציה דטרמיניסטית
+P11	open	S11	no	no	yes	no	yes	no	no	פער-הכרעה	פער-הכרעה · P11 · S11 · אין בדיקת V · משפיע על 1 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1045	P11: תיקוני ג.0 (𝓗/𝓒/𝓔 בלי מעברי איפוס)
+P15	open	S11	no	no	yes	no	yes	no	no	פער-הכרעה	פער-הכרעה · P15 · S11 · אין בדיקת V · משפיע על 2 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1049	P15: F₀ / F(m_n) בסקריפטי s11_feasible
+CAND	result	S11	yes	no	no	no	no	no	no	פער-תוצאה	פער-תוצאה · CAND · S11 · אין בדיקת V · משפיע על 0 צאצאים · מותנה ב: P10,P11,P15,P5,P9	P10,P11,P15,P5,P9	P1,P6		robot/06_LAWS_DEFINITIONS_S.md:700	הנוסחה המועמדת ל-x_{n+1} (לא נבדקה)
+P12	open	S11	no	no	yes	no	yes	no	no	פער-הכרעה	פער-הכרעה · P12 · S11 · אין בדיקת V · משפיע על 1 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1046	P12: 233 מוני השימוש (פתוח ב-titi2)
+HIST	definition	S11	yes	no	no	no	no	no	no			P12,P15	P1,P6		robot/06_LAWS_DEFINITIONS_S.md:749	פרוטוקול סטטיסטיקות היסטוריה (walk-forward)
+N17	result	S11	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · N17 · S11 · אין בדיקת V · משפיע על 0 צאצאים		P1		robot/06_LAWS_DEFINITIONS_S.md:765	N17: אין Mealy שמתאפסת ל-q₀ בכל בלוק
+N18	result	S11	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · N18 · S11 · אין בדיקת V · משפיע על 1 צאצאים		P1		robot/06_LAWS_DEFINITIONS_S.md:765	N18: אין Mealy עם k ≤ 16 (התחלה חופשית)
+MCLOSE	result	S11	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · MCLOSE · S11 · אין בדיקת V · משפיע על 0 צאצאים		P1,P6		robot/06_LAWS_DEFINITIONS_S.md:768	קו ה-Mealy נסגר ב-k ≥ 19
+E1	result	ALL	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E1 · ALL · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1000	E1 שגוי: μ(x) = 39 − x
+E1c	result	ALL	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · E1c · ALL · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1000	E1 נכון: μ_x(x) = N_A + 1 − x (ב-S11: 38 − x)
+E2	result	ALL	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E2 · ALL · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1001	E2 שגוי: Dual_Rank בנוסח הישן
+E2c	result	ALL	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · E2c · ALL · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1001	E2 נכון: rank_colex(μ_x(x)) = binom(N_A,6) − 1 − rank_lex(x)
+E3	result	ALL	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E3 · ALL · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1002	E3 שגוי: מביוס בלי התנאי x_k + 1 < x_{k+1}
+E3c	result	ALL	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · E3c · ALL · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1002	E3 נכון: מביוס עם התנאי
+E4	result	ALL	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E4 · ALL · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1003	E4 שגוי: נפח סימפלקס שגוי
+E4c	result	S11	yes	yes	no	yes	yes	yes	no					V124	robot/06_LAWS_DEFINITIONS_S.md:1003	E4 נכון: vol(31Δ₆) = 31⁶/6!
+E5	result	ALL	yes	yes	no	no	yes	no	yes						robot/06_LAWS_DEFINITIONS_S.md:1004	E5 שגוי: φ = (t − 5) mod 7 · הנכון: PHI
+E6	result	S11	yes	yes	no	no	yes	no	yes						robot/06_LAWS_DEFINITIONS_S.md:1005	E6 שגוי: ב-S11 יש 16 בלוקים · הנכון: MEMS11 (8), BLK16 (16 בכל המערכת)
+E7	result	S11	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E7 · S11 · אין בדיקת V · משפיע על 0 צאצאים · מותנה ב: P2,P3	P2,P3	P1,P6		robot/06_LAWS_DEFINITIONS_S.md:1006	E7 שגוי: Γ היא מנגנון דחייה גאומטרי מטרי · הנכון: נשען על זהויות L2, L3
+E8	result	ALL	yes	yes	no	no	yes	no	yes						robot/06_LAWS_DEFINITIONS_S.md:1007	E8 שגוי: שבוע מעוגן לשלישי · הנכון: WEEK · הפרכה דרך פרשנות
+E9	result	ALL	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E9 · ALL · אין בדיקת V · משפיע על 0 צאצאים · מותנה ב: P2	P2			robot/06_LAWS_DEFINITIONS_S.md:1008	E9 שגוי: בלוק לפי משבצת ריקה · הנכון: A1a (D-5)
+E10	result	S11	yes	yes	no	no	yes	no	yes				P6		robot/06_LAWS_DEFINITIONS_S.md:1009	E10 שגוי: חורי x₆ נובעים מ-M4 · הנכון: M2 (חורים סטטיים)
+E11	result	ALL	yes	yes	no	no	yes	no	yes			P2			robot/06_LAWS_DEFINITIONS_S.md:1010	E11 שגוי: נוסח הגדרה 2.6 הישן כהגדרה הקנונית · הנכון: CLS · הפרכה דרך פרשנות
+E12	result	S11	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E12 · S11 · אין בדיקת V · משפיע על 0 צאצאים · מותנה ב: P2	P2			robot/06_LAWS_DEFINITIONS_S.md:1011	E12 שגוי: comp1 הזיז את עוגן השבוע
+E12c	result	S11	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · E12c · S11 · אין בדיקת V · משפיע על 0 צאצאים · מותנה ב: P2	P2			robot/06_LAWS_DEFINITIONS_S.md:1011	E12 נכון: comp1 = הגדרה 2.6 כלשונה, שבוע שבת–שישי; ההבדל בכלל ולא בעוגן
+E13	result	S11	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E13 · S11 · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1012	E13 שגוי: ה-phi של Tomi2 הוא isoweekday
+E13c	result	S11	yes	yes	no	yes	yes	yes	no					V039	robot/06_LAWS_DEFINITIONS_S.md:1012	E13 נכון: phi = t mod 7 (ראשון = 0) ב-06_records_full
+E14	result	S11	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E14 · S11 · אין בדיקת V · משפיע על 0 צאצאים · מותנה ב: P2	P2			robot/06_LAWS_DEFINITIONS_S.md:1013	E14 שגוי: Mealy עם איפוס ב-h ≥ 7 מפרה את A1 בגבול שבוע · הנכון: A1a, DEC_D1, MEMS11
+E15	result	S11	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E15 · S11 · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1019	E15 שגוי: הקישור לגרפי Rauzy: FULL_stage3.json
+E15c	result	S11	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · E15c · S11 · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1019	E15 נכון: FULL_stage45.json
+E16	result	S11	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E16 · S11 · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1020	E16 שגוי: גרפי Rauzy לא נבנו
+E16c	result	S11	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · E16c · S11 · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1020	E16 נכון: נבנו (investigation6, 4.2, k = 1, 2)
+E17	result	ALL	yes	yes	no	no	yes	no	yes			P2,P3			robot/06_LAWS_DEFINITIONS_S.md:1021	E17 שגוי: 4,163/198/197 regular/added/replaced כקנונית · הנכון: CLS (replaced 198, added 197)
+E18	result	S11	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E18 · S11 · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1022	E18 שגוי: 4 בלוקי האימות של 4_time_layer כטעות
+E18c	decision	S11	yes	yes	no	no	yes	no	no	פער-החלטה	פער-החלטה · E18c · S11 · אין בדיקת V · משפיע על 2 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1022	E18 נכון: החלטת בעלים — רבעונים לבדיקת יציבות, אינם בלוקי זיכרון
+E19	result	S11	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E19 · S11 · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1023	E19 שגוי: אורכי בלוקי האימות 438, 437, 437, 437
+E19c	result	S11	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · E19c · S11 · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1023	E19 נכון: 437, 437, 437, 438 (config.json:98)
+E20	result	ALL	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E20 · ALL · אין בדיקת V · משפיע על 0 צאצאים · מותנה ב: P2	P2			robot/06_LAWS_DEFINITIONS_S.md:1024	E20 שגוי: T8 כסתירה ל-A1
+E20c	result	ALL	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · E20c · ALL · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1024	E20 נכון: T8 היא טענה אלגברית נכונה מתוך Z1
+E21	result	ALL	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E21 · ALL · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1025	E21 שגוי: עמודת phi כסתירה להגדרה 2.1 · הנכון: PHI
+E22	result	ALL	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E22 · ALL · אין בדיקת V · משפיע על 0 צאצאים · מותנה ב: P1,P2	P1,P2			robot/06_LAWS_DEFINITIONS_S.md:1026	E22 שגוי: הגדרה 9.1 מילולית כוללת מעבר שבוע ב-beg(n) · הנכון: DEC_D1, HN
+E23	result	S11	yes	yes	no	no	yes	no	no	פער-שגיאה	פער-שגיאה · E23 · S11 · אין בדיקת V · משפיע על 0 צאצאים · מותנה ב: P2,P3	P2,P3	P1,P6		robot/06_LAWS_DEFINITIONS_S.md:1027	E23 שגוי: Θ בהכרח אלגוריתם דחייה מטרי · הנכון: L2 זהות; ראו E7
+P13	open	ALL	no	no	yes	no	yes	no	no	פער-הכרעה	פער-הכרעה · P13 · ALL · אין בדיקת V · משפיע על 0 צאצאים				robot/06_LAWS_DEFINITIONS_S.md:1047	P13: קישור למחברת ב-titi2 §17–§18 הוסר
+N05N06	result	ALL	yes	yes	no	no	yes	no	no	פער-תוצאה	פער-תוצאה · N05N06 · ALL · אין בדיקת V · משפיע על 0 צאצאים · מותנה ב: P1	P1			robot/06_LAWS_DEFINITIONS_S.md:673	N05–N06: אין העתקה f: D → D (5 ערכי x חוזרים עם המשך שונה)

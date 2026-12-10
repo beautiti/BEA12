@@ -1,0 +1,14 @@
+steps: 1748  ; every step has coordinate sum 0: True
+difference matrix: 1747 x 7
+
+Smith invariant factors of the difference lattice: [1, 1, 1, 1, 1, 1, 1]
+rank          : 7  of 7
+all equal 1   : True
+lattice index : 1
+
+CONCLUSION (proof, not a scan):
+  The step differences generate the full lattice V_0 cap Z^8 at index 1.
+  Therefore for EVERY modulus m > 1 the only a in Z^8 with
+  a . v_n = const (mod m) on all 1,748 steps is a = 0 (mod m) plus a multiple
+  of the all-ones vector (which is trivial, since sum v = 0).
+  No nontrivial congruence exists, for any modulus whatsoever.

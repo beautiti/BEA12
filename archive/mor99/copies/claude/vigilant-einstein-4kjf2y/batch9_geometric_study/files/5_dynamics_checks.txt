@@ -1,0 +1,13 @@
+input geometric_study/4_time_layer_v6.txt sha256 a6d17199e92f3b53d65ee219c63838515a754a4178b64e7db16355cf54875482
+[D0] states 1749, distinct 1749 ; every state occurs exactly once: True
+[D1] level m: sources occurring >= 2 times: 0 ; F(m_n) := m_n+1 is a well-defined function on the 1748 sources: True -> determinism at level m is neither confirmed nor refuted by one non-recurrent orbit
+[D2] state carrier face   input none                                     : states occurring >= 2 times   60 ; with a unique successor    5 ; transition relation is a function: False
+[D2] state carrier face   input time class (phi_n, phi_n+1, floor(h/7))  : states occurring >= 2 times   96 ; with a unique successor    9 ; transition relation is a function: False
+[D2] state cell j         input none                                     : states occurring >= 2 times    4 ; with a unique successor    0 ; transition relation is a function: False
+[D2] state cell j         input time class (phi_n, phi_n+1, floor(h/7))  : states occurring >= 2 times   35 ; with a unique successor    5 ; transition relation is a function: False
+[D2] state fibre size f   input none                                     : states occurring >= 2 times    4 ; with a unique successor    0 ; transition relation is a function: False
+[D2] state fibre size f   input time class (phi_n, phi_n+1, floor(h/7))  : states occurring >= 2 times   39 ; with a unique successor    3 ; transition relation is a function: False
+[D2] state (face, j, f)   input none                                     : states occurring >= 2 times   93 ; with a unique successor    0 ; transition relation is a function: False
+[D2] state (face, j, f)   input time class (phi_n, phi_n+1, floor(h/7))  : states occurring >= 2 times  173 ; with a unique successor    0 ; transition relation is a function: False
+[D3] ||v_n||_1: min 6, max 60 ; lattice move distance (1/2)||v||_1: min 3, max 30 ; steps that are one edge e_a - e_b of the lattice graph: 0 of 1748
+[D3] distribution of (1/2)||v||_1: {3: 1, 4: 4, 5: 8, 6: 15, 7: 21, 8: 25, 9: 42, 10: 87, 11: 97, 12: 111, 13: 126, 14: 113, 15: 162, 16: 136, 17: 135, 18: 124, 19: 110, 20: 123, 21: 92, 22: 70, 23: 63, 24: 35, 25: 27, 26: 10, 27: 4, 28: 3, 29: 2, 30: 2}

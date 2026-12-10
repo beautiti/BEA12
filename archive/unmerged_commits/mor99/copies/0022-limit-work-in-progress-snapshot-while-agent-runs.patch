@@ -1,0 +1,105 @@
+From d07f5c1852617859b868fcece9681067551429b9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 20:19:41 +0000
+Subject: [PATCH 022/100] limit: work in progress (snapshot while agent runs)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ .../limit/computations/07_reset_conflict.out  | 30 ++++++++++++++++
+ .../limit/computations/07_reset_conflict.py   | 35 +++++++++++++++++++
+ angel33/limit/computations/runs.log           |  2 ++
+ 3 files changed, 67 insertions(+)
+ create mode 100644 angel33/limit/computations/07_reset_conflict.out
+ create mode 100644 angel33/limit/computations/07_reset_conflict.py
+
+diff --git a/angel33/limit/computations/07_reset_conflict.out b/angel33/limit/computations/07_reset_conflict.out
+new file mode 100644
+index 0000000..2cd6b28
+--- /dev/null
++++ b/angel33/limit/computations/07_reset_conflict.out
+@@ -0,0 +1,30 @@
++== input = calendar (day,h) ==
++  S1: blocks 1; pairs of blocks with same input prefix but different output: 0 []
++  S2: blocks 1; pairs of blocks with same input prefix but different output: 0 []
++  S3: blocks 3; pairs of blocks with same input prefix but different output: 3 [(0, 1, 1), (0, 2, 1), (1, 2, 1)]
++  S4: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
++  S5: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
++  S6: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
++  S7: blocks 3; pairs of blocks with same input prefix but different output: 0 []
++  S8: blocks 2; pairs of blocks with same input prefix but different output: 0 []
++  S9: blocks 3; pairs of blocks with same input prefix but different output: 0 []
++  S10: blocks 1; pairs of blocks with same input prefix but different output: 0 []
++  S11: blocks 8; pairs of blocks with same input prefix but different output: 6 [(0, 2, 1), (0, 6, 1), (0, 7, 1), (2, 6, 1), (2, 7, 1), (6, 7, 2)]
++
++== input = no input (autonomous) ==
++  S1: blocks 1; pairs of blocks with same input prefix but different output: 0 []
++  S2: blocks 1; pairs of blocks with same input prefix but different output: 0 []
++  S3: blocks 3; pairs of blocks with same input prefix but different output: 3 [(0, 1, 1), (0, 2, 1), (1, 2, 1)]
++  S4: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
++  S5: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
++  S6: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
++  S7: blocks 3; pairs of blocks with same input prefix but different output: 3 [(0, 1, 1), (0, 2, 1), (1, 2, 1)]
++  S8: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
++  S9: blocks 3; pairs of blocks with same input prefix but different output: 3 [(0, 1, 1), (0, 2, 1), (1, 2, 1)]
++  S10: blocks 1; pairs of blocks with same input prefix but different output: 0 []
++  S11: blocks 8; pairs of blocks with same input prefix but different output: 15 [(0, 2, 1), (0, 3, 2), (0, 4, 1), (0, 6, 1), (0, 7, 1), (2, 3, 1)]
++
++  S1: single block, 169 outputs; exact minimal autonomous machine size = 168
++  S2: single block, 2 outputs; exact minimal autonomous machine size = 2
++  S10: single block, 220 outputs; exact minimal autonomous machine size = 218
++DONE exit=0
+diff --git a/angel33/limit/computations/07_reset_conflict.py b/angel33/limit/computations/07_reset_conflict.py
+new file mode 100644
+index 0000000..f639831
+--- /dev/null
++++ b/angel33/limit/computations/07_reset_conflict.py
+@@ -0,0 +1,35 @@
++# מכונה עם איפוס בכל פער: אם שני בלוקים באותו משטר מקבלים אותה מילת קלט (לוח) מתחילתם, הם חייבים לתת אותה מילת פלט.
++# סתירה כזאת שוללת מכונת Mealy עם איפוס בכל גודל k (הוכחה לוגית). בנוסף: גודל מינימלי מדויק במקטע אוטונומי (קלט קבוע).
++from common import *
++d=load(); B=blocks(d)
++dowc=lambda j: {1:'Tue',5:'Sat',3:'Thu'}.get(int(d.dow.iloc[j]),'oth')
++hh=d.h.fillna(0).astype(int).values; C=d.C.values.astype(int); seg=d.segment.values
++for inp_name,inp in [('calendar (day,h)',lambda j:(dowc(j),hh[j])),('no input (autonomous)',lambda j:0)]:
++    print(f'== input = {inp_name} ==')
++    for s in SEGS:
++        idx=np.where(seg==s)[0]
++        runs=[]
++        for b in sorted(set(B[idx])):
++            ib=[i for i in idx if B[i]==b]
++            runs.append([(inp(j),C[j]) for j in ib[1:]])
++        conf=[]
++        for a in range(len(runs)):
++            for b in range(a+1,len(runs)):
++                for t,((u1,o1),(u2,o2)) in enumerate(zip(runs[a],runs[b])):
++                    if u1!=u2: break
++                    if o1!=o2: conf.append((a,b,t+1)); break
++        print(f'  {s}: blocks {len(runs)}; pairs of blocks with same input prefix but different output: {len(conf)} {conf[:6]}')
++    print()
++# exact minimal size of an autonomous machine (Moore/Mealy, constant input) generating a single sequence: min over period p of (mu(p)+p)
++def min_autonomous(o):
++    L=len(o); best=L
++    for p in range(1,L):
++        mu=0
++        for t in range(L-p-1,-1,-1):
++            if o[t]!=o[t+p]: mu=t+1; break
++        best=min(best,mu+p)
++    return best
++for s in SEGS:
++    idx=np.where(seg==s)[0]
++    if len(set(B[idx]))==1 and len(idx)>2:
++        o=list(C[idx[1:]]); print(f'  {s}: single block, {len(o)} outputs; exact minimal autonomous machine size = {min_autonomous(o)}')
+diff --git a/angel33/limit/computations/runs.log b/angel33/limit/computations/runs.log
+index c334860..5adb820 100644
+--- a/angel33/limit/computations/runs.log
++++ b/angel33/limit/computations/runs.log
+@@ -36,3 +36,5 @@
+ 04_maps END 2026-12-01T20:18:16Z exit=DONE exit=0
+ 06_regimes_clocks START 2026-12-01T20:19:00Z
+ 06_regimes_clocks END 2026-12-01T20:19:02Z exit=DONE exit=0
++07_reset_conflict START 2026-12-01T20:19:33Z
++07_reset_conflict END 2026-12-01T20:19:34Z exit=DONE exit=0
+-- 
+2.43.0
+

@@ -1,0 +1,116 @@
+From 382b7438871287fd1e5adef3aae025037419fe9e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 10:13:33 +0000
+Subject: [PATCH 44/75] Add reviewer integration items RI-1..RI-4;
+ freeze/calendar overlap check; rebuild FULL_LIST
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/sources_inventory/FULL_LIST.tsv                      | 4 ++++
+ mapping/sources_inventory/FULL_LIST.tsv.sig                  | 2 +-
+ mapping/sources_inventory/build_full_list.py                 | 2 ++
+ mapping/sources_inventory/build_full_list.py.sig             | 2 +-
+ mapping/sources_inventory/check_final_synthesis.py           | 2 ++
+ mapping/sources_inventory/check_final_synthesis.py.sig       | 2 +-
+ mapping/sources_inventory/check_final_synthesis_out.txt      | 1 +
+ mapping/sources_inventory/check_final_synthesis_out.txt.sig  | 2 +-
+ mapping/sources_inventory/reviewer_integration_items.tsv     | 5 +++++
+ mapping/sources_inventory/reviewer_integration_items.tsv.sig | 1 +
+ 10 files changed, 19 insertions(+), 4 deletions(-)
+ create mode 100644 mapping/sources_inventory/reviewer_integration_items.tsv
+ create mode 100644 mapping/sources_inventory/reviewer_integration_items.tsv.sig
+
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv b/mapping/sources_inventory/FULL_LIST.tsv
+index a0dfd3f..ef34586 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv
++++ b/mapping/sources_inventory/FULL_LIST.tsv
+@@ -21560,3 +21560,7 @@ A2-C-035	agent2_contradictions_items.tsv (contradictions between sources, read;
+ A2-C-036	agent2_contradictions_items.tsv (contradictions between sources, read; numeric ones checked)	AGENT2_CONTRADICTIONS_AND_INDECISION.md C-036	CONTRADICTION (as written): חקירה 7: התכנון התקף היחיד, נעצר ב־150 רשומות, ונשאר "פתוח"	(see text)	### C-036. חקירה 7: התכנון התקף היחיד, נעצר ב־150 רשומות, ונשאר "פתוח" - **חוסר ההכרעה:** - `SYSTEM_MODEL` §8.10: "חקירה 7, ריצת S11 המלאה: **לא בוצעה**". - `04_BRANCH_BY_BRANCH.md` §5.9: ‏"אף כלל במחלקות 2.2–2.6 ו־2.9 לא יעבור את הסף (16.91 < 34.44 ביטים)" על 150 רשומות. - אין הכרעה אם להריץ את חקירה 7 במלואה או לנטוש אותה. - **מה נקבר:** - המפרט החתום (`spec_frozen.json`, שגם הוקפא כחוזה 2026.1 ב־`a31b737`). - ‏53/53 בדיקות יחידה. - העובדה שהיא עומדת בקריטריוני התוקף K1–K10. זה צעד שגודלו ידוע: הרצה אחת על 1,749 רשומות. הוא לא מופיע כצעד הבא באף מסמך מודל. - **סוכן 1:** נרשם חלקית (P-116 חוזה 2026.1). חקירה 7 כצעד מוכן לא נרשמה. 	-
+ A2-C-037	agent2_contradictions_items.tsv (contradictions between sources, read; numeric ones checked)	AGENT2_CONTRADICTIONS_AND_INDECISION.md C-037	CONTRADICTION (as written): כמה מצבים צריך כדי להכריע: ‏"w ≥ 1 מתחת לסף" מול "B/C לא ניתנים להבחנה"	(see text)	### C-037. כמה מצבים צריך כדי להכריע: ‏"w ≥ 1 מתחת לסף" מול "B/C לא ניתנים להבחנה" - **חוסר ההכרעה:** ההבחנה בין B ל־C תלויה במחלקות עם w ≥ 1, ויש בהן רק 7 מעברים (SM §8.2; ‏M99 §4.2). אף מסמך לא מחשב כמה מעברים עם w ≥ 1 יידרשו כדי שמחלקה תעבור את הסף (M ≥ 8 לקונוס). גם לא כמה זמן זה ייקח בקצב הנצפה: 7 הפסקות של 7 ימים ומעלה בכ־15.7 שנים (SM §7). - **מה נקבר:** - **שבעת המעברים מזוהים במדויק:** `SPEC_CONFLICT.md` §3 #1 מונה אותם, למשל (1000, שלישי→שבת, 39), ‏(1001, שבת→שבת, 7) ו־(1049, חמישי→שלישי, 33). - **חמש מחלקות שונות:** ‏`00_MAP` §II.4.6 מונה את מחלקות w ≥ 1: ‏Tue→Tue,w=3, ‏Tue→Sat,w=1, ‏Tue→Sat,w=5, ‏Thu→Tue,w=4, ‏Thu→Sat,w=1 ועוד. מכאן אפשר לחשב את גודל הצעד הבא בשאלת B/C. החישוב לא נעשה, כי השאלה מוצגת כ"פתוח" בלי מדד. - **סוכן 1:** לא נרשם. 	-
+ A2-C-038	agent2_contradictions_items.tsv (contradictions between sources, read; numeric ones checked)	AGENT2_CONTRADICTIONS_AND_INDECISION.md C-038	CONTRADICTION (as written): מיפויים שנקטעו במכסת שימוש: מידע שנאסף ולא סונתז	(see text)	### C-038. מיפויים שנקטעו במכסת שימוש: מידע שנאסף ולא סונתז - **חוסר ההכרעה:** - **`29xco7`:** ‏`README.md` (‏`ef65d5d`): "נעצר במכסת שימוש… **חסר: G2_claims.md**, השלמת G1/G3/G4/G5/G6, סוכן מיפוי קשרים, מאמת עצמאי, דוחות סופיים". - **`pm8w4q`:** יש 27 קומיטים של "Backup", ‏5 מהם עם "usage-limit stop" או "interrupted by usage limit" בהודעה. - אין הכרעה אם להשלים את העבודה או לנטוש אותה. - `SYSTEM_MODEL` §10: ‏"לא נקרא: קבצים בתוך zip (כ־66% מהרשומות)". - `MY_SYSTEM` §6: ‏"כ־930 ממצאים במרשם… לא נקראו". - **מה נקבר:** - **טענות שנאספו ולא נכנסו לשום מסמך מודל:** מרשמי G1, ‏G3–G6 (‏35–46KB כל אחד), למשל G4-065 (משפט התווית, "הוכח"). - **הדוח הביניים:** ‏`interim_report.zip` (‏`registry_interim.tsv`, ‏13MB). - **סוכן 1:** נרשם חלקית (P-030 מלאי). ‏`interim_report.zip` לא נפתח (לפי הצהרת סוכן 1). --- ## ג. הערות על סוכן 1, שעולות מהפריטים 1. **חסם חלש במקום חזק:** סוכן 1 רשם k ≥ 14 למכונת Mealy, ולא k ≥ 18 (C-029). 2. **הכרעות סותרות בלי סימון:** ‏P-197 מציג שלוש הכרעות על Θ זו לצד זו, כולל v5, שהבעלים הוציאה מההכרעה (C-001, ‏C-006). אין בו ציון שהן סותרות. 3. **סתירה פנימית:** סוכן 1 כתב "R9 מתחיל ב־2011-03-03" (P-063), וגם "03.03.2011 היא תווית גבול, ולא רשומה" (P-065) (C-021). 4. **	-
++RI-1	reviewer_integration_items.tsv (read; checked on raw)	04_REVIEWER_INTEGRATION_FULL.md §1 (serene-meitner unified_units)	[עובדת מערכת] (owner/reviewer)	S11	three concepts: CONSTRAINT = static cage on a single state (x,C) or m, defines P_bounded, 0/1,749 violations, does not generate a transition (bounds, P128, j≤3, E3, E5); LAW = engine of progress and conservation between consecutive records along id, narrows to 𝒞_{n+1} (time law, L1–L4, Θ); RULE = final decision g inside 𝒞_{n+1} or the fibre	— → STATUS SCHEME AS WRITTEN (constraint / law / rule) — kept side by side with the other schemes
++RI-2	reviewer_integration_items.tsv (read; checked on raw)	04_REVIEWER_INTEGRATION_FULL.md §2	[עובדת מערכת]; [מאגר]; [חושב]	S11	fourteen laws in five layers: L1 calendar θ_cal (Tue/Sat skeleton, Thursday additions alternately, holiday shifts; hour 23:00–23:40 ⇒ variant B; 0 on Yom Tov; one record on Shabbat, Friday 2012-07-27); L2 phase; L3 interval; L4 groupoid; L5 regimes; L6 order and non-return (id=2234+n, no fixed point, ½‖v‖₁ ≥ 3, no repeats); L7 merge and modular identity (TOOL4); L8–L11 = L1–L4 of m-space; L12 bounds and ABC lock; L13 filter Θ; L14 selection g	phase 1,748/1,748 and 4,557/4,557; interval with 7 h≥7 {7:2,9:1,11:1,21:1,33:1,39:1}; id; d_M ≥ 3; 1,749 distinct; L2–L4; bounds S11/W328 table (all reproduced in this inventory) → MATCH for every numeric premise; layer structure AS WRITTEN
++RI-3	reviewer_integration_items.tsv (read; checked on raw)	04_REVIEWER_INTEGRATION_FULL.md §2 law 12	[עובדת מערכת]; [חושב]	S11 / W328	E3 (R≥C) holds automatically for C ≤ 4 (W328: C ≤ 6) and constrains only C=5..7; E5 coincides with the Y bound; D₄–D₆ empty (j ≤ 3); dof ∈ [6,14]	R min 4 on S11, 6 on W328; Y min 11; j ≤ 3; dof 6..14 (B5 earlier) → MATCH
++RI-4	reviewer_integration_items.tsv (read; checked on raw)	04_REVIEWER_INTEGRATION_FULL.md §3	[חושב]; decision	S11	232 = 232: three options (set equality / partial inclusion / independence). Data: 184 freezes inside 1,283 nominal, 48 in the other 465, 26 with abnormal source, 22 with abnormal target, 47 with either, 16 land on Thursday (of 164). Decision: options 1 and 2 refuted, option 3 holds — freeze is a fibre phenomenon, ΔC=0 ⇔ Δz ≡ 0 (mod 7)	184, 48, 26, 22, 47, 16/164 — all identical; ΔC=0 ⇔ Δz≡0 mod 7 is an identity of z → MATCH (G4 refutation of "232 = 232 same records" agrees)
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv.sig b/mapping/sources_inventory/FULL_LIST.tsv.sig
+index 02160e8..505c5b3 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv.sig
++++ b/mapping/sources_inventory/FULL_LIST.tsv.sig
+@@ -1 +1 @@
+-0d897849cfa8b961e71bc0e91c09cc5caf79f1bf9b6b17e6deb3d3ad4ff77743f0d9123098eeaaced4fa8ef5ec6113bada8a5f1fa12e8c4aeb0cbd4d3881e003
++459649cec2007079b7ac80738d9760678468e3a83693cb558e27769eee256cff0fa1dbc82ad9d4a34fece0fa195f51f23e87f3d4b543931041ae3e5dcc11af09
+diff --git a/mapping/sources_inventory/build_full_list.py b/mapping/sources_inventory/build_full_list.py
+index 310aff4..2679ee8 100644
+--- a/mapping/sources_inventory/build_full_list.py
++++ b/mapping/sources_inventory/build_full_list.py
+@@ -71,6 +71,8 @@ for r in csv.DictReader(open('final_synthesis_items.tsv'),delimiter='\t',quoting
+     add(item=r['item'],origin_table='final_synthesis_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ for r in csv.DictReader(open('agent2_contradictions_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
+     add(item='A2-'+r['cid'],origin_table='agent2_contradictions_items.tsv (contradictions between sources, read; numeric ones checked)',source='AGENT2_CONTRADICTIONS_AND_INDECISION.md '+r['cid'],status_as_written='CONTRADICTION (as written): '+r['title'],population_as_written='(see text)',statement=r['text'],raw_check=r['raw_check'])
++for r in csv.DictReader(open('reviewer_integration_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
++    add(item=r['item'],origin_table='reviewer_integration_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
+ with open('FULL_LIST.tsv','w') as f:
+     f.write('\t'.join(cols)+'\n')
+diff --git a/mapping/sources_inventory/build_full_list.py.sig b/mapping/sources_inventory/build_full_list.py.sig
+index 3619b2a..acd3245 100644
+--- a/mapping/sources_inventory/build_full_list.py.sig
++++ b/mapping/sources_inventory/build_full_list.py.sig
+@@ -1 +1 @@
+-bb453af8f104dabffbf92ba7beb51197f0a5084aaaf2e6285e55335e0732777b65fc864b7b148085247ee274c57625c522a0ab6093e989bf7e7cbce351b46202
++343cdb5db47b5acd9ec2c2691edb61b233bca3be8fc09ba6920d569d0ef398f615a928082bf9f8867f99d572175f905f9d1366df37b1990200cbd0b51b58b00e
+diff --git a/mapping/sources_inventory/check_final_synthesis.py b/mapping/sources_inventory/check_final_synthesis.py
+index 50bd203..8fcc916 100644
+--- a/mapping/sources_inventory/check_final_synthesis.py
++++ b/mapping/sources_inventory/check_final_synthesis.py
+@@ -8,3 +8,5 @@ print('freezes',len(fr),' nominal',sum(nom[t] for t in fr),'/',sum(nom),' shifte
+ ab=[i for i in range(n) if d[i].weekday() not in (1,5)]
+ for k in (1,2): print(' freezes within',k,'records of a non-Tue/Sat record:',sum(1 for t in fr if any(abs(t-i)<=k or abs(t+1-i)<=k for i in ab)))
+ print(' freeze target records on non-Tue/Sat:',sum(1 for t in fr if (t+1) in set(ab)),' source:',sum(1 for t in fr if t in set(ab)))
++abs_=set(ab)
++print('REVIEWER §3: freezes with source or target non-Tue/Sat:',sum(1 for t in fr if t in abs_ or t+1 in abs_),' freezes landing on Thursday:',sum(1 for t in fr if d[t+1].weekday()==3),'of',sum(1 for x in d if x.weekday()==3))
+diff --git a/mapping/sources_inventory/check_final_synthesis.py.sig b/mapping/sources_inventory/check_final_synthesis.py.sig
+index f585678..6a3cd89 100644
+--- a/mapping/sources_inventory/check_final_synthesis.py.sig
++++ b/mapping/sources_inventory/check_final_synthesis.py.sig
+@@ -1 +1 @@
+-8eb42edc7d8983e09041e7f9a0bb864404e953dc78a4699c2f00c2cad5bd7f2b4b80eabfe978b441c01e746c70d2f04949af40ce5b79614d8f29c7a51de0560a
++5a927e3bdd7cfab9e79840e0a52fb2117c649adb67b3d3577c59ff300a17649ec9c7df6ef0da84652619cfc9f525ace43bca7d02ed9d83c5929814d4879e1a0f
+diff --git a/mapping/sources_inventory/check_final_synthesis_out.txt b/mapping/sources_inventory/check_final_synthesis_out.txt
+index 59a05e9..a36302a 100644
+--- a/mapping/sources_inventory/check_final_synthesis_out.txt
++++ b/mapping/sources_inventory/check_final_synthesis_out.txt
+@@ -2,3 +2,4 @@ freezes 232  nominal 184 / 1283  shifted 48 / 465
+  freezes within 1 records of a non-Tue/Sat record: 106
+  freezes within 2 records of a non-Tue/Sat record: 146
+  freeze target records on non-Tue/Sat: 22  source: 26
++REVIEWER §3: freezes with source or target non-Tue/Sat: 47  freezes landing on Thursday: 16 of 164
+diff --git a/mapping/sources_inventory/check_final_synthesis_out.txt.sig b/mapping/sources_inventory/check_final_synthesis_out.txt.sig
+index d3aa749..1392180 100644
+--- a/mapping/sources_inventory/check_final_synthesis_out.txt.sig
++++ b/mapping/sources_inventory/check_final_synthesis_out.txt.sig
+@@ -1 +1 @@
+-52afb929e99415d4fc2067254b31841012ee21b3471be0b0b56cac2333ad3d74688b0df8b8b3bb21974ac6a168f6e2d7c88215fa82d27a22f33fce1ba28d9c0f
++0fdf52dd761b9c1fcb95b72af57c8d781808697c5b2fb2dbb786780ca357199e9c9e945f23c13178d81607fcc453f0f87a2aa543b9dd94e9c1b4c88f7705c606
+diff --git a/mapping/sources_inventory/reviewer_integration_items.tsv b/mapping/sources_inventory/reviewer_integration_items.tsv
+new file mode 100644
+index 0000000..944dbdc
+--- /dev/null
++++ b/mapping/sources_inventory/reviewer_integration_items.tsv
+@@ -0,0 +1,5 @@
++item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
++RI-1	04_REVIEWER_INTEGRATION_FULL.md §1 (serene-meitner unified_units)	[עובדת מערכת] (owner/reviewer)	S11	three concepts: CONSTRAINT = static cage on a single state (x,C) or m, defines P_bounded, 0/1,749 violations, does not generate a transition (bounds, P128, j≤3, E3, E5); LAW = engine of progress and conservation between consecutive records along id, narrows to 𝒞_{n+1} (time law, L1–L4, Θ); RULE = final decision g inside 𝒞_{n+1} or the fibre	—	STATUS SCHEME AS WRITTEN (constraint / law / rule) — kept side by side with the other schemes
++RI-2	04_REVIEWER_INTEGRATION_FULL.md §2	[עובדת מערכת]; [מאגר]; [חושב]	S11	fourteen laws in five layers: L1 calendar θ_cal (Tue/Sat skeleton, Thursday additions alternately, holiday shifts; hour 23:00–23:40 ⇒ variant B; 0 on Yom Tov; one record on Shabbat, Friday 2012-07-27); L2 phase; L3 interval; L4 groupoid; L5 regimes; L6 order and non-return (id=2234+n, no fixed point, ½‖v‖₁ ≥ 3, no repeats); L7 merge and modular identity (TOOL4); L8–L11 = L1–L4 of m-space; L12 bounds and ABC lock; L13 filter Θ; L14 selection g	phase 1,748/1,748 and 4,557/4,557; interval with 7 h≥7 {7:2,9:1,11:1,21:1,33:1,39:1}; id; d_M ≥ 3; 1,749 distinct; L2–L4; bounds S11/W328 table (all reproduced in this inventory)	MATCH for every numeric premise; layer structure AS WRITTEN
++RI-3	04_REVIEWER_INTEGRATION_FULL.md §2 law 12	[עובדת מערכת]; [חושב]	S11 / W328	E3 (R≥C) holds automatically for C ≤ 4 (W328: C ≤ 6) and constrains only C=5..7; E5 coincides with the Y bound; D₄–D₆ empty (j ≤ 3); dof ∈ [6,14]	R min 4 on S11, 6 on W328; Y min 11; j ≤ 3; dof 6..14 (B5 earlier)	MATCH
++RI-4	04_REVIEWER_INTEGRATION_FULL.md §3	[חושב]; decision	S11	232 = 232: three options (set equality / partial inclusion / independence). Data: 184 freezes inside 1,283 nominal, 48 in the other 465, 26 with abnormal source, 22 with abnormal target, 47 with either, 16 land on Thursday (of 164). Decision: options 1 and 2 refuted, option 3 holds — freeze is a fibre phenomenon, ΔC=0 ⇔ Δz ≡ 0 (mod 7)	184, 48, 26, 22, 47, 16/164 — all identical; ΔC=0 ⇔ Δz≡0 mod 7 is an identity of z	MATCH (G4 refutation of "232 = 232 same records" agrees)
+diff --git a/mapping/sources_inventory/reviewer_integration_items.tsv.sig b/mapping/sources_inventory/reviewer_integration_items.tsv.sig
+new file mode 100644
+index 0000000..96c5aa6
+--- /dev/null
++++ b/mapping/sources_inventory/reviewer_integration_items.tsv.sig
+@@ -0,0 +1 @@
++3634ae2e3dfbfa74b6d0d463f39959b218e28a0db86eb60aece5983c949e624f092115c253d57e5adff3d8c291637b7f27ce75d7525f49624dce58605a54ef03
+-- 
+2.43.0
+

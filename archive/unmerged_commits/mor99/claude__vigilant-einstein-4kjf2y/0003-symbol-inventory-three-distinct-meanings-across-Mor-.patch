@@ -1,0 +1,41 @@
+From 7dfef9ae691c4d7ef2ef582a553e0d6a69d2f4ea Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 16:07:26 +0000
+Subject: [PATCH 3/6] =?UTF-8?q?=CE=93=20symbol=20inventory:=20three=20dist?=
+ =?UTF-8?q?inct=20meanings=20across=20Mor/Mor99,=20with=20permalinks?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa3afqUVZpSTTCkAQ8C
+---
+ master_synthesis/MASTER_SYNTHESIS.md | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/master_synthesis/MASTER_SYNTHESIS.md b/master_synthesis/MASTER_SYNTHESIS.md
+index ee1b5ec..3f156fd 100644
+--- a/master_synthesis/MASTER_SYNTHESIS.md
++++ b/master_synthesis/MASTER_SYNTHESIS.md
+@@ -445,6 +445,18 @@ s_{n+1} = Γ(H_n, t_{n+1}),  s_{n+1} ∈ Ω_{r(t_{n+1})}
+ - **מה לא ידוע:** Γ עצמו, כולל אורך הזיכרון שלו בתוך H_n ([§4.3](#43-גבול-הידע-צק-ליסט-n4)).
+ - **במאגר Mor:** אותו אובייקט מופיע ככלל המעבר f או δ, פריטים U5, ‏U6, ‏U9 ו-U11 ב-[`examiner_review/KNOWLEDGE_MAP.md`](https://github.com/beautiti/Mor/blob/claude/vigilant-einstein-4kjf2y/examiner_review/KNOWLEDGE_MAP.md).
+ 
++**אזהרה: הסמל Γ משמש במאגרים בשלוש משמעויות שונות.** (חיפוש בכל הענפים, בכל ההיסטוריה ובתוכן של קובצי zip, ‏pdf ו-xlsx, 2026-12-02.)
++
++| # | ההגדרה | סוג האובייקט | מקור ראשון | קישור |
++|---|---|---|---|---|
++| Γ₁ | ‏Γ = D | **אלפבית הפלט** של האוטומט (קבוצה) | Mor, ‏`examiner_review/KNOWLEDGE_MAP.md` שורה 51 (K20), קומיט 3641001, ‏2026-11-13 | [K20](https://github.com/beautiti/Mor/blob/a72c552f0b6443bbb1d7416e7ae12832c9c2bf0a/examiner_review/KNOWLEDGE_MAP.md?plain=1#L51) |
++| Γ₂ | ‏Γ = {(X_n, X_{n+1}) : n = 0..1747}, ‏\|Γ\| = 1,748 | **הגרף של T**: קבוצת 1,748 זוגות המעבר שנצפו | Mor, ‏`deterministic_system_map/00_MAP.md` שורה 56 ו-`formal_system_mapping/00_MAPPING.md` שורה 25, ‏2026-11-28 | [00_MAP](https://github.com/beautiti/Mor/blob/014263ef60abaf68c608f3d0f5b9742c9d646562/deterministic_system_map/00_MAP.md?plain=1#L50-L58); ‏[00_MAPPING](https://github.com/beautiti/Mor/blob/014263ef60abaf68c608f3d0f5b9742c9d646562/formal_system_mapping/00_MAPPING.md?plain=1#L22-L25); ‏[AGENT1 P-003](https://github.com/beautiti/Mor99/blob/6f40dd074dc4cd52670694df0fbe33e1d2ce601c/three_agents_analysis_2026-11-22_to_2026-12-01/agent1_positive_findings/AGENT1_POSITIVE_FINDINGS.md?plain=1#L96) |
++| Γ₃ | ‏s_{n+1} = Γ(H_n, t_{n+1}) | **אופרטור** (פונקציה) מההיסטוריה ומהזמן אל המצב הבא. צורתו המפורשת לא נקבעה | Mor99, ‏`angel33/formal_map/SYSTEM_MAP_FORMAL.md` שורות 208 ו-225, קומיט 3aaf4a2, ‏2026-12-02 | [חוק D1](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/formal_map/SYSTEM_MAP_FORMAL.md?plain=1#L203-L212) |
++
++- **הקשר בין Γ₂ ל-Γ₃:** Γ₂ היא קבוצת הזוגות שנצפו. Γ₃ היא הכלל שאמור לייצר אותם. Γ₂ מכילה את מה ש-Γ₃ צריך לשחזר, אבל היא לא חוק.
++- **Γ₁ לא קשורה לשתיהן:** זו קבוצת ערכי הפלט, ולא מעבר.
++- **γ באות קטנה היא סמל אחר.** היא מופיעה כקצב דעיכה, כמקדם ברגרסיה וכקוד Elias gamma, ואין לה קשר ל-Γ.
++
+ ---
+ 
+ ## 12. עוגנים, עקיבות וגבולות (Known מול Open)
+-- 
+2.43.0
+

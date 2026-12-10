@@ -1,0 +1,64 @@
+premise	conclusion	support
+	Z4=—	77
+R=PASS ; Z4=—	ERR=PASS	64
+CLS=FAIL ; Z4=—	ERR=PASS	59
+Z4=— ; verdict=פסול	A1=FAIL ; CLS=FAIL ; ERR=PASS	55
+A1=FAIL ; Z4=—	CLS=FAIL ; ERR=PASS ; verdict=פסול	55
+Z4=— ; Ω=FAIL	CLS=FAIL ; ERR=PASS ; SH=—	53
+Z4=— ; Γ=PASS	CLS=FAIL ; ERR=PASS	50
+CLS=FAIL ; ERR=PASS ; SH=— ; Z4=— ; Γ=PASS	Ω=FAIL	48
+Z1=PASS ; Z4=—	CLS=FAIL ; ERR=PASS	35
+Z3=FAIL ; Z4=—	CLS=FAIL ; ERR=PASS ; SH=—	34
+A1=FAIL ; CLS=FAIL ; ERR=PASS ; SH=— ; Z3=FAIL ; Z4=— ; verdict=פסול	Ω=FAIL	30
+Z1=FAIL ; Z4=—	ERR=PASS ; R=PASS ; SH=—	25
+CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=FAIL ; Z4=—	A1=FAIL ; Z3=FAIL ; verdict=פסול ; Ω=FAIL	24
+Z3=PASS ; Z4=—	A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=PASS ; verdict=פסול ; Γ=PASS ; Ω=FAIL	19
+Z4=— ; Ω=—	SH=— ; Γ=—	18
+Z3=— ; Z4=— ; Γ=—	A1=— ; CLS=—	18
+CLS=— ; Z4=—	A1=— ; Z3=— ; Γ=—	18
+A1=— ; Z4=—	CLS=— ; Z3=— ; Γ=—	18
+Z1=— ; Z4=—	A1=— ; CLS=— ; Z3=— ; Γ=—	17
+Z4=— ; verdict=תקין	A1=— ; CLS=— ; Z1=— ; Z3=— ; Γ=—	16
+A1=— ; CLS=— ; SH=— ; Z3=— ; Z4=— ; Γ=—	Ω=—	16
+R=— ; Z4=—	A1=— ; CLS=— ; ERR=— ; SH=— ; Z1=— ; Z3=— ; Γ=— ; Ω=—	12
+ERR=— ; Z4=—	A1=— ; CLS=— ; R=— ; SH=— ; Z1=— ; Z3=— ; Γ=— ; Ω=—	12
+ERR=PASS ; Z4=— ; Γ=—	R=PASS	12
+ERR=PASS ; Z3=— ; Z4=—	R=PASS	12
+Z4=— ; Ω=PASS	ERR=PASS ; R=PASS ; Z3=—	6
+Z4=— ; verdict=חלקי	SH=—	6
+CLS=FAIL ; ERR=PASS ; R=PASS ; Z4=— ; Γ=—	SH=— ; Z1=PASS ; Z3=FAIL	6
+CLS=FAIL ; ERR=PASS ; R=PASS ; Z3=— ; Z4=—	A1=FAIL ; Z1=PASS ; verdict=פסול	6
+ERR=PASS ; SH=— ; Z4=— ; verdict=חלקי	R=PASS	5
+A1=— ; CLS=— ; ERR=PASS ; R=PASS ; Z1=— ; Z3=— ; Z4=— ; Γ=—	verdict=תקין	5
+SH=— ; Z4=— ; verdict=חלקי ; Γ=—	Ω=—	4
+SH=PASS ; Z4=—	ERR=PASS ; R=PASS ; Z3=— ; Ω=PASS	4
+CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z4=— ; verdict=חלקי	A1=PASS ; Z1=PASS ; Z3=FAIL	4
+CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=PASS ; Z3=FAIL ; Z4=— ; Γ=— ; Ω=FAIL	A1=FAIL ; verdict=פסול	4
+A1=PASS ; Z4=—	CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=PASS ; Z3=FAIL ; verdict=חלקי	4
+Z4=— ; Γ=FAIL	A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; verdict=פסול	3
+SH=— ; Z3=— ; Z4=— ; verdict=חלקי	A1=— ; CLS=— ; Γ=— ; Ω=—	2
+ERR=PASS ; R=PASS ; SH=— ; Z3=— ; Z4=— ; Ω=PASS	A1=FAIL ; CLS=FAIL ; Z1=PASS ; verdict=פסול ; Γ=FAIL	2
+CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=PASS ; Z3=FAIL ; Z4=— ; Γ=— ; Ω=—	A1=PASS ; verdict=חלקי	2
+A1=— ; CLS=— ; ERR=PASS ; R=PASS ; Z3=— ; Z4=— ; Γ=— ; Ω=PASS	SH=PASS ; Z1=— ; verdict=תקין	2
+A1=PASS ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=PASS ; Z3=FAIL ; Z4=— ; verdict=חלקי ; Ω=FAIL	Γ=PASS	2
+A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=PASS ; Z1=PASS ; Z3=— ; Z4=— ; verdict=פסול ; Γ=PASS ; Ω=PASS	SH=PASS	2
+A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=PASS ; Z4=— ; verdict=פסול ; Γ=FAIL	Z3=— ; Ω=PASS	2
+A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=PASS ; Z3=— ; Z4=— ; verdict=פסול ; Ω=FAIL	Γ=PASS	2
+A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=PASS ; Z1=PASS ; Z3=— ; Z4=— ; verdict=פסול ; Ω=PASS	Γ=PASS	2
+R=FAIL ; Z4=—	A1=FAIL ; CLS=FAIL ; ERR=PASS ; SH=— ; Z1=PASS ; Z3=FAIL ; verdict=פסול ; Γ=PASS ; Ω=FAIL	1
+ERR=PASS ; R=PASS ; SH=— ; Z1=FAIL ; Z4=— ; Γ=—	A1=— ; CLS=— ; Z3=— ; verdict=חלקי ; Ω=—	1
+ERR=PASS ; R=PASS ; SH=— ; Z1=FAIL ; Z4=— ; verdict=חלקי	A1=— ; CLS=— ; Z3=— ; Γ=— ; Ω=—	1
+ERR=PASS ; R=PASS ; SH=— ; Z1=FAIL ; Z3=— ; Z4=—	A1=— ; CLS=— ; verdict=חלקי ; Γ=— ; Ω=—	1
+A1=— ; CLS=— ; SH=— ; Z1=— ; Z3=— ; Z4=— ; verdict=חלקי ; Γ=— ; Ω=—	ERR=— ; R=—	1
+A1=— ; CLS=— ; ERR=PASS ; R=PASS ; SH=— ; Z3=— ; Z4=— ; verdict=חלקי ; Γ=— ; Ω=—	Z1=FAIL	1
+A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z4=— ; verdict=פסול ; Γ=FAIL ; Ω=FAIL	Z1=FAIL ; Z3=FAIL	1
+A1=— ; CLS=— ; ERR=— ; R=— ; SH=— ; Z1=— ; Z3=— ; Z4=— ; verdict=חלקי ; verdict=תקין ; Γ=— ; Ω=—	A1=FAIL ; A1=PASS ; CLS=FAIL ; ERR=PASS ; R=FAIL ; R=PASS ; SH=PASS ; Z1=FAIL ; Z1=PASS ; Z3=FAIL ; Z3=PASS ; verdict=פסול ; Γ=FAIL ; Γ=PASS ; Ω=FAIL ; Ω=PASS	0
+A1=— ; CLS=— ; ERR=PASS ; ERR=— ; R=PASS ; R=— ; SH=— ; Z1=— ; Z3=— ; Z4=— ; verdict=תקין ; Γ=— ; Ω=—	A1=FAIL ; A1=PASS ; CLS=FAIL ; R=FAIL ; SH=PASS ; Z1=FAIL ; Z1=PASS ; Z3=FAIL ; Z3=PASS ; verdict=חלקי ; verdict=פסול ; Γ=FAIL ; Γ=PASS ; Ω=FAIL ; Ω=PASS	0
+A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=PASS ; Z3=PASS ; Z3=— ; Z4=— ; verdict=פסול ; Γ=PASS ; Ω=FAIL	A1=PASS ; A1=— ; CLS=— ; ERR=— ; R=FAIL ; R=— ; SH=PASS ; Z1=FAIL ; Z1=— ; Z3=FAIL ; verdict=חלקי ; verdict=תקין ; Γ=FAIL ; Γ=— ; Ω=PASS ; Ω=—	0
+A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=PASS ; Z3=FAIL ; Z4=— ; verdict=פסול ; Γ=PASS ; Γ=— ; Ω=FAIL	A1=PASS ; A1=— ; CLS=— ; ERR=— ; R=FAIL ; R=— ; SH=PASS ; Z1=FAIL ; Z1=— ; Z3=PASS ; Z3=— ; verdict=חלקי ; verdict=תקין ; Γ=FAIL ; Ω=PASS ; Ω=—	0
+A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=PASS ; Z3=FAIL ; Z3=— ; Z4=— ; verdict=פסול ; Γ=PASS ; Ω=FAIL	A1=PASS ; A1=— ; CLS=— ; ERR=— ; R=FAIL ; R=— ; SH=PASS ; Z1=FAIL ; Z1=— ; Z3=PASS ; verdict=חלקי ; verdict=תקין ; Γ=FAIL ; Γ=— ; Ω=PASS ; Ω=—	0
+A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=PASS ; Z3=FAIL ; Z3=PASS ; Z4=— ; verdict=פסול ; Γ=PASS ; Ω=FAIL	A1=PASS ; A1=— ; CLS=— ; ERR=— ; R=FAIL ; R=— ; SH=PASS ; Z1=FAIL ; Z1=— ; Z3=— ; verdict=חלקי ; verdict=תקין ; Γ=FAIL ; Γ=— ; Ω=PASS ; Ω=—	0
+A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=FAIL ; Z3=FAIL ; Z4=— ; verdict=פסול ; Γ=FAIL ; Γ=PASS ; Ω=FAIL	A1=PASS ; A1=— ; CLS=— ; ERR=— ; R=FAIL ; R=— ; SH=PASS ; Z1=PASS ; Z1=— ; Z3=PASS ; Z3=— ; verdict=חלקי ; verdict=תקין ; Γ=— ; Ω=PASS ; Ω=—	0
+A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=FAIL ; Z1=PASS ; Z3=FAIL ; Z4=— ; verdict=פסול ; Ω=FAIL	A1=PASS ; A1=— ; CLS=— ; ERR=— ; R=FAIL ; R=— ; SH=PASS ; Z1=— ; Z3=PASS ; Z3=— ; verdict=חלקי ; verdict=תקין ; Γ=FAIL ; Γ=PASS ; Γ=— ; Ω=PASS ; Ω=—	0
+A1=FAIL ; CLS=FAIL ; ERR=PASS ; R=FAIL ; R=PASS ; SH=— ; Z1=PASS ; Z3=FAIL ; Z4=— ; verdict=פסול ; Γ=PASS ; Ω=FAIL	A1=PASS ; A1=— ; CLS=— ; ERR=— ; R=— ; SH=PASS ; Z1=FAIL ; Z1=— ; Z3=PASS ; Z3=— ; verdict=חלקי ; verdict=תקין ; Γ=FAIL ; Γ=— ; Ω=PASS ; Ω=—	0
+A1=FAIL ; A1=PASS ; CLS=FAIL ; ERR=PASS ; R=PASS ; SH=— ; Z1=PASS ; Z3=FAIL ; Z4=— ; verdict=חלקי ; verdict=פסול ; Γ=PASS ; Ω=FAIL	A1=— ; CLS=— ; ERR=— ; R=FAIL ; R=— ; SH=PASS ; Z1=FAIL ; Z1=— ; Z3=PASS ; Z3=— ; verdict=תקין ; Γ=FAIL ; Γ=— ; Ω=PASS ; Ω=—	0

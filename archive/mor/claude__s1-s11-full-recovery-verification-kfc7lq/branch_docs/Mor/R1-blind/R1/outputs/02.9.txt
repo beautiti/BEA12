@@ -1,0 +1,19 @@
+CHECK 02.9
+TASK: 02.9 לנסח את Phi_Total.
+
+=== Definition ===
+Phi_Total(x,Abc) = Phi_Axiomatic(x,Abc;N_A,K) AND E1 AND E2 AND E3 AND E4 AND E5 AND E6 AND E7
+Empirical envelope derived from S11 rows (used as the empirical filter thresholds):
+  E4: Q <= 24   (max Q observed in S11)
+  E5: y >= 11   (min y observed in S11)
+  E6: longest run of consecutive integers in x <= 5   (max observed in S11)
+  E7: 39 <= sum(x) <= 187   (min/max row sum observed in S11)
+  E2: Abc not in {T, y}   (observed coincidences Abc==T: 0, Abc==y: 0)
+  E3: #{x_k < Abc} <= 3, i.e. Abc occupies one of the first 4 places of sorted(x U {Abc}); equivalent: Abc <= R (x_4)
+  E1: (x,Abc) unique in the sample
+
+=== Computation ===
+S11 rows passing Phi_Total (E2..E7 + axiomatic): 1749 of 1749 ; E1 duplicates: 0
+
+=== Result ===
+Phi_Total = 1 on 1749 rows

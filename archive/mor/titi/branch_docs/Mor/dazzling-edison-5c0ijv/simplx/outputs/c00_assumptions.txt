@@ -1,0 +1,24 @@
+=== C0 THE 232 OBSERVATIONS AND ALL ASSUMPTIONS ===
+weekday by library == weekday by Zeller's congruence (independent formula): 1749/1749
+S11 rows whose date is not Tue/Sat: 232
+of these, dates with day<=12 (swap possible): 111; swap would give Tue/Sat: 36
+dates strictly increasing together with id in S11: True; id - row index constant: True
+Thursday rows per year: {2012: 16, 2017: 12, 2018: 14, 2019: 15, 2020: 13, 2021: 16, 2022: 16, 2023: 16, 2024: 15, 2025: 17, 2026: 14}
+
+>> למה 232 תצפיות מחוץ ל־D? רק בגלל ההגדרה W = {שלישי, שבת} שבטענה א1. התאריך של 232 שורות ב־S11 נופל ביום אחר, ולכן אין להן ערך w ב־W, ולכן p = (s, C, w) אינה מוגדרת עבורן. s ∈ Δ ו־C ∈ [7] בכולן.
+>> זה אינו שגיאת פענוח: יום השבוע חושב בשתי שיטות בלתי תלויות (ספרייה ונוסחת צלר), התאמה 1749/1749; החלפת יום/חודש הייתה הופכת רק 36 מתוך 232 לשלישי/שבת; והתאריכים עולים ממש יחד עם id (True).
+>> לא הנחתי את ההחרגה. היא נובעת מההגדרה שלך. כדי לבטל אותה צריך להגדיר W אחר (למשל 7 ימים); זו הכרעה שלך.
+
+--- every assumption used in s*, q*, c* scripts ---
+  H1: dates in the xlsx are day/month/year | check: 4539 text cells dd/mm/yyyy + 19 Excel dates; after parsing, 4558/4558 match the csv on (id,date) (s00)
+  H2: the state x is the SET {Q..y} (sorted) | check: 1 raw row unsorted (1983-04-19); sorting it is the only change (s00)
+  H3: regime labels are the 'segment' column of the csv | check: not in the raw file; tested against system criteria in q00
+  H4: N, K = observed maxima per regime (user's declaration) | check: used as given; q00 shows it does not locate boundaries
+  H5: W = {Tue, Sat} only where the user's A1 says so | check: q04-q07; c01-c05 run BOTH with W={Tue,Sat} (1517 points) and with w = weekday 0..6 (all 1749)
+  H6: encodings: s0..s5 free, s6 = 31 - sum; C as the integer 1..7; w as 0/1 (or 0..6) | check: relations are searched in these coordinates AND under coordinate changes (c05)
+  H7: no probability model anywhere | check: MDL uses enumeration code lengths log2|set| (counting), not probabilities
+  H8: rank over Q is computed as rank over two unrelated large primes | check: both primes must agree; agreement is printed in c01/c02
+>> ההנחות המלאות שבהן השתמשתי (H1–H8) מודפסות למעלה, כל אחת עם הבדיקה שלה. אין הנחה נוספת שאינה מודפסת כאן.
+
+--- self-tests of the exact algebra ---
+rank test True; kernel test True; Smith diag(2,6,12) test True ([2, 6, 12]); Smith (1,3) test True ([1, 3]); monomial count C(10,2)=45 test True

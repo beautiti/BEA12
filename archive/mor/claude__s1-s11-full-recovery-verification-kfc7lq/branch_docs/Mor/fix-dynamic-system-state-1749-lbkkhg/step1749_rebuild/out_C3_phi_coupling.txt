@@ -1,0 +1,26 @@
+=== 1. is C a function of the phase?  (0 contradictory = a function exists on the data)
+  C_n from phi_n                              : contexts 7, recurring 6, contradictory 6
+  C_(n+1) from (phi_n, phi_(n+1))             : contexts 18, recurring 14, contradictory 14
+  C_(n+1) from (C_n, phi_n, Delta)            : contexts 92, recurring 64, contradictory 62
+  C_(n+1) from (C_n, C_n-1, C_n-2, phi_n, Delta): contexts 991, recurring 430, contradictory 400
+  inside fiber phi 6 -> 2 (Sat->Tue), from (C_n, C_n-1, C_n-2): contexts 297, recurring 207, contradictory 195
+
+=== 2. exhaustive homomorphism / affine maps over Z_7 (exact match counts)
+  C_(n+1) = a C_n + b phi_n + c phi_(n+1) + d : best 300 of 1748  (a,b,c,d)=(1, 1, 6, 3)
+  C_(n+1) - C_n = a Delta + d                : best 300 of 1748  (a,d)=(6, 3)
+  C_n = a phi_n + d                          : best 287 of 1749  (a,d)=(2, 0)
+  counts of (phi_n, C_n - 1):  rows phi = 0..6 (Sun..Sat), columns C-1 = 0..6
+     phi 0: [6, 5, 10, 4, 3, 3, 6]
+     phi 1: [2, 1, 1, 1, 2, 1, 1]
+     phi 2: [95, 111, 113, 109, 120, 115, 97]
+     phi 3: [2, 3, 0, 7, 3, 3, 3]
+     phi 4: [21, 30, 23, 24, 30, 16, 20]
+     phi 5: [0, 0, 0, 0, 1, 0, 0]
+     phi 6: [116, 98, 110, 91, 103, 127, 112]
+
+=== 3. Hebrew calendar facts (years 5000..5999)
+  weekday (Sun=0) of 1 Tishri: [1, 2, 4, 6]  (lo ADU: never 0, 3, 5)
+  (year length, length mod 7): [(353, 3), (354, 4), (355, 5), (383, 5), (384, 6), (385, 0)]
+
+=== 4. (x, C) -> (m, j) over all of D
+  distinct (m, j): 16,273,488  |D| = 16,273,488  -> bijection: True ; j range on D 0..6

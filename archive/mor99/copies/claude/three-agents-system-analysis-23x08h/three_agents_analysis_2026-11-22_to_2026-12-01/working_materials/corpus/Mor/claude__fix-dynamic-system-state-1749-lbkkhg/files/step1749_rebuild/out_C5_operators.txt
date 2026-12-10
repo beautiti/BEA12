@@ -1,0 +1,54 @@
+transitions 1748; train = targets <= 1400, test = targets > 1400
+
+=== (i) class level: transitions explained by at least one member of the class
+  H1 permutation of m (S_8)            0 of 1748
+  H2 reflection in a P128 facet        0 of 1748
+  H3 rotation of x on Z_37             0 of 1748
+  H4 affine map of x on F_37           0 of 1748
+
+=== (ii) fiber level for H5 / H6: one affine map per fiber, exact over the fiber
+  H5 z mod |D|         (phi_n, Delta)               fibers with >=3 steps   13 ; with an exact affine map   0 ; undecidable 0
+  H5 z mod |D|         (phi_n, Delta, heb month)    fibers with >=3 steps   74 ; with an exact affine map   0 ; undecidable 0
+  H5 z mod |D|         (phi_n, Delta, metonic)      fibers with >=3 steps   80 ; with an exact affine map   0 ; undecidable 0
+  H5 z mod |D|         (phi_n, Delta, heb len)      fibers with >=3 steps   39 ; with an exact affine map   0 ; undecidable 0
+  H5 z mod |D|         (phi_n, Delta, rh weekday)   fibers with >=3 steps   35 ; with an exact affine map   0 ; undecidable 0
+  H6 rank mod C(37,6)  (phi_n, Delta)               fibers with >=3 steps   13 ; with an exact affine map   0 ; undecidable 0
+  H6 rank mod C(37,6)  (phi_n, Delta, heb month)    fibers with >=3 steps   74 ; with an exact affine map   0 ; undecidable 0
+  H6 rank mod C(37,6)  (phi_n, Delta, metonic)      fibers with >=3 steps   80 ; with an exact affine map   0 ; undecidable 0
+  H6 rank mod C(37,6)  (phi_n, Delta, heb len)      fibers with >=3 steps   39 ; with an exact affine map   0 ; undecidable 0
+  H6 rank mod C(37,6)  (phi_n, Delta, rh weekday)   fibers with >=3 steps   35 ; with an exact affine map   0 ; undecidable 0
+
+=== (ii) fiber level for H1-H4: best single member per fiber (k of fiber size), train -> test
+  H1 permutation of m (S_8)        (phi_n, Delta)               best-member coverage    0 of 1748 ; test right 0 of 0
+  H1 permutation of m (S_8)        (phi_n, Delta, heb month)    best-member coverage    0 of 1748 ; test right 0 of 0
+  H1 permutation of m (S_8)        (phi_n, Delta, metonic)      best-member coverage    0 of 1748 ; test right 0 of 0
+  H1 permutation of m (S_8)        (phi_n, Delta, heb len)      best-member coverage    0 of 1748 ; test right 0 of 0
+  H1 permutation of m (S_8)        (phi_n, Delta, rh weekday)   best-member coverage    0 of 1748 ; test right 0 of 0
+  H2 reflection in a P128 facet    (phi_n, Delta)               best-member coverage    0 of 1748 ; test right 0 of 0
+  H2 reflection in a P128 facet    (phi_n, Delta, heb month)    best-member coverage    0 of 1748 ; test right 0 of 0
+  H2 reflection in a P128 facet    (phi_n, Delta, metonic)      best-member coverage    0 of 1748 ; test right 0 of 0
+  H2 reflection in a P128 facet    (phi_n, Delta, heb len)      best-member coverage    0 of 1748 ; test right 0 of 0
+  H2 reflection in a P128 facet    (phi_n, Delta, rh weekday)   best-member coverage    0 of 1748 ; test right 0 of 0
+  H3 rotation of x on Z_37         (phi_n, Delta)               best-member coverage    0 of 1748 ; test right 0 of 0
+  H3 rotation of x on Z_37         (phi_n, Delta, heb month)    best-member coverage    0 of 1748 ; test right 0 of 0
+  H3 rotation of x on Z_37         (phi_n, Delta, metonic)      best-member coverage    0 of 1748 ; test right 0 of 0
+  H3 rotation of x on Z_37         (phi_n, Delta, heb len)      best-member coverage    0 of 1748 ; test right 0 of 0
+  H3 rotation of x on Z_37         (phi_n, Delta, rh weekday)   best-member coverage    0 of 1748 ; test right 0 of 0
+  H4 affine map of x on F_37       (phi_n, Delta)               best-member coverage    0 of 1748 ; test right 0 of 0
+  H4 affine map of x on F_37       (phi_n, Delta, heb month)    best-member coverage    0 of 1748 ; test right 0 of 0
+  H4 affine map of x on F_37       (phi_n, Delta, metonic)      best-member coverage    0 of 1748 ; test right 0 of 0
+  H4 affine map of x on F_37       (phi_n, Delta, heb len)      best-member coverage    0 of 1748 ; test right 0 of 0
+  H4 affine map of x on F_37       (phi_n, Delta, rh weekday)   best-member coverage    0 of 1748 ; test right 0 of 0
+
+=== H7: step vector v_n as a function of structural features (exact contradiction test)
+  distinct step vectors v_n: 1748 of 1748
+  (A(m_n))                               contexts   133 recurring    60 contradictory    60
+  (j_n, C_n)                             contexts    21 recurring    21 contradictory    21
+  (A(m_n), j_n, C_n)                     contexts   244 recurring   121 contradictory   121
+  (A(m_n), j_n, C_n, phi_n, Delta)       contexts   528 recurring   196 contradictory   196
+  (j_n, C_n, phi_n, Delta, heb month)    contexts   722 recurring   373 contradictory   373
+
+=== controls (deterministic, planted)
+  H4 recovers planted x -> 3x+7 (mod 37) on one step: True
+  H5 recovers planted z -> 123457 z + 98765 (mod |D|) from 40 real z: True
+  H2 reflection formula: facet 1 normal [0, -1, -1, -1, -1, -1, -1] ; 2t/|a|^2 integral for m_0: True

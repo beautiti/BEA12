@@ -1,0 +1,424 @@
+{
+ "regime": "S10",
+ "n": 221,
+ "type": "II",
+ "N_A": 37,
+ "K": 8,
+ "date_first": "2009-02-28",
+ "date_last": "2011-03-01",
+ "id_first": 2013,
+ "id_last": 2233,
+ "slot_weekdays_tmod7": [
+  2,
+  6
+ ],
+ "phi_counts": {
+  "0": 3,
+  "2": 101,
+  "3": 4,
+  "4": 11,
+  "6": 102
+ },
+ "h_counts": {
+  "2": 25,
+  "3": 102,
+  "4": 90,
+  "5": 3
+ },
+ "onslot_records": 203,
+ "offslot_records": 18,
+ "transitions": 220,
+ "tr_counts": {
+  "N": 184,
+  "S": 36
+ },
+ "shifted_by_definition": {
+  "D_main(phi_n in slots and t_n+1 = next slot day)": 36,
+  "D1(phi_n+1 not in slots)": 18,
+  "D2(t_n+1 != next slot day after t_n)": 18,
+  "D3(either endpoint off-slot)": 36,
+  "D4(phi_n in slots and h = nominal gap of phi_n), same as D_main": 36
+ },
+ "shifted_list": [
+  {
+   "id": 2014,
+   "date": "2009-03-03",
+   "id_next": 2015,
+   "date_next": "2009-03-05",
+   "h": 2,
+   "phi": 2,
+   "phi_next": 4
+  },
+  {
+   "id": 2015,
+   "date": "2009-03-05",
+   "id_next": 2016,
+   "date_next": "2009-03-07",
+   "h": 2,
+   "phi": 4,
+   "phi_next": 6
+  },
+  {
+   "id": 2023,
+   "date": "2009-03-31",
+   "id_next": 2024,
+   "date_next": "2009-04-02",
+   "h": 2,
+   "phi": 2,
+   "phi_next": 4
+  },
+  {
+   "id": 2024,
+   "date": "2009-04-02",
+   "id_next": 2025,
+   "date_next": "2009-04-04",
+   "h": 2,
+   "phi": 4,
+   "phi_next": 6
+  },
+  {
+   "id": 2027,
+   "date": "2009-04-11",
+   "id_next": 2028,
+   "date_next": "2009-04-15",
+   "h": 4,
+   "phi": 6,
+   "phi_next": 3
+  },
+  {
+   "id": 2028,
+   "date": "2009-04-15",
+   "id_next": 2029,
+   "date_next": "2009-04-18",
+   "h": 3,
+   "phi": 3,
+   "phi_next": 6
+  },
+  {
+   "id": 2031,
+   "date": "2009-04-25",
+   "id_next": 2032,
+   "date_next": "2009-04-29",
+   "h": 4,
+   "phi": 6,
+   "phi_next": 3
+  },
+  {
+   "id": 2032,
+   "date": "2009-04-29",
+   "id_next": 2033,
+   "date_next": "2009-05-02",
+   "h": 3,
+   "phi": 3,
+   "phi_next": 6
+  },
+  {
+   "id": 2034,
+   "date": "2009-05-05",
+   "id_next": 2035,
+   "date_next": "2009-05-07",
+   "h": 2,
+   "phi": 2,
+   "phi_next": 4
+  },
+  {
+   "id": 2035,
+   "date": "2009-05-07",
+   "id_next": 2036,
+   "date_next": "2009-05-09",
+   "h": 2,
+   "phi": 4,
+   "phi_next": 6
+  },
+  {
+   "id": 2043,
+   "date": "2009-06-02",
+   "id_next": 2044,
+   "date_next": "2009-06-04",
+   "h": 2,
+   "phi": 2,
+   "phi_next": 4
+  },
+  {
+   "id": 2044,
+   "date": "2009-06-04",
+   "id_next": 2045,
+   "date_next": "2009-06-06",
+   "h": 2,
+   "phi": 4,
+   "phi_next": 6
+  },
+  {
+   "id": 2048,
+   "date": "2009-06-16",
+   "id_next": 2049,
+   "date_next": "2009-06-18",
+   "h": 2,
+   "phi": 2,
+   "phi_next": 4
+  },
+  {
+   "id": 2049,
+   "date": "2009-06-18",
+   "id_next": 2050,
+   "date_next": "2009-06-20",
+   "h": 2,
+   "phi": 4,
+   "phi_next": 6
+  },
+  {
+   "id": 2053,
+   "date": "2009-06-30",
+   "id_next": 2054,
+   "date_next": "2009-07-02",
+   "h": 2,
+   "phi": 2,
+   "phi_next": 4
+  },
+  {
+   "id": 2054,
+   "date": "2009-07-02",
+   "id_next": 2055,
+   "date_next": "2009-07-04",
+   "h": 2,
+   "phi": 4,
+   "phi_next": 6
+  },
+  {
+   "id": 2064,
+   "date": "2009-08-04",
+   "id_next": 2065,
+   "date_next": "2009-08-06",
+   "h": 2,
+   "phi": 2,
+   "phi_next": 4
+  },
+  {
+   "id": 2065,
+   "date": "2009-08-06",
+   "id_next": 2066,
+   "date_next": "2009-08-08",
+   "h": 2,
+   "phi": 4,
+   "phi_next": 6
+  },
+  {
+   "id": 2077,
+   "date": "2009-09-15",
+   "id_next": 2078,
+   "date_next": "2009-09-20",
+   "h": 5,
+   "phi": 2,
+   "phi_next": 0
+  },
+  {
+   "id": 2078,
+   "date": "2009-09-20",
+   "id_next": 2079,
+   "date_next": "2009-09-22",
+   "h": 2,
+   "phi": 0,
+   "phi_next": 2
+  },
+  {
+   "id": 2138,
+   "date": "2010-04-17",
+   "id_next": 2139,
+   "date_next": "2010-04-21",
+   "h": 4,
+   "phi": 6,
+   "phi_next": 3
+  },
+  {
+   "id": 2139,
+   "date": "2010-04-21",
+   "id_next": 2140,
+   "date_next": "2010-04-24",
+   "h": 3,
+   "phi": 3,
+   "phi_next": 6
+  },
+  {
+   "id": 2143,
+   "date": "2010-05-04",
+   "id_next": 2144,
+   "date_next": "2010-05-06",
+   "h": 2,
+   "phi": 2,
+   "phi_next": 4
+  },
+  {
+   "id": 2144,
+   "date": "2010-05-06",
+   "id_next": 2145,
+   "date_next": "2010-05-08",
+   "h": 2,
+   "phi": 4,
+   "phi_next": 6
+  },
+  {
+   "id": 2147,
+   "date": "2010-05-15",
+   "id_next": 2148,
+   "date_next": "2010-05-19",
+   "h": 4,
+   "phi": 6,
+   "phi_next": 3
+  },
+  {
+   "id": 2148,
+   "date": "2010-05-19",
+   "id_next": 2149,
+   "date_next": "2010-05-22",
+   "h": 3,
+   "phi": 3,
+   "phi_next": 6
+  },
+  {
+   "id": 2152,
+   "date": "2010-06-01",
+   "id_next": 2153,
+   "date_next": "2010-06-03",
+   "h": 2,
+   "phi": 2,
+   "phi_next": 4
+  },
+  {
+   "id": 2153,
+   "date": "2010-06-03",
+   "id_next": 2154,
+   "date_next": "2010-06-05",
+   "h": 2,
+   "phi": 4,
+   "phi_next": 6
+  },
+  {
+   "id": 2159,
+   "date": "2010-06-22",
+   "id_next": 2160,
+   "date_next": "2010-06-24",
+   "h": 2,
+   "phi": 2,
+   "phi_next": 4
+  },
+  {
+   "id": 2160,
+   "date": "2010-06-24",
+   "id_next": 2161,
+   "date_next": "2010-06-26",
+   "h": 2,
+   "phi": 4,
+   "phi_next": 6
+  },
+  {
+   "id": 2162,
+   "date": "2010-06-29",
+   "id_next": 2163,
+   "date_next": "2010-07-01",
+   "h": 2,
+   "phi": 2,
+   "phi_next": 4
+  },
+  {
+   "id": 2163,
+   "date": "2010-07-01",
+   "id_next": 2164,
+   "date_next": "2010-07-03",
+   "h": 2,
+   "phi": 4,
+   "phi_next": 6
+  },
+  {
+   "id": 2183,
+   "date": "2010-09-07",
+   "id_next": 2184,
+   "date_next": "2010-09-12",
+   "h": 5,
+   "phi": 2,
+   "phi_next": 0
+  },
+  {
+   "id": 2184,
+   "date": "2010-09-12",
+   "id_next": 2185,
+   "date_next": "2010-09-14",
+   "h": 2,
+   "phi": 0,
+   "phi_next": 2
+  },
+  {
+   "id": 2185,
+   "date": "2010-09-14",
+   "id_next": 2186,
+   "date_next": "2010-09-19",
+   "h": 5,
+   "phi": 2,
+   "phi_next": 0
+  },
+  {
+   "id": 2186,
+   "date": "2010-09-19",
+   "id_next": 2187,
+   "date_next": "2010-09-21",
+   "h": 2,
+   "phi": 0,
+   "phi_next": 2
+  }
+ ],
+ "skips_between_onslot_records": [],
+ "cls_counts": {
+  "R": 203,
+  "A": 11,
+  "P": 7
+ },
+ "class_ambiguous_weeks": [],
+ "added_by_definition": {
+  "week starting t%7==0: added": 13,
+  "week starting t%7==1: added": 11,
+  "week starting t%7==2: added": 11,
+  "week starting t%7==3: added": 15,
+  "week starting t%7==4: added": 11,
+  "week starting t%7==5: added": 11,
+  "week starting t%7==6: added": 11,
+  "nearest slot day (tie->p) missing => replaced; added": 11,
+  "nearest slot day (tie->q) missing => replaced; added": 11
+ },
+ "slot_days_in_span": 210,
+ "slot_days_without_record": 7,
+ "x_sorted_strict": 1,
+ "x_in_1_NA": 1,
+ "rank_equals_colex": 221,
+ "z_equals_K_rank_plus_C_minus_1": 221,
+ "z_mod_K_equals_C_minus_1": 221,
+ "C_in_1_K": 221,
+ "C_in_x": 54,
+ "j_counts": {
+  "0": 134,
+  "1": 69,
+  "2": 17,
+  "3": 1
+ },
+ "records_R_ge_C": 221,
+ "records_x5_ge_C": 221,
+ "records_j4": [],
+ "id_jumps": [],
+ "gaps_within_year_and_id_diff": [
+  [
+   2077,
+   2078,
+   1
+  ],
+  [
+   2183,
+   2184,
+   1
+  ],
+  [
+   2185,
+   2186,
+   1
+  ]
+ ],
+ "rows_stored_unsorted_in_file": [],
+ "hour_23": "no time column in the file: not verifiable from the data"
+}

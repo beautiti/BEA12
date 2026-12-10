@@ -1,0 +1,41 @@
+From 84893db9bd6ab5ff6f44c569d3b19e1ca5cf245f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 16:16:23 +0000
+Subject: [PATCH 016/100] Tomi1 completion work in progress (snapshot while
+ agent runs)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel/Tomi1/computations/c8_rupcheck   | Bin 17304 -> 17304 bytes
+ angel/Tomi1/computations/c8_rupcheck.c |   7 +++++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/angel/Tomi1/computations/c8_rupcheck b/angel/Tomi1/computations/c8_rupcheck
+index 853a404..8e41be3 100755
+Binary files a/angel/Tomi1/computations/c8_rupcheck and b/angel/Tomi1/computations/c8_rupcheck differ
+diff --git a/angel/Tomi1/computations/c8_rupcheck.c b/angel/Tomi1/computations/c8_rupcheck.c
+index e5528ad..bbf52fa 100644
+--- a/angel/Tomi1/computations/c8_rupcheck.c
++++ b/angel/Tomi1/computations/c8_rupcheck.c
+@@ -1,4 +1,4 @@
+-/* tomi1 c8_rupcheck.c: independent DRUP checker (RUP only, deletions ignored).
++/* tomi1 c8_rupcheck.c (v2: lemmas that are unit at top level are propagated): independent DRUP checker (RUP only, deletions ignored).
+    Ignoring deletions is sound: every kept clause is implied by the formula, so a lemma that is RUP
+    w.r.t. a superset of implied clauses is still implied. Verifies the empty clause is derived.
+    usage: c8_rupcheck formula.cnf proof.drat   exit 0 = VERIFIED UNSAT, 2 = FAIL */
+@@ -60,7 +60,10 @@ int main(int argc,char**argv){
+     if(!conf){printf("FAIL: lemma %ld not RUP\n",checked);return 2;}
+     checked++;
+     if(n==0){printf("lemmas checked (RUP): %ld, deletions skipped: %ld\nVERIFIED: the empty clause is derived -> UNSATISFIABLE\n",checked,skipped);return 0;}
++    /* order literals so that non-false (at top level) literals are watched; propagate top-level units */
++    int nf=0; for(int i=0;i<n;i++) if(v(buf[i])!=-1){int t=buf[nf];buf[nf]=buf[i];buf[i]=t;nf++;}
++    if(nf==0){printf("lemmas checked (RUP): %ld\nVERIFIED: lemma falsified at top level -> UNSATISFIABLE\n",checked);return 0;}
+     addclause(buf,n);
+-    if(n==1){ if(v(buf[0])==0){set(buf[0]); if(propagate(base)){printf("lemmas checked (RUP): %ld\nVERIFIED: unit lemmas give top-level conflict -> UNSATISFIABLE\n",checked);return 0;} base=tn;} }
++    if(nf==1 && v(buf[0])==0){ int old=tn; set(buf[0]); if(propagate(old)){printf("lemmas checked (RUP): %ld\nVERIFIED: top-level conflict -> UNSATISFIABLE\n",checked);return 0;} base=tn; }
+     if(eof)break;}
+   printf("FAIL: empty clause not derived (lemmas checked %ld)\n",checked); return 2;}
+-- 
+2.43.0
+

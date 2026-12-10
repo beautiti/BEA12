@@ -1,0 +1,47 @@
+From 0068d0ad46d26f20a58e85cd650c10779b0748f4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 13:02:51 +0000
+Subject: [PATCH 56/77] Control run (lag 400) interrupted by machine restart:
+ partial output marked, rerun started
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel33/SUPERVISOR_LOG.md                                    | 1 +
+ .../computations/f5_control_lag400_INTERRUPTED_run1.txt      | 5 +++++
+ angel33/s11_feasible/computations/f5_control_lag400_out.txt  | 4 ----
+ 3 files changed, 6 insertions(+), 4 deletions(-)
+ create mode 100644 angel33/s11_feasible/computations/f5_control_lag400_INTERRUPTED_run1.txt
+
+diff --git a/angel33/SUPERVISOR_LOG.md b/angel33/SUPERVISOR_LOG.md
+index 490b2b0..39bb01b 100644
+--- a/angel33/SUPERVISOR_LOG.md
++++ b/angel33/SUPERVISOR_LOG.md
+@@ -24,3 +24,4 @@
+ | 2026-12-01 22:44 | Claude: CLAUDE_RUN3B_REPORT.md ו-q1 (זמן n→n+1, סריג הצעדים, זיכרון סופי של C). הריצה הסתיימה (DONE). limit run2 עדיין רץ. |
+ | 2026-12-01 22:55 | limit run2 סיים. נשמרו LIMIT_RUN2_REPORT.md, LIMIT_RUN2_RECORD.md ו-computations 01–10 (כולם DONE). |
+ | 2026-12-01 22:55 | תיקון בדוח של Claude: הביקורת של id mod q (‏i1 §3) הייתה פגומה. limit זיהה זאת. |
++| 2026-12-02 13:02 | ריצת הבקרה של חישוב 5 (LAG=400) נקטעה בהפעלה מחדש של המכונה. הפלט החלקי סומן INTERRUPTED, והריצה הופעלה מחדש. |
+diff --git a/angel33/s11_feasible/computations/f5_control_lag400_INTERRUPTED_run1.txt b/angel33/s11_feasible/computations/f5_control_lag400_INTERRUPTED_run1.txt
+new file mode 100644
+index 0000000..c712957
+--- /dev/null
++++ b/angel33/s11_feasible/computations/f5_control_lag400_INTERRUPTED_run1.txt
+@@ -0,0 +1,5 @@
++S11 records 1749; training steps i in [50,1164] (1115), walk-forward test steps i in [1165,1747] (583)
++|F0| = 16222857
++CONTROL RUN: every feature is taken from record i-400 (circular shift inside S11), so it carries no information about record i+1 beyond chance
++features: 669  targets: 10
++INTERRUPTED: המכונה הופעלה מחדש באמצע הריצה (2026-12-02 13:02 UTC). זה פלט חלקי, ולא תוצאה.
+diff --git a/angel33/s11_feasible/computations/f5_control_lag400_out.txt b/angel33/s11_feasible/computations/f5_control_lag400_out.txt
+index c979663..e69de29 100644
+--- a/angel33/s11_feasible/computations/f5_control_lag400_out.txt
++++ b/angel33/s11_feasible/computations/f5_control_lag400_out.txt
+@@ -1,4 +0,0 @@
+-S11 records 1749; training steps i in [50,1164] (1115), walk-forward test steps i in [1165,1747] (583)
+-|F0| = 16222857
+-CONTROL RUN: every feature is taken from record i-400 (circular shift inside S11), so it carries no information about record i+1 beyond chance
+-features: 669  targets: 10
+-- 
+2.43.0
+

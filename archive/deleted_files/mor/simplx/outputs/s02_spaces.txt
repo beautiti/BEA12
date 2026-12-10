@@ -1,0 +1,96 @@
+=== 02 SPACES ===
+--- 2.1 size of D per regime: closed formula vs DP count ---
+regime | type | N | K | simplex | |simplex| formula | |simplex| DP | factor | |D| | prime p (smallest p>=N) | p^m (polynomials per output coord) | transitions
+S1   | 7-set, marked pos | 39 | 39 | sum=32, parts=8 | 15,380,937 | 15,380,937 | x7 | 107,666,559 | F_41 | 41^8 = 7,984,925,229,121 | 169
+S2 | n=3: not determinable (see 01). maxima: N=36, K=8, mu=1
+S3   | 7-set, marked pos | 39 | 39 | sum=32, parts=8 | 15,380,937 | 15,380,937 | x7 | 107,666,559 | F_41 | 41^8 = 7,984,925,229,121 | 520
+S4   | 7-set, marked pos | 40 | 40 | sum=33, parts=8 | 18,643,560 | 18,643,560 | x7 | 130,504,920 | F_41 | 41^8 = 7,984,925,229,121 | 229
+S5   | 7-set, marked pos | 42 | 42 | sum=35, parts=8 | 26,978,328 | 26,978,328 | x7 | 188,848,296 | F_43 | 43^8 = 11,688,200,277,601 | 229
+S6   | 7-set, marked pos | 45 | 45 | sum=38, parts=8 | 45,379,620 | 45,379,620 | x7 | 317,657,340 | F_47 | 47^8 = 23,811,286,661,761 | 146
+S7   | 7-set, marked pos | 49 | 49 | sum=42, parts=8 | 85,900,584 | 85,900,584 | x7 | 601,304,088 | F_53 | 53^8 = 62,259,690,411,361 | 353
+S8   | 7-set, marked pos | 45 | 45 | sum=38, parts=8 | 45,379,620 | 45,379,620 | x7 | 317,657,340 | F_47 | 47^8 = 23,811,286,661,761 | 383
+S9   | 6-set x C in [K] | 34 | 10 | sum=28, parts=7 | 1,344,904 | 1,344,904 | x10 | 13,449,040 | F_37 | 37^7 = 94,931,877,133 | 548
+S10  | 6-set x C in [K] | 37 | 8 | sum=31, parts=7 | 2,324,784 | 2,324,784 | x8 | 18,598,272 | F_37 | 37^7 = 94,931,877,133 | 220
+S11  | 6-set x C in [K] | 37 | 7 | sum=31, parts=7 | 2,324,784 | 2,324,784 | x7 | 16,273,488 | F_37 | 37^7 = 94,931,877,133 | 1748
+
+--- 2.2 brute-force enumeration of Delta(S11) and the gap bijection ---
+6-subsets of [37] enumerated: 2,324,784  distinct gap vectors: 2,324,784  (bijection iff equal): True
+S11 observed rows mapped to gaps: min coord 0  sums all 31: True
+
+--- 2.3 7-set with marked element (S1,S3..S8): check the identity |{(x,c): c not in x}| = 7*C(N,7) ---
+N=39: C(N,6)*(N-6) = 107,666,559 ; 7*C(N,7) = 107,666,559 ; equal: True
+N=40: C(N,6)*(N-6) = 130,504,920 ; 7*C(N,7) = 130,504,920 ; equal: True
+N=42: C(N,6)*(N-6) = 188,848,296 ; 7*C(N,7) = 188,848,296 ; equal: True
+N=45: C(N,6)*(N-6) = 317,657,340 ; 7*C(N,7) = 317,657,340 ; equal: True
+N=49: C(N,6)*(N-6) = 601,304,088 ; 7*C(N,7) = 601,304,088 ; equal: True
+S1: rows 170, all 7 values distinct: True, marked position (1..7) counts [20, 26, 27, 21, 27, 32, 17]
+S3: rows 521, all 7 values distinct: True, marked position (1..7) counts [85, 73, 80, 64, 62, 85, 72]
+S4: rows 230, all 7 values distinct: True, marked position (1..7) counts [28, 30, 30, 33, 42, 35, 32]
+S5: rows 230, all 7 values distinct: True, marked position (1..7) counts [40, 28, 25, 35, 34, 39, 29]
+S6: rows 147, all 7 values distinct: True, marked position (1..7) counts [22, 16, 17, 26, 16, 25, 25]
+S7: rows 354, all 7 values distinct: True, marked position (1..7) counts [42, 55, 58, 48, 50, 43, 58]
+S8: rows 384, all 7 values distinct: True, marked position (1..7) counts [51, 42, 53, 68, 58, 54, 58]
+
+--- 2.4 the factor '{1..7}' is NOT the same object in S11 and in S1,S3..S8 ---
+S11: the factor is the VALUE C in [7]. S1,S3..S8: the factor is the POSITION of c inside the sorted 7-set (c itself ranges over [N]).
+example S1 1968-09-03: x=[3, 14, 18, 22, 25, 33] c=2 -> 7-set [2, 3, 14, 18, 22, 25, 33], marked position 1; value c=2
+example S11 2011-03-05: x=[2, 17, 19, 21, 26, 31] C=6 -> factor value 6
+S3 rows where marked position != value c: 502 of 521
+
+--- 2.5 union question: inclusion among the D_s inside the ambient U = {(x,c): x in C([49],6), c in [49]} ---
+D(N,K,mu) subset of D(N',K',mu')  iff  N<=N', K<=K', mu<=mu'  (all three are monotone constraints)
+row subset of column (1=yes):
+        S1   S3   S4   S5   S6   S7   S8   S9  S10  S11
+S1       1    1    1    1    1    1    1    0    0    0
+S3       1    1    1    1    1    1    1    0    0    0
+S4       0    0    1    1    1    1    1    0    0    0
+S5       0    0    0    1    1    1    1    0    0    0
+S6       0    0    0    0    1    1    1    0    0    0
+S7       0    0    0    0    0    1    0    0    0    0
+S8       0    0    0    0    1    1    1    0    0    0
+S9       0    0    0    0    0    0    0    1    0    0
+S10      0    0    0    0    0    0    0    0    1    0
+S11      0    0    0    0    0    0    0    0    1    1
+union space D_U = D(max N, max K, mu=1) = D(49,49,1), |D_U| = 685,206,984
+sum of |D_s| over the 10 regimes = 1,819,625,902
+
+--- 2.6 boundary transitions: is the image (first row of s+1) inside D_s? is the preimage inside D_{s+1}? ---
+S1->S2: last(1971-11-30) x=[14, 15, 16, 20, 26, 39] c=12 | first(1971-12-07) x=[2, 16, 23, 32, 34, 36] c=8 | first in D_S1: True | last in D_S2: False
+S2->S3: last(1971-12-21) x=[6, 18, 21, 24, 28, 36] c=6 | first(1972-01-04) x=[6, 7, 24, 32, 33, 36] c=19 | first in D_S2: False | last in D_S3: False
+S3->S4: last(1982-01-12) x=[2, 7, 11, 12, 28, 38] c=36 | first(1982-01-19) x=[2, 33, 34, 35, 37, 40] c=17 | first in D_S3: False | last in D_S4: True
+S4->S5: last(1986-06-10) x=[2, 17, 23, 29, 32, 35] c=21 | first(1986-06-17) x=[9, 15, 17, 28, 32, 42] c=35 | first in D_S4: False | last in D_S5: True
+S5->S6: last(1990-11-06) x=[9, 10, 18, 30, 34, 35] c=3 | first(1990-11-13) x=[5, 24, 36, 38, 44, 45] c=12 | first in D_S5: False | last in D_S6: True
+S6->S7: last(1993-09-07) x=[5, 13, 27, 30, 34, 39] c=3 | first(1993-09-14) x=[3, 7, 17, 25, 30, 37] c=46 | first in D_S6: False | last in D_S7: True
+S7->S8: last(2000-07-04) x=[1, 20, 21, 39, 44, 48] c=30 | first(2000-07-08) x=[6, 13, 31, 32, 33, 37] c=10 | first in D_S7: True | last in D_S8: False
+S8->S9: last(2004-03-09) x=[12, 20, 24, 30, 35, 40] c=6 | first(2004-03-12) x=[3, 4, 7, 14, 27, 29] c=2 | first in D_S8: True | last in D_S9: False
+S9->S10: last(2009-02-24) x=[3, 4, 6, 25, 27, 32] c=7 | first(2009-02-28) x=[8, 14, 24, 28, 34, 35] c=8 | first in D_S9: False | last in D_S10: True
+S10->S11: last(2011-03-01) x=[13, 20, 25, 28, 33, 35] c=8 | first(2011-03-05) x=[2, 17, 19, 21, 26, 31] c=6 | first in D_S10: True | last in D_S11: False
+boundary transitions whose image is outside the left regime's space: 6 of 10
+
+--- 2.7 first-order determinism tests (a function must give one successor per state) ---
+UNION, state (x,c): distinct states 4557 of 4558, states seen >1 time 1, states with >1 distinct successor 1
+   conflict: (4, 7, 19, 28, 31, 32, 18) [('1981-12-22', 'S3', (4, 7, 19, 28, 31, 32, 18)), ('1981-12-29', 'S3', (4, 7, 12, 15, 27, 29, 21))]
+UNION, state (x,c,weekday): distinct states 4557 of 4558, states seen >1 time 1, states with >1 distinct successor 1
+UNION, state x only: distinct states 4553 of 4558, states seen >1 time 5, states with >1 distinct successor 5
+   x-conflict: (1, 11, 15, 16, 23, 32) [('1978-04-25', 'S3', 'S3'), ('2014-01-18', 'S11', 'S11')]
+   x-conflict: (4, 7, 19, 28, 31, 32) [('1981-12-22', 'S3', 'S3'), ('1981-12-29', 'S3', 'S3')]
+   x-conflict: (10, 21, 28, 30, 31, 35) [('2002-06-25', 'S8', 'S8'), ('2014-04-08', 'S11', 'S11')]
+   x-conflict: (5, 14, 15, 23, 25, 34) [('2005-11-15', 'S9', 'S9'), ('2008-12-02', 'S9', 'S9')]
+   x-conflict: (13, 14, 26, 32, 33, 36) [('2010-09-21', 'S10', 'S10'), ('2010-10-16', 'S10', 'S10')]
+S1, state (x,c): distinct states 170 of 170, states seen >1 time 0, states with >1 distinct successor 0
+S3, state (x,c): distinct states 520 of 521, states seen >1 time 1, states with >1 distinct successor 1
+S4, state (x,c): distinct states 230 of 230, states seen >1 time 0, states with >1 distinct successor 0
+S5, state (x,c): distinct states 230 of 230, states seen >1 time 0, states with >1 distinct successor 0
+S6, state (x,c): distinct states 147 of 147, states seen >1 time 0, states with >1 distinct successor 0
+S7, state (x,c): distinct states 354 of 354, states seen >1 time 0, states with >1 distinct successor 0
+S8, state (x,c): distinct states 384 of 384, states seen >1 time 0, states with >1 distinct successor 0
+S9, state (x,c): distinct states 549 of 549, states seen >1 time 0, states with >1 distinct successor 0
+S10, state (x,c): distinct states 221 of 221, states seen >1 time 0, states with >1 distinct successor 0
+S11, state (x,c): distinct states 1749 of 1749, states seen >1 time 0, states with >1 distinct successor 0
+states (x,c) occurring in two different regimes: 0
+6-sets x occurring in two different regimes: 2
+
+--- 2.8 polynomial reconstruction: what the data can and cannot fix ---
+S11: every map F_37^7 -> F_37 is a polynomial of degree <37 per variable; dimension 37^7 = 94,931,877,133. restricted to D: dimension |D| = 16,273,488. data equations per output coordinate: 1748. free parameters left: 16,271,740
+S10: every map F_37^7 -> F_37 is a polynomial of degree <37 per variable; dimension 37^7 = 94,931,877,133. restricted to D: dimension |D| = 18,598,272. data equations per output coordinate: 220. free parameters left: 18,598,052
+S9: every map F_37^7 -> F_37 is a polynomial of degree <37 per variable; dimension 37^7 = 94,931,877,133. restricted to D: dimension |D| = 13,449,040. data equations per output coordinate: 548. free parameters left: 13,448,492

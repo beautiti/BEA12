@@ -1,0 +1,224 @@
+6e02a9d | 2026-11-30 10:53:22 +0000 | beautiti | Add system-specific foundation/principles/mechanisms document with sourced unit ledger and explicit method/coverage
+
+A	system_model/MY_SYSTEM_FOUNDATION_PRINCIPLES_MECHANISMS.md
+A	system_model/coverage_ledger.tsv
+a7a67ff | 2026-11-30 10:24:16 +0000 | beautiti | Fix registry coverage line
+
+M	system_model/MECHANISMS_FOUNDATION_PRINCIPLES.md
+7e63cea | 2026-11-30 10:24:06 +0000 | beautiti | Add separate document: foundation, principles and mechanisms (sourced, with coverage statement)
+
+A	system_model/MECHANISMS_FOUNDATION_PRINCIPLES.md
+65bff97 | 2026-11-30 10:08:04 +0000 | beautiti | SYSTEM_MODEL.md v1: the central document of the system, from Mor and Mor99
+
+A	system_model/SYSTEM_MODEL.md
+A	system_model/SYSTEM_MODEL.sha256
+A	system_model/SYSTEM_MODEL_package.zip
+a31b737 | 2026-11-30 07:55:37 +0000 | beautiti | Contract 2026.1: spec_frozen.json verbatim from the contract, with sha256
+
+A	contract_2026/s11.json
+A	contract_2026/spec_frozen.json
+A	contract_2026/spec_frozen.sha256
+ee82322 | 2026-11-30 01:19:40 +0000 | beautiti | T1B N_J1 rerun with the fixed mask; its control timed out (recorded)
+
+M	step1749_rebuild/MANIFEST.sha256
+M	step1749_rebuild/REPRODUCE.md
+A	step1749_rebuild/out_T1b_lp.txt
+e9621c9 | 2026-11-29 23:24:35 +0000 | beautiti | Plant A revealed (detected exactly); Tool 4 results section; reproduction guide and manifest updated
+
+M	step1749_rebuild/MANIFEST.sha256
+M	step1749_rebuild/REPRODUCE.md
+M	step1749_rebuild/TOOL4_FORMAL.md
+A	step1749_rebuild/plant_A_revealed.json
+7d3022d | 2026-11-29 23:23:51 +0000 | beautiti | Blind detection output on plant A (committed before the key is revealed)
+
+A	step1749_rebuild/out_P1_selection_plantA.txt
+A	step1749_rebuild/out_P_plantA_ranks.txt
+e024440 | 2026-11-29 23:22:12 +0000 | beautiti | T3 rerun with corrected masks (0 of 1746 covered), control, P1 on real data
+
+A	step1749_rebuild/T3_checkpoint.jsonl
+A	step1749_rebuild/out_P1_selection_real.txt
+A	step1749_rebuild/out_T3_control.txt
+A	step1749_rebuild/out_T3_rules.txt
+07c801f | 2026-11-29 22:33:02 +0000 | beautiti | T3: record the tie counts needed for exact tie-broken ranks
+
+M	step1749_rebuild/T3_rules.py
+2358f35 | 2026-11-29 22:32:53 +0000 | beautiti | Tool 4 formalization (definitions; results section pending)
+
+A	step1749_rebuild/TOOL4_FORMAL.md
+87e14fb | 2026-11-29 22:32:07 +0000 | beautiti | P1 selection test and blind plant A (sealed key hash committed before detection)
+
+M	step1749_rebuild/.gitignore
+A	step1749_rebuild/P1_selection.py
+A	step1749_rebuild/P_plantA_ranks.py
+A	step1749_rebuild/P_plant_A.py
+A	step1749_rebuild/plant_A_sealed.sha256.txt
+520e1a6 | 2026-11-29 22:28:49 +0000 | beautiti | Plant B revealed (detected exactly); P3 counter generators with corrected congruence handling
+
+A	step1749_rebuild/P3_control.py
+A	step1749_rebuild/P3_counter.py
+A	step1749_rebuild/out_P3_control.txt
+A	step1749_rebuild/out_P3_counter.txt
+A	step1749_rebuild/plant_B_revealed.json
+956d2ab | 2026-11-29 22:26:10 +0000 | beautiti | Blind detection output on plant B (committed before the key is revealed)
+
+A	step1749_rebuild/out_P2_projection_plantB.txt
+fa4f3a8 | 2026-11-29 22:24:05 +0000 | beautiti | P2 with exact codes; real-data output; blind plant B sealed (hash committed before detection)
+
+M	step1749_rebuild/.gitignore
+A	step1749_rebuild/P2_projection.py
+A	step1749_rebuild/P_contexts.py
+A	step1749_rebuild/P_plant_B.py
+A	step1749_rebuild/out_P2_projection_real.txt
+A	step1749_rebuild/plant_B_sealed.sha256.txt
+befcd88 | 2026-11-29 22:14:41 +0000 | beautiti | Pre-registration of program P (context-conditioned transition, selection vs state, blind plants)
+
+A	step1749_rebuild/PREREG_P.md
+4121443 | 2026-11-29 22:13:49 +0000 | beautiti | Fix: T3 and T1b indexed the x bitmask by lexicographic row instead of colex rank
+
+M	step1749_rebuild/T1b_lp.py
+R100	step1749_rebuild/T3_checkpoint.jsonl	step1749_rebuild/T3_checkpoint_SUPERSEDED_mask_bug.jsonl
+M	step1749_rebuild/T3_rules.py
+R100	step1749_rebuild/out_T1b_lp.txt	step1749_rebuild/out_T1b_lp_SUPERSEDED_mask_bug.txt
+R100	step1749_rebuild/out_T3_control.txt	step1749_rebuild/out_T3_control_SUPERSEDED_mask_bug.txt
+R100	step1749_rebuild/out_T3_rules.txt	step1749_rebuild/out_T3_rules_SUPERSEDED_mask_bug.txt
+1c4090f | 2026-11-29 19:58:31 +0000 | beautiti | Empirical test of whether the id column carries state information in S11
+
+A	step1749_rebuild/I2_id_information.py
+M	step1749_rebuild/MANIFEST.sha256
+A	step1749_rebuild/out_I2_id_information.txt
+57045dd | 2026-11-29 19:54:22 +0000 | beautiti | Time variable crossed with Hebrew dates and holidays from external libraries
+
+A	step1749_rebuild/H2_single_source_check.py
+A	step1749_rebuild/H2_time_variable_export.py
+M	step1749_rebuild/MANIFEST.sha256
+M	step1749_rebuild/REPRODUCE.md
+A	step1749_rebuild/hebrew_holidays_verified.csv
+A	step1749_rebuild/out_H2_single_source.txt
+A	step1749_rebuild/out_H2_verification.txt
+A	step1749_rebuild/time_variable_hebrew_S11.csv
+8946b2d | 2026-11-29 19:48:55 +0000 | beautiti | Cross-check of the Hebrew calendar files against pyluach and convertdate
+
+A	step1749_rebuild/H_crosscheck.py
+M	step1749_rebuild/MANIFEST.sha256
+A	step1749_rebuild/out_H_crosscheck.txt
+d700fb6 | 2026-11-29 19:46:24 +0000 | beautiti | Structure of the id column across all segments
+
+A	step1749_rebuild/I_id_column.py
+M	step1749_rebuild/MANIFEST.sha256
+A	step1749_rebuild/out_I_id_column.txt
+eb413ad | 2026-11-29 19:42:57 +0000 | beautiti | Full Hebrew-calendar conversion of the S11 time layer, crossed with Hebrew holidays
+
+A	step1749_rebuild/H_hebrew_export.py
+M	step1749_rebuild/MANIFEST.sha256
+M	step1749_rebuild/REPRODUCE.md
+A	step1749_rebuild/hebrew_holidays.py
+A	step1749_rebuild/hebrew_holidays_5771_5787.csv
+A	step1749_rebuild/hebrew_timeline_S11.csv
+A	step1749_rebuild/out_H_hebrew_cross.txt
+f67ab3d | 2026-11-29 18:43:12 +0000 | beautiti | Test 1B output: N_J1 complete; N_J2 stopped at the 2-hour limit, not completed
+
+M	step1749_rebuild/MANIFEST.sha256
+M	step1749_rebuild/REPRODUCE.md
+R082	step1749_rebuild/out_T1b_lp_PARTIAL_NJ1.txt	step1749_rebuild/out_T1b_lp.txt
+f8f5183 | 2026-11-29 18:29:49 +0000 | beautiti | Partial snapshot of test 1B (N_J1 complete; N_J2 still running)
+
+A	step1749_rebuild/out_T1b_lp_PARTIAL_NJ1.txt
+02e7b49 | 2026-11-29 18:10:01 +0000 | beautiti | Test 3 results and control; reproduction script, guide, input hashes and manifest
+
+M	step1749_rebuild/.gitignore
+A	step1749_rebuild/C1_validate_checkpoint.jsonl
+A	step1749_rebuild/MANIFEST.sha256
+A	step1749_rebuild/REPRODUCE.md
+A	step1749_rebuild/T3_checkpoint.jsonl
+A	step1749_rebuild/T3_control.py
+A	step1749_rebuild/inputs.sha256
+M	step1749_rebuild/out_T2_control.txt
+A	step1749_rebuild/out_T3_control.txt
+A	step1749_rebuild/out_T3_rules.txt
+A	step1749_rebuild/reproduce_fast.sh
+e3b589d | 2026-11-29 17:12:45 +0000 | beautiti | Test 4 output: no Mealy machine with k <= 12 states; k = 13 undecided in 20 min
+
+A	step1749_rebuild/out_T4_mealy.txt
+1302f63 | 2026-11-29 16:43:02 +0000 | beautiti | Tests 1-5: scripts, and outputs of tests 1A, 2, 5 and the test-4 control
+
+M	step1749_rebuild/.gitignore
+A	step1749_rebuild/T1_garp.py
+A	step1749_rebuild/T1b_lp.py
+A	step1749_rebuild/T2_enum.py
+A	step1749_rebuild/T3_rules.py
+A	step1749_rebuild/T4_mealy.py
+A	step1749_rebuild/T5_ffield.py
+A	step1749_rebuild/out_T1_garp.txt
+A	step1749_rebuild/out_T2_control.txt
+A	step1749_rebuild/out_T2_enum.txt
+A	step1749_rebuild/out_T4_control.txt
+A	step1749_rebuild/out_T5_ffield.txt
+22dc470 | 2026-11-29 16:34:33 +0000 | beautiti | Pre-registration of tests 1-5 (committed before any code is run)
+
+A	step1749_rebuild/PREREG_T1-T5.md
+86ea436 | 2026-11-29 15:49:46 +0000 | beautiti | Explicit transition operators: S_8 on m, P128 reflections, F_37 affine on x, affine z/rank per fiber
+
+A	step1749_rebuild/C5_operators.py
+A	step1749_rebuild/out_C5_operators.txt
+e290634 | 2026-11-29 15:23:51 +0000 | beautiti | Full-state tests: exact (m,j) uniqueness, full calendar vector, reviewer key
+
+A	step1749_rebuild/C4_full_state.py
+A	step1749_rebuild/out_C4_full_state.txt
+69c2fdd | 2026-11-29 15:10:30 +0000 | beautiti | Direct test of the Z7 coupling between phase and state residue
+
+A	step1749_rebuild/C3_phi_coupling.py
+A	step1749_rebuild/out_C3_phi_coupling.txt
+62b255f | 2026-11-29 14:56:08 +0000 | beautiti | Use the system definition phi = t mod 7 (Sunday = 0)
+
+M	step1749_rebuild/README.md
+M	step1749_rebuild/common.py
+M	step1749_rebuild/out_C2_algebraic.txt
+33d3dbf | 2026-11-29 14:25:15 +0000 | beautiti | C1_validate output: coverage, tie-break scores, active-facet test
+
+A	step1749_rebuild/out_C1_validate.txt
+6d89cf5 | 2026-11-29 13:46:35 +0000 | beautiti | C1_validate: process D in chunks and checkpoint each transition
+
+M	step1749_rebuild/.gitignore
+M	step1749_rebuild/C1_validate.py
+322fa01 | 2026-11-29 12:44:50 +0000 | beautiti | Step-1749 rebuild: candidate set by two independent routes, CRT functional-consistency test
+
+A	step1749_analysis/.gitignore
+A	step1749_analysis/00_load.py
+A	step1749_analysis/01_invariants.py
+A	step1749_analysis/02_p128_active.py
+A	step1749_analysis/03_slack_invariant.py
+A	step1749_analysis/04_narrow_C1749.py
+A	step1749_analysis/05_factor.py
+A	step1749_analysis/06_recurrence_k3.py
+A	step1749_analysis/07_selftest.py
+A	step1749_analysis/08_audit_fixes.py
+A	step1749_analysis/09_congruence_proof.py
+A	step1749_analysis/10_fiber_operators.py
+A	step1749_analysis/11_transducer.py
+A	step1749_analysis/P128_facets.csv
+A	step1749_analysis/README.md
+A	step1749_analysis/out_00_load.txt
+A	step1749_analysis/out_01_invariants.txt
+A	step1749_analysis/out_02_p128_active.txt
+A	step1749_analysis/out_03_slack_invariant.txt
+A	step1749_analysis/out_04_narrow.txt
+A	step1749_analysis/out_05_factor.txt
+A	step1749_analysis/out_06_recurrence.txt
+A	step1749_analysis/out_07_selftest.txt
+A	step1749_analysis/out_08_audit.txt
+A	step1749_analysis/out_09_congruence.txt
+A	step1749_analysis/out_10_fiber.txt
+A	step1749_analysis/out_11_transducer.txt
+A	step1749_analysis/s11.json
+A	step1749_analysis/stage2_colex_formal.csv
+A	step1749_rebuild/.gitignore
+A	step1749_rebuild/C1_build.py
+A	step1749_rebuild/C1_validate.py
+A	step1749_rebuild/C2_algebraic.py
+A	step1749_rebuild/P128_facets.csv
+A	step1749_rebuild/README.md
+A	step1749_rebuild/common.py
+A	step1749_rebuild/hebrew.py
+A	step1749_rebuild/out_C1_build.txt
+A	step1749_rebuild/out_C2_algebraic.txt
+A	step1749_rebuild/s11.json

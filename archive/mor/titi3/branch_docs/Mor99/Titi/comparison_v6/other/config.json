@@ -1,0 +1,135 @@
+{
+  "spec": "Owner specification 'אובייקטים מתמטיים ומרחבים', sections 1-4, executed with exact algebraic/geometric tools only (no statistics, no sampling, no p-values, no distribution distances).",
+  "section_1": {
+    "data_path": "R1/data/jspreadsheet.xlsx",
+    "observations": {
+      "regime_first_date": "2011-03-05",
+      "expected_N": 1749,
+      "definition": "O = contiguous date block from regime_first_date to the end of the file (A0_alphabet.py)"
+    },
+    "D": {
+      "x_values": [
+        1,
+        37
+      ],
+      "x_size": 6,
+      "C_values": [
+        1,
+        7
+      ]
+    },
+    "Phi": "y = sorted(x + [C]) ; m = (y1-1, y2-y1, ..., y7-y6, 37-y7) in Q ∩ Lambda",
+    "Psi": "(x, C) -> (m, j), j = index of the first occurrence of C in y",
+    "P128": {
+      "certificate": "geometric_study/1_hull_certificate.json",
+      "definition": "P_128 = conv(S) = {m : a.m <= b for the 128 certificate inequalities}, S = Phi(D)",
+      "expected": {
+        "vertices": 79,
+        "facets": 128,
+        "edges": 465,
+        "simplices": 2915
+      }
+    },
+    "pi": {
+      "definition": "pi^{-1}(m) = {(x, C) in D : Phi(x, C) = m} ; f = |pi^{-1}(m)|",
+      "expected_range": [
+        1,
+        5
+      ]
+    },
+    "time": {
+      "t_n": "proleptic Gregorian day number of the date",
+      "h_n+1": "t_{n+1} - t_n",
+      "phi_n": "t_n mod 7"
+    }
+  },
+  "section_3": {
+    "B_skeleton": {
+      "mapping_vertices": "vertices of the carrier face of m_n (minimal face of P_128 containing m_n), exact from facet incidence",
+      "mapping_simplices": "simplices of an exact placing triangulation of P_128 (vertices added in certificate order) that contain m_n",
+      "graph": "the 465 edges of P_128",
+      "distance": "minimal edge-path length between the vertex sets of consecutive states"
+    },
+    "B_lags_k": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "B_D1": {
+      "max_k": 30,
+      "min_pairs_per_dt": 30
+    },
+    "B_h_groups_direct_comparison": [
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        7,
+        9,
+        11,
+        21,
+        33,
+        39
+      ]
+    ],
+    "C_contraction": {
+      "rho": "||y_{n+1}-y_n||_1 / (||x_{n+1}-x_n||_1 + |C_{n+1}-C_n|)",
+      "Delta": "(||x_{n+1}-x_n||_1 + |C_{n+1}-C_n|) - ||y_{n+1}-y_n||_1"
+    }
+  },
+  "section_4": {
+    "time_coordinates": "(phi_n, phi_n+1, w_n+1 = floor(h_n+1/7)) ; identity h_n+1 = (phi_n+1 - phi_n) mod 7 + 7 w_n+1",
+    "state_classes": "E_phi = {m_n : phi_n = phi}, all 7 values",
+    "transition_classes": "all occurring (phi_n, phi_n+1, w_n+1)",
+    "comparison": "sets, not distributions: supports (faces, facets, cells, fibres; steps, cell transitions, face transitions), containment and full-dimensional intersection of conv(E_phi), separating hyperplanes with integer coefficients",
+    "coupling": "a global geometric constraint (face, half-space or cone) that depends on the time coordinates, holds for every member of a time class, and does not hold for the whole set",
+    "consistency": {
+      "hereditary": "'for all n in the class m_n in F', 'for all transitions v_n in K', separation: hold in every part automatically; no partition needed",
+      "non_hereditary": "non-empty hull intersection, exclusive occupation, hull containment: checked in 4 contiguous blocks of the index n (states: 437, 437, 437, 438 ; transitions by source index n: 437 x 4)",
+      "rule": "a non-hereditary finding is consistent iff it holds in every block in which the class(es) meet the size condition ; if no block meets the condition: 'cannot decide' ; if a block meets the condition and the finding fails there: not consistent",
+      "halves": "not used"
+    },
+    "decision": "coupling (case B/C) iff at least one time-dependent geometric constraint exists that meets the size condition and, if non-hereditary, is consistent over the blocks ; otherwise case A",
+    "decision_size_condition": {
+      "basis": "Radon's theorem in dimension d = 7: any d+2 = 9 points admit a partition with intersecting hulls; up to d+1 = 8 affinely independent points are separable in every partition",
+      "class_condition": "a geometric result on a class enters the decision only if the class has n_c >= 8 points and aff dim(E_c) = 7 ; applies to separation, hull intersection and containment ; the same for step vectors in V_0 (dimension 7)",
+      "universal_face_claim": "'the class lies in a face F of dimension k' enters only if n_c >= k + 2",
+      "exclusive_occupation": "an item (carrier face, cell j, fibre f only) occupied only by class c counts as a constraint only if it holds at least 8 points of c",
+      "small_classes": "reported, marked 'too small to decide'"
+    },
+    "Sigma_N": "used only to classify quantities as time-blind; not part of the decision"
+  },
+  "metrics": {
+    "states": "lattice move metric d(m, m') = (1/2)||m - m'||_1 = minimal number of steps e_a - e_b within Lambda",
+    "steps": "||v||_1, ||v||_2, ||v||_inf on V_0 as written in the specification",
+    "skeleton": "edge-path length on the 465 edges of P_128",
+    "not_used": "L1 on y (not in the specification)"
+  },
+  "structure_assumption": "The geometry of Q and P_128 (facets, norms, Delta, rho) presupposes that the values 1..37 carry the integer-lattice structure (differences are meaningful). Order-only quantities: j, f, [C in x] (invariant under every strictly increasing relabelling); all other quantities require the lattice structure.",
+  "time_blind": "Quantities invariant under every reordering of the states (functions of the set {m_n} only) are blind to time and are excluded from the coupling decision: I(S_n;S_n+1) = log2(1748), RR, and all overall distributions (|F|, dim, class, j, f over the whole series).",
+  "section_4_v6": {
+    "counting_set": "only the partitions induced by the time coordinates: states - the 21 pairs and the 63 non-trivial bipartitions of the classes E_phi ; transitions - the pairs of classes (phi_n, phi_n+1, floor(h/7)), each class against the rest, and w>=1 against w=0 ; Cover C(M,8) and Wendel W(M,7) are reported as the exact scale",
+    "threshold": "a separation or cone constraint enters the decision only if it is defined on a time-induced class, beyond the dimension threshold (M >= 8 vectors for a cone, M >= 9 points for a separation), holds in 100% of the cases and in every sub-segment, is stated with integer coefficients on the lattice (A_7 / P_128), and does not follow from a time-blind invariant or from L1-L4 ; universal face claim of dimension k: n >= k + 2 ; exclusive occupation (face, cell j, fibre f): >= 8 points of the class",
+    "consistency": "universal constraints (face, half-space, cone) must hold for every member of the class over the whole series, hence in every sub-segment ; non-hereditary set properties (hull intersection and containment, exclusive occupation) are checked on the whole series and in every contiguous sub-segment that belongs to a chronological partition into sub-segments meeting the threshold (M >= 9 points, M >= 8 vectors)",
+    "Sigma_N": "outside the decision (in v2 the decision relied on Sigma_N)",
+    "min_points_separation": 9,
+    "min_vectors_cone": 8,
+    "L1_L4": {
+      "L1": "v_n in V_0 ∩ Z^8 = A_7 (sum of coordinates 0)",
+      "L2": "||y_n+1 - y_n||_1 <= ||x_n+1 - x_n||_1 + |C_n+1 - C_n| (Theorem 7)",
+      "L3": "if j_n = j_n+1 then ||y_n+1 - y_n||_1 = ||x_n+1 - x_n||_1 + |C_n+1 - C_n| (Theorem 5.1)",
+      "L4": "if C_n+1 in x_n+1 then f_n+1 = 1, otherwise f_n+1 >= j_n+1 + 1 (Theorem 3.8)",
+      "candidates": "m' in S with a representation (x', C') in pi^-1(m') satisfying L1-L4 together with (x_n, C_n)"
+    }
+  }
+}

@@ -1,0 +1,300 @@
+# A1 — פרק השפה (סבב 3, באץ' b01)
+
+## אישורים
+
+1. "אני מאשר: אשתמש רק בשפה ובפורמליזם של שלושת התחומים (מערכות דינמיות בדידות; פוליטופים קמורים, גאומטריה בדידה ונקודות סריג; אופטימיזציה קומבינטורית ואלגוריתמים), ללא תיאור ביצוע טכני."
+2. "אני מאשר: האובייקט הוא S11 (משנית S1–S11), N=37, K=7, k_6=6, 𝒟={(x,C)}, x=(x_1<…<x_6)∈{1..37}^6, C∈{1..7}, |𝒟|=7·C(37,6)=16,273,488, Q=36·Δ_7, ו-abc הוא איבר יחד עם QWERTY."
+3. "אני מאשר: לא אציג מידע על K=31 או K=36 בגוף הדוח. ממצא כזה יתויג ויוצג רק בטבלת האובייקטים האחרים."
+4. "אני מאשר: לא אעבוד מהזיכרון, ואפעל רק לפי המסננים שבקובץ SP/v2/filters.py."
+5. "אני מאשר: לא אחשב, לא אבדוק נכונות ולא אמחק שורה."
+
+## מקור ושיטה
+
+המקור: קובצי ההגדרות והדוחות (md/txt) של ארבעת הענפים, בגרסה הקפואה שב-SP/v3/frozen_shas.tsv. לכל מסנן מופיעות הצורות שהמאגר עצמו כותב, עם מספר המופעים ומקום ראשון (קובץ:שורה). "כינוי מילוני" = צורה שהמאגר משתמש בה לאותו מסנן ושאינה בתבניות filters.py; צורות אלה נכנסו ל-A1_dictionary.json. הצורות מתועדות כפי שהן, ללא הכרעה אם השימוש נכון.
+
+## ענף Mor:claude/hopeful-darwin-6rj5pd (sha b3d116457f76)
+
+### DS — מערכות דינמיות בדידות
+
+- **DS-M3** (f^p(x) = x (מחזוריות, period p))
+  - צורות שבתבניות: «מחזוריות» ×23 (`analysis_scripts/DOMAINS.md:63`) · «מחזורי» ×13 (`analysis_scripts/REGISTRY_LOG.md:360`) · «period» ×5 (`analysis_scripts/REGISTRY_LOG.md:405`) · «Transient» ×1 (`analysis_scripts/full_4558/pasted_gap_completion_final.md:5`)
+- **DS-M4** (f(x*) = x* (נקודת שבת))
+  - צורות שבתבניות: «נקודות שבת» ×3 (`discrete_combinatorial_system/FINDINGS_TABLE.md:134`) · «fixed point» ×1 (`discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/facts4q.txt:2`)
+- **DS-C1** (x_{n+1} = f(x_n) (כלל הנסיגה))
+  - צורות שבתבניות: «חוק המעבר» ×6 (`analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md:4`) · «z_{t+1} =» ×2 (`analysis_scripts/REGISTRY_LOG.md:310`) · «x_{t+1} =» ×2 (`discrete_combinatorial_system/SEGMENTS.md:61`) · «המצב הבא נקבע» ×1 (`discrete_combinatorial_system/FRAMEWORK.md:19`)
+  - כינוי מילוני: «פונקציית המעבר» ×1 (`discrete_combinatorial_system/FRAMEWORK.md:19`)
+  - כינוי מילוני: «פונקציית הניווט» ×8 (`discrete_combinatorial_system/CONVERSIONS.md:30`, `discrete_combinatorial_system/FINDINGS_TABLE.md:194`, `discrete_combinatorial_system/FRAMEWORK.md:69`)
+  - כינוי מילוני: «כללי מעבר» ×3 (`discrete_combinatorial_system/DOMAINS_MAP.md:20`, `discrete_combinatorial_system/FINDINGS_TABLE.md:194`, `discrete_combinatorial_system/SYNTHESIS.md:66`)
+  - כינוי מילוני: «כלל מעבר» ×1 (`analysis_scripts/REGISTRY_LOG.md:403`)
+  - כינוי מילוני: «כלל המעבר» ×1 (`analysis_scripts/full_4558/pasted_formulas_7_components.md:12`)
+- **DS-C3** (admissible set A (תחום מותר))
+  - צורות שבתבניות: «χ_D» ×13 (`analysis_scripts/DOMAINS.md:35`)
+- **DS-C4** ({f^n(x_0)}_{n≥0} (סדרת איטרציות))
+  - צורות שבתבניות: «מסלול» ×41 (`analysis_scripts/REGISTRY_LOG.md:445`) · «orbit» ×4 (`discrete_combinatorial_system/verification/structural_checks_log.txt:26`)
+- **DS-C6** (Lyapunov function V(x_n))
+  - צורות שבתבניות: «ליאפונוב» ×16 (`analysis_scripts/GAPS.md:96`) · «Lyapunov» ×3 (`analysis_scripts/full_4558/pasted_formulas_7_components.md:7`)
+- **DS-K1** (x_n ∈ A ⟹ f(x_n) ∈ A)
+  - צורות שבתבניות: «יוצא מ» ×1 (`analysis_scripts/REGISTRY_LOG.md:493`)
+
+### PG — פוליטופים קמורים, גאומטריה בדידה ונקודות סריג
+
+- **PG-M2** (χ = Σ(-1)^k f_k (אוילר-פואנקרה))
+  - צורות שבתבניות: «\chi» ×1 (`analysis_scripts/full_4558/pasted_full_stats_markov_mod7.md:36`)
+- **PG-M5** (|tP ∩ ℤ^d| (מניית נקודות סריג))
+  - צורות שבתבניות: «lattice points» ×5 (`analysis_scripts/PASS.md:56`) · «lattice point» ×3 (`analysis_scripts/PASS.md:92`)
+  - כינוי מילוני: «נקודות שריג» ×1 (`analysis_scripts/DOMAINS.md:15`)
+  - כינוי מילוני: «נקודות השריג» ×2 (`discrete_combinatorial_system/CONVERSIONS.md:28`, `discrete_combinatorial_system/FINDINGS_TABLE.md:42`)
+- **PG-M6** (Ehrhart polynomial L_P(t))
+  - צורות שבתבניות: «ארהרט» ×6 (`discrete_combinatorial_system/DOMAINS_MAP.md:15`) · «Ehrhart» ×4 (`analysis_scripts/DOMAINS.md:15`) · «L(t)=» ×2 (`analysis_scripts/expected_logs/math_axioms.txt:7`) · «L(t) =» ×1 (`discrete_combinatorial_system/FINDINGS_TABLE.md:44`)
+- **PG-M7** (h*-vector)
+  - צורות שבתבניות: «h*» ×1 (`discrete_combinatorial_system/CONVERSIONS.md:33`)
+- **PG-C1** (V = ext(P) ↔ P = {x : Ax ≤ b} (המרה דואלית))
+  - צורות שבתבניות: «H-representation» ×3 (`analysis_scripts/PASS.md:89`)
+  - כינוי מילוני: «יצוג H» ×4 (`analysis_scripts/DOMAINS.md:19`, `discrete_combinatorial_system/DOMAINS_MAP.md:34`, `discrete_combinatorial_system/FINDINGS_TABLE.md:46`)
+  - כינוי מילוני: «ייצוג H» ×1 (`analysis_scripts/DOMAINS.md:19`)
+  - כינוי מילוני: «Hx ≤ b» ×4 (`analysis_scripts/DOMAINS.md:19`, `discrete_combinatorial_system/DOMAINS_MAP.md:14`, `discrete_combinatorial_system/FINDINGS_TABLE.md:46`)
+- **PG-C5** (פירוק לסימפלקסים בטריאנגולציה)
+  - צורות שבתבניות: «סימפלקס» ×82 (`analysis_scripts/DOMAINS.md:15`)
+- **PG-C6** (ספירת נקודות בסריג ℤ^d)
+  - צורות שבתבניות: «exhaustive enumeration» ×1 (`discrete_combinatorial_system/sources/zip_A_scripts_14/scripts_14/expected_logs/math_structure.txt:1`)
+  - כינוי מילוני: «מנייה מלאה» ×22 (`analysis_scripts/DOMAINS.md:11`, `analysis_scripts/REGISTRY_LOG.md:173`, `discrete_combinatorial_system/CONVERSIONS.md:14`)
+  - כינוי מילוני: «ספירת נקודות» ×1 (`analysis_scripts/DOMAINS.md:11`)
+- **PG-K4** (התאמת ספירת הסריג לפולינום ארהרט)
+  - צורות שבתבניות: «Ehrhart count» ×2 (`analysis_scripts/expected_logs/math_axioms.txt:7`)
+
+### CO — אופטימיזציה קומבינטורית ואלגוריתמים
+
+- **CO-M2** (objective / potential function / monovariant)
+  - צורות שבתבניות: «פונקציית פוטנציאל» ×5 (`analysis_scripts/full_4558/pasted_formulas_7_components.md:46`) · «פונקציית הפוטנציאל» ×3 (`analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md:95`) · «Potential Function» ×1 (`analysis_scripts/full_4558/pasted_formulas_7_components.md:3`)
+- **CO-M3** (slack / tightness: a_iᵀx = b_i)
+  - צורות שבתבניות: «slack» ×16 (`analysis_scripts/DOMAINS.md:19`) · «הדוקות» ×13 (`analysis_scripts/GAPS.md:104`) · «Slack» ×1 (`analysis_scripts/REGISTRY_LOG.md:357`)
+  - כינוי מילוני: «slacks» ×13 (`analysis_scripts/DOMAINS.md:23`, `analysis_scripts/PASS.md:84`, `analysis_scripts/PASS.md:90`)
+  - כינוי מילוני: «רפיון» ×2 (`discrete_combinatorial_system/FINDINGS_TABLE.md:42`, `discrete_combinatorial_system/FINDINGS_TABLE.md:46`)
+  - כינוי מילוני: «רפיונות» ×5 (`discrete_combinatorial_system/DOMAINS_MAP.md:22`, `discrete_combinatorial_system/FINDINGS_TABLE.md:46`, `discrete_combinatorial_system/FINDINGS_TABLE.md:70`)
+  - כינוי מילוני: «אי־שוויונות הדוקים» ×2 (`discrete_combinatorial_system/DOMAINS_MAP.md:15`, `discrete_combinatorial_system/FINDINGS_TABLE.md:118`)
+- **CO-C1** (s_t → s_{t+1} במרחב חוקי / גרף / פוליטופ)
+  - צורות שבתבניות: «מעבר מצב» ×6 (`analysis_scripts/REGISTRY_LOG.md:20`) · «State Transition» ×2 (`analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md:63`)
+- **CO-K3** (חסמים קומבינטוריים ושובך היונים)
+  - צורות שבתבניות: «C(37,6) =» ×16 (`analysis_scripts/PASS.md:140`) · «C(2,1) =» ×9 (`analysis_scripts/stage2/stage2_traces.txt:4`) · «C(1,1) =» ×7 (`analysis_scripts/stage2/stage2_traces.txt:29`) · «C(49,6) =» ×6 (`analysis_scripts/stage2/stage2_traces.txt:11`) · «C(36,6) =» ×5 (`analysis_scripts/stage2/stage2_traces.txt:109`) · «C(17,3) =» ×4 (`analysis_scripts/stage2/stage2_traces.txt:6`) · «C(36,5) =» ×4 (`analysis_scripts/stage2/stage2_traces.txt:33`) · «C(16,3) =» ×4 (`analysis_scripts/stage2/stage2_traces.txt:56`)
+
+## ענף Mor:claude/brave-brown-zobtpd (sha 7e20d12c569d)
+
+### DS — מערכות דינמיות בדידות
+
+- **DS-M1** (f(A) ⊆ A (הכלה קדימה))
+  - צורות שבתבניות: «נשאר בתוך» ×2 (`analysis_scripts/verify_claims/verify_s11_output.txt:34`)
+- **DS-M3** (f^p(x) = x (מחזוריות, period p))
+  - צורות שבתבניות: «מחזוריות» ×25 (`AUDIT_REPORT_blind_audit.md:163`) · «מחזורי» ×15 (`analysis_scripts/REGISTRY_LOG.md:392`) · «period» ×5 (`analysis_scripts/REGISTRY_LOG.md:437`) · «cycle length» ×2 (`analysis_scripts/blind_audit/agent_workspace/outputs/T18.txt:18`) · «periodicity» ×1 (`analysis_scripts/REGISTRY_LOG.md:141`) · «Transient» ×1 (`analysis_scripts/full_4558/pasted_gap_completion_final.md:5`)
+  - כינוי מילוני: «closed sub-orbit» ×1 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:244`)
+  - כינוי מילוני: «מסלול סגור» ×1 (`analysis_scripts/math_compute/compute_all_output.txt:128`)
+- **DS-M4** (f(x*) = x* (נקודת שבת))
+  - צורות שבתבניות: «x*» ×7 (`analysis_scripts/blind_audit/agent_workspace/outputs/T14.txt:25`)
+- **DS-M6** (Lip(f) = sup d(f(x),f(y))/d(x,y))
+  - צורות שבתבניות: «singular value» ×2 (`analysis_scripts/blind_audit/agent_workspace/outputs/T16.txt:15`)
+- **DS-C1** (x_{n+1} = f(x_n) (כלל הנסיגה))
+  - צורות שבתבניות: «recursion» ×11 (`analysis_scripts/blind_audit/agent_workspace/outputs/T17.txt:9`) · «חוק המעבר» ×6 (`analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md:4`) · «z_{t+1} =» ×2 (`analysis_scripts/REGISTRY_LOG.md:342`)
+  - כינוי מילוני: «כלל מעבר» ×1 (`analysis_scripts/REGISTRY_LOG.md:435`)
+  - כינוי מילוני: «כלל המעבר» ×1 (`analysis_scripts/full_4558/pasted_formulas_7_components.md:12`)
+- **DS-C3** (admissible set A (תחום מותר))
+  - צורות שבתבניות: «D_eff» ×17 (`AUDIT_REPORT_blind_audit.md:70`) · «Δ_eff» ×3 (`AUDIT_REPORT_blind_audit.md:69`) · «χ_D» ×3 (`analysis_scripts/DOMAINS.md:35`)
+  - כינוי מילוני: «המרחב החוקי» ×1 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:383`)
+  - כינוי מילוני: «Effective_Legal_Phase_Space» ×1 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:52`)
+  - כינוי מילוני: «Delta_eff» ×4 (`analysis_scripts/blind_audit/agent_workspace/outputs/T06.txt:15`, `analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:51`, `analysis_scripts/blind_audit/test_specification/TEST_SPEC.md:31`)
+  - כינוי מילוני: «Valid_Simplex_Tuples» ×1 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:51`)
+- **DS-C4** ({f^n(x_0)}_{n≥0} (סדרת איטרציות))
+  - צורות שבתבניות: «מסלול» ×14 (`analysis_scripts/REGISTRY_LOG.md:477`) · «orbit» ×2 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:242`) · «ORBIT» ×1 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:228`) · «Orbit» ×1 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:240`)
+- **DS-C6** (Lyapunov function V(x_n))
+  - צורות שבתבניות: «ליאפונוב» ×16 (`analysis_scripts/GAPS.md:96`) · «Lyapunov» ×3 (`analysis_scripts/full_4558/pasted_formulas_7_components.md:7`)
+- **DS-K1** (x_n ∈ A ⟹ f(x_n) ∈ A)
+  - צורות שבתבניות: «יוצא מ» ×4 (`analysis_scripts/REGISTRY_LOG.md:525`)
+
+### PG — פוליטופים קמורים, גאומטריה בדידה ונקודות סריג
+
+- **PG-M2** (χ = Σ(-1)^k f_k (אוילר-פואנקרה))
+  - צורות שבתבניות: «\chi» ×1 (`analysis_scripts/full_4558/pasted_full_stats_markov_mod7.md:36`)
+- **PG-M5** (|tP ∩ ℤ^d| (מניית נקודות סריג))
+  - צורות שבתבניות: «lattice points» ×3 (`analysis_scripts/PASS.md:56`) · «lattice point» ×2 (`analysis_scripts/PASS.md:92`) · «נקודות הסריג» ×1 (`analysis_scripts/REGISTRY_LOG.md:757`) · «number of lattice» ×1 (`analysis_scripts/blind_audit/test_specification/TEST_SPEC.md:33`)
+  - כינוי מילוני: «נקודות שריג» ×3 (`analysis_scripts/DOMAINS.md:15`, `analysis_scripts/math_corrected/comparison.txt:21`, `analysis_scripts/math_corrected/corrected_spec.txt:144`)
+- **PG-M6** (Ehrhart polynomial L_P(t))
+  - צורות שבתבניות: «Ehrhart» ×6 (`analysis_scripts/DOMAINS.md:15`) · «L(t) =» ×4 (`analysis_scripts/blind_audit/test_specification/TEST_SPEC.md:33`) · «L(t)=» ×1 (`analysis_scripts/expected_logs/math_axioms.txt:7`)
+  - כינוי מילוני: «ארהארט» ×9 (`AUDIT_REPORT_blind_audit.md:103`, `analysis_scripts/REGISTRY_LOG.md:843`, `analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:84`)
+- **PG-C1** (V = ext(P) ↔ P = {x : Ax ≤ b} (המרה דואלית))
+  - צורות שבתבניות: «H-representation» ×2 (`analysis_scripts/PASS.md:89`)
+  - כינוי מילוני: «יצוג H» ×1 (`analysis_scripts/DOMAINS.md:19`)
+  - כינוי מילוני: «ייצוג H» ×1 (`analysis_scripts/DOMAINS.md:19`)
+  - כינוי מילוני: «Hx ≤ b» ×1 (`analysis_scripts/DOMAINS.md:19`)
+- **PG-C5** (פירוק לסימפלקסים בטריאנגולציה)
+  - צורות שבתבניות: «סימפלקס» ×83 (`AUDIT_REPORT_blind_audit.md:16`)
+- **PG-C6** (ספירת נקודות בסריג ℤ^d)
+  - כינוי מילוני: «מנייה מלאה» ×19 (`AUDIT_REPORT_blind_audit.md:6`, `AUDIT_REPORT_blind_audit.md:109`, `AUDIT_REPORT_blind_audit.md:200`)
+  - כינוי מילוני: «ספירת נקודות» ×3 (`analysis_scripts/DOMAINS.md:11`, `analysis_scripts/math_corrected/comparison.txt:21`, `analysis_scripts/math_corrected/corrected_spec.txt:144`)
+- **PG-K4** (התאמת ספירת הסריג לפולינום ארהרט)
+  - צורות שבתבניות: «Ehrhart count» ×1 (`analysis_scripts/expected_logs/math_axioms.txt:7`)
+
+### CO — אופטימיזציה קומבינטורית ואלגוריתמים
+
+- **CO-M2** (objective / potential function / monovariant)
+  - צורות שבתבניות: «פונקציית פוטנציאל» ×5 (`analysis_scripts/full_4558/pasted_formulas_7_components.md:46`) · «פונקציית הפוטנציאל» ×3 (`analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md:95`) · «Potential Function» ×1 (`analysis_scripts/full_4558/pasted_formulas_7_components.md:3`)
+- **CO-M3** (slack / tightness: a_iᵀx = b_i)
+  - צורות שבתבניות: «slack» ×17 (`AUDIT_REPORT_blind_audit.md:47`) · «הדוקות» ×9 (`analysis_scripts/GAPS.md:104`) · «Slack» ×2 (`analysis_scripts/REGISTRY_LOG.md:389`)
+  - כינוי מילוני: «slacks» ×9 (`analysis_scripts/DOMAINS.md:23`, `analysis_scripts/PASS.md:84`, `analysis_scripts/PASS.md:90`)
+  - כינוי מילוני: «תאי החופש» ×1 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:371`)
+- **CO-C1** (s_t → s_{t+1} במרחב חוקי / גרף / פוליטופ)
+  - צורות שבתבניות: «מעבר מצב» ×6 (`analysis_scripts/REGISTRY_LOG.md:20`) · «State Transition» ×2 (`analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md:63`)
+- **CO-C3** (דטרמיננטות של תת-מטריצות של מערכת האי-שוויונות)
+  - צורות שבתבניות: «דטרמיננט» ×5 (`analysis_scripts/REGISTRY_LOG.md:799`) · «Det(» ×3 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:203`) · «\det» ×1 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:357`)
+- **CO-K3** (חסמים קומבינטוריים ושובך היונים)
+  - צורות שבתבניות: «C(2,1) =» ×22 (`analysis_scripts/stage2/stage2_traces.txt:4`) · «C(37,6) =» ×21 (`analysis_scripts/PASS.md:140`) · «C(1,1) =» ×17 (`analysis_scripts/stage2/stage2_traces.txt:29`) · «C(36,6) =» ×14 (`analysis_scripts/stage2/stage2_traces.txt:109`) · «C(31,4) =» ×14 (`analysis_scripts/stage2/stage2_traces.txt:132`) · «C(35,6) =» ×11 (`analysis_scripts/stage2/stage2_traces.txt:234`) · «C(13,2) =» ×10 (`analysis_scripts/stage2/stage2_traces.txt:5`) · «C(17,3) =» ×10 (`analysis_scripts/stage2/stage2_traces.txt:6`)
+
+## ענף Mor:claude/R1-blind (sha 98e7c72d859b)
+
+### DS — מערכות דינמיות בדידות
+
+- **DS-M3** (f^p(x) = x (מחזוריות, period p))
+  - צורות שבתבניות: «מחזורי» ×7 (`AGENT2_REGISTRY.md:298`) · «cycle length» ×3 (`agent2_examiner_package/earlier_runs/blind_agent_scripts_rerun_outputs/T18.txt:18`) · «מחזוריות» ×1 (`R1/AGENT_INSTRUCTIONS.md:198`) · «T^37 = id» ×1 (`R1/outputs/15.6.txt:7`)
+  - כינוי מילוני: «closed cycles» ×4 (`AGENT2_REGISTRY.md:298`, `AGENT2_REGISTRY.md:307`, `R1/outputs/B6.8.txt:5`)
+  - כינוי מילוני: «closed sub-orbit» ×2 (`R1/outputs/15.7.txt:5`, `R1/outputs/15.7.txt:6`)
+  - כינוי מילוני: «מסלול סגור» ×1 (`AGENT2_FINAL_CONCLUSIONS.md:94`)
+  - כינוי מילוני: «תת־מסלולים סגורים» ×3 (`AGENT2_REGISTRY.md:239`, `R1/AGENT_INSTRUCTIONS.md:205`, `R1/outputs/15.7.txt:2`)
+  - כינוי מילוני: «orbit length» ×2 (`R1/outputs/15.6.txt:8`, `R1/outputs/15.6.txt:10`)
+- **DS-M4** (f(x*) = x* (נקודת שבת))
+  - צורות שבתבניות: «x*» ×45 (`R1_COMPARISON.md:191`) · «fixed point» ×1 (`R1/outputs/15.6.txt:7`)
+- **DS-M6** (Lip(f) = sup d(f(x),f(y))/d(x,y))
+  - צורות שבתבניות: «singular value» ×6 (`AGENT2_REGISTRY.md:221`)
+- **DS-C1** (x_{n+1} = f(x_n) (כלל הנסיגה))
+  - צורות שבתבניות: «recursion» ×28 (`R1/outputs/14.7.txt:9`) · «חוק המעבר» ×2 (`AGENT2_FINAL_CONCLUSIONS.md:30`) · «חוק מעבר» ×1 (`AGENT2_FINAL_CONCLUSIONS.md:130`)
+- **DS-C3** (admissible set A (תחום מותר))
+  - צורות שבתבניות: «D_eff» ×41 (`AGENT2_FINAL_CONCLUSIONS.md:82`) · «Δ_eff» ×5 (`AGENT2_FINAL_CONCLUSIONS.md:82`)
+  - כינוי מילוני: «המרחב החוקי» ×1 (`AGENT2_FINAL_CONCLUSIONS.md:82`)
+  - כינוי מילוני: «Effective_Legal_Phase_Space» ×4 (`AGENT2_REGISTRY.md:129`, `R1/AGENT_INSTRUCTIONS.md:79`, `R1/outputs/03.10.txt:2`)
+  - כינוי מילוני: «legal signature space» ×2 (`AGENT2_REGISTRY.md:248`, `R1/outputs/A.9.txt:18`)
+  - כינוי מילוני: «Delta_eff» ×10 (`AGENT2_REGISTRY.md:139`, `R1/AGENT_INSTRUCTIONS.md:78`, `R1/outputs/03.9.txt:2`)
+  - כינוי מילוני: «Valid_Simplex_Tuples» ×4 (`AGENT2_REGISTRY.md:139`, `R1/AGENT_INSTRUCTIONS.md:78`, `R1/outputs/03.9.txt:2`)
+- **DS-C4** ({f^n(x_0)}_{n≥0} (סדרת איטרציות))
+  - צורות שבתבניות: «מסלול» ×31 (`AGENT2_FINAL_CONCLUSIONS.md:94`) · «orbit» ×11 (`AGENT2_REGISTRY.md:238`)
+- **DS-K1** (x_n ∈ A ⟹ f(x_n) ∈ A)
+  - צורות שבתבניות: «image inside» ×8 (`AGENT2_REGISTRY.md:278`) · «images inside» ×1 (`R1/outputs/B4.1.txt:6`)
+- **DS-K3** (סגירת דיאגרמת צמידות / גורם)
+  - צורות שבתבניות: «commute_failures» ×2 (`agent2_examiner_package/final_pipeline/results/c3_output.txt:14`)
+- **DS-K4** (non-expansiveness Lip(f) ≤ 1)
+  - צורות שבתבניות: «violations 0» ×1 (`R1/outputs/B6.5.txt:9`)
+
+### PG — פוליטופים קמורים, גאומטריה בדידה ונקודות סריג
+
+- **PG-M5** (|tP ∩ ℤ^d| (מניית נקודות סריג))
+  - צורות שבתבניות: «lattice_points» ×2 (`agent2_examiner_package/earlier_runs/stage0_core_output.txt:81`) · «ספירת הנקודות השלמות» ×1 (`AGENT2_FINAL_CONCLUSIONS.md:55`) · «Lattice points» ×1 (`R1/outputs/B2.4.txt:14`)
+  - כינוי מילוני: «הנקודות השלמות» ×8 (`AGENT2_FINAL_CONCLUSIONS.md:54`, `AGENT2_FINAL_CONCLUSIONS.md:55`, `AGENT2_FINAL_CONCLUSIONS.md:107`)
+- **PG-M6** (Ehrhart polynomial L_P(t))
+  - צורות שבתבניות: «Ehrhart» ×3 (`R1/outputs/B2.4.txt:13`) · «L(t) =» ×1 (`R1/outputs/B2.4.txt:14`)
+  - כינוי מילוני: «ארהארט» ×13 (`AGENT2_FINAL_CONCLUSIONS.md:150`, `AGENT2_REGISTRY.md:264`, `R1/AGENT_INSTRUCTIONS.md:227`)
+- **PG-C1** (V = ext(P) ↔ P = {x : Ax ≤ b} (המרה דואלית))
+  - צורות שבתבניות: «קמור» ×3 (`agent2_examiner_package/final_pipeline/CHECKLIST.md:82`)
+- **PG-C5** (פירוק לסימפלקסים בטריאנגולציה)
+  - צורות שבתבניות: «סימפלקס» ×23 (`AGENT2_FINAL_CONCLUSIONS.md:40`)
+- **PG-C6** (ספירת נקודות בסריג ℤ^d)
+  - צורות שבתבניות: «ספירה מלאה» ×143 (`AGENT2_FINAL_CONCLUSIONS.md:6`)
+  - כינוי מילוני: «מנייה מלאה» ×2 (`R1_COMPARISON.md:45`, `R1_COMPARISON.md:110`)
+  - כינוי מילוני: «explicit enumeration» ×1 (`R1/outputs/A.2.txt:8`)
+- **PG-K2** (שלמות P ∩ ℤ^d (lattice point integrality))
+  - צורות שבתבניות: «P ∩ ℤ» ×2 (`agent2_examiner_package/final_pipeline/REPORT_corrected_research.md:79`)
+- **PG-K3** (כיסוי סימפלקסים ללא חפיפה בפנים)
+  - צורות שבתבניות: «כיסוי מלא» ×1 (`agent2_examiner_package/final_pipeline/CHECKLIST.md:252`)
+
+### CO — אופטימיזציה קומבינטורית ואלגוריתמים
+
+- **CO-M3** (slack / tightness: a_iᵀx = b_i)
+  - צורות שבתבניות: «slack» ×48 (`AGENT2_REGISTRY.md:141`) · «Slack» ×4 (`AGENT2_REGISTRY.md:295`)
+  - כינוי מילוני: «תאי החופש» ×6 (`AGENT2_REGISTRY.md:295`, `R1/AGENT_INSTRUCTIONS.md:266`, `R1/outputs/B6.5.txt:2`)
+  - כינוי מילוני: «free cells» ×1 (`R1/outputs/B6.5.txt:5`)
+- **CO-C3** (דטרמיננטות של תת-מטריצות של מערכת האי-שוויונות)
+  - צורות שבתבניות: «det(» ×9 (`AGENT2_REGISTRY.md:205`) · «דטרמיננט» ×8 (`AGENT2_REGISTRY.md:288`) · «Det(» ×4 (`AGENT2_REGISTRY.md:218`) · «Det (» ×2 (`AGENT2_REGISTRY.md:218`) · «|det|» ×2 (`agent2_examiner_package/final_pipeline/REPORT_corrected_research.md:83`) · «determinant» ×1 (`agent2_examiner_package/final_pipeline/README.md:36`)
+- **CO-K3** (חסמים קומבינטוריים ושובך היונים)
+  - צורות שבתבניות: «C(37,6) =» ×9 (`AGENT2_FINAL_CONCLUSIONS.md:40`) · «C(13,6) =» ×8 (`R1/outputs/06.7.txt:8`) · «C(10,6) =» ×5 (`R1/outputs/06.8.txt:8`) · «C(14,6) =» ×5 (`R1_COMPARISON.md:82`) · «C(37,2) =» ×2 (`R1_COMPARISON.md:151`) · «C(14,6)=» ×1 (`AGENT2_REGISTRY.md:25`) · «C(36,6) =» ×1 (`AGENT2_REGISTRY.md:338`) · «C(33,2) =» ×1 (`R1_COMPARISON.md:151`)
+
+## ענף Mor:claude/nice-pasteur-w3a30u (sha 3f028195ed20)
+
+### DS — מערכות דינמיות בדידות
+
+- **DS-M1** (f(A) ⊆ A (הכלה קדימה))
+  - צורות שבתבניות: «נשאר בתוך» ×2 (`analysis_scripts/verify_claims/verify_s11_output.txt:34`)
+- **DS-M3** (f^p(x) = x (מחזוריות, period p))
+  - צורות שבתבניות: «מחזורי» ×29 (`R1/AGENT_INSTRUCTIONS.md:269`) · «מחזוריות» ×26 (`R1/AGENT_INSTRUCTIONS.md:198`) · «period» ×6 (`analysis_scripts/REGISTRY_LOG.md:437`) · «cycle length» ×4 (`analysis_scripts/blind_audit/agent_workspace/outputs/T18.txt:18`) · «periodicity» ×1 (`analysis_scripts/REGISTRY_LOG.md:141`) · «Transient» ×1 (`analysis_scripts/full_4558/pasted_gap_completion_final.md:5`)
+  - כינוי מילוני: «closed sub-orbit» ×1 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:244`)
+  - כינוי מילוני: «מסלול סגור» ×1 (`analysis_scripts/math_compute/compute_all_output.txt:128`)
+  - כינוי מילוני: «תת־מסלולים סגורים» ×1 (`R1/AGENT_INSTRUCTIONS.md:205`)
+- **DS-M4** (f(x*) = x* (נקודת שבת))
+  - צורות שבתבניות: «x*» ×44 (`analysis_scripts/blind_audit/agent_workspace/outputs/T14.txt:25`)
+- **DS-M6** (Lip(f) = sup d(f(x),f(y))/d(x,y))
+  - צורות שבתבניות: «singular value» ×3 (`analysis_scripts/blind_audit/agent_workspace/outputs/T16.txt:15`)
+- **DS-C1** (x_{n+1} = f(x_n) (כלל הנסיגה))
+  - צורות שבתבניות: «recursion» ×25 (`analysis_scripts/blind_audit/agent_workspace/outputs/T17.txt:9`) · «חוק המעבר» ×6 (`analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md:4`) · «z_{t+1} =» ×3 (`analysis_scripts/REGISTRY_LOG.md:342`) · «פונקציית העוקב» ×2 (`examiner_recomputation/REPORT_corrected_research.md:962`) · «recurrence» ×1 (`examiner_recomputation/inv3_time/SPEC_DRAFT.md:127`)
+  - כינוי מילוני: «פונקציית המעבר» ×4 (`examiner_recomputation/CHECKLIST.md:258`, `examiner_recomputation/REGISTRY.md:49`, `examiner_recomputation/REPORT_investigation2.md:1`)
+  - כינוי מילוני: «כלל מעבר» ×1 (`analysis_scripts/REGISTRY_LOG.md:435`)
+  - כינוי מילוני: «כלל המעבר» ×1 (`analysis_scripts/full_4558/pasted_formulas_7_components.md:12`)
+- **DS-C3** (admissible set A (תחום מותר))
+  - צורות שבתבניות: «D_eff» ×37 (`R1/AGENT_INSTRUCTIONS.md:79`) · «Δ_eff» ×5 (`analysis_scripts/REGISTRY_LOG.md:806`) · «χ_D» ×3 (`analysis_scripts/DOMAINS.md:35`)
+  - כינוי מילוני: «המרחב החוקי» ×1 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:383`)
+  - כינוי מילוני: «Effective_Legal_Phase_Space» ×2 (`R1/AGENT_INSTRUCTIONS.md:79`, `analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:52`)
+  - כינוי מילוני: «Delta_eff» ×9 (`R1/AGENT_INSTRUCTIONS.md:78`, `analysis_scripts/blind_audit/agent_workspace/outputs/T06.txt:15`, `analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:51`)
+  - כינוי מילוני: «Valid_Simplex_Tuples» ×2 (`R1/AGENT_INSTRUCTIONS.md:78`, `analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:51`)
+- **DS-C4** ({f^n(x_0)}_{n≥0} (סדרת איטרציות))
+  - צורות שבתבניות: «מסלול» ×21 (`R1/AGENT_INSTRUCTIONS.md:204`) · «orbit» ×4 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:242`) · «ORBIT» ×1 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:228`) · «Orbit» ×1 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:240`)
+- **DS-C6** (Lyapunov function V(x_n))
+  - צורות שבתבניות: «ליאפונוב» ×16 (`analysis_scripts/GAPS.md:96`) · «Lyapunov» ×3 (`analysis_scripts/full_4558/pasted_formulas_7_components.md:7`)
+- **DS-K1** (x_n ∈ A ⟹ f(x_n) ∈ A)
+  - צורות שבתבניות: «יוצא מ» ×4 (`analysis_scripts/REGISTRY_LOG.md:525`)
+- **DS-K2** (x_{n+1} ∈ F(x_n) (בדיקת שייכות))
+  - צורות שבתבניות: «כל צעד ב» ×2 (`examiner_recomputation/REPORT_investigation2.md:5`)
+- **DS-K3** (סגירת דיאגרמת צמידות / גורם)
+  - צורות שבתבניות: «commute_failures» ×2 (`examiner_recomputation/results/c3_output.txt:14`)
+
+### PG — פוליטופים קמורים, גאומטריה בדידה ונקודות סריג
+
+- **PG-M2** (χ = Σ(-1)^k f_k (אוילר-פואנקרה))
+  - צורות שבתבניות: «\chi» ×1 (`analysis_scripts/full_4558/pasted_full_stats_markov_mod7.md:36`)
+- **PG-M5** (|tP ∩ ℤ^d| (מניית נקודות סריג))
+  - צורות שבתבניות: «lattice points» ×3 (`analysis_scripts/PASS.md:56`) · «lattice point» ×2 (`analysis_scripts/PASS.md:92`) · «נקודות הסריג» ×1 (`analysis_scripts/REGISTRY_LOG.md:757`) · «number of lattice» ×1 (`analysis_scripts/blind_audit/test_specification/TEST_SPEC.md:33`) · «lattice_points» ×1 (`examiner_recomputation/results/stage0_core_output.txt:81`)
+  - כינוי מילוני: «נקודות שריג» ×3 (`analysis_scripts/DOMAINS.md:15`, `analysis_scripts/math_corrected/comparison.txt:21`, `analysis_scripts/math_corrected/corrected_spec.txt:144`)
+  - כינוי מילוני: «הנקודות השלמות» ×5 (`examiner_recomputation/CHECKLIST.md:82`, `examiner_recomputation/REPORT_corrected_research.md:78`, `examiner_recomputation/REPORT_corrected_research.md:932`)
+- **PG-M6** (Ehrhart polynomial L_P(t))
+  - צורות שבתבניות: «Ehrhart» ×6 (`analysis_scripts/DOMAINS.md:15`) · «L(t) =» ×4 (`analysis_scripts/blind_audit/test_specification/TEST_SPEC.md:33`) · «L(t)=» ×1 (`analysis_scripts/expected_logs/math_axioms.txt:7`)
+  - כינוי מילוני: «ארהארט» ×17 (`R1/AGENT_INSTRUCTIONS.md:227`, `analysis_scripts/REGISTRY_LOG.md:843`, `analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:84`)
+- **PG-C1** (V = ext(P) ↔ P = {x : Ax ≤ b} (המרה דואלית))
+  - צורות שבתבניות: «קמור» ×3 (`examiner_recomputation/CHECKLIST.md:82`) · «H-representation» ×2 (`analysis_scripts/PASS.md:89`)
+  - כינוי מילוני: «יצוג H» ×1 (`analysis_scripts/DOMAINS.md:19`)
+  - כינוי מילוני: «ייצוג H» ×1 (`analysis_scripts/DOMAINS.md:19`)
+  - כינוי מילוני: «Hx ≤ b» ×1 (`analysis_scripts/DOMAINS.md:19`)
+- **PG-C5** (פירוק לסימפלקסים בטריאנגולציה)
+  - צורות שבתבניות: «סימפלקס» ×91 (`R1/AGENT_INSTRUCTIONS.md:36`)
+- **PG-C6** (ספירת נקודות בסריג ℤ^d)
+  - צורות שבתבניות: «ספירה מלאה» ×159 (`examiner_recomputation/CHECKLIST.md:12`)
+  - כינוי מילוני: «מנייה מלאה» ×16 (`analysis_scripts/DOMAINS.md:11`, `analysis_scripts/REGISTRY_LOG.md:205`, `analysis_scripts/REGISTRY_LOG.md:787`)
+  - כינוי מילוני: «ספירת נקודות» ×3 (`analysis_scripts/DOMAINS.md:11`, `analysis_scripts/math_corrected/comparison.txt:21`, `analysis_scripts/math_corrected/corrected_spec.txt:144`)
+- **PG-K2** (שלמות P ∩ ℤ^d (lattice point integrality))
+  - צורות שבתבניות: «P ∩ ℤ» ×2 (`examiner_recomputation/REPORT_corrected_research.md:79`)
+- **PG-K3** (כיסוי סימפלקסים ללא חפיפה בפנים)
+  - צורות שבתבניות: «כיסוי מלא» ×2 (`examiner_recomputation/CHECKLIST.md:252`)
+- **PG-K4** (התאמת ספירת הסריג לפולינום ארהרט)
+  - צורות שבתבניות: «Ehrhart count» ×1 (`analysis_scripts/expected_logs/math_axioms.txt:7`)
+
+### CO — אופטימיזציה קומבינטורית ואלגוריתמים
+
+- **CO-M2** (objective / potential function / monovariant)
+  - צורות שבתבניות: «פונקציית פוטנציאל» ×5 (`analysis_scripts/full_4558/pasted_formulas_7_components.md:46`) · «פונקציית הפוטנציאל» ×3 (`analysis_scripts/full_4558/pasted_4558_regimes_k1_generator.md:95`) · «Potential Function» ×1 (`analysis_scripts/full_4558/pasted_formulas_7_components.md:3`)
+- **CO-M3** (slack / tightness: a_iᵀx = b_i)
+  - צורות שבתבניות: «slack» ×23 (`analysis_scripts/DOMAINS.md:19`) · «הדוקות» ×9 (`analysis_scripts/GAPS.md:104`) · «Slack» ×3 (`R1/AGENT_INSTRUCTIONS.md:266`)
+  - כינוי מילוני: «slacks» ×9 (`analysis_scripts/DOMAINS.md:23`, `analysis_scripts/PASS.md:84`, `analysis_scripts/PASS.md:90`)
+  - כינוי מילוני: «תאי החופש» ×4 (`R1/AGENT_INSTRUCTIONS.md:266`, `analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:371`, `examiner_recomputation/REPORT_corrected_research.md:878`)
+- **CO-C1** (s_t → s_{t+1} במרחב חוקי / גרף / פוליטופ)
+  - צורות שבתבניות: «מעבר מצב» ×6 (`analysis_scripts/REGISTRY_LOG.md:20`) · «State Transition» ×2 (`analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md:63`)
+- **CO-C3** (דטרמיננטות של תת-מטריצות של מערכת האי-שוויונות)
+  - צורות שבתבניות: «דטרמיננט» ×11 (`R1/AGENT_INSTRUCTIONS.md:178`) · «det(» ×6 (`examiner_recomputation/REPORT_corrected_research.md:81`) · «Det(» ×4 (`R1/AGENT_INSTRUCTIONS.md:180`) · «|det|» ×2 (`examiner_recomputation/REPORT_corrected_research.md:83`) · «\det» ×1 (`analysis_scripts/blind_audit/submitted_findings/SUBMITTED_FINDINGS.txt:357`) · «determinant» ×1 (`examiner_recomputation/README.md:36`)
+- **CO-K3** (חסמים קומבינטוריים ושובך היונים)
+  - צורות שבתבניות: «C(37,6) =» ×22 (`analysis_scripts/PASS.md:140`) · «C(2,1) =» ×22 (`analysis_scripts/stage2/stage2_traces.txt:4`) · «C(1,1) =» ×17 (`analysis_scripts/stage2/stage2_traces.txt:29`) · «C(36,6) =» ×14 (`analysis_scripts/stage2/stage2_traces.txt:109`) · «C(31,4) =» ×14 (`analysis_scripts/stage2/stage2_traces.txt:132`) · «C(35,6) =» ×11 (`analysis_scripts/stage2/stage2_traces.txt:234`) · «C(13,2) =» ×10 (`analysis_scripts/stage2/stage2_traces.txt:5`) · «C(17,3) =» ×10 (`analysis_scripts/stage2/stage2_traces.txt:6`)
+
+## הערות שפה
+
+- DS-M6: בענפים R1-blind, ‏brave-brown ו-nice-pasteur הצורה «singular value» / «ערכים סינגולריים» מתייחסת למטריצות M_inc ו-A_gap (למשל `R1/outputs/13.5.txt:6`, `R1/outputs/04.3.txt:5`), ולא לקבוע ליפשיץ; לכן לא נכנסה למילון.
+- CO-M3: המאגר כותב את ה-slack גם כ-«רפיון» / «רפיונות» (g′, ‏Σg′ = 31) וגם כ-«תאי החופש (Slack)» (‏E ∖ x); שתי הצורות נכנסו למילון.
+- DS-C3: המאגר כותב את התחום המותר כ-D_eff / Δ_eff (בתבניות) וגם בשמות Effective_Legal_Phase_Space, ‏Valid_Simplex_Tuples, ‏Delta_eff, ‏legal signature space ו-«המרחב החוקי».
+- PG-M5/PG-M6: המאגר כותב «נקודות שריג» (ש) לצד «נקודות סריג», ו-«ארהארט» לצד «ארהרט».

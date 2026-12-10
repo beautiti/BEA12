@@ -1,0 +1,10 @@
+E1 S11 transitions 1748; AP1 break transitions (h>=7): 7 [1000, 1001, 1049, 1394, 1585, 1586, 1668]
+E2 break transitions inside N_J1 (|x_t ∩ x_t+1|>=1, T1B coverage): 4 of 7
+E3 records whose cumulative counters carry state across >=1 break (hidden.py): 748 (records 1001 ..1748)
+E4 11_transducer 3-step windows crossing a break: 17 of 1746; train (n<1500): 10 test: 7
+E5 records with comp1 class != canonical records.csv class: 22 ; transitions whose input cls_{n+1} differs: 22
+E6 shifted transitions (Def 2.2), input v0 carries no hd_{n+1}: 465 of 1748
+E7 regimes pooled by c8 global mode: 11 (S1..S11), records 4558 ; regime boundaries crossed: 10
+E8 within-regime breaks S1..S11 ignored by per_segment_reset: 15
+E9 row splits: T4 1400 / 348; 11_transducer 1500 / 248 -> split rows that are not block starts
+E10 x-part: D (any 6-subset of 1..37) = 2,324,784; after M1-M2 (ranges + holes incl. x6 {12,14}) = 2,317,180 (0.9967)

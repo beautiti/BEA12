@@ -1,0 +1,47 @@
+/usr/local/lib/python3.13/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+S11 1749 records (2011-03-05 .. 2026-11-07) ; consecutive pairs 1748 ; pairs whose first record has h defined 1747
+0. data check: every S11 date is in R1/data/jspreadsheet.xlsx: True ; records of R1/data/jspreadsheet.xlsx inside the S11 date range that are not in S11: 0
+
+1. DEFINITIONAL IDENTITIES (encoding check, not a law): d+ = d + h+ : 1748/1748 ; phi+ = phi + h+ (mod 7) : 1748/1748
+
+2. GAPS h+ >= 7 and the number of records of the full file strictly inside each gap
+   2020-03-17 -> 2020-04-25 : h+ = 39 ; full-file records inside: 0
+   2020-04-25 -> 2020-05-02 : h+ = 7 ; full-file records inside: 0
+   2020-09-17 -> 2020-10-20 : h+ = 33 ; full-file records inside: 0
+   2023-10-03 -> 2023-10-24 : h+ = 21 ; full-file records inside: 0
+   2025-06-12 -> 2025-06-21 : h+ = 9 ; full-file records inside: 0
+   2025-06-21 -> 2025-06-28 : h+ = 7 ; full-file records inside: 0
+   2026-02-24 -> 2026-03-07 : h+ = 11 ; full-file records inside: 0
+
+3. RECORDS PER WEEKDAY: {'Tue': 760, 'Wed': 21, 'Thu': 164, 'Fri': 1, 'Sat': 757, 'Sun': 37, 'Mon': 9}
+
+4. CONSECUTIVE WEEKDAY PAIRS (phi, phi+) with h+ (count)
+   Sat -> Tue, h+ = 3  : 712
+   Tue -> Sat, h+ = 4  : 571
+   Tue -> Thu, h+ = 2  : 151
+   Thu -> Sat, h+ = 2  : 150
+   Sun -> Tue, h+ = 2  : 36
+   Tue -> Sun, h+ = 5  : 34
+   Wed -> Sat, h+ = 3  : 21
+   Sat -> Wed, h+ = 4  : 21
+   Sat -> Thu, h+ = 5  : 12
+   Thu -> Tue, h+ = 5  : 9
+   Sat -> Mon, h+ = 2  : 9
+   Mon -> Sat, h+ = 5  : 9
+   Thu -> Sun, h+ = 3  : 3
+   Sat -> Sat, h+ = 7  : 2
+   Tue -> Tue, h+ = 21 : 1
+   Tue -> Fri, h+ = 3  : 1
+   Tue -> Sat, h+ = 11 : 1
+   Tue -> Sat, h+ = 39 : 1
+   Thu -> Tue, h+ = 33 : 1
+   Thu -> Sat, h+ = 9  : 1
+   Fri -> Tue, h+ = 4  : 1
+   Sun -> Thu, h+ = 4  : 1
+
+5. IS h+ A FUNCTION OF THE CURRENT TIME STATE?
+   by phi      states 7 ; states with a single h+ 3 (carrying 31 of 1747 pairs) -> h+ is a function of phi: False
+   by (phi, h) states 22 ; states with a single h+ 14 (carrying 64 of 1747 pairs) -> h+ is a function of (phi, h): False
+
+6. exact mean of h+ over the 1748 pairs: 2863/874 days

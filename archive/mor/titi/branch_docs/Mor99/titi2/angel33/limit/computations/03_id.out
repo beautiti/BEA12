@@ -1,0 +1,26 @@
+era switch at row 1610 1999-08-31 id 9934 -> 1035 segment S7
+Era A: yy == year mod 100 for all rows: True
+Era A rows where k != rank of record within calendar year: 12
+           date    id   k  rank_in_year segment
+1408 1995-10-12  9541  41            40      S7
+1409 1995-10-19  9542  42            41      S7
+1410 1995-10-24  9543  43            42      S7
+1411 1995-10-31  9544  44            43      S7
+1412 1995-11-07  9545  45            44      S7
+1413 1995-11-14  9546  46            45      S7
+1414 1995-11-21  9547  47            46      S7
+1415 1995-11-28  9548  48            47      S7
+1416 1995-12-05  9549  49            48      S7
+1417 1995-12-12  9550  50            49      S7
+1418 1995-12-19  9551  51            50      S7
+1419 1995-12-26  9552  52            51      S7
+  year 1995 offset k-rank: [0, 1]
+Era A rows where k != (# Tuesdays from Jan 1 to date): 108
+records per calendar year (era A), and max k: {1968: (18, 18), 1969: (52, 52), 1970: (52, 52), 1971: (51, 51), 1972: (52, 52), 1973: (50, 50), 1974: (53, 53), 1975: (52, 52), 1976: (52, 52), 1977: (52, 52), 1978: (51, 51), 1979: (52, 52), 1980: (53, 53), 1981: (52, 52), 1982: (52, 52), 1983: (52, 52), 1984: (52, 52), 1985: (53, 53), 1986: (52, 52), 1987: (52, 52), 1988: (52, 52), 1989: (52, 52), 1990: (52, 52), 1991: (52, 52), 1992: (52, 52), 1993: (52, 52), 1994: (52, 52), 1995: (51, 52), 1996: (53, 53), 1997: (52, 52), 1998: (51, 51), 1999: (34, 34)}
+Era B: id increments exactly +1: True  id - row index constant: {-575}
+id values injective over all 4558 rows: True
+Era B id-time equation id = id0 + #slots - #empty + #additions - #shifted-away slots + #shift records holds: 2948 of 2948  first failures []
+Tue/Sat era: records on Tue/Sat 2576  phase changes 192  phase per segment: {'S8': {1: 361, 0: 3}, 'S9': {1: 299, 0: 193}, 'S10': {0: 33, 1: 170}, 'S11': {1: 1011, 0: 506}}
+regime boundaries: [('S1', datetime.date(1968, 9, 3), 6801), ('S2', datetime.date(1971, 12, 7), 7149), ('S3', datetime.date(1972, 1, 4), 7201), ('S4', datetime.date(1982, 1, 19), 8203), ('S5', datetime.date(1986, 6, 17), 8624), ('S6', datetime.date(1990, 11, 13), 9046), ('S7', datetime.date(1993, 9, 14), 9337), ('S8', datetime.date(2000, 7, 8), 1080), ('S9', datetime.date(2004, 3, 12), 1464), ('S10', datetime.date(2009, 2, 28), 2013), ('S11', datetime.date(2011, 3, 5), 2234)]
+phase law (phi flips iff #records-between minus #nominal-slots-between is odd): 2575 of 2575 []
+DONE exit=0

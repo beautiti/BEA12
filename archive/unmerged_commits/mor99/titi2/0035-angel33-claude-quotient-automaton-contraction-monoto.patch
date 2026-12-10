@@ -1,0 +1,466 @@
+From d053f9aa90e8adc286df718654625babfbcdf447 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 08:05:23 +0000
+Subject: [PATCH 35/77] angel33/claude: quotient-automaton, contraction,
+ monotone-lattice and regime-reset map tests, S1-S11
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa4Uw6PSd9FwstGsaHr
+---
+ angel33/claude/code/algebraic_maps.py  |  52 ++++
+ angel33/claude/out/algebraic_maps.json | 383 +++++++++++++++++++++++++
+ 2 files changed, 435 insertions(+)
+ create mode 100644 angel33/claude/code/algebraic_maps.py
+ create mode 100644 angel33/claude/out/algebraic_maps.json
+
+diff --git a/angel33/claude/code/algebraic_maps.py b/angel33/claude/code/algebraic_maps.py
+new file mode 100644
+index 0000000..f409a56
+--- /dev/null
++++ b/angel33/claude/code/algebraic_maps.py
+@@ -0,0 +1,52 @@
++"""Concrete tests of the requested map families on all regimes S1-S11.
++A) automaton homomorphism / quotient: every partition pi of C-values (Bell(K)) as state set Q,
++   input Sigma=(phi_{n+1}, cls_{n+1}); delta: Q x Sigma -> Q deterministic? contradictions vs all cyclic shifts.
++B) contraction: f(m_n)=m_{n+1} contraction in L1 => ||v_{n+1}|| <= c||v_n||, c<1, for all n.
++C) monotone lattice endomorphism: m_n <= m_{n+1} (componentwise) or the reverse, along the orbit.
++D) idempotent reset at regime boundaries: first record of S_{i+1} equal to a fixed 'base' or function of last of S_i."""
++import sys,io,contextlib; sys.path.insert(0,'.')
++with contextlib.redirect_stdout(io.StringIO()):
++    from derive import *
++import numpy as np
++def partitions(n):
++    if n==0: yield []; return
++    for p in partitions(n-1):
++        for i in range(len(p)): yield p[:i]+[p[i]+[n-1]]+p[i+1:]
++        yield p+[[n-1]]
++def contra(P,Y): return len(np.unique(P*1000+Y))-len(np.unique(P))
++out={}
++for s in SEGS:
++    v=S[s]; n=len(v); K=v[0]['K']; r={}
++    if n<10: out[s]='too small (n=%d)'%n; continue
++    # A
++    if K<=10:
++        C=np.array([x['C']-1 for x in v]); inp=np.array([x['phi']*10+{'regular':0,'added':1,'replaced':2}[x['cls']] for x in v])
++        best=None; nfun=0; nbeat=0; tot=0
++        for p in partitions(K):
++            if len(p) in (1,K): continue  # trivial quotients
++            lab=np.empty(K,dtype=np.int64)
++            for i,b in enumerate(p): lab[b]=i
++            q=lab[C]; P=q[:-1]*100+inp[1:]; Y=q[1:]
++            real=contra(P,Y); tot+=1
++            if real==0: nfun+=1
++            sh=min(contra(P,np.roll(Y,L)) for L in range(1,len(Y))) if K<=8 else None
++            if sh is not None and real<sh: nbeat+=1
++            if best is None or real<best[0]: best=(real,len(p),p,sh)
++        r['A_quotient_automata']=dict(partitions_tested=tot,deterministic=nfun,
++                                     better_than_all_shifts=(nbeat if K<=8 else 'shift control skipped: K>8'),best=str(best))
++    # B
++    m=np.array([x['m'] for x in v]); st=np.abs(np.diff(m,axis=0)).sum(1)
++    inc=int((st[1:]>st[:-1]).sum())
++    r['B_contraction']=dict(steps=len(st),increases=inc,contraction_possible=inc==0)
++    # C
++    d=np.diff(m,axis=0); up=int((d>=0).all(1).sum()); down=int((d<=0).all(1).sum())
++    r['C_monotone']=dict(steps=len(d),componentwise_up=up,componentwise_down=down,incomparable=len(d)-up-down)
++    out[s]=r; print(s,r)
++# D: regime boundaries
++b=[]
++for i in range(10):
++    a=S[SEGS[i]][-1]; c=S[SEGS[i+1]][0]
++    b.append((SEGS[i],SEGS[i+1],a['x'],a['C'],c['x'],c['C'],len(set(a['x'])&set(c['x']))))
++out['D_boundaries']=b
++for x in b: print('D',x)
++print(dump('algebraic_maps.json',out))
+diff --git a/angel33/claude/out/algebraic_maps.json b/angel33/claude/out/algebraic_maps.json
+new file mode 100644
+index 0000000..18b5272
+--- /dev/null
++++ b/angel33/claude/out/algebraic_maps.json
+@@ -0,0 +1,383 @@
++{
++ "S1": {
++  "B_contraction": {
++   "steps": 169,
++   "increases": 81,
++   "contraction_possible": false
++  },
++  "C_monotone": {
++   "steps": 169,
++   "componentwise_up": 0,
++   "componentwise_down": 0,
++   "incomparable": 169
++  }
++ },
++ "S2": "too small (n=3)",
++ "S3": {
++  "B_contraction": {
++   "steps": 520,
++   "increases": 235,
++   "contraction_possible": false
++  },
++  "C_monotone": {
++   "steps": 520,
++   "componentwise_up": 1,
++   "componentwise_down": 1,
++   "incomparable": 518
++  }
++ },
++ "S4": {
++  "B_contraction": {
++   "steps": 229,
++   "increases": 105,
++   "contraction_possible": false
++  },
++  "C_monotone": {
++   "steps": 229,
++   "componentwise_up": 0,
++   "componentwise_down": 0,
++   "incomparable": 229
++  }
++ },
++ "S5": {
++  "B_contraction": {
++   "steps": 229,
++   "increases": 110,
++   "contraction_possible": false
++  },
++  "C_monotone": {
++   "steps": 229,
++   "componentwise_up": 0,
++   "componentwise_down": 0,
++   "incomparable": 229
++  }
++ },
++ "S6": {
++  "B_contraction": {
++   "steps": 146,
++   "increases": 72,
++   "contraction_possible": false
++  },
++  "C_monotone": {
++   "steps": 146,
++   "componentwise_up": 0,
++   "componentwise_down": 0,
++   "incomparable": 146
++  }
++ },
++ "S7": {
++  "B_contraction": {
++   "steps": 353,
++   "increases": 158,
++   "contraction_possible": false
++  },
++  "C_monotone": {
++   "steps": 353,
++   "componentwise_up": 0,
++   "componentwise_down": 0,
++   "incomparable": 353
++  }
++ },
++ "S8": {
++  "B_contraction": {
++   "steps": 383,
++   "increases": 182,
++   "contraction_possible": false
++  },
++  "C_monotone": {
++   "steps": 383,
++   "componentwise_up": 0,
++   "componentwise_down": 0,
++   "incomparable": 383
++  }
++ },
++ "S9": {
++  "A_quotient_automata": {
++   "partitions_tested": 115973,
++   "deterministic": 0,
++   "better_than_all_shifts": "shift control skipped: K>8",
++   "best": "(5, 2, [[0, 2, 3, 4, 5, 6, 7, 8, 9], [1]], None)"
++  },
++  "B_contraction": {
++   "steps": 548,
++   "increases": 263,
++   "contraction_possible": false
++  },
++  "C_monotone": {
++   "steps": 548,
++   "componentwise_up": 0,
++   "componentwise_down": 0,
++   "incomparable": 548
++  }
++ },
++ "S10": {
++  "A_quotient_automata": {
++   "partitions_tested": 4138,
++   "deterministic": 0,
++   "better_than_all_shifts": 0,
++   "best": "(3, 2, [[0, 1, 2, 3, 5, 6, 7], [4]], 0)"
++  },
++  "B_contraction": {
++   "steps": 220,
++   "increases": 95,
++   "contraction_possible": false
++  },
++  "C_monotone": {
++   "steps": 220,
++   "componentwise_up": 0,
++   "componentwise_down": 0,
++   "incomparable": 220
++  }
++ },
++ "S11": {
++  "A_quotient_automata": {
++   "partitions_tested": 875,
++   "deterministic": 0,
++   "better_than_all_shifts": 0,
++   "best": "(10, 2, [[0, 1, 2, 3, 4, 5], [6]], 0)"
++  },
++  "B_contraction": {
++   "steps": 1748,
++   "increases": 827,
++   "contraction_possible": false
++  },
++  "C_monotone": {
++   "steps": 1748,
++   "componentwise_up": 0,
++   "componentwise_down": 0,
++   "incomparable": 1748
++  }
++ },
++ "D_boundaries": [
++  [
++   "S1",
++   "S2",
++   [
++    14,
++    15,
++    16,
++    20,
++    26,
++    39
++   ],
++   12,
++   [
++    2,
++    16,
++    23,
++    32,
++    34,
++    36
++   ],
++   8,
++   1
++  ],
++  [
++   "S2",
++   "S3",
++   [
++    6,
++    18,
++    21,
++    24,
++    28,
++    36
++   ],
++   6,
++   [
++    6,
++    7,
++    24,
++    32,
++    33,
++    36
++   ],
++   19,
++   3
++  ],
++  [
++   "S3",
++   "S4",
++   [
++    2,
++    7,
++    11,
++    12,
++    28,
++    38
++   ],
++   36,
++   [
++    2,
++    33,
++    34,
++    35,
++    37,
++    40
++   ],
++   17,
++   1
++  ],
++  [
++   "S4",
++   "S5",
++   [
++    2,
++    17,
++    23,
++    29,
++    32,
++    35
++   ],
++   21,
++   [
++    9,
++    15,
++    17,
++    28,
++    32,
++    42
++   ],
++   35,
++   2
++  ],
++  [
++   "S5",
++   "S6",
++   [
++    9,
++    10,
++    18,
++    30,
++    34,
++    35
++   ],
++   3,
++   [
++    5,
++    24,
++    36,
++    38,
++    44,
++    45
++   ],
++   12,
++   0
++  ],
++  [
++   "S6",
++   "S7",
++   [
++    5,
++    13,
++    27,
++    30,
++    34,
++    39
++   ],
++   3,
++   [
++    3,
++    7,
++    17,
++    25,
++    30,
++    37
++   ],
++   46,
++   1
++  ],
++  [
++   "S7",
++   "S8",
++   [
++    1,
++    20,
++    21,
++    39,
++    44,
++    48
++   ],
++   30,
++   [
++    6,
++    13,
++    31,
++    32,
++    33,
++    37
++   ],
++   10,
++   0
++  ],
++  [
++   "S8",
++   "S9",
++   [
++    12,
++    20,
++    24,
++    30,
++    35,
++    40
++   ],
++   6,
++   [
++    3,
++    4,
++    7,
++    14,
++    27,
++    29
++   ],
++   2,
++   0
++  ],
++  [
++   "S9",
++   "S10",
++   [
++    3,
++    4,
++    6,
++    25,
++    27,
++    32
++   ],
++   7,
++   [
++    8,
++    14,
++    24,
++    28,
++    34,
++    35
++   ],
++   8,
++   0
++  ],
++  [
++   "S10",
++   "S11",
++   [
++    13,
++    20,
++    25,
++    28,
++    33,
++    35
++   ],
++   8,
++   [
++    2,
++    17,
++    19,
++    21,
++    26,
++    31
++   ],
++   6,
++   0
++  ]
++ ]
++}
+\ No newline at end of file
+-- 
+2.43.0
+

@@ -1,0 +1,98 @@
+Verification log - math_axioms.py (pure Python, deterministic)
+sha256 d20451ca-table7_sorted.csv = 0e4f1c1232bfd44bbfc160b67988047dbf29ff0ae2f000a2754578d9d8d9997f
+sha256 math_axioms.py = acc6b20672ced6a75fa4ae42973352d870782107ac186e4f735e573c431c7a81
+
+[PASS] G-SHAPE | Delta = lattice points of 6-simplex {g in Z^7: g>=0, sum g = 31} (affine image); 7 vertices = [(32, 33, 34, 35, 36, 37), (1, 33, 34, 35, 36, 37), (1, 2, 34, 35, 36, 37), (1, 2, 3, 35, 36, 37), (1, 2, 3, 4, 36, 37), (1, 2, 3, 4, 5, 37), (1, 2, 3, 4, 5, 6)]
+[INFO] G-SHAPE | Euclidean 6-volume of the real polytope {1<=x1, x_(k+1)-x_k>=1, x6<=37} = 31^6/6! = 1,232,644.0014
+[INFO] G-SHAPE | Ehrhart count L(t)=C(t+6,6) at t=31 -> 2,324,784 lattice points
+[PASS] G-SHAPE | enumerated |Delta| = 2,324,784 = C(37,6)
+[PASS] G-SHAPE | slack map Delta -> {g>=0, sum=31} is bijective (round trip on all points)
+[PASS] G-SHAPE | bounded: Delta inside box [1,32]x[2,33]x...x[6,37]; every coordinate window has width 32
+[PASS] G-SHAPE | full structure D = Delta x {1..7}: 7 parallel layers, |D| = 16,273,488
+
+[PASS] AX1-ORDER | P1: 1 <= x_k <= 37, all 328 rows
+[PASS] AX1-ORDER | P2: x1<x2<...<x6 (strict order), all 328 rows
+[PASS] AX1-ORDER | distinctness inside the point: |{x1..x6}| = 6, all 328 rows
+[PASS] AX1-ORDER | P3: 1 <= ABC <= 7, all 328 rows
+[PASS] AX1-ORDER | transitivity: x_i < x_j for all 15 pairs i<j, all 328 rows
+[PASS] AX1-ORDER | distinctness between points: 328 distinct points of D (observed, not implied by axioms)
+[PASS] AX1-ORDER | every subset: Theorem A (rank chain) holds on all 53,628 two-row subsets
+[PASS] AX1-ORDER | every subset: Theorem A holds on all 328 (n-1)-row subsets
+
+[PASS] AX2-LOCAL | local window: x_(k-1)+1 <= x_k <= x_(k+1)-1 (x_0=0, x_7=38), all k, all 328 rows
+[PASS] AX2-LOCAL | local => global: 7 adjacent inequalities imply x_j - x_i >= j-i and k <= x_k <= 31+k (telescoping; exhaustive over Delta in G-SHAPE)
+[PASS] AX2-LOCAL | local degrees of freedom (unit moves staying in Delta) per row: min 4, max 12 (max possible 12)
+[INFO] AX2-LOCAL | distribution of unit moves per row: {4: 1, 6: 13, 7: 8, 8: 45, 9: 43, 10: 100, 11: 46, 12: 72}
+[PASS] AX2-LOCAL | every unit move from a data row that respects the local window stays in Delta (all rows, all k, both directions)
+
+[PASS] AX3-NESTED | nesting identity: completions(prefix..x_k) = sum over admissible x_(k+1) of completions(prefix..x_(k+1)), all k, all x_k
+[PASS] AX3-NESTED | no dead ends: every admissible prefix (x_j <= 31+j) has >= 1 completion
+[PASS] AX3-NESTED | every row: nested chain |Delta| >= |Delta(x1)| >= ... >= |Delta(x1..x6)| = 1 (non-increasing, ends in exactly one point)
+[PASS] AX3-NESTED | chain strictly decreasing until it reaches 1, then constant; it reaches 1 at step t<6 iff x_t = 31+t (rest forced). Rows forced early (row: step): {104: 5, 127: 4, 151: 4, 177: 5, 216: 5}
+[INFO] AX3-NESTED | example chain row 1 (2, 7, 15, 25, 29, 37): [2324784, 324632, 27405, 1540, 66, 8, 1]
+[PASS] AX3-NESTED | every row: x_k lies in its nested window [x_(k-1)+1, 31+k] determined by the prefix
+[PASS] AX3-NESTED | dataset nesting (Theorem A): Q_(r) < W_(r) for r=1..328
+[PASS] AX3-NESTED | dataset nesting (Theorem A): W_(r) < E_(r) for r=1..328
+[PASS] AX3-NESTED | dataset nesting (Theorem A): E_(r) < R_(r) for r=1..328
+[PASS] AX3-NESTED | dataset nesting (Theorem A): R_(r) < T_(r) for r=1..328
+[PASS] AX3-NESTED | dataset nesting (Theorem A): T_(r) < Y_(r) for r=1..328
+
+[PASS] AX4-CONSERVE | conservation: (x1-1)+sum(x_(k+1)-x_k)+(37-x6) = 36, all 328 rows
+[PASS] AX4-CONSERVE | conservation: sum of slacks g' = 31, all 328 rows
+[PASS] AX4-CONSERVE | conservation: |A| + |complement| = 6 + 31 = 37 and sum A + sum complement = 703, all rows
+[PASS] AX4-CONSERVE | negation mu(x)=38-x: mu(mu(A)) = A on all of Delta (involution)
+[PASS] AX4-CONSERVE | negation maps every data row into Delta and reverses its gap vector
+[PASS] AX4-CONSERVE | negation reflects the sum: sum(mu(A)) = 228 - sum(A), all rows
+[INFO] AX4-CONSERVE | rows fixed by negation (mu(A)=A): 0; rows whose negation is also a data row: 0
+
+[PASS] L1-ALGEBRA | H-representation Hx <= b (7 rows) holds for all 328 rows
+[PASS] L1-ALGEBRA | slack of row j of Hx<=b equals g'_j; slacks sum to 31 (one equality), all rows
+[PASS] L1-ALGEBRA | c-constraints: -c <= -1, c <= 7, all rows
+[PASS] L1-ALGEBRA | exactly 7 vertices; each is a lattice point of Delta; no data row is a vertex
+[INFO] L1-ALGEBRA | vertices: (32, 33, 34, 35, 36, 37); (1, 33, 34, 35, 36, 37); (1, 2, 34, 35, 36, 37); (1, 2, 3, 35, 36, 37); (1, 2, 3, 4, 36, 37); (1, 2, 3, 4, 5, 37); (1, 2, 3, 4, 5, 6)
+[INFO] L1-ALGEBRA | number of active (tight) inequalities per row -> rows: {0: 72, 1: 141, 2: 91, 3: 20, 4: 4}  (0 = interior point)
+
+[PASS] L2-WINDOWS | position window Q in [1,32] (width 32); observed [1,23]
+[PASS] L2-WINDOWS | position window W in [2,33] (width 32); observed [2,28]
+[PASS] L2-WINDOWS | position window E in [3,34] (width 32); observed [3,33]
+[PASS] L2-WINDOWS | position window R in [4,35] (width 32); observed [6,35]
+[PASS] L2-WINDOWS | position window T in [5,36] (width 32); observed [7,36]
+[PASS] L2-WINDOWS | position window Y in [6,37] (width 32); observed [11,37]
+[PASS] L2-WINDOWS | pair window W-Q in [1,32]; observed [1,21]
+[PASS] L2-WINDOWS | pair window E-Q in [2,33]; observed [2,30]
+[PASS] L2-WINDOWS | pair window R-Q in [3,34]; observed [3,32]
+[PASS] L2-WINDOWS | pair window T-Q in [4,35]; observed [6,35]
+[PASS] L2-WINDOWS | pair window Y-Q in [5,36]; observed [7,36]
+[PASS] L2-WINDOWS | pair window E-W in [1,32]; observed [1,22]
+[PASS] L2-WINDOWS | pair window R-W in [2,33]; observed [2,29]
+[PASS] L2-WINDOWS | pair window T-W in [3,34]; observed [3,32]
+[PASS] L2-WINDOWS | pair window Y-W in [4,35]; observed [5,35]
+[PASS] L2-WINDOWS | pair window R-E in [1,32]; observed [1,23]
+[PASS] L2-WINDOWS | pair window T-E in [2,33]; observed [2,28]
+[PASS] L2-WINDOWS | pair window Y-E in [3,34]; observed [3,31]
+[PASS] L2-WINDOWS | pair window T-R in [1,32]; observed [1,25]
+[PASS] L2-WINDOWS | pair window Y-R in [2,33]; observed [2,29]
+[PASS] L2-WINDOWS | pair window Y-T in [1,32]; observed [1,21]
+[PASS] L2-WINDOWS | sum window [21,207]; observed [41,182]
+[PASS] L2-WINDOWS | range window Y-Q in [5,36]; observed [7,36]
+[PASS] L2-WINDOWS | ABC window [1,7]; S1=min(Q,ABC) in [1,7], all rows
+
+[PASS] L3-BREAK | shape symmetry: all 5040 permutations of the 7 slacks map every data row into Delta (S7 preserves g>=0, sum=31)
+[PASS] L3-BREAK | data breaks S7: permutations with sigma(data)=data: 1 (identity only)
+[INFO] L3-BREAK | max |sigma(data) ∩ data| over sigma != id: 41 of 328 (sigma = (0, 3, 2, 1, 4, 5, 6))
+[INFO] L3-BREAK | reversal (= negation mu): |mu(data) ∩ data| = 0 of 328
+[PASS] L3-BREAK | ABC breaks every non-identity symmetry of the shape: relation [c in A] preserved by 0 of 5039 non-identity sigma
+[PASS] L3-BREAK | logical break of c<=Y: the implication fails at exactly one point of D: ((1,2,3,4,5,6),7)
+[PASS] L3-BREAK | the break point is absent from the data
+[PASS] L3-BREAK | asymmetric law pos(ABC) <= ABC holds on all rows; its mirror image pos(ABC) >= 8-ABC fails on some row
+
+[PASS] L4-UNIQUE | combinatorial number system: rank(A)=sum C(x_k-1,k) is a bijection Delta -> [0,2,324,783] (enumerated: 2,324,784 distinct, max 2,324,783)
+[PASS] L4-UNIQUE | every data row has a unique rank; 328 distinct ranks for 328 rows
+[PASS] L4-UNIQUE | unique decomposition into slacks: from_slack(slack(A)) = A, all rows
+[PASS] L4-UNIQUE | unique decomposition into incidence vector: positions of ones = A, all rows
+[PASS] L4-UNIQUE | unique decomposition of a point of D: (A,c) <-> (rank(A), c) <-> 7*rank(A)+(c-1) in [0, |D|-1], all rows
+[PASS] L4-UNIQUE | merged row S plus pos(ABC) determine (A,c) uniquely, all rows
+[PASS] L4-UNIQUE | D = disjoint union of 7 layers Delta x {c}; data rows per layer sum to 328
+[INFO] L4-UNIQUE | data rows per layer c=1..7: [38, 53, 39, 45, 60, 50, 43]
+
+TOTAL: 74 checks, 74 PASS, 0 FAIL.

@@ -1,0 +1,66 @@
+examiner_recomputation/inv2/render2.py:44:w("- **אריתמטיקה:** שלמים, שברים מדויקים, ו־GF(2). אין שימוש בהתפלגות אחידה.")
+examiner_recomputation/inv2/i2_selftest.py:5:import sys, os, json, random, itertools
+examiner_recomputation/inv2/i2_selftest.py:19:rng = random.Random(20261113)
+examiner_recomputation/scripts/c6_completion.py:139:P("F5.2_replacement_note", "T17(b) random sampling replaced by full proof (claim 14.1) covering all pairs", "DEF")
+examiner_recomputation/scripts/render.py:50:w("**מה לא מופיע:** התפלגות אחידה, מודל אפס, או השוואה אליהם.")
+examiner_recomputation/scripts/render.py:442:w("**החלפה של דרישה מהמפרט (F5.2):** ‏T17(ב) מבקש לבדוק סגירות על מיליון זוגות אקראיים מתוך Δ. הבדיקה הוחלפה בהוכחה של טענה 14.1, 
+examiner_recomputation/scripts/render.py:473:w("גבולות המקטעים בקובץ `segments.csv` נוצרו בחלוקה שהעלות שלה **אחידה**, לפי השלב P0 בקובץ שצורף. לכן הטבלה הבאה **מותנית** בחלוקה
+examiner_recomputation/scripts/render.py:628:w("- **המקטעים S1–S10, והקידוד של כל הקובץ:** מותנים בחלוקה שנבנתה במודל אחיד (סעיפים 09, 17).")
+examiner_recomputation/scripts/c7_claims.py:252:T(193, "H_Simplex = log2(comb(37, 6))", "מושג שגוי: אנטרופיית Shannon שווה ל־log2 של גודל הקבוצה רק תחת התפלגות אחידה", "סעיף 12")
+examiner_recomputation/scripts/c7_claims.py:272:T(334, "כל כתובת z ממפה מרחב אינסופי לכאורה של ששיות לתוך צפיפות מידע אחידה", "לא מבוסס, ומניח התפלגות אחידה", "סעיף 12")
+examiner_recomputation/scripts/c1_space.py:25:# per-segment table from segments.csv (CONDITIONAL: boundaries produced by uniform-cost segmentation)
+examiner_recomputation/scripts/c1_space.py:34:P("segments_conditional_table", tab, "EMP", "conditional on segments.csv (uniform-model output)")
+examiner_recomputation/CHECKLIST.md:234:| F5.2 | ‏T17(ב): סגירות על מיליון זוגות אקראיים מתוך Δ | T17 | ⇄ | סעיף 14 (ההחלפה מצוינת בדוח) |
+examiner_recomputation/CHECKLIST.md:280:- **דחיסות:** משווים את גודל הקובץ הדחוס בכל דחסן (zlib, ‏bz2, ‏lzma) לייצוג הקבוע של 24 ביט לכתובת (סעיף 12). אם אף דחסן לא יורד מתחת ל
+examiner_recomputation/results/c6_output.txt:40:[DEF] F5.2_replacement_note = T17(b) random sampling replaced by full proof (claim 14.1) covering all pairs
+examiner_recomputation/REPORT_corrected_research.md:20:**מה לא מופיע:** התפלגות אחידה, מודל אפס, או השוואה אליהם.
+examiner_recomputation/REPORT_corrected_research.md:526:**החלפה של דרישה מהמפרט (F5.2):** ‏T17(ב) מבקש לבדוק סגירות על מיליון זוגות אקראיים מתוך Δ. הבדיקה הוחלפה בהוכחה של טענ�
+examiner_recomputation/REPORT_corrected_research.md:562:גבולות המקטעים בקובץ `segments.csv` נוצרו בחלוקה שהעלות שלה **אחידה**, לפי השלב P0 בקובץ שצורף. לכן הטבלה הבאה **מותנית** בח
+examiner_recomputation/REPORT_corrected_research.md:853:| T008 | 193 | `H_Simplex = log2(comb(37, 6))` | מושג שגוי: אנטרופיית Shannon שווה ל־log2 של גודל הקבוצה רק תחת התפלגות אחידה | סעיף 12 |
+examiner_recomputation/REPORT_corrected_research.md:873:| T028 | 334 | `כל כתובת z ממפה מרחב אינסופי לכאורה של ששיות לתוך צפיפות מידע אחידה` | לא מבוסס, ומניח התפלגות אחידה | סעי�
+examiner_recomputation/REPORT_corrected_research.md:981:- **המקטעים S1–S10, והקידוד של כל הקובץ:** מותנים בחלוקה שנבנתה במודל אחיד (סעיפים 09, 17).
+examiner_recomputation/REGISTRY.md:1:# יומן רישום: סקריפטים ופלטי מכונה
+examiner_recomputation/REGISTRY.md:23:| `results/S11_G_S_per_row.csv` | פלט מכונה גולמי | 1750 | `0be7a614446cbbca4f4c11e7f5b709b6b5f73f3c413db0448e90b4f743fcb870` |
+examiner_recomputation/REGISTRY.md:24:| `results/c1.json` | פלט מכונה גולמי | 1179 | `7d1b2854e01ce6681b44579e5c59c2f30fa7119cce2569dc50924abb415f1194` |
+examiner_recomputation/REGISTRY.md:25:| `results/c1_output.txt` | פלט מכונה גולמי | 133 | `b5d43ce9a0df64129ecc718f9265d3767caf7368dd2fa38fe964a05aea81476f` |
+examiner_recomputation/REGISTRY.md:26:| `results/c2.json` | פלט מכונה גולמי | 2052 | `267b91a4161cb275499d8c61f7681d5c3223fdbf273a19a5643f9cb25702aabe` |
+examiner_recomputation/REGISTRY.md:27:| `results/c2_output.txt` | פלט מכונה גולמי | 373 | `47ef8a8ee83cb056d0360614e9ea26882681438aef2c392d2c5af3b4f9d5926e` |
+examiner_recomputation/REGISTRY.md:28:| `results/c3.json` | פלט מכונה גולמי | 530 | `5eed7459b34908b6b27bdb0556bba8ff62c77601f22a7acceb2632b6cf81b5f1` |
+examiner_recomputation/REGISTRY.md:29:| `results/c3_output.txt` | פלט מכונה גולמי | 69 | `7ba9e27becc6a7f26f15a8c39b758544d5c57e57b9639fffba17f6bb5a3a4f4a` |
+examiner_recomputation/REGISTRY.md:30:| `results/c4.json` | פלט מכונה גולמי | 108 | `0de54f825d20bde1ebc2a21898a73436eadc149ad7350c6da84d2b2c0bc5ea02` |
+examiner_recomputation/REGISTRY.md:31:| `results/c4_output.txt` | פלט מכונה גולמי | 18 | `8383801aafdbaa0fe006661d9e5abca57b52151ce5ebe288f7b70673c8e895ac` |
+examiner_recomputation/REGISTRY.md:32:| `results/c5.json` | פלט מכונה גולמי | 98 | `1140770ef6059de39639114571d8fe03da4285406e6455e94165bca8b69f73f2` |
+examiner_recomputation/REGISTRY.md:33:| `results/c5_output.txt` | פלט מכונה גולמי | 12 | `65a917b0d1157c4eb18f7cdf4bb9e73bde3d60793e20920576f8d977a6909fd8` |
+examiner_recomputation/REGISTRY.md:34:| `results/c6.json` | פלט מכונה גולמי | 1316 | `7e54158bdadbb33bad82780accede4b6f31f78deb18afea8a5723205014649c8` |
+examiner_recomputation/REGISTRY.md:35:| `results/c6_output.txt` | פלט מכונה גולמי | 93 | `b83abc391e3c29271a5f6be3a42fabf7ab64beb70d6ae119212a17946f85b6ca` |
+examiner_recomputation/REGISTRY.md:36:| `results/c7.json` | פלט מכונה גולמי | 2548 | `7c82fda94c4afebe8676570d9cc0fa989aa815b93baee3068f21db5573bf2999` |
+examiner_recomputation/REGISTRY.md:37:| `results/c7_output.txt` | פלט מכונה גולמי | 18 | `947cf92f851a9503ca8a1358b91afe78ed502baaf7d26e3cae6a009e41177634` |
+examiner_recomputation/REGISTRY.md:38:| `results/crosscheck.json` | פלט מכונה גולמי | 4 | `66d27f9deed3105f59767e95922089dde6f0279d35ab209ebce632201ae86957` |
+examiner_recomputation/REGISTRY.md:39:| `results/cx.json` | פלט מכונה גולמי | 1 | `31cdf87f79f6c3ff6b53529f36c037593c3c49c9db5d5aa17b4613ca8ce9cc94` |
+examiner_recomputation/REGISTRY.md:40:| `results/report_marked.md` | פלט מכונה גולמי | 958 | `69e91eb5a0a055fcb178a84244b131bdb5c4491b314dab8fa4e157e130625107` |
+examiner_recomputation/REGISTRY.md:41:| `results/sources.json` | פלט מכונה גולמי | 8269 | `4dcd788c291aa3a01e8ef3b9730077e0b66bb374315ace88f2c143a439e0e5f8` |
+examiner_recomputation/REGISTRY.md:42:| `results/stage0_core.json` | פלט מכונה גולמי | 194 | `a2def2f28b7d977e686bd49e7270a1bf907a428d8a4e5fe510e8d868922795e6` |
+examiner_recomputation/REGISTRY.md:43:| `results/stage0_core_output.txt` | פלט מכונה גולמי | 81 | `4d3da6f13404ab0cfc65dda2b7f6582bec02d125f3f3ad224c31e8b5c0679ede` |
+examiner_recomputation/REGISTRY.md:64:| `inv2/results/S_train.json` | פלט מכונה גולמי | 1 | `04401024dbacee6138a16cbde293fffbf2232758605610cef0de9cafacfd46b7` |
+examiner_recomputation/REGISTRY.md:65:| `inv2/results/m0.json` | פלט מכונה גולמי | 33 | `4fe7c90ec03219623b1ad9814d6ceb5130ef8e86b4cbdf36a869eef00ae943bd` |
+examiner_recomputation/REGISTRY.md:66:| `inv2/results/m0_output.txt` | פלט מכונה גולמי | 14 | `78e82fb9bb869bb7ec4d4f653aaf16dafe75c517a19954aa90261afe0c57e732` |
+examiner_recomputation/REGISTRY.md:67:| `inv2/results/modules.json` | פלט מכונה גולמי | 1040 | `dc33c1704ee343ebc97c2b17e6e7eebb3367b700693c27fd671da90ea641a091` |
+examiner_recomputation/REGISTRY.md:68:| `inv2/results/modules_output.txt` | פלט מכונה גולמי | 62 | `a8aa3005afddb01b6a1d09392c4863643a4c3997322e34f8c6a381e7e447ecce` |
+examiner_recomputation/REGISTRY.md:70:| `inv2/results/selftest.json` | פלט מכונה גולמי | 93 | `7901209b1b315ee5ea8ca59c0ea9ae61f3f31348f31e1261fc287c822452b1c2` |
+examiner_recomputation/REGISTRY.md:71:| `inv2/results/selftest_output.txt` | פלט מכונה גולמי | 28 | `4f67cac9974d24cf0a4eed27acab9e47daca6e6769aaa276fde1a820faef81d2` |
+examiner_recomputation/REGISTRY.md:72:| `inv2/results/seq.json` | פלט מכונה גולמי | 1 | `64428087f628e0ac82425a2e66c379faa3f6727da1440a61b85d803273e13acf` |
+examiner_recomputation/REGISTRY.md:73:| `inv2/results/sources2.json` | פלט מכונה גולמי | 1370 | `fb3249e5184af8f3e30215ab2e2ab180614d4c3180c4acd7f0e3244e7185020e` |
+examiner_recomputation/inputs/structural_breaks_REPORT.md:1:# האם השברים המבניים תלויים בהנחת ההתפלגות האחידה?
+examiner_recomputation/inputs/structural_breaks_REPORT.md:3:- **קוד:** `check_uniform_dependence.py`
+examiner_recomputation/inputs/structural_breaks_REPORT.md:4:- **פלט גולמי:** `check_uniform_dependence_output.txt`
+examiner_recomputation/inputs/structural_breaks_REPORT.md:11:- 6 שברים נשענים על המודל האחיד בלבד. אחד מהם הוא השבר שמגדיר את תחילת S11.
+examiner_recomputation/inputs/structural_breaks_REPORT.md:15:| בדיקה | מה נבדק | תלוי בהנחה האחידה? |
+examiner_recomputation/inputs/structural_breaks_REPORT.md:20:| P3 | אותה שיטת חלוקה, עם מודל אחר: תדירות חופשית לכל ערך במקום תדירות אחידה | לא. זה מודל אחר, עם הנחות משלו |
+examiner_recomputation/inputs/structural_breaks_REPORT.md:25:| # | שבר | מה משתנה | P1: המיקום בלי מודל | P3: מודל לא אחיד | P4: יום בשבוע | הכרעה |
+examiner_recomputation/inputs/structural_breaks_REPORT.md:40:1. **מיקום השברים לא תלוי בהנחה האחידה.** בכל עשרת השברים, המודל האחיד בחר נקודה בקצה טווח המיקומים האפשריים, וזו
+examiner_recomputation/inputs/structural_breaks_REPORT.md:45:   - 6 שברים נשענים על המודל האחיד בלבד.
+examiner_recomputation/inputs/structural_breaks_REPORT.md:46:3. **השבר שמגדיר את S11.** במודל הלא אחיד, S10 ו־S11 מתאחדים למשטר אחד שמתחיל ב־2009-02-28, עם N_A = 37 ו־K = 8.
+examiner_recomputation/inputs/structural_breaks_REPORT.md:54:- הוא מטיל עונש גבוה על כל מקטע: ‏817, לעומת 25 במודל האחיד.
+examiner_recomputation/inputs/structural_breaks_REPORT.md:60:כל ממצאי S11 נשענים על המקטע הזה: ‏K = 7, ‏|D| = 16,273,488, ו־1,749 שורות. ההגדרה של S11 כ"התקופה שבה Abc ≤ 7" נשארת תקפה גם בלי �
+examiner_recomputation/REPORT_investigation2.md:11:- **אריתמטיקה:** שלמים, שברים מדויקים, ו־GF(2). אין שימוש בהתפלגות אחידה.
+Shell cwd was reset to /home/user/Mor

@@ -1,0 +1,636 @@
+{
+ "S1->S2": {
+  "from": "S1",
+  "to": "S2",
+  "last_id": 7148,
+  "first_id": 7149,
+  "N_A": [
+   39,
+   36
+  ],
+  "types": [
+   "I",
+   "II"
+  ],
+  "mx": {
+   "source(last of S1)": [
+    13,
+    0,
+    0,
+    3,
+    5,
+    12,
+    0
+   ],
+   "target(first of S2)": [
+    1,
+    13,
+    6,
+    8,
+    1,
+    1,
+    0
+   ],
+   "S_source": 33,
+   "S_target": 30,
+   "family_size(k2^k)": 823543,
+   "maps": 0,
+   "injective_maps": 0,
+   "verdict": "refuted (proof: sum(A m + c) = S + sum c >= S > S', no map of this family sends Delta(S) into Delta(S'))"
+  }
+ },
+ "S2->S3": {
+  "from": "S2",
+  "to": "S3",
+  "last_id": 7151,
+  "first_id": 7201,
+  "N_A": [
+   36,
+   39
+  ],
+  "types": [
+   "II",
+   "I"
+  ],
+  "mx": {
+   "source(last of S2)": [
+    5,
+    11,
+    2,
+    2,
+    3,
+    7,
+    0
+   ],
+   "target(first of S3)": [
+    5,
+    0,
+    16,
+    7,
+    0,
+    2,
+    3
+   ],
+   "S_source": 30,
+   "S_target": 33,
+   "family_size(k2^k)": 823543,
+   "maps": 126,
+   "injective_maps": 0,
+   "example_map": [
+    0,
+    2,
+    2,
+    2,
+    6,
+    3,
+    0
+   ],
+   "example_injective_map": null,
+   "ctrl_records_of_target_regime_reachable": [
+    268,
+    21,
+    521
+   ],
+   "verdict": "exists (126 maps, 0 injective); undecidable as information: only 1 pair per boundary, and 268/521 records of S3 are reachable by some map of the family (21/521 injectively)"
+  }
+ },
+ "S3->S4": {
+  "from": "S3",
+  "to": "S4",
+  "last_id": 8202,
+  "first_id": 8203,
+  "N_A": [
+   39,
+   40
+  ],
+  "types": [
+   "I",
+   "I"
+  ],
+  "mx": {
+   "source(last of S3)": [
+    1,
+    4,
+    3,
+    0,
+    15,
+    9,
+    1
+   ],
+   "target(first of S4)": [
+    1,
+    30,
+    0,
+    0,
+    1,
+    2,
+    0
+   ],
+   "S_source": 33,
+   "S_target": 34,
+   "family_size(k2^k)": 823543,
+   "maps": 0,
+   "injective_maps": 0,
+   "example_map": null,
+   "example_injective_map": null,
+   "ctrl_records_of_target_regime_reachable": [
+    10,
+    2,
+    230
+   ],
+   "verdict": "refuted (exhaustive: none of the 823543 assignments satisfies load <= target)"
+  },
+  "m": {
+   "source(last of S3)": [
+    1,
+    4,
+    3,
+    0,
+    15,
+    7,
+    1,
+    1
+   ],
+   "target(first of S4)": [
+    1,
+    14,
+    15,
+    0,
+    0,
+    1,
+    2,
+    0
+   ],
+   "S_source": 32,
+   "S_target": 33,
+   "family_size(k2^k)": 16777216,
+   "maps": 96,
+   "injective_maps": 0,
+   "example_map": [
+    0,
+    1,
+    1,
+    0,
+    2,
+    1,
+    5,
+    6
+   ],
+   "example_injective_map": null,
+   "ctrl_records_of_target_regime_reachable": [
+    17,
+    0,
+    230
+   ],
+   "verdict": "exists (96 maps, 0 injective); undecidable as information: only 1 pair per boundary, and 17/230 records of S4 are reachable by some map of the family (0/230 injectively)"
+  }
+ },
+ "S4->S5": {
+  "from": "S4",
+  "to": "S5",
+  "last_id": 8623,
+  "first_id": 8624,
+  "N_A": [
+   40,
+   42
+  ],
+  "types": [
+   "I",
+   "I"
+  ],
+  "mx": {
+   "source(last of S4)": [
+    1,
+    14,
+    5,
+    5,
+    2,
+    2,
+    5
+   ],
+   "target(first of S5)": [
+    8,
+    5,
+    1,
+    10,
+    3,
+    9,
+    0
+   ],
+   "S_source": 34,
+   "S_target": 36,
+   "family_size(k2^k)": 823543,
+   "maps": 0,
+   "injective_maps": 0,
+   "example_map": null,
+   "example_injective_map": null,
+   "ctrl_records_of_target_regime_reachable": [
+    35,
+    0,
+    230
+   ],
+   "verdict": "refuted (exhaustive: none of the 823543 assignments satisfies load <= target)"
+  },
+  "m": {
+   "source(last of S4)": [
+    1,
+    14,
+    3,
+    1,
+    5,
+    2,
+    2,
+    5
+   ],
+   "target(first of S5)": [
+    8,
+    5,
+    1,
+    10,
+    3,
+    2,
+    6,
+    0
+   ],
+   "S_source": 33,
+   "S_target": 35,
+   "family_size(k2^k)": 16777216,
+   "maps": 0,
+   "injective_maps": 0,
+   "example_map": null,
+   "example_injective_map": null,
+   "ctrl_records_of_target_regime_reachable": [
+    61,
+    0,
+    230
+   ],
+   "verdict": "refuted (exhaustive: none of the 16777216 assignments satisfies load <= target)"
+  }
+ },
+ "S5->S6": {
+  "from": "S5",
+  "to": "S6",
+  "last_id": 9045,
+  "first_id": 9046,
+  "N_A": [
+   42,
+   45
+  ],
+  "types": [
+   "I",
+   "I"
+  ],
+  "mx": {
+   "source(last of S5)": [
+    8,
+    0,
+    7,
+    11,
+    3,
+    0,
+    7
+   ],
+   "target(first of S6)": [
+    4,
+    18,
+    11,
+    1,
+    5,
+    0,
+    0
+   ],
+   "S_source": 36,
+   "S_target": 39,
+   "family_size(k2^k)": 823543,
+   "maps": 0,
+   "injective_maps": 0,
+   "example_map": null,
+   "example_injective_map": null,
+   "ctrl_records_of_target_regime_reachable": [
+    13,
+    1,
+    147
+   ],
+   "verdict": "refuted (exhaustive: none of the 823543 assignments satisfies load <= target)"
+  },
+  "m": {
+   "source(last of S5)": [
+    2,
+    5,
+    0,
+    7,
+    11,
+    3,
+    0,
+    7
+   ],
+   "target(first of S6)": [
+    4,
+    6,
+    11,
+    11,
+    1,
+    5,
+    0,
+    0
+   ],
+   "S_source": 35,
+   "S_target": 38,
+   "family_size(k2^k)": 16777216,
+   "maps": 0,
+   "injective_maps": 0,
+   "example_map": null,
+   "example_injective_map": null,
+   "ctrl_records_of_target_regime_reachable": [
+    22,
+    0,
+    147
+   ],
+   "verdict": "refuted (exhaustive: none of the 16777216 assignments satisfies load <= target)"
+  }
+ },
+ "S6->S7": {
+  "from": "S6",
+  "to": "S7",
+  "last_id": 9336,
+  "first_id": 9337,
+  "N_A": [
+   45,
+   49
+  ],
+  "types": [
+   "I",
+   "I"
+  ],
+  "mx": {
+   "source(last of S6)": [
+    4,
+    7,
+    13,
+    2,
+    3,
+    4,
+    6
+   ],
+   "target(first of S7)": [
+    2,
+    3,
+    9,
+    7,
+    4,
+    6,
+    12
+   ],
+   "S_source": 39,
+   "S_target": 43,
+   "family_size(k2^k)": 823543,
+   "maps": 0,
+   "injective_maps": 0,
+   "example_map": null,
+   "example_injective_map": null,
+   "ctrl_records_of_target_regime_reachable": [
+    243,
+    6,
+    354
+   ],
+   "verdict": "refuted (exhaustive: none of the 823543 assignments satisfies load <= target)"
+  },
+  "m": {
+   "source(last of S6)": [
+    2,
+    1,
+    7,
+    13,
+    2,
+    3,
+    4,
+    6
+   ],
+   "target(first of S7)": [
+    2,
+    3,
+    9,
+    7,
+    4,
+    6,
+    8,
+    3
+   ],
+   "S_source": 38,
+   "S_target": 42,
+   "family_size(k2^k)": 16777216,
+   "maps": 0,
+   "injective_maps": 0,
+   "example_map": null,
+   "example_injective_map": null,
+   "ctrl_records_of_target_regime_reachable": [
+    196,
+    9,
+    354
+   ],
+   "verdict": "refuted (exhaustive: none of the 16777216 assignments satisfies load <= target)"
+  }
+ },
+ "S7->S8": {
+  "from": "S7",
+  "to": "S8",
+  "last_id": 1079,
+  "first_id": 1080,
+  "N_A": [
+   49,
+   45
+  ],
+  "types": [
+   "I",
+   "I"
+  ],
+  "mx": {
+   "source(last of S7)": [
+    0,
+    18,
+    0,
+    17,
+    4,
+    3,
+    1
+   ],
+   "target(first of S8)": [
+    5,
+    6,
+    17,
+    0,
+    0,
+    3,
+    8
+   ],
+   "S_source": 43,
+   "S_target": 39,
+   "family_size(k2^k)": 823543,
+   "maps": 0,
+   "injective_maps": 0,
+   "verdict": "refuted (proof: sum(A m + c) = S + sum c >= S > S', no map of this family sends Delta(S) into Delta(S'))"
+  },
+  "m": {
+   "source(last of S7)": [
+    0,
+    18,
+    0,
+    8,
+    8,
+    4,
+    3,
+    1
+   ],
+   "target(first of S8)": [
+    5,
+    3,
+    2,
+    17,
+    0,
+    0,
+    3,
+    8
+   ],
+   "S_source": 42,
+   "S_target": 38,
+   "family_size(k2^k)": 16777216,
+   "maps": 0,
+   "injective_maps": 0,
+   "verdict": "refuted (proof: sum(A m + c) = S + sum c >= S > S', no map of this family sends Delta(S) into Delta(S'))"
+  }
+ },
+ "S8->S9": {
+  "from": "S8",
+  "to": "S9",
+  "last_id": 1463,
+  "first_id": 1464,
+  "N_A": [
+   45,
+   34
+  ],
+  "types": [
+   "I",
+   "II"
+  ],
+  "mx": {
+   "source(last of S8)": [
+    11,
+    7,
+    3,
+    5,
+    4,
+    4,
+    5
+   ],
+   "target(first of S9)": [
+    2,
+    0,
+    2,
+    6,
+    12,
+    1,
+    5
+   ],
+   "S_source": 39,
+   "S_target": 28,
+   "family_size(k2^k)": 823543,
+   "maps": 0,
+   "injective_maps": 0,
+   "verdict": "refuted (proof: sum(A m + c) = S + sum c >= S > S', no map of this family sends Delta(S) into Delta(S'))"
+  }
+ },
+ "S9->S10": {
+  "from": "S9",
+  "to": "S10",
+  "last_id": 2012,
+  "first_id": 2013,
+  "N_A": [
+   34,
+   37
+  ],
+  "types": [
+   "II",
+   "II"
+  ],
+  "mx": {
+   "source(last of S9)": [
+    2,
+    0,
+    1,
+    18,
+    1,
+    4,
+    2
+   ],
+   "target(first of S10)": [
+    7,
+    5,
+    9,
+    3,
+    5,
+    0,
+    2
+   ],
+   "S_source": 28,
+   "S_target": 31,
+   "family_size(k2^k)": 823543,
+   "maps": 0,
+   "injective_maps": 0,
+   "example_map": null,
+   "example_injective_map": null,
+   "ctrl_records_of_target_regime_reachable": [
+    16,
+    3,
+    221
+   ],
+   "verdict": "refuted (exhaustive: none of the 823543 assignments satisfies load <= target)"
+  }
+ },
+ "S10->S11": {
+  "from": "S10",
+  "to": "S11",
+  "last_id": 2233,
+  "first_id": 2234,
+  "N_A": [
+   37,
+   37
+  ],
+  "types": [
+   "II",
+   "II"
+  ],
+  "mx": {
+   "source(last of S10)": [
+    12,
+    6,
+    4,
+    2,
+    4,
+    1,
+    2
+   ],
+   "target(first of S11)": [
+    1,
+    14,
+    1,
+    1,
+    4,
+    4,
+    6
+   ],
+   "S_source": 31,
+   "S_target": 31,
+   "family_size(k2^k)": 823543,
+   "maps": 0,
+   "injective_maps": 0,
+   "example_map": null,
+   "example_injective_map": null,
+   "ctrl_records_of_target_regime_reachable": [
+    116,
+    1,
+    1749
+   ],
+   "verdict": "refuted (exhaustive: none of the 823543 assignments satisfies load <= target)"
+  }
+ }
+}

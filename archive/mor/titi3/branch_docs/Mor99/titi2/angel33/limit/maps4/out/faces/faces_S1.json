@@ -1,0 +1,324 @@
+{
+ "regime": "S1",
+ "type": "I",
+ "facets_of_P": 8,
+ "S_size": 15380937,
+ "U3": {
+  "face_dimension_distribution": {
+   "3": 2,
+   "4": 22,
+   "5": 49,
+   "6": 72,
+   "7": 25
+  },
+  "records_with_T_empty(dim 7)": 25,
+  "d<7_iff_T_nonempty_checked_on_all_records": true,
+  "proof": "d = 7 - rank(A_T); rank(A_empty) = 0 and rank(A_T) >= 1 for T non-empty (every row is non-zero): d < 7 iff T != {}"
+ },
+ "U5_U13": {
+  "transitions_from_a_face(T active)": 144,
+  "v_tangent(m_n+1 stays on sigma)": 21,
+  "leaves_sigma": 123,
+  "first_leaving": {
+   "id_n": 6801,
+   "id_n+1": 6802,
+   "m_n": [
+    1,
+    1,
+    11,
+    4,
+    4,
+    3,
+    8,
+    6
+   ],
+   "m_n+1": [
+    12,
+    7,
+    3,
+    6,
+    3,
+    2,
+    1,
+    4
+   ],
+   "T(m_n)": [
+    1
+   ],
+   "T(m_n+1)": [
+    6
+   ]
+  },
+  "ctrl_stay_min_max": [
+   5,
+   23
+  ],
+  "candidate_if_restricted(S cap sigma)_min_max": [
+   6545,
+   2760681
+  ],
+  "before": 15380937,
+  "non_injective_collapse": "the map m -> face(m) is many-to-one: 170 records share 57 distinct faces"
+ },
+ "A3_M1b": {
+  "distinct_faces_occupied": 57,
+  "D(face_n -> face_n+1)": 103,
+  "contra_classes": 26,
+  "counterexample": {
+   "pair1": [
+    6803,
+    6804
+   ],
+   "pair2": [
+    6806,
+    6807
+   ],
+   "face_n": [
+    3
+   ],
+   "face_n+1": [
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     2,
+     6
+    ]
+   ]
+  },
+  "online": {
+   "tested": 113,
+   "true_inside": 23,
+   "first_outside": {
+    "id_n": 6806,
+    "face_n+1": [
+     0,
+     2,
+     6
+    ],
+    "candidate_faces": [
+     [
+      0,
+      7
+     ]
+    ]
+   },
+   "candidates_min_max": [
+    31465,
+    9061021
+   ]
+  },
+  "ctrl_online_inside_min_max": [
+   14,
+   28
+  ],
+  "before": 15380937
+ },
+ "A4": {
+  "facets_touched": 8,
+  "from_total": 241,
+  "stay_total": 49,
+  "facets": {
+   "0": {
+    "inequality": [
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "from": 28,
+    "stay": 4,
+    "ctrl_stay_min_max": [
+     1,
+     8
+    ],
+    "first_leaving": [
+     6805,
+     6806
+    ],
+    "points_of_S_on_facet": 2760681
+   },
+   "1": {
+    "inequality": [
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1
+    ],
+    "from": 31,
+    "stay": 5,
+    "ctrl_stay_min_max": [
+     2,
+     10
+    ],
+    "first_leaving": [
+     6801,
+     6802
+    ],
+    "points_of_S_on_facet": 2760681
+   },
+   "2": {
+    "inequality": [
+     0,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1
+    ],
+    "from": 34,
+    "stay": 9,
+    "ctrl_stay_min_max": [
+     2,
+     13
+    ],
+    "first_leaving": [
+     6807,
+     6808
+    ],
+    "points_of_S_on_facet": 2760681
+   },
+   "3": {
+    "inequality": [
+     0,
+     0,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     -1
+    ],
+    "from": 27,
+    "stay": 6,
+    "ctrl_stay_min_max": [
+     1,
+     8
+    ],
+    "first_leaving": [
+     6803,
+     6804
+    ],
+    "points_of_S_on_facet": 2760681
+   },
+   "4": {
+    "inequality": [
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     -1
+    ],
+    "from": 33,
+    "stay": 7,
+    "ctrl_stay_min_max": [
+     3,
+     11
+    ],
+    "first_leaving": [
+     6805,
+     6806
+    ],
+    "points_of_S_on_facet": 2760681
+   },
+   "5": {
+    "inequality": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0,
+     0,
+     -1
+    ],
+    "from": 27,
+    "stay": 5,
+    "ctrl_stay_min_max": [
+     1,
+     9
+    ],
+    "first_leaving": [
+     6808,
+     6809
+    ],
+    "points_of_S_on_facet": 2760681
+   },
+   "6": {
+    "inequality": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0,
+     -1
+    ],
+    "from": 32,
+    "stay": 5,
+    "ctrl_stay_min_max": [
+     0,
+     11
+    ],
+    "first_leaving": [
+     6802,
+     6803
+    ],
+    "points_of_S_on_facet": 2760681
+   },
+   "7": {
+    "inequality": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -1,
+     0
+    ],
+    "from": 29,
+    "stay": 8,
+    "ctrl_stay_min_max": [
+     1,
+     10
+    ],
+    "first_leaving": [
+     6804,
+     6805
+    ],
+    "points_of_S_on_facet": 2760681
+   }
+  }
+ },
+ "M1a": {
+  "transitions": 169,
+  "distinct_keys": 169,
+  "D": 0,
+  "verdict": "undecidable: all keys distinct (169 of 169), every function fits"
+ }
+}

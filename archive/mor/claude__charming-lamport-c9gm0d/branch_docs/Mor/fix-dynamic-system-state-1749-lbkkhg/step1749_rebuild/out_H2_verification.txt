@@ -1,0 +1,22 @@
+range verified: 2010-01-29 .. 2027-12-12  (6,527 civil days)
+weekday, 4 methods (datetime, pyluach, hdate, Zeller): disagreements 0
+Hebrew date, 4 implementations (pyluach, convertdate, hdate, hebrew.py): disagreements 0
+records: 1749; rows with all 4 weekday methods agreeing: 1749
+holiday days in the range: 1190
+
+holiday sources side by side (days where at least one source names a holiday):
+  days named by both sources: 949
+  days named only by pyluach: 25 -> names: {'פסח שני': 18, 'פורים קטן': 7}
+  days named only by hdate  : 216 -> names: {'יום זכרון...': 18, 'ערב פסח': 18, 'יום השואה': 18, 'יום הזכרון': 18, 'יום העצמאות': 18, 'יום ירושלים': 18, 'ערב שבועות': 18, "יום ז'בוטינסקי": 18, 'ערב ראש השנה': 18, 'עיוה"כ': 18, 'ערב סוכות': 18, 'יום הזכרון ליצחק רבין': 18}
+
+records on holidays, by source and variant
+  variant A: records on Shabbat 757
+     hdate types : {'FAST_DAY': 36, 'HOL_HAMOED': 48, 'ISRAEL_NATIONAL_HOLIDAY': 6, 'MELACHA_PERMITTED_HOLIDAY': 35, 'MEMORIAL_DAY': 22, 'MINOR_HOLIDAY': 10, 'ROSH_CHODESH': 90, 'YOM_TOV': 26}
+     pyluach     : {'ראש חודש': 90, 'חנוכה': 31, 'סוכות': 30, 'פסח': 29, 'ט׳ באב': 24, 'צום גדליה': 22, 'י׳ בטבת': 16, 'י״ז בתמוז': 10, 'שבועות': 9, 'ט״ו בשבט': 4, 'ל״ג בעומר': 4, 'פורים קטן': 3, 'פורים': 3, 'ט״ו באב': 2, 'ראש השנה': 2, 'שמיני עצרת': 2, 'שושן פורים': 1}
+     hdate       : {'ראש חודש': 90, 'חנוכה': 31, 'חול המועד סוכות': 28, 'חול המועד פסח': 20, 'תשעה באב': 12, 'יום הזכרון ליצחק רבין': 12, 'צום גדליה': 11, 'שבועות': 9, 'צום עשרה בטבת': 8, 'פסח': 7, 'יום המשפחה': 6, 'צום שבעה עשר בתמוז': 5, 'יום זכרון...': 4, 'ט"ו בשבט': 4, 'ל"ג בעומר': 4, "יום ז'בוטינסקי": 4, 'פורים': 3, 'שביעי פסח': 2, 'ט"ו באב': 2, 'יום השואה': 2, "ב' ראש השנה": 2, 'סוכות': 2, 'שמיני עצרת': 2, 'שמחת תורה': 2, 'שושן פורים': 1}
+  variant B: records on Shabbat 1
+     hdate types : {'EREV_YOM_TOV': 51, 'FAST_DAY': 18, 'HOL_HAMOED': 41, 'ISRAEL_NATIONAL_HOLIDAY': 2, 'MELACHA_PERMITTED_HOLIDAY': 45, 'MEMORIAL_DAY': 15, 'MINOR_HOLIDAY': 13, 'MODERN_HOLIDAY': 12, 'ROSH_CHODESH': 92}
+     pyluach     : {'ראש חודש': 92, 'חנוכה': 37, 'סוכות': 30, 'פסח': 27, 'י״ז בתמוז': 16, 'פסח שני': 12, 'תענית אסתר': 12, 'ל״ג בעומר': 6, 'פורים': 5, 'ט״ו באב': 4, 'י׳ בטבת': 4, 'צום גדליה': 4, 'ט״ו בשבט': 3, 'שושן פורים': 3}
+     hdate       : {'ראש חודש': 92, 'חנוכה': 37, 'חול המועד פסח': 27, 'חול המועד סוכות': 19, 'יום ירושלים': 12, 'ערב ראש השנה': 12, 'ערב סוכות': 12, 'הושענא רבה': 11, 'צום שבעה עשר בתמוז': 8, 'עיוה"כ': 7, 'ל"ג בעומר': 6, "יום ז'בוטינסקי": 6, 'תענית אסתר': 6, 'יום זכרון...': 5, 'פורים': 5, 'ט"ו באב': 4, 'ט"ו בשבט': 3, 'שושן פורים': 3, 'צום עשרה בטבת': 2, 'יום המשפחה': 2, 'יום הזכרון': 2, 'ערב שבועות': 2, 'יום הזכרון ליצחק רבין': 2, 'ערב פסח': 2, 'צום גדליה': 2}
+step 1749 (2026-11-10, שלישי) variant A: ל׳ חשון תשפ״ז ; pyluach ['ראש חודש'] ; hdate ['ראש חודש']
+step 1749 (2026-11-10, שלישי) variant B: א׳ כסלו תשפ״ז ; pyluach ['ראש חודש'] ; hdate ['ראש חודש']

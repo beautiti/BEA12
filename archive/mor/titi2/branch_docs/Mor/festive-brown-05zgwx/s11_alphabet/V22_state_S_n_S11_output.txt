@@ -1,0 +1,52 @@
+S11 N = 1749 ; n = 0..1748 in date order ; consecutive pairs 1748
+
+0. CHECKS: sum m = 36 and m >= 0 on 1749/1749 ; Phi(x,C) = (m,j) inverted exactly on 1749/1749 ; own (x,C) in pi^-1(m) on 1749/1749
+   distinct m 1749 ; distinct (m, j) 1749 ; records with C in x 294
+
+1. STATE COMPONENTS on S11
+   j_n counts: {0: 1073, 1: 526, 2: 126, 3: 24}
+   |pi^-1(m_n)| counts: {1: 746, 2: 638, 3: 308, 4: 56, 5: 1} ; range 1 .. 5
+   (|pi^-1(m_n)|, C in x) counts: {(1, False): 452, (1, True): 294, (2, False): 638, (3, False): 308, (4, False): 56, (5, False): 1}
+
+2. ALONG CONSECUTIVE PAIRS n -> n+1 (1748 pairs)
+   Delta|pi^-1|_{n+1} counts: {-4: 1, -3: 26, -2: 151, -1: 394, 0: 601, 1: 398, 2: 151, 3: 26}
+   I(j_{n+1} != j_n): 1 on 919, 0 on 829
+   (every cell is printed with its exact count; no cell is merged, no interval, no model)
+
+3. BY TIME STEP h_{n+1}: pairs ; I(j change)=1 ; Delta|pi^-1| counts
+   h=2  pairs 346  j-change 177  Delta|pi^-1| {-3: 4, -2: 34, -1: 84, 0: 123, 1: 64, 2: 36, 3: 1}
+   h=3  pairs 737  j-change 398  Delta|pi^-1| {-3: 10, -2: 57, -1: 162, 0: 261, 1: 172, 2: 58, 3: 17}
+   h=4  pairs 594  j-change 303  Delta|pi^-1| {-4: 1, -3: 11, -2: 56, -1: 139, 0: 189, 1: 142, 2: 48, 3: 8}
+   h=5  pairs 64   j-change 35   Delta|pi^-1| {-3: 1, -2: 3, -1: 9, 0: 26, 1: 16, 2: 9}
+   h=7  pairs 2    j-change 2    Delta|pi^-1| {1: 2}
+   h=9  pairs 1    j-change 0    Delta|pi^-1| {0: 1}
+   h=11 pairs 1    j-change 1    Delta|pi^-1| {1: 1}
+   h=21 pairs 1    j-change 1    Delta|pi^-1| {0: 1}
+   h=33 pairs 1    j-change 1    Delta|pi^-1| {1: 1}
+   h=39 pairs 1    j-change 1    Delta|pi^-1| {-2: 1}
+
+4. BY TIME STATE (phi_n, h_{n+1}) with at least one pair: pairs ; j-change ; Delta|pi^-1| counts
+   (Sat, 3 ) pairs 712  j-change 384  Delta|pi^-1| {-3: 9, -2: 56, -1: 156, 0: 252, 1: 165, 2: 57, 3: 17}
+   (Tue, 4 ) pairs 571  j-change 293  Delta|pi^-1| {-4: 1, -3: 11, -2: 54, -1: 134, 0: 184, 1: 135, 2: 45, 3: 7}
+   (Tue, 2 ) pairs 151  j-change 80   Delta|pi^-1| {-3: 2, -2: 17, -1: 38, 0: 53, 1: 24, 2: 17}
+   (Thu, 2 ) pairs 150  j-change 73   Delta|pi^-1| {-3: 2, -2: 15, -1: 36, 0: 52, 1: 28, 2: 16, 3: 1}
+   (Sun, 2 ) pairs 36   j-change 20   Delta|pi^-1| {-2: 1, -1: 8, 0: 13, 1: 11, 2: 3}
+   (Tue, 5 ) pairs 34   j-change 20   Delta|pi^-1| {-3: 1, -2: 1, -1: 6, 0: 15, 1: 8, 2: 3}
+   (Wed, 3 ) pairs 21   j-change 13   Delta|pi^-1| {-3: 1, -2: 1, -1: 4, 0: 7, 1: 7, 2: 1}
+   (Sat, 4 ) pairs 21   j-change 9    Delta|pi^-1| {-2: 2, -1: 5, 0: 5, 1: 5, 2: 3, 3: 1}
+   (Sat, 5 ) pairs 12   j-change 7    Delta|pi^-1| {-2: 2, -1: 2, 0: 2, 1: 2, 2: 4}
+   (Thu, 5 ) pairs 9    j-change 3    Delta|pi^-1| {0: 5, 1: 2, 2: 2}
+   (Sat, 2 ) pairs 9    j-change 4    Delta|pi^-1| {-2: 1, -1: 2, 0: 5, 1: 1}
+   (Mon, 5 ) pairs 9    j-change 5    Delta|pi^-1| {-1: 1, 0: 4, 1: 4}
+   (Thu, 3 ) pairs 3    j-change 1    Delta|pi^-1| {-1: 2, 0: 1}
+   (Sat, 7 ) pairs 2    j-change 2    Delta|pi^-1| {1: 2}
+   (Tue, 3 ) pairs 1    j-change 0    Delta|pi^-1| {0: 1}
+   (Tue, 11) pairs 1    j-change 1    Delta|pi^-1| {1: 1}
+   (Tue, 21) pairs 1    j-change 1    Delta|pi^-1| {0: 1}
+   (Tue, 39) pairs 1    j-change 1    Delta|pi^-1| {-2: 1}
+   (Thu, 9 ) pairs 1    j-change 0    Delta|pi^-1| {0: 1}
+   (Thu, 33) pairs 1    j-change 1    Delta|pi^-1| {1: 1}
+   (Fri, 4 ) pairs 1    j-change 0    Delta|pi^-1| {1: 1}
+   (Sun, 4 ) pairs 1    j-change 1    Delta|pi^-1| {1: 1}
+
+5. structured output s11_alphabet/V22_state_S_n_S11.csv : 1749 rows ; sha256 3350c99b559d04edcd9dcb6e5e086c13fa027ba4c2e79f4c13981cd8885a7fe9

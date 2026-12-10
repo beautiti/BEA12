@@ -1,0 +1,36 @@
+seg | n | phi-law | C notin x | NA,K | |Omega| C(NA,7) or C(NA,6)*K | max j | C cells seen/K^2 | j cells | C up/eq/down | x most | x least
+S1 170 169/169 170/170 [39] [39] 15380937 6 149/1521 48/49 83/1/85 (22, 37) (18, 19)
+S2 3 2/2 2/3 [36] [8] 15582336 1 2/64 2/49 1/0/1 (23, 2) (1, 0)
+S3 521 520/520 521/521 [39] [39] 15380937 6 439/1521 49/49 254/16/250 (2, 100) (10, 62)
+S4 230 229/229 230/230 [40] [40] 18643560 6 215/1600 49/49 109/5/115 (10, 46) (24, 23)
+S5 230 229/229 230/230 [42] [42] 26978328 6 218/1764 48/49 111/5/113 (8, 43) (39, 25)
+S6 147 146/146 147/147 [45] [45] 45379620 6 141/2025 48/49 69/4/73 (3, 28) (16, 10)
+S7 354 353/353 354/354 [49] [49] 85900584 6 333/2401 49/49 166/5/182 (11, 53) (41, 24)
+S8 384 383/383 384/384 [45] [45] 45379620 6 341/2025 49/49 197/4/182 (40, 65) (34, 36)
+S9 549 548/548 454/549 [34] [10] 13449040 4 100/100 19/49 243/51/254 (3, 116) (13, 83)
+S10 221 220/220 167/221 [37] [8] 18598272 3 61/64 11/49 95/30/95 (11, 47) (5, 26)
+S11 1749 1748/1748 1455/1749 [37] [7] 16273488 3 49/49 15/49 757/232/759 (25, 316) (14, 246)
+-- boundaries: last id, first id, days, shared x
+S1 -> S2 7148 7149 7 1 phi 2 2
+S2 -> S3 7151 7201 14 3 phi 2 2
+S3 -> S4 8202 8203 7 1 phi 2 2
+S4 -> S5 8623 8624 7 2 phi 2 2
+S5 -> S6 9045 9046 7 0 phi 2 2
+S6 -> S7 9336 9337 7 1 phi 2 2
+S7 -> S8 1079 1080 4 0 phi 2 6
+S8 -> S9 1463 1464 3 0 phi 2 5
+S9 -> S10 2012 2013 4 0 phi 2 6
+S10 -> S11 2233 2234 4 0 phi 2 6
+date range 1968-09-03 2026-11-07
+-- C graph: strongly connected, directed diameter, beta1 (undirected simple, no loops: E-V+comp); repeated full states (x,C)
+S1 strong True diam 5 beta1 100 repeated states 0
+S2 strong False diam 2 beta1 0 repeated states 0
+S3 strong True diam 3 beta1 311 repeated states 1
+S4 strong True diam 4 beta1 158 repeated states 0
+S5 strong True diam 4 beta1 151 repeated states 0
+S6 strong True diam 6 beta1 84 repeated states 0
+S7 strong True diam 4 beta1 253 repeated states 0
+S8 strong True diam 3 beta1 261 repeated states 0
+S9 strong True diam 1 beta1 36 repeated states 0
+S10 strong True diam 2 beta1 21 repeated states 0
+S11 strong True diam 1 beta1 15 repeated states 0

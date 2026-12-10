@@ -1,0 +1,131 @@
+{
+ "per_regime": {
+  "S1": {
+   "tests": 4455,
+   "beats_all_shifts": 9,
+   "nontrivial_functions": 0,
+   "max_margin": 2
+  },
+  "S2": {
+   "tests": 0,
+   "beats_all_shifts": 0,
+   "nontrivial_functions": 0,
+   "max_margin": 0
+  },
+  "S3": {
+   "tests": 4455,
+   "beats_all_shifts": 1,
+   "nontrivial_functions": 0,
+   "max_margin": 1
+  },
+  "S4": {
+   "tests": 4455,
+   "beats_all_shifts": 6,
+   "nontrivial_functions": 0,
+   "max_margin": 3
+  },
+  "S5": {
+   "tests": 4455,
+   "beats_all_shifts": 6,
+   "nontrivial_functions": 0,
+   "max_margin": 2
+  },
+  "S6": {
+   "tests": 4455,
+   "beats_all_shifts": 13,
+   "nontrivial_functions": 0,
+   "max_margin": 3
+  },
+  "S7": {
+   "tests": 4455,
+   "beats_all_shifts": 9,
+   "nontrivial_functions": 0,
+   "max_margin": 6
+  },
+  "S8": {
+   "tests": 4455,
+   "beats_all_shifts": 4,
+   "nontrivial_functions": 0,
+   "max_margin": 2
+  },
+  "S9": {
+   "tests": 4455,
+   "beats_all_shifts": 1,
+   "nontrivial_functions": 0,
+   "max_margin": 1
+  },
+  "S10": {
+   "tests": 4455,
+   "beats_all_shifts": 12,
+   "nontrivial_functions": 0,
+   "max_margin": 1
+  },
+  "S11": {
+   "tests": 4455,
+   "beats_all_shifts": 1,
+   "nontrivial_functions": 0,
+   "max_margin": 1
+  }
+ },
+ "nontrivial_functions": [],
+ "replicated": [
+  {
+   "lag": 3,
+   "pred": "sumx",
+   "targ": "rank_mod7",
+   "regimes_beating": 2,
+   "regimes_testable": 10,
+   "detail": [
+    [
+     "S6",
+     42,
+     43
+    ],
+    [
+     "S10",
+     87,
+     88
+    ]
+   ]
+  },
+  {
+   "lag": 1,
+   "pred": "j,h",
+   "targ": "cls",
+   "regimes_beating": 2,
+   "regimes_testable": 10,
+   "detail": [
+    [
+     "S7",
+     5,
+     6
+    ],
+    [
+     "S10",
+     5,
+     6
+    ]
+   ]
+  },
+  {
+   "lag": 1,
+   "pred": "C,h",
+   "targ": "phi",
+   "regimes_beating": 2,
+   "regimes_testable": 10,
+   "detail": [
+    [
+     "S8",
+     30,
+     31
+    ],
+    [
+     "S10",
+     15,
+     16
+    ]
+   ]
+  }
+ ],
+ "all_regimes_law": []
+}

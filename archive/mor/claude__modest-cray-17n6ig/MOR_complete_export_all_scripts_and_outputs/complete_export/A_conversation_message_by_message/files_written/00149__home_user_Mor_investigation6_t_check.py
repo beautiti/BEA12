@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Checker: every marked number in the report must equal the value it cites in the JSON produced by the code
+(marker: ⟦file§path§shown⟧, path components separated by §). No digit may appear outside a marker, except:
+labels (a digit glued to a letter, or a word inside a code span that contains a Latin letter), references to
+stages/parts ("שלב 2", "חלק ב"), and the definitional constants inside code spans.
+Usage: python3 -I t_check.py <results_dir> <marked.md>"""
+import sys, os, re, json
+R, md = sys.argv[1], open(sys.argv[2]).read()
+cache = {}
+def get(f, path):
+    if f not in cache: cache[f] = json.load(open(os.path.join(R, f)))
+    v = cache[f]
+    for p in path.split("§"): v = v[int(p)] if isinstance(v, list) else v[p]
+    return v
+def show(v):
+    if isinstance(v, bool): return "אמת" if v else "שקר"
+    if isinstance(v, int): return f"{v:,}"
+    if v is None: return "אין"
+    if isinstance(v, (list, tuple)): return "[" + ", ".join(show(t) if not isinstance(t, int) else str(t) for t in v) + "]"
+    return str(v)
+errs = []; marks = re.findall(r"⟦([^§⟧]+)§([^⟧]+)§([^⟧]*)⟧", md)
+for f, path, shown in marks:
+    try:
+        if show(get(f, path)) != shown: errs.append(f"value mismatch {f}:{path}: report={shown!r} json={show(get(f, path))!r}")
+    except Exception as e: errs.append(f"unresolvable {f}:{path} ({e!r})")
+rest = re.sub(r"⟦[^⟧]*⟧", " ", md)
+CONST = {"0", "1", "2", "3", "6", "7", "31", "37"}
+for ln in rest.split("\n"):
+    for code in re.findall(r"`([^`]*)`", ln):
+        for word in code.split():
+            if re.search(r"[A-Za-z]", word): continue
+            for tok in re.findall(r"\d+", word):
+                if tok not in CONST: errs.append(f"non-constant number in code span: {tok} in `{code}`")
+    ln2 = re.sub(r"`[^`]*`", " ", ln)
+    ln2 = re.sub(r"(חקירה|שלב|שלבים|סבב|סעיף|חקירות) \d+(\.\d+)?(–\d+(\.\d+)?)?", " ", ln2)
+    for tok in re.findall(r"(?<![A-Za-z_\d.א-ת])\d+(?:[.,/]\d+)*", ln2):
+        errs.append(f"number without source: {tok} | {ln2.strip()[:100]}")
+print(f"marked numbers checked: {len(marks)}"); print(f"errors: {len(errs)}")
+for e in errs[:200]: print("  ", e)
+sys.exit(1 if errs else 0)

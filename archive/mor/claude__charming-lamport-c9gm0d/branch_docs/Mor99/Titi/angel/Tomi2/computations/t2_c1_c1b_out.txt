@@ -1,0 +1,15 @@
+# t2_c1_mealy_reset.py (reset to q0), K=13, sb=on, constr=off
+reset_v0 K=13 sb=on constr=off: blocks=8 block_starts=[0, 1001, 1002, 1050, 1395, 1586, 1587, 1669] constrained_steps=1741 symbols=16 vars=49634 clauses=565235 -> UNSAT in 0s
+reset_v2 K=13 sb=on constr=off: blocks=8 block_starts=[0, 1001, 1002, 1050, 1395, 1586, 1587, 1669] constrained_steps=1741 symbols=17 vars=49894 clauses=566548 -> UNSAT in 0s
+# block-start inputs/outputs (inline check)
+0 2011-03-05 -> 2011-03-08 v0 ('6', '3') v2 ('Sat', 'Tue', '3', 'regular') out C 3
+1002 2020-05-02 -> 2020-05-05 v0 ('6', '3') v2 ('Sat', 'Tue', '3', 'regular') out C 1
+1050 2020-10-20 -> 2020-10-24 v0 ('2', '4') v2 ('Tue', 'Sat', '4', 'regular') out C 3
+1395 2023-10-24 -> 2023-10-26 v0 ('2', '2') v2 ('Tue', 'Thu', '2', 'replaced') out C 1
+1587 2025-06-28 -> 2025-07-01 v0 ('6', '3') v2 ('Sat', 'Tue', '3', 'regular') out C 6
+1669 2026-03-07 -> 2026-03-10 v0 ('6', '3') v2 ('Sat', 'Tue', '3', 'regular') out C 6
+# t2_c1b_mealy_freestart.py (free restart state per block), K=13
+freestart_v0 K=13 sb=on constr=off: blocks=8 constrained_steps=1741 symbols=16 vars=49634 clauses=565228 -> UNSAT in 11s
+freestart_v2 K=13 sb=on constr=off: blocks=8 constrained_steps=1741 symbols=17 vars=49894 clauses=566541 -> UNSAT in 15s
+freestart_v0 K=13 sb=off constr=off: blocks=8 constrained_steps=1741 symbols=16 vars=26897 clauses=476042 -> UNSAT in 75s
+freestart_v2 K=13 sb=off constr=off: blocks=8 constrained_steps=1741 symbols=17 vars=27157 clauses=477355 -> UNSAT in 77s

@@ -1,0 +1,7 @@
+CHECK 10.1
+TASK: 10.1 להגדיר את Discrete_Step_Operator: dz_t.
+Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
+
+=== Definition ===
+Discrete_Step_Operator dz_t = z_{t+1} - z_t
+first 10 dz: [-2490351, -1830362, 1992929, 3174123, 942659, -3512898, 87491, 526450, 6646092, -5529181]

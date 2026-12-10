@@ -1,0 +1,116 @@
+{
+ "regime": "S3",
+ "type": "I",
+ "n": 521,
+ "dim_parts_k": 8,
+ "sum_S": 32,
+ "lattice_points_Delta": 15380937,
+ "possible_steps_x_part": 26222628497,
+ "possible_steps_total": 26222628497,
+ "transitions": 520,
+ "distinct_observed_steps": 520,
+ "repeated_steps": [],
+ "negation_closed_pairs": 1,
+ "step_size_half_L1": {
+  "max": 28,
+  "min": 0,
+  "bound_S": 32
+ },
+ "lattice_rank": 7,
+ "lattice_dim": 7,
+ "lattice_index": 1,
+ "first_transition_index_full_lattice": 7,
+ "first_transition_id_full_lattice": 7208,
+ "zero_count_distribution": {
+  "0": 80,
+  "1": 187,
+  "2": 174,
+  "3": 69,
+  "4": 11
+ },
+ "zero_coordinate_counts": {
+  "0": 94,
+  "1": 113,
+  "2": 94,
+  "3": 103,
+  "4": 109,
+  "5": 86,
+  "6": 99,
+  "7": 88
+ },
+ "face_transition_counts(|Z_n|,|Z_n+1|)": {
+  "0->0": 13,
+  "0->1": 30,
+  "0->2": 23,
+  "0->3": 12,
+  "0->4": 2,
+  "1->0": 30,
+  "1->1": 68,
+  "1->2": 60,
+  "1->3": 23,
+  "1->4": 5,
+  "2->0": 20,
+  "2->1": 64,
+  "2->2": 61,
+  "2->3": 26,
+  "2->4": 3,
+  "3->0": 14,
+  "3->1": 23,
+  "3->2": 24,
+  "3->3": 7,
+  "3->4": 1,
+  "4->0": 3,
+  "4->1": 2,
+  "4->2": 5,
+  "4->3": 1
+ },
+ "steps_staying_on_a_common_face": {
+  "observed": 137,
+  "ctrl_min": 112,
+  "ctrl_max": 159,
+  "ctrl_valid_shifts": 516
+ },
+ "steps_changing_zero_set": 494,
+ "step_determination": {
+  "m_n": {
+   "classes": 519,
+   "transitions": 520,
+   "injective": false,
+   "D": 1,
+   "contra_classes": 1,
+   "verdict": "does not determine"
+  },
+  "Z_n": {
+   "classes": 89,
+   "transitions": 520,
+   "injective": false,
+   "D": 431,
+   "contra_classes": 57,
+   "verdict": "does not determine"
+  },
+  "(Z_n,phi_n+1,h_n,cls_n)": {
+   "classes": 91,
+   "transitions": 520,
+   "injective": false,
+   "D": 429,
+   "contra_classes": 56,
+   "verdict": "does not determine"
+  },
+  "(phi_n+1,h_n,cls_n)": {
+   "classes": 3,
+   "transitions": 520,
+   "injective": false,
+   "D": 517,
+   "contra_classes": 1,
+   "verdict": "does not determine"
+  },
+  "(m_n,phi_n+1,h_n,cls_n)": {
+   "classes": 519,
+   "transitions": 520,
+   "injective": false,
+   "D": 1,
+   "contra_classes": 1,
+   "verdict": "does not determine"
+  }
+ }
+}

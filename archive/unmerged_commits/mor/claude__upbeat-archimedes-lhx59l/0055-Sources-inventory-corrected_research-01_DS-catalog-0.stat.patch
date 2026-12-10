@@ -1,0 +1,58 @@
+From 673659e2473fcbb14f7e281e6961a98e49a62a21 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 10:46:10 +0000
+Subject: [PATCH] Sources inventory: corrected_research, 01_DS catalog,
+ 01_DS_discrete items checked on raw
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+
+ mapping/sources_inventory/FULL_LIST.tsv                        | 2937 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ mapping/sources_inventory/FULL_LIST.tsv.sig                    |    2 +-
+ mapping/sources_inventory/PROGRESS.md                          |   32 +-
+ mapping/sources_inventory/PROGRESS.md.sig                      |    2 +-
+ mapping/sources_inventory/build_full_list.py                   |    8 +
+ mapping/sources_inventory/build_full_list.py.sig               |    2 +-
+ mapping/sources_inventory/check_corrected_research.py          |   59 +++
+ mapping/sources_inventory/check_corrected_research.py.sig      |    1 +
+ mapping/sources_inventory/check_corrected_research_out.txt     |   22 +
+ mapping/sources_inventory/check_corrected_research_out.txt.sig |    1 +
+ mapping/sources_inventory/check_ds01.py                        |   53 +++
+ mapping/sources_inventory/check_ds01.py.sig                    |    1 +
+ mapping/sources_inventory/check_ds01_out.txt                   |   15 +
+ mapping/sources_inventory/check_ds01_out.txt.sig               |    1 +
+ mapping/sources_inventory/check_ds01b.py                       |   29 ++
+ mapping/sources_inventory/check_ds01b.py.sig                   |    1 +
+ mapping/sources_inventory/check_ds01b_out.txt                  |   11 +
+ mapping/sources_inventory/check_ds01b_out.txt.sig              |    1 +
+ mapping/sources_inventory/corrected_research_items.tsv         |   36 ++
+ mapping/sources_inventory/corrected_research_items.tsv.sig     |    1 +
+ mapping/sources_inventory/ds01_catalog_rows.tsv                | 2856 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ mapping/sources_inventory/ds01_catalog_rows.tsv.sig            |    1 +
+ mapping/sources_inventory/ds01_discrete_items.tsv              |   26 ++
+ mapping/sources_inventory/ds01_discrete_items.tsv.sig          |    1 +
+ mapping/sources_inventory/ds01_items.tsv                       |   23 +
+ mapping/sources_inventory/ds01_items.tsv.sig                   |    1 +
+ 26 files changed, 6114 insertions(+), 9 deletions(-)
+ create mode 100644 mapping/sources_inventory/check_corrected_research.py
+ create mode 100644 mapping/sources_inventory/check_corrected_research.py.sig
+ create mode 100644 mapping/sources_inventory/check_corrected_research_out.txt
+ create mode 100644 mapping/sources_inventory/check_corrected_research_out.txt.sig
+ create mode 100644 mapping/sources_inventory/check_ds01.py
+ create mode 100644 mapping/sources_inventory/check_ds01.py.sig
+ create mode 100644 mapping/sources_inventory/check_ds01_out.txt
+ create mode 100644 mapping/sources_inventory/check_ds01_out.txt.sig
+ create mode 100644 mapping/sources_inventory/check_ds01b.py
+ create mode 100644 mapping/sources_inventory/check_ds01b.py.sig
+ create mode 100644 mapping/sources_inventory/check_ds01b_out.txt
+ create mode 100644 mapping/sources_inventory/check_ds01b_out.txt.sig
+ create mode 100644 mapping/sources_inventory/corrected_research_items.tsv
+ create mode 100644 mapping/sources_inventory/corrected_research_items.tsv.sig
+ create mode 100644 mapping/sources_inventory/ds01_catalog_rows.tsv
+ create mode 100644 mapping/sources_inventory/ds01_catalog_rows.tsv.sig
+ create mode 100644 mapping/sources_inventory/ds01_discrete_items.tsv
+ create mode 100644 mapping/sources_inventory/ds01_discrete_items.tsv.sig
+ create mode 100644 mapping/sources_inventory/ds01_items.tsv
+ create mode 100644 mapping/sources_inventory/ds01_items.tsv.sig
+
+[Kim3 archive note] Full diff omitted: patch exceeded 2 MB (3133687 bytes). Commit 673659e2473fcbb14f7e281e6961a98e49a62a21 remains reachable on its live remote branch; recover with: git format-patch -1 673659e2473fcbb14f7e281e6961a98e49a62a21

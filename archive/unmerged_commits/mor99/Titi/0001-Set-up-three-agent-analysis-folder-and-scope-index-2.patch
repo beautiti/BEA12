@@ -1,0 +1,3697 @@
+From 568b37e08a5eb108df57e0d0003695577fd1d342 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 10:11:23 +0000
+Subject: [PATCH 01/20] =?UTF-8?q?Set=20up=20three-agent=20analysis=20folde?=
+ =?UTF-8?q?r=20and=20scope=20index=20(22.11=E2=80=9301.12.26)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ .../README.md                                 |  15 +
+ .../SUPERVISOR_LOG.md                         |   6 +
+ ...__claude__fervent-bell-fnpcy4__COMMITS.txt | 233 ++++++++++
+ ...99__claude__fervent-bell-fnpcy4__FILES.txt | 149 ++++++
+ ...agents-system-analysis-23x08h__COMMITS.txt | 233 ++++++++++
+ ...e-agents-system-analysis-23x08h__FILES.txt | 149 ++++++
+ .../scope_index/Mor99__pm8w4q__COMMITS.txt    | 233 ++++++++++
+ .../scope_index/Mor99__pm8w4q__FILES.txt      | 149 ++++++
+ ...aude__admiring-babbage-6frgmj__COMMITS.txt |  40 ++
+ ...claude__admiring-babbage-6frgmj__FILES.txt |  20 +
+ ...amic-system-state-1749-lbkkhg__COMMITS.txt | 224 +++++++++
+ ...ynamic-system-state-1749-lbkkhg__FILES.txt | 121 +++++
+ ...b-documentation-system-29xco7__COMMITS.txt |  34 ++
+ ...hub-documentation-system-29xco7__FILES.txt |  29 ++
+ ...b-documentation-system-pm8w4q__COMMITS.txt | 439 ++++++++++++++++++
+ ...hub-documentation-system-pm8w4q__FILES.txt | 259 +++++++++++
+ ...claude__serene-meitner-ufbwlj__COMMITS.txt | 288 ++++++++++++
+ ...__claude__serene-meitner-ufbwlj__FILES.txt | 160 +++++++
+ ...simplex-merge-identity-iilny6__COMMITS.txt |  42 ++
+ ...__simplex-merge-identity-iilny6__FILES.txt |  16 +
+ ...statistical-order-file-y5yu17__COMMITS.txt |  69 +++
+ ...__statistical-order-file-y5yu17__FILES.txt |  42 ++
+ ...__claude__stoic-cannon-9xo0uh__COMMITS.txt | 353 ++++++++++++++
+ ...or__claude__stoic-cannon-9xo0uh__FILES.txt | 185 ++++++++
+ 24 files changed, 3488 insertions(+)
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/README.md
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/SUPERVISOR_LOG.md
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__fervent-bell-fnpcy4__COMMITS.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__fervent-bell-fnpcy4__FILES.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__three-agents-system-analysis-23x08h__COMMITS.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__three-agents-system-analysis-23x08h__FILES.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__pm8w4q__COMMITS.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__pm8w4q__FILES.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__admiring-babbage-6frgmj__COMMITS.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__admiring-babbage-6frgmj__FILES.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__COMMITS.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__FILES.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-29xco7__COMMITS.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-29xco7__FILES.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-pm8w4q__COMMITS.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-pm8w4q__FILES.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__serene-meitner-ufbwlj__COMMITS.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__serene-meitner-ufbwlj__FILES.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__simplex-merge-identity-iilny6__COMMITS.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__simplex-merge-identity-iilny6__FILES.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__statistical-order-file-y5yu17__COMMITS.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__statistical-order-file-y5yu17__FILES.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__stoic-cannon-9xo0uh__COMMITS.txt
+ create mode 100644 three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__stoic-cannon-9xo0uh__FILES.txt
+
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/README.md b/three_agents_analysis_2026-11-22_to_2026-12-01/README.md
+new file mode 100644
+index 0000000..0b4a532
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/README.md
+@@ -0,0 +1,15 @@
++# ניתוח שלושה סוכנים — רישומי Mor ו-Mor99, 22.11.2026–01.12.2026
++
++## היקף (Scope)
++- מקורות: `beautiti/Mor`, `beautiti/Mor99` — כל הענפים המרוחקים.
++- נכלל: קומיטים עם תאריך commit בין 2026-11-22 00:00 ל-2026-12-01 23:59, והקבצים שנגעו בהם (בגרסה האחרונה בתוך הטווח).
++- Mor: 177 קומיטים ב-8 ענפים. Mor99: 25 קומיטים (שלושת הענפים זהים בטווח).
++- רשימת הקומיטים והקבצים לכל ענף: `scope_index/`.
++
++## מבנה
++| תיקייה | סוכן | תפקיד |
++|---|---|---|
++| `agent1_positive_findings/` | סוכן 1 | איסוף מידע חיובי בעל תוכן; התעלמות מפערים/חוסרים |
++| `agent2_contradictions_scan/` | סוכן 2 (אחרי 1) | סריקה מהירה: סתירות וחוסר הכרעה שהפילו/קברו ממצאים חיוביים |
++| `agent3_coverage_verification/` | סוכן 3 (אחרי 1–2) | אימות כיסוי, דיוק, סתירות בין יחידות המידע החיוביות |
++| `SUPERVISOR_LOG.md` | המפקח (Claude) | יומן ריצה ניטרלי בלבד — ללא עמדה, ללא הכרעות |
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/SUPERVISOR_LOG.md b/three_agents_analysis_2026-11-22_to_2026-12-01/SUPERVISOR_LOG.md
+new file mode 100644
+index 0000000..d1d4215
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/SUPERVISOR_LOG.md
+@@ -0,0 +1,6 @@
++# יומן מפקח (ניטרלי)
++המפקח אינו מתערב בתוכן החקירה, אינו מציע הכרעות ואינו מצמצם פערים. היומן מתעד רק מצב ריצה ושמירת תיעוד.
++
++| זמן (UTC) | אירוע |
++|---|---|
++| 2026-12-01 10:11 | הוקמה התיקייה, נבנה אינדקס היקף (scope_index). סוכן 1 מופעל. |
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__fervent-bell-fnpcy4__COMMITS.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__fervent-bell-fnpcy4__COMMITS.txt
+new file mode 100644
+index 0000000..60dcd3c
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__fervent-bell-fnpcy4__COMMITS.txt
+@@ -0,0 +1,233 @@
++5b384f1 | 2026-11-22 12:45:08 +0000 | Claude | final_decisions: status report (codes 3, 6 rerun on raw data identical; calibration done; 2, 4, 1 running)
++
++A	final_decisions/STATUS.md
++A	final_decisions/run/geometric_study/2_verify_certificate.txt
++M	final_decisions/run/geometric_study/3_space_identity.txt
++A	final_decisions/run/geometric_study/6_layer_checks.txt
++M	final_decisions/runs.log
++96578ac | 2026-11-22 12:41:13 +0000 | Claude | final_decisions: rerun setup on the raw data (xlsx sha 92ef2eb4...), documented patch for archive quotes, run log in progress
++
++A	.gitignore
++A	final_decisions/delivered_1_hull_certificate.json
++A	final_decisions/run/R1/data/jspreadsheet.xlsx
++A	final_decisions/run/geometric_study/1_hull_certificate.delivered.json
++A	final_decisions/run/geometric_study/1_hull_certificate.json
++A	final_decisions/run/geometric_study/1_hull_certificate.py
++A	final_decisions/run/geometric_study/2_verify_certificate.py
++A	final_decisions/run/geometric_study/3_space_identity.py
++A	final_decisions/run/geometric_study/3_space_identity.txt
++A	final_decisions/run/geometric_study/4_time_layer_v6.patched.py
++A	final_decisions/run/geometric_study/4_time_layer_v6.py
++A	final_decisions/run/geometric_study/6_layer_checks.py
++A	final_decisions/run/geometric_study/config.json
++A	final_decisions/runs.log
++a0af25d | 2026-11-22 12:40:46 +0000 | Claude | final_decisions: circular-shift reference set computed under the locked rule (T_geo 686/1748, T_excl 204/1748)
++
++A	final_decisions/calibration/__pycache__/circular_shift.cpython-313.pyc
++A	final_decisions/calibration/circular_shift.py
++A	final_decisions/calibration/shift_results.json
++9d95571 | 2026-11-22 12:38:57 +0000 | Claude | final_decisions: lock the circular-shift calibration rule before computing it
++
++A	final_decisions/calibration/LOCKED_RULE.json
++c9cfa86 | 2026-11-22 12:21:53 +0000 | Claude | batch9: 8 more files (18 total); 7_policy_checks rerun identical; exclusion audit (217 reproduced, all forced by cardinality); scientific report + PDF
++
++M	batch9_geometric_study/LOG.md
++A	batch9_geometric_study/REPORT.md
++A	batch9_geometric_study/export/REPORT.html
++A	batch9_geometric_study/export/REPORT.pdf
++A	batch9_geometric_study/files/00_INTAKE_LOG.md
++A	batch9_geometric_study/files/01_CHECKLIST.md
++A	batch9_geometric_study/files/02_DECISION_LOG.md
++A	batch9_geometric_study/files/6_layer_checks.py
++A	batch9_geometric_study/files/6_layer_checks.txt
++A	batch9_geometric_study/files/7_policy_checks.py
++A	batch9_geometric_study/files/7_policy_checks.txt
++A	batch9_geometric_study/files/config.json
++A	batch9_geometric_study/rerun/geometric_study/7_policy_checks.txt
++A	investigation8_v6/code/11_exclusion_audit.py
++A	investigation8_v6/out/11_exclusion_audit.json
++4481d19 | 2026-11-22 11:16:59 +0000 | Claude | batch9_geometric_study: 10 files logged and compared; 4_time_layer_v6 new version (per-side threshold, exclusions); 5_dynamics_checks rerun byte-identical
++
++A	batch9_geometric_study/LOG.md
++A	batch9_geometric_study/files/1_hull_certificate.json
++A	batch9_geometric_study/files/1_hull_certificate.py
++A	batch9_geometric_study/files/2_verify_certificate.py
++A	batch9_geometric_study/files/2_verify_certificate.txt
++A	batch9_geometric_study/files/3_space_identity.py
++A	batch9_geometric_study/files/3_space_identity.txt
++A	batch9_geometric_study/files/4_time_layer_v6.py
++A	batch9_geometric_study/files/4_time_layer_v6.txt
++A	batch9_geometric_study/files/5_dynamics_checks.py
++A	batch9_geometric_study/files/5_dynamics_checks.txt
++A	batch9_geometric_study/rerun/geometric_study/5_dynamics_checks.txt
++1a8449d | 2026-11-22 10:53:55 +0000 | Claude | master_synthesis LOG: self-audit - verdict flipped without new evidence; misleading pre-specification claim corrected; stable facts listed
++
++M	master_synthesis/LOG.md
++79d850e | 2026-11-22 10:50:17 +0000 | Claude | master_synthesis: correction - under the owner's multi-layer model hereditary constraints are consistent by definition; decision NOT CASE A, B/C indistinguishable
++
++M	master_synthesis/LOG.md
++M	master_synthesis/MASTER_SYNTHESIS.md
++M	master_synthesis/export/MASTER_SYNTHESIS.html
++M	master_synthesis/export/MASTER_SYNTHESIS.pdf
++2634200 | 2026-11-22 10:38:32 +0000 | Claude | master_synthesis LOG: three decisions resolved by the owner's multi-layer model; verdict undecided
++
++M	master_synthesis/LOG.md
++9fe3d0d | 2026-11-22 10:36:32 +0000 | Claude | master_synthesis LOG: owner's Exact Multi-Layer Reference Model applied - undecided
++
++M	master_synthesis/LOG.md
++887950e | 2026-11-22 10:21:12 +0000 | Claude | master_synthesis: re-examination under strict standards - time coupling undecided/not verifiable with current data; B recommendation withdrawn as a scientific conclusion
++
++M	master_synthesis/LOG.md
++M	master_synthesis/MASTER_SYNTHESIS.md
++M	master_synthesis/export/MASTER_SYNTHESIS.html
++M	master_synthesis/export/MASTER_SYNTHESIS.pdf
++0c604b7 | 2026-11-22 10:05:28 +0000 | Claude | master_synthesis LOG: methodological recommendations on the two open decisions (22 classes + per-side: yes; M=9 cone: no, Wendel/Cover capacity thresholds), with verifiability
++
++M	master_synthesis/LOG.md
++cfe7c5f | 2026-11-22 09:45:57 +0000 | Claude | exports/focused: export of only the requested items (v6 REPORT §5, v5 AUDIT §ח, comparison report+log, v6 code/output pairs with hashes)
++
++A	exports/focused/FOCUSED_EXPORT.pdf
++A	exports/focused/FOCUSED_EXPORT.zip
++A	exports/focused/FOCUSED_RUNS.md
++A	exports/focused/build_focused.py
++A	exports/focused/comparison_v6__COMPARISON.pdf
++A	exports/focused/comparison_v6__LOG.pdf
++A	exports/focused/exports__focused__FOCUSED_RUNS.pdf
++A	exports/focused/files.txt
++A	exports/focused/investigation8_v5_audit__AUDIT.pdf
++A	exports/focused/investigation8_v6__REPORT.pdf
++M	master_synthesis/LOG.md
++33ac9f8 | 2026-11-22 09:39:27 +0000 | Claude | exports: runs ledger (actual runs, hashes, not-run list), all reports and logs as PDF + combined ALL_REPORTS.pdf, zip bundles
++
++A	exports/ALL_REPORTS_AND_LOGS.zip
++A	exports/RUNS_CODE_AND_OUTPUTS.zip
++A	exports/RUNS_LEDGER.md
++A	exports/build_runs_ledger.py
++A	exports/export_all.py
++A	exports/pdf/ALL_REPORTS.html
++A	exports/pdf/ALL_REPORTS.pdf
++A	exports/pdf/comparison_v6__COMPARISON.html
++A	exports/pdf/comparison_v6__COMPARISON.pdf
++A	exports/pdf/comparison_v6__LOG.html
++A	exports/pdf/comparison_v6__LOG.pdf
++A	exports/pdf/exports__RUNS_LEDGER.html
++A	exports/pdf/exports__RUNS_LEDGER.pdf
++A	exports/pdf/geometric_study__LOG.html
++A	exports/pdf/geometric_study__LOG.pdf
++A	exports/pdf/geometric_study__SUMMARY.html
++A	exports/pdf/geometric_study__SUMMARY.pdf
++A	exports/pdf/investigation8_v4__LOG.html
++A	exports/pdf/investigation8_v4__LOG.pdf
++A	exports/pdf/investigation8_v4__SUMMARY.html
++A	exports/pdf/investigation8_v4__SUMMARY.pdf
++A	exports/pdf/investigation8_v4__out__17_REPORT_v4.html
++A	exports/pdf/investigation8_v4__out__17_REPORT_v4.pdf
++A	exports/pdf/investigation8_v5_audit__AUDIT.html
++A	exports/pdf/investigation8_v5_audit__AUDIT.pdf
++A	exports/pdf/investigation8_v5_audit__LOG.html
++A	exports/pdf/investigation8_v5_audit__LOG.pdf
++A	exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.html
++A	exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.pdf
++A	exports/pdf/investigation8_v6__LOG.html
++A	exports/pdf/investigation8_v6__LOG.pdf
++A	exports/pdf/investigation8_v6__REPORT.html
++A	exports/pdf/investigation8_v6__REPORT.pdf
++A	exports/pdf/master_synthesis__CHECKLIST.html
++A	exports/pdf/master_synthesis__CHECKLIST.pdf
++A	exports/pdf/master_synthesis__LOG.html
++A	exports/pdf/master_synthesis__LOG.pdf
++A	exports/pdf/master_synthesis__MASTER_SYNTHESIS.html
++A	exports/pdf/master_synthesis__MASTER_SYNTHESIS.pdf
++A	exports/pdf/simplex_identity__LOG.html
++A	exports/pdf/simplex_identity__LOG.pdf
++A	exports/pdf/simplex_identity_review__LOG.html
++A	exports/pdf/simplex_identity_review__LOG.pdf
++A	exports/pdf/simplex_identity_review__S11_REPORT.html
++A	exports/pdf/simplex_identity_review__S11_REPORT.pdf
++A	exports/pdf/simplex_identity_review__SUMMARY.html
++A	exports/pdf/simplex_identity_review__SUMMARY.pdf
++A	exports/pdf/system_report__LOG.html
++A	exports/pdf/system_report__LOG.pdf
++A	exports/pdf/system_report__REPORT.html
++A	exports/pdf/system_report__REPORT.pdf
++M	master_synthesis/LOG.md
++e75b6c1 | 2026-11-22 06:47:58 +0000 | Claude | master_synthesis: decision per the latest study's rule (section_4_v6 wording): NOT CASE A on 6 constraints, B/C not separable
++
++M	master_synthesis/CHECKLIST.md
++M	master_synthesis/LOG.md
++M	master_synthesis/MASTER_SYNTHESIS.md
++M	master_synthesis/export/MASTER_SYNTHESIS.html
++M	master_synthesis/export/MASTER_SYNTHESIS.pdf
++573baca | 2026-11-22 01:36:04 +0000 | Claude | master_synthesis: fix empty-note formatting in checklist rows
++
++M	master_synthesis/CHECKLIST.md
++8bb8130 | 2026-11-22 01:35:54 +0000 | Claude | master_synthesis: fix T.2 checklist note
++
++M	master_synthesis/CHECKLIST.md
++a00b5f6 | 2026-11-22 01:35:45 +0000 | Claude | master_synthesis: MASTER_SYNTHESIS.md (4+6 layers, status table, 45-identity ledger, bidirectional map, constraint dictionary, candidate space), PDF export; checklist complete
++
++M	master_synthesis/CHECKLIST.md
++M	master_synthesis/LOG.md
++A	master_synthesis/MASTER_SYNTHESIS.md
++D	master_synthesis/code/__pycache__/mark.cpython-313.pyc
++A	master_synthesis/export/MASTER_SYNTHESIS.html
++A	master_synthesis/export/MASTER_SYNTHESIS.pdf
++94f9db5 | 2026-11-22 01:31:26 +0000 | Claude | master_synthesis: checklist marks after verification, ledger and manifest
++
++M	master_synthesis/CHECKLIST.md
++A	master_synthesis/code/__pycache__/mark.cpython-313.pyc
++A	master_synthesis/code/mark.py
++5f2fc28 | 2026-11-22 01:31:06 +0000 | Claude | master_synthesis: S11 claim verification, 45-identity closure ledger, unified manifest; checklist updated
++
++M	master_synthesis/LOG.md
++A	master_synthesis/code/01_verify_S11_claims.py
++A	master_synthesis/code/02_ledger.py
++A	master_synthesis/code/03_manifest.py
++A	master_synthesis/out/01_verify_S11_claims.json
++A	master_synthesis/out/02_ledger.json
++A	master_synthesis/out/03_MANIFEST.json
++7b70c7d | 2026-11-22 01:26:49 +0000 | Claude | master_synthesis: full file inventory (86 uploads/71 contents) and methodology checklist
++
++A	master_synthesis/CHECKLIST.md
++A	master_synthesis/LOG.md
++5ad4376 | 2026-11-22 00:45:24 +0000 | Claude | v6: 10_functional (next state is not a function of coarse state, with or without time input)
++
++M	investigation8_v6/LOG.md
++A	investigation8_v6/code/10_functional.py
++A	investigation8_v6/out/10_functional.json
++32a9142 | 2026-11-22 00:40:22 +0000 | Claude | comparison_v6 LOG: full inventory of the 9 received files, my code/output pairs and the reports (sha256, sizes, roles)
++
++M	comparison_v6/LOG.md
++4cc2a15 | 2026-11-22 00:31:12 +0000 | Claude | comparison_v6: scientific comparison with geometric_study/4_time_layer_v6; v6 09_fine_classes sensitivity (22 classes: 4 cones + 2 separations)
++
++A	comparison_v6/COMPARISON.md
++A	comparison_v6/LOG.md
++A	comparison_v6/other/1_hull_certificate.json
++A	comparison_v6/other/1_hull_certificate.py
++A	comparison_v6/other/2_verify_certificate.py
++A	comparison_v6/other/2_verify_certificate.txt
++A	comparison_v6/other/3_space_identity.py
++A	comparison_v6/other/3_space_identity.txt
++A	comparison_v6/other/4_time_layer_v6.py
++A	comparison_v6/other/4_time_layer_v6.txt
++A	comparison_v6/other/config.json
++M	investigation8_v6/LOG.md
++A	investigation8_v6/code/09_fine_classes.py
++A	investigation8_v6/out/09_fine_classes.json
++aad8988 | 2026-11-22 00:17:10 +0000 | Claude | v6: owner's gate rule (08_gate, verdict A; 2 borderline items documented); v5 audit: batch 4, code 11 rerun 336/336, 07-14 complete
++
++M	investigation8_v5_audit/AUDIT.md
++M	investigation8_v5_audit/LOG.md
++A	investigation8_v5_audit/agent_code/11_cells_fibers_rho.py
++A	investigation8_v5_audit/batch4/01_states.csv
++A	investigation8_v5_audit/batch4/04_time_classes.json
++M	investigation8_v5_audit/code/compare_rerun.py
++M	investigation8_v5_audit/out/compare_rerun.json
++A	investigation8_v5_audit/rerun/code/11_cells_fibers_rho.py
++D	investigation8_v5_audit/rerun/code/__pycache__/08_hulls_barycenter.cpython-313.pyc
++A	investigation8_v5_audit/rerun/out/11_cells_fibers_rho.json
++A	investigation8_v5_audit/rerun/out11.log
++M	investigation8_v6/LOG.md
++M	investigation8_v6/REPORT.md
++A	investigation8_v6/code/08_gate.py
++A	investigation8_v6/out/08_gate.json
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__fervent-bell-fnpcy4__FILES.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__fervent-bell-fnpcy4__FILES.txt
+new file mode 100644
+index 0000000..e2a149c
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__fervent-bell-fnpcy4__FILES.txt
+@@ -0,0 +1,149 @@
++./.gitignore
++./batch9_geometric_study/LOG.md
++./batch9_geometric_study/REPORT.md
++./batch9_geometric_study/export/REPORT.html
++./batch9_geometric_study/export/REPORT.pdf
++./batch9_geometric_study/files/00_INTAKE_LOG.md
++./batch9_geometric_study/files/01_CHECKLIST.md
++./batch9_geometric_study/files/02_DECISION_LOG.md
++./batch9_geometric_study/files/1_hull_certificate.json
++./batch9_geometric_study/files/1_hull_certificate.py
++./batch9_geometric_study/files/2_verify_certificate.py
++./batch9_geometric_study/files/2_verify_certificate.txt
++./batch9_geometric_study/files/3_space_identity.py
++./batch9_geometric_study/files/3_space_identity.txt
++./batch9_geometric_study/files/4_time_layer_v6.py
++./batch9_geometric_study/files/4_time_layer_v6.txt
++./batch9_geometric_study/files/5_dynamics_checks.py
++./batch9_geometric_study/files/5_dynamics_checks.txt
++./batch9_geometric_study/files/6_layer_checks.py
++./batch9_geometric_study/files/6_layer_checks.txt
++./batch9_geometric_study/files/7_policy_checks.py
++./batch9_geometric_study/files/7_policy_checks.txt
++./batch9_geometric_study/files/config.json
++./batch9_geometric_study/rerun/geometric_study/5_dynamics_checks.txt
++./batch9_geometric_study/rerun/geometric_study/7_policy_checks.txt
++./comparison_v6/COMPARISON.md
++./comparison_v6/LOG.md
++./comparison_v6/other/1_hull_certificate.json
++./comparison_v6/other/1_hull_certificate.py
++./comparison_v6/other/2_verify_certificate.py
++./comparison_v6/other/2_verify_certificate.txt
++./comparison_v6/other/3_space_identity.py
++./comparison_v6/other/3_space_identity.txt
++./comparison_v6/other/4_time_layer_v6.py
++./comparison_v6/other/4_time_layer_v6.txt
++./comparison_v6/other/config.json
++./exports/ALL_REPORTS_AND_LOGS.zip
++./exports/RUNS_CODE_AND_OUTPUTS.zip
++./exports/RUNS_LEDGER.md
++./exports/build_runs_ledger.py
++./exports/export_all.py
++./exports/focused/FOCUSED_EXPORT.pdf
++./exports/focused/FOCUSED_EXPORT.zip
++./exports/focused/FOCUSED_RUNS.md
++./exports/focused/build_focused.py
++./exports/focused/comparison_v6__COMPARISON.pdf
++./exports/focused/comparison_v6__LOG.pdf
++./exports/focused/exports__focused__FOCUSED_RUNS.pdf
++./exports/focused/files.txt
++./exports/focused/investigation8_v5_audit__AUDIT.pdf
++./exports/focused/investigation8_v6__REPORT.pdf
++./exports/pdf/ALL_REPORTS.html
++./exports/pdf/ALL_REPORTS.pdf
++./exports/pdf/comparison_v6__COMPARISON.html
++./exports/pdf/comparison_v6__COMPARISON.pdf
++./exports/pdf/comparison_v6__LOG.html
++./exports/pdf/comparison_v6__LOG.pdf
++./exports/pdf/exports__RUNS_LEDGER.html
++./exports/pdf/exports__RUNS_LEDGER.pdf
++./exports/pdf/geometric_study__LOG.html
++./exports/pdf/geometric_study__LOG.pdf
++./exports/pdf/geometric_study__SUMMARY.html
++./exports/pdf/geometric_study__SUMMARY.pdf
++./exports/pdf/investigation8_v4__LOG.html
++./exports/pdf/investigation8_v4__LOG.pdf
++./exports/pdf/investigation8_v4__SUMMARY.html
++./exports/pdf/investigation8_v4__SUMMARY.pdf
++./exports/pdf/investigation8_v4__out__17_REPORT_v4.html
++./exports/pdf/investigation8_v4__out__17_REPORT_v4.pdf
++./exports/pdf/investigation8_v5_audit__AUDIT.html
++./exports/pdf/investigation8_v5_audit__AUDIT.pdf
++./exports/pdf/investigation8_v5_audit__LOG.html
++./exports/pdf/investigation8_v5_audit__LOG.pdf
++./exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.html
++./exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.pdf
++./exports/pdf/investigation8_v6__LOG.html
++./exports/pdf/investigation8_v6__LOG.pdf
++./exports/pdf/investigation8_v6__REPORT.html
++./exports/pdf/investigation8_v6__REPORT.pdf
++./exports/pdf/master_synthesis__CHECKLIST.html
++./exports/pdf/master_synthesis__CHECKLIST.pdf
++./exports/pdf/master_synthesis__LOG.html
++./exports/pdf/master_synthesis__LOG.pdf
++./exports/pdf/master_synthesis__MASTER_SYNTHESIS.html
++./exports/pdf/master_synthesis__MASTER_SYNTHESIS.pdf
++./exports/pdf/simplex_identity__LOG.html
++./exports/pdf/simplex_identity__LOG.pdf
++./exports/pdf/simplex_identity_review__LOG.html
++./exports/pdf/simplex_identity_review__LOG.pdf
++./exports/pdf/simplex_identity_review__S11_REPORT.html
++./exports/pdf/simplex_identity_review__S11_REPORT.pdf
++./exports/pdf/simplex_identity_review__SUMMARY.html
++./exports/pdf/simplex_identity_review__SUMMARY.pdf
++./exports/pdf/system_report__LOG.html
++./exports/pdf/system_report__LOG.pdf
++./exports/pdf/system_report__REPORT.html
++./exports/pdf/system_report__REPORT.pdf
++./final_decisions/STATUS.md
++./final_decisions/calibration/LOCKED_RULE.json
++./final_decisions/calibration/__pycache__/circular_shift.cpython-313.pyc
++./final_decisions/calibration/circular_shift.py
++./final_decisions/calibration/shift_results.json
++./final_decisions/delivered_1_hull_certificate.json
++./final_decisions/run/R1/data/jspreadsheet.xlsx
++./final_decisions/run/geometric_study/1_hull_certificate.delivered.json
++./final_decisions/run/geometric_study/1_hull_certificate.json
++./final_decisions/run/geometric_study/1_hull_certificate.py
++./final_decisions/run/geometric_study/2_verify_certificate.py
++./final_decisions/run/geometric_study/2_verify_certificate.txt
++./final_decisions/run/geometric_study/3_space_identity.py
++./final_decisions/run/geometric_study/3_space_identity.txt
++./final_decisions/run/geometric_study/4_time_layer_v6.patched.py
++./final_decisions/run/geometric_study/4_time_layer_v6.py
++./final_decisions/run/geometric_study/6_layer_checks.py
++./final_decisions/run/geometric_study/6_layer_checks.txt
++./final_decisions/run/geometric_study/config.json
++./final_decisions/runs.log
++./investigation8_v5_audit/AUDIT.md
++./investigation8_v5_audit/LOG.md
++./investigation8_v5_audit/agent_code/11_cells_fibers_rho.py
++./investigation8_v5_audit/batch4/01_states.csv
++./investigation8_v5_audit/batch4/04_time_classes.json
++./investigation8_v5_audit/code/compare_rerun.py
++./investigation8_v5_audit/out/compare_rerun.json
++./investigation8_v5_audit/rerun/code/11_cells_fibers_rho.py
++./investigation8_v5_audit/rerun/out/11_cells_fibers_rho.json
++./investigation8_v5_audit/rerun/out11.log
++./investigation8_v6/LOG.md
++./investigation8_v6/REPORT.md
++./investigation8_v6/code/08_gate.py
++./investigation8_v6/code/09_fine_classes.py
++./investigation8_v6/code/10_functional.py
++./investigation8_v6/code/11_exclusion_audit.py
++./investigation8_v6/out/08_gate.json
++./investigation8_v6/out/09_fine_classes.json
++./investigation8_v6/out/10_functional.json
++./investigation8_v6/out/11_exclusion_audit.json
++./master_synthesis/CHECKLIST.md
++./master_synthesis/LOG.md
++./master_synthesis/MASTER_SYNTHESIS.md
++./master_synthesis/code/01_verify_S11_claims.py
++./master_synthesis/code/02_ledger.py
++./master_synthesis/code/03_manifest.py
++./master_synthesis/code/mark.py
++./master_synthesis/export/MASTER_SYNTHESIS.html
++./master_synthesis/export/MASTER_SYNTHESIS.pdf
++./master_synthesis/out/01_verify_S11_claims.json
++./master_synthesis/out/02_ledger.json
++./master_synthesis/out/03_MANIFEST.json
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__three-agents-system-analysis-23x08h__COMMITS.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__three-agents-system-analysis-23x08h__COMMITS.txt
+new file mode 100644
+index 0000000..60dcd3c
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__three-agents-system-analysis-23x08h__COMMITS.txt
+@@ -0,0 +1,233 @@
++5b384f1 | 2026-11-22 12:45:08 +0000 | Claude | final_decisions: status report (codes 3, 6 rerun on raw data identical; calibration done; 2, 4, 1 running)
++
++A	final_decisions/STATUS.md
++A	final_decisions/run/geometric_study/2_verify_certificate.txt
++M	final_decisions/run/geometric_study/3_space_identity.txt
++A	final_decisions/run/geometric_study/6_layer_checks.txt
++M	final_decisions/runs.log
++96578ac | 2026-11-22 12:41:13 +0000 | Claude | final_decisions: rerun setup on the raw data (xlsx sha 92ef2eb4...), documented patch for archive quotes, run log in progress
++
++A	.gitignore
++A	final_decisions/delivered_1_hull_certificate.json
++A	final_decisions/run/R1/data/jspreadsheet.xlsx
++A	final_decisions/run/geometric_study/1_hull_certificate.delivered.json
++A	final_decisions/run/geometric_study/1_hull_certificate.json
++A	final_decisions/run/geometric_study/1_hull_certificate.py
++A	final_decisions/run/geometric_study/2_verify_certificate.py
++A	final_decisions/run/geometric_study/3_space_identity.py
++A	final_decisions/run/geometric_study/3_space_identity.txt
++A	final_decisions/run/geometric_study/4_time_layer_v6.patched.py
++A	final_decisions/run/geometric_study/4_time_layer_v6.py
++A	final_decisions/run/geometric_study/6_layer_checks.py
++A	final_decisions/run/geometric_study/config.json
++A	final_decisions/runs.log
++a0af25d | 2026-11-22 12:40:46 +0000 | Claude | final_decisions: circular-shift reference set computed under the locked rule (T_geo 686/1748, T_excl 204/1748)
++
++A	final_decisions/calibration/__pycache__/circular_shift.cpython-313.pyc
++A	final_decisions/calibration/circular_shift.py
++A	final_decisions/calibration/shift_results.json
++9d95571 | 2026-11-22 12:38:57 +0000 | Claude | final_decisions: lock the circular-shift calibration rule before computing it
++
++A	final_decisions/calibration/LOCKED_RULE.json
++c9cfa86 | 2026-11-22 12:21:53 +0000 | Claude | batch9: 8 more files (18 total); 7_policy_checks rerun identical; exclusion audit (217 reproduced, all forced by cardinality); scientific report + PDF
++
++M	batch9_geometric_study/LOG.md
++A	batch9_geometric_study/REPORT.md
++A	batch9_geometric_study/export/REPORT.html
++A	batch9_geometric_study/export/REPORT.pdf
++A	batch9_geometric_study/files/00_INTAKE_LOG.md
++A	batch9_geometric_study/files/01_CHECKLIST.md
++A	batch9_geometric_study/files/02_DECISION_LOG.md
++A	batch9_geometric_study/files/6_layer_checks.py
++A	batch9_geometric_study/files/6_layer_checks.txt
++A	batch9_geometric_study/files/7_policy_checks.py
++A	batch9_geometric_study/files/7_policy_checks.txt
++A	batch9_geometric_study/files/config.json
++A	batch9_geometric_study/rerun/geometric_study/7_policy_checks.txt
++A	investigation8_v6/code/11_exclusion_audit.py
++A	investigation8_v6/out/11_exclusion_audit.json
++4481d19 | 2026-11-22 11:16:59 +0000 | Claude | batch9_geometric_study: 10 files logged and compared; 4_time_layer_v6 new version (per-side threshold, exclusions); 5_dynamics_checks rerun byte-identical
++
++A	batch9_geometric_study/LOG.md
++A	batch9_geometric_study/files/1_hull_certificate.json
++A	batch9_geometric_study/files/1_hull_certificate.py
++A	batch9_geometric_study/files/2_verify_certificate.py
++A	batch9_geometric_study/files/2_verify_certificate.txt
++A	batch9_geometric_study/files/3_space_identity.py
++A	batch9_geometric_study/files/3_space_identity.txt
++A	batch9_geometric_study/files/4_time_layer_v6.py
++A	batch9_geometric_study/files/4_time_layer_v6.txt
++A	batch9_geometric_study/files/5_dynamics_checks.py
++A	batch9_geometric_study/files/5_dynamics_checks.txt
++A	batch9_geometric_study/rerun/geometric_study/5_dynamics_checks.txt
++1a8449d | 2026-11-22 10:53:55 +0000 | Claude | master_synthesis LOG: self-audit - verdict flipped without new evidence; misleading pre-specification claim corrected; stable facts listed
++
++M	master_synthesis/LOG.md
++79d850e | 2026-11-22 10:50:17 +0000 | Claude | master_synthesis: correction - under the owner's multi-layer model hereditary constraints are consistent by definition; decision NOT CASE A, B/C indistinguishable
++
++M	master_synthesis/LOG.md
++M	master_synthesis/MASTER_SYNTHESIS.md
++M	master_synthesis/export/MASTER_SYNTHESIS.html
++M	master_synthesis/export/MASTER_SYNTHESIS.pdf
++2634200 | 2026-11-22 10:38:32 +0000 | Claude | master_synthesis LOG: three decisions resolved by the owner's multi-layer model; verdict undecided
++
++M	master_synthesis/LOG.md
++9fe3d0d | 2026-11-22 10:36:32 +0000 | Claude | master_synthesis LOG: owner's Exact Multi-Layer Reference Model applied - undecided
++
++M	master_synthesis/LOG.md
++887950e | 2026-11-22 10:21:12 +0000 | Claude | master_synthesis: re-examination under strict standards - time coupling undecided/not verifiable with current data; B recommendation withdrawn as a scientific conclusion
++
++M	master_synthesis/LOG.md
++M	master_synthesis/MASTER_SYNTHESIS.md
++M	master_synthesis/export/MASTER_SYNTHESIS.html
++M	master_synthesis/export/MASTER_SYNTHESIS.pdf
++0c604b7 | 2026-11-22 10:05:28 +0000 | Claude | master_synthesis LOG: methodological recommendations on the two open decisions (22 classes + per-side: yes; M=9 cone: no, Wendel/Cover capacity thresholds), with verifiability
++
++M	master_synthesis/LOG.md
++cfe7c5f | 2026-11-22 09:45:57 +0000 | Claude | exports/focused: export of only the requested items (v6 REPORT §5, v5 AUDIT §ח, comparison report+log, v6 code/output pairs with hashes)
++
++A	exports/focused/FOCUSED_EXPORT.pdf
++A	exports/focused/FOCUSED_EXPORT.zip
++A	exports/focused/FOCUSED_RUNS.md
++A	exports/focused/build_focused.py
++A	exports/focused/comparison_v6__COMPARISON.pdf
++A	exports/focused/comparison_v6__LOG.pdf
++A	exports/focused/exports__focused__FOCUSED_RUNS.pdf
++A	exports/focused/files.txt
++A	exports/focused/investigation8_v5_audit__AUDIT.pdf
++A	exports/focused/investigation8_v6__REPORT.pdf
++M	master_synthesis/LOG.md
++33ac9f8 | 2026-11-22 09:39:27 +0000 | Claude | exports: runs ledger (actual runs, hashes, not-run list), all reports and logs as PDF + combined ALL_REPORTS.pdf, zip bundles
++
++A	exports/ALL_REPORTS_AND_LOGS.zip
++A	exports/RUNS_CODE_AND_OUTPUTS.zip
++A	exports/RUNS_LEDGER.md
++A	exports/build_runs_ledger.py
++A	exports/export_all.py
++A	exports/pdf/ALL_REPORTS.html
++A	exports/pdf/ALL_REPORTS.pdf
++A	exports/pdf/comparison_v6__COMPARISON.html
++A	exports/pdf/comparison_v6__COMPARISON.pdf
++A	exports/pdf/comparison_v6__LOG.html
++A	exports/pdf/comparison_v6__LOG.pdf
++A	exports/pdf/exports__RUNS_LEDGER.html
++A	exports/pdf/exports__RUNS_LEDGER.pdf
++A	exports/pdf/geometric_study__LOG.html
++A	exports/pdf/geometric_study__LOG.pdf
++A	exports/pdf/geometric_study__SUMMARY.html
++A	exports/pdf/geometric_study__SUMMARY.pdf
++A	exports/pdf/investigation8_v4__LOG.html
++A	exports/pdf/investigation8_v4__LOG.pdf
++A	exports/pdf/investigation8_v4__SUMMARY.html
++A	exports/pdf/investigation8_v4__SUMMARY.pdf
++A	exports/pdf/investigation8_v4__out__17_REPORT_v4.html
++A	exports/pdf/investigation8_v4__out__17_REPORT_v4.pdf
++A	exports/pdf/investigation8_v5_audit__AUDIT.html
++A	exports/pdf/investigation8_v5_audit__AUDIT.pdf
++A	exports/pdf/investigation8_v5_audit__LOG.html
++A	exports/pdf/investigation8_v5_audit__LOG.pdf
++A	exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.html
++A	exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.pdf
++A	exports/pdf/investigation8_v6__LOG.html
++A	exports/pdf/investigation8_v6__LOG.pdf
++A	exports/pdf/investigation8_v6__REPORT.html
++A	exports/pdf/investigation8_v6__REPORT.pdf
++A	exports/pdf/master_synthesis__CHECKLIST.html
++A	exports/pdf/master_synthesis__CHECKLIST.pdf
++A	exports/pdf/master_synthesis__LOG.html
++A	exports/pdf/master_synthesis__LOG.pdf
++A	exports/pdf/master_synthesis__MASTER_SYNTHESIS.html
++A	exports/pdf/master_synthesis__MASTER_SYNTHESIS.pdf
++A	exports/pdf/simplex_identity__LOG.html
++A	exports/pdf/simplex_identity__LOG.pdf
++A	exports/pdf/simplex_identity_review__LOG.html
++A	exports/pdf/simplex_identity_review__LOG.pdf
++A	exports/pdf/simplex_identity_review__S11_REPORT.html
++A	exports/pdf/simplex_identity_review__S11_REPORT.pdf
++A	exports/pdf/simplex_identity_review__SUMMARY.html
++A	exports/pdf/simplex_identity_review__SUMMARY.pdf
++A	exports/pdf/system_report__LOG.html
++A	exports/pdf/system_report__LOG.pdf
++A	exports/pdf/system_report__REPORT.html
++A	exports/pdf/system_report__REPORT.pdf
++M	master_synthesis/LOG.md
++e75b6c1 | 2026-11-22 06:47:58 +0000 | Claude | master_synthesis: decision per the latest study's rule (section_4_v6 wording): NOT CASE A on 6 constraints, B/C not separable
++
++M	master_synthesis/CHECKLIST.md
++M	master_synthesis/LOG.md
++M	master_synthesis/MASTER_SYNTHESIS.md
++M	master_synthesis/export/MASTER_SYNTHESIS.html
++M	master_synthesis/export/MASTER_SYNTHESIS.pdf
++573baca | 2026-11-22 01:36:04 +0000 | Claude | master_synthesis: fix empty-note formatting in checklist rows
++
++M	master_synthesis/CHECKLIST.md
++8bb8130 | 2026-11-22 01:35:54 +0000 | Claude | master_synthesis: fix T.2 checklist note
++
++M	master_synthesis/CHECKLIST.md
++a00b5f6 | 2026-11-22 01:35:45 +0000 | Claude | master_synthesis: MASTER_SYNTHESIS.md (4+6 layers, status table, 45-identity ledger, bidirectional map, constraint dictionary, candidate space), PDF export; checklist complete
++
++M	master_synthesis/CHECKLIST.md
++M	master_synthesis/LOG.md
++A	master_synthesis/MASTER_SYNTHESIS.md
++D	master_synthesis/code/__pycache__/mark.cpython-313.pyc
++A	master_synthesis/export/MASTER_SYNTHESIS.html
++A	master_synthesis/export/MASTER_SYNTHESIS.pdf
++94f9db5 | 2026-11-22 01:31:26 +0000 | Claude | master_synthesis: checklist marks after verification, ledger and manifest
++
++M	master_synthesis/CHECKLIST.md
++A	master_synthesis/code/__pycache__/mark.cpython-313.pyc
++A	master_synthesis/code/mark.py
++5f2fc28 | 2026-11-22 01:31:06 +0000 | Claude | master_synthesis: S11 claim verification, 45-identity closure ledger, unified manifest; checklist updated
++
++M	master_synthesis/LOG.md
++A	master_synthesis/code/01_verify_S11_claims.py
++A	master_synthesis/code/02_ledger.py
++A	master_synthesis/code/03_manifest.py
++A	master_synthesis/out/01_verify_S11_claims.json
++A	master_synthesis/out/02_ledger.json
++A	master_synthesis/out/03_MANIFEST.json
++7b70c7d | 2026-11-22 01:26:49 +0000 | Claude | master_synthesis: full file inventory (86 uploads/71 contents) and methodology checklist
++
++A	master_synthesis/CHECKLIST.md
++A	master_synthesis/LOG.md
++5ad4376 | 2026-11-22 00:45:24 +0000 | Claude | v6: 10_functional (next state is not a function of coarse state, with or without time input)
++
++M	investigation8_v6/LOG.md
++A	investigation8_v6/code/10_functional.py
++A	investigation8_v6/out/10_functional.json
++32a9142 | 2026-11-22 00:40:22 +0000 | Claude | comparison_v6 LOG: full inventory of the 9 received files, my code/output pairs and the reports (sha256, sizes, roles)
++
++M	comparison_v6/LOG.md
++4cc2a15 | 2026-11-22 00:31:12 +0000 | Claude | comparison_v6: scientific comparison with geometric_study/4_time_layer_v6; v6 09_fine_classes sensitivity (22 classes: 4 cones + 2 separations)
++
++A	comparison_v6/COMPARISON.md
++A	comparison_v6/LOG.md
++A	comparison_v6/other/1_hull_certificate.json
++A	comparison_v6/other/1_hull_certificate.py
++A	comparison_v6/other/2_verify_certificate.py
++A	comparison_v6/other/2_verify_certificate.txt
++A	comparison_v6/other/3_space_identity.py
++A	comparison_v6/other/3_space_identity.txt
++A	comparison_v6/other/4_time_layer_v6.py
++A	comparison_v6/other/4_time_layer_v6.txt
++A	comparison_v6/other/config.json
++M	investigation8_v6/LOG.md
++A	investigation8_v6/code/09_fine_classes.py
++A	investigation8_v6/out/09_fine_classes.json
++aad8988 | 2026-11-22 00:17:10 +0000 | Claude | v6: owner's gate rule (08_gate, verdict A; 2 borderline items documented); v5 audit: batch 4, code 11 rerun 336/336, 07-14 complete
++
++M	investigation8_v5_audit/AUDIT.md
++M	investigation8_v5_audit/LOG.md
++A	investigation8_v5_audit/agent_code/11_cells_fibers_rho.py
++A	investigation8_v5_audit/batch4/01_states.csv
++A	investigation8_v5_audit/batch4/04_time_classes.json
++M	investigation8_v5_audit/code/compare_rerun.py
++M	investigation8_v5_audit/out/compare_rerun.json
++A	investigation8_v5_audit/rerun/code/11_cells_fibers_rho.py
++D	investigation8_v5_audit/rerun/code/__pycache__/08_hulls_barycenter.cpython-313.pyc
++A	investigation8_v5_audit/rerun/out/11_cells_fibers_rho.json
++A	investigation8_v5_audit/rerun/out11.log
++M	investigation8_v6/LOG.md
++M	investigation8_v6/REPORT.md
++A	investigation8_v6/code/08_gate.py
++A	investigation8_v6/out/08_gate.json
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__three-agents-system-analysis-23x08h__FILES.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__three-agents-system-analysis-23x08h__FILES.txt
+new file mode 100644
+index 0000000..e2a149c
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__claude__three-agents-system-analysis-23x08h__FILES.txt
+@@ -0,0 +1,149 @@
++./.gitignore
++./batch9_geometric_study/LOG.md
++./batch9_geometric_study/REPORT.md
++./batch9_geometric_study/export/REPORT.html
++./batch9_geometric_study/export/REPORT.pdf
++./batch9_geometric_study/files/00_INTAKE_LOG.md
++./batch9_geometric_study/files/01_CHECKLIST.md
++./batch9_geometric_study/files/02_DECISION_LOG.md
++./batch9_geometric_study/files/1_hull_certificate.json
++./batch9_geometric_study/files/1_hull_certificate.py
++./batch9_geometric_study/files/2_verify_certificate.py
++./batch9_geometric_study/files/2_verify_certificate.txt
++./batch9_geometric_study/files/3_space_identity.py
++./batch9_geometric_study/files/3_space_identity.txt
++./batch9_geometric_study/files/4_time_layer_v6.py
++./batch9_geometric_study/files/4_time_layer_v6.txt
++./batch9_geometric_study/files/5_dynamics_checks.py
++./batch9_geometric_study/files/5_dynamics_checks.txt
++./batch9_geometric_study/files/6_layer_checks.py
++./batch9_geometric_study/files/6_layer_checks.txt
++./batch9_geometric_study/files/7_policy_checks.py
++./batch9_geometric_study/files/7_policy_checks.txt
++./batch9_geometric_study/files/config.json
++./batch9_geometric_study/rerun/geometric_study/5_dynamics_checks.txt
++./batch9_geometric_study/rerun/geometric_study/7_policy_checks.txt
++./comparison_v6/COMPARISON.md
++./comparison_v6/LOG.md
++./comparison_v6/other/1_hull_certificate.json
++./comparison_v6/other/1_hull_certificate.py
++./comparison_v6/other/2_verify_certificate.py
++./comparison_v6/other/2_verify_certificate.txt
++./comparison_v6/other/3_space_identity.py
++./comparison_v6/other/3_space_identity.txt
++./comparison_v6/other/4_time_layer_v6.py
++./comparison_v6/other/4_time_layer_v6.txt
++./comparison_v6/other/config.json
++./exports/ALL_REPORTS_AND_LOGS.zip
++./exports/RUNS_CODE_AND_OUTPUTS.zip
++./exports/RUNS_LEDGER.md
++./exports/build_runs_ledger.py
++./exports/export_all.py
++./exports/focused/FOCUSED_EXPORT.pdf
++./exports/focused/FOCUSED_EXPORT.zip
++./exports/focused/FOCUSED_RUNS.md
++./exports/focused/build_focused.py
++./exports/focused/comparison_v6__COMPARISON.pdf
++./exports/focused/comparison_v6__LOG.pdf
++./exports/focused/exports__focused__FOCUSED_RUNS.pdf
++./exports/focused/files.txt
++./exports/focused/investigation8_v5_audit__AUDIT.pdf
++./exports/focused/investigation8_v6__REPORT.pdf
++./exports/pdf/ALL_REPORTS.html
++./exports/pdf/ALL_REPORTS.pdf
++./exports/pdf/comparison_v6__COMPARISON.html
++./exports/pdf/comparison_v6__COMPARISON.pdf
++./exports/pdf/comparison_v6__LOG.html
++./exports/pdf/comparison_v6__LOG.pdf
++./exports/pdf/exports__RUNS_LEDGER.html
++./exports/pdf/exports__RUNS_LEDGER.pdf
++./exports/pdf/geometric_study__LOG.html
++./exports/pdf/geometric_study__LOG.pdf
++./exports/pdf/geometric_study__SUMMARY.html
++./exports/pdf/geometric_study__SUMMARY.pdf
++./exports/pdf/investigation8_v4__LOG.html
++./exports/pdf/investigation8_v4__LOG.pdf
++./exports/pdf/investigation8_v4__SUMMARY.html
++./exports/pdf/investigation8_v4__SUMMARY.pdf
++./exports/pdf/investigation8_v4__out__17_REPORT_v4.html
++./exports/pdf/investigation8_v4__out__17_REPORT_v4.pdf
++./exports/pdf/investigation8_v5_audit__AUDIT.html
++./exports/pdf/investigation8_v5_audit__AUDIT.pdf
++./exports/pdf/investigation8_v5_audit__LOG.html
++./exports/pdf/investigation8_v5_audit__LOG.pdf
++./exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.html
++./exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.pdf
++./exports/pdf/investigation8_v6__LOG.html
++./exports/pdf/investigation8_v6__LOG.pdf
++./exports/pdf/investigation8_v6__REPORT.html
++./exports/pdf/investigation8_v6__REPORT.pdf
++./exports/pdf/master_synthesis__CHECKLIST.html
++./exports/pdf/master_synthesis__CHECKLIST.pdf
++./exports/pdf/master_synthesis__LOG.html
++./exports/pdf/master_synthesis__LOG.pdf
++./exports/pdf/master_synthesis__MASTER_SYNTHESIS.html
++./exports/pdf/master_synthesis__MASTER_SYNTHESIS.pdf
++./exports/pdf/simplex_identity__LOG.html
++./exports/pdf/simplex_identity__LOG.pdf
++./exports/pdf/simplex_identity_review__LOG.html
++./exports/pdf/simplex_identity_review__LOG.pdf
++./exports/pdf/simplex_identity_review__S11_REPORT.html
++./exports/pdf/simplex_identity_review__S11_REPORT.pdf
++./exports/pdf/simplex_identity_review__SUMMARY.html
++./exports/pdf/simplex_identity_review__SUMMARY.pdf
++./exports/pdf/system_report__LOG.html
++./exports/pdf/system_report__LOG.pdf
++./exports/pdf/system_report__REPORT.html
++./exports/pdf/system_report__REPORT.pdf
++./final_decisions/STATUS.md
++./final_decisions/calibration/LOCKED_RULE.json
++./final_decisions/calibration/__pycache__/circular_shift.cpython-313.pyc
++./final_decisions/calibration/circular_shift.py
++./final_decisions/calibration/shift_results.json
++./final_decisions/delivered_1_hull_certificate.json
++./final_decisions/run/R1/data/jspreadsheet.xlsx
++./final_decisions/run/geometric_study/1_hull_certificate.delivered.json
++./final_decisions/run/geometric_study/1_hull_certificate.json
++./final_decisions/run/geometric_study/1_hull_certificate.py
++./final_decisions/run/geometric_study/2_verify_certificate.py
++./final_decisions/run/geometric_study/2_verify_certificate.txt
++./final_decisions/run/geometric_study/3_space_identity.py
++./final_decisions/run/geometric_study/3_space_identity.txt
++./final_decisions/run/geometric_study/4_time_layer_v6.patched.py
++./final_decisions/run/geometric_study/4_time_layer_v6.py
++./final_decisions/run/geometric_study/6_layer_checks.py
++./final_decisions/run/geometric_study/6_layer_checks.txt
++./final_decisions/run/geometric_study/config.json
++./final_decisions/runs.log
++./investigation8_v5_audit/AUDIT.md
++./investigation8_v5_audit/LOG.md
++./investigation8_v5_audit/agent_code/11_cells_fibers_rho.py
++./investigation8_v5_audit/batch4/01_states.csv
++./investigation8_v5_audit/batch4/04_time_classes.json
++./investigation8_v5_audit/code/compare_rerun.py
++./investigation8_v5_audit/out/compare_rerun.json
++./investigation8_v5_audit/rerun/code/11_cells_fibers_rho.py
++./investigation8_v5_audit/rerun/out/11_cells_fibers_rho.json
++./investigation8_v5_audit/rerun/out11.log
++./investigation8_v6/LOG.md
++./investigation8_v6/REPORT.md
++./investigation8_v6/code/08_gate.py
++./investigation8_v6/code/09_fine_classes.py
++./investigation8_v6/code/10_functional.py
++./investigation8_v6/code/11_exclusion_audit.py
++./investigation8_v6/out/08_gate.json
++./investigation8_v6/out/09_fine_classes.json
++./investigation8_v6/out/10_functional.json
++./investigation8_v6/out/11_exclusion_audit.json
++./master_synthesis/CHECKLIST.md
++./master_synthesis/LOG.md
++./master_synthesis/MASTER_SYNTHESIS.md
++./master_synthesis/code/01_verify_S11_claims.py
++./master_synthesis/code/02_ledger.py
++./master_synthesis/code/03_manifest.py
++./master_synthesis/code/mark.py
++./master_synthesis/export/MASTER_SYNTHESIS.html
++./master_synthesis/export/MASTER_SYNTHESIS.pdf
++./master_synthesis/out/01_verify_S11_claims.json
++./master_synthesis/out/02_ledger.json
++./master_synthesis/out/03_MANIFEST.json
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__pm8w4q__COMMITS.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__pm8w4q__COMMITS.txt
+new file mode 100644
+index 0000000..60dcd3c
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__pm8w4q__COMMITS.txt
+@@ -0,0 +1,233 @@
++5b384f1 | 2026-11-22 12:45:08 +0000 | Claude | final_decisions: status report (codes 3, 6 rerun on raw data identical; calibration done; 2, 4, 1 running)
++
++A	final_decisions/STATUS.md
++A	final_decisions/run/geometric_study/2_verify_certificate.txt
++M	final_decisions/run/geometric_study/3_space_identity.txt
++A	final_decisions/run/geometric_study/6_layer_checks.txt
++M	final_decisions/runs.log
++96578ac | 2026-11-22 12:41:13 +0000 | Claude | final_decisions: rerun setup on the raw data (xlsx sha 92ef2eb4...), documented patch for archive quotes, run log in progress
++
++A	.gitignore
++A	final_decisions/delivered_1_hull_certificate.json
++A	final_decisions/run/R1/data/jspreadsheet.xlsx
++A	final_decisions/run/geometric_study/1_hull_certificate.delivered.json
++A	final_decisions/run/geometric_study/1_hull_certificate.json
++A	final_decisions/run/geometric_study/1_hull_certificate.py
++A	final_decisions/run/geometric_study/2_verify_certificate.py
++A	final_decisions/run/geometric_study/3_space_identity.py
++A	final_decisions/run/geometric_study/3_space_identity.txt
++A	final_decisions/run/geometric_study/4_time_layer_v6.patched.py
++A	final_decisions/run/geometric_study/4_time_layer_v6.py
++A	final_decisions/run/geometric_study/6_layer_checks.py
++A	final_decisions/run/geometric_study/config.json
++A	final_decisions/runs.log
++a0af25d | 2026-11-22 12:40:46 +0000 | Claude | final_decisions: circular-shift reference set computed under the locked rule (T_geo 686/1748, T_excl 204/1748)
++
++A	final_decisions/calibration/__pycache__/circular_shift.cpython-313.pyc
++A	final_decisions/calibration/circular_shift.py
++A	final_decisions/calibration/shift_results.json
++9d95571 | 2026-11-22 12:38:57 +0000 | Claude | final_decisions: lock the circular-shift calibration rule before computing it
++
++A	final_decisions/calibration/LOCKED_RULE.json
++c9cfa86 | 2026-11-22 12:21:53 +0000 | Claude | batch9: 8 more files (18 total); 7_policy_checks rerun identical; exclusion audit (217 reproduced, all forced by cardinality); scientific report + PDF
++
++M	batch9_geometric_study/LOG.md
++A	batch9_geometric_study/REPORT.md
++A	batch9_geometric_study/export/REPORT.html
++A	batch9_geometric_study/export/REPORT.pdf
++A	batch9_geometric_study/files/00_INTAKE_LOG.md
++A	batch9_geometric_study/files/01_CHECKLIST.md
++A	batch9_geometric_study/files/02_DECISION_LOG.md
++A	batch9_geometric_study/files/6_layer_checks.py
++A	batch9_geometric_study/files/6_layer_checks.txt
++A	batch9_geometric_study/files/7_policy_checks.py
++A	batch9_geometric_study/files/7_policy_checks.txt
++A	batch9_geometric_study/files/config.json
++A	batch9_geometric_study/rerun/geometric_study/7_policy_checks.txt
++A	investigation8_v6/code/11_exclusion_audit.py
++A	investigation8_v6/out/11_exclusion_audit.json
++4481d19 | 2026-11-22 11:16:59 +0000 | Claude | batch9_geometric_study: 10 files logged and compared; 4_time_layer_v6 new version (per-side threshold, exclusions); 5_dynamics_checks rerun byte-identical
++
++A	batch9_geometric_study/LOG.md
++A	batch9_geometric_study/files/1_hull_certificate.json
++A	batch9_geometric_study/files/1_hull_certificate.py
++A	batch9_geometric_study/files/2_verify_certificate.py
++A	batch9_geometric_study/files/2_verify_certificate.txt
++A	batch9_geometric_study/files/3_space_identity.py
++A	batch9_geometric_study/files/3_space_identity.txt
++A	batch9_geometric_study/files/4_time_layer_v6.py
++A	batch9_geometric_study/files/4_time_layer_v6.txt
++A	batch9_geometric_study/files/5_dynamics_checks.py
++A	batch9_geometric_study/files/5_dynamics_checks.txt
++A	batch9_geometric_study/rerun/geometric_study/5_dynamics_checks.txt
++1a8449d | 2026-11-22 10:53:55 +0000 | Claude | master_synthesis LOG: self-audit - verdict flipped without new evidence; misleading pre-specification claim corrected; stable facts listed
++
++M	master_synthesis/LOG.md
++79d850e | 2026-11-22 10:50:17 +0000 | Claude | master_synthesis: correction - under the owner's multi-layer model hereditary constraints are consistent by definition; decision NOT CASE A, B/C indistinguishable
++
++M	master_synthesis/LOG.md
++M	master_synthesis/MASTER_SYNTHESIS.md
++M	master_synthesis/export/MASTER_SYNTHESIS.html
++M	master_synthesis/export/MASTER_SYNTHESIS.pdf
++2634200 | 2026-11-22 10:38:32 +0000 | Claude | master_synthesis LOG: three decisions resolved by the owner's multi-layer model; verdict undecided
++
++M	master_synthesis/LOG.md
++9fe3d0d | 2026-11-22 10:36:32 +0000 | Claude | master_synthesis LOG: owner's Exact Multi-Layer Reference Model applied - undecided
++
++M	master_synthesis/LOG.md
++887950e | 2026-11-22 10:21:12 +0000 | Claude | master_synthesis: re-examination under strict standards - time coupling undecided/not verifiable with current data; B recommendation withdrawn as a scientific conclusion
++
++M	master_synthesis/LOG.md
++M	master_synthesis/MASTER_SYNTHESIS.md
++M	master_synthesis/export/MASTER_SYNTHESIS.html
++M	master_synthesis/export/MASTER_SYNTHESIS.pdf
++0c604b7 | 2026-11-22 10:05:28 +0000 | Claude | master_synthesis LOG: methodological recommendations on the two open decisions (22 classes + per-side: yes; M=9 cone: no, Wendel/Cover capacity thresholds), with verifiability
++
++M	master_synthesis/LOG.md
++cfe7c5f | 2026-11-22 09:45:57 +0000 | Claude | exports/focused: export of only the requested items (v6 REPORT §5, v5 AUDIT §ח, comparison report+log, v6 code/output pairs with hashes)
++
++A	exports/focused/FOCUSED_EXPORT.pdf
++A	exports/focused/FOCUSED_EXPORT.zip
++A	exports/focused/FOCUSED_RUNS.md
++A	exports/focused/build_focused.py
++A	exports/focused/comparison_v6__COMPARISON.pdf
++A	exports/focused/comparison_v6__LOG.pdf
++A	exports/focused/exports__focused__FOCUSED_RUNS.pdf
++A	exports/focused/files.txt
++A	exports/focused/investigation8_v5_audit__AUDIT.pdf
++A	exports/focused/investigation8_v6__REPORT.pdf
++M	master_synthesis/LOG.md
++33ac9f8 | 2026-11-22 09:39:27 +0000 | Claude | exports: runs ledger (actual runs, hashes, not-run list), all reports and logs as PDF + combined ALL_REPORTS.pdf, zip bundles
++
++A	exports/ALL_REPORTS_AND_LOGS.zip
++A	exports/RUNS_CODE_AND_OUTPUTS.zip
++A	exports/RUNS_LEDGER.md
++A	exports/build_runs_ledger.py
++A	exports/export_all.py
++A	exports/pdf/ALL_REPORTS.html
++A	exports/pdf/ALL_REPORTS.pdf
++A	exports/pdf/comparison_v6__COMPARISON.html
++A	exports/pdf/comparison_v6__COMPARISON.pdf
++A	exports/pdf/comparison_v6__LOG.html
++A	exports/pdf/comparison_v6__LOG.pdf
++A	exports/pdf/exports__RUNS_LEDGER.html
++A	exports/pdf/exports__RUNS_LEDGER.pdf
++A	exports/pdf/geometric_study__LOG.html
++A	exports/pdf/geometric_study__LOG.pdf
++A	exports/pdf/geometric_study__SUMMARY.html
++A	exports/pdf/geometric_study__SUMMARY.pdf
++A	exports/pdf/investigation8_v4__LOG.html
++A	exports/pdf/investigation8_v4__LOG.pdf
++A	exports/pdf/investigation8_v4__SUMMARY.html
++A	exports/pdf/investigation8_v4__SUMMARY.pdf
++A	exports/pdf/investigation8_v4__out__17_REPORT_v4.html
++A	exports/pdf/investigation8_v4__out__17_REPORT_v4.pdf
++A	exports/pdf/investigation8_v5_audit__AUDIT.html
++A	exports/pdf/investigation8_v5_audit__AUDIT.pdf
++A	exports/pdf/investigation8_v5_audit__LOG.html
++A	exports/pdf/investigation8_v5_audit__LOG.pdf
++A	exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.html
++A	exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.pdf
++A	exports/pdf/investigation8_v6__LOG.html
++A	exports/pdf/investigation8_v6__LOG.pdf
++A	exports/pdf/investigation8_v6__REPORT.html
++A	exports/pdf/investigation8_v6__REPORT.pdf
++A	exports/pdf/master_synthesis__CHECKLIST.html
++A	exports/pdf/master_synthesis__CHECKLIST.pdf
++A	exports/pdf/master_synthesis__LOG.html
++A	exports/pdf/master_synthesis__LOG.pdf
++A	exports/pdf/master_synthesis__MASTER_SYNTHESIS.html
++A	exports/pdf/master_synthesis__MASTER_SYNTHESIS.pdf
++A	exports/pdf/simplex_identity__LOG.html
++A	exports/pdf/simplex_identity__LOG.pdf
++A	exports/pdf/simplex_identity_review__LOG.html
++A	exports/pdf/simplex_identity_review__LOG.pdf
++A	exports/pdf/simplex_identity_review__S11_REPORT.html
++A	exports/pdf/simplex_identity_review__S11_REPORT.pdf
++A	exports/pdf/simplex_identity_review__SUMMARY.html
++A	exports/pdf/simplex_identity_review__SUMMARY.pdf
++A	exports/pdf/system_report__LOG.html
++A	exports/pdf/system_report__LOG.pdf
++A	exports/pdf/system_report__REPORT.html
++A	exports/pdf/system_report__REPORT.pdf
++M	master_synthesis/LOG.md
++e75b6c1 | 2026-11-22 06:47:58 +0000 | Claude | master_synthesis: decision per the latest study's rule (section_4_v6 wording): NOT CASE A on 6 constraints, B/C not separable
++
++M	master_synthesis/CHECKLIST.md
++M	master_synthesis/LOG.md
++M	master_synthesis/MASTER_SYNTHESIS.md
++M	master_synthesis/export/MASTER_SYNTHESIS.html
++M	master_synthesis/export/MASTER_SYNTHESIS.pdf
++573baca | 2026-11-22 01:36:04 +0000 | Claude | master_synthesis: fix empty-note formatting in checklist rows
++
++M	master_synthesis/CHECKLIST.md
++8bb8130 | 2026-11-22 01:35:54 +0000 | Claude | master_synthesis: fix T.2 checklist note
++
++M	master_synthesis/CHECKLIST.md
++a00b5f6 | 2026-11-22 01:35:45 +0000 | Claude | master_synthesis: MASTER_SYNTHESIS.md (4+6 layers, status table, 45-identity ledger, bidirectional map, constraint dictionary, candidate space), PDF export; checklist complete
++
++M	master_synthesis/CHECKLIST.md
++M	master_synthesis/LOG.md
++A	master_synthesis/MASTER_SYNTHESIS.md
++D	master_synthesis/code/__pycache__/mark.cpython-313.pyc
++A	master_synthesis/export/MASTER_SYNTHESIS.html
++A	master_synthesis/export/MASTER_SYNTHESIS.pdf
++94f9db5 | 2026-11-22 01:31:26 +0000 | Claude | master_synthesis: checklist marks after verification, ledger and manifest
++
++M	master_synthesis/CHECKLIST.md
++A	master_synthesis/code/__pycache__/mark.cpython-313.pyc
++A	master_synthesis/code/mark.py
++5f2fc28 | 2026-11-22 01:31:06 +0000 | Claude | master_synthesis: S11 claim verification, 45-identity closure ledger, unified manifest; checklist updated
++
++M	master_synthesis/LOG.md
++A	master_synthesis/code/01_verify_S11_claims.py
++A	master_synthesis/code/02_ledger.py
++A	master_synthesis/code/03_manifest.py
++A	master_synthesis/out/01_verify_S11_claims.json
++A	master_synthesis/out/02_ledger.json
++A	master_synthesis/out/03_MANIFEST.json
++7b70c7d | 2026-11-22 01:26:49 +0000 | Claude | master_synthesis: full file inventory (86 uploads/71 contents) and methodology checklist
++
++A	master_synthesis/CHECKLIST.md
++A	master_synthesis/LOG.md
++5ad4376 | 2026-11-22 00:45:24 +0000 | Claude | v6: 10_functional (next state is not a function of coarse state, with or without time input)
++
++M	investigation8_v6/LOG.md
++A	investigation8_v6/code/10_functional.py
++A	investigation8_v6/out/10_functional.json
++32a9142 | 2026-11-22 00:40:22 +0000 | Claude | comparison_v6 LOG: full inventory of the 9 received files, my code/output pairs and the reports (sha256, sizes, roles)
++
++M	comparison_v6/LOG.md
++4cc2a15 | 2026-11-22 00:31:12 +0000 | Claude | comparison_v6: scientific comparison with geometric_study/4_time_layer_v6; v6 09_fine_classes sensitivity (22 classes: 4 cones + 2 separations)
++
++A	comparison_v6/COMPARISON.md
++A	comparison_v6/LOG.md
++A	comparison_v6/other/1_hull_certificate.json
++A	comparison_v6/other/1_hull_certificate.py
++A	comparison_v6/other/2_verify_certificate.py
++A	comparison_v6/other/2_verify_certificate.txt
++A	comparison_v6/other/3_space_identity.py
++A	comparison_v6/other/3_space_identity.txt
++A	comparison_v6/other/4_time_layer_v6.py
++A	comparison_v6/other/4_time_layer_v6.txt
++A	comparison_v6/other/config.json
++M	investigation8_v6/LOG.md
++A	investigation8_v6/code/09_fine_classes.py
++A	investigation8_v6/out/09_fine_classes.json
++aad8988 | 2026-11-22 00:17:10 +0000 | Claude | v6: owner's gate rule (08_gate, verdict A; 2 borderline items documented); v5 audit: batch 4, code 11 rerun 336/336, 07-14 complete
++
++M	investigation8_v5_audit/AUDIT.md
++M	investigation8_v5_audit/LOG.md
++A	investigation8_v5_audit/agent_code/11_cells_fibers_rho.py
++A	investigation8_v5_audit/batch4/01_states.csv
++A	investigation8_v5_audit/batch4/04_time_classes.json
++M	investigation8_v5_audit/code/compare_rerun.py
++M	investigation8_v5_audit/out/compare_rerun.json
++A	investigation8_v5_audit/rerun/code/11_cells_fibers_rho.py
++D	investigation8_v5_audit/rerun/code/__pycache__/08_hulls_barycenter.cpython-313.pyc
++A	investigation8_v5_audit/rerun/out/11_cells_fibers_rho.json
++A	investigation8_v5_audit/rerun/out11.log
++M	investigation8_v6/LOG.md
++M	investigation8_v6/REPORT.md
++A	investigation8_v6/code/08_gate.py
++A	investigation8_v6/out/08_gate.json
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__pm8w4q__FILES.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__pm8w4q__FILES.txt
+new file mode 100644
+index 0000000..e2a149c
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor99__pm8w4q__FILES.txt
+@@ -0,0 +1,149 @@
++./.gitignore
++./batch9_geometric_study/LOG.md
++./batch9_geometric_study/REPORT.md
++./batch9_geometric_study/export/REPORT.html
++./batch9_geometric_study/export/REPORT.pdf
++./batch9_geometric_study/files/00_INTAKE_LOG.md
++./batch9_geometric_study/files/01_CHECKLIST.md
++./batch9_geometric_study/files/02_DECISION_LOG.md
++./batch9_geometric_study/files/1_hull_certificate.json
++./batch9_geometric_study/files/1_hull_certificate.py
++./batch9_geometric_study/files/2_verify_certificate.py
++./batch9_geometric_study/files/2_verify_certificate.txt
++./batch9_geometric_study/files/3_space_identity.py
++./batch9_geometric_study/files/3_space_identity.txt
++./batch9_geometric_study/files/4_time_layer_v6.py
++./batch9_geometric_study/files/4_time_layer_v6.txt
++./batch9_geometric_study/files/5_dynamics_checks.py
++./batch9_geometric_study/files/5_dynamics_checks.txt
++./batch9_geometric_study/files/6_layer_checks.py
++./batch9_geometric_study/files/6_layer_checks.txt
++./batch9_geometric_study/files/7_policy_checks.py
++./batch9_geometric_study/files/7_policy_checks.txt
++./batch9_geometric_study/files/config.json
++./batch9_geometric_study/rerun/geometric_study/5_dynamics_checks.txt
++./batch9_geometric_study/rerun/geometric_study/7_policy_checks.txt
++./comparison_v6/COMPARISON.md
++./comparison_v6/LOG.md
++./comparison_v6/other/1_hull_certificate.json
++./comparison_v6/other/1_hull_certificate.py
++./comparison_v6/other/2_verify_certificate.py
++./comparison_v6/other/2_verify_certificate.txt
++./comparison_v6/other/3_space_identity.py
++./comparison_v6/other/3_space_identity.txt
++./comparison_v6/other/4_time_layer_v6.py
++./comparison_v6/other/4_time_layer_v6.txt
++./comparison_v6/other/config.json
++./exports/ALL_REPORTS_AND_LOGS.zip
++./exports/RUNS_CODE_AND_OUTPUTS.zip
++./exports/RUNS_LEDGER.md
++./exports/build_runs_ledger.py
++./exports/export_all.py
++./exports/focused/FOCUSED_EXPORT.pdf
++./exports/focused/FOCUSED_EXPORT.zip
++./exports/focused/FOCUSED_RUNS.md
++./exports/focused/build_focused.py
++./exports/focused/comparison_v6__COMPARISON.pdf
++./exports/focused/comparison_v6__LOG.pdf
++./exports/focused/exports__focused__FOCUSED_RUNS.pdf
++./exports/focused/files.txt
++./exports/focused/investigation8_v5_audit__AUDIT.pdf
++./exports/focused/investigation8_v6__REPORT.pdf
++./exports/pdf/ALL_REPORTS.html
++./exports/pdf/ALL_REPORTS.pdf
++./exports/pdf/comparison_v6__COMPARISON.html
++./exports/pdf/comparison_v6__COMPARISON.pdf
++./exports/pdf/comparison_v6__LOG.html
++./exports/pdf/comparison_v6__LOG.pdf
++./exports/pdf/exports__RUNS_LEDGER.html
++./exports/pdf/exports__RUNS_LEDGER.pdf
++./exports/pdf/geometric_study__LOG.html
++./exports/pdf/geometric_study__LOG.pdf
++./exports/pdf/geometric_study__SUMMARY.html
++./exports/pdf/geometric_study__SUMMARY.pdf
++./exports/pdf/investigation8_v4__LOG.html
++./exports/pdf/investigation8_v4__LOG.pdf
++./exports/pdf/investigation8_v4__SUMMARY.html
++./exports/pdf/investigation8_v4__SUMMARY.pdf
++./exports/pdf/investigation8_v4__out__17_REPORT_v4.html
++./exports/pdf/investigation8_v4__out__17_REPORT_v4.pdf
++./exports/pdf/investigation8_v5_audit__AUDIT.html
++./exports/pdf/investigation8_v5_audit__AUDIT.pdf
++./exports/pdf/investigation8_v5_audit__LOG.html
++./exports/pdf/investigation8_v5_audit__LOG.pdf
++./exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.html
++./exports/pdf/investigation8_v5_audit__SPEC_CONFLICT.pdf
++./exports/pdf/investigation8_v6__LOG.html
++./exports/pdf/investigation8_v6__LOG.pdf
++./exports/pdf/investigation8_v6__REPORT.html
++./exports/pdf/investigation8_v6__REPORT.pdf
++./exports/pdf/master_synthesis__CHECKLIST.html
++./exports/pdf/master_synthesis__CHECKLIST.pdf
++./exports/pdf/master_synthesis__LOG.html
++./exports/pdf/master_synthesis__LOG.pdf
++./exports/pdf/master_synthesis__MASTER_SYNTHESIS.html
++./exports/pdf/master_synthesis__MASTER_SYNTHESIS.pdf
++./exports/pdf/simplex_identity__LOG.html
++./exports/pdf/simplex_identity__LOG.pdf
++./exports/pdf/simplex_identity_review__LOG.html
++./exports/pdf/simplex_identity_review__LOG.pdf
++./exports/pdf/simplex_identity_review__S11_REPORT.html
++./exports/pdf/simplex_identity_review__S11_REPORT.pdf
++./exports/pdf/simplex_identity_review__SUMMARY.html
++./exports/pdf/simplex_identity_review__SUMMARY.pdf
++./exports/pdf/system_report__LOG.html
++./exports/pdf/system_report__LOG.pdf
++./exports/pdf/system_report__REPORT.html
++./exports/pdf/system_report__REPORT.pdf
++./final_decisions/STATUS.md
++./final_decisions/calibration/LOCKED_RULE.json
++./final_decisions/calibration/__pycache__/circular_shift.cpython-313.pyc
++./final_decisions/calibration/circular_shift.py
++./final_decisions/calibration/shift_results.json
++./final_decisions/delivered_1_hull_certificate.json
++./final_decisions/run/R1/data/jspreadsheet.xlsx
++./final_decisions/run/geometric_study/1_hull_certificate.delivered.json
++./final_decisions/run/geometric_study/1_hull_certificate.json
++./final_decisions/run/geometric_study/1_hull_certificate.py
++./final_decisions/run/geometric_study/2_verify_certificate.py
++./final_decisions/run/geometric_study/2_verify_certificate.txt
++./final_decisions/run/geometric_study/3_space_identity.py
++./final_decisions/run/geometric_study/3_space_identity.txt
++./final_decisions/run/geometric_study/4_time_layer_v6.patched.py
++./final_decisions/run/geometric_study/4_time_layer_v6.py
++./final_decisions/run/geometric_study/6_layer_checks.py
++./final_decisions/run/geometric_study/6_layer_checks.txt
++./final_decisions/run/geometric_study/config.json
++./final_decisions/runs.log
++./investigation8_v5_audit/AUDIT.md
++./investigation8_v5_audit/LOG.md
++./investigation8_v5_audit/agent_code/11_cells_fibers_rho.py
++./investigation8_v5_audit/batch4/01_states.csv
++./investigation8_v5_audit/batch4/04_time_classes.json
++./investigation8_v5_audit/code/compare_rerun.py
++./investigation8_v5_audit/out/compare_rerun.json
++./investigation8_v5_audit/rerun/code/11_cells_fibers_rho.py
++./investigation8_v5_audit/rerun/out/11_cells_fibers_rho.json
++./investigation8_v5_audit/rerun/out11.log
++./investigation8_v6/LOG.md
++./investigation8_v6/REPORT.md
++./investigation8_v6/code/08_gate.py
++./investigation8_v6/code/09_fine_classes.py
++./investigation8_v6/code/10_functional.py
++./investigation8_v6/code/11_exclusion_audit.py
++./investigation8_v6/out/08_gate.json
++./investigation8_v6/out/09_fine_classes.json
++./investigation8_v6/out/10_functional.json
++./investigation8_v6/out/11_exclusion_audit.json
++./master_synthesis/CHECKLIST.md
++./master_synthesis/LOG.md
++./master_synthesis/MASTER_SYNTHESIS.md
++./master_synthesis/code/01_verify_S11_claims.py
++./master_synthesis/code/02_ledger.py
++./master_synthesis/code/03_manifest.py
++./master_synthesis/code/mark.py
++./master_synthesis/export/MASTER_SYNTHESIS.html
++./master_synthesis/export/MASTER_SYNTHESIS.pdf
++./master_synthesis/out/01_verify_S11_claims.json
++./master_synthesis/out/02_ledger.json
++./master_synthesis/out/03_MANIFEST.json
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__admiring-babbage-6frgmj__COMMITS.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__admiring-babbage-6frgmj__COMMITS.txt
+new file mode 100644
+index 0000000..454facf
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__admiring-babbage-6frgmj__COMMITS.txt
+@@ -0,0 +1,40 @@
++a72c552 | 2026-11-22 08:22:27 +0000 | Claude | master_synthesis: extended S11 file coverage (722 result files and 450 code files across 18 branches), digest tool, registry review statuses, master section 12, checklist section W
++
++M	master_synthesis/01_REGISTRY_ALL_FILES.tsv
++M	master_synthesis/02_CHECKLIST.md
++A	master_synthesis/05_S11_FILE_COVERAGE.md
++M	master_synthesis/MASTER_SYNTHESIS.md
++M	master_synthesis/README.md
++M	master_synthesis/SHA256SUMS
++M	master_synthesis/outputs/check_master_output.txt
++M	master_synthesis/tools/check_master.py
++A	master_synthesis/tools/s11_digest.py
++3b7a7af | 2026-11-22 06:56:01 +0000 | Claude | master_synthesis: systematic branch-by-branch report of all 20 branches (owner attribution, findings with sources, status, layer mapping, cross-branch synthesis, automaton components); per-file review status in registry; master section 11; checklist section V
++
++M	master_synthesis/01_REGISTRY_ALL_FILES.tsv
++M	master_synthesis/02_CHECKLIST.md
++A	master_synthesis/04_BRANCH_BY_BRANCH.md
++M	master_synthesis/MASTER_SYNTHESIS.md
++M	master_synthesis/README.md
++M	master_synthesis/SHA256SUMS
++M	master_synthesis/outputs/check_master_output.txt
++M	master_synthesis/tools/check_master.py
++468b0f7 | 2026-11-22 01:39:17 +0000 | Claude | master_synthesis: registry of all files across 20 branches and zips, methodology checklist, sources map, independent recomputation (S11, space, Aut, cells), 41-identity closure ledger, master synthesis document with automatic source checker
++
++A	master_synthesis/01_REGISTRY_ALL_FILES.tsv
++A	master_synthesis/02_CHECKLIST.md
++A	master_synthesis/03_SOURCES_MAP.md
++A	master_synthesis/MASTER_SYNTHESIS.md
++A	master_synthesis/README.md
++A	master_synthesis/SHA256SUMS
++A	master_synthesis/outputs/aut_p128_output.txt
++A	master_synthesis/outputs/cells_affine_output.txt
++A	master_synthesis/outputs/check_master_output.txt
++A	master_synthesis/outputs/recompute_S11_output.txt
++A	master_synthesis/outputs/registry_stats.txt
++A	master_synthesis/outputs/space_closure_output.txt
++A	master_synthesis/tools/aut_p128.py
++A	master_synthesis/tools/cells_affine.py
++A	master_synthesis/tools/check_master.py
++A	master_synthesis/tools/recompute_S11.py
++A	master_synthesis/tools/space_closure.py
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__admiring-babbage-6frgmj__FILES.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__admiring-babbage-6frgmj__FILES.txt
+new file mode 100644
+index 0000000..68a689a
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__admiring-babbage-6frgmj__FILES.txt
+@@ -0,0 +1,20 @@
++./master_synthesis/01_REGISTRY_ALL_FILES.tsv
++./master_synthesis/02_CHECKLIST.md
++./master_synthesis/03_SOURCES_MAP.md
++./master_synthesis/04_BRANCH_BY_BRANCH.md
++./master_synthesis/05_S11_FILE_COVERAGE.md
++./master_synthesis/MASTER_SYNTHESIS.md
++./master_synthesis/README.md
++./master_synthesis/SHA256SUMS
++./master_synthesis/outputs/aut_p128_output.txt
++./master_synthesis/outputs/cells_affine_output.txt
++./master_synthesis/outputs/check_master_output.txt
++./master_synthesis/outputs/recompute_S11_output.txt
++./master_synthesis/outputs/registry_stats.txt
++./master_synthesis/outputs/space_closure_output.txt
++./master_synthesis/tools/aut_p128.py
++./master_synthesis/tools/cells_affine.py
++./master_synthesis/tools/check_master.py
++./master_synthesis/tools/recompute_S11.py
++./master_synthesis/tools/s11_digest.py
++./master_synthesis/tools/space_closure.py
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__COMMITS.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__COMMITS.txt
+new file mode 100644
+index 0000000..fe0c9cb
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__COMMITS.txt
+@@ -0,0 +1,224 @@
++6e02a9d | 2026-11-30 10:53:22 +0000 | beautiti | Add system-specific foundation/principles/mechanisms document with sourced unit ledger and explicit method/coverage
++
++A	system_model/MY_SYSTEM_FOUNDATION_PRINCIPLES_MECHANISMS.md
++A	system_model/coverage_ledger.tsv
++a7a67ff | 2026-11-30 10:24:16 +0000 | beautiti | Fix registry coverage line
++
++M	system_model/MECHANISMS_FOUNDATION_PRINCIPLES.md
++7e63cea | 2026-11-30 10:24:06 +0000 | beautiti | Add separate document: foundation, principles and mechanisms (sourced, with coverage statement)
++
++A	system_model/MECHANISMS_FOUNDATION_PRINCIPLES.md
++65bff97 | 2026-11-30 10:08:04 +0000 | beautiti | SYSTEM_MODEL.md v1: the central document of the system, from Mor and Mor99
++
++A	system_model/SYSTEM_MODEL.md
++A	system_model/SYSTEM_MODEL.sha256
++A	system_model/SYSTEM_MODEL_package.zip
++a31b737 | 2026-11-30 07:55:37 +0000 | beautiti | Contract 2026.1: spec_frozen.json verbatim from the contract, with sha256
++
++A	contract_2026/s11.json
++A	contract_2026/spec_frozen.json
++A	contract_2026/spec_frozen.sha256
++ee82322 | 2026-11-30 01:19:40 +0000 | beautiti | T1B N_J1 rerun with the fixed mask; its control timed out (recorded)
++
++M	step1749_rebuild/MANIFEST.sha256
++M	step1749_rebuild/REPRODUCE.md
++A	step1749_rebuild/out_T1b_lp.txt
++e9621c9 | 2026-11-29 23:24:35 +0000 | beautiti | Plant A revealed (detected exactly); Tool 4 results section; reproduction guide and manifest updated
++
++M	step1749_rebuild/MANIFEST.sha256
++M	step1749_rebuild/REPRODUCE.md
++M	step1749_rebuild/TOOL4_FORMAL.md
++A	step1749_rebuild/plant_A_revealed.json
++7d3022d | 2026-11-29 23:23:51 +0000 | beautiti | Blind detection output on plant A (committed before the key is revealed)
++
++A	step1749_rebuild/out_P1_selection_plantA.txt
++A	step1749_rebuild/out_P_plantA_ranks.txt
++e024440 | 2026-11-29 23:22:12 +0000 | beautiti | T3 rerun with corrected masks (0 of 1746 covered), control, P1 on real data
++
++A	step1749_rebuild/T3_checkpoint.jsonl
++A	step1749_rebuild/out_P1_selection_real.txt
++A	step1749_rebuild/out_T3_control.txt
++A	step1749_rebuild/out_T3_rules.txt
++07c801f | 2026-11-29 22:33:02 +0000 | beautiti | T3: record the tie counts needed for exact tie-broken ranks
++
++M	step1749_rebuild/T3_rules.py
++2358f35 | 2026-11-29 22:32:53 +0000 | beautiti | Tool 4 formalization (definitions; results section pending)
++
++A	step1749_rebuild/TOOL4_FORMAL.md
++87e14fb | 2026-11-29 22:32:07 +0000 | beautiti | P1 selection test and blind plant A (sealed key hash committed before detection)
++
++M	step1749_rebuild/.gitignore
++A	step1749_rebuild/P1_selection.py
++A	step1749_rebuild/P_plantA_ranks.py
++A	step1749_rebuild/P_plant_A.py
++A	step1749_rebuild/plant_A_sealed.sha256.txt
++520e1a6 | 2026-11-29 22:28:49 +0000 | beautiti | Plant B revealed (detected exactly); P3 counter generators with corrected congruence handling
++
++A	step1749_rebuild/P3_control.py
++A	step1749_rebuild/P3_counter.py
++A	step1749_rebuild/out_P3_control.txt
++A	step1749_rebuild/out_P3_counter.txt
++A	step1749_rebuild/plant_B_revealed.json
++956d2ab | 2026-11-29 22:26:10 +0000 | beautiti | Blind detection output on plant B (committed before the key is revealed)
++
++A	step1749_rebuild/out_P2_projection_plantB.txt
++fa4f3a8 | 2026-11-29 22:24:05 +0000 | beautiti | P2 with exact codes; real-data output; blind plant B sealed (hash committed before detection)
++
++M	step1749_rebuild/.gitignore
++A	step1749_rebuild/P2_projection.py
++A	step1749_rebuild/P_contexts.py
++A	step1749_rebuild/P_plant_B.py
++A	step1749_rebuild/out_P2_projection_real.txt
++A	step1749_rebuild/plant_B_sealed.sha256.txt
++befcd88 | 2026-11-29 22:14:41 +0000 | beautiti | Pre-registration of program P (context-conditioned transition, selection vs state, blind plants)
++
++A	step1749_rebuild/PREREG_P.md
++4121443 | 2026-11-29 22:13:49 +0000 | beautiti | Fix: T3 and T1b indexed the x bitmask by lexicographic row instead of colex rank
++
++M	step1749_rebuild/T1b_lp.py
++R100	step1749_rebuild/T3_checkpoint.jsonl	step1749_rebuild/T3_checkpoint_SUPERSEDED_mask_bug.jsonl
++M	step1749_rebuild/T3_rules.py
++R100	step1749_rebuild/out_T1b_lp.txt	step1749_rebuild/out_T1b_lp_SUPERSEDED_mask_bug.txt
++R100	step1749_rebuild/out_T3_control.txt	step1749_rebuild/out_T3_control_SUPERSEDED_mask_bug.txt
++R100	step1749_rebuild/out_T3_rules.txt	step1749_rebuild/out_T3_rules_SUPERSEDED_mask_bug.txt
++1c4090f | 2026-11-29 19:58:31 +0000 | beautiti | Empirical test of whether the id column carries state information in S11
++
++A	step1749_rebuild/I2_id_information.py
++M	step1749_rebuild/MANIFEST.sha256
++A	step1749_rebuild/out_I2_id_information.txt
++57045dd | 2026-11-29 19:54:22 +0000 | beautiti | Time variable crossed with Hebrew dates and holidays from external libraries
++
++A	step1749_rebuild/H2_single_source_check.py
++A	step1749_rebuild/H2_time_variable_export.py
++M	step1749_rebuild/MANIFEST.sha256
++M	step1749_rebuild/REPRODUCE.md
++A	step1749_rebuild/hebrew_holidays_verified.csv
++A	step1749_rebuild/out_H2_single_source.txt
++A	step1749_rebuild/out_H2_verification.txt
++A	step1749_rebuild/time_variable_hebrew_S11.csv
++8946b2d | 2026-11-29 19:48:55 +0000 | beautiti | Cross-check of the Hebrew calendar files against pyluach and convertdate
++
++A	step1749_rebuild/H_crosscheck.py
++M	step1749_rebuild/MANIFEST.sha256
++A	step1749_rebuild/out_H_crosscheck.txt
++d700fb6 | 2026-11-29 19:46:24 +0000 | beautiti | Structure of the id column across all segments
++
++A	step1749_rebuild/I_id_column.py
++M	step1749_rebuild/MANIFEST.sha256
++A	step1749_rebuild/out_I_id_column.txt
++eb413ad | 2026-11-29 19:42:57 +0000 | beautiti | Full Hebrew-calendar conversion of the S11 time layer, crossed with Hebrew holidays
++
++A	step1749_rebuild/H_hebrew_export.py
++M	step1749_rebuild/MANIFEST.sha256
++M	step1749_rebuild/REPRODUCE.md
++A	step1749_rebuild/hebrew_holidays.py
++A	step1749_rebuild/hebrew_holidays_5771_5787.csv
++A	step1749_rebuild/hebrew_timeline_S11.csv
++A	step1749_rebuild/out_H_hebrew_cross.txt
++f67ab3d | 2026-11-29 18:43:12 +0000 | beautiti | Test 1B output: N_J1 complete; N_J2 stopped at the 2-hour limit, not completed
++
++M	step1749_rebuild/MANIFEST.sha256
++M	step1749_rebuild/REPRODUCE.md
++R082	step1749_rebuild/out_T1b_lp_PARTIAL_NJ1.txt	step1749_rebuild/out_T1b_lp.txt
++f8f5183 | 2026-11-29 18:29:49 +0000 | beautiti | Partial snapshot of test 1B (N_J1 complete; N_J2 still running)
++
++A	step1749_rebuild/out_T1b_lp_PARTIAL_NJ1.txt
++02e7b49 | 2026-11-29 18:10:01 +0000 | beautiti | Test 3 results and control; reproduction script, guide, input hashes and manifest
++
++M	step1749_rebuild/.gitignore
++A	step1749_rebuild/C1_validate_checkpoint.jsonl
++A	step1749_rebuild/MANIFEST.sha256
++A	step1749_rebuild/REPRODUCE.md
++A	step1749_rebuild/T3_checkpoint.jsonl
++A	step1749_rebuild/T3_control.py
++A	step1749_rebuild/inputs.sha256
++M	step1749_rebuild/out_T2_control.txt
++A	step1749_rebuild/out_T3_control.txt
++A	step1749_rebuild/out_T3_rules.txt
++A	step1749_rebuild/reproduce_fast.sh
++e3b589d | 2026-11-29 17:12:45 +0000 | beautiti | Test 4 output: no Mealy machine with k <= 12 states; k = 13 undecided in 20 min
++
++A	step1749_rebuild/out_T4_mealy.txt
++1302f63 | 2026-11-29 16:43:02 +0000 | beautiti | Tests 1-5: scripts, and outputs of tests 1A, 2, 5 and the test-4 control
++
++M	step1749_rebuild/.gitignore
++A	step1749_rebuild/T1_garp.py
++A	step1749_rebuild/T1b_lp.py
++A	step1749_rebuild/T2_enum.py
++A	step1749_rebuild/T3_rules.py
++A	step1749_rebuild/T4_mealy.py
++A	step1749_rebuild/T5_ffield.py
++A	step1749_rebuild/out_T1_garp.txt
++A	step1749_rebuild/out_T2_control.txt
++A	step1749_rebuild/out_T2_enum.txt
++A	step1749_rebuild/out_T4_control.txt
++A	step1749_rebuild/out_T5_ffield.txt
++22dc470 | 2026-11-29 16:34:33 +0000 | beautiti | Pre-registration of tests 1-5 (committed before any code is run)
++
++A	step1749_rebuild/PREREG_T1-T5.md
++86ea436 | 2026-11-29 15:49:46 +0000 | beautiti | Explicit transition operators: S_8 on m, P128 reflections, F_37 affine on x, affine z/rank per fiber
++
++A	step1749_rebuild/C5_operators.py
++A	step1749_rebuild/out_C5_operators.txt
++e290634 | 2026-11-29 15:23:51 +0000 | beautiti | Full-state tests: exact (m,j) uniqueness, full calendar vector, reviewer key
++
++A	step1749_rebuild/C4_full_state.py
++A	step1749_rebuild/out_C4_full_state.txt
++69c2fdd | 2026-11-29 15:10:30 +0000 | beautiti | Direct test of the Z7 coupling between phase and state residue
++
++A	step1749_rebuild/C3_phi_coupling.py
++A	step1749_rebuild/out_C3_phi_coupling.txt
++62b255f | 2026-11-29 14:56:08 +0000 | beautiti | Use the system definition phi = t mod 7 (Sunday = 0)
++
++M	step1749_rebuild/README.md
++M	step1749_rebuild/common.py
++M	step1749_rebuild/out_C2_algebraic.txt
++33d3dbf | 2026-11-29 14:25:15 +0000 | beautiti | C1_validate output: coverage, tie-break scores, active-facet test
++
++A	step1749_rebuild/out_C1_validate.txt
++6d89cf5 | 2026-11-29 13:46:35 +0000 | beautiti | C1_validate: process D in chunks and checkpoint each transition
++
++M	step1749_rebuild/.gitignore
++M	step1749_rebuild/C1_validate.py
++322fa01 | 2026-11-29 12:44:50 +0000 | beautiti | Step-1749 rebuild: candidate set by two independent routes, CRT functional-consistency test
++
++A	step1749_analysis/.gitignore
++A	step1749_analysis/00_load.py
++A	step1749_analysis/01_invariants.py
++A	step1749_analysis/02_p128_active.py
++A	step1749_analysis/03_slack_invariant.py
++A	step1749_analysis/04_narrow_C1749.py
++A	step1749_analysis/05_factor.py
++A	step1749_analysis/06_recurrence_k3.py
++A	step1749_analysis/07_selftest.py
++A	step1749_analysis/08_audit_fixes.py
++A	step1749_analysis/09_congruence_proof.py
++A	step1749_analysis/10_fiber_operators.py
++A	step1749_analysis/11_transducer.py
++A	step1749_analysis/P128_facets.csv
++A	step1749_analysis/README.md
++A	step1749_analysis/out_00_load.txt
++A	step1749_analysis/out_01_invariants.txt
++A	step1749_analysis/out_02_p128_active.txt
++A	step1749_analysis/out_03_slack_invariant.txt
++A	step1749_analysis/out_04_narrow.txt
++A	step1749_analysis/out_05_factor.txt
++A	step1749_analysis/out_06_recurrence.txt
++A	step1749_analysis/out_07_selftest.txt
++A	step1749_analysis/out_08_audit.txt
++A	step1749_analysis/out_09_congruence.txt
++A	step1749_analysis/out_10_fiber.txt
++A	step1749_analysis/out_11_transducer.txt
++A	step1749_analysis/s11.json
++A	step1749_analysis/stage2_colex_formal.csv
++A	step1749_rebuild/.gitignore
++A	step1749_rebuild/C1_build.py
++A	step1749_rebuild/C1_validate.py
++A	step1749_rebuild/C2_algebraic.py
++A	step1749_rebuild/P128_facets.csv
++A	step1749_rebuild/README.md
++A	step1749_rebuild/common.py
++A	step1749_rebuild/hebrew.py
++A	step1749_rebuild/out_C1_build.txt
++A	step1749_rebuild/out_C2_algebraic.txt
++A	step1749_rebuild/s11.json
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__FILES.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__FILES.txt
+new file mode 100644
+index 0000000..04a13e1
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__FILES.txt
+@@ -0,0 +1,121 @@
++./contract_2026/s11.json
++./contract_2026/spec_frozen.json
++./contract_2026/spec_frozen.sha256
++./step1749_analysis/.gitignore
++./step1749_analysis/00_load.py
++./step1749_analysis/01_invariants.py
++./step1749_analysis/02_p128_active.py
++./step1749_analysis/03_slack_invariant.py
++./step1749_analysis/04_narrow_C1749.py
++./step1749_analysis/05_factor.py
++./step1749_analysis/06_recurrence_k3.py
++./step1749_analysis/07_selftest.py
++./step1749_analysis/08_audit_fixes.py
++./step1749_analysis/09_congruence_proof.py
++./step1749_analysis/10_fiber_operators.py
++./step1749_analysis/11_transducer.py
++./step1749_analysis/P128_facets.csv
++./step1749_analysis/README.md
++./step1749_analysis/out_00_load.txt
++./step1749_analysis/out_01_invariants.txt
++./step1749_analysis/out_02_p128_active.txt
++./step1749_analysis/out_03_slack_invariant.txt
++./step1749_analysis/out_04_narrow.txt
++./step1749_analysis/out_05_factor.txt
++./step1749_analysis/out_06_recurrence.txt
++./step1749_analysis/out_07_selftest.txt
++./step1749_analysis/out_08_audit.txt
++./step1749_analysis/out_09_congruence.txt
++./step1749_analysis/out_10_fiber.txt
++./step1749_analysis/out_11_transducer.txt
++./step1749_analysis/s11.json
++./step1749_analysis/stage2_colex_formal.csv
++./step1749_rebuild/.gitignore
++./step1749_rebuild/C1_build.py
++./step1749_rebuild/C1_validate.py
++./step1749_rebuild/C1_validate_checkpoint.jsonl
++./step1749_rebuild/C2_algebraic.py
++./step1749_rebuild/C3_phi_coupling.py
++./step1749_rebuild/C4_full_state.py
++./step1749_rebuild/C5_operators.py
++./step1749_rebuild/H2_single_source_check.py
++./step1749_rebuild/H2_time_variable_export.py
++./step1749_rebuild/H_crosscheck.py
++./step1749_rebuild/H_hebrew_export.py
++./step1749_rebuild/I2_id_information.py
++./step1749_rebuild/I_id_column.py
++./step1749_rebuild/MANIFEST.sha256
++./step1749_rebuild/P128_facets.csv
++./step1749_rebuild/P1_selection.py
++./step1749_rebuild/P2_projection.py
++./step1749_rebuild/P3_control.py
++./step1749_rebuild/P3_counter.py
++./step1749_rebuild/PREREG_P.md
++./step1749_rebuild/PREREG_T1-T5.md
++./step1749_rebuild/P_contexts.py
++./step1749_rebuild/P_plantA_ranks.py
++./step1749_rebuild/P_plant_A.py
++./step1749_rebuild/P_plant_B.py
++./step1749_rebuild/README.md
++./step1749_rebuild/REPRODUCE.md
++./step1749_rebuild/T1_garp.py
++./step1749_rebuild/T1b_lp.py
++./step1749_rebuild/T2_enum.py
++./step1749_rebuild/T3_checkpoint.jsonl
++./step1749_rebuild/T3_checkpoint_SUPERSEDED_mask_bug.jsonl
++./step1749_rebuild/T3_control.py
++./step1749_rebuild/T3_rules.py
++./step1749_rebuild/T4_mealy.py
++./step1749_rebuild/T5_ffield.py
++./step1749_rebuild/TOOL4_FORMAL.md
++./step1749_rebuild/common.py
++./step1749_rebuild/hebrew.py
++./step1749_rebuild/hebrew_holidays.py
++./step1749_rebuild/hebrew_holidays_5771_5787.csv
++./step1749_rebuild/hebrew_holidays_verified.csv
++./step1749_rebuild/hebrew_timeline_S11.csv
++./step1749_rebuild/inputs.sha256
++./step1749_rebuild/out_C1_build.txt
++./step1749_rebuild/out_C1_validate.txt
++./step1749_rebuild/out_C2_algebraic.txt
++./step1749_rebuild/out_C3_phi_coupling.txt
++./step1749_rebuild/out_C4_full_state.txt
++./step1749_rebuild/out_C5_operators.txt
++./step1749_rebuild/out_H2_single_source.txt
++./step1749_rebuild/out_H2_verification.txt
++./step1749_rebuild/out_H_crosscheck.txt
++./step1749_rebuild/out_H_hebrew_cross.txt
++./step1749_rebuild/out_I2_id_information.txt
++./step1749_rebuild/out_I_id_column.txt
++./step1749_rebuild/out_P1_selection_plantA.txt
++./step1749_rebuild/out_P1_selection_real.txt
++./step1749_rebuild/out_P2_projection_plantB.txt
++./step1749_rebuild/out_P2_projection_real.txt
++./step1749_rebuild/out_P3_control.txt
++./step1749_rebuild/out_P3_counter.txt
++./step1749_rebuild/out_P_plantA_ranks.txt
++./step1749_rebuild/out_T1_garp.txt
++./step1749_rebuild/out_T1b_lp.txt
++./step1749_rebuild/out_T1b_lp_SUPERSEDED_mask_bug.txt
++./step1749_rebuild/out_T2_control.txt
++./step1749_rebuild/out_T2_enum.txt
++./step1749_rebuild/out_T3_control.txt
++./step1749_rebuild/out_T3_control_SUPERSEDED_mask_bug.txt
++./step1749_rebuild/out_T3_rules.txt
++./step1749_rebuild/out_T3_rules_SUPERSEDED_mask_bug.txt
++./step1749_rebuild/out_T4_control.txt
++./step1749_rebuild/out_T4_mealy.txt
++./step1749_rebuild/out_T5_ffield.txt
++./step1749_rebuild/plant_A_revealed.json
++./step1749_rebuild/plant_A_sealed.sha256.txt
++./step1749_rebuild/plant_B_revealed.json
++./step1749_rebuild/plant_B_sealed.sha256.txt
++./step1749_rebuild/reproduce_fast.sh
++./step1749_rebuild/s11.json
++./step1749_rebuild/time_variable_hebrew_S11.csv
++./system_model/MECHANISMS_FOUNDATION_PRINCIPLES.md
++./system_model/MY_SYSTEM_FOUNDATION_PRINCIPLES_MECHANISMS.md
++./system_model/SYSTEM_MODEL.md
++./system_model/SYSTEM_MODEL.sha256
++./system_model/SYSTEM_MODEL_package.zip
++./system_model/coverage_ledger.tsv
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-29xco7__COMMITS.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-29xco7__COMMITS.txt
+new file mode 100644
+index 0000000..c245c81
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-29xco7__COMMITS.txt
+@@ -0,0 +1,34 @@
++ef65d5d | 2026-11-25 22:27:56 +0000 | Claude | Salvage partial agent notes before usage-limit stop
++
++M	domain_filter_documentation/README.md
++A	domain_filter_documentation/agents/work_notes/G1_outputs_notes.txt
++A	domain_filter_documentation/agents/work_notes/G2_idx.tsv
++A	domain_filter_documentation/agents/work_notes/g4_list.tsv
++A	domain_filter_documentation/scripts/hits.py
++A	domain_filter_documentation/scripts/struct.py
++764ca7e | 2026-11-25 22:04:23 +0000 | Claude | Save stage 0/1 domain-filter documentation (inventory, matrix, agent brief, partial claims)
++
++A	domain_filter_documentation/README.md
++A	domain_filter_documentation/agents/BRIEF.md
++A	domain_filter_documentation/agents/G1_claims.md
++A	domain_filter_documentation/agents/G1_manifest.tsv
++A	domain_filter_documentation/agents/G2_manifest.tsv
++A	domain_filter_documentation/agents/G3_claims.md
++A	domain_filter_documentation/agents/G3_manifest.tsv
++A	domain_filter_documentation/agents/G4_claims.md
++A	domain_filter_documentation/agents/G4_manifest.tsv
++A	domain_filter_documentation/agents/G5_claims.md
++A	domain_filter_documentation/agents/G5_manifest.tsv
++A	domain_filter_documentation/agents/G6_claims.md
++A	domain_filter_documentation/agents/G6_manifest.tsv
++A	domain_filter_documentation/scripts/ext.py
++A	domain_filter_documentation/scripts/inv.py
++A	domain_filter_documentation/scripts/matrix.py
++A	domain_filter_documentation/scripts/part.py
++A	domain_filter_documentation/scripts/queries.py
++A	domain_filter_documentation/scripts/strict.py
++A	domain_filter_documentation/stage0/coverage_stage0.tsv
++A	domain_filter_documentation/stage0/duplicates.tsv
++A	domain_filter_documentation/stage0/extract_status.csv
++A	domain_filter_documentation/stage0/inventory.csv
++A	domain_filter_documentation/stage0/query_matrix_by_branch.tsv
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-29xco7__FILES.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-29xco7__FILES.txt
+new file mode 100644
+index 0000000..34b5bef
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-29xco7__FILES.txt
+@@ -0,0 +1,29 @@
++./domain_filter_documentation/README.md
++./domain_filter_documentation/agents/BRIEF.md
++./domain_filter_documentation/agents/G1_claims.md
++./domain_filter_documentation/agents/G1_manifest.tsv
++./domain_filter_documentation/agents/G2_manifest.tsv
++./domain_filter_documentation/agents/G3_claims.md
++./domain_filter_documentation/agents/G3_manifest.tsv
++./domain_filter_documentation/agents/G4_claims.md
++./domain_filter_documentation/agents/G4_manifest.tsv
++./domain_filter_documentation/agents/G5_claims.md
++./domain_filter_documentation/agents/G5_manifest.tsv
++./domain_filter_documentation/agents/G6_claims.md
++./domain_filter_documentation/agents/G6_manifest.tsv
++./domain_filter_documentation/agents/work_notes/G1_outputs_notes.txt
++./domain_filter_documentation/agents/work_notes/G2_idx.tsv
++./domain_filter_documentation/agents/work_notes/g4_list.tsv
++./domain_filter_documentation/scripts/ext.py
++./domain_filter_documentation/scripts/hits.py
++./domain_filter_documentation/scripts/inv.py
++./domain_filter_documentation/scripts/matrix.py
++./domain_filter_documentation/scripts/part.py
++./domain_filter_documentation/scripts/queries.py
++./domain_filter_documentation/scripts/strict.py
++./domain_filter_documentation/scripts/struct.py
++./domain_filter_documentation/stage0/coverage_stage0.tsv
++./domain_filter_documentation/stage0/duplicates.tsv
++./domain_filter_documentation/stage0/extract_status.csv
++./domain_filter_documentation/stage0/inventory.csv
++./domain_filter_documentation/stage0/query_matrix_by_branch.tsv
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-pm8w4q__COMMITS.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-pm8w4q__COMMITS.txt
+new file mode 100644
+index 0000000..d1f3293
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-pm8w4q__COMMITS.txt
+@@ -0,0 +1,439 @@
++014263e | 2026-11-29 12:17:40 +0000 | beautiti | Fiber conditioning and the sliding-window transducer, with train/test split
++
++A	step1749_analysis/10_fiber_operators.py
++A	step1749_analysis/11_transducer.py
++A	step1749_analysis/out_10_fiber.txt
++A	step1749_analysis/out_11_transducer.txt
++d411125 | 2026-11-29 12:14:58 +0000 | beautiti | Audit of the code critiques, and an exact proof replacing the congruence scan
++
++A	step1749_analysis/08_audit_fixes.py
++A	step1749_analysis/09_congruence_proof.py
++A	step1749_analysis/out_08_audit.txt
++A	step1749_analysis/out_09_congruence.txt
++539cb6d | 2026-11-29 11:32:12 +0000 | beautiti | Self-test: positive and negative controls for the search routines
++
++A	step1749_analysis/07_selftest.py
++A	step1749_analysis/out_07_selftest.txt
++a2cebc9 | 2026-11-29 11:25:14 +0000 | beautiti | Factorisation of the moduli and the order-3 affine recurrence search
++
++M	.gitignore
++A	step1749_analysis/05_factor.py
++A	step1749_analysis/06_recurrence_k3.py
++A	step1749_analysis/out_05_factor.txt
++A	step1749_analysis/out_06_recurrence.txt
++cde87b5 | 2026-11-29 10:33:48 +0000 | beautiti | Drop the two large intermediate arrays from the step-1749 folder
++
++A	step1749_analysis/.gitignore
++D	step1749_analysis/minslack_D.npy
++D	step1749_analysis/slack.npy
++f974d06 | 2026-11-29 10:33:21 +0000 | beautiti | Step-1749 analysis: reproducible scripts with inputs and raw outputs
++
++A	step1749_analysis/00_load.py
++A	step1749_analysis/01_invariants.py
++A	step1749_analysis/02_p128_active.py
++A	step1749_analysis/03_slack_invariant.py
++A	step1749_analysis/04_narrow_C1749.py
++A	step1749_analysis/P128_facets.csv
++A	step1749_analysis/README.md
++A	step1749_analysis/minslack_D.npy
++A	step1749_analysis/out_00_load.txt
++A	step1749_analysis/out_01_invariants.txt
++A	step1749_analysis/out_02_p128_active.txt
++A	step1749_analysis/out_03_slack_invariant.txt
++A	step1749_analysis/out_04_narrow.txt
++A	step1749_analysis/s11.json
++A	step1749_analysis/slack.npy
++A	step1749_analysis/stage2_colex_formal.csv
++54a56a7 | 2026-11-28 20:31:55 +0000 | beautiti | Deterministic system map organised around the transition operator T
++
++A	deterministic_system_map/00_MAP.md
++A	deterministic_system_map/mk.py
++A	"deterministic_system_map/\327\224\327\236\327\242\327\250\327\233\327\252_\327\224\327\223\327\230\327\250\327\236\327\231\327\240\327\231\327\241\327\230\327\231\327\252.zip"
++A	"deterministic_system_map/\327\224\327\236\327\242\327\250\327\233\327\252_\327\224\327\223\327\230\327\250\327\236\327\231\327\240\327\231\327\241\327\230\327\231\327\252_\327\236\327\231\327\244\327\225\327\231_\327\224\327\222\327\223\327\250\327\252\327\231.docx"
++7692977 | 2026-11-28 20:19:41 +0000 | beautiti | Formal definitional mapping of the deterministic system (20 items)
++
++A	formal_system_mapping/00_MAPPING.md
++A	formal_system_mapping/mk.py
++A	"formal_system_mapping/\327\236\327\231\327\244\327\225\327\231_\327\244\327\225\327\250\327\236\327\234\327\231.zip"
++A	"formal_system_mapping/\327\236\327\231\327\244\327\225\327\231_\327\244\327\225\327\250\327\236\327\234\327\231_\327\224\327\236\327\242\327\250\327\233\327\252_\327\224\327\223\327\230\327\250\327\236\327\231\327\240\327\231\327\241\327\230\327\231\327\252.docx"
++e5bd24a | 2026-11-28 16:39:08 +0000 | Claude | Formal definitions & complete formulas report (all collected formulations per concept)
++
++A	"domain_documentation_K7/interim_report/\327\223\327\225\327\227_\327\224\327\222\327\223\327\250\327\225\327\252_\327\244\327\225\327\250\327\236\327\234\327\231\327\225\327\252_\327\225\327\240\327\225\327\241\327\227\327\220\327\225\327\252_\327\236\327\234\327\220\327\225\327\252.docx"
++f20c217 | 2026-11-28 13:29:16 +0000 | Claude | Mapped interim report: show zero counts
++
++M	"domain_documentation_K7/interim_report/\327\223\327\225\327\227_\327\221\327\231\327\240\327\231\327\231\327\235_\327\236\327\236\327\225\327\244\327\224_\327\234\327\244\327\231_\327\236\327\241\327\240\327\240\327\231\327\235.docx"
++3c92639 | 2026-11-28 13:28:49 +0000 | Claude | Mapped interim report (single DOCX) organized by domain filter coverage
++
++A	"domain_documentation_K7/interim_report/\327\223\327\225\327\227_\327\221\327\231\327\240\327\231\327\231\327\235_\327\236\327\236\327\225\327\244\327\224_\327\234\327\244\327\231_\327\236\327\241\327\240\327\240\327\231\327\235.docx"
++0938adc | 2026-11-28 13:25:12 +0000 | Claude | Backup: round-3 partial batches after usage-limit stop
++
++A	domain_documentation_K7/work_in_progress/round3/out/A1_b05_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A2_p2b03_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A6_b04_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A6_b07_confirm.md
++494a684 | 2026-11-28 07:38:01 +0000 | Claude | Interim report export: refreshed, xlsx and zip
++
++M	domain_documentation_K7/interim_report/00_README.md
++M	domain_documentation_K7/interim_report/01_DS.md
++M	domain_documentation_K7/interim_report/02_PG.md
++M	domain_documentation_K7/interim_report/03_CO.md
++M	domain_documentation_K7/interim_report/04_other_objects.md
++M	domain_documentation_K7/interim_report/05_coverage.md
++A	domain_documentation_K7/interim_report/interim_report.xlsx
++A	domain_documentation_K7/interim_report/interim_report.zip
++M	domain_documentation_K7/interim_report/registry_interim.tsv
++2aa0867 | 2026-11-28 07:37:38 +0000 | Claude | Backup: A3 round-3 p2b02 complete (A3 finished)
++
++M	domain_documentation_K7/work_in_progress/round3/out/A2_p2b03_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A2_p2b04_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A3_p2b02_confirm.md
++A	domain_documentation_K7/work_in_progress/round3/out/A3_p2b02_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A6_b04_labeled.tsv
++6eb9f6e | 2026-11-28 07:36:02 +0000 | Claude | Backup: A5 round-3 b04 complete (inferred S11 labels replaced with source wording)
++
++A	domain_documentation_K7/work_in_progress/round3/out/A2_p2b03_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A5_b04_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A6_b04_labeled.tsv
++050fcc8 | 2026-11-28 07:35:01 +0000 | Claude | Interim report: everything collected so far (labeled rows by domain/filter, other objects, coverage)
++
++A	domain_documentation_K7/interim_report/00_README.md
++A	domain_documentation_K7/interim_report/01_DS.md
++A	domain_documentation_K7/interim_report/02_PG.md
++A	domain_documentation_K7/interim_report/03_CO.md
++A	domain_documentation_K7/interim_report/04_other_objects.md
++A	domain_documentation_K7/interim_report/05_coverage.md
++A	domain_documentation_K7/interim_report/registry_interim.tsv
++643edfb | 2026-11-28 07:33:40 +0000 | Claude | Backup: A1 round-3 b04 complete
++
++A	domain_documentation_K7/work_in_progress/round3/out/A1_b04_confirm.md
++A	domain_documentation_K7/work_in_progress/round3/out/A1_b04_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A2_p2b02_confirm.md
++A	domain_documentation_K7/work_in_progress/round3/out/A2_p2b02_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A5_b04_confirm.md
++A	domain_documentation_K7/work_in_progress/round3/out/A5_b04_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A5_p2b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A6_b04_confirm.md
++A	domain_documentation_K7/work_in_progress/round3/out/A6_b04_labeled.tsv
++2b81814 | 2026-11-28 07:27:23 +0000 | Claude | Backup: round-3 partial batches after usage-limit stop
++
++M	domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A5_p2b01_labeled.tsv
++6360998 | 2026-11-27 20:54:17 +0000 | Claude | Backup: A6 round-3 b03 complete (inferred subset labels replaced with 'not stated in source')
++
++M	domain_documentation_K7/work_in_progress/round3/out/A6_b03_labeled.tsv
++e748631 | 2026-11-27 20:53:59 +0000 | Claude | Backup: A1 round-3 b03 complete
++
++A	domain_documentation_K7/work_in_progress/round3/out/A6_b03_confirm.md
++M	domain_documentation_K7/work_in_progress/round3/out/A6_b03_labeled.tsv
++e62bebe | 2026-11-27 20:53:44 +0000 | Claude | Backup: A2 round-3 p2b01 complete
++
++M	domain_documentation_K7/work_in_progress/round3/out/A1_b03_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A2_p2b01_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A5_p2b01_confirm.md
++M	domain_documentation_K7/work_in_progress/round3/out/A6_b03_labeled.tsv
++b5a406d | 2026-11-27 20:51:30 +0000 | Claude | Backup: A5 round-3 b03 complete
++
++M	domain_documentation_K7/work_in_progress/round3/out/A1_b03_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A5_b03_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A6_b03_labeled.tsv
++7176a32 | 2026-11-27 20:50:35 +0000 | Claude | Backup: A4 round-3 p2b01 complete
++
++M	domain_documentation_K7/work_in_progress/round3/out/A1_b03_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A2_p2b01_confirm.md
++A	domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_confirm.md
++A	domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A4_p2b01_confirm.md
++A	domain_documentation_K7/work_in_progress/round3/out/A4_p2b01_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A5_b03_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A6_b03_labeled.tsv
++9546c6b | 2026-11-27 20:44:35 +0000 | Claude | Backup: A3 round-3 b02 complete
++
++M	domain_documentation_K7/work_in_progress/round3/out/A1_b03_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A3_b02_labeled.tsv
++10a80e4 | 2026-11-27 20:43:27 +0000 | Claude | Round 3: pass-2 scan with repository dictionary (263 aliases), new rows; A2/A6 batches complete
++
++A	domain_documentation_K7/work_in_progress/round3/dictionary_forms.json
++A	domain_documentation_K7/work_in_progress/round3/file_status_pass2.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A1_b03_confirm.md
++A	domain_documentation_K7/work_in_progress/round3/out/A1_b03_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A2_dictionary.json
++A	domain_documentation_K7/work_in_progress/round3/out/A2_language.md
++A	domain_documentation_K7/work_in_progress/round3/out/A3_b02_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A5_b03_confirm.md
++A	domain_documentation_K7/work_in_progress/round3/out/A5_b03_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A6_b02_confirm.md
++A	domain_documentation_K7/work_in_progress/round3/out/A6_b02_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/registry_raw_pass2.tsv.gz
++c7d47fe | 2026-11-27 13:46:43 +0000 | Claude | Backup: A1 round-3 b02 complete
++
++M	domain_documentation_K7/work_in_progress/round3/out/A1_b02_labeled.tsv
++16aa82f | 2026-11-27 13:44:53 +0000 | Claude | Backup: A5 round-3 b02 complete (catalog rows: object label from path replaced with 'not stated in source')
++
++M	domain_documentation_K7/work_in_progress/round3/out/A1_b02_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A3_b02_confirm.md
++A	domain_documentation_K7/work_in_progress/round3/out/A5_b02_confirm.md
++A	domain_documentation_K7/work_in_progress/round3/out/A5_b02_labeled.tsv
++5f59bfd | 2026-11-27 13:42:18 +0000 | Claude | Backup: A3 round-3 b01 complete; escape dictionary forms in pass-2 scan
++
++M	domain_documentation_K7/work_in_progress/round3/out/A1_b02_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A3_dictionary.json
++A	domain_documentation_K7/work_in_progress/round3/out/A3_language.md
++M	domain_documentation_K7/work_in_progress/round3/out/A6_dictionary.json
++M	domain_documentation_K7/work_in_progress/round3/out/A6_language.md
++M	domain_documentation_K7/work_in_progress/round3/scan3.py
++4a44a50 | 2026-11-27 13:40:47 +0000 | Claude | Backup: A6 round-3 b01 complete
++
++M	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
++207b69d | 2026-11-27 13:40:26 +0000 | Claude | Backup: A5 round-3 b01 complete
++
++M	domain_documentation_K7/work_in_progress/round3/out/A1_b02_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A6_language.md
++f675449 | 2026-11-27 13:40:02 +0000 | Claude | Backup: A4 round-3 complete (language chapter)
++
++A	domain_documentation_K7/work_in_progress/round3/out/A1_b02_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A4_language.md
++A	domain_documentation_K7/work_in_progress/round3/out/A5_language.md
++A	domain_documentation_K7/work_in_progress/round3/out/A6_dictionary.json
++8d88636 | 2026-11-27 13:39:02 +0000 | Claude | Backup: round-3 agent outputs
++
++A	domain_documentation_K7/work_in_progress/round3/out/A1_b02_confirm.md
++043b99b | 2026-11-27 13:38:15 +0000 | Claude | Backup: round-3 partial labeled batches (usage limit stop)
++
++M	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
++M	domain_documentation_K7/work_in_progress/round3/out/A3_b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A4_dictionary.json
++671b3bc | 2026-11-27 08:21:38 +0000 | Claude | Round 3: A1 batch 01 labeled, language chapter, dictionary
++
++A	domain_documentation_K7/work_in_progress/round3/out/A1_b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A1_dictionary.json
++A	domain_documentation_K7/work_in_progress/round3/out/A1_language.md
++A	domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A3_b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A4_b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A5_b01_labeled.tsv
++A	domain_documentation_K7/work_in_progress/round3/out/A5_dictionary.json
++A	domain_documentation_K7/work_in_progress/round3/out/A6_b01_labeled.tsv
++335fa20 | 2026-11-27 08:11:40 +0000 | Claude | Round 3 (final methodology): frozen SHAs, pass-1 mechanical scan, raw registry, brief
++
++A	domain_documentation_K7/work_in_progress/round3/BRIEF_v3.md
++A	domain_documentation_K7/work_in_progress/round3/file_status_pass1.tsv
++A	domain_documentation_K7/work_in_progress/round3/frozen_shas.tsv
++A	domain_documentation_K7/work_in_progress/round3/registry_raw_pass1.tsv.gz
++A	domain_documentation_K7/work_in_progress/round3/scan3.py
++a855a7b | 2026-11-27 06:10:24 +0000 | Claude | Round 2 brief addendum: collect-only, no rejection, no grading
++
++A	domain_documentation_K7/work_in_progress/round2/BRIEF_v2_ADDENDUM.md
++d7ac83e | 2026-11-27 06:08:19 +0000 | Claude | Backup: round-2 partial outputs after second usage-limit stop
++
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A2_claims.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A2_files.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A5_claims.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A5_files.tsv
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A5_report.md
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A6_claims.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A6_files.tsv
++ccb94bc | 2026-11-27 05:39:33 +0000 | Claude | Backup: round-2 A1 complete
++
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A1_report.md
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A2_claims.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A2_files.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A3_claims.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A3_files.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A5_claims.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A5_files.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A6_claims.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A6_files.tsv
++60a12df | 2026-11-27 05:37:35 +0000 | Claude | Backup: round-2 A4 complete
++
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A1_claims.tsv
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A1_files.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A2_claims.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A2_files.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A3_claims.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A3_files.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A4_claims.tsv
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A4_files.tsv
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A4_report.md
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A5_claims.tsv
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A5_files.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A6_claims.tsv
++M	domain_documentation_K7/work_in_progress/round2/agents_out/A6_files.tsv
++6849f3e | 2026-11-27 05:34:18 +0000 | Claude | Backup: round-2 partial agent outputs (interrupted by usage limit)
++
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A1_claims.tsv
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A2_claims.tsv
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A2_files.tsv
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A3_claims.tsv
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A3_files.tsv
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A4_claims.tsv
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A5_claims.tsv
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A6_claims.tsv
++A	domain_documentation_K7/work_in_progress/round2/agents_out/A6_files.tsv
++231c16c | 2026-11-26 21:37:10 +0000 | Claude | Round 2 brief
++
++A	domain_documentation_K7/work_in_progress/round2/BRIEF_v2.md
++7054fdd | 2026-11-26 21:36:26 +0000 | Claude | Round 2: full filter table (user filters only), full line-by-line scan, query×file×branch×repo matrix, manifests
++
++A	domain_documentation_K7/work_in_progress/filters.py
++A	domain_documentation_K7/work_in_progress/round2/filters.py
++A	domain_documentation_K7/work_in_progress/round2/manifest_A1.tsv
++A	domain_documentation_K7/work_in_progress/round2/manifest_A2.tsv
++A	domain_documentation_K7/work_in_progress/round2/manifest_A3.tsv
++A	domain_documentation_K7/work_in_progress/round2/manifest_A4.tsv
++A	domain_documentation_K7/work_in_progress/round2/manifest_A5.tsv
++A	domain_documentation_K7/work_in_progress/round2/manifest_A6.tsv
++A	domain_documentation_K7/work_in_progress/round2/matrix_query_file_branch_repo.tsv.gz
++A	domain_documentation_K7/work_in_progress/round2/scan.py
++A	domain_documentation_K7/work_in_progress/round2/zero_hit_contents.tsv
++A	domain_documentation_K7/work_in_progress/scan.py
++bbf8a6d | 2026-11-26 16:50:05 +0000 | Claude | Domain documentation (S11, K=7, Q=36·Δ7): DS, PG, CO reports, integrated report, tables, inventory, registry
++
++A	domain_documentation_K7/01_DS_discrete_dynamical_systems.md
++A	domain_documentation_K7/02_PG_polytopes_lattice_points.md
++A	domain_documentation_K7/03_CO_combinatorial_optimization.md
++A	domain_documentation_K7/04_SYSTEM_integrated.md
++A	domain_documentation_K7/05_TABLES_duplicates_contradictions_versions_coverage.md
++A	domain_documentation_K7/README.md
++A	domain_documentation_K7/inventory/FILES_STATUS_all_matched.tsv
++A	domain_documentation_K7/inventory/branch_base.tsv
++A	domain_documentation_K7/inventory/coverage_query_branch.csv
++A	domain_documentation_K7/inventory/duplicates_by_content.tsv
++A	domain_documentation_K7/inventory/groups.json
++A	domain_documentation_K7/inventory/inventory_all_files.csv.gz
++A	domain_documentation_K7/inventory/manifest_A1.tsv
++A	domain_documentation_K7/inventory/manifest_A2.tsv
++A	domain_documentation_K7/inventory/manifest_A3.tsv
++A	domain_documentation_K7/inventory/manifest_A4.tsv
++A	domain_documentation_K7/inventory/manifest_A5.tsv
++A	domain_documentation_K7/inventory/manifest_A6.tsv
++A	domain_documentation_K7/registry/A1_claims.tsv
++A	domain_documentation_K7/registry/A1_files.tsv
++A	domain_documentation_K7/registry/A1_report.md
++A	domain_documentation_K7/registry/A2_claims.tsv
++A	domain_documentation_K7/registry/A2_files.tsv
++A	domain_documentation_K7/registry/A2_report.md
++A	domain_documentation_K7/registry/A3_claims.tsv
++A	domain_documentation_K7/registry/A3_files.tsv
++A	domain_documentation_K7/registry/A3_report.md
++A	domain_documentation_K7/registry/A4_claims.tsv
++A	domain_documentation_K7/registry/A4_files.tsv
++A	domain_documentation_K7/registry/A4_report.md
++A	domain_documentation_K7/registry/A5_claims.tsv
++A	domain_documentation_K7/registry/A5_files.tsv
++A	domain_documentation_K7/registry/A5_report.md
++A	domain_documentation_K7/registry/A6_claims.tsv
++A	domain_documentation_K7/registry/A6_files.tsv
++A	domain_documentation_K7/registry/A6_report.md
++A	domain_documentation_K7/registry/M_registry.tsv
++A	domain_documentation_K7/registry/M_tables.md
++A	domain_documentation_K7/registry/V_summary.md
++A	domain_documentation_K7/registry/V_verification.tsv
++334b192 | 2026-11-26 16:47:49 +0000 | Claude | Backup: domain report drafts DS/PG/CO
++
++A	domain_documentation_K7/work_in_progress/final_drafts/n_CO.md
++A	domain_documentation_K7/work_in_progress/final_drafts/n_DS.md
++A	domain_documentation_K7/work_in_progress/final_drafts/n_PG.md
++ba094f1 | 2026-11-26 16:43:24 +0000 | Claude | Backup: cross-branch mapping registry and tables
++
++M	domain_documentation_K7/work_in_progress/RESUME.md
++A	domain_documentation_K7/work_in_progress/agents_partial/M_tables.md
++c9a41d0 | 2026-11-26 16:39:40 +0000 | Claude | Backup: independent verification results
++
++M	domain_documentation_K7/work_in_progress/RESUME.md
++ee8e9ee | 2026-11-26 16:39:29 +0000 | Claude | Backup: all agent outputs, scratch notes and resume state
++
++A	domain_documentation_K7/work_in_progress/RESUME.md
++A	domain_documentation_K7/work_in_progress/agent_scratch/a3/cnt.json
++A	domain_documentation_K7/work_in_progress/agent_scratch/a3/dates.tsv
++A	domain_documentation_K7/work_in_progress/agent_scratch/a3/files.py
++A	domain_documentation_K7/work_in_progress/agent_scratch/a3/gen.py
++A	domain_documentation_K7/work_in_progress/agent_scratch/a3/idx.tsv
++A	domain_documentation_K7/work_in_progress/agent_scratch/a3/notes.txt
++A	domain_documentation_K7/work_in_progress/agent_scratch/a3/qmat.md
++A	domain_documentation_K7/work_in_progress/agent_scratch/a3/t.sh
++A	domain_documentation_K7/work_in_progress/agent_scratch/a6/claims.py
++A	domain_documentation_K7/work_in_progress/agent_scratch/a6/dates.json
++A	domain_documentation_K7/work_in_progress/agent_scratch/a6/dates.py
++A	domain_documentation_K7/work_in_progress/agent_scratch/a6/dates2.py
++A	domain_documentation_K7/work_in_progress/agent_scratch/a6/files.py
++A	domain_documentation_K7/work_in_progress/agent_scratch/a6/matrix.md
++A	domain_documentation_K7/work_in_progress/agent_scratch/a6/matrix.py
++A	domain_documentation_K7/work_in_progress/agent_scratch/a6/matrix.tsv
++A	domain_documentation_K7/work_in_progress/agent_scratch/a6/ncl.json
++A	domain_documentation_K7/work_in_progress/agent_scratch/a6/perfile_hits.json
++A	domain_documentation_K7/work_in_progress/agent_scratch/a6/r.sh
++A	domain_documentation_K7/work_in_progress/agent_scratch/a6/report_body.md
++A	domain_documentation_K7/work_in_progress/agent_scratch/a6/report_head.md
++A	domain_documentation_K7/work_in_progress/agent_scratch/work/build.py
++A	domain_documentation_K7/work_in_progress/agent_scratch/work/claimcount.json
++A	domain_documentation_K7/work_in_progress/agent_scratch/work/claims_src.py
++A	domain_documentation_K7/work_in_progress/agent_scratch/work/marked_stripped.txt
++A	domain_documentation_K7/work_in_progress/agent_scratch/work/matrix.md
++A	domain_documentation_K7/work_in_progress/agent_scratch/work/report_head.md
++A	domain_documentation_K7/work_in_progress/agent_scratch/work/report_tail.md
++A	domain_documentation_K7/work_in_progress/agent_scratch/work/tails.txt
++A	domain_documentation_K7/work_in_progress/agent_scratch/work/tails_n.txt
++A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/build.py
++A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/c.tsv
++A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/hits.py
++A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/list.txt
++A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/moved.tsv
++A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/other.json
++A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/qm.md
++A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/qm.py
++A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/rep_body.md
++A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/rep_head.md
++A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/rep_other.md
++A	domain_documentation_K7/work_in_progress/agent_scratch/work_A2/s.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/.dates_A5.json
++A	domain_documentation_K7/work_in_progress/agents_partial/M_registry.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/V_summary.md
++A	domain_documentation_K7/work_in_progress/agents_partial/V_verification.tsv
++ff96623 | 2026-11-26 16:30:45 +0000 | Claude | WIP: all six branch agent outputs
++
++A	domain_documentation_K7/work_in_progress/agents_partial/A2_claims.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/A2_files.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/A2_report.md
++3d94e92 | 2026-11-26 16:27:11 +0000 | Claude | WIP: agent outputs A1,A3,A4,A5,A6 complete
++
++A	domain_documentation_K7/work_in_progress/agents_partial/A1_report.md
++A	domain_documentation_K7/work_in_progress/agents_partial/A3_claims.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/A3_files.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/A3_report.md
++M	domain_documentation_K7/work_in_progress/agents_partial/A5_claims.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/A5_files.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/A5_report.md
++A	domain_documentation_K7/work_in_progress/agents_partial/A6_report.md
++37d52e4 | 2026-11-26 16:23:46 +0000 | Claude | WIP: stage-0 inventory, query matrix, partial agent outputs (K=7, S11 scope)
++
++A	domain_documentation_K7/work_in_progress/BRIEF.md
++A	domain_documentation_K7/work_in_progress/agents_partial/A1_claims.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/A1_files.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/A4_claims.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/A4_files.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/A4_report.md
++A	domain_documentation_K7/work_in_progress/agents_partial/A5_claims.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/A6_claims.tsv
++A	domain_documentation_K7/work_in_progress/agents_partial/A6_files.tsv
++A	domain_documentation_K7/work_in_progress/stage0/a4_claims.py
++A	domain_documentation_K7/work_in_progress/stage0/a4_files.py
++A	domain_documentation_K7/work_in_progress/stage0/branch_base.tsv
++A	domain_documentation_K7/work_in_progress/stage0/coverage_query_branch.csv
++A	domain_documentation_K7/work_in_progress/stage0/duplicates_by_content.tsv
++A	domain_documentation_K7/work_in_progress/stage0/groups.json
++A	domain_documentation_K7/work_in_progress/stage0/inventory.csv.gz
++A	domain_documentation_K7/work_in_progress/stage0/manifest_A1.tsv
++A	domain_documentation_K7/work_in_progress/stage0/manifest_A2.tsv
++A	domain_documentation_K7/work_in_progress/stage0/manifest_A3.tsv
++A	domain_documentation_K7/work_in_progress/stage0/manifest_A4.tsv
++A	domain_documentation_K7/work_in_progress/stage0/manifest_A5.tsv
++A	domain_documentation_K7/work_in_progress/stage0/manifest_A6.tsv
++A	domain_documentation_K7/work_in_progress/stage0/qmatrix.py
++A	domain_documentation_K7/work_in_progress/stage0/stage0.py
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-pm8w4q__FILES.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-pm8w4q__FILES.txt
+new file mode 100644
+index 0000000..2b725dc
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__github-documentation-system-pm8w4q__FILES.txt
+@@ -0,0 +1,259 @@
++./.gitignore
++./deterministic_system_map/00_MAP.md
++./deterministic_system_map/mk.py
++./domain_documentation_K7/01_DS_discrete_dynamical_systems.md
++./domain_documentation_K7/02_PG_polytopes_lattice_points.md
++./domain_documentation_K7/03_CO_combinatorial_optimization.md
++./domain_documentation_K7/04_SYSTEM_integrated.md
++./domain_documentation_K7/05_TABLES_duplicates_contradictions_versions_coverage.md
++./domain_documentation_K7/README.md
++./domain_documentation_K7/interim_report/00_README.md
++./domain_documentation_K7/interim_report/01_DS.md
++./domain_documentation_K7/interim_report/02_PG.md
++./domain_documentation_K7/interim_report/03_CO.md
++./domain_documentation_K7/interim_report/04_other_objects.md
++./domain_documentation_K7/interim_report/05_coverage.md
++./domain_documentation_K7/interim_report/interim_report.xlsx
++./domain_documentation_K7/interim_report/interim_report.zip
++./domain_documentation_K7/interim_report/registry_interim.tsv
++./domain_documentation_K7/inventory/FILES_STATUS_all_matched.tsv
++./domain_documentation_K7/inventory/branch_base.tsv
++./domain_documentation_K7/inventory/coverage_query_branch.csv
++./domain_documentation_K7/inventory/duplicates_by_content.tsv
++./domain_documentation_K7/inventory/groups.json
++./domain_documentation_K7/inventory/inventory_all_files.csv.gz
++./domain_documentation_K7/inventory/manifest_A1.tsv
++./domain_documentation_K7/inventory/manifest_A2.tsv
++./domain_documentation_K7/inventory/manifest_A3.tsv
++./domain_documentation_K7/inventory/manifest_A4.tsv
++./domain_documentation_K7/inventory/manifest_A5.tsv
++./domain_documentation_K7/inventory/manifest_A6.tsv
++./domain_documentation_K7/registry/A1_claims.tsv
++./domain_documentation_K7/registry/A1_files.tsv
++./domain_documentation_K7/registry/A1_report.md
++./domain_documentation_K7/registry/A2_claims.tsv
++./domain_documentation_K7/registry/A2_files.tsv
++./domain_documentation_K7/registry/A2_report.md
++./domain_documentation_K7/registry/A3_claims.tsv
++./domain_documentation_K7/registry/A3_files.tsv
++./domain_documentation_K7/registry/A3_report.md
++./domain_documentation_K7/registry/A4_claims.tsv
++./domain_documentation_K7/registry/A4_files.tsv
++./domain_documentation_K7/registry/A4_report.md
++./domain_documentation_K7/registry/A5_claims.tsv
++./domain_documentation_K7/registry/A5_files.tsv
++./domain_documentation_K7/registry/A5_report.md
++./domain_documentation_K7/registry/A6_claims.tsv
++./domain_documentation_K7/registry/A6_files.tsv
++./domain_documentation_K7/registry/A6_report.md
++./domain_documentation_K7/registry/M_registry.tsv
++./domain_documentation_K7/registry/M_tables.md
++./domain_documentation_K7/registry/V_summary.md
++./domain_documentation_K7/registry/V_verification.tsv
++./domain_documentation_K7/work_in_progress/BRIEF.md
++./domain_documentation_K7/work_in_progress/RESUME.md
++./domain_documentation_K7/work_in_progress/agent_scratch/a3/cnt.json
++./domain_documentation_K7/work_in_progress/agent_scratch/a3/dates.tsv
++./domain_documentation_K7/work_in_progress/agent_scratch/a3/files.py
++./domain_documentation_K7/work_in_progress/agent_scratch/a3/gen.py
++./domain_documentation_K7/work_in_progress/agent_scratch/a3/idx.tsv
++./domain_documentation_K7/work_in_progress/agent_scratch/a3/notes.txt
++./domain_documentation_K7/work_in_progress/agent_scratch/a3/qmat.md
++./domain_documentation_K7/work_in_progress/agent_scratch/a3/t.sh
++./domain_documentation_K7/work_in_progress/agent_scratch/a6/claims.py
++./domain_documentation_K7/work_in_progress/agent_scratch/a6/dates.json
++./domain_documentation_K7/work_in_progress/agent_scratch/a6/dates.py
++./domain_documentation_K7/work_in_progress/agent_scratch/a6/dates2.py
++./domain_documentation_K7/work_in_progress/agent_scratch/a6/files.py
++./domain_documentation_K7/work_in_progress/agent_scratch/a6/matrix.md
++./domain_documentation_K7/work_in_progress/agent_scratch/a6/matrix.py
++./domain_documentation_K7/work_in_progress/agent_scratch/a6/matrix.tsv
++./domain_documentation_K7/work_in_progress/agent_scratch/a6/ncl.json
++./domain_documentation_K7/work_in_progress/agent_scratch/a6/perfile_hits.json
++./domain_documentation_K7/work_in_progress/agent_scratch/a6/r.sh
++./domain_documentation_K7/work_in_progress/agent_scratch/a6/report_body.md
++./domain_documentation_K7/work_in_progress/agent_scratch/a6/report_head.md
++./domain_documentation_K7/work_in_progress/agent_scratch/work/build.py
++./domain_documentation_K7/work_in_progress/agent_scratch/work/claimcount.json
++./domain_documentation_K7/work_in_progress/agent_scratch/work/claims_src.py
++./domain_documentation_K7/work_in_progress/agent_scratch/work/marked_stripped.txt
++./domain_documentation_K7/work_in_progress/agent_scratch/work/matrix.md
++./domain_documentation_K7/work_in_progress/agent_scratch/work/report_head.md
++./domain_documentation_K7/work_in_progress/agent_scratch/work/report_tail.md
++./domain_documentation_K7/work_in_progress/agent_scratch/work/tails.txt
++./domain_documentation_K7/work_in_progress/agent_scratch/work/tails_n.txt
++./domain_documentation_K7/work_in_progress/agent_scratch/work_A2/build.py
++./domain_documentation_K7/work_in_progress/agent_scratch/work_A2/c.tsv
++./domain_documentation_K7/work_in_progress/agent_scratch/work_A2/hits.py
++./domain_documentation_K7/work_in_progress/agent_scratch/work_A2/list.txt
++./domain_documentation_K7/work_in_progress/agent_scratch/work_A2/moved.tsv
++./domain_documentation_K7/work_in_progress/agent_scratch/work_A2/other.json
++./domain_documentation_K7/work_in_progress/agent_scratch/work_A2/qm.md
++./domain_documentation_K7/work_in_progress/agent_scratch/work_A2/qm.py
++./domain_documentation_K7/work_in_progress/agent_scratch/work_A2/rep_body.md
++./domain_documentation_K7/work_in_progress/agent_scratch/work_A2/rep_head.md
++./domain_documentation_K7/work_in_progress/agent_scratch/work_A2/rep_other.md
++./domain_documentation_K7/work_in_progress/agent_scratch/work_A2/s.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/.dates_A5.json
++./domain_documentation_K7/work_in_progress/agents_partial/A1_claims.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/A1_files.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/A1_report.md
++./domain_documentation_K7/work_in_progress/agents_partial/A2_claims.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/A2_files.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/A2_report.md
++./domain_documentation_K7/work_in_progress/agents_partial/A3_claims.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/A3_files.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/A3_report.md
++./domain_documentation_K7/work_in_progress/agents_partial/A4_claims.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/A4_files.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/A4_report.md
++./domain_documentation_K7/work_in_progress/agents_partial/A5_claims.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/A5_files.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/A5_report.md
++./domain_documentation_K7/work_in_progress/agents_partial/A6_claims.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/A6_files.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/A6_report.md
++./domain_documentation_K7/work_in_progress/agents_partial/M_registry.tsv
++./domain_documentation_K7/work_in_progress/agents_partial/M_tables.md
++./domain_documentation_K7/work_in_progress/agents_partial/V_summary.md
++./domain_documentation_K7/work_in_progress/agents_partial/V_verification.tsv
++./domain_documentation_K7/work_in_progress/filters.py
++./domain_documentation_K7/work_in_progress/final_drafts/n_CO.md
++./domain_documentation_K7/work_in_progress/final_drafts/n_DS.md
++./domain_documentation_K7/work_in_progress/final_drafts/n_PG.md
++./domain_documentation_K7/work_in_progress/round2/BRIEF_v2.md
++./domain_documentation_K7/work_in_progress/round2/BRIEF_v2_ADDENDUM.md
++./domain_documentation_K7/work_in_progress/round2/agents_out/A1_claims.tsv
++./domain_documentation_K7/work_in_progress/round2/agents_out/A1_files.tsv
++./domain_documentation_K7/work_in_progress/round2/agents_out/A1_report.md
++./domain_documentation_K7/work_in_progress/round2/agents_out/A2_claims.tsv
++./domain_documentation_K7/work_in_progress/round2/agents_out/A2_files.tsv
++./domain_documentation_K7/work_in_progress/round2/agents_out/A3_claims.tsv
++./domain_documentation_K7/work_in_progress/round2/agents_out/A3_files.tsv
++./domain_documentation_K7/work_in_progress/round2/agents_out/A4_claims.tsv
++./domain_documentation_K7/work_in_progress/round2/agents_out/A4_files.tsv
++./domain_documentation_K7/work_in_progress/round2/agents_out/A4_report.md
++./domain_documentation_K7/work_in_progress/round2/agents_out/A5_claims.tsv
++./domain_documentation_K7/work_in_progress/round2/agents_out/A5_files.tsv
++./domain_documentation_K7/work_in_progress/round2/agents_out/A5_report.md
++./domain_documentation_K7/work_in_progress/round2/agents_out/A6_claims.tsv
++./domain_documentation_K7/work_in_progress/round2/agents_out/A6_files.tsv
++./domain_documentation_K7/work_in_progress/round2/filters.py
++./domain_documentation_K7/work_in_progress/round2/manifest_A1.tsv
++./domain_documentation_K7/work_in_progress/round2/manifest_A2.tsv
++./domain_documentation_K7/work_in_progress/round2/manifest_A3.tsv
++./domain_documentation_K7/work_in_progress/round2/manifest_A4.tsv
++./domain_documentation_K7/work_in_progress/round2/manifest_A5.tsv
++./domain_documentation_K7/work_in_progress/round2/manifest_A6.tsv
++./domain_documentation_K7/work_in_progress/round2/matrix_query_file_branch_repo.tsv.gz
++./domain_documentation_K7/work_in_progress/round2/scan.py
++./domain_documentation_K7/work_in_progress/round2/zero_hit_contents.tsv
++./domain_documentation_K7/work_in_progress/round3/BRIEF_v3.md
++./domain_documentation_K7/work_in_progress/round3/dictionary_forms.json
++./domain_documentation_K7/work_in_progress/round3/file_status_pass1.tsv
++./domain_documentation_K7/work_in_progress/round3/file_status_pass2.tsv
++./domain_documentation_K7/work_in_progress/round3/frozen_shas.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A1_b01_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A1_b02_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A1_b02_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A1_b03_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A1_b03_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A1_b04_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A1_b04_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A1_b05_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A1_dictionary.json
++./domain_documentation_K7/work_in_progress/round3/out/A1_language.md
++./domain_documentation_K7/work_in_progress/round3/out/A2_b01_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A2_dictionary.json
++./domain_documentation_K7/work_in_progress/round3/out/A2_language.md
++./domain_documentation_K7/work_in_progress/round3/out/A2_p2b01_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A2_p2b01_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A2_p2b02_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A2_p2b02_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A2_p2b03_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A2_p2b04_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A3_b01_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A3_b02_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A3_b02_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A3_dictionary.json
++./domain_documentation_K7/work_in_progress/round3/out/A3_language.md
++./domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A3_p2b01_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A3_p2b02_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A3_p2b02_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A4_b01_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A4_dictionary.json
++./domain_documentation_K7/work_in_progress/round3/out/A4_language.md
++./domain_documentation_K7/work_in_progress/round3/out/A4_p2b01_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A4_p2b01_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A5_b01_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A5_b02_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A5_b02_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A5_b03_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A5_b03_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A5_b04_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A5_b04_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A5_dictionary.json
++./domain_documentation_K7/work_in_progress/round3/out/A5_language.md
++./domain_documentation_K7/work_in_progress/round3/out/A5_p2b01_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A5_p2b01_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A6_b01_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A6_b02_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A6_b02_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A6_b03_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A6_b03_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A6_b04_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A6_b04_labeled.tsv
++./domain_documentation_K7/work_in_progress/round3/out/A6_b07_confirm.md
++./domain_documentation_K7/work_in_progress/round3/out/A6_dictionary.json
++./domain_documentation_K7/work_in_progress/round3/out/A6_language.md
++./domain_documentation_K7/work_in_progress/round3/registry_raw_pass1.tsv.gz
++./domain_documentation_K7/work_in_progress/round3/registry_raw_pass2.tsv.gz
++./domain_documentation_K7/work_in_progress/round3/scan3.py
++./domain_documentation_K7/work_in_progress/scan.py
++./domain_documentation_K7/work_in_progress/stage0/a4_claims.py
++./domain_documentation_K7/work_in_progress/stage0/a4_files.py
++./domain_documentation_K7/work_in_progress/stage0/branch_base.tsv
++./domain_documentation_K7/work_in_progress/stage0/coverage_query_branch.csv
++./domain_documentation_K7/work_in_progress/stage0/duplicates_by_content.tsv
++./domain_documentation_K7/work_in_progress/stage0/groups.json
++./domain_documentation_K7/work_in_progress/stage0/inventory.csv.gz
++./domain_documentation_K7/work_in_progress/stage0/manifest_A1.tsv
++./domain_documentation_K7/work_in_progress/stage0/manifest_A2.tsv
++./domain_documentation_K7/work_in_progress/stage0/manifest_A3.tsv
++./domain_documentation_K7/work_in_progress/stage0/manifest_A4.tsv
++./domain_documentation_K7/work_in_progress/stage0/manifest_A5.tsv
++./domain_documentation_K7/work_in_progress/stage0/manifest_A6.tsv
++./domain_documentation_K7/work_in_progress/stage0/qmatrix.py
++./domain_documentation_K7/work_in_progress/stage0/stage0.py
++./formal_system_mapping/00_MAPPING.md
++./formal_system_mapping/mk.py
++./step1749_analysis/.gitignore
++./step1749_analysis/00_load.py
++./step1749_analysis/01_invariants.py
++./step1749_analysis/02_p128_active.py
++./step1749_analysis/03_slack_invariant.py
++./step1749_analysis/04_narrow_C1749.py
++./step1749_analysis/05_factor.py
++./step1749_analysis/06_recurrence_k3.py
++./step1749_analysis/07_selftest.py
++./step1749_analysis/08_audit_fixes.py
++./step1749_analysis/09_congruence_proof.py
++./step1749_analysis/10_fiber_operators.py
++./step1749_analysis/11_transducer.py
++./step1749_analysis/P128_facets.csv
++./step1749_analysis/README.md
++./step1749_analysis/out_00_load.txt
++./step1749_analysis/out_01_invariants.txt
++./step1749_analysis/out_02_p128_active.txt
++./step1749_analysis/out_03_slack_invariant.txt
++./step1749_analysis/out_04_narrow.txt
++./step1749_analysis/out_05_factor.txt
++./step1749_analysis/out_06_recurrence.txt
++./step1749_analysis/out_07_selftest.txt
++./step1749_analysis/out_08_audit.txt
++./step1749_analysis/out_09_congruence.txt
++./step1749_analysis/out_10_fiber.txt
++./step1749_analysis/out_11_transducer.txt
++./step1749_analysis/s11.json
++./step1749_analysis/stage2_colex_formal.csv
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__serene-meitner-ufbwlj__COMMITS.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__serene-meitner-ufbwlj__COMMITS.txt
+new file mode 100644
+index 0000000..750fbd3
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__serene-meitner-ufbwlj__COMMITS.txt
+@@ -0,0 +1,288 @@
++8bc276e | 2026-12-01 10:05:08 +0000 | Claude | 17: critic agent report (verbatim) and the exact prompt sent
++
++A	unified_units/17_CRITIC_PROMPT_SENT.txt
++A	unified_units/17_CRITIC_REPORT_raw.docx
++A	unified_units/17_CRITIC_REPORT_raw.md
++695913b | 2026-12-01 10:03:46 +0000 | Claude | 16: blind replication comparison (all identical; one bug in blind fiber: missing C'<=7)
++
++A	unified_units/16_BLIND_REPLICATION_COMPARISON.docx
++A	unified_units/16_BLIND_REPLICATION_COMPARISON.md
++A	unified_units/BLIND/SPEC_FOR_BLIND_AGENT.md
++A	unified_units/BLIND/work/REPORT.md
++A	unified_units/BLIND/work/RESULTS.json
++A	unified_units/BLIND/work/common.py
++A	unified_units/BLIND/work/defs.json
++A	unified_units/BLIND/work/defs.py
++A	unified_units/BLIND/work/p1cycle.json
++A	unified_units/BLIND/work/p1cycle.py
++A	unified_units/BLIND/work/p2fiber.json
++A	unified_units/BLIND/work/p2fiber.py
++A	unified_units/BLIND/work/p3ext.json
++A	unified_units/BLIND/work/p3ext.py
++A	unified_units/BLIND/work/report.py
++A	unified_units/BLIND/work_fixed/REPORT.md
++A	unified_units/BLIND/work_fixed/RESULTS.json
++A	unified_units/BLIND/work_fixed/common.py
++A	unified_units/BLIND/work_fixed/defs.json
++A	unified_units/BLIND/work_fixed/defs.py
++A	unified_units/BLIND/work_fixed/p1cycle.json
++A	unified_units/BLIND/work_fixed/p1cycle.py
++A	unified_units/BLIND/work_fixed/p2fiber.json
++A	unified_units/BLIND/work_fixed/p2fiber.py
++A	unified_units/BLIND/work_fixed/p3ext.json
++A	unified_units/BLIND/work_fixed/p3ext.py
++A	unified_units/BLIND/work_fixed/report.py
++6ecc2a3 | 2026-12-01 09:47:24 +0000 | Claude | 15: full spec execution (clause-to-code table, cls split, 613/1889, BM/ranks, f_valid edge/interior, P1 with 233 outside cls)
++
++A	unified_units/15_FULL_SPEC_EXECUTION.docx
++A	unified_units/15_FULL_SPEC_EXECUTION.html
++A	unified_units/15_FULL_SPEC_EXECUTION.md
++A	unified_units/LOCKED/complete_spec.py
++A	unified_units/LOCKED/ctrl_p1.txt
++A	unified_units/LOCKED/out_complete_spec.md
++A	unified_units/LOCKED/out_p1_locked.md
++A	unified_units/LOCKED/p1_locked.py
++65fb5cf | 2026-12-01 09:25:57 +0000 | Claude | 14: run under updated locked parameters (P3-ext.1/.2/.3, P2-fiber), all controls pass
++
++A	unified_units/14_LOCKED_PARAMS_REPORT.docx
++A	unified_units/14_LOCKED_PARAMS_REPORT.html
++A	unified_units/14_LOCKED_PARAMS_REPORT.md
++A	unified_units/LOCKED/ctrl_p2.txt
++A	unified_units/LOCKED/ctrl_p3e13.txt
++A	unified_units/LOCKED/ctrl_p3e2.txt
++A	unified_units/LOCKED/out_p2_locked.md
++A	unified_units/LOCKED/out_p3e13_locked.md
++A	unified_units/LOCKED/out_p3e2_locked.md
++A	unified_units/LOCKED/p2_locked.py
++A	unified_units/LOCKED/p3e13_locked.py
++A	unified_units/LOCKED/p3e2_locked.py
++A	unified_units/LOCKED/solvers.py
++c8a0513 | 2026-12-01 01:26:17 +0000 | Claude | 13: spec-to-code trace for run 12 (file:line), open decisions
++
++A	unified_units/13_SPEC_TRACE.docx
++A	unified_units/13_SPEC_TRACE.md
++12c596a | 2026-12-01 01:19:39 +0000 | Claude | 10: heb_day k=13 proof verified
++
++M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.docx
++M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.html
++M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.md
++10daf30 | 2026-12-01 01:19:28 +0000 | Claude | Update run outputs (heb_day proof check, regenerated p3ext output)
++
++M	unified_units/CAL_params/log_cal13.txt
++M	unified_units/CAL_params/out_check.txt
++87c9eb9 | 2026-12-01 01:18:59 +0000 | Claude | 12: exact-spec rerun of P3-ext, P2-fiber, P1-cycle (P3-ext.2 control fails under full-recovery criterion; S11 result withheld)
++
++A	unified_units/12_EXACT_SPEC_REPORT.docx
++A	unified_units/12_EXACT_SPEC_REPORT.html
++A	unified_units/12_EXACT_SPEC_REPORT.md
++A	unified_units/EXT/ctrl_exact_p2p1.txt
++A	unified_units/EXT/ctrl_exact_p3.txt
++A	unified_units/EXT/exact_spec.py
++A	unified_units/EXT/exact_spec_p2p1.py
++A	unified_units/EXT/out_exact_spec_p2p1.md
++A	unified_units/EXT/out_exact_spec_p3.md
++565bf27 | 2026-12-01 01:12:19 +0000 | Claude | Terminology: replace prediction wording with deterministic terms in 06, 07, 10
++
++M	unified_units/06_GAP_INDEX_PACKAGE.docx
++M	unified_units/06_GAP_INDEX_PACKAGE.html
++M	unified_units/06_GAP_INDEX_PACKAGE.md
++M	unified_units/07_T4_T1B_RERUN_AND_CHECKS.docx
++M	unified_units/07_T4_T1B_RERUN_AND_CHECKS.html
++M	unified_units/07_T4_T1B_RERUN_AND_CHECKS.md
++M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.docx
++M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.html
++M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.md
++M	unified_units/REPEATS/build10.py
++b402a7a | 2026-12-01 00:22:28 +0000 | Claude | 11: P3-ext (LCG/QCG/GF(2) per regime), P2-fiber (valid fibers, choice rules), P1-cycle (cyclic calendar keys), all with planted controls
++
++A	unified_units/11_EXT_P3_P2_P1_REPORT.docx
++A	unified_units/11_EXT_P3_P2_P1_REPORT.html
++A	unified_units/11_EXT_P3_P2_P1_REPORT.md
++A	unified_units/CAL_params/k13_B_heb_day_v2_full_constr-on_sb-on_cadical153.cnf.gz
++A	unified_units/CAL_params/k13_B_heb_day_v2_full_constr-on_sb-on_cadical153.drat.gz
++M	unified_units/CAL_params/log_cal13.txt
++M	unified_units/CAL_params/out_check.txt
++A	unified_units/EXT/common_ext.py
++A	unified_units/EXT/ctrl_p1cycle.txt
++A	unified_units/EXT/ctrl_p2fiber.txt
++A	unified_units/EXT/ctrl_p3ext.txt
++A	unified_units/EXT/out_p1cycle.md
++A	unified_units/EXT/out_p2fiber.md
++A	unified_units/EXT/out_p3ext.md
++A	unified_units/EXT/p1cycle.py
++A	unified_units/EXT/p2fiber.py
++A	unified_units/EXT/p3ext.py
++2c74512 | 2026-12-01 00:08:05 +0000 | Claude | Calendar-parameter k=13: further results and proof checks
++
++M	unified_units/CAL_params/out_check.txt
++5989940 | 2026-12-01 00:07:33 +0000 | Claude | 10: proof-status column fixed
++
++M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.docx
++M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.html
++M	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.md
++M	unified_units/CAL_params/k13_B_metonic_year_v2_full_constr-on_sb-on_cadical153.cnf.gz
++A	unified_units/CAL_params/k13_B_metonic_year_v2_full_constr-on_sb-on_cadical153.drat.gz
++M	unified_units/CAL_params/log_cal13.txt
++M	unified_units/CAL_params/out_check.txt
++M	unified_units/REPEATS/build10.py
++547b082 | 2026-12-01 00:07:11 +0000 | Claude | 10: real-repetition tests, boundary/interior, operators per transition type (affine, LCG, modulus recovery) with positive controls; calendar parameters; decidability boundary
++
++A	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.docx
++A	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.html
++A	unified_units/10_REPEATS_CALENDAR_DECIDABILITY.md
++A	unified_units/CAL_params/k13_B_heb_month_no(Nisan=1)_v2_full_constr-on_sb-on_cadical153.cnf.gz
++A	unified_units/CAL_params/k13_B_heb_month_no(Nisan=1)_v2_full_constr-on_sb-on_cadical153.drat.gz
++A	unified_units/CAL_params/k13_B_metonic_year_v2_full_constr-on_sb-on_cadical153.cnf.gz
++A	unified_units/CAL_params/k13_B_rosh_hashana_weekday_v2_full_constr-on_sb-on_cadical153.cnf.gz
++A	unified_units/CAL_params/k13_B_rosh_hashana_weekday_v2_full_constr-on_sb-on_cadical153.drat.gz
++M	unified_units/CAL_params/k13_B_year_kind_v2_full_constr-on_sb-on_cadical153.drat.gz
++A	unified_units/CAL_params/k13_B_year_length_v2_full_constr-on_sb-on_cadical153.cnf.gz
++A	unified_units/CAL_params/k13_B_year_length_v2_full_constr-on_sb-on_cadical153.drat.gz
++M	unified_units/CAL_params/log_cal13.txt
++M	unified_units/CAL_params/out_check.txt
++A	unified_units/REPEATS/build10.py
++A	unified_units/REPEATS/out_repeats.md
++A	unified_units/REPEATS/repeats.py
++1a3a033 | 2026-11-30 23:59:47 +0000 | Claude | Calendar-parameter k=13: B_year_kind result
++
++A	unified_units/CAL_params/k13_B_year_kind_v2_full_constr-on_sb-on_cadical153.cnf.gz
++A	unified_units/CAL_params/k13_B_year_kind_v2_full_constr-on_sb-on_cadical153.drat.gz
++M	unified_units/CAL_params/log_cal13.txt
++b75f595 | 2026-11-30 23:59:28 +0000 | Claude | Calendar-parameter k=13: B_leap proof verified
++
++M	unified_units/CAL_params/out_check.txt
++2807920 | 2026-11-30 23:58:29 +0000 | Claude | Calendar-parameter k=13 runs: interim log and proofs
++
++A	unified_units/CAL_params/k13_B_leap_v2_full_constr-on_sb-on_cadical153.cnf.gz
++A	unified_units/CAL_params/k13_B_leap_v2_full_constr-on_sb-on_cadical153.drat.gz
++M	unified_units/CAL_params/log_cal13.txt
++1c8db36 | 2026-11-30 23:58:17 +0000 | Claude | Calendar-parameter tests: FD, affine GF(7)/Q, k=13 Mealy runs (in progress)
++
++A	unified_units/CAL_params/cal_fd.py
++A	unified_units/CAL_params/log_cal13.txt
++A	unified_units/CAL_params/out_cal_fd.md
++A	unified_units/CAL_params/out_check.txt
++A	unified_units/CAL_params/runcal.sh
++A	unified_units/CAL_params/t4_cal13.py
++ba594f4 | 2026-11-30 23:53:20 +0000 | Claude | 08: no-symmetry-breaking k=13 proof verified; export
++
++A	unified_units/08_T4_k13_EXACT_PROOF.docx
++A	unified_units/08_T4_k13_EXACT_PROOF.html
++M	unified_units/08_T4_k13_EXACT_PROOF.md
++M	unified_units/T4_rerun/checker/out_check_k13.txt
++M	unified_units/T4_rerun/log_v0_full.txt
++M	unified_units/T4_rerun/log_v2_full.txt
++M	unified_units/T4_rerun/log_v2_split.txt
++d47abe2 | 2026-11-30 23:47:55 +0000 | Claude | 09: colex vs lex and D vs S space check; correct labels in 05
++
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.docx
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.html
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
++A	unified_units/09_SPACES_ORDER_CHECK.docx
++A	unified_units/09_SPACES_ORDER_CHECK.html
++A	unified_units/09_SPACES_ORDER_CHECK.md
++M	unified_units/T4_rerun/log_v0_split.txt
++A	unified_units/T4_rerun/out_space_check.txt
++A	unified_units/T4_rerun/space_check.py
++6ff98ac | 2026-11-30 23:32:15 +0000 | Claude | 08: T4 k=13 exact spec runs, DRAT proofs and independent RUP checker (no-SB check pending)
++
++A	unified_units/08_T4_k13_EXACT_PROOF.md
++A	unified_units/T4_rerun/build08.py
++A	unified_units/T4_rerun/checker/out_check_k13.txt
++A	unified_units/T4_rerun/checker/rupcheck
++A	unified_units/T4_rerun/checker/rupcheck.c
++A	unified_units/T4_rerun/checker/t1.cnf
++A	unified_units/T4_rerun/checker/t1.drat
++A	unified_units/T4_rerun/checker/t2.cnf
++A	unified_units/T4_rerun/checker/t2.drat
++A	unified_units/T4_rerun/k13_v0_split_constr-off_sb-off_cadical153.cnf.gz
++A	unified_units/T4_rerun/k13_v0_split_constr-off_sb-off_cadical153.drat.gz
++A	unified_units/T4_rerun/k13_v0_split_constr-off_sb-on_cadical153.cnf.gz
++A	unified_units/T4_rerun/k13_v0_split_constr-off_sb-on_cadical153.drat.gz
++A	unified_units/T4_rerun/k13_v2_full_constr-on_sb-on_cadical153.cnf.gz
++A	unified_units/T4_rerun/k13_v2_full_constr-on_sb-on_cadical153.drat.gz
++A	unified_units/T4_rerun/k13_v2_split_constr-on_sb-on_cadical153.cnf.gz
++A	unified_units/T4_rerun/k13_v2_split_constr-on_sb-on_cadical153.drat.gz
++M	unified_units/T4_rerun/log_k13_exact.txt
++M	unified_units/T4_rerun/log_v0_full.txt
++M	unified_units/T4_rerun/log_v0_split.txt
++M	unified_units/T4_rerun/log_v2_full.txt
++M	unified_units/T4_rerun/log_v2_split.txt
++08457b3 | 2026-11-30 23:09:04 +0000 | Claude | T4 k=13 exact run script (calendar B input, output constraints, freeze, symmetry breaking, DRAT proof) and log (in progress)
++
++A	unified_units/T4_rerun/log_k13_exact.txt
++A	unified_units/T4_rerun/run13.sh
++A	unified_units/T4_rerun/t4_exact13.py
++dd49ded | 2026-11-30 23:02:22 +0000 | Claude | 07: T4 rerun with symmetry breaking (k=13 decided UNSAT), T1B/N_J1 on bounded space with B classes, memory/cones/hidden-state/232 checks (interim)
++
++A	unified_units/07_T4_T1B_RERUN_AND_CHECKS.docx
++A	unified_units/07_T4_T1B_RERUN_AND_CHECKS.html
++A	unified_units/07_T4_T1B_RERUN_AND_CHECKS.md
++A	unified_units/T4_rerun/build07.py
++A	unified_units/T4_rerun/cones.py
++A	unified_units/T4_rerun/control_records.csv
++A	unified_units/T4_rerun/hidden.py
++A	unified_units/T4_rerun/log_t1b_B.txt
++A	unified_units/T4_rerun/log_v0_full.txt
++A	unified_units/T4_rerun/log_v0_split.txt
++A	unified_units/T4_rerun/log_v2_full.txt
++A	unified_units/T4_rerun/log_v2_split.txt
++A	unified_units/T4_rerun/out_cones.txt
++A	unified_units/T4_rerun/out_hidden.txt
++A	unified_units/T4_rerun/run.sh
++A	unified_units/T4_rerun/t1b_B.py
++A	unified_units/T4_rerun/t4_control.py
++A	unified_units/T4_rerun/t4_sb.py
++785f4fc | 2026-11-30 21:26:03 +0000 | Claude | 06: add HTML and DOCX exports
++
++A	unified_units/06_GAP_INDEX_PACKAGE.docx
++A	unified_units/06_GAP_INDEX_PACKAGE.html
++be6f3f9 | 2026-11-30 21:25:53 +0000 | Claude | 06: gap index package (per-index calendar B classification, values/encoding, T4/T1B exact status, families) + full CSVs
++
++A	unified_units/06_GAP_INDEX_PACKAGE.md
++A	unified_units/06_records_full.csv
++A	unified_units/06_transitions_full.csv
++5229b17 | 2026-11-30 21:20:13 +0000 | Claude | 05: add section Y (id status, epistemics, decisions, selection rule g, transition formulas); re-export
++
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.docx
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.html
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
++75f7596 | 2026-11-30 21:06:34 +0000 | Claude | 05: add section T (input/output, metrics, information flow, automaton/delta, algorithm); re-export
++
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.docx
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.html
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
++b41c551 | 2026-11-30 21:04:10 +0000 | Claude | 05: add section H (decision making, bit budget, crypto, automaton); re-export HTML/DOCX
++
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.docx
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.html
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
++cc5c896 | 2026-11-30 20:56:35 +0000 | Claude | 05: DOCX with RTL
++
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.docx
++7a4086a | 2026-11-30 20:56:27 +0000 | Claude | 05: add section Y (convexity, selection rule, next step/transition/state); export HTML and DOCX
++
++A	unified_units/05_UNIT_MAP_ALL_INFORMATION.docx
++A	unified_units/05_UNIT_MAP_ALL_INFORMATION.html
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
++d791a57 | 2026-11-30 20:48:01 +0000 | Claude | 05: add section X (coupling, maps, space-reduction sizes) with computed checks
++
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
++8656e54 | 2026-11-30 20:04:11 +0000 | Claude | 05: fix unit count (166)
++
++M	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
++9ac2884 | 2026-11-30 20:03:58 +0000 | Claude | unified_units/05: complete unit map of reviewer text and user facts (units, domains, repeats, missing formulas)
++
++A	unified_units/05_UNIT_MAP_ALL_INFORMATION.md
++a0ef39e | 2026-11-30 19:36:57 +0000 | Claude | unified_units/04: full section-by-section integration of reviewer text and user facts; 232=232 decided from data; bounded space counts
++
++A	unified_units/04_REVIEWER_INTEGRATION_FULL.md
++c3aa0fd | 2026-11-30 18:07:00 +0000 | Claude | unified_units v2: per-unit impact of new info (bounds, DOF, time law, hour, id) on both documents; new units/gaps; answers and full mapping
++
++A	unified_units/01_POSITIVE_UNITS_v2.md
++A	unified_units/02_GAP_UNITS_v2.md
++A	unified_units/03_ANSWERS_AND_MAPPING_v2.md
++d9fc6d0 | 2026-11-30 14:40:57 +0000 | Claude | unified_units: positive-only and gap-only information unit documents
++
++A	unified_units/01_POSITIVE_UNITS.md
++A	unified_units/02_GAP_UNITS.md
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__serene-meitner-ufbwlj__FILES.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__serene-meitner-ufbwlj__FILES.txt
+new file mode 100644
+index 0000000..191a811
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__serene-meitner-ufbwlj__FILES.txt
+@@ -0,0 +1,160 @@
++./unified_units/01_POSITIVE_UNITS.md
++./unified_units/01_POSITIVE_UNITS_v2.md
++./unified_units/02_GAP_UNITS.md
++./unified_units/02_GAP_UNITS_v2.md
++./unified_units/03_ANSWERS_AND_MAPPING_v2.md
++./unified_units/04_REVIEWER_INTEGRATION_FULL.md
++./unified_units/05_UNIT_MAP_ALL_INFORMATION.docx
++./unified_units/05_UNIT_MAP_ALL_INFORMATION.html
++./unified_units/05_UNIT_MAP_ALL_INFORMATION.md
++./unified_units/06_GAP_INDEX_PACKAGE.docx
++./unified_units/06_GAP_INDEX_PACKAGE.html
++./unified_units/06_GAP_INDEX_PACKAGE.md
++./unified_units/06_records_full.csv
++./unified_units/06_transitions_full.csv
++./unified_units/07_T4_T1B_RERUN_AND_CHECKS.docx
++./unified_units/07_T4_T1B_RERUN_AND_CHECKS.html
++./unified_units/07_T4_T1B_RERUN_AND_CHECKS.md
++./unified_units/08_T4_k13_EXACT_PROOF.docx
++./unified_units/08_T4_k13_EXACT_PROOF.html
++./unified_units/08_T4_k13_EXACT_PROOF.md
++./unified_units/09_SPACES_ORDER_CHECK.docx
++./unified_units/09_SPACES_ORDER_CHECK.html
++./unified_units/09_SPACES_ORDER_CHECK.md
++./unified_units/10_REPEATS_CALENDAR_DECIDABILITY.docx
++./unified_units/10_REPEATS_CALENDAR_DECIDABILITY.html
++./unified_units/10_REPEATS_CALENDAR_DECIDABILITY.md
++./unified_units/11_EXT_P3_P2_P1_REPORT.docx
++./unified_units/11_EXT_P3_P2_P1_REPORT.html
++./unified_units/11_EXT_P3_P2_P1_REPORT.md
++./unified_units/12_EXACT_SPEC_REPORT.docx
++./unified_units/12_EXACT_SPEC_REPORT.html
++./unified_units/12_EXACT_SPEC_REPORT.md
++./unified_units/13_SPEC_TRACE.docx
++./unified_units/13_SPEC_TRACE.md
++./unified_units/14_LOCKED_PARAMS_REPORT.docx
++./unified_units/14_LOCKED_PARAMS_REPORT.html
++./unified_units/14_LOCKED_PARAMS_REPORT.md
++./unified_units/15_FULL_SPEC_EXECUTION.docx
++./unified_units/15_FULL_SPEC_EXECUTION.html
++./unified_units/15_FULL_SPEC_EXECUTION.md
++./unified_units/16_BLIND_REPLICATION_COMPARISON.docx
++./unified_units/16_BLIND_REPLICATION_COMPARISON.md
++./unified_units/17_CRITIC_PROMPT_SENT.txt
++./unified_units/17_CRITIC_REPORT_raw.docx
++./unified_units/17_CRITIC_REPORT_raw.md
++./unified_units/BLIND/SPEC_FOR_BLIND_AGENT.md
++./unified_units/BLIND/work/REPORT.md
++./unified_units/BLIND/work/RESULTS.json
++./unified_units/BLIND/work/common.py
++./unified_units/BLIND/work/defs.json
++./unified_units/BLIND/work/defs.py
++./unified_units/BLIND/work/p1cycle.json
++./unified_units/BLIND/work/p1cycle.py
++./unified_units/BLIND/work/p2fiber.json
++./unified_units/BLIND/work/p2fiber.py
++./unified_units/BLIND/work/p3ext.json
++./unified_units/BLIND/work/p3ext.py
++./unified_units/BLIND/work/report.py
++./unified_units/BLIND/work_fixed/REPORT.md
++./unified_units/BLIND/work_fixed/RESULTS.json
++./unified_units/BLIND/work_fixed/common.py
++./unified_units/BLIND/work_fixed/defs.json
++./unified_units/BLIND/work_fixed/defs.py
++./unified_units/BLIND/work_fixed/p1cycle.json
++./unified_units/BLIND/work_fixed/p1cycle.py
++./unified_units/BLIND/work_fixed/p2fiber.json
++./unified_units/BLIND/work_fixed/p2fiber.py
++./unified_units/BLIND/work_fixed/p3ext.json
++./unified_units/BLIND/work_fixed/p3ext.py
++./unified_units/BLIND/work_fixed/report.py
++./unified_units/CAL_params/cal_fd.py
++./unified_units/CAL_params/k13_B_heb_day_v2_full_constr-on_sb-on_cadical153.cnf.gz
++./unified_units/CAL_params/k13_B_heb_day_v2_full_constr-on_sb-on_cadical153.drat.gz
++./unified_units/CAL_params/k13_B_heb_month_no(Nisan=1)_v2_full_constr-on_sb-on_cadical153.cnf.gz
++./unified_units/CAL_params/k13_B_heb_month_no(Nisan=1)_v2_full_constr-on_sb-on_cadical153.drat.gz
++./unified_units/CAL_params/k13_B_leap_v2_full_constr-on_sb-on_cadical153.cnf.gz
++./unified_units/CAL_params/k13_B_leap_v2_full_constr-on_sb-on_cadical153.drat.gz
++./unified_units/CAL_params/k13_B_metonic_year_v2_full_constr-on_sb-on_cadical153.cnf.gz
++./unified_units/CAL_params/k13_B_metonic_year_v2_full_constr-on_sb-on_cadical153.drat.gz
++./unified_units/CAL_params/k13_B_rosh_hashana_weekday_v2_full_constr-on_sb-on_cadical153.cnf.gz
++./unified_units/CAL_params/k13_B_rosh_hashana_weekday_v2_full_constr-on_sb-on_cadical153.drat.gz
++./unified_units/CAL_params/k13_B_year_kind_v2_full_constr-on_sb-on_cadical153.cnf.gz
++./unified_units/CAL_params/k13_B_year_kind_v2_full_constr-on_sb-on_cadical153.drat.gz
++./unified_units/CAL_params/k13_B_year_length_v2_full_constr-on_sb-on_cadical153.cnf.gz
++./unified_units/CAL_params/k13_B_year_length_v2_full_constr-on_sb-on_cadical153.drat.gz
++./unified_units/CAL_params/log_cal13.txt
++./unified_units/CAL_params/out_cal_fd.md
++./unified_units/CAL_params/out_check.txt
++./unified_units/CAL_params/runcal.sh
++./unified_units/CAL_params/t4_cal13.py
++./unified_units/EXT/common_ext.py
++./unified_units/EXT/ctrl_exact_p2p1.txt
++./unified_units/EXT/ctrl_exact_p3.txt
++./unified_units/EXT/ctrl_p1cycle.txt
++./unified_units/EXT/ctrl_p2fiber.txt
++./unified_units/EXT/ctrl_p3ext.txt
++./unified_units/EXT/exact_spec.py
++./unified_units/EXT/exact_spec_p2p1.py
++./unified_units/EXT/out_exact_spec_p2p1.md
++./unified_units/EXT/out_exact_spec_p3.md
++./unified_units/EXT/out_p1cycle.md
++./unified_units/EXT/out_p2fiber.md
++./unified_units/EXT/out_p3ext.md
++./unified_units/EXT/p1cycle.py
++./unified_units/EXT/p2fiber.py
++./unified_units/EXT/p3ext.py
++./unified_units/LOCKED/complete_spec.py
++./unified_units/LOCKED/ctrl_p1.txt
++./unified_units/LOCKED/ctrl_p2.txt
++./unified_units/LOCKED/ctrl_p3e13.txt
++./unified_units/LOCKED/ctrl_p3e2.txt
++./unified_units/LOCKED/out_complete_spec.md
++./unified_units/LOCKED/out_p1_locked.md
++./unified_units/LOCKED/out_p2_locked.md
++./unified_units/LOCKED/out_p3e13_locked.md
++./unified_units/LOCKED/out_p3e2_locked.md
++./unified_units/LOCKED/p1_locked.py
++./unified_units/LOCKED/p2_locked.py
++./unified_units/LOCKED/p3e13_locked.py
++./unified_units/LOCKED/p3e2_locked.py
++./unified_units/LOCKED/solvers.py
++./unified_units/REPEATS/build10.py
++./unified_units/REPEATS/out_repeats.md
++./unified_units/REPEATS/repeats.py
++./unified_units/T4_rerun/build07.py
++./unified_units/T4_rerun/build08.py
++./unified_units/T4_rerun/checker/out_check_k13.txt
++./unified_units/T4_rerun/checker/rupcheck
++./unified_units/T4_rerun/checker/rupcheck.c
++./unified_units/T4_rerun/checker/t1.cnf
++./unified_units/T4_rerun/checker/t1.drat
++./unified_units/T4_rerun/checker/t2.cnf
++./unified_units/T4_rerun/checker/t2.drat
++./unified_units/T4_rerun/cones.py
++./unified_units/T4_rerun/control_records.csv
++./unified_units/T4_rerun/hidden.py
++./unified_units/T4_rerun/k13_v0_split_constr-off_sb-off_cadical153.cnf.gz
++./unified_units/T4_rerun/k13_v0_split_constr-off_sb-off_cadical153.drat.gz
++./unified_units/T4_rerun/k13_v0_split_constr-off_sb-on_cadical153.cnf.gz
++./unified_units/T4_rerun/k13_v0_split_constr-off_sb-on_cadical153.drat.gz
++./unified_units/T4_rerun/k13_v2_full_constr-on_sb-on_cadical153.cnf.gz
++./unified_units/T4_rerun/k13_v2_full_constr-on_sb-on_cadical153.drat.gz
++./unified_units/T4_rerun/k13_v2_split_constr-on_sb-on_cadical153.cnf.gz
++./unified_units/T4_rerun/k13_v2_split_constr-on_sb-on_cadical153.drat.gz
++./unified_units/T4_rerun/log_k13_exact.txt
++./unified_units/T4_rerun/log_t1b_B.txt
++./unified_units/T4_rerun/log_v0_full.txt
++./unified_units/T4_rerun/log_v0_split.txt
++./unified_units/T4_rerun/log_v2_full.txt
++./unified_units/T4_rerun/log_v2_split.txt
++./unified_units/T4_rerun/out_cones.txt
++./unified_units/T4_rerun/out_hidden.txt
++./unified_units/T4_rerun/out_space_check.txt
++./unified_units/T4_rerun/run.sh
++./unified_units/T4_rerun/run13.sh
++./unified_units/T4_rerun/space_check.py
++./unified_units/T4_rerun/t1b_B.py
++./unified_units/T4_rerun/t4_control.py
++./unified_units/T4_rerun/t4_exact13.py
++./unified_units/T4_rerun/t4_sb.py
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__simplex-merge-identity-iilny6__COMMITS.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__simplex-merge-identity-iilny6__COMMITS.txt
+new file mode 100644
+index 0000000..0b44a20
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__simplex-merge-identity-iilny6__COMMITS.txt
+@@ -0,0 +1,42 @@
++9a14cdf | 2026-11-22 11:11:45 +0000 | Claude | package rebuilt from commit 5285bbb (codes 1-7, outputs, master_synthesis)
++
++M	geometric_study_package.zip
++5285bbb | 2026-11-22 11:07:26 +0000 | Claude | code 7 (policy checks: exact sign-pattern counts vs Wendel, 22 vs 18 classes) ; decision log
++
++A	geometric_study/7_policy_checks.py
++A	geometric_study/7_policy_checks.txt
++A	master_synthesis/02_DECISION_LOG.md
++cb2d8db | 2026-11-22 06:58:41 +0000 | Claude | package rebuilt (codes 1-6, master_synthesis)
++
++M	geometric_study_package.zip
++4df4eac | 2026-11-22 06:58:41 +0000 | Claude | v6: threshold per side and exclusion (owner's decisions); code 6 layer checks and closure ledger; checklist updated
++
++M	geometric_study/4_time_layer_v6.py
++M	geometric_study/4_time_layer_v6.txt
++M	geometric_study/5_dynamics_checks.txt
++A	geometric_study/6_layer_checks.py
++A	geometric_study/6_layer_checks.txt
++M	geometric_study/config.json
++M	master_synthesis/01_CHECKLIST.md
++2da7eb7 | 2026-11-22 01:27:08 +0000 | Claude | master_synthesis: intake log (00) and methodology checklist (01) for the S11 Master Synthesis Document
++
++A	master_synthesis/00_INTAKE_LOG.md
++A	master_synthesis/01_CHECKLIST.md
++3293736 | 2026-11-22 01:13:08 +0000 | Claude | geometric_study_package.zip rebuilt (with code 5)
++
++M	geometric_study_package.zip
++81afeeb | 2026-11-22 01:13:07 +0000 | Claude | 5_dynamics_checks: automaton / determinism / graph-walk checks against textbook definitions (one code, one output)
++
++A	geometric_study/5_dynamics_checks.py
++A	geometric_study/5_dynamics_checks.txt
++cef0b24 | 2026-11-22 00:12:01 +0000 | Claude | geometric_study_package.zip rebuilt from commit ef0b28f (v6)
++
++M	geometric_study_package.zip
++ef0b28f | 2026-11-22 00:12:01 +0000 | Claude | v6: geometric-algebraic decision on time coupling (owner's answers); v5 archived
++
++M	archive_superseded/README.md
++R100	geometric_study/4_time_layer.py	archive_superseded/geometric_study_v5/4_time_layer.py
++R100	geometric_study/4_time_layer.txt	archive_superseded/geometric_study_v5/4_time_layer.txt
++A	geometric_study/4_time_layer_v6.py
++A	geometric_study/4_time_layer_v6.txt
++M	geometric_study/config.json
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__simplex-merge-identity-iilny6__FILES.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__simplex-merge-identity-iilny6__FILES.txt
+new file mode 100644
+index 0000000..bf5c506
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__simplex-merge-identity-iilny6__FILES.txt
+@@ -0,0 +1,16 @@
++./archive_superseded/README.md
++./archive_superseded/geometric_study_v5/4_time_layer.py
++./archive_superseded/geometric_study_v5/4_time_layer.txt
++./geometric_study/4_time_layer_v6.py
++./geometric_study/4_time_layer_v6.txt
++./geometric_study/5_dynamics_checks.py
++./geometric_study/5_dynamics_checks.txt
++./geometric_study/6_layer_checks.py
++./geometric_study/6_layer_checks.txt
++./geometric_study/7_policy_checks.py
++./geometric_study/7_policy_checks.txt
++./geometric_study/config.json
++./geometric_study_package.zip
++./master_synthesis/00_INTAKE_LOG.md
++./master_synthesis/01_CHECKLIST.md
++./master_synthesis/02_DECISION_LOG.md
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__statistical-order-file-y5yu17__COMMITS.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__statistical-order-file-y5yu17__COMMITS.txt
+new file mode 100644
+index 0000000..623f5b1
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__statistical-order-file-y5yu17__COMMITS.txt
+@@ -0,0 +1,69 @@
++b5959bd | 2026-11-30 16:44:30 +0000 | Claude | id_component: researcher's 4-step plan (base_slot, calendar states, day gaps, selection in M_t) with documentation
++
++A	id_component/PLAN2_STEP1.md
++A	id_component/PLAN2_STEP2.md
++A	id_component/PLAN2_STEP3.md
++A	id_component/PLAN2_STEP4.md
++A	id_component/id_steps2.py
++A	id_component/out_T1.txt
++A	id_component/out_T2.txt
++A	id_component/out_T3.txt
++A	id_component/out_T4.txt
++cb0b9c2 | 2026-11-30 16:06:45 +0000 | Claude | id_component: window law consequences and steps 2a, 2b, 3 with documentation
++
++A	id_component/STEP_2a.md
++A	id_component/STEP_2b.md
++A	id_component/STEP_3.md
++A	id_component/STEP_W.md
++A	id_component/id_steps.py
++A	id_component/out_S2a.txt
++A	id_component/out_S2b.txt
++A	id_component/out_S3.txt
++A	id_component/out_SW.txt
++c7780fd | 2026-11-30 15:38:56 +0000 | Claude | id_component: form 6 (state vs id representation), documentation and summary
++
++A	id_component/FORM_6.md
++A	id_component/SUMMARY.md
++A	id_component/out_F6.txt
++0bfbaf2 | 2026-11-30 15:38:29 +0000 | Claude | id_component: form 5 (id with the past) with documentation
++
++A	id_component/FORM_5.md
++A	id_component/out_F5.txt
++468c62b | 2026-11-30 15:38:15 +0000 | Claude | id_component: form 4 (phase of id and its counters) with documentation
++
++A	id_component/FORM_4.md
++A	id_component/out_F4.txt
++018f8b5 | 2026-11-30 15:38:01 +0000 | Claude | id_component: form 3 (id with time) with documentation
++
++A	id_component/FORM_3.md
++A	id_component/out_F3.txt
++bb37187 | 2026-11-30 15:37:45 +0000 | Claude | id_component: form 2 (order) with documentation
++
++A	id_component/FORM_2.md
++A	id_component/out_F2.txt
++f19d4cb | 2026-11-30 15:37:27 +0000 | Claude | id_component: form 1 (affine/polynomial laws in id) with documentation
++
++A	id_component/FORM_1.md
++A	id_component/id_forms.py
++A	id_component/out_F1.txt
++47273cb | 2026-11-30 15:15:59 +0000 | Claude | id_component: section E (id by day class, Hebrew calendar cross, slot accounting)
++
++A	id_component/hebrew_holidays_verified.csv
++A	id_component/hebrew_timeline_S11.csv
++A	id_component/id_days.py
++A	id_component/out_id_days.txt
++cd86103 | 2026-11-30 15:06:15 +0000 | Claude | id_component: transaction number as a system component on S11 (spec, code, output)
++
++A	id_component/SPEC.md
++A	id_component/id_component.py
++A	id_component/out_id_component.txt
++066769d | 2026-11-30 14:13:11 +0000 | Claude | Understanding draft: add the four verified K7 domain reports (DS, PG, CO, TABLES)
++
++M	SYSTEM_UNDERSTANDING.md
++06ed78b | 2026-11-30 14:07:16 +0000 | Claude | Draft for review: understanding of the system from primary sources and mapping reports
++
++A	SYSTEM_UNDERSTANDING.md
++2bd2733 | 2026-11-30 14:02:26 +0000 | Claude | Draft: reading of repo findings under assumed system laws (superseded draft, not validated against primary sources)
++
++A	LEDGER_units_by_law.tsv
++A	SYSTEM_LAWS_READING.md
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__statistical-order-file-y5yu17__FILES.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__statistical-order-file-y5yu17__FILES.txt
+new file mode 100644
+index 0000000..5b5e70b
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__statistical-order-file-y5yu17__FILES.txt
+@@ -0,0 +1,42 @@
++./LEDGER_units_by_law.tsv
++./SYSTEM_LAWS_READING.md
++./SYSTEM_UNDERSTANDING.md
++./id_component/FORM_1.md
++./id_component/FORM_2.md
++./id_component/FORM_3.md
++./id_component/FORM_4.md
++./id_component/FORM_5.md
++./id_component/FORM_6.md
++./id_component/PLAN2_STEP1.md
++./id_component/PLAN2_STEP2.md
++./id_component/PLAN2_STEP3.md
++./id_component/PLAN2_STEP4.md
++./id_component/SPEC.md
++./id_component/STEP_2a.md
++./id_component/STEP_2b.md
++./id_component/STEP_3.md
++./id_component/STEP_W.md
++./id_component/SUMMARY.md
++./id_component/hebrew_holidays_verified.csv
++./id_component/hebrew_timeline_S11.csv
++./id_component/id_component.py
++./id_component/id_days.py
++./id_component/id_forms.py
++./id_component/id_steps.py
++./id_component/id_steps2.py
++./id_component/out_F1.txt
++./id_component/out_F2.txt
++./id_component/out_F3.txt
++./id_component/out_F4.txt
++./id_component/out_F5.txt
++./id_component/out_F6.txt
++./id_component/out_S2a.txt
++./id_component/out_S2b.txt
++./id_component/out_S3.txt
++./id_component/out_SW.txt
++./id_component/out_T1.txt
++./id_component/out_T2.txt
++./id_component/out_T3.txt
++./id_component/out_T4.txt
++./id_component/out_id_component.txt
++./id_component/out_id_days.txt
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__stoic-cannon-9xo0uh__COMMITS.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__stoic-cannon-9xo0uh__COMMITS.txt
+new file mode 100644
+index 0000000..855c8d7
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__stoic-cannon-9xo0uh__COMMITS.txt
+@@ -0,0 +1,353 @@
++c47c0aa | 2026-11-24 13:29:12 +0000 | Claude | filters: search-and-collect filters for existence, state space, transitions (corpus counts)
++
++A	mapping/tools/filters.py
++A	mapping/vocab/filters.json
++87ae686 | 2026-11-24 10:01:19 +0000 | Claude | vocabulary: full-corpus scan (2,509 files, 833,728 lines), corrected vocabulary with coverage
++
++A	mapping/VOCABULARY.md
++A	mapping/tools/vocab_cover.py
++A	mapping/tools/vocab_render.py
++A	mapping/tools/vocab_scan.py
++A	mapping/vocab/cand_en.tsv
++A	mapping/vocab/coverage.json
++A	mapping/vocab/files_scanned.txt
++A	mapping/vocab/scan_summary.json
++A	mapping/vocab/terms_en.tsv
++A	mapping/vocab/terms_he.tsv
++A	mapping/vocab/uncovered_en.tsv
++A	mapping/vocab/vocab.py
++bb4ed60 | 2026-11-24 09:13:26 +0000 | Claude | LOG note: collection only
++
++M	mapping/LOG.md
++M	mapping/state.json
++7b4f31e | 2026-11-24 09:13:18 +0000 | Claude | SPEC: collection only, no reruns (user update)
++
++M	mapping/RESUME.md
++M	mapping/SPEC.md
++8133586 | 2026-11-24 07:28:52 +0000 | Claude | mapping: #365 check5 (investigation 5 reproduced)
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++M	mapping/RESUME.md
++M	mapping/state.json
++ab2ed6e | 2026-11-24 07:18:58 +0000 | Claude | RESUME: pointer #365
++
++M	mapping/RESUME.md
++da49c59 | 2026-11-24 07:18:48 +0000 | Claude | mapping: #345–#364 (examiner_review, investigation3 scripts, check4)
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++M	mapping/RESUME.md
++M	mapping/state.json
++127fc6b | 2026-11-24 07:12:26 +0000 | Claude | Mapping: examiner_review complete (#338–#344); verify_review rerun identical
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++M	mapping/RESUME.md
++A	mapping/recompute/examiner_review/verify_review.output.txt
++M	mapping/state.json
++ff8b0c8 | 2026-11-24 07:09:46 +0000 | Claude | Mapping: examiner_recomputation complete (#267–#337); full reruns of investigation 1, 2 and review are byte-identical
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++M	mapping/RESUME.md
++A	mapping/recompute/examiner/inv1/S11_G_S_per_row.csv
++A	mapping/recompute/examiner/inv1/c1.json
++A	mapping/recompute/examiner/inv1/c1_output.txt
++A	mapping/recompute/examiner/inv1/c2.json
++A	mapping/recompute/examiner/inv1/c2_output.txt
++A	mapping/recompute/examiner/inv1/c3.json
++A	mapping/recompute/examiner/inv1/c3_output.txt
++A	mapping/recompute/examiner/inv1/c4.json
++A	mapping/recompute/examiner/inv1/c4_output.txt
++A	mapping/recompute/examiner/inv1/c5.json
++A	mapping/recompute/examiner/inv1/c5_output.txt
++A	mapping/recompute/examiner/inv1/c6.json
++A	mapping/recompute/examiner/inv1/c6_output.txt
++A	mapping/recompute/examiner/inv1/c7.json
++A	mapping/recompute/examiner/inv1/c7_output.txt
++A	mapping/recompute/examiner/inv1/crosscheck.json
++A	mapping/recompute/examiner/inv1/cx.json
++A	mapping/recompute/examiner/inv1/make_all.log
++A	mapping/recompute/examiner/inv1/report_marked.md
++A	mapping/recompute/examiner/inv1/sources.json
++A	mapping/recompute/examiner/inv1/stage0_core.json
++A	mapping/recompute/examiner/inv1/stage0_core_output.txt
++M	mapping/state.json
++89c7be7 | 2026-11-24 07:03:31 +0000 | Claude | Mapping: examiner_recomputation #267–#299 (reports, inv2 + review, reruns byte-identical)
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/recompute/examiner/check2.output.txt
++A	mapping/recompute/examiner/inv2/S_train.json
++A	mapping/recompute/examiner/inv2/m0.json
++A	mapping/recompute/examiner/inv2/m0_output.txt
++A	mapping/recompute/examiner/inv2/make_inv2.log
++A	mapping/recompute/examiner/inv2/modules.json
++A	mapping/recompute/examiner/inv2/modules_output.txt
++A	mapping/recompute/examiner/inv2/report2_marked.md
++A	mapping/recompute/examiner/inv2/selftest.json
++A	mapping/recompute/examiner/inv2/selftest_output.txt
++A	mapping/recompute/examiner/inv2/seq.json
++A	mapping/recompute/examiner/inv2/sources2.json
++A	mapping/recompute/examiner/review/fixes.json
++A	mapping/recompute/examiner/review/fixes_output.txt
++A	mapping/recompute/examiner/review/make_review.log
++A	mapping/recompute/examiner/review/review_marked.md
++A	mapping/recompute/examiner/review/sources_review.json
++M	mapping/state.json
++8f4c08a | 2026-11-24 06:54:47 +0000 | Claude | Mapping: discrete_combinatorial_system complete (#238–#266, zip_B + verification, recomputes)
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++M	mapping/RESUME.md
++A	mapping/recompute/segments_checks.output.txt
++A	mapping/recompute/structural_checks.output.txt
++A	mapping/recompute/zipB/build_doc_check.output.txt
++A	mapping/recompute/zipB/build_doc_check.py
++A	mapping/recompute/zipB/build_math_report.output.txt
++A	mapping/recompute/zipB/build_matrix.output.txt
++A	mapping/recompute/zipB/build_report.output.txt
++A	mapping/recompute/zipB/build_report2.output.txt
++A	mapping/recompute/zipB/build_xlsx.output.txt
++A	mapping/recompute/zipB/constraints_D_G.xlsx
++A	mapping/recompute/zipB/math_report/math_log.txt
++A	mapping/recompute/zipB/math_report/math_mapping_report.html
++A	mapping/recompute/zipB/math_report/math_structure.py
++A	mapping/recompute/zipB/matrix_350.csv
++A	mapping/recompute/zipB/matrix_350_from328.csv
++A	mapping/recompute/zipB/matrix_350_from328.output.txt
++A	mapping/recompute/zipB/matrix_350_scan.csv
++A	mapping/recompute/zipB/matrix_350_scan.output.txt
++A	mapping/recompute/zipB/matrix_350_scan_v2.csv
++A	mapping/recompute/zipB/matrix_350_scan_v2.output.txt
++A	mapping/recompute/zipB/structure_report.html
++A	mapping/recompute/zipB/structure_report2.html
++M	mapping/state.json
++24d0c0f | 2026-11-24 06:49:21 +0000 | Claude | Fix internal count/reference discrepancies in discrete_combinatorial_system docs; note in mapping log
++
++M	discrete_combinatorial_system/README.md
++M	discrete_combinatorial_system/REGISTRY_LOG.md
++M	discrete_combinatorial_system/SYNTHESIS.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++M	mapping/state.json
++45f7da6 | 2026-11-24 06:41:49 +0000 | Claude | Mapping: #234–#237 (zip_B README, build_axioms_report, build_constraints + recompute of §7.7); resume point
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/RESUME.md
++A	mapping/recompute/zipB/build_constraints_77.output.txt
++A	mapping/recompute/zipB/build_constraints_77.py
++M	mapping/state.json
++1156584 | 2026-11-23 21:50:50 +0000 | Claude | Mapping: discrete_combinatorial_system #187–#233 (top-level docs, zip_A scripts_14 incl. expected logs vs recompute)
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++M	mapping/state.json
++M	mapping/tools/m.py
++d34ff67 | 2026-11-23 21:43:26 +0000 | Claude | Mapping: analysis_scripts complete (files 11-186); verify_claims reproduced
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/recompute/verify_formulas.output.txt
++A	mapping/recompute/verify_s11.output.txt
++M	mapping/state.json
++ede2a66 | 2026-11-23 21:42:38 +0000 | Claude | Mapping: analysis_scripts/uploads logged (files 177-182), workbooks verified sheet by sheet
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/recompute/order_statistics_7.check.txt
++M	mapping/state.json
++ba2e958 | 2026-11-23 21:40:44 +0000 | Claude | Mapping: structural_breaks logged (files 174-176), weekday and interval breaks reproduced
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/recompute/structural_breaks/structural_breaks_output.txt
++A	mapping/recompute/structural_breaks/structural_breaks_results.json
++A	mapping/recompute/structural_breaks/time.txt
++M	mapping/state.json
++8a9b8f3 | 2026-11-23 21:39:48 +0000 | Claude | Mapping: stage2 and stage2_formal logged (files 167-173), all outputs reproduced byte-for-byte
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/recompute/stage2/output.txt
++A	mapping/recompute/stage2/stage2_colex.csv
++A	mapping/recompute/stage2/stage2_traces.txt
++A	mapping/recompute/stage2_formal/stage2_colex_formal.csv
++A	mapping/recompute/stage2_formal/stage2_formal_output.txt
++A	mapping/recompute/stage2_formal/stage2_formal_traces.txt
++M	mapping/state.json
++1ac6499 | 2026-11-23 21:38:28 +0000 | Claude | Mapping: signature, stage1_sec2, stage1_time logged (files 160-166), weekday schedule findings registered
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/recompute/stage1_sec2/output.txt
++A	mapping/recompute/stage1_sec2/stage1_sec2_params.csv
++A	mapping/recompute/stage1_time/stage1_time_output.txt
++A	mapping/recompute/stage1_time/stage1_time_results.json
++A	mapping/recompute/verify_signature.output.txt
++M	mapping/state.json
++fa7d4f9 | 2026-11-23 21:36:25 +0000 | Claude | Mapping: analysis_scripts/raw and relations logged (files 157-159); weekday transition tables registered
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/recompute/relations/relations_output.txt
++A	mapping/recompute/relations/time.txt
++M	mapping/state.json
++b99f1f7 | 2026-11-23 21:35:06 +0000 | Claude | Mapping: lattice_path, math_compute, math_corrected logged (files 149-156), all outputs reproduced byte-for-byte
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/recompute/compute_all.output.txt
++A	mapping/recompute/compute_all.time.txt
++A	mapping/recompute/lattice_path.output.txt
++A	mapping/recompute/lattice_path.time.txt
++A	mapping/recompute/math_corrected/comparison.txt
++A	mapping/recompute/math_corrected/corrected_spec.txt
++A	mapping/recompute/math_corrected/run.output.txt
++A	mapping/recompute/math_corrected/self_check.txt
++M	mapping/state.json
++1877ea4 | 2026-11-23 21:32:37 +0000 | Claude | Mapping: analysis_scripts/generator logged (files 138-148), all generator outputs reproduced byte-for-byte
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/recompute/generator/STAGE2_STEPS.md
++A	mapping/recompute/generator/analyze_generator.output.txt
++A	mapping/recompute/generator/colex_codec.output.txt
++A	mapping/recompute/generator/colex_codec.py
++A	mapping/recompute/generator/colex_roundtrip.csv
++A	mapping/recompute/generator/colex_roundtrip_summary.json
++A	mapping/recompute/generator/colex_steps.csv
++A	mapping/recompute/generator/colex_steps.output.txt
++A	mapping/recompute/generator/colex_steps_copy.py
++A	mapping/recompute/generator/generator_results.json
++A	mapping/recompute/generator/jspreadsheet_mapped.csv
++A	mapping/recompute/stage2_steps_check.output.txt
++M	mapping/state.json
++M	mapping/tools/m.py
++ef7f34b | 2026-11-23 21:29:03 +0000 | Claude | Mapping: analysis_scripts/full_4558 logged (files 106-138), including the user's key piecewise model file and recomputations
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/recompute/dabc_mod7.output.txt
++A	mapping/recompute/momentum.output.txt
++A	mapping/recompute/piecewise_regimes.output.txt
++A	mapping/recompute/time_trend.output.txt
++A	mapping/recompute/z_dz_dynamics_check.output.txt
++A	mapping/recompute/z_pooled_stats.output.txt
++M	mapping/state.json
++f2b4734 | 2026-11-23 21:25:00 +0000 | Claude | Mapping: full_4558 files 106-118 logged; corrected misapplied clarifications and 19 cross-references
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/recompute/full4558_stats.output.txt
++A	mapping/recompute/modular_sync.output.txt
++A	mapping/recompute/pooled_acf.json
++A	mapping/recompute/pooled_acf.output.txt
++M	mapping/state.json
++M	mapping/tools/m.py
++A	mapping/tools/recompute_pooled_acf.py
++b3f76f5 | 2026-11-23 21:20:57 +0000 | Claude | Mapping: analysis_scripts/codec and expected_logs logged (files 101-105), all four logs reproduced
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/recompute/codec_file_order.output.txt
++A	mapping/recompute/codec_out/file_order/canonical.bin
++A	mapping/recompute/codec_out/file_order/data_colex.bin
++A	mapping/recompute/codec_out/file_order/data_lex.bin
++A	mapping/recompute/codec_out/sorted/canonical.bin
++A	mapping/recompute/codec_out/sorted/data_colex.bin
++A	mapping/recompute/codec_out/sorted/data_lex.bin
++A	mapping/recompute/codec_sorted.output.txt
++M	mapping/state.json
++c207b84 | 2026-11-23 21:19:23 +0000 | Claude | Mapping: blind_audit submitted findings and test specification logged (files 98-100)
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++M	mapping/state.json
++7371d98 | 2026-11-23 21:17:55 +0000 | Claude | Mapping: analysis_scripts/abc_clock and blind_audit agent workspace (files 33-97) logged; blind agent rerun 19/19 byte-identical
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/recompute/abc_periodicity.output.txt
++M	mapping/state.json
++03d5563 | 2026-11-23 21:11:47 +0000 | Claude | Mapping: analysis_scripts top level (files 11-32) logged, with recomputation of 12 scripts
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/archives/blind_audit.tar.gz.json
++A	mapping/recompute/answer4q.output.txt
++A	mapping/recompute/chi_D.output.txt
++A	mapping/recompute/constraints.json
++A	mapping/recompute/constraints.output.txt
++A	mapping/recompute/facts4q.output.txt
++A	mapping/recompute/filter_enum.output.txt
++A	mapping/recompute/filter_enum.time.txt
++A	mapping/recompute/math_axioms.output.txt
++A	mapping/recompute/math_axioms.time.txt
++A	mapping/recompute/math_structure.output.txt
++A	mapping/recompute/math_structure.time.txt
++A	mapping/recompute/recheck_table.output.txt
++A	mapping/recompute/sp/axioms.json
++A	mapping/recompute/sp/constraints.json
++A	mapping/recompute/sp/constraints.py
++A	mapping/recompute/sp/facts.json
++A	mapping/recompute/sp/math.json
++A	mapping/recompute/sp/structure_log.py
++A	mapping/recompute/sp/structure_tests.py
++A	mapping/recompute/sp/tests.json
++A	mapping/recompute/sp/verify_structure.py
++A	mapping/recompute/structure_log.output.txt
++A	mapping/recompute/structure_tests.output.txt
++A	mapping/recompute/verify_answers.output.txt
++A	mapping/recompute/verify_answers.time.txt
++A	mapping/recompute/verify_structure.output.txt
++A	mapping/recompute/why_329.output.txt
++M	mapping/state.json
++78c19ee | 2026-11-23 21:04:36 +0000 | Claude | Mapping: folder R1 logged (instructions, raw xlsx full read, colex CSV full recomputation)
++
++M	mapping/CHECKLIST.md
++M	mapping/FINDINGS.md
++M	mapping/LOG.md
++A	mapping/reads/R1__data__stage2_colex_formal.csv.json
++A	mapping/reads/jspreadsheet.xlsx.json
++A	mapping/reads/jspreadsheet.xlsx.records.json
++M	mapping/state.json
++A	mapping/tools/read_colex_csv.py
++A	mapping/tools/read_xlsx.py
++43ae763 | 2026-11-23 21:02:09 +0000 | Claude | Mapping: binding spec, mapping tools, root files 1-7 logged (log, checklist, findings register)
++
++A	mapping/CHECKLIST.md
++A	mapping/FINDINGS.md
++A	mapping/LOG.md
++A	mapping/SPEC.md
++A	mapping/archives/MOR_complete_export_all_scripts_and_outputs.zip.json
++A	mapping/archives/MOR_handoff_all_scripts_and_outputs.zip.json
++A	mapping/archives/investigation7_interim.zip.json
++A	mapping/inventory.json
++A	mapping/state.json
++A	mapping/tools/m.py
++A	mapping/tools/zipcheck.py
+diff --git a/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__stoic-cannon-9xo0uh__FILES.txt b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__stoic-cannon-9xo0uh__FILES.txt
+new file mode 100644
+index 0000000..de57fd9
+--- /dev/null
++++ b/three_agents_analysis_2026-11-22_to_2026-12-01/scope_index/Mor__claude__stoic-cannon-9xo0uh__FILES.txt
+@@ -0,0 +1,185 @@
++./discrete_combinatorial_system/README.md
++./discrete_combinatorial_system/REGISTRY_LOG.md
++./discrete_combinatorial_system/SYNTHESIS.md
++./mapping/CHECKLIST.md
++./mapping/FINDINGS.md
++./mapping/LOG.md
++./mapping/RESUME.md
++./mapping/SPEC.md
++./mapping/VOCABULARY.md
++./mapping/archives/MOR_complete_export_all_scripts_and_outputs.zip.json
++./mapping/archives/MOR_handoff_all_scripts_and_outputs.zip.json
++./mapping/archives/blind_audit.tar.gz.json
++./mapping/archives/investigation7_interim.zip.json
++./mapping/inventory.json
++./mapping/reads/R1__data__stage2_colex_formal.csv.json
++./mapping/reads/jspreadsheet.xlsx.json
++./mapping/reads/jspreadsheet.xlsx.records.json
++./mapping/recompute/abc_periodicity.output.txt
++./mapping/recompute/answer4q.output.txt
++./mapping/recompute/chi_D.output.txt
++./mapping/recompute/codec_file_order.output.txt
++./mapping/recompute/codec_out/file_order/canonical.bin
++./mapping/recompute/codec_out/file_order/data_colex.bin
++./mapping/recompute/codec_out/file_order/data_lex.bin
++./mapping/recompute/codec_out/sorted/canonical.bin
++./mapping/recompute/codec_out/sorted/data_colex.bin
++./mapping/recompute/codec_out/sorted/data_lex.bin
++./mapping/recompute/codec_sorted.output.txt
++./mapping/recompute/compute_all.output.txt
++./mapping/recompute/compute_all.time.txt
++./mapping/recompute/constraints.json
++./mapping/recompute/constraints.output.txt
++./mapping/recompute/dabc_mod7.output.txt
++./mapping/recompute/examiner/check2.output.txt
++./mapping/recompute/examiner/inv1/S11_G_S_per_row.csv
++./mapping/recompute/examiner/inv1/c1.json
++./mapping/recompute/examiner/inv1/c1_output.txt
++./mapping/recompute/examiner/inv1/c2.json
++./mapping/recompute/examiner/inv1/c2_output.txt
++./mapping/recompute/examiner/inv1/c3.json
++./mapping/recompute/examiner/inv1/c3_output.txt
++./mapping/recompute/examiner/inv1/c4.json
++./mapping/recompute/examiner/inv1/c4_output.txt
++./mapping/recompute/examiner/inv1/c5.json
++./mapping/recompute/examiner/inv1/c5_output.txt
++./mapping/recompute/examiner/inv1/c6.json
++./mapping/recompute/examiner/inv1/c6_output.txt
++./mapping/recompute/examiner/inv1/c7.json
++./mapping/recompute/examiner/inv1/c7_output.txt
++./mapping/recompute/examiner/inv1/crosscheck.json
++./mapping/recompute/examiner/inv1/cx.json
++./mapping/recompute/examiner/inv1/make_all.log
++./mapping/recompute/examiner/inv1/report_marked.md
++./mapping/recompute/examiner/inv1/sources.json
++./mapping/recompute/examiner/inv1/stage0_core.json
++./mapping/recompute/examiner/inv1/stage0_core_output.txt
++./mapping/recompute/examiner/inv2/S_train.json
++./mapping/recompute/examiner/inv2/m0.json
++./mapping/recompute/examiner/inv2/m0_output.txt
++./mapping/recompute/examiner/inv2/make_inv2.log
++./mapping/recompute/examiner/inv2/modules.json
++./mapping/recompute/examiner/inv2/modules_output.txt
++./mapping/recompute/examiner/inv2/report2_marked.md
++./mapping/recompute/examiner/inv2/selftest.json
++./mapping/recompute/examiner/inv2/selftest_output.txt
++./mapping/recompute/examiner/inv2/seq.json
++./mapping/recompute/examiner/inv2/sources2.json
++./mapping/recompute/examiner/review/fixes.json
++./mapping/recompute/examiner/review/fixes_output.txt
++./mapping/recompute/examiner/review/make_review.log
++./mapping/recompute/examiner/review/review_marked.md
++./mapping/recompute/examiner/review/sources_review.json
++./mapping/recompute/examiner_review/verify_review.output.txt
++./mapping/recompute/facts4q.output.txt
++./mapping/recompute/filter_enum.output.txt
++./mapping/recompute/filter_enum.time.txt
++./mapping/recompute/full4558_stats.output.txt
++./mapping/recompute/generator/STAGE2_STEPS.md
++./mapping/recompute/generator/analyze_generator.output.txt
++./mapping/recompute/generator/colex_codec.output.txt
++./mapping/recompute/generator/colex_codec.py
++./mapping/recompute/generator/colex_roundtrip.csv
++./mapping/recompute/generator/colex_roundtrip_summary.json
++./mapping/recompute/generator/colex_steps.csv
++./mapping/recompute/generator/colex_steps.output.txt
++./mapping/recompute/generator/colex_steps_copy.py
++./mapping/recompute/generator/generator_results.json
++./mapping/recompute/generator/jspreadsheet_mapped.csv
++./mapping/recompute/lattice_path.output.txt
++./mapping/recompute/lattice_path.time.txt
++./mapping/recompute/math_axioms.output.txt
++./mapping/recompute/math_axioms.time.txt
++./mapping/recompute/math_corrected/comparison.txt
++./mapping/recompute/math_corrected/corrected_spec.txt
++./mapping/recompute/math_corrected/run.output.txt
++./mapping/recompute/math_corrected/self_check.txt
++./mapping/recompute/math_structure.output.txt
++./mapping/recompute/math_structure.time.txt
++./mapping/recompute/modular_sync.output.txt
++./mapping/recompute/momentum.output.txt
++./mapping/recompute/order_statistics_7.check.txt
++./mapping/recompute/piecewise_regimes.output.txt
++./mapping/recompute/pooled_acf.json
++./mapping/recompute/pooled_acf.output.txt
++./mapping/recompute/recheck_table.output.txt
++./mapping/recompute/relations/relations_output.txt
++./mapping/recompute/relations/time.txt
++./mapping/recompute/segments_checks.output.txt
++./mapping/recompute/sp/axioms.json
++./mapping/recompute/sp/constraints.json
++./mapping/recompute/sp/constraints.py
++./mapping/recompute/sp/facts.json
++./mapping/recompute/sp/math.json
++./mapping/recompute/sp/structure_log.py
++./mapping/recompute/sp/structure_tests.py
++./mapping/recompute/sp/tests.json
++./mapping/recompute/sp/verify_structure.py
++./mapping/recompute/stage1_sec2/output.txt
++./mapping/recompute/stage1_sec2/stage1_sec2_params.csv
++./mapping/recompute/stage1_time/stage1_time_output.txt
++./mapping/recompute/stage1_time/stage1_time_results.json
++./mapping/recompute/stage2/output.txt
++./mapping/recompute/stage2/stage2_colex.csv
++./mapping/recompute/stage2/stage2_traces.txt
++./mapping/recompute/stage2_formal/stage2_colex_formal.csv
++./mapping/recompute/stage2_formal/stage2_formal_output.txt
++./mapping/recompute/stage2_formal/stage2_formal_traces.txt
++./mapping/recompute/stage2_steps_check.output.txt
++./mapping/recompute/structural_breaks/structural_breaks_output.txt
++./mapping/recompute/structural_breaks/structural_breaks_results.json
++./mapping/recompute/structural_breaks/time.txt
++./mapping/recompute/structural_checks.output.txt
++./mapping/recompute/structure_log.output.txt
++./mapping/recompute/structure_tests.output.txt
++./mapping/recompute/time_trend.output.txt
++./mapping/recompute/verify_answers.output.txt
++./mapping/recompute/verify_answers.time.txt
++./mapping/recompute/verify_formulas.output.txt
++./mapping/recompute/verify_s11.output.txt
++./mapping/recompute/verify_signature.output.txt
++./mapping/recompute/verify_structure.output.txt
++./mapping/recompute/why_329.output.txt
++./mapping/recompute/z_dz_dynamics_check.output.txt
++./mapping/recompute/z_pooled_stats.output.txt
++./mapping/recompute/zipB/build_constraints_77.output.txt
++./mapping/recompute/zipB/build_constraints_77.py
++./mapping/recompute/zipB/build_doc_check.output.txt
++./mapping/recompute/zipB/build_doc_check.py
++./mapping/recompute/zipB/build_math_report.output.txt
++./mapping/recompute/zipB/build_matrix.output.txt
++./mapping/recompute/zipB/build_report.output.txt
++./mapping/recompute/zipB/build_report2.output.txt
++./mapping/recompute/zipB/build_xlsx.output.txt
++./mapping/recompute/zipB/constraints_D_G.xlsx
++./mapping/recompute/zipB/math_report/math_log.txt
++./mapping/recompute/zipB/math_report/math_mapping_report.html
++./mapping/recompute/zipB/math_report/math_structure.py
++./mapping/recompute/zipB/matrix_350.csv
++./mapping/recompute/zipB/matrix_350_from328.csv
++./mapping/recompute/zipB/matrix_350_from328.output.txt
++./mapping/recompute/zipB/matrix_350_scan.csv
++./mapping/recompute/zipB/matrix_350_scan.output.txt
++./mapping/recompute/zipB/matrix_350_scan_v2.csv
++./mapping/recompute/zipB/matrix_350_scan_v2.output.txt
++./mapping/recompute/zipB/structure_report.html
++./mapping/recompute/zipB/structure_report2.html
++./mapping/state.json
++./mapping/tools/filters.py
++./mapping/tools/m.py
++./mapping/tools/read_colex_csv.py
++./mapping/tools/read_xlsx.py
++./mapping/tools/recompute_pooled_acf.py
++./mapping/tools/vocab_cover.py
++./mapping/tools/vocab_render.py
++./mapping/tools/vocab_scan.py
++./mapping/tools/zipcheck.py
++./mapping/vocab/cand_en.tsv
++./mapping/vocab/coverage.json
++./mapping/vocab/files_scanned.txt
++./mapping/vocab/filters.json
++./mapping/vocab/scan_summary.json
++./mapping/vocab/terms_en.tsv
++./mapping/vocab/terms_he.tsv
++./mapping/vocab/uncovered_en.tsv
++./mapping/vocab/vocab.py
+-- 
+2.43.0
+

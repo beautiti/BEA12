@@ -1,0 +1,61 @@
+From 96941c64fcf982ce3c707ef151d997a200f22695 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 09:35:52 +0000
+Subject: [PATCH] law list before nodes: SMF core laws with raw checks,
+ owner-voice sections, status/population from line/column/heading, owner
+ claims vs raw
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+
+ mapping/sources_inventory/LAW_LIST.md                        |    68 +
+ mapping/sources_inventory/build_laws_core.py                 |    37 +
+ mapping/sources_inventory/check_pasted_dynamics.py           |    24 +
+ mapping/sources_inventory/check_pasted_dynamics_out.txt      |    13 +
+ mapping/sources_inventory/check_pasted_dynamics_out.txt.sig  |     1 +
+ mapping/sources_inventory/check_smf_owner_claims.py          |    39 +
+ mapping/sources_inventory/check_smf_owner_claims_out.txt     |    18 +
+ mapping/sources_inventory/check_smf_owner_claims_out.txt.sig |     1 +
+ mapping/sources_inventory/enrich_status.py                   |    53 +
+ mapping/sources_inventory/law_ids_by_source.py               |    18 +
+ mapping/sources_inventory/law_ids_by_source.tsv              |   680 +++++++++
+ mapping/sources_inventory/law_ids_by_source.tsv.sig          |     1 +
+ mapping/sources_inventory/law_mentions.py                    |    27 +
+ mapping/sources_inventory/law_mentions.tsv                   |    18 +
+ mapping/sources_inventory/laws_core.tsv                      |    34 +
+ mapping/sources_inventory/laws_core.tsv.sig                  |     1 +
+ mapping/sources_inventory/owner_claims_raw_checks.tsv        |    11 +
+ mapping/sources_inventory/owner_claims_raw_checks.tsv.sig    |     1 +
+ mapping/sources_inventory/owner_items.tsv                    |     5 +
+ mapping/sources_inventory/owner_items.tsv.sig                |     2 +-
+ mapping/sources_inventory/owner_section_units.tsv            |  2692 +++++++++++++++++++++++++++++++++
+ mapping/sources_inventory/owner_section_units.tsv.sig        |     1 +
+ mapping/sources_inventory/owner_sections.py                  |    35 +
+ mapping/sources_inventory/registry_enriched.tsv              | 10589 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ mapping/sources_inventory/registry_enriched.tsv.sig          |     1 +
+ 25 files changed, 14369 insertions(+), 1 deletion(-)
+ create mode 100644 mapping/sources_inventory/LAW_LIST.md
+ create mode 100644 mapping/sources_inventory/build_laws_core.py
+ create mode 100644 mapping/sources_inventory/check_pasted_dynamics.py
+ create mode 100644 mapping/sources_inventory/check_pasted_dynamics_out.txt
+ create mode 100644 mapping/sources_inventory/check_pasted_dynamics_out.txt.sig
+ create mode 100644 mapping/sources_inventory/check_smf_owner_claims.py
+ create mode 100644 mapping/sources_inventory/check_smf_owner_claims_out.txt
+ create mode 100644 mapping/sources_inventory/check_smf_owner_claims_out.txt.sig
+ create mode 100644 mapping/sources_inventory/enrich_status.py
+ create mode 100644 mapping/sources_inventory/law_ids_by_source.py
+ create mode 100644 mapping/sources_inventory/law_ids_by_source.tsv
+ create mode 100644 mapping/sources_inventory/law_ids_by_source.tsv.sig
+ create mode 100644 mapping/sources_inventory/law_mentions.py
+ create mode 100644 mapping/sources_inventory/law_mentions.tsv
+ create mode 100644 mapping/sources_inventory/laws_core.tsv
+ create mode 100644 mapping/sources_inventory/laws_core.tsv.sig
+ create mode 100644 mapping/sources_inventory/owner_claims_raw_checks.tsv
+ create mode 100644 mapping/sources_inventory/owner_claims_raw_checks.tsv.sig
+ create mode 100644 mapping/sources_inventory/owner_section_units.tsv
+ create mode 100644 mapping/sources_inventory/owner_section_units.tsv.sig
+ create mode 100644 mapping/sources_inventory/owner_sections.py
+ create mode 100644 mapping/sources_inventory/registry_enriched.tsv
+ create mode 100644 mapping/sources_inventory/registry_enriched.tsv.sig
+
+[Kim3 archive note] Full diff omitted: patch exceeded 2 MB (9090759 bytes). Commit 96941c64fcf982ce3c707ef151d997a200f22695 remains reachable on its live remote branch; recover with: git format-patch -1 96941c64fcf982ce3c707ef151d997a200f22695

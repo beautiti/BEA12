@@ -1,0 +1,433 @@
+From 803ba77f44bb29f3548f061fed0d30bdad896eef Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 14:55:22 +0000
+Subject: [PATCH 07/20] Rename run folder to angel/ with Tomi1-3; append user
+ clarification to brief
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ {tomi_agents_run2 => angel}/README.md              | 10 +++++-----
+ {tomi_agents_run2 => angel}/SUPERVISOR_LOG.md      |  1 +
+ {tomi_agents_run2 => angel}/USER_BRIEF.md          | 14 ++++++++++++++
+ ...Mor99__claude__fervent-bell-fnpcy4__COMMITS.txt |  0
+ .../Mor99__claude__fervent-bell-fnpcy4__FILES.tsv  |  0
+ ...hree-agents-system-analysis-23x08h__COMMITS.txt |  0
+ ..._three-agents-system-analysis-23x08h__FILES.tsv |  0
+ .../inventory/Mor99__pm8w4q__COMMITS.txt           |  0
+ .../inventory/Mor99__pm8w4q__FILES.tsv             |  0
+ .../inventory/Mor__claude__R1-blind__COMMITS.txt   |  0
+ .../inventory/Mor__claude__R1-blind__FILES.tsv     |  0
+ ...r__claude__admiring-babbage-6frgmj__COMMITS.txt |  0
+ ...Mor__claude__admiring-babbage-6frgmj__FILES.tsv |  0
+ ...Mor__claude__blissful-gauss-a9wsla__COMMITS.txt |  0
+ .../Mor__claude__blissful-gauss-a9wsla__FILES.tsv  |  0
+ ...branch2-scientific-protocol-6m3gms__COMMITS.txt |  0
+ ...__branch2-scientific-protocol-6m3gms__FILES.tsv |  0
+ .../Mor__claude__brave-brown-zobtpd__COMMITS.txt   |  0
+ .../Mor__claude__brave-brown-zobtpd__FILES.tsv     |  0
+ ...or__claude__dazzling-edison-5c0ijv__COMMITS.txt |  0
+ .../Mor__claude__dazzling-edison-5c0ijv__FILES.tsv |  0
+ ...claude__determined-hamilton-qg6l05__COMMITS.txt |  0
+ ...__claude__determined-hamilton-qg6l05__FILES.tsv |  0
+ .../Mor__claude__epic-gauss-vc5clg__COMMITS.txt    |  0
+ .../Mor__claude__epic-gauss-vc5clg__FILES.tsv      |  0
+ .../Mor__claude__fervent-knuth-gd0wpk__COMMITS.txt |  0
+ .../Mor__claude__fervent-knuth-gd0wpk__FILES.tsv   |  0
+ .../Mor__claude__festive-brown-05zgwx__COMMITS.txt |  0
+ .../Mor__claude__festive-brown-05zgwx__FILES.tsv   |  0
+ ...x-dynamic-system-state-1749-lbkkhg__COMMITS.txt |  0
+ ...fix-dynamic-system-state-1749-lbkkhg__FILES.tsv |  0
+ ...__claude__focused-ramanujan-rznyro__COMMITS.txt |  0
+ ...or__claude__focused-ramanujan-rznyro__FILES.tsv |  0
+ ...github-documentation-system-29xco7__COMMITS.txt |  0
+ ...__github-documentation-system-29xco7__FILES.tsv |  0
+ ...github-documentation-system-pm8w4q__COMMITS.txt |  0
+ ...__github-documentation-system-pm8w4q__FILES.tsv |  0
+ ...Mor__claude__hopeful-darwin-6rj5pd__COMMITS.txt |  0
+ .../Mor__claude__hopeful-darwin-6rj5pd__FILES.tsv  |  0
+ ...athematical-spaces-dynamics-22ca8g__COMMITS.txt |  0
+ ..._mathematical-spaces-dynamics-22ca8g__FILES.tsv |  0
+ ...rial-topological-identities-9u7csw__COMMITS.txt |  0
+ ...torial-topological-identities-9u7csw__FILES.tsv |  0
+ .../Mor__claude__nice-pasteur-w3a30u__COMMITS.txt  |  0
+ .../Mor__claude__nice-pasteur-w3a30u__FILES.tsv    |  0
+ ...Mor__claude__serene-meitner-ufbwlj__COMMITS.txt |  0
+ .../Mor__claude__serene-meitner-ufbwlj__FILES.tsv  |  0
+ ...ude__simplex-merge-identity-iilny6__COMMITS.txt |  0
+ ...laude__simplex-merge-identity-iilny6__FILES.tsv |  0
+ ...ude__statistical-order-file-y5yu17__COMMITS.txt |  0
+ ...laude__statistical-order-file-y5yu17__FILES.tsv |  0
+ .../Mor__claude__stoic-cannon-9xo0uh__COMMITS.txt  |  0
+ .../Mor__claude__stoic-cannon-9xo0uh__FILES.tsv    |  0
+ .../Mor__claude__upbeat-brown-osjnq5__COMMITS.txt  |  0
+ .../Mor__claude__upbeat-brown-osjnq5__FILES.tsv    |  0
+ ...Mor__claude__upbeat-davinci-lmgylr__COMMITS.txt |  0
+ .../Mor__claude__upbeat-davinci-lmgylr__FILES.tsv  |  0
+ ...r__claude__youthful-lamport-vkt3vv__COMMITS.txt |  0
+ ...Mor__claude__youthful-lamport-vkt3vv__FILES.tsv |  0
+ .../inventory/Mor__simplx__COMMITS.txt             |  0
+ .../inventory/Mor__simplx__FILES.tsv               |  0
+ 61 files changed, 20 insertions(+), 5 deletions(-)
+ rename {tomi_agents_run2 => angel}/README.md (69%)
+ rename {tomi_agents_run2 => angel}/SUPERVISOR_LOG.md (62%)
+ rename {tomi_agents_run2 => angel}/USER_BRIEF.md (94%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor99__claude__fervent-bell-fnpcy4__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor99__claude__fervent-bell-fnpcy4__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor99__claude__three-agents-system-analysis-23x08h__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor99__claude__three-agents-system-analysis-23x08h__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor99__pm8w4q__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor99__pm8w4q__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__R1-blind__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__R1-blind__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__admiring-babbage-6frgmj__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__admiring-babbage-6frgmj__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__blissful-gauss-a9wsla__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__blissful-gauss-a9wsla__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__branch2-scientific-protocol-6m3gms__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__branch2-scientific-protocol-6m3gms__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__brave-brown-zobtpd__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__brave-brown-zobtpd__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__dazzling-edison-5c0ijv__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__dazzling-edison-5c0ijv__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__determined-hamilton-qg6l05__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__determined-hamilton-qg6l05__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__epic-gauss-vc5clg__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__epic-gauss-vc5clg__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__fervent-knuth-gd0wpk__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__fervent-knuth-gd0wpk__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__festive-brown-05zgwx__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__festive-brown-05zgwx__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__focused-ramanujan-rznyro__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__focused-ramanujan-rznyro__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__github-documentation-system-29xco7__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__github-documentation-system-29xco7__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__github-documentation-system-pm8w4q__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__github-documentation-system-pm8w4q__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__hopeful-darwin-6rj5pd__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__hopeful-darwin-6rj5pd__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__mathematical-spaces-dynamics-22ca8g__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__mathematical-spaces-dynamics-22ca8g__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__merge-combinatorial-topological-identities-9u7csw__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__merge-combinatorial-topological-identities-9u7csw__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__nice-pasteur-w3a30u__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__nice-pasteur-w3a30u__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__serene-meitner-ufbwlj__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__serene-meitner-ufbwlj__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__simplex-merge-identity-iilny6__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__simplex-merge-identity-iilny6__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__statistical-order-file-y5yu17__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__statistical-order-file-y5yu17__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__stoic-cannon-9xo0uh__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__stoic-cannon-9xo0uh__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__upbeat-brown-osjnq5__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__upbeat-brown-osjnq5__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__upbeat-davinci-lmgylr__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__upbeat-davinci-lmgylr__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__youthful-lamport-vkt3vv__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__claude__youthful-lamport-vkt3vv__FILES.tsv (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__simplx__COMMITS.txt (100%)
+ rename {tomi_agents_run2 => angel}/inventory/Mor__simplx__FILES.tsv (100%)
+
+diff --git a/tomi_agents_run2/README.md b/angel/README.md
+similarity index 69%
+rename from tomi_agents_run2/README.md
+rename to angel/README.md
+index 5e10447..63417ad 100644
+--- a/tomi_agents_run2/README.md
++++ b/angel/README.md
+@@ -1,15 +1,15 @@
+-# ריצה 2 — שלושה סוכנים (tomi1, tomi2, tomi3) — ענף Titi, ריפו Mor99
++# ריצה 2 — שלושה סוכנים (Tomi1, Tomi2, Tomi3) — ענף Titi, ריפו Mor99
+ 
+ | נתיב | תוכן |
+ |---|---|
+ | `USER_BRIEF.md` | הנחיית המשתמשת מילה במילה — ניתנת לכל סוכן כהקשר ישיר |
+ | `inventory/` | מלאי מלא: לכל ענף בשני הריפו — רשימת כל הקבצים (blob, גודל, נתיב) וכל הקומיטים |
+-| `Angel 1/` | tomi1 — סוכן 1 |
+-| `Angel 2/` | tomi2 — סוכן 2 (רץ רק אחרי tomi1) |
+-| `Angel 3/` | tomi3 — סוכן 3 (רץ רק אחרי tomi1 ו-tomi2) |
++| `Tomi1/` | Tomi1 — סוכן 1 |
++| `Tomi2/` | Tomi2 — סוכן 2 (רץ רק אחרי Tomi1) |
++| `Tomi3/` | Tomi3 — סוכן 3 (רץ רק אחרי Tomi1 ו-Tomi2) |
+ | `SUPERVISOR_LOG.md` | יומן מפקח ניטרלי |
+ 
+ ## היקף (הגדרות תהליך של המפקח, ללא תוכן)
+ - כל התאריכים, כל הענפים המרוחקים: Mor — 26 ענפים (488 קומיטים, 10.11–01.12.2026); Mor99 — 3 ענפים (52 קומיטים, 21.11–01.12.2026). סה"כ 29 ענפים.
+ - קומיטים שלא נדחפו: אינם נגישים מהסשן הזה (נמצאים רק במחשב/בסשן שבו נוצרו). לא נכללו — מגבלה מתועדת.
+-- תיקיות פלט של סוכנים (ריצה 1: `three_agents_analysis_2026-11-22_to_2026-12-01/`, וריצה זו: `tomi_agents_run2/`) אינן רישומי המשתמשת ואינן חלק מהמאגר הנחקר.
++- תיקיות פלט של סוכנים (ריצה 1: `three_agents_analysis_2026-11-22_to_2026-12-01/`, וריצה זו: `angel/`) אינן רישומי המשתמשת ואינן חלק מהמאגר הנחקר.
+diff --git a/tomi_agents_run2/SUPERVISOR_LOG.md b/angel/SUPERVISOR_LOG.md
+similarity index 62%
+rename from tomi_agents_run2/SUPERVISOR_LOG.md
+rename to angel/SUPERVISOR_LOG.md
+index 43af710..1cc42fc 100644
+--- a/tomi_agents_run2/SUPERVISOR_LOG.md
++++ b/angel/SUPERVISOR_LOG.md
+@@ -4,3 +4,4 @@
+ | זמן (UTC) | אירוע |
+ |---|---|
+ | 2026-12-01 14:50 | נפתח ענף Titi; נשמרו USER_BRIEF (מילה במילה) ומלאי מלא של 29 ענפים. tomi1 מופעל. |
++| 2026-12-01 14:55 | לפי הבהרת המשתמשת: התיקייה שונתה ל-angel/ עם Tomi1, Tomi2, Tomi3. ההבהרה נוספה מילה במילה ל-USER_BRIEF. ההבהרה הועברה ל-Tomi1 שכבר רץ. |
+diff --git a/tomi_agents_run2/USER_BRIEF.md b/angel/USER_BRIEF.md
+similarity index 94%
+rename from tomi_agents_run2/USER_BRIEF.md
+rename to angel/USER_BRIEF.md
+index ac7610c..aca6b79 100644
+--- a/tomi_agents_run2/USER_BRIEF.md
++++ b/angel/USER_BRIEF.md
+@@ -134,3 +134,17 @@
+ סןכן 3- יפעל רק לאחר שסוכני 1-2 יסיימו את משימתם :
+ סוכן 3 יקבל את הדוחות של סוכן 1 ואת הדוחות והחיכוכים של סוכן 2, תפקידו הוא בעצם לעבור על בריפו בסריקה מהיר ולבצע סריקה להבין בגדול על מה מדובר על אותה מערכת ויש לספק בפועל את הטקסט שהוספתי למעלה של מה אני מחפשת - מה שכתבתי ,
+ מטרתו העיקרית היא לעבור על משימתם של סוכני 1-2 ולבצע השוואה לריפו לזהות שהכיסוי מלא ומותאם למערכת מבחינה שפה אלגברית , גאומטרית , קומבינטורית , מערכתית דטרמיניסטית באופן מלא ושלם וללא ערבוב שפות מתחומי סטטיסטיקה והסתברות ואין פערים , אי דיוקים , סתירות או חוסר הכרעה בין יחידות המידע החיוביות השונות- ליצור תיעודים ולספק דוח 1 שלם ומלא על סה״כ הממצאים החיובים המקדמים של המערכת , קבלת החלטות , אילו החלטות יש להחליט ולהסביר מדוע הן ההחלטות הטובות ביותר למערכת ולכלול נימוקים מהותיים , ליברליים ישירים מקדמים.
++
++---
++
++## תוספת הבהרה של המשתמשת (מילה במילה, 01.12.2026)
++
++זה היה קודם כבר לא שיניתי , לא ראית ?
++ענף חדש בריפו titi , תיקייה חדשה  angel ושם לסוכנים Tomi1-Tomi3
++
++סוכן 2 לא צריך להתעלם ממידע של פער או חוסר - בתמצית העניין עליו להגיש בסוף מידע חיובי - הבנת את ההבדל ?
++כול מידע שלא נכתב בשפות שציינתי ומתייחס לשפות סטטיסטיקה והסתברות לא לתעד וואף לא פתוח כי זה לא רלוונטי
++
++כפי שציינתי ..אני לא מבינה למה זה לא ברור לך...
++העתקות שנשללו וציינתי אותם - לוודא אם אכן נשללות עבור המערכת כולה ,
++ואח״כ לבצע את ההמלצות של העתקות שהוספתי ברשימה .. - ציין שהבנת את זה
+diff --git a/tomi_agents_run2/inventory/Mor99__claude__fervent-bell-fnpcy4__COMMITS.txt b/angel/inventory/Mor99__claude__fervent-bell-fnpcy4__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor99__claude__fervent-bell-fnpcy4__COMMITS.txt
+rename to angel/inventory/Mor99__claude__fervent-bell-fnpcy4__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor99__claude__fervent-bell-fnpcy4__FILES.tsv b/angel/inventory/Mor99__claude__fervent-bell-fnpcy4__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor99__claude__fervent-bell-fnpcy4__FILES.tsv
+rename to angel/inventory/Mor99__claude__fervent-bell-fnpcy4__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor99__claude__three-agents-system-analysis-23x08h__COMMITS.txt b/angel/inventory/Mor99__claude__three-agents-system-analysis-23x08h__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor99__claude__three-agents-system-analysis-23x08h__COMMITS.txt
+rename to angel/inventory/Mor99__claude__three-agents-system-analysis-23x08h__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor99__claude__three-agents-system-analysis-23x08h__FILES.tsv b/angel/inventory/Mor99__claude__three-agents-system-analysis-23x08h__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor99__claude__three-agents-system-analysis-23x08h__FILES.tsv
+rename to angel/inventory/Mor99__claude__three-agents-system-analysis-23x08h__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor99__pm8w4q__COMMITS.txt b/angel/inventory/Mor99__pm8w4q__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor99__pm8w4q__COMMITS.txt
+rename to angel/inventory/Mor99__pm8w4q__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor99__pm8w4q__FILES.tsv b/angel/inventory/Mor99__pm8w4q__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor99__pm8w4q__FILES.tsv
+rename to angel/inventory/Mor99__pm8w4q__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__R1-blind__COMMITS.txt b/angel/inventory/Mor__claude__R1-blind__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__R1-blind__COMMITS.txt
+rename to angel/inventory/Mor__claude__R1-blind__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__R1-blind__FILES.tsv b/angel/inventory/Mor__claude__R1-blind__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__R1-blind__FILES.tsv
+rename to angel/inventory/Mor__claude__R1-blind__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__admiring-babbage-6frgmj__COMMITS.txt b/angel/inventory/Mor__claude__admiring-babbage-6frgmj__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__admiring-babbage-6frgmj__COMMITS.txt
+rename to angel/inventory/Mor__claude__admiring-babbage-6frgmj__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__admiring-babbage-6frgmj__FILES.tsv b/angel/inventory/Mor__claude__admiring-babbage-6frgmj__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__admiring-babbage-6frgmj__FILES.tsv
+rename to angel/inventory/Mor__claude__admiring-babbage-6frgmj__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__blissful-gauss-a9wsla__COMMITS.txt b/angel/inventory/Mor__claude__blissful-gauss-a9wsla__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__blissful-gauss-a9wsla__COMMITS.txt
+rename to angel/inventory/Mor__claude__blissful-gauss-a9wsla__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__blissful-gauss-a9wsla__FILES.tsv b/angel/inventory/Mor__claude__blissful-gauss-a9wsla__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__blissful-gauss-a9wsla__FILES.tsv
+rename to angel/inventory/Mor__claude__blissful-gauss-a9wsla__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__branch2-scientific-protocol-6m3gms__COMMITS.txt b/angel/inventory/Mor__claude__branch2-scientific-protocol-6m3gms__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__branch2-scientific-protocol-6m3gms__COMMITS.txt
+rename to angel/inventory/Mor__claude__branch2-scientific-protocol-6m3gms__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__branch2-scientific-protocol-6m3gms__FILES.tsv b/angel/inventory/Mor__claude__branch2-scientific-protocol-6m3gms__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__branch2-scientific-protocol-6m3gms__FILES.tsv
+rename to angel/inventory/Mor__claude__branch2-scientific-protocol-6m3gms__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__brave-brown-zobtpd__COMMITS.txt b/angel/inventory/Mor__claude__brave-brown-zobtpd__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__brave-brown-zobtpd__COMMITS.txt
+rename to angel/inventory/Mor__claude__brave-brown-zobtpd__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__brave-brown-zobtpd__FILES.tsv b/angel/inventory/Mor__claude__brave-brown-zobtpd__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__brave-brown-zobtpd__FILES.tsv
+rename to angel/inventory/Mor__claude__brave-brown-zobtpd__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__dazzling-edison-5c0ijv__COMMITS.txt b/angel/inventory/Mor__claude__dazzling-edison-5c0ijv__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__dazzling-edison-5c0ijv__COMMITS.txt
+rename to angel/inventory/Mor__claude__dazzling-edison-5c0ijv__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__dazzling-edison-5c0ijv__FILES.tsv b/angel/inventory/Mor__claude__dazzling-edison-5c0ijv__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__dazzling-edison-5c0ijv__FILES.tsv
+rename to angel/inventory/Mor__claude__dazzling-edison-5c0ijv__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__determined-hamilton-qg6l05__COMMITS.txt b/angel/inventory/Mor__claude__determined-hamilton-qg6l05__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__determined-hamilton-qg6l05__COMMITS.txt
+rename to angel/inventory/Mor__claude__determined-hamilton-qg6l05__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__determined-hamilton-qg6l05__FILES.tsv b/angel/inventory/Mor__claude__determined-hamilton-qg6l05__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__determined-hamilton-qg6l05__FILES.tsv
+rename to angel/inventory/Mor__claude__determined-hamilton-qg6l05__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__epic-gauss-vc5clg__COMMITS.txt b/angel/inventory/Mor__claude__epic-gauss-vc5clg__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__epic-gauss-vc5clg__COMMITS.txt
+rename to angel/inventory/Mor__claude__epic-gauss-vc5clg__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__epic-gauss-vc5clg__FILES.tsv b/angel/inventory/Mor__claude__epic-gauss-vc5clg__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__epic-gauss-vc5clg__FILES.tsv
+rename to angel/inventory/Mor__claude__epic-gauss-vc5clg__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__fervent-knuth-gd0wpk__COMMITS.txt b/angel/inventory/Mor__claude__fervent-knuth-gd0wpk__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__fervent-knuth-gd0wpk__COMMITS.txt
+rename to angel/inventory/Mor__claude__fervent-knuth-gd0wpk__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__fervent-knuth-gd0wpk__FILES.tsv b/angel/inventory/Mor__claude__fervent-knuth-gd0wpk__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__fervent-knuth-gd0wpk__FILES.tsv
+rename to angel/inventory/Mor__claude__fervent-knuth-gd0wpk__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__festive-brown-05zgwx__COMMITS.txt b/angel/inventory/Mor__claude__festive-brown-05zgwx__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__festive-brown-05zgwx__COMMITS.txt
+rename to angel/inventory/Mor__claude__festive-brown-05zgwx__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__festive-brown-05zgwx__FILES.tsv b/angel/inventory/Mor__claude__festive-brown-05zgwx__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__festive-brown-05zgwx__FILES.tsv
+rename to angel/inventory/Mor__claude__festive-brown-05zgwx__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__COMMITS.txt b/angel/inventory/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__COMMITS.txt
+rename to angel/inventory/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__FILES.tsv b/angel/inventory/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__FILES.tsv
+rename to angel/inventory/Mor__claude__fix-dynamic-system-state-1749-lbkkhg__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__focused-ramanujan-rznyro__COMMITS.txt b/angel/inventory/Mor__claude__focused-ramanujan-rznyro__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__focused-ramanujan-rznyro__COMMITS.txt
+rename to angel/inventory/Mor__claude__focused-ramanujan-rznyro__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__focused-ramanujan-rznyro__FILES.tsv b/angel/inventory/Mor__claude__focused-ramanujan-rznyro__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__focused-ramanujan-rznyro__FILES.tsv
+rename to angel/inventory/Mor__claude__focused-ramanujan-rznyro__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__github-documentation-system-29xco7__COMMITS.txt b/angel/inventory/Mor__claude__github-documentation-system-29xco7__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__github-documentation-system-29xco7__COMMITS.txt
+rename to angel/inventory/Mor__claude__github-documentation-system-29xco7__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__github-documentation-system-29xco7__FILES.tsv b/angel/inventory/Mor__claude__github-documentation-system-29xco7__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__github-documentation-system-29xco7__FILES.tsv
+rename to angel/inventory/Mor__claude__github-documentation-system-29xco7__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__github-documentation-system-pm8w4q__COMMITS.txt b/angel/inventory/Mor__claude__github-documentation-system-pm8w4q__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__github-documentation-system-pm8w4q__COMMITS.txt
+rename to angel/inventory/Mor__claude__github-documentation-system-pm8w4q__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__github-documentation-system-pm8w4q__FILES.tsv b/angel/inventory/Mor__claude__github-documentation-system-pm8w4q__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__github-documentation-system-pm8w4q__FILES.tsv
+rename to angel/inventory/Mor__claude__github-documentation-system-pm8w4q__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__hopeful-darwin-6rj5pd__COMMITS.txt b/angel/inventory/Mor__claude__hopeful-darwin-6rj5pd__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__hopeful-darwin-6rj5pd__COMMITS.txt
+rename to angel/inventory/Mor__claude__hopeful-darwin-6rj5pd__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__hopeful-darwin-6rj5pd__FILES.tsv b/angel/inventory/Mor__claude__hopeful-darwin-6rj5pd__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__hopeful-darwin-6rj5pd__FILES.tsv
+rename to angel/inventory/Mor__claude__hopeful-darwin-6rj5pd__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__mathematical-spaces-dynamics-22ca8g__COMMITS.txt b/angel/inventory/Mor__claude__mathematical-spaces-dynamics-22ca8g__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__mathematical-spaces-dynamics-22ca8g__COMMITS.txt
+rename to angel/inventory/Mor__claude__mathematical-spaces-dynamics-22ca8g__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__mathematical-spaces-dynamics-22ca8g__FILES.tsv b/angel/inventory/Mor__claude__mathematical-spaces-dynamics-22ca8g__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__mathematical-spaces-dynamics-22ca8g__FILES.tsv
+rename to angel/inventory/Mor__claude__mathematical-spaces-dynamics-22ca8g__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__merge-combinatorial-topological-identities-9u7csw__COMMITS.txt b/angel/inventory/Mor__claude__merge-combinatorial-topological-identities-9u7csw__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__merge-combinatorial-topological-identities-9u7csw__COMMITS.txt
+rename to angel/inventory/Mor__claude__merge-combinatorial-topological-identities-9u7csw__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__merge-combinatorial-topological-identities-9u7csw__FILES.tsv b/angel/inventory/Mor__claude__merge-combinatorial-topological-identities-9u7csw__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__merge-combinatorial-topological-identities-9u7csw__FILES.tsv
+rename to angel/inventory/Mor__claude__merge-combinatorial-topological-identities-9u7csw__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__nice-pasteur-w3a30u__COMMITS.txt b/angel/inventory/Mor__claude__nice-pasteur-w3a30u__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__nice-pasteur-w3a30u__COMMITS.txt
+rename to angel/inventory/Mor__claude__nice-pasteur-w3a30u__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__nice-pasteur-w3a30u__FILES.tsv b/angel/inventory/Mor__claude__nice-pasteur-w3a30u__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__nice-pasteur-w3a30u__FILES.tsv
+rename to angel/inventory/Mor__claude__nice-pasteur-w3a30u__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__serene-meitner-ufbwlj__COMMITS.txt b/angel/inventory/Mor__claude__serene-meitner-ufbwlj__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__serene-meitner-ufbwlj__COMMITS.txt
+rename to angel/inventory/Mor__claude__serene-meitner-ufbwlj__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__serene-meitner-ufbwlj__FILES.tsv b/angel/inventory/Mor__claude__serene-meitner-ufbwlj__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__serene-meitner-ufbwlj__FILES.tsv
+rename to angel/inventory/Mor__claude__serene-meitner-ufbwlj__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__simplex-merge-identity-iilny6__COMMITS.txt b/angel/inventory/Mor__claude__simplex-merge-identity-iilny6__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__simplex-merge-identity-iilny6__COMMITS.txt
+rename to angel/inventory/Mor__claude__simplex-merge-identity-iilny6__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__simplex-merge-identity-iilny6__FILES.tsv b/angel/inventory/Mor__claude__simplex-merge-identity-iilny6__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__simplex-merge-identity-iilny6__FILES.tsv
+rename to angel/inventory/Mor__claude__simplex-merge-identity-iilny6__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__statistical-order-file-y5yu17__COMMITS.txt b/angel/inventory/Mor__claude__statistical-order-file-y5yu17__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__statistical-order-file-y5yu17__COMMITS.txt
+rename to angel/inventory/Mor__claude__statistical-order-file-y5yu17__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__statistical-order-file-y5yu17__FILES.tsv b/angel/inventory/Mor__claude__statistical-order-file-y5yu17__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__statistical-order-file-y5yu17__FILES.tsv
+rename to angel/inventory/Mor__claude__statistical-order-file-y5yu17__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__stoic-cannon-9xo0uh__COMMITS.txt b/angel/inventory/Mor__claude__stoic-cannon-9xo0uh__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__stoic-cannon-9xo0uh__COMMITS.txt
+rename to angel/inventory/Mor__claude__stoic-cannon-9xo0uh__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__stoic-cannon-9xo0uh__FILES.tsv b/angel/inventory/Mor__claude__stoic-cannon-9xo0uh__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__stoic-cannon-9xo0uh__FILES.tsv
+rename to angel/inventory/Mor__claude__stoic-cannon-9xo0uh__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__upbeat-brown-osjnq5__COMMITS.txt b/angel/inventory/Mor__claude__upbeat-brown-osjnq5__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__upbeat-brown-osjnq5__COMMITS.txt
+rename to angel/inventory/Mor__claude__upbeat-brown-osjnq5__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__upbeat-brown-osjnq5__FILES.tsv b/angel/inventory/Mor__claude__upbeat-brown-osjnq5__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__upbeat-brown-osjnq5__FILES.tsv
+rename to angel/inventory/Mor__claude__upbeat-brown-osjnq5__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__upbeat-davinci-lmgylr__COMMITS.txt b/angel/inventory/Mor__claude__upbeat-davinci-lmgylr__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__upbeat-davinci-lmgylr__COMMITS.txt
+rename to angel/inventory/Mor__claude__upbeat-davinci-lmgylr__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__upbeat-davinci-lmgylr__FILES.tsv b/angel/inventory/Mor__claude__upbeat-davinci-lmgylr__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__upbeat-davinci-lmgylr__FILES.tsv
+rename to angel/inventory/Mor__claude__upbeat-davinci-lmgylr__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__claude__youthful-lamport-vkt3vv__COMMITS.txt b/angel/inventory/Mor__claude__youthful-lamport-vkt3vv__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__youthful-lamport-vkt3vv__COMMITS.txt
+rename to angel/inventory/Mor__claude__youthful-lamport-vkt3vv__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__claude__youthful-lamport-vkt3vv__FILES.tsv b/angel/inventory/Mor__claude__youthful-lamport-vkt3vv__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__claude__youthful-lamport-vkt3vv__FILES.tsv
+rename to angel/inventory/Mor__claude__youthful-lamport-vkt3vv__FILES.tsv
+diff --git a/tomi_agents_run2/inventory/Mor__simplx__COMMITS.txt b/angel/inventory/Mor__simplx__COMMITS.txt
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__simplx__COMMITS.txt
+rename to angel/inventory/Mor__simplx__COMMITS.txt
+diff --git a/tomi_agents_run2/inventory/Mor__simplx__FILES.tsv b/angel/inventory/Mor__simplx__FILES.tsv
+similarity index 100%
+rename from tomi_agents_run2/inventory/Mor__simplx__FILES.tsv
+rename to angel/inventory/Mor__simplx__FILES.tsv
+-- 
+2.43.0
+

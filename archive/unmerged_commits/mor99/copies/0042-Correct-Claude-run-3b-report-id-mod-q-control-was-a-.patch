@@ -1,0 +1,47 @@
+From 9a50b2701e7464c2119694baca67cf943ac27a90 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 22:55:32 +0000
+Subject: [PATCH 042/100] Correct Claude run-3b report: id-mod-q control was a
+ relabelling, not a control
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel33/SUPERVISOR_LOG.md                          |  1 +
+ .../claude_parallel_run3b/CLAUDE_RUN3B_REPORT.md   | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/angel33/SUPERVISOR_LOG.md b/angel33/SUPERVISOR_LOG.md
+index b7deca9..490b2b0 100644
+--- a/angel33/SUPERVISOR_LOG.md
++++ b/angel33/SUPERVISOR_LOG.md
+@@ -23,3 +23,4 @@
+ | 2026-12-01 22:40 | ריצה 3ב: ההנחיה נשמרה (USER_BRIEF_run3b.md). הסוכן limit מופעל מחדש, ותוצריו נכתבים ל-limit/run2/. Claude מבצע מחקר מקביל ב-claude_parallel_run3b/. |
+ | 2026-12-01 22:44 | Claude: CLAUDE_RUN3B_REPORT.md ו-q1 (זמן n→n+1, סריג הצעדים, זיכרון סופי של C). הריצה הסתיימה (DONE). limit run2 עדיין רץ. |
+ | 2026-12-01 22:55 | limit run2 סיים. נשמרו LIMIT_RUN2_REPORT.md, LIMIT_RUN2_RECORD.md ו-computations 01–10 (כולם DONE). |
++| 2026-12-01 22:55 | תיקון בדוח של Claude: הביקורת של id mod q (‏i1 §3) הייתה פגומה. limit זיהה זאת. |
+diff --git a/angel33/claude_parallel_run3b/CLAUDE_RUN3B_REPORT.md b/angel33/claude_parallel_run3b/CLAUDE_RUN3B_REPORT.md
+index db8a7a1..d7a8394 100644
+--- a/angel33/claude_parallel_run3b/CLAUDE_RUN3B_REPORT.md
++++ b/angel33/claude_parallel_run3b/CLAUDE_RUN3B_REPORT.md
+@@ -157,3 +157,17 @@
+ 3. **מכונת Mealy ב-S1–S10.** limit run2 בודק את זה עכשיו.
+ 4. **הצפנה בהזזה עם מפתח מהתאריך העברי המלא.** לא נבדקה.
+ 5. **S2.** יש בו 3 רשומות בלבד, ואי אפשר להכריע עליו.
++
++---
++
++## תיקון (אחרי הדוח של limit run2): הביקורת של id mod q הייתה פגומה
++
++בסעיף 2 טענתי ש"הסגירה של הסתירות בעזרת id mod q זהה לסגירה בביקורת, ולכן היא נובעת מפיצול המפתחות". **ההסקה הזו אינה תקפה.**
++
++**הסיבה:** הביקורת השתמשה ב-id של הרשומה הבאה. בתקופת המונה `id_{n+1} = id_n + 1`, ולכן `id_{n+1} mod q` הוא רק תווית אחרת לאותה שארית. החלוקה למפתחות **זהה** בשני המקרים. השוויון 448 = 448 הוא זהות שנובעת מהבנייה, ולא עדות.
++
++**מה נשאר תקף:**
++- `C ≡ a·id + b (mod K)`: אין פתרון באף משטר.
++- C כפונקציה של (N_A, id mod m), עבור m בין 2 ל-2000: נשלל.
++
++**מה נשאר פתוח:** אם id mod q, יחד עם (C_n, φ), מוסיף מידע על C_{n+1}. limit מדווח שה-q הקטן ביותר שסוגר את כל הסתירות הוא ה-q שבו כמעט כל המפתחות כבר מופיעים פעם אחת בלבד: ב-S11 ‏q = 1,645. כלומר שם הסגירה נובעת מכך שהבדיקה מתרוקנת מתוכן, ולא מ-id.
+-- 
+2.43.0
+

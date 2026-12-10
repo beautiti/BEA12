@@ -1,0 +1,15 @@
+P1. S11 states: 1749 ; values of C: [1, 2, 3, 4, 5, 6, 7] ; states with C equal to an element of x: 294
+    largest element of x: 37 -> labels of x: [37]; labels of C: [7] = {1..7}, an initial segment of [37]
+P2. lattice points of 6*Delta_1 = {(a,b) in Z>=0^2 : a+b = 6}: [(0, 6), (1, 5), (2, 4), (3, 3), (4, 2), (5, 1), (6, 0)]
+    c -> (c-1, 7-c) is a bijection [7] -> 6*Delta_1: True ; order preserved (first coordinate increasing in c): True
+P3. for each adjacent pair (i, i+1) of [37]: a cover x < y in the Gale order with y = x - {i} + {i+1}
+    such a cover exists for every i = 1..36: True
+    if a relabelling pi has pi(i) > pi(i+1) for some i, the image of that cover is reversed, so pi is not order
+    preserving; hence an order automorphism has pi increasing on [37], i.e. pi = id. Likewise an anti-automorphism
+    has pi decreasing, i.e. pi = mu: v -> 38 - v.
+    mu([7]) = [31, 32, 33, 34, 35, 36, 37] ; equals [7]: False -> only the identity preserves the system (x, C)
+P4. 7 + 1 = 8 is not in [7] (not closed under +). Number of states with C in x under the 7 cyclic relabellings c -> c+k (mod 7): [294, 282, 274, 299, 272, 283, 272] ; all equal: False
+    -> the relation of C with x is not invariant under Z/7: the structure of C is the chain (Z, <=) restricted to [7].
+P5. (x, C) -> (7-subset z of [43], position m): images 16273488 ; distinct images 16273488 ; injective on Delta x [7]: True
+    every image gap vector g satisfies g >= 0 and sum g = 36 (a lattice point of 36*Delta_7): True
+    |36*Delta_7| = 32224114 ; the image has 16273488 points (position m included); 36*Delta_7 x [7] has 225568798

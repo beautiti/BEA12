@@ -1,0 +1,9 @@
+CHECK 10.18
+TASK: 10.18 לחשב את Nyquist_High_Freq_Energy ב־S11.
+Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
+
+=== Definition ===
+Nyquist_High_Freq_Energy: rFFT of (z - mean z); energy share = sum |F(f)|^2 over f >= 0.25 cycles/step divided by sum over f > 0.
+Also reported: share of the highest frequency bin (closest to Nyquist 0.5) and the same quantities for dz.
+z (S11): {'n': 1749, 'share_upper_half': 0.4629359890609369, 'nyq_bin_freq': 0.4997141223556318, 'nyq_bin_share': 0.0004384167829162297, 'total_energy': 3.3492170351038566e+19}
+dz (S11): {'n': 1748, 'share_upper_half': 0.7946900236401679, 'nyq_bin_freq': 0.5, 'nyq_bin_share': 0.0003485502071669836, 'total_energy': 6.450923894642352e+19}

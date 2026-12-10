@@ -1,0 +1,291 @@
+From 4bb4e8b1d7df1619947bc15c6c1b51f8df346301 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 10:28:30 +0000
+Subject: [PATCH 47/64] Read TOMI2 reports 1-3; raw checks (f-vectors, unsorted
+ 1983-04-19 row, gap definitions, Thursday neighbours)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/sources_inventory/FULL_LIST.tsv       | 36 +++++++++++++
+ mapping/sources_inventory/FULL_LIST.tsv.sig   |  2 +-
+ mapping/sources_inventory/build_full_list.py  |  6 +++
+ .../sources_inventory/build_full_list.py.sig  |  2 +-
+ .../sources_inventory/check_tomi2_positive.py | 53 +++++++++++++++++++
+ .../check_tomi2_positive.py.sig               |  1 +
+ .../check_tomi2_positive_out.txt              | 21 ++++++++
+ .../check_tomi2_positive_out.txt.sig          |  1 +
+ .../tomi2_positive_items.tsv                  | 17 ++++++
+ .../tomi2_positive_items.tsv.sig              |  1 +
+ .../sources_inventory/tomi2_report1_items.tsv | 17 ++++++
+ .../tomi2_report1_items.tsv.sig               |  1 +
+ .../sources_inventory/tomi2_report3_items.tsv |  5 ++
+ .../tomi2_report3_items.tsv.sig               |  1 +
+ 14 files changed, 162 insertions(+), 2 deletions(-)
+ create mode 100644 mapping/sources_inventory/check_tomi2_positive.py
+ create mode 100644 mapping/sources_inventory/check_tomi2_positive.py.sig
+ create mode 100644 mapping/sources_inventory/check_tomi2_positive_out.txt
+ create mode 100644 mapping/sources_inventory/check_tomi2_positive_out.txt.sig
+ create mode 100644 mapping/sources_inventory/tomi2_positive_items.tsv
+ create mode 100644 mapping/sources_inventory/tomi2_positive_items.tsv.sig
+ create mode 100644 mapping/sources_inventory/tomi2_report1_items.tsv
+ create mode 100644 mapping/sources_inventory/tomi2_report1_items.tsv.sig
+ create mode 100644 mapping/sources_inventory/tomi2_report3_items.tsv
+ create mode 100644 mapping/sources_inventory/tomi2_report3_items.tsv.sig
+
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv b/mapping/sources_inventory/FULL_LIST.tsv
+index c75448a..636d108 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv
++++ b/mapping/sources_inventory/FULL_LIST.tsv
+@@ -21629,3 +21629,39 @@ TG-8.3	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTR
+ TG-C	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md part C	as written	S1–S11	do S11 rejections carry to S1–S11: Mealy k ≤ 13 [certificate] → rejected for any global non-resetting transducer (not covered: resetting / regime-switching); LCG/QCG on z, rank: rejected per segment (gcd = 1, G₂ = 2; S2 undecidable); GF(2) affine on bits: 0 consistent bits; affine on m over ℚ, GF(7), GF(37): 0/8; utility argmax: rejected; 12 fibre rules: rejected; cyclic calendar keys: 225/360 conflicting; id mod q with C_n: 98/98, 143/147, 316/333, 539/620, 811/1,521; counters (233 states): rejected	id mod q with C_n (target C_{n+1}, within-segment transitions): 98/98, 143/147, 316/333, 539/620, 811/1521; alone: all keys conflicting. Other rows not recomputed → PARTLY REPRODUCED (row 8 exact)
+ TG-D	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md part D	as written	S11 / S1–S11	recommendations executed: 3a.1 per-block LCG/QCG/GF(2)/affine/BM all rejected in 6 blocks ≥ 6 records; 3a.2 C separately: BM L = ⌈n/2⌉, no permutation of [N_A], no affine; 3a.3 F^{h}: max 293/1,748 (C, S₇), 0/1,748 (x, AGL(1,37)), no F ∈ S₃₇, gcd = 1 for h ∈ {2..5}; 3b.1–3b.4 skew product / T_{C_n} / unrank-permute-rank / two base regimes: none found; 3b.5 j_{n+1} not a function of (j_n, calendar): S11 30/47, 89/168; S1–S11 89/130, 368/743	293 reproduced earlier (check_report_explanatory); the rest not recomputed → PARTLY REPRODUCED
+ TG-E	tomi1_gaps_items.tsv (read; checked on raw)	C__TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md part E	פתוח (open gaps as written)	—	open: closed form of the x-component of T and selection rule g; Mealy with reset; Thursday alternation and holiday-shift rules; uniform gap definition; Ω_S = 14,821,216 and 51,965 without source; pure geometric-algebraic decision on Θ; untested families (order-3 memory with calendar input S004, degree 4–5 polynomials, lattice ops with parameter, z_n = G(id_n), Weyl sequence); calendar classes < 10 transitions; unpushed commits	— → OPEN — list kept as written
++T2-N01	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N01	[ממצה]+[חושב Tomi2]	S1–S11	11 segments sit in 9 distinct spaces (S1 = S3 = (39,39), S6 = S8 = (45,45)); disjoint union Σ C(N_A,6)·K = 1,616,738,329; sum over 11 segments 2,110,508,326	9 spaces; 1,616,738,329; 2,110,508,326 → REPRODUCED
++T2-N02	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N02	[מוכח]+[נתון]	4,558	whole system is a switched system: family {D_σ} and switching signal π: T → Σ; every record a 5-simplex {Q..Y} on [N_A] and a point of (N_A−6)Δ₆ of its regime, 4,558/4,558	structure (definition); x in [N_A] checked in agent1 → DEFINITION AS WRITTEN
++T2-N03	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N03–N05	[נתון]	4,558	4,557 distinct states and 4,553 distinct 6-sets of 4,558 records; one state repeats consecutively (S3 1981-12-22/29, id 8151–8152); 5 x values repeat in the file, each with a different successor (S3 duplicate, S9 2005-11-15/2008-12-02, S10 2010-09-21/2010-10-16, S3↔S11 1978-04-25/2014-01-18, S8↔S11 2002-06-25/2014-04-08)	4,557 / 4,553 (with x sorted); repeated x with different successors reproduced earlier (check_report_explanatory) → REPRODUCED
++T2-N06	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N06	[מוכח]	S3, S9, S10, S1–S11	no first-order autonomous map on x, neither inside S3/S9/S10 nor global (from N05); no autonomous F: D_S3 → D_S3 (from N04, if the record is correct) ⇒ transition law is non-autonomous or has memory; consistent with skew product (P140)	follows from N03–N05 → DERIVED (logically from reproduced data)
++T2-N08	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N08	[ממצה]+[חושב Tomi2]	S11	chain of spaces (owner law 2): D = 16,273,488 ⊃ D_obs = 16,258,704 (observed ranges Q 1–24, W 2–32, E 3–34, R 4–35, T 7–36, Y 11–37) ⊃ D_obs ∩ {R ≥ C} = 16,249,065 ⊃ D_bounded = 16,211,398 (W ∉ {29,30,31}, T ≠ 8, Y ∉ {12,14}); each level contains all 1,749 records	16,273,488 / 16,258,704 / 16,249,065 / 16,211,398 (check_audit77, omega variants); ranges equal raw → REPRODUCED — same numbers as A77-7; titi2 Ω (holes x₂, x₅ only) = 16,222,857 is a fifth level
++T2-N09	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N09	[ממצה]+[חושב Tomi2]	S11	images in S = Φ(D): D_obs ∩ {R ≥ C} → 10,884,213; D_bounded → 10,855,528 (confirms U19); {R ≥ C, Y ≥ 11} → 10,897,047	not recomputed → NOT RECOMPUTED
++T2-N10	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N10–N11	[ממצה] / [מוכח]	D_S11 = C([37],6)×[7]	counting identities: |C ∉ x| = 7·C(36,6) = 13,634,544; |R ≥ C| = |j ≤ 3| = 16,263,286; |R > C| = 16,247,424; |C ∉ {R,T,Y}| = 16,256,982; |C ∉ x, R ≥ C| = 13,624,986; R ≥ C ⇔ j ≤ 3 on all 16,273,488	all equal; R≥C xor j≤3: 0 points → REPRODUCED
++T2-N12	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N12	[מאגר]	S11	admissible modulus for a generator on z must exceed max z = 16,271,725; so 16,211,398 is not admissible	max z S11 = 16,271,725 → REPRODUCED
++T2-N13	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N13	[הוכרע]+[הגדרת משתמשת]	S1–S11	uniform gap definition: gap ⇔ ⌊h/7⌋ > ⌊h_nom/7⌋, h_nom = 7 (one Tuesday slot, until 2000-07-04), h_nom = 4 (Tue+Sat, from 2000-07-08); equals C003 (h ≥ 7) in S11 and h ≥ 14 in S1–S7	gives the same 15 breaks as the AP1 thresholds (S8 starts 2000-07-08) → REPRODUCED (equivalence with AP1 thresholds) — this is a third formulation next to AP1 table and Tomi1 G3.5 proposal; status [הוכרע] is Tomi2 wording
++T2-N14	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N14–N16	[נתון]	S1–S11	15 within-segment gaps: S3 1973-12-11→1974-01-01 (21), 1978-12-19→1979-01-02 (14); S4 1985-12-24→1986-01-07 (14); S6 1991-01-08→01-22 (14); S7 1995-09-28→10-12 (14); S8 2003-12-09→12-16 (7); S9 2005-09-20→09-27 (7), 2006-12-05→12-12 (7); S11 the 7 of P131; 26 continuous blocks, 23 with ≥ 6 records; 4 of 5 gaps of single-slot regimes (S3–S7) fall in late Dec / early Jan 1973–1991	all 15 dates and lengths identical; 26 blocks, 23 with ≥ 6 records (short blocks 1, 1, 3) → REPRODUCED
++T2-N17	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N17	[מוכח]	S11	Mealy transducer on C resetting to one start state at every gap does not exist for any k: 4 blocks start with input (Sat→Tue, h=3, regular) ≡ (φ,h) = (6,3), outputs C_{n+1} = 3, 1, 6, 6 (t = 0, 1002, 1587, 1669); valid for both gap readings (5 or 7)	outputs 3,1,6,6 at block starts 0, 1002, 1587, 1669 (check_audit77) → REPRODUCED
++T2-N18	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N18–N19	[פותר] / [מוכח] מתוך [תעודה]	S11	Mealy on C with arbitrary start state per block (same tables): none for k ≤ 16 (k ≤ 13 also without symmetry breaking), inputs (φ,h) and calendar B, 8 blocks (h ≥ 7) and 6 blocks (h > 7, k=13); k = 17: calendar B UNSAT, (φ,h) undecided in 1,200 s; table-switching transducer at regime boundary: none with k ≤ 13 in S11 (DRAT without symmetry breaking covers any start state)	SAT runs not reproducible here (no solver) → NOT RECOMPUTED — ROOT_CAUSES ש4 notes DRAT certificate exists only for the continuous run, not N18
++T2-N20	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N20–N23	[חושב Tomi2] / [מוכח]	S1–S11 (26 blocks)	generator resetting at every gap, all S1–S11: in 20 of 23 blocks ≥ 6 records no LCG (gcd = 1 on z and rank), no QCG M > 2, no GF(2) affine, no affine on m over ℚ/GF(7)/GF(37), linear complexity ≥ ⌈n/2⌉; rejections invariant to 5 vs 7 gaps; memoryless maps (utility, 12 fibre rules, calendar keys, id mod q) rejected with reset too; restriction theorem extended: rejection on S11 rejects any law whose parameters are constant inside S11	not recomputed → NOT RECOMPUTED
++T2-N24	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N24–N26	[מאגר, תעודה] / [ממצה]	S11	time classes (Sat→Tue 712, Tue→Sat 571, Tue→Thu 151, Thu→Sat 150; Tue 760, Sat 757): no hyperplane separation, real cone or universal face — step cone is all of V₀; all 217 exclusions forced by cardinality (pigeonhole) under any labelling; cone at M=9 real in 494/512 sign patterns, M=12 in 2,972/4,096 (= 743/1024 of P156); in 1,709/1,748 transitions no candidate reduction beyond S (10,898,616 points); minimum 80 candidates (Mon→Sat cone)	class counts: Sat→Tue 712, Tue→Sat 571, Thu→Sat 150, Tue 760, Sat 757 reproduced earlier; cones not recomputed → PARTLY REPRODUCED (class counts); geometry not recomputed
++T2-N27	tomi2_positive_items.tsv (read; checked on raw)	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N27–N30	[ממצה] / [מאגר]	S11; S1–S11	record complex K(S11): pure dim 5, f = (37, 666, 7,693, 21,664, 10,371, 1,749), χ = −5,978, pair graph complete (666/666), 7,693/7,770 triangles; homology β = (1,0,0,5,979,0,0) over F₂ and F_p, π₁ trivial ⇒ K(S11) ≃ ∨₅₉₇₉ S³ (if no torsion at a large prime); whole file (49 vertices, identifying numbers across regimes is a modelling assumption): f = (49, 1,175, 14,112, 49,143, 26,773, 4,553), χ = −13,937, pair graph not complete (1,175/1,176), β = (1,0,348,14,286,0,0); not a pseudomanifold: S11 1,626 facet-graph components, whole file 4,010	f-vectors and χ identical for S11 and whole file (x sorted); β, π₁, components not recomputed. Note β₃ = 5,979 = 1 − χ − 0 consistent with χ = −5,978 → REPRODUCED (f, χ); homology NOT RECOMPUTED
++T2-RAW	tomi2_positive_items.tsv (read; checked on raw)	check_tomi2_positive.py + sources T12 (02_brave-brown, axioms.strict_order_violations)	[נתון] (raw-data note, documented in sources as T12)	S4, 1 record	raw record 1983-04-19 (S4, id 8316, xlsx row 3800) has Q..y = 6,12,13,31,34,33 — not sorted (T > y); stage2 sorts silently; T12 computes z from the row as is	found again on raw: the only non-increasing row in 4,558; without sorting, the whole-file f-vector becomes (49,1176,14116,49145,26773,4553) → REPRODUCED — every computation using x positions must state whether x is sorted (my checks: S11-only ones unaffected; f-vector now sorts)
++T2-Z01	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z01	[מוכח, תעודה קצרה] / [פותר]	S11 (8 blocks)	Mealy resetting to single q₀: refuted for every k by a 3-line certificate (block starts t = 0, 1002, 1587, 1669: 2011-03-05→03-08, 2020-05-02→05-05, 2025-06-28→07-01, 2026-03-07→03-10, same input (6,3)/(Sat,Tue,3,regular), outputs 3,1,6,6); arbitrary start per block: UNSAT k ≤ 13 (with and without symmetry breaking), k = 14–16 UNSAT; planted 3-state control SAT at 3, UNSAT at 2; no DRAT produced	certificate reproduced (A77-4, T2-N17) → REPRODUCED (certificate); solver part NOT RECOMPUTED
++T2-Z02	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z02	[הוכרע — invariant]	S11	"exactly 5 gaps" vs "7 gap transitions": all tests (LCG, QCG, GF(2), affine on m, BM, Mealy) give the same result with 8 blocks (h ≥ 7) and 6 blocks (h > 7: 1,001 / 49 / 345 / 191 / 83 / 80) ⇒ no need to decide; Tomi2 notes Tomi1 chose 7 against Tomi1s own precedence rule (directive words before contracts)	6 blocks with h > 7: 1001/49/345/191/83/80 → REPRODUCED (block sizes); invariance not recomputed
++T2-Z03	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z03	[מוכח] logical	S1–S11	table-switching transducer at regime boundary reduces on S11 to an ordinary transducer with some start state; DRAT without symmetry breaking covers it. Correction to Tomi1 rule 3: restriction applies to every law with parameters constant inside S11 even if they vary between regimes; exception only laws whose parameters/memory change inside S11	logical → RECORDED AS WRITTEN — note ROOT_CAUSES ש4: DRAT exists only for continuous run
++T2-Z04	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z04	[מוכח] logical (partial: counters)	S1–S11	memoryless maps (utility argmax on N_J1, 12 fibre rules, cyclic calendar keys, id mod q) unaffected by reset; contradictions remain if both conflicting transitions are inside blocks; counters (map 9) with reset: missing definition	logical → RECORDED AS WRITTEN; counters OPEN
++T2-Z05	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z05	[הוכרע, consistent with C003 and owner law 1]	S1–S11	Tomi1 proposal "gap = h above nominal interval" contradicts C003: in S11 the larger nominal interval is 4 and h = 5 (64 transitions) is not a gap by C003. Uniform definition: gap ⇔ ⌊h/7⌋ > ⌊h_nom/7⌋ (h_nom 7 single-slot until 2000-07-04, 4 two-slot from 2000-07-08); 15 within-segment gaps, 26 blocks	S11 h = 5: 64 transitions (h dist 2:346, 3:737, 4:594, 5:64, 7:2, 9,11,21,33,39:1 each); 15 gaps, 26 blocks → REPRODUCED — so three gap definitions exist: C003 (S11), AP1 table (h ≥ 7 / ≥ 14), Tomi2 ⌊h/7⌋ rule (equivalent to AP1 on this data); Tomi1 proposal refuted by 64
++T2-Z06	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z06	[חושב Tomi2]	S1–S11 (23 blocks ≥ 6)	recommendation 3a.1 for whole system: 20 of 23 blocks all families rejected; 3 short blocks (S6 1990-11-13..1991-01-08 9 records; S4 1986-01-07..06-10 23; S8 2003-12-16..2004-03-09 26) undecidable by size for GF(2); in the 9-record block gcd(z) = 2	short blocks: S6 1990-11-13..1991-01-08 (9), S4 1986-01-07..1986-06-10 (23), S8 2003-12-16..2004-03-09 (26); also S2 (3) and two S11 singletons → REPRODUCED (blocks); algebra not recomputed
++T2-Z07	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z07	[נתון]+[מוכח]	S3, S9, S10, S1–S11	repeated states: (x,C) repeats consecutively in S3 (1981-12-22 id 8151, 1981-12-29 id 8152, (4,7,19,28,31,32)+18, then (4,7,12,15,27,29)+21) ⇒ no autonomous F on D_S3 (unless recording error); 5 repeated x with different successors ⇒ no first-order autonomous x_{n+1} = G(x_n), in S3/S9/S10 or globally; closes all "x alone" families at system level	reproduced (T2-N03) → REPRODUCED
++T2-Z08	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z08	אופס [מאגר]	S11	source of "51,965": V6 §4.10, transition class {Fri}, single transition, 51,965 candidates for m_{n+1}; repo itself (B9C 5.2) corrects: "≥ 51,965" was a summary error (min of maxima); rerun: minimum 80 candidates (Mon→Sat cone) ⇒ 51,965 is not a bound	not recomputed → RECORDED AS WRITTEN — closes Tomi1 G7.2
++T2-Z09	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z09	אופס [חושב Tomi2] — removed from use	S11	Ω_S = 14,821,216: appears only as a quotation (CL X001) and in summaries; exhaustive count of 11 subspaces defined by owner laws/contracts gives none equal to 14,821,216 ⇒ Ω_S not defined by any system law, removed from use; replaced by N08–N10 values	my variants (all, j≤3, ranges, holes) also never give 14,821,216 → CONSISTENT with my check; "removed from use" is Tomi2 decision — owner decision not recorded; 14,821,216 stays OPEN in my list
++T2-Z10	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z10	אומת [חושב Tomi2]	S11	D_bounded = 16,211,398 requires III.4 absences (W ∉ {29,30,31}, T ≠ 8, Y ∉ {12,14}) on top of III.1–III.3 (which give 16,249,065, image 10,884,213); image 10,855,528 as in U19 ⇒ D_bounded includes absences of values, not only ranges	16,249,065 and 16,211,398 reproduced; images not recomputed → REPRODUCED (counts)
++T2-Z11	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z11	הוכרע לפי חוק 2 [הגדרת משתמשת]+[חושב Tomi2]	S11	owner law 2 verbatim: "for each cell range: k ≤ x_k ≤ 31+k mathematically, and observed range Q 1–24 to Y 11–37" ⇒ two levels both part of the law: D (16,273,488) and D_obs = {Q ≤ 24, W ≤ 32, E ≤ 34, R ≤ 35, T ≥ 7, Y ≥ 11} × [7] = 16,258,704; Tomi1 G1.7 ("no threshold system is part of D") deletes part of the owners words	16,258,704 reproduced (range variant) → REPRODUCED — CONFLICT Tomi1 G1.7 vs Tomi2 Z11 kept side by side; owner wording is the arbiter
++T2-Z12	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z12	הכרעה (Tomi2) from B9R	S11	Θ (time coupling): cones (494/512, 2,972/4,096), 217 exclusions (pigeonhole), 2 separations (share class Thu→Tue, one depends on a single vector) are combinatorial properties of class sizes and small sets in dim 7 (Radon, pigeonhole), not a constraint of time on step direction; positive: time class does not restrict step direction in V₀	not recomputed → RECORDED AS WRITTEN (Θ geometry not recomputed)
++T2-Z13	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z13	אופס	—	"investigation8 is the only document on all S1–S11" (Tomi1 selection log) was wrong: SEG (segments table, merge ratio, repeats, time direction) and TOP (record complex) also cover S1–S11	meta → RECORDED AS WRITTEN
++T2-Z14	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z14	הכרעה (Tomi2) [SEG N1–N3]	W328 (table7)	table7 (328 records) = rows 4551→4224 in REVERSED chronological order; every "transition" analysis on it ran backwards; the predicted "row 329" was a record of 2023-12-30; direction of time is fixed by date	raw rows (1-based) 4224 = 2023-12-30, 4551 = 2026-10-15; 4551−4224+1 = 328; dates strictly increasing in all 4,558 rows → REPRODUCED (row/date identities) — constitutive for W328: population W328 = rows 4224–4551 in chronological order; table7 file itself not re-read here
++T2-Z15	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z15	אופס	S4 (1 record); whole-file complex	unsorted row 1983-04-19 (6,12,13,31,34,33): Tomi1 c6_lib took x as is (negative gap in S4); rerun sorted: Tomi1 results unchanged; record complex on full file must sort (else spurious face (34,33) and pair graph looks complete)	reproduced (T2-RAW): unsorted gives 1,176 pairs, sorted 1,175 → REPRODUCED
++T2-Z16	tomi2_report1_items.tsv (read; checked on raw)	C__TOMI2_REPORT1_GAPS_ZEROED.md Z16	[מוכח]+[ממצה]	D_S11	R ≥ C and j ≤ 3: one law in two encodings (x strictly increasing ⇒ j ≤ 3 ⇔ x₄ ≥ C); equivalence on 16,273,488/16,273,488	xor count 0 (T2-N10) → REPRODUCED
++T2-V	tomi2_report3_items.tsv (read; checked on raw)	C__TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md §B V01–V11	corrections as written (Tomi2 on Tomi1)	—	V01 restriction theorem too strict → N23; V02 resetting / table-switching transducers now covered; V03 5 vs 7 gaps invariant; V04 Tomi1 gap proposal contradicts C003 (h=5) → ⌊h/7⌋ rule; V05 3a.1 on all 26 blocks; V06 G1.7 deletes "observed range" from owner law 2 → nested chain; V07 Ω_S removed, 51,965 corrected to 80; V08 P155 cones are geometry, not time coupling; V09 SEG/TOP also cover S1–S11; V10 repeats in whole system; V11 unsorted 1983-04-19 row	each tied to a Z item above → RECORDED — see T2-Z items for the raw checks
++T2-MAP	tomi2_report3_items.tsv (read; checked on raw)	C__TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md §C	as written	S1–S11	status of owner list of 9 rejected maps after Tomi2: (1) Mealy: q₀ reset any k [מוכח], arbitrary start k ≤ 16 [פותר] (k=17 calendar B UNSAT, (φ,h) undecided), table switch k ≤ 13; (2) LCG/QCG rejected in every block 20/23; (3) GF(2) 20/23, 3 short undecidable; (4) affine on m every block ≥ 10 records (22/23); (5)–(8) also with reset and regime parameters; (9) counters with reset undecided (definition of 233 counter states not found); (+) any first-order autonomous map on x rejected in the whole system	not recomputed beyond items above → RECORDED AS WRITTEN
++T2-OPEN	tomi2_report3_items.tsv (read; checked on raw)	C__TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md §E	open for agent 3 (as written)	S11 / S3	(1) counters with reset need exact definition of 233 states from owner; (2) Thursday-alternation and holiday-shift rules: 164 Thursday records in S11, 137 with both Tue before and Sat after in the week, 14 only Tue, 13 only Sat; (3) is the 1981-12-22/29 duplicate a recording error (only N06 on (x,C) in S3 depends on it); (4) k = 17 with arbitrary start under (φ,h) input undecided in 1,200 s	Thursdays 164: both 137, only Tue 14, only Sat 13, neither 0 (Tue = Thu−2, Sat = Thu+2) → REPRODUCED (Thursday facts); the four items stay OPEN
++T2-SAT	tomi2_report3_items.tsv (read; checked on raw)	C__TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md §F	[פותר] log as written	S11	SAT log k=14..17 arbitrary start gaps h ≥ 7, sb on: v0 K14 UNSAT 31s, v2 K14 26s, v0 K15 112s, v2 K15 106s, v0 K16 339s, v2 K16 450s, v0 K17 TIMEOUT 1200s, v2 K17 UNSAT 1163s; k=13 without symmetry breaking v0 75s, v2 77s UNSAT	not reproducible here → RECORDED AS WRITTEN
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv.sig b/mapping/sources_inventory/FULL_LIST.tsv.sig
+index 94a32e5..dbc7925 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv.sig
++++ b/mapping/sources_inventory/FULL_LIST.tsv.sig
+@@ -1 +1 @@
+-9910815ae9c6508f26f1ac581011fd06db66cf305978c136fa9f8584febca32c828ed27349ab9158094a3ab5eedb34c81afc2440f6402b686106cc861f33fa0f
++533a0e6b281d41686ddf873790bff13a45a2b7c3541b60e489c03b20d7bcc6c867fe908d7a5990d9365a2a1192d14a898904c869abc1889a2a36ce2195039400
+diff --git a/mapping/sources_inventory/build_full_list.py b/mapping/sources_inventory/build_full_list.py
+index cce9a42..cf10593 100644
+--- a/mapping/sources_inventory/build_full_list.py
++++ b/mapping/sources_inventory/build_full_list.py
+@@ -81,6 +81,12 @@ for r in csv.DictReader(open('root_causes_items.tsv'),delimiter='	',quoting=csv.
+     add(item=r['item'],origin_table='root_causes_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ for r in csv.DictReader(open('tomi1_gaps_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
+     add(item=r['item'],origin_table='tomi1_gaps_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
++for r in csv.DictReader(open('tomi2_positive_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
++    add(item=r['item'],origin_table='tomi2_positive_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
++for r in csv.DictReader(open('tomi2_report1_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
++    add(item=r['item'],origin_table='tomi2_report1_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
++for r in csv.DictReader(open('tomi2_report3_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
++    add(item=r['item'],origin_table='tomi2_report3_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
+ with open('FULL_LIST.tsv','w') as f:
+     f.write('\t'.join(cols)+'\n')
+diff --git a/mapping/sources_inventory/build_full_list.py.sig b/mapping/sources_inventory/build_full_list.py.sig
+index b6055fd..c7ed093 100644
+--- a/mapping/sources_inventory/build_full_list.py.sig
++++ b/mapping/sources_inventory/build_full_list.py.sig
+@@ -1 +1 @@
+-be6f8c12ca96a7aad24f1ebc88e90aea5a97caacdcc128172ed6ba7da615e59298af49e0dfba5d4aacf7116d083376fbc7a8bb7d293e97e5d9e739282992030b
++2436fe79d73daecf8bb29b5465e0959342adaa7c26dc480818648c89d7b74ca483ca734890109666855148fd04124163dbb421b46eaad40cb4507c5560a93800
+diff --git a/mapping/sources_inventory/check_tomi2_positive.py b/mapping/sources_inventory/check_tomi2_positive.py
+new file mode 100644
+index 0000000..0e80e84
+--- /dev/null
++++ b/mapping/sources_inventory/check_tomi2_positive.py
+@@ -0,0 +1,53 @@
++"""C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md (Tomi2 N01-N30) numeric claims on raw input_from_raw_S.csv.
++Breaks as AP1 (h>=7 S8-S11, h>=14 S1-S7). Record complex = downward closure of the 6-sets (vertex = number; identifying numbers
++across regimes is a modelling assumption, as the source says)."""
++import csv, datetime as dt, collections as co, itertools as it, math
++R=list(csv.DictReader(open('../decisions/input_from_raw_S.csv')))
++for r in R:
++    r['d']=dt.date.fromisoformat(r['date']); r['C']=int(r['Abc']); r['raw_x']=tuple(int(r[c]) for c in 'Q W E R T y'.split()); r['x']=tuple(sorted(r['raw_x'])); r['NA']=int(r['N_A']); r['K']=int(r['K'])
++seg=co.OrderedDict()
++for r in R: seg.setdefault(r['segment'],[]).append(r)
++sp={(L[0]['NA'],L[0]['K']) for L in seg.values()}
++print('RAW NOTE records whose Q..y are not strictly increasing:',[(r['date'],r['segment'],r['id'],r['raw_x']) for r in R if list(r['raw_x'])!=sorted(set(r['raw_x']))])
++print('N01 distinct spaces',len(sp),'| sum over distinct C(NA,6)*K =',sum(math.comb(n,6)*k for n,k in sp),'| over 11 segments =',sum(math.comb(L[0]['NA'],6)*L[0]['K'] for L in seg.values()))
++print('N03 distinct states (x,C):',len({(r['x'],r['C']) for r in R}),'distinct 6-sets:',len({r['x'] for r in R}),'of',len(R))
++S=seg['S11']
++D=[(x,C) for x in it.combinations(range(1,38),6) for C in range(1,8)]
++cnt=co.Counter()
++for x,C in D:
++    cnt['C notin x']+=C not in x; cnt['R>=C']+=x[3]>=C; cnt['j<=3']+=sum(v<C for v in x)<=3; cnt['R>C']+=x[3]>C
++    cnt['C notin {R,T,Y}']+=C not in x[3:]; cnt['C notin x & R>=C']+=(C not in x and x[3]>=C); cnt['R>=C xor j<=3']+=((x[3]>=C)!=(sum(v<C for v in x)<=3))
++print('N10/N11',dict(cnt),'| 7*C(36,6) =',7*math.comb(36,6))
++print('N12 max z S11 =',max(7*sum(math.comb(v-1,k+1) for k,v in enumerate(r['x']))+r['C']-1 for r in S))
++th=lambda s:7 if s in ('S8','S9','S10','S11') else 14
++brk=[(s,L[i-1]['date'],L[i]['date'],(L[i]['d']-L[i-1]['d']).days) for s,L in seg.items() for i in range(1,len(L)) if (L[i]['d']-L[i-1]['d']).days>=th(s)]
++print('N14 within-segment breaks',len(brk),[b for b in brk if b[0]!='S11'])
++blocks=[]
++for s,L in seg.items():
++    st=0
++    for i in range(1,len(L)):
++        if (L[i]['d']-L[i-1]['d']).days>=th(s): blocks.append(i-st); st=i
++    blocks.append(len(L)-st)
++print('N15 blocks',len(blocks),'with >=6 records',sum(b>=6 for b in blocks),'| short ones (<6 excluded) sizes sorted',sorted(blocks)[:6])
++def fvec(sets):
++    f=[]
++    for k in range(1,7): f.append(len({c for s in sets for c in it.combinations(s,k)}))
++    return f
++for name,L in (('S11',S),('all',R)):
++    f=fvec([r['x'] for r in L]); chi=sum((-1)**i*v for i,v in enumerate(f))
++    print('N27/N29',name,'f =',f,'chi =',chi)
++print('-- TOMI2 REPORT1 checks')
++hS=co.Counter((S[i]['d']-S[i-1]['d']).days for i in range(1,len(S)))
++print('Z05 S11 h distribution',dict(sorted(hS.items())),'| h=5:',hS[5])
++bl6=[0]+[i for i in range(1,len(S)) if (S[i]['d']-S[i-1]['d']).days>7]+[len(S)]
++print('Z02 blocks with h>7:',[bl6[k+1]-bl6[k] for k in range(len(bl6)-1)])
++for s,L in seg.items():
++    st=0; idx=[i for i in range(1,len(L)) if (L[i]['d']-L[i-1]['d']).days>=th(s)]+[len(L)]
++    for e in idx:
++        if e-st<30 : print('Z06 short block',s,L[st]['date'],'..',L[e-1]['date'],e-st)
++        st=e
++print('Z14 rows (1-based) 4223,4224,4551:',R[4222]['date'],R[4223]['date'],R[4550]['date'],'| dates strictly increasing:',all(R[i]['d']>R[i-1]['d'] for i in range(1,len(R))))
++print('-- TOMI2 REPORT3 §ה.2: Thursday records in S11 and neighbours (Tue = Thu-2, Sat = Thu+2 present as records)')
++ds={r['d'] for r in S}; thu=[r['d'] for r in S if r['d'].weekday()==3]
++b=co.Counter(((d-dt.timedelta(2)) in ds, (d+dt.timedelta(2)) in ds) for d in thu)
++print('Thursdays',len(thu),'| both Tue and Sat:',b[(True,True)],'only Tue:',b[(True,False)],'only Sat:',b[(False,True)],'neither:',b[(False,False)])
+diff --git a/mapping/sources_inventory/check_tomi2_positive.py.sig b/mapping/sources_inventory/check_tomi2_positive.py.sig
+new file mode 100644
+index 0000000..a02a1ba
+--- /dev/null
++++ b/mapping/sources_inventory/check_tomi2_positive.py.sig
+@@ -0,0 +1 @@
++c9259862fc9bf1fbde77ffc325118a0599a5c765d83f311a2f349145a74166443eb9bd8f439788c327c892c84276401731c02c77cbd76a230168ba0d1d519e0e
+diff --git a/mapping/sources_inventory/check_tomi2_positive_out.txt b/mapping/sources_inventory/check_tomi2_positive_out.txt
+new file mode 100644
+index 0000000..5e8d0ce
+--- /dev/null
++++ b/mapping/sources_inventory/check_tomi2_positive_out.txt
+@@ -0,0 +1,21 @@
++RAW NOTE records whose Q..y are not strictly increasing: [('1983-04-19', 'S4', '8316', (6, 12, 13, 31, 34, 33))]
++N01 distinct spaces 9 | sum over distinct C(NA,6)*K = 1616738329 | over 11 segments = 2110508326
++N03 distinct states (x,C): 4557 distinct 6-sets: 4553 of 4558
++N10/N11 {'C notin x': 13634544, 'R>=C': 16263286, 'j<=3': 16263286, 'R>C': 16247424, 'C notin {R,T,Y}': 16256982, 'C notin x & R>=C': 13624986, 'R>=C xor j<=3': 0} | 7*C(36,6) = 13634544
++N12 max z S11 = 16271725
++N14 within-segment breaks 15 [('S3', '1973-12-11', '1974-01-01', 21), ('S3', '1978-12-19', '1979-01-02', 14), ('S4', '1985-12-24', '1986-01-07', 14), ('S6', '1991-01-08', '1991-01-22', 14), ('S7', '1995-09-28', '1995-10-12', 14), ('S8', '2003-12-09', '2003-12-16', 7), ('S9', '2005-09-20', '2005-09-27', 7), ('S9', '2006-12-05', '2006-12-12', 7)]
++N15 blocks 26 with >=6 records 23 | short ones (<6 excluded) sizes sorted [1, 1, 3, 9, 23, 26]
++N27/N29 S11 f = [37, 666, 7693, 21664, 10371, 1749] chi = -5978
++N27/N29 all f = [49, 1175, 14112, 49143, 26773, 4553] chi = -13937
++-- TOMI2 REPORT1 checks
++Z05 S11 h distribution {2: 346, 3: 737, 4: 594, 5: 64, 7: 2, 9: 1, 11: 1, 21: 1, 33: 1, 39: 1} | h=5: 64
++Z02 blocks with h>7: [1001, 49, 345, 191, 83, 80]
++Z06 short block S2 1971-12-07 .. 1971-12-21 3
++Z06 short block S4 1986-01-07 .. 1986-06-10 23
++Z06 short block S6 1990-11-13 .. 1991-01-08 9
++Z06 short block S8 2003-12-16 .. 2004-03-09 26
++Z06 short block S11 2020-04-25 .. 2020-04-25 1
++Z06 short block S11 2025-06-21 .. 2025-06-21 1
++Z14 rows (1-based) 4223,4224,4551: 2023-12-26 2023-12-30 2026-10-15 | dates strictly increasing: True
++-- TOMI2 REPORT3 §ה.2: Thursday records in S11 and neighbours (Tue = Thu-2, Sat = Thu+2 present as records)
++Thursdays 164 | both Tue and Sat: 137 only Tue: 14 only Sat: 13 neither: 0
+diff --git a/mapping/sources_inventory/check_tomi2_positive_out.txt.sig b/mapping/sources_inventory/check_tomi2_positive_out.txt.sig
+new file mode 100644
+index 0000000..6dc4587
+--- /dev/null
++++ b/mapping/sources_inventory/check_tomi2_positive_out.txt.sig
+@@ -0,0 +1 @@
++cd0ccb4ccf3d416097c4b45dc12b965aef14b2f5c6b3028b17824b908b67e91100cf48d2134e5a476b5c1e7c3572dd9f3f0050c4f05a23e4c47b6a78d4849a0e
+diff --git a/mapping/sources_inventory/tomi2_positive_items.tsv b/mapping/sources_inventory/tomi2_positive_items.tsv
+new file mode 100644
+index 0000000..dc94ba2
+--- /dev/null
++++ b/mapping/sources_inventory/tomi2_positive_items.tsv
+@@ -0,0 +1,17 @@
++item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
++T2-N01	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N01	[ממצה]+[חושב Tomi2]	S1–S11	11 segments sit in 9 distinct spaces (S1 = S3 = (39,39), S6 = S8 = (45,45)); disjoint union Σ C(N_A,6)·K = 1,616,738,329; sum over 11 segments 2,110,508,326	9 spaces; 1,616,738,329; 2,110,508,326	REPRODUCED
++T2-N02	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N02	[מוכח]+[נתון]	4,558	whole system is a switched system: family {D_σ} and switching signal π: T → Σ; every record a 5-simplex {Q..Y} on [N_A] and a point of (N_A−6)Δ₆ of its regime, 4,558/4,558	structure (definition); x in [N_A] checked in agent1	DEFINITION AS WRITTEN
++T2-N03	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N03–N05	[נתון]	4,558	4,557 distinct states and 4,553 distinct 6-sets of 4,558 records; one state repeats consecutively (S3 1981-12-22/29, id 8151–8152); 5 x values repeat in the file, each with a different successor (S3 duplicate, S9 2005-11-15/2008-12-02, S10 2010-09-21/2010-10-16, S3↔S11 1978-04-25/2014-01-18, S8↔S11 2002-06-25/2014-04-08)	4,557 / 4,553 (with x sorted); repeated x with different successors reproduced earlier (check_report_explanatory)	REPRODUCED
++T2-N06	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N06	[מוכח]	S3, S9, S10, S1–S11	no first-order autonomous map on x, neither inside S3/S9/S10 nor global (from N05); no autonomous F: D_S3 → D_S3 (from N04, if the record is correct) ⇒ transition law is non-autonomous or has memory; consistent with skew product (P140)	follows from N03–N05	DERIVED (logically from reproduced data)
++T2-N08	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N08	[ממצה]+[חושב Tomi2]	S11	chain of spaces (owner law 2): D = 16,273,488 ⊃ D_obs = 16,258,704 (observed ranges Q 1–24, W 2–32, E 3–34, R 4–35, T 7–36, Y 11–37) ⊃ D_obs ∩ {R ≥ C} = 16,249,065 ⊃ D_bounded = 16,211,398 (W ∉ {29,30,31}, T ≠ 8, Y ∉ {12,14}); each level contains all 1,749 records	16,273,488 / 16,258,704 / 16,249,065 / 16,211,398 (check_audit77, omega variants); ranges equal raw	REPRODUCED — same numbers as A77-7; titi2 Ω (holes x₂, x₅ only) = 16,222,857 is a fifth level
++T2-N09	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N09	[ממצה]+[חושב Tomi2]	S11	images in S = Φ(D): D_obs ∩ {R ≥ C} → 10,884,213; D_bounded → 10,855,528 (confirms U19); {R ≥ C, Y ≥ 11} → 10,897,047	not recomputed	NOT RECOMPUTED
++T2-N10	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N10–N11	[ממצה] / [מוכח]	D_S11 = C([37],6)×[7]	counting identities: |C ∉ x| = 7·C(36,6) = 13,634,544; |R ≥ C| = |j ≤ 3| = 16,263,286; |R > C| = 16,247,424; |C ∉ {R,T,Y}| = 16,256,982; |C ∉ x, R ≥ C| = 13,624,986; R ≥ C ⇔ j ≤ 3 on all 16,273,488	all equal; R≥C xor j≤3: 0 points	REPRODUCED
++T2-N12	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N12	[מאגר]	S11	admissible modulus for a generator on z must exceed max z = 16,271,725; so 16,211,398 is not admissible	max z S11 = 16,271,725	REPRODUCED
++T2-N13	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N13	[הוכרע]+[הגדרת משתמשת]	S1–S11	uniform gap definition: gap ⇔ ⌊h/7⌋ > ⌊h_nom/7⌋, h_nom = 7 (one Tuesday slot, until 2000-07-04), h_nom = 4 (Tue+Sat, from 2000-07-08); equals C003 (h ≥ 7) in S11 and h ≥ 14 in S1–S7	gives the same 15 breaks as the AP1 thresholds (S8 starts 2000-07-08)	REPRODUCED (equivalence with AP1 thresholds) — this is a third formulation next to AP1 table and Tomi1 G3.5 proposal; status [הוכרע] is Tomi2 wording
++T2-N14	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N14–N16	[נתון]	S1–S11	15 within-segment gaps: S3 1973-12-11→1974-01-01 (21), 1978-12-19→1979-01-02 (14); S4 1985-12-24→1986-01-07 (14); S6 1991-01-08→01-22 (14); S7 1995-09-28→10-12 (14); S8 2003-12-09→12-16 (7); S9 2005-09-20→09-27 (7), 2006-12-05→12-12 (7); S11 the 7 of P131; 26 continuous blocks, 23 with ≥ 6 records; 4 of 5 gaps of single-slot regimes (S3–S7) fall in late Dec / early Jan 1973–1991	all 15 dates and lengths identical; 26 blocks, 23 with ≥ 6 records (short blocks 1, 1, 3)	REPRODUCED
++T2-N17	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N17	[מוכח]	S11	Mealy transducer on C resetting to one start state at every gap does not exist for any k: 4 blocks start with input (Sat→Tue, h=3, regular) ≡ (φ,h) = (6,3), outputs C_{n+1} = 3, 1, 6, 6 (t = 0, 1002, 1587, 1669); valid for both gap readings (5 or 7)	outputs 3,1,6,6 at block starts 0, 1002, 1587, 1669 (check_audit77)	REPRODUCED
++T2-N18	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N18–N19	[פותר] / [מוכח] מתוך [תעודה]	S11	Mealy on C with arbitrary start state per block (same tables): none for k ≤ 16 (k ≤ 13 also without symmetry breaking), inputs (φ,h) and calendar B, 8 blocks (h ≥ 7) and 6 blocks (h > 7, k=13); k = 17: calendar B UNSAT, (φ,h) undecided in 1,200 s; table-switching transducer at regime boundary: none with k ≤ 13 in S11 (DRAT without symmetry breaking covers any start state)	SAT runs not reproducible here (no solver)	NOT RECOMPUTED — ROOT_CAUSES ש4 notes DRAT certificate exists only for the continuous run, not N18
++T2-N20	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N20–N23	[חושב Tomi2] / [מוכח]	S1–S11 (26 blocks)	generator resetting at every gap, all S1–S11: in 20 of 23 blocks ≥ 6 records no LCG (gcd = 1 on z and rank), no QCG M > 2, no GF(2) affine, no affine on m over ℚ/GF(7)/GF(37), linear complexity ≥ ⌈n/2⌉; rejections invariant to 5 vs 7 gaps; memoryless maps (utility, 12 fibre rules, calendar keys, id mod q) rejected with reset too; restriction theorem extended: rejection on S11 rejects any law whose parameters are constant inside S11	not recomputed	NOT RECOMPUTED
++T2-N24	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N24–N26	[מאגר, תעודה] / [ממצה]	S11	time classes (Sat→Tue 712, Tue→Sat 571, Tue→Thu 151, Thu→Sat 150; Tue 760, Sat 757): no hyperplane separation, real cone or universal face — step cone is all of V₀; all 217 exclusions forced by cardinality (pigeonhole) under any labelling; cone at M=9 real in 494/512 sign patterns, M=12 in 2,972/4,096 (= 743/1024 of P156); in 1,709/1,748 transitions no candidate reduction beyond S (10,898,616 points); minimum 80 candidates (Mon→Sat cone)	class counts: Sat→Tue 712, Tue→Sat 571, Thu→Sat 150, Tue 760, Sat 757 reproduced earlier; cones not recomputed	PARTLY REPRODUCED (class counts); geometry not recomputed
++T2-N27	C__TOMI2_REPORT2_POSITIVE_ADDITIONS.md N27–N30	[ממצה] / [מאגר]	S11; S1–S11	record complex K(S11): pure dim 5, f = (37, 666, 7,693, 21,664, 10,371, 1,749), χ = −5,978, pair graph complete (666/666), 7,693/7,770 triangles; homology β = (1,0,0,5,979,0,0) over F₂ and F_p, π₁ trivial ⇒ K(S11) ≃ ∨₅₉₇₉ S³ (if no torsion at a large prime); whole file (49 vertices, identifying numbers across regimes is a modelling assumption): f = (49, 1,175, 14,112, 49,143, 26,773, 4,553), χ = −13,937, pair graph not complete (1,175/1,176), β = (1,0,348,14,286,0,0); not a pseudomanifold: S11 1,626 facet-graph components, whole file 4,010	f-vectors and χ identical for S11 and whole file (x sorted); β, π₁, components not recomputed. Note β₃ = 5,979 = 1 − χ − 0 consistent with χ = −5,978	REPRODUCED (f, χ); homology NOT RECOMPUTED
++T2-RAW	check_tomi2_positive.py + sources T12 (02_brave-brown, axioms.strict_order_violations)	[נתון] (raw-data note, documented in sources as T12)	S4, 1 record	raw record 1983-04-19 (S4, id 8316, xlsx row 3800) has Q..y = 6,12,13,31,34,33 — not sorted (T > y); stage2 sorts silently; T12 computes z from the row as is	found again on raw: the only non-increasing row in 4,558; without sorting, the whole-file f-vector becomes (49,1176,14116,49145,26773,4553)	REPRODUCED — every computation using x positions must state whether x is sorted (my checks: S11-only ones unaffected; f-vector now sorts)
+diff --git a/mapping/sources_inventory/tomi2_positive_items.tsv.sig b/mapping/sources_inventory/tomi2_positive_items.tsv.sig
+new file mode 100644
+index 0000000..b3f7cb5
+--- /dev/null
++++ b/mapping/sources_inventory/tomi2_positive_items.tsv.sig
+@@ -0,0 +1 @@
++7dd2400707067f48a02dea2bbbe0f0fb5126c08de0f9fa4930e7e70bc706c429d6c73b9fa08ad8f0cb617282e8693ea5ec1c94b57d683286e33142010b757705
+diff --git a/mapping/sources_inventory/tomi2_report1_items.tsv b/mapping/sources_inventory/tomi2_report1_items.tsv
+new file mode 100644
+index 0000000..7fca51f
+--- /dev/null
++++ b/mapping/sources_inventory/tomi2_report1_items.tsv
+@@ -0,0 +1,17 @@
++item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
++T2-Z01	C__TOMI2_REPORT1_GAPS_ZEROED.md Z01	[מוכח, תעודה קצרה] / [פותר]	S11 (8 blocks)	Mealy resetting to single q₀: refuted for every k by a 3-line certificate (block starts t = 0, 1002, 1587, 1669: 2011-03-05→03-08, 2020-05-02→05-05, 2025-06-28→07-01, 2026-03-07→03-10, same input (6,3)/(Sat,Tue,3,regular), outputs 3,1,6,6); arbitrary start per block: UNSAT k ≤ 13 (with and without symmetry breaking), k = 14–16 UNSAT; planted 3-state control SAT at 3, UNSAT at 2; no DRAT produced	certificate reproduced (A77-4, T2-N17)	REPRODUCED (certificate); solver part NOT RECOMPUTED
++T2-Z02	C__TOMI2_REPORT1_GAPS_ZEROED.md Z02	[הוכרע — invariant]	S11	"exactly 5 gaps" vs "7 gap transitions": all tests (LCG, QCG, GF(2), affine on m, BM, Mealy) give the same result with 8 blocks (h ≥ 7) and 6 blocks (h > 7: 1,001 / 49 / 345 / 191 / 83 / 80) ⇒ no need to decide; Tomi2 notes Tomi1 chose 7 against Tomi1s own precedence rule (directive words before contracts)	6 blocks with h > 7: 1001/49/345/191/83/80	REPRODUCED (block sizes); invariance not recomputed
++T2-Z03	C__TOMI2_REPORT1_GAPS_ZEROED.md Z03	[מוכח] logical	S1–S11	table-switching transducer at regime boundary reduces on S11 to an ordinary transducer with some start state; DRAT without symmetry breaking covers it. Correction to Tomi1 rule 3: restriction applies to every law with parameters constant inside S11 even if they vary between regimes; exception only laws whose parameters/memory change inside S11	logical	RECORDED AS WRITTEN — note ROOT_CAUSES ש4: DRAT exists only for continuous run
++T2-Z04	C__TOMI2_REPORT1_GAPS_ZEROED.md Z04	[מוכח] logical (partial: counters)	S1–S11	memoryless maps (utility argmax on N_J1, 12 fibre rules, cyclic calendar keys, id mod q) unaffected by reset; contradictions remain if both conflicting transitions are inside blocks; counters (map 9) with reset: missing definition	logical	RECORDED AS WRITTEN; counters OPEN
++T2-Z05	C__TOMI2_REPORT1_GAPS_ZEROED.md Z05	[הוכרע, consistent with C003 and owner law 1]	S1–S11	Tomi1 proposal "gap = h above nominal interval" contradicts C003: in S11 the larger nominal interval is 4 and h = 5 (64 transitions) is not a gap by C003. Uniform definition: gap ⇔ ⌊h/7⌋ > ⌊h_nom/7⌋ (h_nom 7 single-slot until 2000-07-04, 4 two-slot from 2000-07-08); 15 within-segment gaps, 26 blocks	S11 h = 5: 64 transitions (h dist 2:346, 3:737, 4:594, 5:64, 7:2, 9,11,21,33,39:1 each); 15 gaps, 26 blocks	REPRODUCED — so three gap definitions exist: C003 (S11), AP1 table (h ≥ 7 / ≥ 14), Tomi2 ⌊h/7⌋ rule (equivalent to AP1 on this data); Tomi1 proposal refuted by 64
++T2-Z06	C__TOMI2_REPORT1_GAPS_ZEROED.md Z06	[חושב Tomi2]	S1–S11 (23 blocks ≥ 6)	recommendation 3a.1 for whole system: 20 of 23 blocks all families rejected; 3 short blocks (S6 1990-11-13..1991-01-08 9 records; S4 1986-01-07..06-10 23; S8 2003-12-16..2004-03-09 26) undecidable by size for GF(2); in the 9-record block gcd(z) = 2	short blocks: S6 1990-11-13..1991-01-08 (9), S4 1986-01-07..1986-06-10 (23), S8 2003-12-16..2004-03-09 (26); also S2 (3) and two S11 singletons	REPRODUCED (blocks); algebra not recomputed
++T2-Z07	C__TOMI2_REPORT1_GAPS_ZEROED.md Z07	[נתון]+[מוכח]	S3, S9, S10, S1–S11	repeated states: (x,C) repeats consecutively in S3 (1981-12-22 id 8151, 1981-12-29 id 8152, (4,7,19,28,31,32)+18, then (4,7,12,15,27,29)+21) ⇒ no autonomous F on D_S3 (unless recording error); 5 repeated x with different successors ⇒ no first-order autonomous x_{n+1} = G(x_n), in S3/S9/S10 or globally; closes all "x alone" families at system level	reproduced (T2-N03)	REPRODUCED
++T2-Z08	C__TOMI2_REPORT1_GAPS_ZEROED.md Z08	אופס [מאגר]	S11	source of "51,965": V6 §4.10, transition class {Fri}, single transition, 51,965 candidates for m_{n+1}; repo itself (B9C 5.2) corrects: "≥ 51,965" was a summary error (min of maxima); rerun: minimum 80 candidates (Mon→Sat cone) ⇒ 51,965 is not a bound	not recomputed	RECORDED AS WRITTEN — closes Tomi1 G7.2
++T2-Z09	C__TOMI2_REPORT1_GAPS_ZEROED.md Z09	אופס [חושב Tomi2] — removed from use	S11	Ω_S = 14,821,216: appears only as a quotation (CL X001) and in summaries; exhaustive count of 11 subspaces defined by owner laws/contracts gives none equal to 14,821,216 ⇒ Ω_S not defined by any system law, removed from use; replaced by N08–N10 values	my variants (all, j≤3, ranges, holes) also never give 14,821,216	CONSISTENT with my check; "removed from use" is Tomi2 decision — owner decision not recorded; 14,821,216 stays OPEN in my list
++T2-Z10	C__TOMI2_REPORT1_GAPS_ZEROED.md Z10	אומת [חושב Tomi2]	S11	D_bounded = 16,211,398 requires III.4 absences (W ∉ {29,30,31}, T ≠ 8, Y ∉ {12,14}) on top of III.1–III.3 (which give 16,249,065, image 10,884,213); image 10,855,528 as in U19 ⇒ D_bounded includes absences of values, not only ranges	16,249,065 and 16,211,398 reproduced; images not recomputed	REPRODUCED (counts)
++T2-Z11	C__TOMI2_REPORT1_GAPS_ZEROED.md Z11	הוכרע לפי חוק 2 [הגדרת משתמשת]+[חושב Tomi2]	S11	owner law 2 verbatim: "for each cell range: k ≤ x_k ≤ 31+k mathematically, and observed range Q 1–24 to Y 11–37" ⇒ two levels both part of the law: D (16,273,488) and D_obs = {Q ≤ 24, W ≤ 32, E ≤ 34, R ≤ 35, T ≥ 7, Y ≥ 11} × [7] = 16,258,704; Tomi1 G1.7 ("no threshold system is part of D") deletes part of the owners words	16,258,704 reproduced (range variant)	REPRODUCED — CONFLICT Tomi1 G1.7 vs Tomi2 Z11 kept side by side; owner wording is the arbiter
++T2-Z12	C__TOMI2_REPORT1_GAPS_ZEROED.md Z12	הכרעה (Tomi2) from B9R	S11	Θ (time coupling): cones (494/512, 2,972/4,096), 217 exclusions (pigeonhole), 2 separations (share class Thu→Tue, one depends on a single vector) are combinatorial properties of class sizes and small sets in dim 7 (Radon, pigeonhole), not a constraint of time on step direction; positive: time class does not restrict step direction in V₀	not recomputed	RECORDED AS WRITTEN (Θ geometry not recomputed)
++T2-Z13	C__TOMI2_REPORT1_GAPS_ZEROED.md Z13	אופס	—	"investigation8 is the only document on all S1–S11" (Tomi1 selection log) was wrong: SEG (segments table, merge ratio, repeats, time direction) and TOP (record complex) also cover S1–S11	meta	RECORDED AS WRITTEN
++T2-Z14	C__TOMI2_REPORT1_GAPS_ZEROED.md Z14	הכרעה (Tomi2) [SEG N1–N3]	W328 (table7)	table7 (328 records) = rows 4551→4224 in REVERSED chronological order; every "transition" analysis on it ran backwards; the predicted "row 329" was a record of 2023-12-30; direction of time is fixed by date	raw rows (1-based) 4224 = 2023-12-30, 4551 = 2026-10-15; 4551−4224+1 = 328; dates strictly increasing in all 4,558 rows	REPRODUCED (row/date identities) — constitutive for W328: population W328 = rows 4224–4551 in chronological order; table7 file itself not re-read here
++T2-Z15	C__TOMI2_REPORT1_GAPS_ZEROED.md Z15	אופס	S4 (1 record); whole-file complex	unsorted row 1983-04-19 (6,12,13,31,34,33): Tomi1 c6_lib took x as is (negative gap in S4); rerun sorted: Tomi1 results unchanged; record complex on full file must sort (else spurious face (34,33) and pair graph looks complete)	reproduced (T2-RAW): unsorted gives 1,176 pairs, sorted 1,175	REPRODUCED
++T2-Z16	C__TOMI2_REPORT1_GAPS_ZEROED.md Z16	[מוכח]+[ממצה]	D_S11	R ≥ C and j ≤ 3: one law in two encodings (x strictly increasing ⇒ j ≤ 3 ⇔ x₄ ≥ C); equivalence on 16,273,488/16,273,488	xor count 0 (T2-N10)	REPRODUCED
+diff --git a/mapping/sources_inventory/tomi2_report1_items.tsv.sig b/mapping/sources_inventory/tomi2_report1_items.tsv.sig
+new file mode 100644
+index 0000000..c3532f9
+--- /dev/null
++++ b/mapping/sources_inventory/tomi2_report1_items.tsv.sig
+@@ -0,0 +1 @@
++3330141cdf4613f321efa2f8c0210b458234a900878933c2f9f0d5acaf32c51286caf28eeaf0e6c01464bf4d337fcebe51ce340e42a5ecad28064e724a105204
+diff --git a/mapping/sources_inventory/tomi2_report3_items.tsv b/mapping/sources_inventory/tomi2_report3_items.tsv
+new file mode 100644
+index 0000000..4a13c5f
+--- /dev/null
++++ b/mapping/sources_inventory/tomi2_report3_items.tsv
+@@ -0,0 +1,5 @@
++item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
++T2-V	C__TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md §B V01–V11	corrections as written (Tomi2 on Tomi1)	—	V01 restriction theorem too strict → N23; V02 resetting / table-switching transducers now covered; V03 5 vs 7 gaps invariant; V04 Tomi1 gap proposal contradicts C003 (h=5) → ⌊h/7⌋ rule; V05 3a.1 on all 26 blocks; V06 G1.7 deletes "observed range" from owner law 2 → nested chain; V07 Ω_S removed, 51,965 corrected to 80; V08 P155 cones are geometry, not time coupling; V09 SEG/TOP also cover S1–S11; V10 repeats in whole system; V11 unsorted 1983-04-19 row	each tied to a Z item above	RECORDED — see T2-Z items for the raw checks
++T2-MAP	C__TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md §C	as written	S1–S11	status of owner list of 9 rejected maps after Tomi2: (1) Mealy: q₀ reset any k [מוכח], arbitrary start k ≤ 16 [פותר] (k=17 calendar B UNSAT, (φ,h) undecided), table switch k ≤ 13; (2) LCG/QCG rejected in every block 20/23; (3) GF(2) 20/23, 3 short undecidable; (4) affine on m every block ≥ 10 records (22/23); (5)–(8) also with reset and regime parameters; (9) counters with reset undecided (definition of 233 counter states not found); (+) any first-order autonomous map on x rejected in the whole system	not recomputed beyond items above	RECORDED AS WRITTEN
++T2-OPEN	C__TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md §E	open for agent 3 (as written)	S11 / S3	(1) counters with reset need exact definition of 233 states from owner; (2) Thursday-alternation and holiday-shift rules: 164 Thursday records in S11, 137 with both Tue before and Sat after in the week, 14 only Tue, 13 only Sat; (3) is the 1981-12-22/29 duplicate a recording error (only N06 on (x,C) in S3 depends on it); (4) k = 17 with arbitrary start under (φ,h) input undecided in 1,200 s	Thursdays 164: both 137, only Tue 14, only Sat 13, neither 0 (Tue = Thu−2, Sat = Thu+2)	REPRODUCED (Thursday facts); the four items stay OPEN
++T2-SAT	C__TOMI2_REPORT3_VERIFICATION_AND_HANDOFF.md §F	[פותר] log as written	S11	SAT log k=14..17 arbitrary start gaps h ≥ 7, sb on: v0 K14 UNSAT 31s, v2 K14 26s, v0 K15 112s, v2 K15 106s, v0 K16 339s, v2 K16 450s, v0 K17 TIMEOUT 1200s, v2 K17 UNSAT 1163s; k=13 without symmetry breaking v0 75s, v2 77s UNSAT	not reproducible here	RECORDED AS WRITTEN
+diff --git a/mapping/sources_inventory/tomi2_report3_items.tsv.sig b/mapping/sources_inventory/tomi2_report3_items.tsv.sig
+new file mode 100644
+index 0000000..02bed8f
+--- /dev/null
++++ b/mapping/sources_inventory/tomi2_report3_items.tsv.sig
+@@ -0,0 +1 @@
++61b4018bf295a49a2ae6592ce32ba2c8f5439ced06e4ba0e2636999b76f28456b4e38278179ff0acb1972eaacd65c94e88ca4c802d0fdc3ad90be8097e748e07
+-- 
+2.43.0
+

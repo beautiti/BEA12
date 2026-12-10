@@ -1,0 +1,116 @@
+From a8155d77b3009f6afabef1e4ba18ca776f28d353 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 7 Dec 2026 07:32:34 +0000
+Subject: [PATCH] formulas14: truth document for the 14 requested formulas,
+ population-separated (claim x population), separate 1,966/S9-S7-S2 report,
+ schema + external checker, self-contained bundle
+
+Stage 1 (found) over all lines of the 29 files at 27199f9; stage 2 (verified) on input_from_raw_S.csv per population.
+N in = N out = 2728; 16/16 bound corpus claims reproduced; 0 real contradictions; checker ACCEPTED, 8/8 injected defects rejected.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+
+ mapping/formulas14/ACCOUNTING.tsv                  | 2729 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ mapping/formulas14/INPUT_FORMULAS.json             |  223 +++++
+ mapping/formulas14/INVENTORY_14.tsv                |   15 +
+ mapping/formulas14/JOURNAL.md                      |   47 +
+ mapping/formulas14/LABELS.json                     |  158 +++
+ mapping/formulas14/POPULATIONS.json                |   83 ++
+ mapping/formulas14/REPORT_Z1966_S9_S7_S2.md        |  145 +++
+ mapping/formulas14/SCHEMA.json                     |  134 +++
+ mapping/formulas14/TRUTH.json                      | 6137 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ mapping/formulas14/TRUTH.md                        |  345 +++++++
+ mapping/formulas14/bundle/SHA256SUMS               |    1 +
+ mapping/formulas14/bundle/formulas14_bundle.tar.gz |  Bin 0 -> 14002415 bytes
+ mapping/formulas14/by_population/GRP-S9-S7-S2.tsv  |    9 +
+ mapping/formulas14/by_population/POP-ALL.tsv       |   13 +
+ mapping/formulas14/by_population/POP-S1.tsv        |    9 +
+ mapping/formulas14/by_population/POP-S10.tsv       |   10 +
+ mapping/formulas14/by_population/POP-S11.tsv       |   16 +
+ mapping/formulas14/by_population/POP-S2.tsv        |    9 +
+ mapping/formulas14/by_population/POP-S3.tsv        |   12 +
+ mapping/formulas14/by_population/POP-S4.tsv        |    9 +
+ mapping/formulas14/by_population/POP-S5.tsv        |    9 +
+ mapping/formulas14/by_population/POP-S6.tsv        |    9 +
+ mapping/formulas14/by_population/POP-S7.tsv        |    9 +
+ mapping/formulas14/by_population/POP-S8.tsv        |    9 +
+ mapping/formulas14/by_population/POP-S9.tsv        |   10 +
+ mapping/formulas14/by_population/POP-Z1966.tsv     |    9 +
+ mapping/formulas14/by_population/UNSCOPED.tsv      |    1 +
+ mapping/formulas14/check_truth.py                  |  171 ++++
+ mapping/formulas14/raw/build_log.txt               |    6 +
+ mapping/formulas14/raw/check_output.txt            |    2 +
+ mapping/formulas14/raw/extract_log.txt             |    7 +
+ mapping/formulas14/raw/files29.tsv                 |   30 +
+ mapping/formulas14/raw/hits_all_lines.tsv          | 7618 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ mapping/formulas14/raw/meaning_hits.tsv            |   99 ++
+ mapping/formulas14/raw/pairs_stage1.tsv            |  100 ++
+ mapping/formulas14/raw/populations.tsv             | 4559 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ mapping/formulas14/raw/run_01.txt                  |    7 +
+ mapping/formulas14/raw/run_02.txt                  |   22 +
+ mapping/formulas14/raw/run_03.txt                  |    6 +
+ mapping/formulas14/raw/run_04.txt                  |    1 +
+ mapping/formulas14/raw/statements.tsv              | 2630 ++++++++++++++++++++++++++++++++++++++++++++++++
+ mapping/formulas14/raw/verification.tsv            |  228 +++++
+ mapping/formulas14/raw/verify_log.txt              |   22 +
+ mapping/formulas14/scripts/01_extract.py           |  331 +++++++
+ mapping/formulas14/scripts/02_verify.py            |  209 ++++
+ mapping/formulas14/scripts/03_build.py             |  385 ++++++++
+ mapping/formulas14/scripts/04_render.py            |  144 +++
+ mapping/formulas14/scripts/05_package.sh           |   29 +
+ mapping/formulas14/scripts/common.py               |   52 +
+ mapping/formulas14/scripts/run_all.sh              |   13 +
+ 50 files changed, 26831 insertions(+)
+ create mode 100644 mapping/formulas14/ACCOUNTING.tsv
+ create mode 100644 mapping/formulas14/INPUT_FORMULAS.json
+ create mode 100644 mapping/formulas14/INVENTORY_14.tsv
+ create mode 100644 mapping/formulas14/JOURNAL.md
+ create mode 100644 mapping/formulas14/LABELS.json
+ create mode 100644 mapping/formulas14/POPULATIONS.json
+ create mode 100644 mapping/formulas14/REPORT_Z1966_S9_S7_S2.md
+ create mode 100644 mapping/formulas14/SCHEMA.json
+ create mode 100644 mapping/formulas14/TRUTH.json
+ create mode 100644 mapping/formulas14/TRUTH.md
+ create mode 100644 mapping/formulas14/bundle/SHA256SUMS
+ create mode 100644 mapping/formulas14/bundle/formulas14_bundle.tar.gz
+ create mode 100644 mapping/formulas14/by_population/GRP-S9-S7-S2.tsv
+ create mode 100644 mapping/formulas14/by_population/POP-ALL.tsv
+ create mode 100644 mapping/formulas14/by_population/POP-S1.tsv
+ create mode 100644 mapping/formulas14/by_population/POP-S10.tsv
+ create mode 100644 mapping/formulas14/by_population/POP-S11.tsv
+ create mode 100644 mapping/formulas14/by_population/POP-S2.tsv
+ create mode 100644 mapping/formulas14/by_population/POP-S3.tsv
+ create mode 100644 mapping/formulas14/by_population/POP-S4.tsv
+ create mode 100644 mapping/formulas14/by_population/POP-S5.tsv
+ create mode 100644 mapping/formulas14/by_population/POP-S6.tsv
+ create mode 100644 mapping/formulas14/by_population/POP-S7.tsv
+ create mode 100644 mapping/formulas14/by_population/POP-S8.tsv
+ create mode 100644 mapping/formulas14/by_population/POP-S9.tsv
+ create mode 100644 mapping/formulas14/by_population/POP-Z1966.tsv
+ create mode 100644 mapping/formulas14/by_population/UNSCOPED.tsv
+ create mode 100644 mapping/formulas14/check_truth.py
+ create mode 100644 mapping/formulas14/raw/build_log.txt
+ create mode 100644 mapping/formulas14/raw/check_output.txt
+ create mode 100644 mapping/formulas14/raw/extract_log.txt
+ create mode 100644 mapping/formulas14/raw/files29.tsv
+ create mode 100644 mapping/formulas14/raw/hits_all_lines.tsv
+ create mode 100644 mapping/formulas14/raw/meaning_hits.tsv
+ create mode 100644 mapping/formulas14/raw/pairs_stage1.tsv
+ create mode 100644 mapping/formulas14/raw/populations.tsv
+ create mode 100644 mapping/formulas14/raw/run_01.txt
+ create mode 100644 mapping/formulas14/raw/run_02.txt
+ create mode 100644 mapping/formulas14/raw/run_03.txt
+ create mode 100644 mapping/formulas14/raw/run_04.txt
+ create mode 100644 mapping/formulas14/raw/statements.tsv
+ create mode 100644 mapping/formulas14/raw/verification.tsv
+ create mode 100644 mapping/formulas14/raw/verify_log.txt
+ create mode 100644 mapping/formulas14/scripts/01_extract.py
+ create mode 100644 mapping/formulas14/scripts/02_verify.py
+ create mode 100644 mapping/formulas14/scripts/03_build.py
+ create mode 100644 mapping/formulas14/scripts/04_render.py
+ create mode 100644 mapping/formulas14/scripts/05_package.sh
+ create mode 100644 mapping/formulas14/scripts/common.py
+ create mode 100644 mapping/formulas14/scripts/run_all.sh
+
+[Kim3 archive note] Full diff omitted: patch exceeded 2 MB (7929110 bytes). Commit a8155d77b3009f6afabef1e4ba18ca776f28d353 remains reachable on its live remote branch; recover with: git format-patch -1 a8155d77b3009f6afabef1e4ba18ca776f28d353

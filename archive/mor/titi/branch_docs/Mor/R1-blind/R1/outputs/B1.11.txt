@@ -1,0 +1,9 @@
+CHECK B1.11
+TASK: B1.11 הוכחת אי־גרירות: האם חוקי המעטפת נגררים מייצוג הסימפלקס (← 06.7, 06.8).
+
+=== Definition ===
+Non-implication: a filter is implied by the simplex representation iff no tuple of Delta violates it.
+E4 (Q<=24): violating tuples in Delta = 1716 (closed form C(13,6) = 1716), states = 12012
+E5 (y>=11): violating tuples in Delta = 210 (closed form C(10,6) = 210), states = 1470
+witness violating E4: [25, 26, 27, 28, 29, 30] ; witness violating E5: [1, 2, 3, 4, 5, 6]
+E4 implied by Delta: False ; E5 implied by Delta: False

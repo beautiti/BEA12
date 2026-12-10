@@ -1,0 +1,12 @@
+results/seq_done.txt
+
+real	1m1.168s
+user	0m58.000s
+sys	0m2.175s
+21
+60
+P_poly_c1_q075 e>
+    for name, r in pool.imap_unordered(work, jobs):
+                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value

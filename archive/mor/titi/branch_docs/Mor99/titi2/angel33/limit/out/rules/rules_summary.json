@@ -1,0 +1,112 @@
+{
+ "totals": {
+  "records": 4558,
+  "transitions": 4547,
+  "N": 3775,
+  "S": 772,
+  "cls_R": 4163,
+  "z_mod_K_ok": 4558,
+  "rank_ok": 4558,
+  "z_ok": 4558,
+  "shiftdef D_main(phi_n in slots and t_n+1 = next slot day)": 772,
+  "shiftdef D1(phi_n+1 not in slots)": 394,
+  "shiftdef D2(t_n+1 != next slot day after t_n)": 452,
+  "shiftdef D3(either endpoint off-slot)": 760,
+  "shiftdef D4(phi_n in slots and h = nominal gap of phi_n), same as D_main": 772,
+  "adddef week starting t%7==0: added": 223,
+  "adddef week starting t%7==1: added": 187,
+  "adddef week starting t%7==2: added": 202,
+  "adddef week starting t%7==3: added": 269,
+  "adddef week starting t%7==4: added": 221,
+  "adddef week starting t%7==5: added": 190,
+  "adddef week starting t%7==6: added": 198,
+  "cls_A": 198,
+  "cls_P": 197,
+  "adddef nearest slot day (tie->p) missing => replaced; added": 199,
+  "adddef nearest slot day (tie->q) missing => replaced; added": 197
+ },
+ "given": {
+  "nominal": 3775,
+  "shifted": 772,
+  "regular": 4163,
+  "added": 198,
+  "replaced": 197,
+  "records": 4558
+ },
+ "id_jumps_not_year_boundary": [
+  {
+   "id": 9539,
+   "date": "1995-09-28",
+   "id_next": 9541,
+   "date_next": "1995-10-12",
+   "diff": 2,
+   "kind": "within year"
+  },
+  {
+   "id": 9934,
+   "date": "1999-08-24",
+   "id_next": 1035,
+   "date_next": "1999-08-31",
+   "diff": -8899,
+   "kind": "period switch YYNN -> running counter"
+  }
+ ],
+ "id_year_boundary_count": 30,
+ "ambiguous_class_weeks": [
+  [
+   "S11",
+   105407,
+   [
+    3323,
+    3324,
+    3325
+   ]
+  ],
+  [
+   "S11",
+   105427,
+   [
+    3369,
+    3370,
+    3371
+   ]
+  ]
+ ],
+ "regimes_with_R_ge_C_all": [
+  "S2",
+  "S10",
+  "S11"
+ ],
+ "regimes_with_x5_ge_C_all": [
+  "S2",
+  "S9",
+  "S10",
+  "S11"
+ ],
+ "regimes_with_shift": {
+  "S1": 0,
+  "S2": 0,
+  "S3": 2,
+  "S4": 13,
+  "S5": 29,
+  "S6": 20,
+  "S7": 51,
+  "S8": 41,
+  "S9": 115,
+  "S10": 36,
+  "S11": 465
+ },
+ "regimes_with_offslot_records": {
+  "S1": 0,
+  "S2": 0,
+  "S3": 0,
+  "S4": 8,
+  "S5": 17,
+  "S6": 12,
+  "S7": 31,
+  "S8": 20,
+  "S9": 57,
+  "S10": 18,
+  "S11": 232
+ }
+}

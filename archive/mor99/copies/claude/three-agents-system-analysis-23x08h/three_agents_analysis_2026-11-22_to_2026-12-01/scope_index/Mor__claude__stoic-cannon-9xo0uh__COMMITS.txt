@@ -1,0 +1,353 @@
+c47c0aa | 2026-11-24 13:29:12 +0000 | Claude | filters: search-and-collect filters for existence, state space, transitions (corpus counts)
+
+A	mapping/tools/filters.py
+A	mapping/vocab/filters.json
+87ae686 | 2026-11-24 10:01:19 +0000 | Claude | vocabulary: full-corpus scan (2,509 files, 833,728 lines), corrected vocabulary with coverage
+
+A	mapping/VOCABULARY.md
+A	mapping/tools/vocab_cover.py
+A	mapping/tools/vocab_render.py
+A	mapping/tools/vocab_scan.py
+A	mapping/vocab/cand_en.tsv
+A	mapping/vocab/coverage.json
+A	mapping/vocab/files_scanned.txt
+A	mapping/vocab/scan_summary.json
+A	mapping/vocab/terms_en.tsv
+A	mapping/vocab/terms_he.tsv
+A	mapping/vocab/uncovered_en.tsv
+A	mapping/vocab/vocab.py
+bb4ed60 | 2026-11-24 09:13:26 +0000 | Claude | LOG note: collection only
+
+M	mapping/LOG.md
+M	mapping/state.json
+7b4f31e | 2026-11-24 09:13:18 +0000 | Claude | SPEC: collection only, no reruns (user update)
+
+M	mapping/RESUME.md
+M	mapping/SPEC.md
+8133586 | 2026-11-24 07:28:52 +0000 | Claude | mapping: #365 check5 (investigation 5 reproduced)
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+M	mapping/RESUME.md
+M	mapping/state.json
+ab2ed6e | 2026-11-24 07:18:58 +0000 | Claude | RESUME: pointer #365
+
+M	mapping/RESUME.md
+da49c59 | 2026-11-24 07:18:48 +0000 | Claude | mapping: #345–#364 (examiner_review, investigation3 scripts, check4)
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+M	mapping/RESUME.md
+M	mapping/state.json
+127fc6b | 2026-11-24 07:12:26 +0000 | Claude | Mapping: examiner_review complete (#338–#344); verify_review rerun identical
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+M	mapping/RESUME.md
+A	mapping/recompute/examiner_review/verify_review.output.txt
+M	mapping/state.json
+ff8b0c8 | 2026-11-24 07:09:46 +0000 | Claude | Mapping: examiner_recomputation complete (#267–#337); full reruns of investigation 1, 2 and review are byte-identical
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+M	mapping/RESUME.md
+A	mapping/recompute/examiner/inv1/S11_G_S_per_row.csv
+A	mapping/recompute/examiner/inv1/c1.json
+A	mapping/recompute/examiner/inv1/c1_output.txt
+A	mapping/recompute/examiner/inv1/c2.json
+A	mapping/recompute/examiner/inv1/c2_output.txt
+A	mapping/recompute/examiner/inv1/c3.json
+A	mapping/recompute/examiner/inv1/c3_output.txt
+A	mapping/recompute/examiner/inv1/c4.json
+A	mapping/recompute/examiner/inv1/c4_output.txt
+A	mapping/recompute/examiner/inv1/c5.json
+A	mapping/recompute/examiner/inv1/c5_output.txt
+A	mapping/recompute/examiner/inv1/c6.json
+A	mapping/recompute/examiner/inv1/c6_output.txt
+A	mapping/recompute/examiner/inv1/c7.json
+A	mapping/recompute/examiner/inv1/c7_output.txt
+A	mapping/recompute/examiner/inv1/crosscheck.json
+A	mapping/recompute/examiner/inv1/cx.json
+A	mapping/recompute/examiner/inv1/make_all.log
+A	mapping/recompute/examiner/inv1/report_marked.md
+A	mapping/recompute/examiner/inv1/sources.json
+A	mapping/recompute/examiner/inv1/stage0_core.json
+A	mapping/recompute/examiner/inv1/stage0_core_output.txt
+M	mapping/state.json
+89c7be7 | 2026-11-24 07:03:31 +0000 | Claude | Mapping: examiner_recomputation #267–#299 (reports, inv2 + review, reruns byte-identical)
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/recompute/examiner/check2.output.txt
+A	mapping/recompute/examiner/inv2/S_train.json
+A	mapping/recompute/examiner/inv2/m0.json
+A	mapping/recompute/examiner/inv2/m0_output.txt
+A	mapping/recompute/examiner/inv2/make_inv2.log
+A	mapping/recompute/examiner/inv2/modules.json
+A	mapping/recompute/examiner/inv2/modules_output.txt
+A	mapping/recompute/examiner/inv2/report2_marked.md
+A	mapping/recompute/examiner/inv2/selftest.json
+A	mapping/recompute/examiner/inv2/selftest_output.txt
+A	mapping/recompute/examiner/inv2/seq.json
+A	mapping/recompute/examiner/inv2/sources2.json
+A	mapping/recompute/examiner/review/fixes.json
+A	mapping/recompute/examiner/review/fixes_output.txt
+A	mapping/recompute/examiner/review/make_review.log
+A	mapping/recompute/examiner/review/review_marked.md
+A	mapping/recompute/examiner/review/sources_review.json
+M	mapping/state.json
+8f4c08a | 2026-11-24 06:54:47 +0000 | Claude | Mapping: discrete_combinatorial_system complete (#238–#266, zip_B + verification, recomputes)
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+M	mapping/RESUME.md
+A	mapping/recompute/segments_checks.output.txt
+A	mapping/recompute/structural_checks.output.txt
+A	mapping/recompute/zipB/build_doc_check.output.txt
+A	mapping/recompute/zipB/build_doc_check.py
+A	mapping/recompute/zipB/build_math_report.output.txt
+A	mapping/recompute/zipB/build_matrix.output.txt
+A	mapping/recompute/zipB/build_report.output.txt
+A	mapping/recompute/zipB/build_report2.output.txt
+A	mapping/recompute/zipB/build_xlsx.output.txt
+A	mapping/recompute/zipB/constraints_D_G.xlsx
+A	mapping/recompute/zipB/math_report/math_log.txt
+A	mapping/recompute/zipB/math_report/math_mapping_report.html
+A	mapping/recompute/zipB/math_report/math_structure.py
+A	mapping/recompute/zipB/matrix_350.csv
+A	mapping/recompute/zipB/matrix_350_from328.csv
+A	mapping/recompute/zipB/matrix_350_from328.output.txt
+A	mapping/recompute/zipB/matrix_350_scan.csv
+A	mapping/recompute/zipB/matrix_350_scan.output.txt
+A	mapping/recompute/zipB/matrix_350_scan_v2.csv
+A	mapping/recompute/zipB/matrix_350_scan_v2.output.txt
+A	mapping/recompute/zipB/structure_report.html
+A	mapping/recompute/zipB/structure_report2.html
+M	mapping/state.json
+24d0c0f | 2026-11-24 06:49:21 +0000 | Claude | Fix internal count/reference discrepancies in discrete_combinatorial_system docs; note in mapping log
+
+M	discrete_combinatorial_system/README.md
+M	discrete_combinatorial_system/REGISTRY_LOG.md
+M	discrete_combinatorial_system/SYNTHESIS.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+M	mapping/state.json
+45f7da6 | 2026-11-24 06:41:49 +0000 | Claude | Mapping: #234–#237 (zip_B README, build_axioms_report, build_constraints + recompute of §7.7); resume point
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/RESUME.md
+A	mapping/recompute/zipB/build_constraints_77.output.txt
+A	mapping/recompute/zipB/build_constraints_77.py
+M	mapping/state.json
+1156584 | 2026-11-23 21:50:50 +0000 | Claude | Mapping: discrete_combinatorial_system #187–#233 (top-level docs, zip_A scripts_14 incl. expected logs vs recompute)
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+M	mapping/state.json
+M	mapping/tools/m.py
+d34ff67 | 2026-11-23 21:43:26 +0000 | Claude | Mapping: analysis_scripts complete (files 11-186); verify_claims reproduced
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/recompute/verify_formulas.output.txt
+A	mapping/recompute/verify_s11.output.txt
+M	mapping/state.json
+ede2a66 | 2026-11-23 21:42:38 +0000 | Claude | Mapping: analysis_scripts/uploads logged (files 177-182), workbooks verified sheet by sheet
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/recompute/order_statistics_7.check.txt
+M	mapping/state.json
+ba2e958 | 2026-11-23 21:40:44 +0000 | Claude | Mapping: structural_breaks logged (files 174-176), weekday and interval breaks reproduced
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/recompute/structural_breaks/structural_breaks_output.txt
+A	mapping/recompute/structural_breaks/structural_breaks_results.json
+A	mapping/recompute/structural_breaks/time.txt
+M	mapping/state.json
+8a9b8f3 | 2026-11-23 21:39:48 +0000 | Claude | Mapping: stage2 and stage2_formal logged (files 167-173), all outputs reproduced byte-for-byte
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/recompute/stage2/output.txt
+A	mapping/recompute/stage2/stage2_colex.csv
+A	mapping/recompute/stage2/stage2_traces.txt
+A	mapping/recompute/stage2_formal/stage2_colex_formal.csv
+A	mapping/recompute/stage2_formal/stage2_formal_output.txt
+A	mapping/recompute/stage2_formal/stage2_formal_traces.txt
+M	mapping/state.json
+1ac6499 | 2026-11-23 21:38:28 +0000 | Claude | Mapping: signature, stage1_sec2, stage1_time logged (files 160-166), weekday schedule findings registered
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/recompute/stage1_sec2/output.txt
+A	mapping/recompute/stage1_sec2/stage1_sec2_params.csv
+A	mapping/recompute/stage1_time/stage1_time_output.txt
+A	mapping/recompute/stage1_time/stage1_time_results.json
+A	mapping/recompute/verify_signature.output.txt
+M	mapping/state.json
+fa7d4f9 | 2026-11-23 21:36:25 +0000 | Claude | Mapping: analysis_scripts/raw and relations logged (files 157-159); weekday transition tables registered
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/recompute/relations/relations_output.txt
+A	mapping/recompute/relations/time.txt
+M	mapping/state.json
+b99f1f7 | 2026-11-23 21:35:06 +0000 | Claude | Mapping: lattice_path, math_compute, math_corrected logged (files 149-156), all outputs reproduced byte-for-byte
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/recompute/compute_all.output.txt
+A	mapping/recompute/compute_all.time.txt
+A	mapping/recompute/lattice_path.output.txt
+A	mapping/recompute/lattice_path.time.txt
+A	mapping/recompute/math_corrected/comparison.txt
+A	mapping/recompute/math_corrected/corrected_spec.txt
+A	mapping/recompute/math_corrected/run.output.txt
+A	mapping/recompute/math_corrected/self_check.txt
+M	mapping/state.json
+1877ea4 | 2026-11-23 21:32:37 +0000 | Claude | Mapping: analysis_scripts/generator logged (files 138-148), all generator outputs reproduced byte-for-byte
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/recompute/generator/STAGE2_STEPS.md
+A	mapping/recompute/generator/analyze_generator.output.txt
+A	mapping/recompute/generator/colex_codec.output.txt
+A	mapping/recompute/generator/colex_codec.py
+A	mapping/recompute/generator/colex_roundtrip.csv
+A	mapping/recompute/generator/colex_roundtrip_summary.json
+A	mapping/recompute/generator/colex_steps.csv
+A	mapping/recompute/generator/colex_steps.output.txt
+A	mapping/recompute/generator/colex_steps_copy.py
+A	mapping/recompute/generator/generator_results.json
+A	mapping/recompute/generator/jspreadsheet_mapped.csv
+A	mapping/recompute/stage2_steps_check.output.txt
+M	mapping/state.json
+M	mapping/tools/m.py
+ef7f34b | 2026-11-23 21:29:03 +0000 | Claude | Mapping: analysis_scripts/full_4558 logged (files 106-138), including the user's key piecewise model file and recomputations
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/recompute/dabc_mod7.output.txt
+A	mapping/recompute/momentum.output.txt
+A	mapping/recompute/piecewise_regimes.output.txt
+A	mapping/recompute/time_trend.output.txt
+A	mapping/recompute/z_dz_dynamics_check.output.txt
+A	mapping/recompute/z_pooled_stats.output.txt
+M	mapping/state.json
+f2b4734 | 2026-11-23 21:25:00 +0000 | Claude | Mapping: full_4558 files 106-118 logged; corrected misapplied clarifications and 19 cross-references
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/recompute/full4558_stats.output.txt
+A	mapping/recompute/modular_sync.output.txt
+A	mapping/recompute/pooled_acf.json
+A	mapping/recompute/pooled_acf.output.txt
+M	mapping/state.json
+M	mapping/tools/m.py
+A	mapping/tools/recompute_pooled_acf.py
+b3f76f5 | 2026-11-23 21:20:57 +0000 | Claude | Mapping: analysis_scripts/codec and expected_logs logged (files 101-105), all four logs reproduced
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/recompute/codec_file_order.output.txt
+A	mapping/recompute/codec_out/file_order/canonical.bin
+A	mapping/recompute/codec_out/file_order/data_colex.bin
+A	mapping/recompute/codec_out/file_order/data_lex.bin
+A	mapping/recompute/codec_out/sorted/canonical.bin
+A	mapping/recompute/codec_out/sorted/data_colex.bin
+A	mapping/recompute/codec_out/sorted/data_lex.bin
+A	mapping/recompute/codec_sorted.output.txt
+M	mapping/state.json
+c207b84 | 2026-11-23 21:19:23 +0000 | Claude | Mapping: blind_audit submitted findings and test specification logged (files 98-100)
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+M	mapping/state.json
+7371d98 | 2026-11-23 21:17:55 +0000 | Claude | Mapping: analysis_scripts/abc_clock and blind_audit agent workspace (files 33-97) logged; blind agent rerun 19/19 byte-identical
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/recompute/abc_periodicity.output.txt
+M	mapping/state.json
+03d5563 | 2026-11-23 21:11:47 +0000 | Claude | Mapping: analysis_scripts top level (files 11-32) logged, with recomputation of 12 scripts
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/archives/blind_audit.tar.gz.json
+A	mapping/recompute/answer4q.output.txt
+A	mapping/recompute/chi_D.output.txt
+A	mapping/recompute/constraints.json
+A	mapping/recompute/constraints.output.txt
+A	mapping/recompute/facts4q.output.txt
+A	mapping/recompute/filter_enum.output.txt
+A	mapping/recompute/filter_enum.time.txt
+A	mapping/recompute/math_axioms.output.txt
+A	mapping/recompute/math_axioms.time.txt
+A	mapping/recompute/math_structure.output.txt
+A	mapping/recompute/math_structure.time.txt
+A	mapping/recompute/recheck_table.output.txt
+A	mapping/recompute/sp/axioms.json
+A	mapping/recompute/sp/constraints.json
+A	mapping/recompute/sp/constraints.py
+A	mapping/recompute/sp/facts.json
+A	mapping/recompute/sp/math.json
+A	mapping/recompute/sp/structure_log.py
+A	mapping/recompute/sp/structure_tests.py
+A	mapping/recompute/sp/tests.json
+A	mapping/recompute/sp/verify_structure.py
+A	mapping/recompute/structure_log.output.txt
+A	mapping/recompute/structure_tests.output.txt
+A	mapping/recompute/verify_answers.output.txt
+A	mapping/recompute/verify_answers.time.txt
+A	mapping/recompute/verify_structure.output.txt
+A	mapping/recompute/why_329.output.txt
+M	mapping/state.json
+78c19ee | 2026-11-23 21:04:36 +0000 | Claude | Mapping: folder R1 logged (instructions, raw xlsx full read, colex CSV full recomputation)
+
+M	mapping/CHECKLIST.md
+M	mapping/FINDINGS.md
+M	mapping/LOG.md
+A	mapping/reads/R1__data__stage2_colex_formal.csv.json
+A	mapping/reads/jspreadsheet.xlsx.json
+A	mapping/reads/jspreadsheet.xlsx.records.json
+M	mapping/state.json
+A	mapping/tools/read_colex_csv.py
+A	mapping/tools/read_xlsx.py
+43ae763 | 2026-11-23 21:02:09 +0000 | Claude | Mapping: binding spec, mapping tools, root files 1-7 logged (log, checklist, findings register)
+
+A	mapping/CHECKLIST.md
+A	mapping/FINDINGS.md
+A	mapping/LOG.md
+A	mapping/SPEC.md
+A	mapping/archives/MOR_complete_export_all_scripts_and_outputs.zip.json
+A	mapping/archives/MOR_handoff_all_scripts_and_outputs.zip.json
+A	mapping/archives/investigation7_interim.zip.json
+A	mapping/inventory.json
+A	mapping/state.json
+A	mapping/tools/m.py
+A	mapping/tools/zipcheck.py

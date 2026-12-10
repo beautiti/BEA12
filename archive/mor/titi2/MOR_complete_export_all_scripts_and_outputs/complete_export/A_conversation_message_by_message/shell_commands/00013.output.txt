@@ -1,0 +1,26 @@
+/usr/local/lib/python3.13/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+('מספר מזהה ', 'תאריך ', 'Q', 'W', 'E', 'R', 'T', 'y', 'Abc')
+[(3982, datetime.datetime(2026, 11, 7, 0, 0), 2, 27, 28, 32, 35, 36, 3), (3981, datetime.datetime(2026, 11, 3, 0, 0), 8, 12, 21, 23, 28, 35, 6)]
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+    unsorted=sum(1 for r in rows[1:] if r[2] is not None and list(r[2:8])!=sorted(r[2:8])); print('rows',len(rows)-1,'unsorted rows',unsorted)
+  File "<string>", line 5, in <genexpr>
+    unsorted=sum(1 for r in rows[1:] if r[2] is not None and list(r[2:8])!=sorted(r[2:8])); print('rows',len(rows)-1,'unsorted rows',unsorted)
+                                                                           ~~~~~~^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'int'
+83:    order = sorted(range(len(raw)), key=lambda i: ids[i])
+91:order = sorted(range(len(raw)), key=lambda i: ids[i])
+100:chron = sorted(rows, key=lambda r: (r["date"], r["id"]))
+114:put("S11_Abc_values_observed", sorted({r["abc"] for r in s11}))
+11:- 6 שברים נשענים על המודל האחיד בלבד. אחד מהם הוא השבר שמגדיר את תחילת S11.
+36:| 10 | **2011-03-05 (תחילת S11)** | ‏K 8→7 | מיד אחרי המופע האחרון של Abc = 8 | לא נמצא | — | **תלוי במודל** |
+46:3. **השבר שמגדיר את S11.** במודל הלא אחיד, S10 ו־S11 מתאחדים למשטר אחד שמתחיל ב־2009-02-28, עם N_A = 37 ו־K = 8.
+48:   - **מה שכן תלוי במודל:** הקביעה ש־S11 הוא משטר נפרד מ־S10.
+60:כל ממצאי S11 נשענים על המקטע הזה: ‏K = 7, ‏|D| = 16,273,488, ו־1,749 שורות. ההגדרה של S11 כ"התקופה שבה Abc ≤ 7" נשארת תקפה גם בלי ההנחה האחידה. ההצגה של S11 כמשטר נפרד, בעיקר מול S10, תלויה בה.
+
+לכן אם P3 לא מוצא שבר, אין זו הוכחה שהשבר לא קיים. זה רק אומר שהשבר לא נתמך בכל המודלים שנבדקו.
+
+## ההשלכה על הממצאים
+
+כל ממצאי S11 נשענים על המקטע הזה: ‏K = 7, ‏|D| = 16,273,488, ו־1,749 שורות. ההגדרה של S11 כ"התקופה שבה Abc ≤ 7" נשארת תקפה גם בלי ההנחה האחידה. ההצגה של S11 כמשטר נפרד, בעיקר מול S10, תלויה בה.

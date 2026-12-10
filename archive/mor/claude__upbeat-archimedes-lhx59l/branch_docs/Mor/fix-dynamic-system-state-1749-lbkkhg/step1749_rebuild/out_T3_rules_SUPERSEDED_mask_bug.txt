@@ -1,0 +1,58 @@
+transitions 2..1747; resumed 0; computing 1746
+  progress 100/1746  219s
+  progress 200/1746  448s
+  progress 300/1746  873s
+  progress 400/1746  1270s
+  progress 500/1746  1683s
+  progress 600/1746  2140s
+  progress 700/1746  2448s
+  progress 800/1746  2731s
+  progress 900/1746  3031s
+  progress 1000/1746  3325s
+  progress 1100/1746  3611s
+  progress 1200/1746  3891s
+  progress 1300/1746  4165s
+  progress 1400/1746  4443s
+  progress 1500/1746  4721s
+  progress 1600/1746  5009s
+  progress 1700/1746  5308s
+
+=== rule coverage (rule selects exactly X_(t+1)); train = target <= 1400
+  score                      min train min test max train max test
+  L1(m, m_t-0)                       0        0         0        0
+  L2(m, m_t-0)                       0        0         0        0
+  Linf(m, m_t-0)                     0        0         0        0
+  L1(m, m_t-1)                       0        0         0        0
+  L2(m, m_t-1)                       0        0         0        0
+  Linf(m, m_t-1)                     0        0         0        0
+  L1(m, m_t-2)                       0        0         0        0
+  L2(m, m_t-2)                       0        0         0        0
+  Linf(m, m_t-2)                     0        0         0        0
+  overlap(x, x_t-0)                  0        0         0        0
+  overlap(x, x_t-1)                  0        0         0        0
+  overlap(x, x_t-2)                  0        0         0        0
+  overlap(x, union of 3)             0        0         0        0
+  (z - z_t) mod N                    0        0         0        0
+  (rank - rank_t) mod M              0        0         0        0
+
+  transitions covered by at least one of the 30 rules: train 0 of 1398 ; test 0 of 348
+  => upper bound for ANY decision tree over these leaves: 0 of 1746 transitions
+  median number of candidates scoring strictly better than the truth (min direction / max direction):
+     L1(m, m_t-0)                  7,375,743 /    7,348,525
+     L2(m, m_t-0)                  8,109,495 /    8,037,612
+     Linf(m, m_t-0)                7,081,392 /    6,997,659
+     L1(m, m_t-1)                  7,375,961 /    7,338,604
+     L2(m, m_t-1)                  7,971,182 /    8,164,836
+     Linf(m, m_t-1)                7,064,564 /    6,966,292
+     L1(m, m_t-2)                  7,553,886 /    7,201,741
+     L2(m, m_t-2)                  8,404,457 /    7,758,155
+     Linf(m, m_t-2)                7,095,856 /    6,758,639
+     overlap(x, x_t-0)             5,153,967 /    3,983,259
+     overlap(x, x_t-1)             5,153,967 /    3,983,259
+     overlap(x, x_t-2)             5,153,967 /    3,983,259
+     overlap(x, union of 3)        4,810,035 /    5,661,656
+     (z - z_t) mod N               7,863,264 /    8,410,222
+     (rank - rank_t) mod M         7,863,263 /    8,410,216
+
+elapsed 5507s
+exit=0

@@ -1,0 +1,14 @@
+# `angel33/reset/computations` (8 קבצים)
+
+[חזרה למפה](../FILES_MAP.md)
+
+| # | קובץ | סוג | גודל | commit אחרון |
+|---|---|---|---|---|
+| 1 | [r1_reset_tests.py](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/angel33/reset/computations/r1_reset_tests.py) | קוד | 3.2 KB | 2026-12-01 ‏`537df1f` Reset tests: does time reset the state (x,C)? |
+| 2 | [r1_reset_tests_out.txt](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/angel33/reset/computations/r1_reset_tests_out.txt) | טקסט/פלט | 1.8 KB | 2026-12-01 ‏`537df1f` Reset tests: does time reset the state (x,C)? |
+| 3 | [r2_reset_dynamics.py](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/angel33/reset/computations/r2_reset_dynamics.py) | קוד | 4.4 KB | 2026-12-01 ‏`d2c5481` Reset tests v2 per user's specification, with empirical reference for step conti |
+| 4 | [r2_reset_dynamics_out.txt](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/angel33/reset/computations/r2_reset_dynamics_out.txt) | טקסט/פלט | 6.0 KB | 2026-12-01 ‏`d2c5481` Reset tests v2 per user's specification, with empirical reference for step conti |
+| 5 | [r2b_reference.py](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/angel33/reset/computations/r2b_reference.py) | קוד | 1.3 KB | 2026-12-01 ‏`d2c5481` Reset tests v2 per user's specification, with empirical reference for step conti |
+| 6 | [r2b_reference_out.txt](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/angel33/reset/computations/r2b_reference_out.txt) | טקסט/פלט | 277 B | 2026-12-01 ‏`d2c5481` Reset tests v2 per user's specification, with empirical reference for step conti |
+| 7 | [r3_ci_protocol.py](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/angel33/reset/computations/r3_ci_protocol.py) | קוד | 7.4 KB | 2026-12-01 ‏`6e6e595` Reset protocol r3 (conditional independence, permutation control): script and pa |
+| 8 | [r3_ci_protocol_out.txt](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/angel33/reset/computations/r3_ci_protocol_out.txt) | טקסט/פלט | 17.9 KB | 2026-12-01 ‏`fa23b9a` Reset protocol r3: final output |

@@ -1,0 +1,181 @@
+From 639517b5a8b97f407bbde5d6f4c73857ec9c809c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 7 Dec 2026 09:35:03 +0000
+Subject: [PATCH] short1: self-contained verification of the 14 requested
+ formulas, by population
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Inputs copied bit-for-bit (29 files of mapping/duplicates @27199f9 and
+analysis_scripts/raw/jspreadsheet.xlsx @e7abe80, git-blob verified 30/30).
+Pipeline 00-09: inventory, exact/adjacent search, token-by-population table,
+numbers recomputed from the raw log, laws split by population ([מחושב] with
+computational source, [נקבע]/[הגדרה] with formal source), schema.json,
+external checker (PASS, selftest rejects every corruption), TRUTH.md,
+SHA256SUMS and short1_bundle.zip. No existing file was changed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+
+ short1/README.md                                            |    19 +
+ short1/SHA256SUMS                                           |    78 +
+ short1/TRUTH.md                                             |   684 ++
+ short1/inputs/analysis_scripts/raw/jspreadsheet.xlsx        |   Bin 0 -> 236785 bytes
+ short1/inputs/mapping/duplicates/DUPLICATES.md              |  3305 ++++++
+ short1/inputs/mapping/duplicates/METHOD.md                  |    64 +
+ short1/inputs/mapping/duplicates/aliases.tsv                |   245 +
+ short1/inputs/mapping/duplicates/labels_meanings.tsv        |  6384 ++++++++++++
+ short1/inputs/mapping/duplicates/raw/alias_groups.tsv       |    96 +
+ short1/inputs/mapping/duplicates/raw/alias_pairs.tsv        |  2006 ++++
+ short1/inputs/mapping/duplicates/raw/auto_meanings.tsv      | 11519 +++++++++++++++++++++
+ short1/inputs/mapping/duplicates/raw/auto_multiplicity.tsv  | 12053 ++++++++++++++++++++++
+ short1/inputs/mapping/duplicates/raw/auto_quotes.tsv        | 17164 +++++++++++++++++++++++++++++++
+ short1/inputs/mapping/duplicates/raw/blob_index.tsv.gz      |   Bin 0 -> 3070244 bytes
+ short1/inputs/mapping/duplicates/raw/curated_meanings.tsv   |   482 +
+ short1/inputs/mapping/duplicates/raw/curated_quotes.tsv     |  4409 ++++++++
+ short1/inputs/mapping/duplicates/raw/dump1.txt              |   560 ++
+ short1/inputs/mapping/duplicates/raw/dump2.txt              |   832 ++
+ short1/inputs/mapping/duplicates/raw/strings_scanned.tsv    | 71906 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ short1/inputs/mapping/duplicates/raw/strong_defs.tsv.gz     |   Bin 0 -> 4988262 bytes
+ short1/inputs/mapping/duplicates/raw/weak_usage.tsv         |  9151 +++++++++++++++++
+ short1/inputs/mapping/duplicates/scripts/01_build_corpus.py |   125 +
+ short1/inputs/mapping/duplicates/scripts/02_extract.py      |   227 +
+ short1/inputs/mapping/duplicates/scripts/03_group.py        |   189 +
+ short1/inputs/mapping/duplicates/scripts/04_curated.py      |   106 +
+ short1/inputs/mapping/duplicates/scripts/05_aliases.py      |    81 +
+ short1/inputs/mapping/duplicates/scripts/06_report.py       |   213 +
+ short1/inputs/mapping/duplicates/scripts/ctx.sh             |     5 +
+ short1/inputs/mapping/duplicates/scripts/dump.sh            |     4 +
+ short1/inputs/mapping/duplicates/scripts/show.py            |    15 +
+ short1/inputs/mapping/duplicates/scripts/spec.py            |   675 ++
+ short1/inputs/mapping/duplicates/tokens_meanings.tsv        |  1380 +++
+ short1/inputs/mapping/duplicates/totals.json                |    95 +
+ short1/out/00_inputs_manifest.tsv                           |    31 +
+ short1/out/01_inventory.json                                |   814 ++
+ short1/out/01_inventory.tsv                                 |   142 +
+ short1/out/02_adjacent_hits.tsv                             |  5189 ++++++++++
+ short1/out/02_exact_hits.tsv                                |     1 +
+ short1/out/02_search_summary.json                           |   303 +
+ short1/out/03_token_regime.tsv                              |    94 +
+ short1/out/03_token_status.tsv                              |    97 +
+ short1/out/03_tokens.json                                   |  1204 +++
+ short1/out/04_numbers.json                                  |   481 +
+ short1/out/04_numbers.tsv                                   |    33 +
+ short1/out/04_records_parsed.tsv                            |  4559 +++++++++
+ short1/out/05_laws.json                                     |   457 +
+ short1/out/05_laws.tsv                                      |    24 +
+ short1/out/08_check_report.json                             |     5 +
+ short1/out/08_selftest.json                                 |    54 +
+ short1/out/log_00_inputs.txt                                |     1 +
+ short1/out/log_01_inventory.txt                             |     1 +
+ short1/out/log_02_search.txt                                |    15 +
+ short1/out/log_03_tokens.txt                                |     1 +
+ short1/out/log_04_compute.txt                               |    32 +
+ short1/out/log_05_laws.txt                                  |    23 +
+ short1/out/log_06_schema.txt                                |     1 +
+ short1/out/log_07_build.txt                                 |     1 +
+ short1/out/log_08_check.txt                                 |     1 +
+ short1/out/log_08_selftest.txt                              |     8 +
+ short1/out/log_09_report.txt                                |     1 +
+ short1/out/truth.json                                       |  4698 +++++++++
+ short1/run_all.sh                                           |    11 +
+ short1/scripts/00_inputs.py                                 |    19 +
+ short1/scripts/01_inventory.py                              |    50 +
+ short1/scripts/02_search.py                                 |    51 +
+ short1/scripts/03_tokens.py                                 |    75 +
+ short1/scripts/04_compute.py                                |   167 +
+ short1/scripts/05_laws.py                                   |    88 +
+ short1/scripts/06_schema.py                                 |    36 +
+ short1/scripts/07_build.py                                  |    94 +
+ short1/scripts/08_check.py                                  |   174 +
+ short1/scripts/09_report.py                                 |   207 +
+ short1/scripts/common.py                                    |   108 +
+ short1/short1_bundle.zip                                    |   Bin 0 -> 13422964 bytes
+ short1/spec/formulas_spec.json                              |   239 +
+ short1/spec/formulas_verbatim.tsv                           |    15 +
+ short1/spec/inputs_expected.tsv                             |    31 +
+ short1/spec/schema.json                                     |   708 ++
+ short1/spec/user_declared_formal.json                       |     4 +
+ 79 files changed, 164420 insertions(+)
+ create mode 100644 short1/README.md
+ create mode 100644 short1/SHA256SUMS
+ create mode 100644 short1/TRUTH.md
+ create mode 100644 short1/inputs/analysis_scripts/raw/jspreadsheet.xlsx
+ create mode 100644 short1/inputs/mapping/duplicates/DUPLICATES.md
+ create mode 100644 short1/inputs/mapping/duplicates/METHOD.md
+ create mode 100644 short1/inputs/mapping/duplicates/aliases.tsv
+ create mode 100644 short1/inputs/mapping/duplicates/labels_meanings.tsv
+ create mode 100644 short1/inputs/mapping/duplicates/raw/alias_groups.tsv
+ create mode 100644 short1/inputs/mapping/duplicates/raw/alias_pairs.tsv
+ create mode 100644 short1/inputs/mapping/duplicates/raw/auto_meanings.tsv
+ create mode 100644 short1/inputs/mapping/duplicates/raw/auto_multiplicity.tsv
+ create mode 100644 short1/inputs/mapping/duplicates/raw/auto_quotes.tsv
+ create mode 100644 short1/inputs/mapping/duplicates/raw/blob_index.tsv.gz
+ create mode 100644 short1/inputs/mapping/duplicates/raw/curated_meanings.tsv
+ create mode 100644 short1/inputs/mapping/duplicates/raw/curated_quotes.tsv
+ create mode 100644 short1/inputs/mapping/duplicates/raw/dump1.txt
+ create mode 100644 short1/inputs/mapping/duplicates/raw/dump2.txt
+ create mode 100644 short1/inputs/mapping/duplicates/raw/strings_scanned.tsv
+ create mode 100644 short1/inputs/mapping/duplicates/raw/strong_defs.tsv.gz
+ create mode 100644 short1/inputs/mapping/duplicates/raw/weak_usage.tsv
+ create mode 100644 short1/inputs/mapping/duplicates/scripts/01_build_corpus.py
+ create mode 100644 short1/inputs/mapping/duplicates/scripts/02_extract.py
+ create mode 100644 short1/inputs/mapping/duplicates/scripts/03_group.py
+ create mode 100644 short1/inputs/mapping/duplicates/scripts/04_curated.py
+ create mode 100644 short1/inputs/mapping/duplicates/scripts/05_aliases.py
+ create mode 100644 short1/inputs/mapping/duplicates/scripts/06_report.py
+ create mode 100755 short1/inputs/mapping/duplicates/scripts/ctx.sh
+ create mode 100755 short1/inputs/mapping/duplicates/scripts/dump.sh
+ create mode 100644 short1/inputs/mapping/duplicates/scripts/show.py
+ create mode 100644 short1/inputs/mapping/duplicates/scripts/spec.py
+ create mode 100644 short1/inputs/mapping/duplicates/tokens_meanings.tsv
+ create mode 100644 short1/inputs/mapping/duplicates/totals.json
+ create mode 100644 short1/out/00_inputs_manifest.tsv
+ create mode 100644 short1/out/01_inventory.json
+ create mode 100644 short1/out/01_inventory.tsv
+ create mode 100644 short1/out/02_adjacent_hits.tsv
+ create mode 100644 short1/out/02_exact_hits.tsv
+ create mode 100644 short1/out/02_search_summary.json
+ create mode 100644 short1/out/03_token_regime.tsv
+ create mode 100644 short1/out/03_token_status.tsv
+ create mode 100644 short1/out/03_tokens.json
+ create mode 100644 short1/out/04_numbers.json
+ create mode 100644 short1/out/04_numbers.tsv
+ create mode 100644 short1/out/04_records_parsed.tsv
+ create mode 100644 short1/out/05_laws.json
+ create mode 100644 short1/out/05_laws.tsv
+ create mode 100644 short1/out/08_check_report.json
+ create mode 100644 short1/out/08_selftest.json
+ create mode 100644 short1/out/log_00_inputs.txt
+ create mode 100644 short1/out/log_01_inventory.txt
+ create mode 100644 short1/out/log_02_search.txt
+ create mode 100644 short1/out/log_03_tokens.txt
+ create mode 100644 short1/out/log_04_compute.txt
+ create mode 100644 short1/out/log_05_laws.txt
+ create mode 100644 short1/out/log_06_schema.txt
+ create mode 100644 short1/out/log_07_build.txt
+ create mode 100644 short1/out/log_08_check.txt
+ create mode 100644 short1/out/log_08_selftest.txt
+ create mode 100644 short1/out/log_09_report.txt
+ create mode 100644 short1/out/truth.json
+ create mode 100755 short1/run_all.sh
+ create mode 100644 short1/scripts/00_inputs.py
+ create mode 100644 short1/scripts/01_inventory.py
+ create mode 100644 short1/scripts/02_search.py
+ create mode 100644 short1/scripts/03_tokens.py
+ create mode 100644 short1/scripts/04_compute.py
+ create mode 100644 short1/scripts/05_laws.py
+ create mode 100644 short1/scripts/06_schema.py
+ create mode 100644 short1/scripts/07_build.py
+ create mode 100644 short1/scripts/08_check.py
+ create mode 100644 short1/scripts/09_report.py
+ create mode 100644 short1/scripts/common.py
+ create mode 100644 short1/short1_bundle.zip
+ create mode 100644 short1/spec/formulas_spec.json
+ create mode 100644 short1/spec/formulas_verbatim.tsv
+ create mode 100644 short1/spec/inputs_expected.tsv
+ create mode 100644 short1/spec/schema.json
+ create mode 100644 short1/spec/user_declared_formal.json
+
+[Kim3 archive note] Full diff omitted: patch exceeded 2 MB (30786391 bytes). Commit 639517b5a8b97f407bbde5d6f4c73857ec9c809c remains reachable on its live remote branch; recover with: git format-patch -1 639517b5a8b97f407bbde5d6f4c73857ec9c809c

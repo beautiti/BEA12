@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>investigation8_v5_audit__LOG</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1
+id="יומן-רישום-ומעקב-investigation8_v5_audit-בדיקת-התיקונים-של-הסוכן">יומן
+רישום ומעקב: investigation8_v5_audit (בדיקת התיקונים של הסוכן)</h1>
+<h2 id="מה-התקבל">מה התקבל</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>קובץ</th>
+<th>sha256</th>
+<th>הערה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>out/05_permutations.npz</code></td>
+<td><code>ff28ce3a…</code></td>
+<td>999 תמורות לכל היקף: full (‏999×1749), ו-block0–3 (‏999×438/437). כל
+שורה היא תמורה, כל השורות שונות, ואין שורת זהות. <strong>ה-sha של full
+זהה ל-v4</strong> (<code>46f4d445…</code>): אותן תמורות ואותו seed</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>out/07_facets_boundary.json</code></td>
+<td><code>d6967fe2…</code></td>
+<td>‏24 גדלים: PHI 7, ‏H 5, ‏TRANS 12</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>out/08_hulls_barycenter.json</code></td>
+<td><code>a78d9e57…</code></td>
+<td>‏42 גדלים (PHI), בנוסף בריצנטרים ומטריצות אינרציה מדויקים</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>out/09_steps_lags.json</code></td>
+<td><code>ed2cbab4…</code></td>
+<td>‏310 גדלים: H 247, ‏PHI 3, ‏TRANS 60</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>out/11_cells_fibers_rho.json</code></td>
+<td><code>67ca6a8a…</code></td>
+<td>‏74 גדלים: PHI 4, ‏H 21, ‏TRANS 49</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>out/12_transition_operator.json</code></td>
+<td><code>7e235963…</code></td>
+<td>‏9 גדלים (TRANS)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>out/13_theta_caseB.json</code></td>
+<td><code>75432d5f…</code></td>
+<td>‏4 גדלים (THETA, מקרה ב’)</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>out/14_feedback_caseC.json</code></td>
+<td><code>b5179710…</code></td>
+<td>‏5 גדלים: FEEDBACK 4, ‏HQ 1 (מקרה ג’)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>out/15_decision.json</code></td>
+<td><code>688fd52c…</code></td>
+<td>‏495 גדלים. הכרעה: <strong>A</strong></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><strong>מידע מהצ’אט</strong>: הסבר על אי-אפיניות (V12/V13), שלושה
+שלבים וזוגות מפורשים</td>
+<td>—</td>
+<td>נבדק במלואו ב-<code>code/verify_nonaffinity.py</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>אצווה 2 (השלמה)</strong>:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>קובץ</th>
+<th>sha256</th>
+<th>הערה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>11</td>
+<td><code>agent_code/config_v5.json</code></td>
+<td><code>8c3a14a6…</code></td>
+<td>קונפיגורציה: Σ_N עם B = 999, ‏seed 20261121, ו-seed + 1 + i לכל בלוק.
+כולל הגדרות של הפונקציונלים, של “עקבי” ושל הייחוס</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>agent_code/15_decision.py</code></td>
+<td><code>815832b5…</code></td>
+<td>קוד ההכרעה</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>agent_code/13_theta_caseB.py</code></td>
+<td><code>16e19e26…</code></td>
+<td>מקרה ב’</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><code>agent_code/14_feedback_caseC.py</code></td>
+<td><code>c02f5d49…</code></td>
+<td>מקרה ג’</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><code>out/01_states.csv</code></td>
+<td><code>6cdd4f11…</code></td>
+<td><strong>זהה בייט אחר בייט</strong> ל-v4</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td><code>out/02_space_D.json</code></td>
+<td><code>315fcd0c…</code></td>
+<td>התוכן זהה ל-v4</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td><code>out/03_P128.json</code></td>
+<td><code>f55c0a86…</code></td>
+<td><strong>זהה בייט אחר בייט</strong> ל-v4, וזהה לתעודה המאומתת</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td><code>out/04_time_classes.json</code></td>
+<td><code>0e5ee313…</code></td>
+<td>ספירות φ ו-h, ‏22 מחלקות, הבלוקים 438/437/437/437</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td><code>out/06_state_geometry.json</code></td>
+<td><code>a71e789a…</code></td>
+<td><strong>זהה בתוכן</strong> ל-<code>05_state_geometry.json</code> של
+v4</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td><code>out/10_skeleton.json</code></td>
+<td><code>5626b1f6…</code></td>
+<td>‏27 גדלים, כולם בתוך הטווח, בכל ההיקפים</td>
+</tr>
+</tbody>
+</table>
+<p><strong>מצב</strong>: התקבלו <strong>כל 15 הפלטים</strong> (01–15),
+‏config, ו-12 מתוך 15 הקודים. <strong>חסרים 3 קודים: 01, 04,
+11.</strong></p>
+<h2 id="יומן-פעולות">יומן פעולות</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>תאריך</th>
+<th>פעולה</th>
+<th>תוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2026-11-21</td>
+<td>יצרתי את <code>investigation8_v5_audit/</code> והעתקתי את 9
+הפלטים</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2026-11-21</td>
+<td>בדקתי את קובץ התמורות: שלמות, ייחודיות וזהות ל-v4</td>
+<td>תקין</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2026-11-21</td>
+<td>עברתי על כל הגדלים בכל ההיקפים (full ו-block0–3) וספרתי סטטוסים</td>
+<td>full: ‏483 בתוך הטווח, 11 מנוונים, 1 מעל. בבלוקים: 1,787 בתוך הטווח,
+1 מעל, 49 מנוונים, 143 לא מוגדרים</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2026-11-21</td>
+<td>הצלבתי בין ההכרעה לקבצים</td>
+<td>כל 468 הגדלים שבקבצים מופיעים בהכרעה. 27 גדלים בהכרעה באים
+מ-<code>10</code>, שלא נמסר. הסכומים לפי רכיב תואמים</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>2026-11-21</td>
+<td><strong>אימות מידע הצ’אט</strong>
+(<code>verify_nonaffinity.py</code>): הדוגמה של V12, דרגות על S11,
+ומנייה ממצה על D</td>
+<td>הטענות עיקרית נכונות. <strong>טעות אחת</strong> (y של C = 2 נכתב עם
+8 איברים) ו<strong>דיוק אחד</strong> בדרגה (S11: ‏8→11; ‏D: ‏8→14; הנוסחה
+בסעיף ג’ של <code>AUDIT.md</code>)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>2026-11-21</td>
+<td>נכתב <code>AUDIT.md</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>2026-11-21</td>
+<td>אצווה 2: העתקתי 10 קבצים (4 קודים ו-config
+ל-<code>agent_code/</code>, ו-6 פלטים ל-<code>out/</code>)</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>2026-11-21</td>
+<td>הצלבה מול v4: ‏01 זהה בייט אחר בייט, ‏02 זהה בתוכן, ‏03 זהה בייט אחר
+בייט, ‏06 זהה בתוכן ל-v4 05</td>
+<td><strong>אותה שכבת נתונים ואותה גאומטריה</strong></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>2026-11-21</td>
+<td>‏10: כל 27 הגדלים בתוך הטווח בכל ההיקפים, והסטטוסים תואמים את
+ההכרעה</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>2026-11-21</td>
+<td><strong>חישוב מחדש של ההכרעה</strong> מכל 8 קבצי הגדלים לפי הלוגיקה
+של <code>15_decision.py</code></td>
+<td>495 גדלים, 0 חריגות עקביות. <strong>זהה לקובץ ההכרעה</strong></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>2026-11-21</td>
+<td>קראתי את הקודים 13, 14 ו-15 מול <code>config_v5.json</code></td>
+<td>תואמים את ההגדרות (פירוט ב-<code>AUDIT.md</code>, סעיף ו’)</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>2026-11-21</td>
+<td>אצווה 3: קיבלתי 10 קודים (02, 03, 05, 06, 07, 08, 09, 10, 12, 13).
+קוד 13 זהה בדיוק לעותק הקודם</td>
+<td>‏02 ו-03 <strong>זהים בייט אחר בייט</strong> לקוד של v4. ‏06 זהה ל-v4
+05, פרט לשם הקובץ ולמספר בתיעוד</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>2026-11-21</td>
+<td><strong>שחזרתי את התמורות</strong>: הרצתי את
+<code>05_permutations.py</code></td>
+<td>כל 5 המערכים ומחרוזת ה-sha <strong>זהים בדיוק</strong>
+ל-<code>05_permutations.npz</code> של הסוכן</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>2026-11-21</td>
+<td><strong>הרצה עצמאית</strong> של הקודים 07, 09, 10, 12, 13 ו-14 על
+אותם קלטים (תיקייה <code>rerun/</code>, ‏25 דקות)</td>
+<td><strong>כל הערכים זהים בדיוק</strong> לפלטי הסוכן: ‏07: ‏120/120, ‏09:
+‏1,493/1,493, ‏10: ‏101/101, ‏12: ‏45/45, ‏13: ‏20/20, ‏14: ‏25/25 (בכל ההיקפים:
+observed, ‏min, ‏max ו-status)</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>2026-11-21</td>
+<td>ההכרעה מתוך ההרצה העצמאית (379 הגדלים שהורצו מחדש)</td>
+<td>0 חריגות עקביות</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>2026-11-21</td>
+<td>ההרצה של 08 (קליפות) נכשלה בריצה הראשונה. הפעלתי אותה שוב כדי ללכוד
+את הודעת השגיאה</td>
+<td>בבדיקה</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>2026-11-21</td>
+<td><strong>מידע מהצ’אט</strong>: הוראת “הכרעה גאומטרית-אלגברית טהורה על
+צימוד לזמן (תחום XI)”, כולל הסעיפים 1–16 והמפרט המקורי (סעיפים 1–4, עד
+בקרת Σ_N)</td>
+<td>נרשם. <strong>ההוראה סותרת את סעיף 4 במפרט המקורי</strong> בשאלת
+Σ_N. הניתוח ב-<code>SPEC_CONFLICT.md</code></td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>2026-11-21</td>
+<td>אימות הטענות המספריות שבהוראה: 7 המעברים עם h ≥ 7, ספירות (φ_n,
+φ_{n+1}), ‏I = log₂ 1748, והאינווריאנטיות של j, ‏f ו-[C ∈ x]</td>
+<td>אומתו כולן, פרט ל”49 / 7” (סעיף 15), שלא תואם את v4 (27 / 29)
+ומתייחס לגרסה שלא נמסרה</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>2026-11-21</td>
+<td>08 הורץ שוב בלי מגבלת זמן (עם <code>OUT=rerun/out</code>). כשלון 124
+מההרצה הקודמת היה פקיעת זמן בלבד</td>
+<td>הסתיים בהצלחה אחרי 32 דקות (‏124 דקות CPU)</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>2026-11-21</td>
+<td><code>code/compare_rerun.py</code> הורץ שוב, הפעם עם 08</td>
+<td>‏08: ‏192/192 ערכים זהים. <strong>בכל 07–14, למעט 11, אין אף
+הבדל</strong> (1,996 ערכים). ההכרעה מחושבת מחדש מתוך ההרצה: 421 גדלים, 0
+סטיות עקביות, כלומר מקרה A. ‏11 לא הורץ כי הקוד שלו לא נמסר</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>2026-11-22</td>
+<td><strong>אצווה 4:</strong> התקבלו <code>11_cells_fibers_rho.py</code>
+(קוד), <code>01_states.csv</code> ו-<code>04_time_classes.json</code>.
+שני האחרונים <strong>פלטים, ולא הקודים</strong> 01 ו-04</td>
+<td>הקוד הועתק ל-<code>agent_code/</code> והפלטים
+ל-<code>batch4/</code>. ‏<code>01_states.csv</code> זהה בייט אחר בייט
+ל-v4 ולהרצה (sha 6cdd4f11…). ‏<code>04_time_classes.json</code> זהה לעותק
+שב-<code>out/</code></td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>2026-11-22</td>
+<td>סקירה סטטית של 11: בלוק הטעינה זהה לבלוק שב-07 עד 14. ‏ρ_L1 ו-ρ_L2
+לפי config. ‏Σ_N מתמיר את m, ‏u, ‏j, ‏f ו-inner יחד, ו-t נשאר במקומו. תאי j
+עד 4×4 (ב-S11 ‏j_max = 3)</td>
+<td>תקין ביחס למפרט המקורי</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>2026-11-22</td>
+<td>11 הורץ מחדש, ו-<code>compare_rerun.py</code> הורץ שוב</td>
+<td>‏11: ‏336/336 זהים. <strong>‏07 עד 14 כולם: ‏2,332 מתוך 2,332 ערכים
+זהים.</strong> ההכרעה המחושבת מחדש: 495 גדלים, 0 סטיות עקביות,
+<strong>A</strong>, זהה לבדיקה המקורית</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

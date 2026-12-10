@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>simplex_identity_review__SUMMARY</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1 id="סיכום-מחקרי-simplex_identity_review">סיכום מחקרי:
+simplex_identity_review</h1>
+<p>סימוני המעמד ([מוכח], [שוחזר], [נמסר], [היסק], [פתוח]) מוגדרים
+ב-<code>LOG.md</code>. כל הטענות מנוסחות בשפה דטרמיניסטית: מנייה, תעודה
+והוכחה. אין כאן שום שימוש בשפה הסתברותית.</p>
+<p><strong>הגדרות משותפות:</strong> - X: קבוצות של 6 ערכים שונים מתוך
+{1..37}. D = X × {1..7}, ולכן |D| = 16,273,488. - Φ(x, C) = m: עם y =
+sort(x ∪ {C}), מגדירים m = (y₁−1, y₂−y₁, …, y₇−y₆, 37−y₇). - Q = 36Δ₇, ‏Λ
+= {m ∈ ℤ⁸ : Σm = 36}, ‏S = Φ(D) ⊂ Q ∩ Λ. - P₁₂₈ = conv(S), בקואורדינטות
+(m₀..m₆). הקואורדינטה m₇ = 36 − Σ.</p>
+<hr />
+<h2 id="חלק-א-ניתוח-לפי-יחידה">חלק א’: ניתוח לפי יחידה</h2>
+<h3
+id="u1-hull_convs.py-hull_convs_output_excerpt.txt-ו-convs_certificate.json">U1
+· <code>hull_convS.py</code> →
+<code>hull_convS_output_excerpt.txt</code>
+ו-<code>convS_certificate.json</code></h3>
+<p><strong>מה נחקר:</strong> תיאור מדויק ומלא של P₁₂₈ (קודקודים, פאות,
+סריג הפאות, נפח), ויצוא שלו לתעודה דטרמיניסטית שמכילה שלמים בלבד.</p>
+<p><strong>מושאי המחקר:</strong> S (‏10,898,616 נקודות), ‏P₁₂₈, ומערכת
+אי-השוויונות P של “משפט 4”.</p>
+<p><strong>מה מחושב (לפי הקוד):</strong> 1. כל 32,224,114 נקודות הסריג
+של Q, ומתוכן S. 2. גיזום מדויק: נקודה שהיא אמצע של m ± (e_a − e_b) בתוך
+S אינה קודקוד. נשארות 79 מועמדות. 3. מעבר V→H ב-cddlib עם GMP. נבדקת
+התאמה מול Qhull, וכל על-מישור משוחזר במדויק. 4. ספירה גאומטרית של
+conv(S) ∩ ℤ⁸. 5. קודקודים, בשתי שיטות מדויקות. 6. סריג הפאות, תכונת
+היהלום ומשפט אוילר-פואנקרה. 7. נפח בשתי טריאנגולציות. 8. השוואה P מול
+conv(S). 9. סיווג משפחות הפאות. 10. <strong>בלוק 11 החדש:</strong> יצוא
+התעודה <strong>בלי</strong> השדה <code>log</code>, וקובץ
+<code>.sha256</code> לצידה.</p>
+<p><strong>טענות:</strong> - <strong>[נמסר]</strong> F3: ‏f = (79, 465,
+1224, 1775, 1476, 665, 128), ואוילר-פואנקרה = 2. -
+<strong>[נמסר]</strong> W1: ‏7!·Vol = 33,693,524,850, זהה בשתי
+הטריאנגולציות. - <strong>[נמסר]</strong> X1: התעודה נכתבה, עם 79
+קודקודים, 128 אי-שוויונות, 465 צלעות ו-2,915 סימפלקסים, ו-sha256 =
+<code>6138ff19…</code>. - <strong>[היסק]</strong> כל שאר הבדיקות (S1–S2,
+C1, H0–H4, L1, V0–V2, F1–F2, P1–P2, K2) עברו. הראיה:
+<code>check()</code> מסיים כל כישלון ב-<code>SystemExit</code> עם סטטוס
+שאינו 0, והסטטוס שנמסר הוא 0.</p>
+<p><strong>משפטים:</strong> - <strong>T-U1.1</strong> ‏P₁₂₈ = {m : 128
+אי-השוויונות}, וכל אחד מהם הוא פאה, בלי עודפים. -
+<strong>T-U1.2</strong> ‏conv(S) ∩ ℤ⁸ = S (קמירות סריגית). -
+<strong>T-U1.3</strong> ל-P₁₂₈ יש בדיוק 79 קודקודים, כולם שלמים וכולם
+ב-S. - <strong>T-U1.4</strong> ה-f-וקטור והנפח כמפורט. - <strong>למה
+(גיזום):</strong> אם m, ‏m + d ו-m − d כולן ב-S ו-d ≠ 0, אז m היא אמצע
+ולכן אינה קודקוד.</p>
+<p><strong>אקסיומות והנחות:</strong> - ZFC ואריתמטיקה רציונלית מדויקת. -
+<strong>[היסק]</strong> הבסיס של <code>hull_convS.py</code> הוא
+<code>1_hull_certificate.py</code> (נימוק ביומן, שורה 2).</p>
+<p><strong>הוכחות:</strong> תעודה מדויקת. Qhull משמש רק להצעת
+על-מישורים, וכל אחד מהם משוחזר בקופקטורים. <strong>[שוחזר]</strong>
+התעודה המיוצאת זהה עד הביט לתעודה מהריצה הקודמת אחרי הסרת
+<code>log</code>.</p>
+<p><strong>הפרכה:</strong> ‏<strong>P ≠ conv(S)</strong> (בדיקה P2). ל-P
+יש 276 קודקודים, ו-199 מהם אינם שלמים ונמצאים מחוץ ל-conv(S). כלומר, P
+מגדיר את S נכון כקבוצת נקודות שלמות, אבל אינו המעטפת הקמורה שלה.</p>
+<p><strong>תרומת בלוק 11:</strong> בתעודה הקודמת השדה <code>log</code>
+כלל זמני ריצה (<code>time %.0fs</code>), ולכן ה-hash שלה השתנה בין
+ריצות. התעודה החדשה תלויה רק בתוכן המתמטי, ולכן <strong>ה-hash שלה הוא
+אינווריאנט של האובייקט</strong>.</p>
+<h3 id="u2-convs_certificate.json-.sha256">U2 ·
+<code>convS_certificate.json</code> (+ <code>.sha256</code>)</h3>
+<p><strong>מה נחקר:</strong> התעודה עצמה, כאובייקט שאפשר לבדוק בלי תלות
+בקוד שיצר אותו.</p>
+<p><strong>מושאי המחקר:</strong> 79 קודקודים ב-ℤ⁸, ‏128 אי-שוויונות a·m ≤
+b, ‏465 צלעות, ‏2,915 סימפלקסים, והערכים שהתעודה טוענת להם.</p>
+<p><strong>טענות:</strong> הערכים שהתעודה טוענת להם (claimed):
+‏n_vertices = 79, ‏n_facets = 128, ‏n_edges = 465, ה-f-וקטור,
+‏normalized_volume = 33,693,524,850 ו-lattice_points = 10,898,616.</p>
+<p><strong>הוכחה של זהות התוכן, [שוחזר]:</strong> אם מסירים את
+<code>log</code> מ-<code>geometric_study/1_hull_certificate.json</code>
+(‏sha256 <code>955447…</code>) ומסדרים באותה צורה, מתקבל בדיוק
+<code>6138ff19…</code>. ⇒ התוכן המתמטי של שתי התעודות
+<strong>זהה</strong>.</p>
+<p><strong>מעמד:</strong> התעודה אינה טענה, אלא עד. כל מי שמחזיק אותה
+יכול לבדוק את התכונות שלה בחשבון שלמים (U3).</p>
+<h3 id="u3-המאמת-קוד-לא-נמסר-verify_convs_output.txt">U3 · המאמת (קוד לא
+נמסר) → <code>verify_convS_output.txt</code></h3>
+<p><strong>מה נחקר:</strong> האם התעודה נכונה, כשבודקים אותה בלי תלות
+ב-U1 ובשלושה מנועים חיצוניים מדויקים.</p>
+<p><strong>מושאי המחקר:</strong> התעודה U2.</p>
+<p><strong>טענות ומה הן מבססות (כולן [נמסר]):</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קבוצת בדיקות</th>
+<th>מה נבדק</th>
+<th>מה זה מבסס</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Z0</td>
+<td>ה-sha256 של התעודה שווה ל-digest שנרשם</td>
+<td>שלמות בין הכתיבה לבדיקה</td>
+</tr>
+<tr class="even">
+<td>Z1–Z3</td>
+<td>כל הערכים שלמים, הספירות תואמות, וכל הקודקודים ב-36Δ₇</td>
+<td>תקינות הקלט</td>
+</tr>
+<tr class="odd">
+<td>A1–A4</td>
+<td>כל קודקוד ב-S. כל אי-שוויון הדוק על קבוצה מדרגה אפינית 6. בכל קודקוד
+הנורמלים ההדוקים מדרגה 7</td>
+<td>כל אי-שוויון הוא פאה, וכל נקודה שנרשמה היא קודקוד</td>
+</tr>
+<tr class="even">
+<td>B1–B3</td>
+<td>lrs ו-cddlib, מתוך אי-השוויונות בלבד, נותנים בדיוק את 79 הקודקודים
+ואת 465 הצלעות</td>
+<td><strong>שלמות</strong>: אין קודקודים נוספים</td>
+</tr>
+<tr class="odd">
+<td>C1–C5</td>
+<td>DD עצמאי ל-79 חרוטים משיקים (930 קרניים), זהות קרן-קרן מול cddlib,
+והליכה על כל צלע</td>
+<td>לפי <strong>משפט בלינסקי</strong> (הגרף של 7-פוליטופ הוא 7-קשיר), V
+הוא כל קבוצת הקודקודים</td>
+</tr>
+<tr class="even">
+<td>T0–T4</td>
+<td>2,915 סימפלקסים לא מנוונים, פסאודו-יריעה על 14,280 רכסים, ודרגת
+כיסוי 1</td>
+<td>זו טריאנגולציה, ולכן הנפח = Σ|det| = 33,693,524,850</td>
+</tr>
+<tr class="odd">
+<td>L1</td>
+<td>מנייה ממצה של 32,224,114 נקודות</td>
+<td>קבוצת הנקודות שמקיימות את כל אי-השוויונות היא <strong>בדיוק</strong>
+S</td>
+</tr>
+<tr class="even">
+<td>N1–N2</td>
+<td>Normaliz מ-V ומ-H: מספר נקודות סריג, נפח, ופולינום ארהרט</td>
+<td>אימות שלישי. <strong>הדדיות ארהרט</strong>: מספר הנקודות הפנימיות
+הוא h*₇ = 4,688,720</td>
+</tr>
+</tbody>
+</table>
+<p><strong>השוואה, [שוחזר]:</strong> 25 מתוך 25 השורות של
+<code>2_verify_certificate.txt</code> הקודם מופיעות כאן, אחרי הסרת זמני
+ריצה. החדש היחיד הוא Z0.</p>
+<p><strong>הגבלת Z0:</strong> ה-digest נכתב באותה ריצה שבה נכתבה התעודה.
+לכן Z0 מבסס שלמות בתוך הריצה, לא מקור. את המקור מבסס השחזור ב-U2.</p>
+<p><strong>[פתוח]:</strong> הקוד של המאמת לא נמסר. שמות הבדיקות זהים
+ל-<code>2_verify_certificate.py</code>, אבל לא בדקתי שהקוד זהה.</p>
+<h3 id="u4-space_identity_e2505_fragment.py-פלט-לא-נמסר">U4 ·
+<code>space_identity_E2505_fragment.py</code> (פלט לא נמסר)</h3>
+<p><strong>מה נחקר:</strong> הרחבה של סעיף E מ-1,749 רשומות (S11)
+ל-<strong>2,505</strong> רשומות: כל השורות בקובץ שמקיימות max(x) ≤ 37
+ו-C ≤ 7.</p>
+<p><strong>מושאי המחקר:</strong> הרשומות כנקודות ב-S, ומפת המיזוג על
+זוגות של רשומות.</p>
+<p><strong>הכרעה מתודולוגית (E1):</strong> קבוצת הרשומות מוגדרת לפי
+<strong>תנאי על הערכים</strong>, ולא לפי תאריך או תקופה. 1,749 הרשומות
+של S11 הן תת-קבוצה, ו-756 רשומות נוספות באות מהקובץ. הקוד קורא ל-2,505
+“the population studied”. במחקר הקודם (<code>3_space_identity.py</code>)
+“האוכלוסייה” הייתה 32,224,114 נקודות הסריג, והרשומות היו תצפיות.
+<strong>שימוש המילה “אוכלוסייה” השתנה.</strong></p>
+<p><strong>[פתוח]:</strong> מהן התקופות שמהן מגיעות 756 הרשומות הנוספות,
+ובאילו כללים הן נוצרו. אין לי מידע על כך.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>בדיקה</th>
+<th>טענה</th>
+<th>מעמד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td>4,558 שורות בקובץ, ו-2,505 עוברות את הסינון</td>
+<td>ספירה. [פתוח]: הפלט לא נמסר</td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td>x עולה ממש בכל שורה שנבחרה</td>
+<td>בדיקת נתונים</td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td>כל 2,505 הרשומות ב-S</td>
+<td><strong>[מוכח] כמסקנה, לא כממצא.</strong> ראו הוכחה 1</td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td>כל 2,505 ערכי m שונים זה מזה</td>
+<td>עובדה על הרשומות. [פתוח]</td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td>ב-405 רשומות מתקיים C ∈ x</td>
+<td>ספירה. הערך הצפוי <strong>קבוע בקוד</strong>, ולכן זו בדיקת
+רגרסיה</td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td>ב-1,211 רשומות יש ב-m קואורדינטה אפס</td>
+<td>כנ”ל</td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td>‏L1(y, y’) ≤ L1(x, x’) + |C − C’| על כל 3,136,260 הזוגות</td>
+<td><strong>[מוכח] לכל D.</strong> ראו הוכחה 2. הבדיקה היא מופע של
+המשפט</td>
+</tr>
+<tr class="even">
+<td>E8</td>
+<td>עד לאי-אפיניות של Φ</td>
+<td><strong>[מוכח].</strong> ראו הוכחה 3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>הוכחה 1 (E3).</strong> אם x עולה ממש, x ⊂ [1, 37] ו-C ∈ [1,
+7], אז (x, C) ∈ D, ולכן Φ(x, C) ∈ Φ(D) = S לפי ההגדרה. השוויון בין תנאי
+הפערים (<code>in_S_m</code>) לבין התמונה Φ(D) הוכח בספירה ממצה בבדיקות
+A4 ו-B2 של <code>3_space_identity</code>. ⇒ E3 בודק את עקביות הקוד, לא
+את הנתונים.</p>
+<p><strong>פער שמצאתי:</strong> הסינון בודק רק max(x) ≤ 37, ולא min(x) ≥
+1. גם <code>in_S_m</code> לא בודק ש-m ≥ 0.
+ב-<code>3_space_identity</code> זה לא הפריע, כי הפונקציה הופעלה רק על
+נקודות של Q, שבהן m ≥ 0 מעצם הבנייה. כאן היא מופעלת על נתונים, ולכן
+רשומה עם ערך 0 לא בהכרח הייתה נתפסת. צריך להוסיף
+<code>min(x) &gt;= 1</code> ו-<code>min(m) &gt;= 0</code>.</p>
+<p><strong>הוכחה 2 (E7, משפט לכל D).</strong> נסמן a = (x₁..x₆, C) ו-b =
+(u₁..u₆, d) ב-ℤ⁷. אז y = sort(a) ו-y’ = sort(b). ב-ℝ, לכל תמורה σ מתקיים
+Σ|sort(a)_i − sort(b)_i| ≤ Σ|a_i − b_σ(i)|, כי ההתאמה המונוטונית ממזערת
+עלות קמורה (טענה קלאסית; הוכחה בהחלפות של זוגות שחוצים זה את זה). עבור σ
+= id מקבלים ‖y − y’‖₁ ≤ ‖a − b‖₁ = ‖x − u‖₁ + |C − d|. ∎ לכן E7 נכון לכל
+זוג ב-D × D, ו-3,136,260 הזוגות הם מופע.</p>
+<p><strong>הוכחה 3 (E8).</strong> העתקה אפינית שולחת נקודת אמצע לנקודת
+אמצע. הקלטים (x, 1), ‏(x, 2) ו-(x, 3), עם x = [2, 27, 28, 32, 35, 36],
+נמצאים על קו אחד במרווחים שווים. לכן אם Φ אפינית, m(2) − m(1) = m(3) −
+m(2). העד מהריצה הקודמת (<code>3_space_identity.txt</code>) נותן [1, −1,
+0, …] ≠ [0, 1, −1, …]. ∎ ‏(הקוד דטרמיניסטי, ולכן התוצאה זהה גם בריצה הזו.
+העד חוצה גבולות תאים: j = 0, 0, 1. בתוך כל תא Φ אפינית, ומה שהעד מפריך
+הוא אפיניות גלובלית.)</p>
+<hr />
+<h2 id="חלק-ב-סיכום-פורמלי-של-כל-הפלטים-יחד">חלק ב’: סיכום פורמלי של כל
+הפלטים יחד</h2>
+<h3 id="ב.1-אקסיומות-ומסגרת">ב.1 אקסיומות ומסגרת</h3>
+<ul>
+<li><strong>A0:</strong> ZFC ואריתמטיקה של שלמים ורציונליים. מנייה ממצה
+של קבוצה סופית היא הוכחה.</li>
+<li><strong>A1 (עדות מגוונת):</strong> מנועים מדויקים שמבוססים על
+אלגוריתמים שונים (DD, ‏reverse search, ‏Normaliz) הם עדים בלתי תלויים. זו
+הנחה אפיסטמית, לא מתמטית: שגיאה זהה בשלושתם אינה אפשרית לוגית, אבל איננה
+צפויה.</li>
+<li><strong>A2 (שלמות קבצים):</strong> sha256 מזהה קובץ. ההנחה היא שאין
+התנגשויות, וזו הנחה קריפטוגרפית סטנדרטית.</li>
+<li><strong>החלטה מתודולוגית D1:</strong> קבוצת הרשומות ב-U4 מוגדרת לפי
+תנאי ערכים (E1).</li>
+</ul>
+<h3 id="ב.2-משפטים-מבוססים">ב.2 משפטים מבוססים</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>משפט</th>
+<th>בסיס</th>
+<th>מעמד</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1</td>
+<td>‏P₁₂₈ = {128 אי-שוויונות}, כולם פאות</td>
+<td>U1 (H1–H4), ‏U3 (A3)</td>
+<td>[מוכח] (תעודה) + [נמסר] (אימות)</td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td>בדיוק 79 קודקודים, ואין אחרים</td>
+<td>U1 (V0–V1), ‏U3 (A4, ‏B1–B2, ‏C5 עם בלינסקי)</td>
+<td>[מוכח] + [נמסר]</td>
+</tr>
+<tr class="odd">
+<td>T3</td>
+<td>‏conv(S) ∩ ℤ⁸ = S</td>
+<td>U1 (L1), ‏U3 (L1, ‏N1)</td>
+<td>[נמסר], מנייה ממצה</td>
+</tr>
+<tr class="even">
+<td>T4</td>
+<td>‏f = (79, 465, 1224, 1775, 1476, 665, 128), ‏χ = 2</td>
+<td>U1 (F1–F3), ‏U3 (B3)</td>
+<td>[נמסר]</td>
+</tr>
+<tr class="odd">
+<td>T5</td>
+<td>‏7!·Vol = 33,693,524,850, ויחס הנפחים ל-36Δ₇ הוא
+5,615,587,475/13,060,694,016</td>
+<td>U1 (W1), ‏U3 (T4, ‏N1)</td>
+<td>[נמסר]</td>
+</tr>
+<tr class="even">
+<td>T6</td>
+<td>‏h* והפולינום של ארהרט; 4,688,720 נקודות פנימיות</td>
+<td>U3 (N2)</td>
+<td>[נמסר]</td>
+</tr>
+<tr class="odd">
+<td>T7</td>
+<td>המיזוג y = sort(x ∪ {C}) אינו מרחיב L1: ‏‖y − y’‖₁ ≤ ‖x − u‖₁ + |C −
+d| לכל (x, C), (u, d) ∈ D</td>
+<td>U4 (E7) + הוכחה 2</td>
+<td>[מוכח]</td>
+</tr>
+<tr class="even">
+<td>T8</td>
+<td>‏Φ אינה אפינית (גלובלית)</td>
+<td>U4 (E8) + הוכחה 3</td>
+<td>[מוכח]</td>
+</tr>
+<tr class="odd">
+<td>T9</td>
+<td>הרשומות שעוברות את הסינון נמצאות ב-S</td>
+<td>U4 (E3) + הוכחה 1</td>
+<td>[מוכח], מותנה ב-min(x) ≥ 1</td>
+</tr>
+<tr class="even">
+<td>T10</td>
+<td><strong>התוכן המתמטי של תעודת <code>6138ff19…</code> זהה לתעודת
+<code>955447…</code></strong></td>
+<td>U2</td>
+<td>[שוחזר]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ב.3-הפרכות">ב.3 הפרכות</h3>
+<ul>
+<li><strong>R1:</strong> ‏P = conv(S) — <strong>מופרך</strong>. ל-P יש
+199 קודקודים לא שלמים (U1, ‏P2). ‏P הוא תיאור נכון של S כקבוצת נקודות
+שלמות, אבל אינו הפוליטופ השלם שלה.</li>
+<li><strong>R2:</strong> “Φ אפינית” — <strong>מופרך</strong> על ידי העד
+ב-E8.</li>
+</ul>
+<h3 id="ב.4-טענות-על-הרשומות-לא-משפטים">ב.4 טענות על הרשומות (לא
+משפטים)</h3>
+<p>E1, ‏E4, ‏E5 ו-E6 הן ספירות על 2,505 רשומות. <strong>[פתוח]</strong>:
+הפלט לא נמסר. בנוסף, הערכים הצפויים קבועים בקוד, ולכן אם הבדיקה עוברת,
+היא מוכיחה התאמה לריצה קודמת ולא גילוי עצמאי.</p>
+<h3 id="ב.5-מה-לא-נבדק-ביחידות-האלה">ב.5 מה לא נבדק ביחידות האלה</h3>
+<ul>
+<li><strong>אין כאן שום טענה על זמן או על צימוד.</strong> היחידות האלה
+עוסקות רק בזהות המרחב ובתעודה. ההכרעה בין מקרים א’, ב’ ו-ג’ (סעיפים 2
+ו-4 במפרט) לא נוגעת בהן.</li>
+<li>הקוד של המאמת (U3), הפלט המלא של U1 והפלט של U4 לא נמסרו.</li>
+</ul>
+<h3 id="ב.6-התמונה-הכוללת">ב.6 התמונה הכוללת</h3>
+<ol type="1">
+<li><strong>הגאומטריה של P₁₂₈ מבוססת ברמת הוודאות הגבוהה ביותר שחישוב
+מאפשר.</strong> יש תעודה מדויקת, שלושה מנועים בלתי תלויים, ועכשיו גם
+<strong>hash דטרמיניסטי</strong> שמזהה את האובייקט עצמו ולא ריצה מסוימת.
+התעודה החדשה זהה בתוכנה לתעודה הקודמת: ב-U2 זה הוכח בשחזור, ולא רק
+נטען.</li>
+<li><strong>הרחבה ל-2,505 רשומות.</strong> החלק הגאומטרי שלה (E3, ‏E7,
+‏E8) נכון מתוך משפטים, ולכן לא תלוי בנתונים. ממה שנמסר, אין תוכן אמפירי
+חדש מעבר לספירות E4–E6, שהפלט שלהן לא נמסר.</li>
+<li><strong>שתי נקודות פתוחות</strong> שכדאי להכריע לפני שמשתמשים
+ב-2,505 הרשומות במחקר הזמן:
+<ul>
+<li>(א) המקור והכללים של 756 הרשומות שמחוץ ל-S11;</li>
+<li>(ב) הוספת <code>min(x) &gt;= 1</code> ו-<code>min(m) &gt;= 0</code>
+לסינון.</li>
+</ul></li>
+</ol>
+</body>
+</html>

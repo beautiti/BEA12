@@ -1,0 +1,74 @@
+{
+  "contract_version": "2026.1-LOCKED",
+  "input_file": "s11.json",
+  "expected_records": 1749,
+  "expected_transitions": 1748,
+  "state_space": {
+    "ambient_D_size": 16273488,
+    "combinations_37_6": 2324784,
+    "C_alphabet_size": 7,
+    "S_lattice_size": 10898616,
+    "j_valid_values": [0, 1, 2, 3],
+    "j_alphabet_size": 4,
+    "min_legal_candidates_M_t": 51965
+  },
+  "gap_segmentation_K3": {
+    "max_allowed_delta_days": 6,
+    "known_gap_transition_indices": [1001, 1002, 1050, 1395, 1586, 1587, 1669],
+    "forbid_memory_across_gaps": true,
+    "forbid_state_carry_across_gaps": true
+  },
+  "encoding_invariance_ENC": {
+    "forbidden_as_feature_or_target": ["z", "rank"],
+    "canonical_state_tuple": ["m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "j"],
+    "canonical_sort_order": "ascending_lex_on_canonical_state_tuple",
+    "tie_breaking_rule": "argmin_canonical_index_r"
+  },
+  "calendar_contract": {
+    "hebrew_day_convention": "variant_B_sunset_ordinal_plus_1",
+    "diaspora": false,
+    "forbid_full_omega_key": true,
+    "forbid_duplicate_hmonth_variants": true,
+    "allowed_context_families": [
+      "all",
+      "h_regime",
+      "phi_src",
+      "phi_and_h",
+      "hmonth_B",
+      "hday_B",
+      "hmlen_B",
+      "ylen_B",
+      "leap_B",
+      "season_B",
+      "metonic_B",
+      "holtype_B",
+      "gmonth_tgt",
+      "gday_tgt",
+      "dmod2",
+      "dmod3",
+      "dmod4",
+      "dmod5",
+      "dmod6",
+      "dmod7",
+      "dmod8",
+      "dmod9",
+      "dmod10"
+    ]
+  },
+  "empirical_step_envelope": {
+    "l1_min": 6,
+    "l1_max": 60,
+    "linf_min": 2,
+    "linf_max": 26,
+    "nnz_min": 4,
+    "nnz_max": 8
+  },
+  "validation_and_mdl": {
+    "planting_year_window_bounds": [5775, 5783],
+    "require_zero_duplicate_states_in_planted": true,
+    "require_deepcopy_isolation": true,
+    "forbid_in_place_loop_mutation": true,
+    "equivalence_clustering": true,
+    "required_mutants_pass": 6
+  }
+}

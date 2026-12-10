@@ -1,0 +1,23 @@
+CHECK B1.12
+TASK: B1.12 מציאת מפרים בקובץ המלא (← 06.9).
+Empirical envelope derived from S11 rows (used as the empirical filter thresholds):
+  E4: Q <= 24   (max Q observed in S11)
+  E5: y >= 11   (min y observed in S11)
+  E6: longest run of consecutive integers in x <= 5   (max observed in S11)
+  E7: 39 <= sum(x) <= 187   (min/max row sum observed in S11)
+  E2: Abc not in {T, y}   (observed coincidences Abc==T: 0, Abc==y: 0)
+  E3: #{x_k < Abc} <= 3, i.e. Abc occupies one of the first 4 places of sorted(x U {Abc}); equivalent: Abc <= R (x_4)
+
+=== Violations of the S11-derived filters in every segment of the full file (x taken as the sorted sextuple) ===
+S1   rows= 170  E4 viol=   0 (maxQ=24)  E5 viol=   0 (min y=17)  E6 viol=  0 (max run=4)  E7 viol=   0 (sum 52..186)  E2 viol=   0  E3 viol=  76
+S2   rows=   3  E4 viol=   0 (maxQ=22)  E5 viol=   0 (min y=34)  E6 viol=  0 (max run=2)  E7 viol=   0 (sum 133..168)  E2 viol=   0  E3 viol=   0
+S3   rows= 521  E4 viol=   0 (maxQ=22)  E5 viol=   0 (min y=16)  E6 viol=  0 (max run=4)  E7 viol=   3 (sum 42..197)  E2 viol=   0  E3 viol= 219
+S4   rows= 230  E4 viol=   1 (maxQ=25)  E5 viol=   0 (min y=21)  E6 viol=  0 (max run=4)  E7 viol=   4 (sum 63..199)  E2 viol=   0  E3 viol= 109
+S5   rows= 230  E4 viol=   4 (maxQ=31)  E5 viol=   0 (min y=16)  E6 viol=  0 (max run=4)  E7 viol=   7 (sum 54..218)  E2 viol=   0  E3 viol= 102
+S6   rows= 147  E4 viol=   0 (maxQ=22)  E5 viol=   0 (min y=17)  E6 viol=  0 (max run=3)  E7 viol=   7 (sum 57..199)  E2 viol=   0  E3 viol=  66
+S7   rows= 354  E4 viol=   5 (maxQ=29)  E5 viol=   0 (min y=20)  E6 viol=  0 (max run=3)  E7 viol=  32 (sum 71..246)  E2 viol=   0  E3 viol= 151
+S8   rows= 384  E4 viol=   2 (maxQ=25)  E5 viol=   0 (min y=16)  E6 viol=  0 (max run=3)  E7 viol=  13 (sum 51..221)  E2 viol=   0  E3 viol= 170
+S9   rows= 549  E4 viol=   0 (maxQ=20)  E5 viol=   0 (min y=13)  E6 viol=  0 (max run=4)  E7 viol=   1 (sum 36..173)  E2 viol=   0  E3 viol=   2
+S10  rows= 221  E4 viol=   0 (maxQ=21)  E5 viol=   0 (min y=14)  E6 viol=  0 (max run=4)  E7 viol=   0 (sum 42..180)  E2 viol=   0  E3 viol=   0
+S11  rows=1749  E4 viol=   0 (maxQ=24)  E5 viol=   0 (min y=11)  E6 viol=  0 (max run=5)  E7 viol=   0 (sum 39..187)  E2 viol=   0  E3 viol=   0
+full file (4558 rows): E4 viol 12 ; E5 viol 0 ; E6 viol 0 ; E7 viol 67 ; E2 viol 0 ; E3 viol 895

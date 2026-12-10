@@ -1,0 +1,50 @@
+
+==== F3 does (id mod q, time) determine ABC / QWERTY features, when time alone does not ?
+-- target C (ABC)
+   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
+   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     0 | contradictory    14 -> not a function
+   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
+   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     0 | contradictory    35 -> not a function
+   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     0 | contradictory    62 -> not a function
+-- target Q
+   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
+   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     0 | contradictory    14 -> not a function
+   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
+   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     0 | contradictory    35 -> not a function
+   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     2 | contradictory    60 -> not a function
+-- target Y
+   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
+   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     0 | contradictory    14 -> not a function
+   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
+   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     0 | contradictory    35 -> not a function
+   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     1 | contradictory    61 -> not a function
+-- target rank mod 7
+   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
+   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     0 | contradictory    14 -> not a function
+   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
+   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     0 | contradictory    35 -> not a function
+   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     1 | contradictory    61 -> not a function
+-- target j
+   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
+   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     1 | contradictory    13 -> not a function
+   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
+   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     2 | contradictory    33 -> not a function
+   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     8 | contradictory    54 -> not a function
+-- target C in x
+   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
+   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     1 | contradictory    13 -> not a function
+   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
+   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     7 | contradictory    28 -> not a function
+   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent    19 | contradictory    43 -> not a function
+-- target boundary
+   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
+   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     0 | contradictory    14 -> not a function
+   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
+   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     1 | contradictory    34 -> not a function
+   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     6 | contradictory    56 -> not a function
+-- target dim F
+   weekday (no id)                                         keys     7 | keys with >=2 records     6 (records  1748) | consistent     0 | contradictory     6 -> not a function
+   weekday,h (no id)                                       keys    22 | keys with >=2 records    14 (records  1740) | consistent     0 | contradictory    14 -> not a function
+   (id mod q, weekday[,h]) for q in [2, 3, 4, 6, 7, 8, 11, 12, 14, 16, 17, 21, 22, 24, 28, 33, 34, 37, 42, 44, 48, 49, 51, 56, 66, 68, 74, 77, 84, 88, 98]: functions found: none
+   id mod 7, weekday                                       keys    42 | keys with >=2 records    35 (records  1742) | consistent     1 | contradictory    34 -> not a function
+   id mod 7, weekday, h                                    keys    92 | keys with >=2 records    62 (records  1718) | consistent     3 | contradictory    59 -> not a function

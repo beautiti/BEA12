@@ -1,0 +1,32 @@
+[IN] certificate sha256 955447d6546d6f0d91fe473a7fd27b26e2d39708f5ce89bd14c3355d530c48d8 ; python 3.13.18 ; numpy 2.5.3
+[P1] proper faces enumerated from the incidence: 5812 ; f-vector [79, 465, 1224, 1775, 1476, 665, 128] ; certificate claims [79, 465, 1224, 1775, 1476, 665, 128]
+[I01] f-vector recomputed = certificate f-vector: [79, 465, 1224, 1775, 1476, 665, 128] = [79, 465, 1224, 1775, 1476, 665, 128] : PASS
+[I02] Euler-Poincare for a 7-polytope: f0 - f1 + f2 - f3 + f4 - f5 + f6: 2 = 2 : PASS
+[I03] incidence closure: sum over facets of |vertices| = sum over vertices of |facets|: 2245 = 2245 : PASS
+[I04] handshake on the edge graph: sum of vertex degrees = 2 |E|: 930 = 930 : PASS
+[I05] edges in the certificate = 1-faces from the incidence: 465 = 465 : PASS
+[I06] |Delta| = C(37,6): 2324784 = 2324784 : PASS
+[I07] |D| = 7 C(37,6) (pairs (x, C)): 16273488 = 16273488 : PASS
+[D1] enumeration time 6s
+[I08] |S| = |Phi(D)| = C(37,7) - C(30,7) + 7 C(36,5): 10898616 = 10898616 : PASS
+[I09] sum over m in S of f(m) = |D|: 16273488 = 16273488 : PASS
+[I10] sum over cells j of |D_j| = |D|: 16273488 = 16273488 : PASS ; |D_j| = {0: 9990681, 1: 4836714, 2: 1268583, 3: 167308, 4: 9983, 5: 218, 6: 1}
+[I11] |D_dup| (pairs with C in x) = 7 C(36,5): 2638944 = 2638944 : PASS
+[D2] fibre sizes over S: {1: 6795369, 2: 2992626, 3: 959175, 4: 142100, 5: 9135, 6: 210, 7: 1}
+[I12] S_dup = {m : an inner coordinate m_1..m_6 is 0} and f = 1 on S_dup: 2638944 = 2638944 : PASS
+[I13] |S_dup| = |D_dup| (S_dup has fibres of size 1): 2638944 = 2638944 : PASS
+[I14] |S_dup| + sum_r |S_r| = |S|: 10898616 = 10898616 : PASS ; |S_r| (r = fibre size off S_dup) = {1: 4156425, 2: 2992626, 3: 959175, 4: 142100, 5: 9135, 6: 210, 7: 1}
+[I15] |S_dup| + sum_r r |S_r| = |D|: 16273488 = 16273488 : PASS
+[D3] facet evaluation time 32s
+[I16] every m in S satisfies all 128 inequalities (S ⊆ P_128): 10898616 = 10898616 : PASS
+[I17] S_dup ∩ int(P_128) = ∅ (every m in S_dup lies on a facet): points of S_dup with no tight facet: 0 = 0 : PASS
+[D4] carrier faces of S (faces of P_128 whose relative interior contains >= 1 point of S, incl. P_128 itself): 954 ; by face dimension {0: 79, 1: 218, 2: 285, 3: 223, 4: 110, 5: 32, 6: 6, 7: 1}
+[D5] stratification of S by dim F(m): {0: 79, 1: 3273, 2: 47119, 3: 307199, 4: 985695, 5: 1718866, 6: 3147665, 7: 4688720}
+[I18] sum over carrier faces of |S ∩ relint F| = |S|: 10898616 = 10898616 : PASS
+[I19] Ehrhart: interior lattice points of P_128 = (-1)^7 L(-1) = h*_7: 4688720 = 4688720 : PASS ; 4688720 from 2_verify_certificate.txt [N2]
+[I20] Ehrhart: sum h* = normalized volume: 33693524850 = 33693524850 : PASS
+[I21] Ehrhart: h*_1 = L(1) - (d + 1) = |S| - 8: 10898608 = 10898608 : PASS
+[I22] triangulation: sum of |det| over 2,915 simplices = normalized volume: 33693524850 = 33693524850 : PASS
+[I23] lattice points of Q = 36Delta_7 = C(43,7): 32224114 = 32224114 : PASS
+[I24] relative-interior decomposition of Q: sum_q C(8,q) C(35,q-1) = C(43,7): 32224114 = 32224114 : PASS
+[L] ledger: 24 PASS of 24

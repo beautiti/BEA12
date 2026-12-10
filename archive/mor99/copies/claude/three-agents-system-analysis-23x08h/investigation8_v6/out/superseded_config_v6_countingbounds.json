@@ -1,0 +1,47 @@
+{
+ "_doc": "Investigation 8 v6: pure geometric-algebraic decision on time coupling (domain XI), owner's instruction of 2026-11-21. Sigma_N is OUTSIDE the decision (unlike v2 and v5). Every decision is exact (integers, Fractions, cddlib-GMP).",
+ "population": "S11, N = 1,749 (states identical to investigation8_v4/out/01_states.csv)",
+ "time_coordinates": "(phi_n, phi_{n+1}, floor(h_{n+1}/7)); identity h_{n+1} = (phi_{n+1} - phi_n) mod 7 + 7 floor(h/7); the 7 transitions with h >= 7 isolated explicitly",
+ "scopes": {
+  "B_state": "states m_n grouped by phi_n (cyclic modulation)",
+  "B_arrival": "arrival states m_{n+1} grouped by the transition class",
+  "B_step": "step vectors v_n = m_{n+1} - m_n in V_0 grouped by the transition class",
+  "B_theta": "next value (j, d, f, inner of m_{n+1}) given the state context (j_n, d_n) and the transition class",
+  "C_feedback": "departure states m_n grouped by the next time coordinate (phi_{n+1}, floor(h/7)) within the same phi_n: the state constrains the next time coordinate",
+  "A_operator": "time-free transition constraint (case A excludes any operator F linking consecutive states)"
+ },
+ "constraint_types": {
+  "universal_facet": "every member of a class lies on facet F of P_128 (hereditary)",
+  "universal_value": "every member of a class has the same order value (j, f or inner) (hereditary)",
+  "exclusive_item": "an item (facet, minimal face, face dimension, j, f, inner, step sign pattern, cell or face transition) is occupied only by one class (non-hereditary: checked in each of the 4 blocks)",
+  "separation": "an integer hyperplane strictly separates two classes (hereditary); its absence is exactly equivalent to intersecting convex hulls",
+  "inclusion": "conv(E_a) is contained in conv(E_b) (non-hereditary: checked in each block)",
+  "cone": "the step vectors of a class lie in a closed half-space of V_0, i.e. their cone is not all of V_0 (hereditary)",
+  "theta_absent": "given state context s and class c, a next value present after s is never reached under c (hereditary)",
+  "trans_absent": "a transition a -> b of an order or lattice feature never occurs (time-free, hereditary)"
+ },
+ "counting_bound": {
+  "_doc": "exact upper bound on the fraction of labelings of the same point set (same class sizes) that exhibit the constraint; deterministic combinatorics, no sampling",
+  "universal": "C(N_F, n) / C(N, n)",
+  "exclusive": "C(n_c, k) / C(N, k)",
+  "separation": "min(1, 2 sum_{k<=d} C(n-1, k) / C(n, n_a)), d = affine dimension of the union (Cover's bound, valid for every configuration)",
+  "inclusion": "C(n - f0, n_a) / C(n, n_a), f0 = vertices of conv(E_a u E_b)",
+  "cone": "exact count over the 2^n orientations of the steps (n <= 16), otherwise 2 sum_{k<r} C(n-1, k) / 2^n",
+  "theta_absent": "C(N_s - K_sv, k_sc) / C(N_s, k_sc)",
+  "trans_absent_aa": "C(N - k + 1, k) / C(N, k)",
+  "trans_absent_ab": "sum_i (-1)^i (N-i)! k_a! k_b! / ((k_a-i)! (k_b-i)! i! N!)"
+ },
+ "decision": {
+  "epsilon_family": "1/1000",
+  "rule": "a constraint counts iff it holds on the whole sequence, (bound x number of instances in its family) <= epsilon_family, and, if non-hereditary, it holds in every block where it is defined",
+  "case_A": "no counted constraint in any scope",
+  "case_B": "a counted constraint in a B scope and none in C_feedback",
+  "case_C": "a counted constraint in C_feedback (the next time coordinate depends on the state)",
+  "operator_only": "counted constraints only in A_operator: not case A (operator F) but no time dependence",
+  "epsilon_is_an_owner_decision": true
+ },
+ "blocks": 4,
+ "set_invariants_excluded": ["I(S_n; S_n+1) = log2(1748)", "RR", "overall supports and overall distributions of |T|, dim, class, j, f"],
+ "order_only": ["j", "f", "inner (C in x)"],
+ "lattice_dependent": ["m", "P_128 facets and faces", "face dimension", "step vectors and their signs", "hulls, separations, cones"]
+}

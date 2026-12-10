@@ -1,0 +1,941 @@
+{
+ "regime": "S4",
+ "n": 230,
+ "transitions": 229,
+ "linear_Fp": {
+  "2": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "3": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "5": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "7": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "11": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "13": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "17": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "19": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "23": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "29": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "31": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "37": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "41": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "43": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "47": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  },
+  "53": {
+   "static_kernel_dim": 0,
+   "transition_kernel_dim": 0,
+   "rows": 229,
+   "dynamic_relation": false
+  }
+ },
+ "linear_complexity": {
+  "C": {
+   "2": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "3": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "5": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "7": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "11": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "13": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "17": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "19": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "23": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "29": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "31": {
+    "L": 116,
+    "N": 230,
+    "N-2L": -2,
+    "law_candidate(2L<N)": false
+   },
+   "37": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "41": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "43": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "47": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "53": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   }
+  },
+  "sumx": {
+   "2": {
+    "L": 114,
+    "N": 230,
+    "N-2L": 2,
+    "law_candidate(2L<N)": true,
+    "ctrl_rotations": 226,
+    "ctrl_max_excess": 6,
+    "ctrl_rotations_with_excess_ge_observed": 26,
+    "verdict": "split artifact (rotations reach the same excess)"
+   },
+   "3": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "5": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "7": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "11": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "13": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "17": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "19": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "23": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "29": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "31": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "37": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "41": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "43": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "47": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "53": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   }
+  },
+  "x1": {
+   "2": {
+    "L": 114,
+    "N": 230,
+    "N-2L": 2,
+    "law_candidate(2L<N)": true,
+    "ctrl_rotations": 226,
+    "ctrl_max_excess": 8,
+    "ctrl_rotations_with_excess_ge_observed": 29,
+    "verdict": "split artifact (rotations reach the same excess)"
+   },
+   "3": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "5": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "7": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "11": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "13": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "17": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "19": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "23": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "29": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "31": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "37": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "41": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "43": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "47": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "53": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   }
+  },
+  "x2": {
+   "2": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "3": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "5": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "7": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "11": {
+    "L": 116,
+    "N": 230,
+    "N-2L": -2,
+    "law_candidate(2L<N)": false
+   },
+   "13": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "17": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "19": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "23": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "29": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "31": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "37": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "41": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "43": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "47": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "53": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   }
+  },
+  "x3": {
+   "2": {
+    "L": 114,
+    "N": 230,
+    "N-2L": 2,
+    "law_candidate(2L<N)": true,
+    "ctrl_rotations": 226,
+    "ctrl_max_excess": 12,
+    "ctrl_rotations_with_excess_ge_observed": 42,
+    "verdict": "split artifact (rotations reach the same excess)"
+   },
+   "3": {
+    "L": 116,
+    "N": 230,
+    "N-2L": -2,
+    "law_candidate(2L<N)": false
+   },
+   "5": {
+    "L": 116,
+    "N": 230,
+    "N-2L": -2,
+    "law_candidate(2L<N)": false
+   },
+   "7": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "11": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "13": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "17": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "19": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "23": {
+    "L": 116,
+    "N": 230,
+    "N-2L": -2,
+    "law_candidate(2L<N)": false
+   },
+   "29": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "31": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "37": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "41": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "43": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "47": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "53": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   }
+  },
+  "x4": {
+   "2": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "3": {
+    "L": 116,
+    "N": 230,
+    "N-2L": -2,
+    "law_candidate(2L<N)": false
+   },
+   "5": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "7": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "11": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "13": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "17": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "19": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "23": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "29": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "31": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "37": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "41": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "43": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "47": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "53": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   }
+  },
+  "x5": {
+   "2": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "3": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "5": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "7": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "11": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "13": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "17": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "19": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "23": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "29": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "31": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "37": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "41": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "43": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "47": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "53": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   }
+  },
+  "x6": {
+   "2": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "3": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "5": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "7": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "11": {
+    "L": 116,
+    "N": 230,
+    "N-2L": -2,
+    "law_candidate(2L<N)": false
+   },
+   "13": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "17": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "19": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "23": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "29": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "31": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "37": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "41": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "43": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "47": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   },
+   "53": {
+    "L": 115,
+    "N": 230,
+    "N-2L": 0,
+    "law_candidate(2L<N)": false
+   }
+  }
+ },
+ "bm_law_candidates": [
+  [
+   "sumx",
+   2,
+   114,
+   230,
+   "split artifact (rotations reach the same excess)"
+  ],
+  [
+   "x1",
+   2,
+   114,
+   230,
+   "split artifact (rotations reach the same excess)"
+  ],
+  [
+   "x3",
+   2,
+   114,
+   230,
+   "split artifact (rotations reach the same excess)"
+  ]
+ ],
+ "periodicity": {
+  "C": [
+   null,
+   null
+  ],
+  "x": [
+   null,
+   null
+  ],
+  "xC": [
+   null,
+   null
+  ]
+ },
+ "dz_modK_equals_dC_modK": 229,
+ "drank_mod_binom_distinct": 229,
+ "drank_repeated_values": 0
+}

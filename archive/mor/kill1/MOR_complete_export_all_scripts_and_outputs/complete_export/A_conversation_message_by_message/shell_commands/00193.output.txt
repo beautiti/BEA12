@@ -1,0 +1,10 @@
+140:    def rg_(v_, ctx, asize_, warm=0, base=None):
+141:        return rule_gain(v_, ctx * nreg + reg if nreg > 1 else ctx, asize_, warm=warm, base=base)
+149:        for rule, ctx in periodic_family(c, pmax): rec(f"2.2_periodic_{clk}", rule, rg_(v, ctx, asize, base=base)[0])
+150:        for rule, ctx in crt_family(c, pmax): rec(f"2.4_crt_{clk}", rule, rg_(v, ctx, asize, base=base)[0])
+156:    for rule, ctx in week_slot_family(C, W // 2): rec("2.2_periodic_c3", rule, rg_(v, ctx, asize, base=base)[0])
+170:    for rule, ctx in rotation_family(C["c1_day"]): rec("2.6_rotation_c4", rule, rg_(v, ctx, asize, base=base)[0])
+189:    for rule, ctx in calendar_family(data, C): rec("2.9_calendar_c5", rule, rg_(v, ctx, asize, base=base)[0])
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+UnboundLocalError: cannot access local variable 'rule_gain' where it is not associated with a value

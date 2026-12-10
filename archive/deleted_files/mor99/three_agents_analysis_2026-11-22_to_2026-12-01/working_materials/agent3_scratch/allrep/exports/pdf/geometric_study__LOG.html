@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>geometric_study__LOG</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1 id="יומן-רישום-ומעקב-geometric_study">יומן רישום ומעקב —
+geometric_study</h1>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>תאריך (UTC)</th>
+<th>פעולה</th>
+<th>תוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2026-11-21</td>
+<td>קיבלתי 9 קבצים שהועלו (לכל אחד קידומת מזהה של העלאה)</td>
+<td>4 סקריפטים, 4 פלטים, קובץ config אחד</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2026-11-21</td>
+<td>קראתי את כל 9 הקבצים. את <code>4_time_layer.txt</code> (680KB) קראתי
+במלואו בחלק הדוח (שורות 1–523). חלק הטבלאות (CSV: states, transitions,
+face_transitions) נבדק לפי מבנה בלבד</td>
+<td>נקרא</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2026-11-21</td>
+<td>יצרתי את התיקייה הראשית <code>geometric_study/</code>, ששמה תואם את
+הנתיבים שהסקריפטים מצפים להם
+(<code>python3 -I geometric_study/N_*.py</code> מהשורש)</td>
+<td>נוצרה</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2026-11-21</td>
+<td>העתקתי את הקבצים לתיקייה בשמותיהם המקוריים, בלי קידומת ההעלאה</td>
+<td>9 קבצים</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>2026-11-21</td>
+<td>חישבתי SHA-256 ובדקתי את שרשרת המשמורת (ראו טבלה בהמשך)</td>
+<td><strong>תואם</strong></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>2026-11-21</td>
+<td>ניתחתי כל זוג של קוד ופלט וכתבתי <code>SUMMARY.md</code></td>
+<td>נכתב</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>2026-11-21</td>
+<td>בדקתי בדיקה מתמטית משלימה (משפטי Wendel ו-Cover) של כלל ההחלטה בסעיף
+4.9</td>
+<td>ממצא מתודולוגי, מפורט בסעיף ה’ של <code>SUMMARY.md</code></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>2026-11-21</td>
+<td>ביצעתי commit ו-push לענף
+<code>claude/fervent-bell-fnpcy4</code></td>
+<td>ראו git log</td>
+</tr>
+</tbody>
+</table>
+<h2 id="שרשרת-משמורת-sha-256">שרשרת משמורת (SHA-256)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>קובץ</th>
+<th>sha256</th>
+<th>מאומת מול</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1_hull_certificate.json</td>
+<td><code>955447d6…c48d8</code></td>
+<td>הערך שמצוטט בשורה 1 של <code>2_verify_certificate.txt</code> ובשורה
+2 של <code>4_time_layer.txt</code>: <strong>זהה</strong></td>
+</tr>
+<tr class="even">
+<td>config.json</td>
+<td><code>2872dc51…ccbc0</code></td>
+<td>הערך שמצוטט בשורה 1 של <code>4_time_layer.txt</code>:
+<strong>זהה</strong></td>
+</tr>
+<tr class="odd">
+<td>R1/data/jspreadsheet.xlsx</td>
+<td><code>92ef2eb4…4c3a</code> (לפי הפלטים)</td>
+<td><strong>הקובץ לא הועלה</strong>. הערך זהה בפלטים 2, 3 ו-4</td>
+</tr>
+<tr class="even">
+<td>1_hull_certificate.py</td>
+<td><code>450d342c…a567</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>2_verify_certificate.py</td>
+<td><code>467c83ea…6fb6de</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2_verify_certificate.txt</td>
+<td><code>6815aed3…2571</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>3_space_identity.py</td>
+<td><code>46aeb1d1…13956</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>3_space_identity.txt</td>
+<td><code>4068c678…c4d7</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>4_time_layer.py</td>
+<td><code>218dea39…926703</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>4_time_layer.txt</td>
+<td><code>fd623915…6f6ec</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="פערים-ידועים">פערים ידועים</h2>
+<ul>
+<li>קובץ הנתונים <code>R1/data/jspreadsheet.xlsx</code> לא נמצא במאגר,
+ולכן אי אפשר להריץ מחדש את סקריפטים 2 (בשורה 17 שלו), 3 ו-4. הסקריפטים
+<strong>לא הורצו מחדש</strong> בסשן הזה, והניתוח נשען על הפלטים
+שהועלו.</li>
+<li>סקריפט 1 לא מייצר קובץ <code>.txt</code>. היומן שלו שמור בתוך ה-JSON
+תחת המפתח <code>"log"</code>.</li>
+</ul>
+</body>
+</html>

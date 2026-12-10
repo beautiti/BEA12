@@ -1,0 +1,19 @@
+=== Q8 LATTICE STRUCTURE ===
+affine lattice {s in Z^7: sum = 31} = (31,0,..,0) + A6; Gram matrix of basis e_i - e_(i+1):
+[[ 2 -1  0  0  0  0]
+ [-1  2 -1  0  0  0]
+ [ 0 -1  2 -1  0  0]
+ [ 0  0 -1  2 -1  0]
+ [ 0  0  0 -1  2 -1]
+ [ 0  0  0  0 -1  2]]
+det = 7 ; dimension = 6
+points by number z of nonzero coordinates (brute force, formula C(7,z)C(30,z-1)): {1: (7, 7), 2: (630, 630), 3: (15225, 15225), 4: (142100, 142100), 5: (575505, 575505), 6: (997542, 997542), 7: (593775, 593775)}
+move graph s -> s+e_i-e_j: degree 6z(s); edges 40,903,632; formula 21*C(36,6) = 40,903,632
+order x<=y componentwise; meet/join = min/max; closed on all 1,528,626 observed pairs: True
+distributivity exhaustive on L(6,4) (9,261,000 triples): violations 0
+colex rank is a linear extension of the order (observed comparable pairs): True ; comparable pairs: 516111
+|L(6,31)| = 2,324,784; |L x chain(7)| = 16,273,488; two copies (W) = 32,546,976
+
+>> Δ הוא קבוצת נקודות השריג של הסימפלקס 31·Δ₆: קוסט של סריג השורשים A₆, ממד 6, det(Gram) = 7, 7 קודקודים, 593,775 נקודות פנימיות; גרף הצעדים s → s + e_i − e_j עם 40,903,632 קשתות.
+>> מבנה הסדר: x ≤ y רכיב־רכיב הוא הסריג הדיסטריבוטיבי L(6,31) (|L| = 2,324,784), meet/join = min/max (סגור על כל הזוגות הנצפים: כן; דיסטריבוטיביות: 0 הפרות); דירוג colex הוא הרחבה לינארית שלו (כן).
+>> על D = Δ × [7] × W: רק Δ הוא סריג סימפלקס. [7] היא שרשרת, W קבוצה של 2 נקודות בלי סדר. לכן D = שני עותקים זרים של L(6,31) × שרשרת(7), כל אחד בגודל 16,273,488, סה״כ 32,546,976.

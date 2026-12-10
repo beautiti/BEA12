@@ -1,0 +1,325 @@
+From aefd34101ca609e5c1df0c1f674eafe47cf13c1d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 16:10:38 +0000
+Subject: [PATCH 15/20] Tomi1 completion work in progress (snapshot while agent
+ runs)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel/Tomi1/computations/c8_control.py        |  27 ++++
+ angel/Tomi1/computations/c8_control_out.txt   |   6 +
+ angel/Tomi1/computations/c8_mealy.py          | 131 ++++++++++++++++++
+ .../computations/c8_reset_first_steps.py      |   9 ++
+ .../computations/c8_reset_first_steps_out.txt |  18 +++
+ angel/Tomi1/computations/c8_rupcheck          | Bin 0 -> 17304 bytes
+ angel/Tomi1/computations/c8_rupcheck.c        |  66 +++++++++
+ 7 files changed, 257 insertions(+)
+ create mode 100644 angel/Tomi1/computations/c8_control.py
+ create mode 100644 angel/Tomi1/computations/c8_control_out.txt
+ create mode 100644 angel/Tomi1/computations/c8_mealy.py
+ create mode 100644 angel/Tomi1/computations/c8_reset_first_steps.py
+ create mode 100644 angel/Tomi1/computations/c8_reset_first_steps_out.txt
+ create mode 100755 angel/Tomi1/computations/c8_rupcheck
+ create mode 100644 angel/Tomi1/computations/c8_rupcheck.c
+
+diff --git a/angel/Tomi1/computations/c8_control.py b/angel/Tomi1/computations/c8_control.py
+new file mode 100644
+index 0000000..3d13cd6
+--- /dev/null
++++ b/angel/Tomi1/computations/c8_control.py
+@@ -0,0 +1,27 @@
++# tomi1 c8 control: replace S11 outputs by those of a planted 3-state Mealy machine (input v0), with resets
++import sys,json; sys.path.insert(0,'.')
++from c8_mealy import *
++from pysat.solvers import Cadical153
++R=load(sys.argv[1],sys.argv[2])
++for mode in ('S11','S11_reset'):
++    blocks=blocks_of(R,mode)
++    import copy; blocks=copy.deepcopy(blocks)
++    for B in blocks:
++        q=0
++        for i in range(len(B)-1):
++            a=inp(B[i],B[i+1],'v0'); x=(hash(a[0])%5+a[1]) if False else (['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].index(a[0])*3+a[1])
++            B[i+1]['C']=1+((q*5+x)%7); q=(q+x)%3
++    for k in (2,3):
++        cls,nv,meta=encode(blocks,k,'v0'); s=Cadical153(bootstrap_with=cls); r=s.solve()
++        extra=verify_model(s.get_model(),meta,k,blocks,'v0') if r else ''
++        print(mode,"planted 3-state machine: k =",k,"SAT" if r else "UNSAT",extra)
++# free-start control: planted machine, every block starts in a different state; k=3 must be SAT in mode S11_free
++blocks=copy.deepcopy(blocks_of(R,'S11_free'))
++for bi,B in enumerate(blocks):
++    q=bi%3
++    for i in range(len(B)-1):
++        a=inp(B[i],B[i+1],'v0'); x=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].index(a[0])*3+a[1]
++        B[i+1]['C']=1+((q*5+x)%7); q=(q+x)%3
++for k in (2,3):
++    cls,nv,meta=encode(blocks,k,'v0',free=True); s=Cadical153(bootstrap_with=cls); r=s.solve()
++    print("S11_free planted (block-dependent start): k =",k,"SAT" if r else "UNSAT",verify_model(s.get_model(),meta,k,blocks,'v0',True) if r else '')
+diff --git a/angel/Tomi1/computations/c8_control_out.txt b/angel/Tomi1/computations/c8_control_out.txt
+new file mode 100644
+index 0000000..380a06f
+--- /dev/null
++++ b/angel/Tomi1/computations/c8_control_out.txt
+@@ -0,0 +1,6 @@
++S11 planted 3-state machine: k = 2 UNSAT 
++S11 planted 3-state machine: k = 3 SAT (1748, 1748, 3)
++S11_reset planted 3-state machine: k = 2 UNSAT 
++S11_reset planted 3-state machine: k = 3 SAT (1741, 1741, 3)
++S11_free planted (block-dependent start): k = 2 UNSAT 
++S11_free planted (block-dependent start): k = 3 SAT (1741, 1741, 3)
+diff --git a/angel/Tomi1/computations/c8_mealy.py b/angel/Tomi1/computations/c8_mealy.py
+new file mode 100644
+index 0000000..76e0f55
+--- /dev/null
++++ b/angel/Tomi1/computations/c8_mealy.py
+@@ -0,0 +1,131 @@
++# tomi1 c8_mealy.py: exact SAT encoding "is there a Mealy machine with k states consistent with the data".
++# Trajectories = list of blocks; every block starts in the reset state q0 = 0 (modes *_free: only the first block;
++# later blocks start in an arbitrary state, i.e. the gap erases memory but does not force a common start state).
++# Step i of a block reads input a_i and emits output C_{i+1}.
++# Variables: T(q,a,q') transition, O(q,a,c) output, S(p,q) state at position p, U(p,q) "q used at a position <= p".
++# Clauses: at-most-one T per (q,a); at-most-one O per (q,a); exactly-one S per position;
++#   S(p,q) & T(q,a,q') -> S(p+1,q');  S(p,q) & S(p+1,q') -> T(q,a,q');  S(p,q) -> O(q,a,c_out);
++#   reset: S(start of block, 0);
++#   symmetry breaking by first appearance over the global position order (sound: rename states by first use):
++#   S(p,q) -> U(p-1,q-1) for q>=1;  U(p,q) -> U(p-1,q) | S(p,q).
++# UNSAT => no such machine for this k (and for every smaller k: unused states are allowed).
++import sys,csv,json,time,datetime,gzip,os
++from pysat.solvers import Cadical153
++from itertools import combinations
++def load(data,t6):
++    rows=list(csv.DictReader(open(data))); rows.sort(key=lambda r:r['date'])
++    D=datetime.date.fromisoformat; WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
++    R=[]
++    for i,r in enumerate(rows):
++        R.append(dict(date=r['date'],seg=r['segment'],C=int(r['Abc']),wd=WD[D(r['date']).weekday()],
++                      h=(D(r['date'])-D(rows[i-1]['date'])).days if i else None))
++    T6=list(csv.DictReader(open(t6,encoding='utf-8-sig')))
++    s11=[r for r in R if r['seg']=='S11']
++    for n,t in enumerate(T6):
++        assert t['date_n']==s11[n]['date']; s11[n+1]['cls']=t['cls_n1']
++    return R
++def blocks_of(R,mode):
++    if mode=='global': return [R]
++    if mode=='per_segment_reset':
++        out=[];cur=[R[0]]
++        for a,b in zip(R,R[1:]):
++            if a['seg']!=b['seg']: out.append(cur);cur=[b]
++            else: cur.append(b)
++        return out+[cur]
++    if mode.startswith('seg:'):
++        return [[r for r in R if r['seg']==mode[4:]]]
++    S=[r for r in R if r['seg']=='S11']
++    if mode=='S11': return [S]
++    if mode=='S11_free': return blocks_of(R,'S11_reset')
++    if mode=='per_segment_free': return blocks_of(R,'per_segment_reset')
++    if mode.startswith('S11_reset'):
++        out=[];cur=[S[0]]
++        for b in S[1:]:
++            if b['h']>=7: out.append(cur);cur=[b]
++            else: cur.append(b)
++        out.append(cur)
++        if mode=='S11_reset': return out
++        return [out[int(mode.split(':')[1])]]
++    raise ValueError(mode)
++def inp(prev,nxt,variant):
++    if variant=='v0': return (prev['wd'],nxt['h'])                      # (phi_n, Delta_{n+1})
++    if variant=='v2': return (prev['wd'],nxt['wd'],nxt['h'],nxt['cls'])  # Hebrew calendar B
++    raise ValueError
++def encode(blocks,k,variant,free=False):
++    steps=[]; starts=[]; pos=0
++    for B in blocks:
++        starts.append(pos)
++        for i in range(len(B)-1): steps.append((pos+i,inp(B[i],B[i+1],variant),B[i+1]['C']))
++        pos+=len(B)
++    npos=pos
++    A=sorted(set(a for _,a,_ in steps),key=str); Ai={a:i for i,a in enumerate(A)}
++    Cs=sorted(set(c for _,_,c in steps)); Ci={c:i for i,c in enumerate(Cs)}
++    nA,nC=len(A),len(Cs); cnt=[0]
++    def nv(): cnt[0]+=1; return cnt[0]
++    T={(q,a,r):nv() for q in range(k) for a in range(nA) for r in range(k)}
++    O={(q,a,c):nv() for q in range(k) for a in range(nA) for c in range(nC)}
++    S={(p,q):nv() for p in range(npos) for q in range(k)}
++    U={(p,q):nv() for p in range(npos) for q in range(k)}
++    cls=[]
++    for q in range(k):
++        for a in range(nA):
++            for r1,r2 in combinations(range(k),2): cls.append([-T[q,a,r1],-T[q,a,r2]])
++            for c1,c2 in combinations(range(nC),2): cls.append([-O[q,a,c1],-O[q,a,c2]])
++    for p in range(npos):
++        cls.append([S[p,q] for q in range(k)])
++        for q1,q2 in combinations(range(k),2): cls.append([-S[p,q1],-S[p,q2]])
++    for s in (starts[:1] if free else starts): cls.append([S[s,0]])  # free: only the very first position is q0 (renaming); later block starts are arbitrary states
++    for p,a,c in steps:
++        a=Ai[a]; c=Ci[c]
++        for q in range(k):
++            cls.append([-S[p,q],O[q,a,c]])
++            for r in range(k):
++                cls.append([-S[p,q],-T[q,a,r],S[p+1,r]])
++                cls.append([-S[p,q],-S[p+1,r],T[q,a,r]])
++    for p in range(npos):
++        for q in range(k):
++            if q>=1: cls.append([-S[p,q]] + ([U[p-1,q-1]] if p>0 else []))
++            cls.append([-U[p,q],S[p,q]] + ([U[p-1,q]] if p>0 else []))
++    return cls,cnt[0],dict(T=T,O=O,S=S,A=A,Cs=Cs,steps=steps,starts=starts,npos=npos,nA=nA,nC=nC)
++def verify_model(model,meta,k,blocks,variant,free=False):
++    m=set(l for l in model if l>0)
++    delta={};out={}
++    for (q,a,r),v in meta['T'].items():
++        if v in m: delta[q,a]=r
++    for (q,a,c),v in meta['O'].items():
++        if v in m: out[q,a]=meta['Cs'][c]
++    Ai={a:i for i,a in enumerate(meta['A'])}; ok=0; tot=0; used=set()
++    startstate={}
++    for (p,q),v in meta['S'].items():
++        if v in m and p in meta['starts']: startstate[p]=q
++    for bi,B in enumerate(blocks):
++        q=startstate[meta['starts'][bi]] if free else 0; used.add(q)
++        for i in range(len(B)-1):
++            a=Ai[inp(B[i],B[i+1],variant)]; tot+=1
++            if out.get((q,a))==B[i+1]['C']: ok+=1
++            q=delta[q,a]; used.add(q)
++    return ok,tot,len(used)
++if __name__=='__main__':
++    data,t6,mode,variant,k,outdir=sys.argv[1:7]; k=int(k); proof=len(sys.argv)>7 and sys.argv[7]=='proof'
++    R=load(data,t6); blocks=blocks_of(R,mode)
++    free=mode.endswith('_free')
++    cls,nvars,meta=encode(blocks,k,variant,free)
++    tag=f"{mode.replace(':','_')}_{variant}_k{k}"
++    t0=time.time()
++    s=Cadical153(with_proof=proof,bootstrap_with=cls)
++    res=s.solve(); dt=time.time()-t0
++    info=dict(tag=tag,mode=mode,variant=variant,k=k,blocks=len(blocks),records=sum(len(b) for b in blocks),
++              transitions=len(meta['steps']),inputs=meta['nA'],outputs=meta['nC'],vars=nvars,clauses=len(cls),
++              result='SAT' if res else 'UNSAT',seconds=round(dt,1))
++    if res:
++        ok,tot,used=verify_model(s.get_model(),meta,k,blocks,variant,free)
++        info.update(witness_check=f"{ok}/{tot} outputs reproduced", states_used=used)
++    elif proof:
++        os.makedirs(outdir,exist_ok=True)
++        with open(f"{outdir}/{tag}.cnf","w") as f:
++            f.write(f"p cnf {nvars} {len(cls)}\n")
++            for c in cls: f.write(" ".join(map(str,c))+" 0\n")
++        with open(f"{outdir}/{tag}.drat","w") as f:
++            for line in s.get_proof(): f.write(line+"\n")
++        info.update(cnf=f"{tag}.cnf",drat=f"{tag}.drat")
++    print(json.dumps(info,ensure_ascii=False)); sys.stdout.flush()
+diff --git a/angel/Tomi1/computations/c8_reset_first_steps.py b/angel/Tomi1/computations/c8_reset_first_steps.py
+new file mode 100644
+index 0000000..dc65eba
+--- /dev/null
++++ b/angel/Tomi1/computations/c8_reset_first_steps.py
+@@ -0,0 +1,9 @@
++# tomi1 c8: first steps after each reset (q0 is the same state at every block start)
++import sys; sys.path.insert(0,'.')
++from c8_mealy import *
++R=load(sys.argv[1],sys.argv[2]); B=blocks_of(R,'S11_reset')
++for v in ('v0','v2'):
++    print("variant",v)
++    for b in B:
++        if len(b)>1: print("  block start",b[0]['date'],"first input",inp(b[0],b[1],v),"first output C =",b[1]['C'], "| second input",inp(b[1],b[2],v) if len(b)>2 else None,"output",b[2]['C'] if len(b)>2 else None)
++        else: print("  block start",b[0]['date'],"single record, no step")
+diff --git a/angel/Tomi1/computations/c8_reset_first_steps_out.txt b/angel/Tomi1/computations/c8_reset_first_steps_out.txt
+new file mode 100644
+index 0000000..b0d41b9
+--- /dev/null
++++ b/angel/Tomi1/computations/c8_reset_first_steps_out.txt
+@@ -0,0 +1,18 @@
++variant v0
++  block start 2011-03-05 first input ('Sat', 3) first output C = 3 | second input ('Tue', 4) output 1
++  block start 2020-04-25 single record, no step
++  block start 2020-05-02 first input ('Sat', 3) first output C = 1 | second input ('Tue', 2) output 3
++  block start 2020-10-20 first input ('Tue', 4) first output C = 3 | second input ('Sat', 3) output 3
++  block start 2023-10-24 first input ('Tue', 2) first output C = 1 | second input ('Thu', 5) output 6
++  block start 2025-06-21 single record, no step
++  block start 2025-06-28 first input ('Sat', 3) first output C = 6 | second input ('Tue', 2) output 5
++  block start 2026-03-07 first input ('Sat', 3) first output C = 6 | second input ('Tue', 2) output 7
++variant v2
++  block start 2011-03-05 first input ('Sat', 'Tue', 3, 'regular') first output C = 3 | second input ('Tue', 'Sat', 4, 'regular') output 1
++  block start 2020-04-25 single record, no step
++  block start 2020-05-02 first input ('Sat', 'Tue', 3, 'regular') first output C = 1 | second input ('Tue', 'Thu', 2, 'added') output 3
++  block start 2020-10-20 first input ('Tue', 'Sat', 4, 'regular') first output C = 3 | second input ('Sat', 'Tue', 3, 'regular') output 3
++  block start 2023-10-24 first input ('Tue', 'Thu', 2, 'replaced') first output C = 1 | second input ('Thu', 'Tue', 5, 'regular') output 6
++  block start 2025-06-21 single record, no step
++  block start 2025-06-28 first input ('Sat', 'Tue', 3, 'regular') first output C = 6 | second input ('Tue', 'Thu', 2, 'added') output 5
++  block start 2026-03-07 first input ('Sat', 'Tue', 3, 'regular') first output C = 6 | second input ('Tue', 'Thu', 2, 'added') output 7
+diff --git a/angel/Tomi1/computations/c8_rupcheck b/angel/Tomi1/computations/c8_rupcheck
+new file mode 100755
+index 0000000..853a404
+Binary files /dev/null and b/angel/Tomi1/computations/c8_rupcheck differ
+diff --git a/angel/Tomi1/computations/c8_rupcheck.c b/angel/Tomi1/computations/c8_rupcheck.c
+new file mode 100644
+index 0000000..e5528ad
+--- /dev/null
++++ b/angel/Tomi1/computations/c8_rupcheck.c
+@@ -0,0 +1,66 @@
++/* tomi1 c8_rupcheck.c: independent DRUP checker (RUP only, deletions ignored).
++   Ignoring deletions is sound: every kept clause is implied by the formula, so a lemma that is RUP
++   w.r.t. a superset of implied clauses is still implied. Verifies the empty clause is derived.
++   usage: c8_rupcheck formula.cnf proof.drat   exit 0 = VERIFIED UNSAT, 2 = FAIL */
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++static int nv=0; static int **cl=NULL; static int *clen=NULL; static long ncl=0,capcl=0;
++static int **wl; static int *wn,*wc; static signed char *val; static int *trail; static int tn=0;
++#define IDX(l) ((l)>0?2*(l):2*(-(l))+1)
++static void addw(int lit,int c){int i=IDX(lit); if(wn[i]==wc[i]){wc[i]=wc[i]?2*wc[i]:4; wl[i]=realloc(wl[i],wc[i]*sizeof(int));} wl[i][wn[i]++]=c;}
++static int v(int l){int x=val[abs(l)]; return l>0?x:-x;}
++static void set(int l){val[abs(l)]=l>0?1:-1; trail[tn++]=l;}
++static int propagate(int qh){ /* returns 1 on conflict */
++  while(qh<tn){int l=-trail[qh++]; int i=IDX(l); int j=0;
++    for(int k=0;k<wn[i];k++){int c=wl[i][k]; int *C=cl[c]; int n=clen[c];
++      if(C[0]==l){C[0]=C[1];C[1]=l;}
++      if(v(C[0])==1){wl[i][j++]=c;continue;}
++      int f=0; for(int m=2;m<n;m++) if(v(C[m])!=-1){C[1]=C[m];C[m]=l;addw(C[1],c);f=1;break;}
++      if(f) continue;
++      wl[i][j++]=c;
++      if(v(C[0])==-1){for(k++;k<wn[i];k++) wl[i][j++]=wl[i][k]; wn[i]=j; return 1;}
++      set(C[0]);
++    }
++    wn[i]=j;}
++  return 0;}
++static int *units=NULL; static long nun=0,capun=0; static int topconf=0;
++static void addclause(int *L,int n){
++  if(ncl==capcl){capcl=capcl?2*capcl:1024; cl=realloc(cl,capcl*sizeof(int*)); clen=realloc(clen,capcl*sizeof(int));}
++  cl[ncl]=malloc((n>0?n:1)*sizeof(int)); memcpy(cl[ncl],L,n*sizeof(int)); clen[ncl]=n;
++  if(n==0) topconf=1;
++  else if(n==1){ if(nun==capun){capun=capun?2*capun:1024;units=realloc(units,capun*sizeof(int));} units[nun++]=ncl; }
++  else {addw(cl[ncl][0],ncl); addw(cl[ncl][1],ncl);}
++  ncl++;}
++static int base; /* trail size after top-level units */
++static int toplevel(){ for(long u=0;u<nun;u++){int l=cl[units[u]][0]; if(v(l)==-1) return 1; if(v(l)==0) set(l);} return propagate(0);}
++static int readlits(FILE*f,int*buf,int*isdel,int*eof){int n=0,x,c; *isdel=0;
++  while((c=fgetc(f))!=EOF){ if(c=='c'||c=='p'){while((c=fgetc(f))!=EOF&&c!='\n');continue;} if(c=='d'){*isdel=1;continue;} if(c==' '||c=='\n'||c=='\r'||c=='\t')continue; ungetc(c,f); break;}
++  if(c==EOF){*eof=1;return 0;}
++  while(fscanf(f,"%d",&x)==1){ if(x==0) return n; buf[n++]=x; if(abs(x)>nv){fprintf(stderr,"var out of range %d\n",x);exit(3);} }
++  *eof=1; return n;}
++int main(int argc,char**argv){
++  FILE*f=fopen(argv[1],"r"); char line[256]; long hdr=0;
++  while(fgets(line,sizeof line,f)){ if(line[0]=='p'){sscanf(line,"p cnf %d %ld",&nv,&hdr);break;} }
++  wl=calloc(2*nv+4,sizeof(int*)); wn=calloc(2*nv+4,sizeof(int)); wc=calloc(2*nv+4,sizeof(int));
++  val=calloc(nv+2,1); trail=malloc((nv+2)*sizeof(int));
++  int *buf=malloc((nv+2)*sizeof(int)); int del,eof=0; long orig=0;
++  while(1){int n=readlits(f,buf,&del,&eof); if(eof&&n==0)break; addclause(buf,n); orig++; if(eof)break;}
++  fclose(f); printf("original clauses read: %ld (header %ld)\n",orig,hdr);
++  if(topconf||toplevel()){printf("VERIFIED: formula refuted at top level\n");return 0;}
++  base=tn;
++  FILE*p=fopen(argv[2],"r"); long checked=0,skipped=0; eof=0;
++  while(1){int n=readlits(p,buf,&del,&eof); if(eof&&n==0&&!del)break;
++    if(del){skipped++; if(eof)break; continue;}
++    /* RUP check */
++    int conf=0;
++    for(int i=0;i<n;i++){int l=buf[i]; if(v(l)==1){conf=1;break;} if(v(l)==0) set(-l);}
++    if(!conf) conf=propagate(base);
++    while(tn>base) val[abs(trail[--tn])]=0;
++    if(!conf){printf("FAIL: lemma %ld not RUP\n",checked);return 2;}
++    checked++;
++    if(n==0){printf("lemmas checked (RUP): %ld, deletions skipped: %ld\nVERIFIED: the empty clause is derived -> UNSATISFIABLE\n",checked,skipped);return 0;}
++    addclause(buf,n);
++    if(n==1){ if(v(buf[0])==0){set(buf[0]); if(propagate(base)){printf("lemmas checked (RUP): %ld\nVERIFIED: unit lemmas give top-level conflict -> UNSATISFIABLE\n",checked);return 0;} base=tn;} }
++    if(eof)break;}
++  printf("FAIL: empty clause not derived (lemmas checked %ld)\n",checked); return 2;}
+-- 
+2.43.0
+

@@ -1,0 +1,636 @@
+From 81ce6a12276010e769e372eb094a9e98d42d0eed Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Dec 2026 07:43:10 +0000
+Subject: [PATCH 07/64] =?UTF-8?q?mapping/gamma:=20=CE=93-35=20restated=20w?=
+ =?UTF-8?q?ith=20explicit=20populations=20(S11=20vs=20whole=20system),=20r?=
+ =?UTF-8?q?ecomputed=20from=20records;=20=CE=93-07=20populations?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/gamma/GAMMA_LEDGER.tsv           |   4 +-
+ mapping/gamma/TREE_1_GAMMA_CURRENT.md    |   4 +-
+ mapping/gamma/TREE_2_GAMMA_MILESTONES.md |   7 +-
+ mapping/gamma/code/ledger.py             |  14 ++
+ mapping/gamma/gamma_ledger.json          | 183 ++++++++++-------------
+ 5 files changed, 100 insertions(+), 112 deletions(-)
+
+diff --git a/mapping/gamma/GAMMA_LEDGER.tsv b/mapping/gamma/GAMMA_LEDGER.tsv
+index 78716bc..0b7084f 100644
+--- a/mapping/gamma/GAMMA_LEDGER.tsv
++++ b/mapping/gamma/GAMMA_LEDGER.tsv
+@@ -5,7 +5,7 @@ id	tree	node	type	status	claim	evidence(file:line)	quotes	conformance	note
+ Γ-04	1	Γ.2 מה אינו Γ: זהויות ומבנה סטטי	עובדה (שלילית-מתודולוגית)	מחושב	חוקי השימור SH1–SH4, גודל הקובץ הדחוס (985 בתים), המתאמים −0.47/−0.70 בהפרשים, וסימטריית סכומי השורות נובעים מהגדרת הקידודים ומ-D, ואינם מידע על המנוע הדינמי.	branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md:716 | branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md:713 | branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md:714	פסילת מונה מחזורי קבוע | 985 | -0.4728		הציטוט מסמן את סוף הרשימה בסעיף §17.2; הרשימה המלאה בשורות שלפניו
+ Γ-05	1	Γ.3 אי-אוטונומיות ותלות בזיכרון	עובדה	מחושב	5 ערכי x חוזרים בקובץ, וכל החמישה עם המשך שונה. לכן אין העתקה f: D → D ואין העתקה אוטונומית מסדר ראשון על x; חוק המעבר לא-אוטונומי או בעל זיכרון.	branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md:18 | branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md:19 | robot/06_LAWS_DEFINITIONS_S.md:673	| N05 | | | N06 | | אין העתקה f: D → D	עצמאי ממוסכמות הזמן: טענה על חזרות x בלבד	
+ Γ-06	1	Γ.4 משפחות העתקה שנשללו	נשלל	מחושב	תשע משפחות נשללו (DEFINITIONS §10): תמורת ערכים לפי מפתח (C_n, h_n, slot, id mod 7); אותו דבר על x ∪ {C}; תמורת פערים π ∈ Sym₇; ‏g_{n+1} = A·g_n + b מעל ℚ; ‏C_{n+1} ≡ aC_n + ch_n + e (mod K); רקורסיה ליניארית מעל GF(p); ‏y ≡ at + b (mod M); ‏y = F(N_A, t mod m); ‏C_{n+1} = f(C_n, h_n, slot).	robot/06_LAWS_DEFINITIONS_S.md:688 | branch_docs/Mor99/titi2/angel33/DEFINITIONS_AND_FORMULAS.md:217	מה לא נבדק:** הומומורפיזמים | | 9 | ‏`C_{n+1} = f(C_n, h_n, slot)`		
+-Γ-07	1	Γ.4 משפחות העתקה שנשללו	נשלל	מחושב	עם איפוס בכל פער: בכל 6 הבלוקים של S11 עם ≥ 6 רשומות, ובכל 20 מתוך 23 הבלוקים של S1–S11 — אין LCG, אין QCG (M > 2), אין אפינית מעל GF(2), אין אפינית על m מעל ℚ/GF(7)/GF(37), והסיבוכיות הליניארית של C היא ⌈n/2⌉. כוח הזיהוי הוכח בבקרות שתולות.	branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md:221 | branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md:45 | branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md:235	| P171 | | | N20 | | | P185 |	עומד ב-A1a (חיתוך בלוקים); עומד ב-R (לפי משטר)	
++Γ-07	1	Γ.4 משפחות העתקה שנשללו	נשלל	מחושב	עם איפוס בכל פער: בכל 6 הבלוקים של S11 עם ≥ 6 רשומות, ובכל המערכת: 20 מתוך 23 המקטעים עם ≥ 6 רשומות, מתוך 26 המקטעים המשולבים (משטר + הפסקה) של S1–S11 — אין LCG, אין QCG (M > 2), אין אפינית מעל GF(2), אין אפינית על m מעל ℚ/GF(7)/GF(37), והסיבוכיות הליניארית של C היא ⌈n/2⌉. כוח הזיהוי הוכח בבקרות שתולות.	branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md:221 | branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md:45 | branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md:235	| P171 | | | N20 | | | P185 |	עומד ב-A1a (חיתוך בלוקים); עומד ב-R (לפי משטר); אוכלוסיות: S11 = 6 מתוך 8 בלוקי זיכרון (אלה עם ≥ 6 רשומות); מערכת = 23 מתוך 26 מקטעים משולבים	
+ Γ-08	1	Γ.4 משפחות העתקה שנשללו	נשלל	מחושב	מכפלות מעוותות ומערכות פונקציות איטרטיביות: לכל מחלקת זמן b = (יום, יום, ⌊h/7⌋), לכל cls ולכל C_n — אין תמורה של [37] על x, אין אפינית על m, אין תמורת קואורדינטות של m; ‏C_{n+1} = F^{h_n}(C_n) עם F ∈ S₇ מסביר לכל היותר 293/1,748; ‏j_{n+1} אינו פונקציה של (j_n, לוח) או (j_n, C_n, לוח).	branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md:226 | branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md:234	| P176 | | | P184 |	נבדק על S11 כולו בלי חיתוך בלוקים (Tomi1 3ב); לא נבדק מחדש בתוך בלוקים	שלילה של פונקציה חסרת זיכרון לא תלויה באיפוס (N22), ולכן עומדת גם תחת A1a
+ Γ-09	1	Γ.4 משפחות העתקה שנשללו	נשלל	מחושב	אופרטורים אוטונומיים על 𝒳: ‏Rowmotion, ‏Promotion, ‏Dih₃₇ (0/1,748), ‏Sym₇ ושיקופי A₆ (מקסימום 1/1,748), יחסים ליניאריים מעל F_p ל-16 ראשוניים, מחזוריות טהורה (0 זוגות לכל lag ≤ 1,748); ‏295,724 חוקים אוטונומיים והיטלים בלי אף אחד ללא סתירה.	branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md:791 | branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md:793 | branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md:795 | branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md:240 | robot/06_LAWS_DEFINITIONS_S.md:692	Rowmotion ו-Promotion | יחסים ליניאריים מעל | מחזוריות טהורה | | P190 | | אופרטורים אוטונומיים	נבדק על 1,748 המעברים כולל 7 חוצי-בלוק; תוצאה של 0 התאמות נשארת 0 גם בתוך בלוקים	כל אופרטור אוטונומי נפסל מראש כי D1 דורש קלט זמן
+ Γ-10	1	Γ.4 משפחות העתקה שנשללו	נשלל	מוכח	ההעתקות חסרות הזיכרון (תועלת argmax על N_J1, 12 כללי בחירה בסיב, מפתחות לוח מחזוריים, id mod q) נשללות גם במודל עם איפוס בפערים, כי איפוס לא משנה פונקציה חסרת זיכרון.	branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md:47	| N22 |		
+@@ -33,7 +33,7 @@ id	tree	node	type	status	claim	evidence(file:line)	quotes	conformance	note
+ Γ-32	2	מ.2 מודלים שסותרים את A1a	הוחלף	שגוי לפי A1a	Path₁₇₄₉ כמסלול אחד (β₀ = 1) — שגוי. לפי A1a ‏β₀ = 8: שישה שבילים ושני צמתים בודדים.	robot/06_LAWS_DEFINITIONS_S.md:823	זה שגוי לפי A1a	נכשל בבדיקה A1	
+ Γ-33	2	מ.2 מודלים שסותרים את A1a	הוחלף	תקף רק למודל שנבדק	חסם תחתון של 519 מצבים (פלט C) ו-760 (פלט מלא) למכונת Mealy על כל 4,558 הרשומות כרצף אחד. המודל לא חותך בלוקים ומערבב 11 משטרים, ולכן החסם אינו חל על Γ כפי שהיא מוגדרת היום.	branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md:76 | branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md:78 | branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md:74	חסם תחתון של **519 מצבים** | כשהפלט הוא הרשומה המלאה | 4,558 הרשומות כרצף אחד	נכשל ב-A1 וב-R	
+ Γ-34	2	מ.2 מודלים שסותרים את A1a	הוחלף	פסול (AUDIT_77)	מכונה שמתאפסת למצב התחלה יחיד בכל בלוק 'מופרכת לכל מספר מצבים' (N17; גם LIMIT run2 עם הדוגמה 1972-01-04 / 1979-01-02). ההפרכה נכונה למודל, אבל המודל מתעלם מ-ρ_beg ∈ H_n, ולכן אינו שולל את Γ.	branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md:42 | branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md:80 | robot/audit77/audit_matrix.tsv:10 | branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt:3	| N17 | | מופרכת לכל מספר מצבים | t2_c1_mealy_reset.py | reset to one fixed initial state	נכשל ב-A1 (הגדרה 9.1)	
+-Γ-35	2	מ.2 מודלים שסותרים את A1a	שגוי	שגוי	'פירוק הבעיה ל-16 בלוקים' עבור סדרת S11 (15 הפסקות). 16 הוא מספר בלוקי הזמן בכל המערכת; ב-S11 יש 8 בלוקי זיכרון (7 הפסקות).	branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md:391 | robot/06_LAWS_DEFINITIONS_S.md:632	פירוק הבעיה ל-16 בלוקים | בלוקי זיכרון ב-S11	ערבוב בין רמת המערכת לרמת המשטר	
++Γ-35	2	מ.2 מודלים שסותרים את A1a	ערבוב אוכלוסיות	שגוי לאוכלוסייה שצוינה (B: חושב מחדש)	שורה 391 (§12, ממצאי הבעלים שהועתקו מילה במילה) קובעת שכל הפסקה של h ≥ 7 'מחלקת את S_{11} ל-16 בלוקים'. שורה 394 חוזרת על '16 הבלוקים'. האוכלוסייה שצוינה היא S11. עליה כל כלל נותן 7 הפסקות ו-8 בלוקים. המספר 16 נכון רק לאוכלוסייה אחרת: כל המערכת (4,558 רשומות), עם סף שתלוי במשטר (h ≥ 14 ב-S1–S7, h ≥ 7 ב-S8–S11). שם יש 15 הפסקות בתוך משטרים ולכן 16 בלוקי זמן, ועם 10 חילופי המשטר 26 מקטעים משולבים. לכן אין כאן שתי טענות נכונות על אוכלוסיות שונות: המספר של המערכת הוצמד ל-S11. titi2 כבר תיקן את זה בהערה (שורה 147).	branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md:391 | branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md:394 | branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md:147 | robot/06_LAWS_DEFINITIONS_S.md:630 | robot/06_LAWS_DEFINITIONS_S.md:631 | robot/06_LAWS_DEFINITIONS_S.md:632	ל-16 בלוקים | 16 הבלוקים | 8 בלוקים ולא 16 | בכל המערכת | **16** | S11: 8 | בלוקי זיכרון ב-S11	חישוב חוזר שלי מ-titi2 angel33/claude/out/records.csv: בכלל A1a, מערכת = 15 הפסקות בתוך משטר (16 בלוקים), 26 מקטעים משולבים, S11 = 7 הפסקות (8 בלוקים). בכלל אחיד h ≥ 7 על כל המערכת: 1,611 הפסקות, כי ב-S1–S7 מרווח של 7 ימים הוא שגרה. גם בכלל הזה S11 = 8	§12 הוא טקסט של הבעלים. נתונים גולמיים קודמים לו בסדר הסמכות, ו-06 §9.3 (גם הוא בניסוח הבעלים) מבחין בעצמו בין 16 למערכת לבין 8 ל-S11
+ Γ-36	2	מ.3 קבצים שנפסלו בביקורת	פסול	פסול (AUDIT_77)	c8_mealy.py של Tomi1: מכונה אחת ל-11 משטרים (R), איפוס רק בחילוף משטר (A1), קלט בלי hd ובלי מחלקה (Z3, CLS), ו-C מנותק מ-x. גם 50 מתוך 63 קובצי האוטומטים בקורפוס three_agents נפסלו (עיוורון לציר הזמן, רציפות בלי איפוס, ניתוק C מ-x).	robot/audit77/audit_matrix.tsv:4	c8_mealy.py	נכשל ב-Z3, CLS, R, A1, Ω	
+ Γ-37	2	מ.4 טענות שהוצגו בחוזקה יתרה	הוחלש	תוקן	'C ≤ x₄ ב-1,749/1,749' כממצא חזק: ב-1,743 רשומות זה מתקיים אוטומטית (x₄ ≥ 7 ≥ C); החסם נושא מידע רק ב-6 רשומות ב-S11 ומוציא 0.06% מ-Ω.	branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md:158	"‏C ≤ x₄ ב-1,749/1,749"		
+ Γ-38	2	מ.4 טענות שהוצגו בחוזקה יתרה	תוקן	תוקן	המספרים 23.955 ביט ו-41,706 ביט (robot 04 ג.1) חושבו על D_S11 אחרי M4 ולא על Ω_S11. הערכים הנכונים 23.9505 ו-41,698; ההחלטה L_max = 2,000 לא משתנה.	robot/06_LAWS_DEFINITIONS_S.md:696	23.9505		
+diff --git a/mapping/gamma/TREE_1_GAMMA_CURRENT.md b/mapping/gamma/TREE_1_GAMMA_CURRENT.md
+index 16933ec..29108db 100644
+--- a/mapping/gamma/TREE_1_GAMMA_CURRENT.md
++++ b/mapping/gamma/TREE_1_GAMMA_CURRENT.md
+@@ -36,9 +36,9 @@
+ - **נשלל / הוכח שלילית**
+   - **Γ-06** [נשלל · מחושב] תשע משפחות נשללו (DEFINITIONS §10): תמורת ערכים לפי מפתח (C_n, h_n, slot, id mod 7); אותו דבר על x ∪ {C}; תמורת פערים π ∈ Sym₇; ‏g_{n+1} = A·g_n + b מעל ℚ; ‏C_{n+1} ≡ aC_n + ch_n + e (mod K); רקורסיה ליניארית מעל GF(p); ‏y ≡ at + b (mod M); ‏y = F(N_A, t mod m); ‏C_{n+1} = f(C_n, h_n, slot).  
+     מקור: [`06_LAWS_DEFINITIONS_S.md:688`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L688), [`DEFINITIONS_AND_FORMULAS.md:217`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/DEFINITIONS_AND_FORMULAS.md#L217)
+-  - **Γ-07** [נשלל · מחושב] עם איפוס בכל פער: בכל 6 הבלוקים של S11 עם ≥ 6 רשומות, ובכל 20 מתוך 23 הבלוקים של S1–S11 — אין LCG, אין QCG (M > 2), אין אפינית מעל GF(2), אין אפינית על m מעל ℚ/GF(7)/GF(37), והסיבוכיות הליניארית של C היא ⌈n/2⌉. כוח הזיהוי הוכח בבקרות שתולות.  
++  - **Γ-07** [נשלל · מחושב] עם איפוס בכל פער: בכל 6 הבלוקים של S11 עם ≥ 6 רשומות, ובכל המערכת: 20 מתוך 23 המקטעים עם ≥ 6 רשומות, מתוך 26 המקטעים המשולבים (משטר + הפסקה) של S1–S11 — אין LCG, אין QCG (M > 2), אין אפינית מעל GF(2), אין אפינית על m מעל ℚ/GF(7)/GF(37), והסיבוכיות הליניארית של C היא ⌈n/2⌉. כוח הזיהוי הוכח בבקרות שתולות.  
+     מקור: [`TOMI1_REPORT_POSITIVE.md:221`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md#L221), [`TOMI2_REPORT2_POSITIVE_ADDITIONS.md:45`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md#L45), [`TOMI1_REPORT_POSITIVE.md:235`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md#L235)  
+-    בדיקות: עומד ב-A1a (חיתוך בלוקים); עומד ב-R (לפי משטר)
++    בדיקות: עומד ב-A1a (חיתוך בלוקים); עומד ב-R (לפי משטר); אוכלוסיות: S11 = 6 מתוך 8 בלוקי זיכרון (אלה עם ≥ 6 רשומות); מערכת = 23 מתוך 26 מקטעים משולבים
+   - **Γ-08** [נשלל · מחושב] מכפלות מעוותות ומערכות פונקציות איטרטיביות: לכל מחלקת זמן b = (יום, יום, ⌊h/7⌋), לכל cls ולכל C_n — אין תמורה של [37] על x, אין אפינית על m, אין תמורת קואורדינטות של m; ‏C_{n+1} = F^{h_n}(C_n) עם F ∈ S₇ מסביר לכל היותר 293/1,748; ‏j_{n+1} אינו פונקציה של (j_n, לוח) או (j_n, C_n, לוח).  
+     מקור: [`TOMI1_REPORT_POSITIVE.md:226`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md#L226), [`TOMI1_REPORT_POSITIVE.md:234`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md#L234)  
+     בדיקות: נבדק על S11 כולו בלי חיתוך בלוקים (Tomi1 3ב); לא נבדק מחדש בתוך בלוקים  
+diff --git a/mapping/gamma/TREE_2_GAMMA_MILESTONES.md b/mapping/gamma/TREE_2_GAMMA_MILESTONES.md
+index 7ceb2cd..c35f2eb 100644
+--- a/mapping/gamma/TREE_2_GAMMA_MILESTONES.md
++++ b/mapping/gamma/TREE_2_GAMMA_MILESTONES.md
+@@ -19,9 +19,10 @@
+ - **Γ-34** [הוחלף · פסול (AUDIT_77)] מכונה שמתאפסת למצב התחלה יחיד בכל בלוק 'מופרכת לכל מספר מצבים' (N17; גם LIMIT run2 עם הדוגמה 1972-01-04 / 1979-01-02). ההפרכה נכונה למודל, אבל המודל מתעלם מ-ρ_beg ∈ H_n, ולכן אינו שולל את Γ.  
+   מקור: [`TOMI2_REPORT2_POSITIVE_ADDITIONS.md:42`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi2/TOMI2_REPORT2_POSITIVE_ADDITIONS.md#L42), [`LIMIT_RUN2_REPORT.md:80`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/limit/run2/LIMIT_RUN2_REPORT.md#L80), [`audit_matrix.tsv:10`](https://github.com/beautiti/Mor/blob/titi3/robot/audit77/audit_matrix.tsv#L10), [`r1_reset_tests_out.txt:3`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/angel33/reset/computations/r1_reset_tests_out.txt#L3)  
+   בדיקות: נכשל ב-A1 (הגדרה 9.1)
+-- **Γ-35** [שגוי · שגוי] 'פירוק הבעיה ל-16 בלוקים' עבור סדרת S11 (15 הפסקות). 16 הוא מספר בלוקי הזמן בכל המערכת; ב-S11 יש 8 בלוקי זיכרון (7 הפסקות).  
+-  מקור: [`SYSTEM_MAP_FORMAL.md:391`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md#L391), [`06_LAWS_DEFINITIONS_S.md:632`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L632)  
+-  בדיקות: ערבוב בין רמת המערכת לרמת המשטר
++- **Γ-35** [ערבוב אוכלוסיות · שגוי לאוכלוסייה שצוינה (B: חושב מחדש)] שורה 391 (§12, ממצאי הבעלים שהועתקו מילה במילה) קובעת שכל הפסקה של h ≥ 7 'מחלקת את S_{11} ל-16 בלוקים'. שורה 394 חוזרת על '16 הבלוקים'. האוכלוסייה שצוינה היא S11. עליה כל כלל נותן 7 הפסקות ו-8 בלוקים. המספר 16 נכון רק לאוכלוסייה אחרת: כל המערכת (4,558 רשומות), עם סף שתלוי במשטר (h ≥ 14 ב-S1–S7, h ≥ 7 ב-S8–S11). שם יש 15 הפסקות בתוך משטרים ולכן 16 בלוקי זמן, ועם 10 חילופי המשטר 26 מקטעים משולבים. לכן אין כאן שתי טענות נכונות על אוכלוסיות שונות: המספר של המערכת הוצמד ל-S11. titi2 כבר תיקן את זה בהערה (שורה 147).  
++  מקור: [`SYSTEM_MAP_FORMAL.md:391`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md#L391), [`SYSTEM_MAP_FORMAL.md:394`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md#L394), [`SYSTEM_MAP_FORMAL.md:147`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md#L147), [`06_LAWS_DEFINITIONS_S.md:630`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L630), [`06_LAWS_DEFINITIONS_S.md:631`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L631), [`06_LAWS_DEFINITIONS_S.md:632`](https://github.com/beautiti/Mor/blob/titi3/robot/06_LAWS_DEFINITIONS_S.md#L632)  
++  בדיקות: חישוב חוזר שלי מ-titi2 angel33/claude/out/records.csv: בכלל A1a, מערכת = 15 הפסקות בתוך משטר (16 בלוקים), 26 מקטעים משולבים, S11 = 7 הפסקות (8 בלוקים). בכלל אחיד h ≥ 7 על כל המערכת: 1,611 הפסקות, כי ב-S1–S7 מרווח של 7 ימים הוא שגרה. גם בכלל הזה S11 = 8  
++  הערה: §12 הוא טקסט של הבעלים. נתונים גולמיים קודמים לו בסדר הסמכות, ו-06 §9.3 (גם הוא בניסוח הבעלים) מבחין בעצמו בין 16 למערכת לבין 8 ל-S11
+ - **Γ-43** [הוחלף · הוחלף] מבחני serene-meitner (T4 = Mealy, ‏LCG, ‏QCG, ‏GF(2), ‏P2) רצו ברצף אחד על 1,748 המעברים, בלי חלוקה לבלוקים ובלי אתחול בכל בלוק. הוחלפו במבחנים בכל בלוק (Tomi1 3א.1 / P171) ובמתמר בבלוקים (Tomi2 N18).  
+   מקור: [`18_SUMMARY_EPISTEMIC.md:73`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor/serene-meitner-ufbwlj/unified_units/18_SUMMARY_EPISTEMIC.md#L73), [`TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md:44`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_GAPS_DECISIONS_CONTRADICTIONS.md#L44), [`18_SUMMARY_EPISTEMIC.md:43`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor/serene-meitner-ufbwlj/unified_units/18_SUMMARY_EPISTEMIC.md#L43), [`TOMI1_REPORT_POSITIVE.md:221`](https://github.com/beautiti/Mor/blob/titi3/branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md#L221)  
+   בדיקות: נכשל ב-A1  
+diff --git a/mapping/gamma/code/ledger.py b/mapping/gamma/code/ledger.py
+index ec46a8a..aa5eae2 100644
+--- a/mapping/gamma/code/ledger.py
++++ b/mapping/gamma/code/ledger.py
+@@ -103,6 +103,20 @@ for f in X:
+     if f["id"]=="Γ-30": f["claim"]=("שתי הסתייגויות של AUDIT_77 על N18 אינן מבטלות את השלילה: (א) 'C מנותק מ-x': מכונה עם k מצבים שמפיקה את (x, C) מפיקה גם את ההטלה C באותו קלט; (ב) constr = off: זו הקלה (פחות אילוצים), ו-UNSAT של הבעיה המוקלת גורר UNSAT של הבעיה המלאה. לכן N18 שולל מכונה על s המלא, באותו קלט. "
+       "מה שלא עובר: קלט עשיר יותר (hd_{n+1}, מחלקה קנונית) יכול להפוך את הבעיה ל-SAT, ולכן N18 לא שולל מכונה בקלט המלא (Γ-27). N17 לא שולל כלום על Γ, כי איפוס ל-q₀ סותר את ρ_beg ∈ H_n.")
+     if f["id"]=="Γ-12": f["status"]="פותר (k ≤ 16 בשני הקלטים; k = 17 רק ב-v2), עם הסתייגות ביקורת"
++
++for f in X:
++    if f["id"]=="Γ-35":
++        f["type"]="ערבוב אוכלוסיות"; f["status"]="שגוי לאוכלוסייה שצוינה (B: חושב מחדש)"
++        f["claim"]=("שורה 391 (§12, ממצאי הבעלים שהועתקו מילה במילה) קובעת שכל הפסקה של h ≥ 7 'מחלקת את S_{11} ל-16 בלוקים'. שורה 394 חוזרת על '16 הבלוקים'. "
++          "האוכלוסייה שצוינה היא S11. עליה כל כלל נותן 7 הפסקות ו-8 בלוקים. "
++          "המספר 16 נכון רק לאוכלוסייה אחרת: כל המערכת (4,558 רשומות), עם סף שתלוי במשטר (h ≥ 14 ב-S1–S7, h ≥ 7 ב-S8–S11). שם יש 15 הפסקות בתוך משטרים ולכן 16 בלוקי זמן, ועם 10 חילופי המשטר 26 מקטעים משולבים. "
++          "לכן אין כאן שתי טענות נכונות על אוכלוסיות שונות: המספר של המערכת הוצמד ל-S11. titi2 כבר תיקן את זה בהערה (שורה 147).")
++        f["evidence"]=[E(S,391,"ל-16 בלוקים"),E(S,394,"16 הבלוקים"),E(S,147,"8 בלוקים ולא 16"),E(L,630,"בכל המערכת | **16**"),E(L,631,"S11: 8"),E(L,632,"בלוקי זיכרון ב-S11")]
++        f["check"]="חישוב חוזר שלי מ-titi2 angel33/claude/out/records.csv: בכלל A1a, מערכת = 15 הפסקות בתוך משטר (16 בלוקים), 26 מקטעים משולבים, S11 = 7 הפסקות (8 בלוקים). בכלל אחיד h ≥ 7 על כל המערכת: 1,611 הפסקות, כי ב-S1–S7 מרווח של 7 ימים הוא שגרה. גם בכלל הזה S11 = 8"
++        f["note"]="§12 הוא טקסט של הבעלים. נתונים גולמיים קודמים לו בסדר הסמכות, ו-06 §9.3 (גם הוא בניסוח הבעלים) מבחין בעצמו בין 16 למערכת לבין 8 ל-S11"
++    if f["id"]=="Γ-07":
++        f["claim"]=f["claim"].replace("ובכל 20 מתוך 23 הבלוקים של S1–S11","ובכל המערכת: 20 מתוך 23 המקטעים עם ≥ 6 רשומות, מתוך 26 המקטעים המשולבים (משטר + הפסקה) של S1–S11")
++        f["check"]+="; אוכלוסיות: S11 = 6 מתוך 8 בלוקי זיכרון (אלה עם ≥ 6 רשומות); מערכת = 23 מתוך 26 מקטעים משולבים"
+ X.sort(key=lambda f:int(f["id"].split("-")[1]))
+ json.dump(X,open("gamma_ledger.json","w"),ensure_ascii=False,indent=1)
+ print(len(X))
+diff --git a/mapping/gamma/gamma_ledger.json b/mapping/gamma/gamma_ledger.json
+index c7e187f..6a012f1 100644
+--- a/mapping/gamma/gamma_ledger.json
++++ b/mapping/gamma/gamma_ledger.json
+@@ -21,8 +21,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-02",
+@@ -46,8 +45,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-03",
+@@ -65,8 +63,7 @@
+    }
+   ],
+   "check": "תואם §13 בדיקה Γ (מבנה סטטי כמחולל)",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-04",
+@@ -96,8 +93,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "הציטוט מסמן את סוף הרשימה בסעיף §17.2; הרשימה המלאה בשורות שלפניו",
+-  "numbers_not_in_cited_lines": []
++  "note": "הציטוט מסמן את סוף הרשימה בסעיף §17.2; הרשימה המלאה בשורות שלפניו"
+  },
+  {
+   "id": "Γ-05",
+@@ -127,8 +123,7 @@
+    }
+   ],
+   "check": "עצמאי ממוסכמות הזמן: טענה על חזרות x בלבד",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-06",
+@@ -152,8 +147,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-07",
+@@ -161,7 +155,7 @@
+   "tree": "1",
+   "type": "נשלל",
+   "status": "מחושב",
+-  "claim": "עם איפוס בכל פער: בכל 6 הבלוקים של S11 עם ≥ 6 רשומות, ובכל 20 מתוך 23 הבלוקים של S1–S11 — אין LCG, אין QCG (M > 2), אין אפינית מעל GF(2), אין אפינית על m מעל ℚ/GF(7)/GF(37), והסיבוכיות הליניארית של C היא ⌈n/2⌉. כוח הזיהוי הוכח בבקרות שתולות.",
++  "claim": "עם איפוס בכל פער: בכל 6 הבלוקים של S11 עם ≥ 6 רשומות, ובכל המערכת: 20 מתוך 23 המקטעים עם ≥ 6 רשומות, מתוך 26 המקטעים המשולבים (משטר + הפסקה) של S1–S11 — אין LCG, אין QCG (M > 2), אין אפינית מעל GF(2), אין אפינית על m מעל ℚ/GF(7)/GF(37), והסיבוכיות הליניארית של C היא ⌈n/2⌉. כוח הזיהוי הוכח בבקרות שתולות.",
+   "evidence": [
+    {
+     "file": "branch_docs/Mor99/Titi/angel/Tomi1/TOMI1_REPORT_POSITIVE.md",
+@@ -182,9 +176,8 @@
+     "verified": "exact-line"
+    }
+   ],
+-  "check": "עומד ב-A1a (חיתוך בלוקים); עומד ב-R (לפי משטר)",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "check": "עומד ב-A1a (חיתוך בלוקים); עומד ב-R (לפי משטר); אוכלוסיות: S11 = 6 מתוך 8 בלוקי זיכרון (אלה עם ≥ 6 רשומות); מערכת = 23 מתוך 26 מקטעים משולבים",
++  "note": ""
+  },
+  {
+   "id": "Γ-08",
+@@ -208,8 +201,7 @@
+    }
+   ],
+   "check": "נבדק על S11 כולו בלי חיתוך בלוקים (Tomi1 3ב); לא נבדק מחדש בתוך בלוקים",
+-  "note": "שלילה של פונקציה חסרת זיכרון לא תלויה באיפוס (N22), ולכן עומדת גם תחת A1a",
+-  "numbers_not_in_cited_lines": []
++  "note": "שלילה של פונקציה חסרת זיכרון לא תלויה באיפוס (N22), ולכן עומדת גם תחת A1a"
+  },
+  {
+   "id": "Γ-09",
+@@ -251,8 +243,7 @@
+    }
+   ],
+   "check": "נבדק על 1,748 המעברים כולל 7 חוצי-בלוק; תוצאה של 0 התאמות נשארת 0 גם בתוך בלוקים",
+-  "note": "כל אופרטור אוטונומי נפסל מראש כי D1 דורש קלט זמן",
+-  "numbers_not_in_cited_lines": []
++  "note": "כל אופרטור אוטונומי נפסל מראש כי D1 דורש קלט זמן"
+  },
+  {
+   "id": "Γ-10",
+@@ -270,8 +261,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-11",
+@@ -295,8 +285,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-12",
+@@ -320,8 +309,7 @@
+    }
+   ],
+   "check": "AUDIT_77: t2_c1b_mealy_freestart.py = חלקי (Z3: hd_{n+1} חסר בקלט; CLS: מחלקה לפי comp1; Ω: הפלט C מנותק מ-x)",
+-  "note": "ראו Γ-29 (הסתירה בין §10.8 ל-AUDIT_77) ו-Γ-30 (מה השלילה כן מוכיחה)",
+-  "numbers_not_in_cited_lines": []
++  "note": "ראו Γ-29 (הסתירה בין §10.8 ל-AUDIT_77) ו-Γ-30 (מה השלילה כן מוכיחה)"
+  },
+  {
+   "id": "Γ-13",
+@@ -339,8 +327,7 @@
+    }
+   ],
+   "check": "אותו קלט כמו Γ-12; אותה הסתייגות Z3/CLS",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-14",
+@@ -364,8 +351,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "הציטוט מסמן את סוף טבלת §10.8; שורת אורך התיאור בטבלה שמעליו",
+-  "numbers_not_in_cited_lines": []
++  "note": "הציטוט מסמן את סוף טבלת §10.8; שורת אורך התיאור בטבלה שמעליו"
+  },
+  {
+   "id": "Γ-15",
+@@ -389,8 +375,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "גבול אפיסטמי: מגדיר מה אינו ניתן להכרעה מהנתונים",
+-  "numbers_not_in_cited_lines": []
++  "note": "גבול אפיסטמי: מגדיר מה אינו ניתן להכרעה מהנתונים"
+  },
+  {
+   "id": "Γ-16",
+@@ -414,8 +399,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-17",
+@@ -433,8 +417,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-18",
+@@ -452,8 +435,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-19",
+@@ -477,8 +459,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-20",
+@@ -508,8 +489,7 @@
+    }
+   ],
+   "check": "מחלקות 𝓗/𝓒/𝓔 כוללות 7 מעברי איפוס (T1) — ראו Γ-31",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-21",
+@@ -527,8 +507,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "הציטוט מסמן את הפסקה שלפני החלופות",
+-  "numbers_not_in_cited_lines": []
++  "note": "הציטוט מסמן את הפסקה שלפני החלופות"
+  },
+  {
+   "id": "Γ-22",
+@@ -552,8 +531,7 @@
+    }
+   ],
+   "check": "האוכלוסייה היא ImΦ לפני M4 ו-M2 (הערת §10.3); חישוב כולל 7 מעברי איפוס",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-23",
+@@ -577,8 +555,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "ההבחנה 'לא נגזרת מ-M4' היא הסקה שלי [C]: M4 נותן j ≤ 3 בלבד",
+-  "numbers_not_in_cited_lines": []
++  "note": "ההבחנה 'לא נגזרת מ-M4' היא הסקה שלי [C]: M4 נותן j ≤ 3 בלבד"
+  },
+  {
+   "id": "Γ-24",
+@@ -626,8 +603,7 @@
+    }
+   ],
+   "check": "נכשל בבדיקה Γ (זהות או מבנה סטטי מוצגים כמחולל)",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-25",
+@@ -657,8 +633,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "ראו Γ-41: גרסה ראשונה של המבחן (כללי סף על חלונות, walk-forward לפי אינדקס) כבר בוצעה, והתוצאה שלילית",
+-  "numbers_not_in_cited_lines": []
++  "note": "ראו Γ-41: גרסה ראשונה של המבחן (כללי סף על חלונות, walk-forward לפי אינדקס) כבר בוצעה, והתוצאה שלילית"
+  },
+  {
+   "id": "Γ-26",
+@@ -682,8 +657,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-27",
+@@ -701,8 +675,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "נגזר מ-AUDIT_77 (בדיקות Z3 ו-CLS נכשלו); ההסקה שזה הפער היחיד שנשאר היא שלי [C], ראו Γ-30",
+-  "numbers_not_in_cited_lines": []
++  "note": "נגזר מ-AUDIT_77 (בדיקות Z3 ו-CLS נכשלו); ההסקה שזה הפער היחיד שנשאר היא שלי [C], ראו Γ-30"
+  },
+  {
+   "id": "Γ-28",
+@@ -720,8 +693,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-29",
+@@ -757,8 +729,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "שורש הסתירה (בדיקה מול הקוד ב-Mor99 6f40dd0): N17 הוא משפט נכון על מודל שסותר את A1a. ארבע תחילות בלוק עם אותו קלט (6, 3) נותנות C = 3, 1, 6, 6, ולכן המודל UNSAT לכל k (גם k = 30, ב-1 שנייה). N18 הוא חיפוש אמיתי (A1 = PASS במטריצה), אבל על קלט מצומצם. ראו Γ-46 ו-Γ-47",
+-  "numbers_not_in_cited_lines": []
++  "note": "שורש הסתירה (בדיקה מול הקוד ב-Mor99 6f40dd0): N17 הוא משפט נכון על מודל שסותר את A1a. ארבע תחילות בלוק עם אותו קלט (6, 3) נותנות C = 3, 1, 6, 6, ולכן המודל UNSAT לכל k (גם k = 30, ב-1 שנייה). N18 הוא חיפוש אמיתי (A1 = PASS במטריצה), אבל על קלט מצומצם. ראו Γ-46 ו-Γ-47"
+  },
+  {
+   "id": "Γ-30",
+@@ -776,8 +747,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "זו ההסקה היחידה בענף שאינה ציטוט; מסומנת לבדיקתך",
+-  "numbers_not_in_cited_lines": []
++  "note": "זו ההסקה היחידה בענף שאינה ציטוט; מסומנת לבדיקתך"
+  },
+  {
+   "id": "Γ-31",
+@@ -807,8 +777,7 @@
+    }
+   ],
+   "check": "נכשל בבדיקה A1 של §13",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-32",
+@@ -826,8 +795,7 @@
+    }
+   ],
+   "check": "נכשל בבדיקה A1",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-33",
+@@ -857,8 +825,7 @@
+    }
+   ],
+   "check": "נכשל ב-A1 וב-R",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-34",
+@@ -894,21 +861,44 @@
+    }
+   ],
+   "check": "נכשל ב-A1 (הגדרה 9.1)",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-35",
+   "node": "מ.2 מודלים שסותרים את A1a",
+   "tree": "2",
+-  "type": "שגוי",
+-  "status": "שגוי",
+-  "claim": "'פירוק הבעיה ל-16 בלוקים' עבור סדרת S11 (15 הפסקות). 16 הוא מספר בלוקי הזמן בכל המערכת; ב-S11 יש 8 בלוקי זיכרון (7 הפסקות).",
++  "type": "ערבוב אוכלוסיות",
++  "status": "שגוי לאוכלוסייה שצוינה (B: חושב מחדש)",
++  "claim": "שורה 391 (§12, ממצאי הבעלים שהועתקו מילה במילה) קובעת שכל הפסקה של h ≥ 7 'מחלקת את S_{11} ל-16 בלוקים'. שורה 394 חוזרת על '16 הבלוקים'. האוכלוסייה שצוינה היא S11. עליה כל כלל נותן 7 הפסקות ו-8 בלוקים. המספר 16 נכון רק לאוכלוסייה אחרת: כל המערכת (4,558 רשומות), עם סף שתלוי במשטר (h ≥ 14 ב-S1–S7, h ≥ 7 ב-S8–S11). שם יש 15 הפסקות בתוך משטרים ולכן 16 בלוקי זמן, ועם 10 חילופי המשטר 26 מקטעים משולבים. לכן אין כאן שתי טענות נכונות על אוכלוסיות שונות: המספר של המערכת הוצמד ל-S11. titi2 כבר תיקן את זה בהערה (שורה 147).",
+   "evidence": [
+    {
+     "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
+     "line": 391,
+-    "quote": "פירוק הבעיה ל-16 בלוקים",
++    "quote": "ל-16 בלוקים",
++    "verified": "exact-line"
++   },
++   {
++    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
++    "line": 394,
++    "quote": "16 הבלוקים",
++    "verified": "exact-line"
++   },
++   {
++    "file": "branch_docs/Mor99/titi2/__dup_b59a0595/angel33/formal_map/SYSTEM_MAP_FORMAL.md",
++    "line": 147,
++    "quote": "8 בלוקים ולא 16",
++    "verified": "exact-line"
++   },
++   {
++    "file": "robot/06_LAWS_DEFINITIONS_S.md",
++    "line": 630,
++    "quote": "בכל המערכת | **16**",
++    "verified": "exact-line"
++   },
++   {
++    "file": "robot/06_LAWS_DEFINITIONS_S.md",
++    "line": 631,
++    "quote": "S11: 8",
+     "verified": "exact-line"
+    },
+    {
+@@ -918,9 +908,8 @@
+     "verified": "exact-line"
+    }
+   ],
+-  "check": "ערבוב בין רמת המערכת לרמת המשטר",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "check": "חישוב חוזר שלי מ-titi2 angel33/claude/out/records.csv: בכלל A1a, מערכת = 15 הפסקות בתוך משטר (16 בלוקים), 26 מקטעים משולבים, S11 = 7 הפסקות (8 בלוקים). בכלל אחיד h ≥ 7 על כל המערכת: 1,611 הפסקות, כי ב-S1–S7 מרווח של 7 ימים הוא שגרה. גם בכלל הזה S11 = 8",
++  "note": "§12 הוא טקסט של הבעלים. נתונים גולמיים קודמים לו בסדר הסמכות, ו-06 §9.3 (גם הוא בניסוח הבעלים) מבחין בעצמו בין 16 למערכת לבין 8 ל-S11"
+  },
+  {
+   "id": "Γ-36",
+@@ -938,8 +927,7 @@
+    }
+   ],
+   "check": "נכשל ב-Z3, CLS, R, A1, Ω",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-37",
+@@ -957,8 +945,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-38",
+@@ -976,8 +963,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-39",
+@@ -995,8 +981,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-40",
+@@ -1044,8 +1029,7 @@
+    }
+   ],
+   "check": "F נבנה עם מעטפת שנקראה מאותן 1,749 רשומות (in-sample, כפי שהפלט עצמו מציין בשורה 19); 1,748 הצעדים כוללים 7 מעברי איפוס",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-41",
+@@ -1093,8 +1077,7 @@
+    }
+   ],
+   "check": "החלוקה לאימון ובדיקה לפי אינדקס (50–1164 / 1165–1747), לא לפי בלוקי A1a; בקרת LAG = 400 כמו בפרוטוקול §10.9",
+-  "note": "חשוב למניעת כפילות מחקר: Γ-25 (סטטיסטיקות S(H_n)) כבר נוסה בצורת כללי סף על חלונות, והתוצאה שלילית. מה שעוד לא נוסה: walk-forward בתוך כל בלוק, וסטטיסטיקות מ-beg(n) ולא מחלון קבוע",
+-  "numbers_not_in_cited_lines": []
++  "note": "חשוב למניעת כפילות מחקר: Γ-25 (סטטיסטיקות S(H_n)) כבר נוסה בצורת כללי סף על חלונות, והתוצאה שלילית. מה שעוד לא נוסה: walk-forward בתוך כל בלוק, וסטטיסטיקות מ-beg(n) ולא מחלון קבוע"
+  },
+  {
+   "id": "Γ-42",
+@@ -1136,8 +1119,7 @@
+    }
+   ],
+   "check": "על S1–S11 כולם",
+-  "note": "ההגדרות בסקריפט r1_reset_tests.py (Mor99 33479fe, שורות 2, 11–18): B = חילוף משטר; G = מרווח ארוך (h ≥ 14 ב-S1–S7, h ≥ 7 ב-S8–S11); Y = 1 בינואר לפני 1999-08-31; W = תחילת שבוע עברי בגרסה B (השבוע מתחיל בשבת). כל מעבר מקבל את הסוג הראשון שמתקיים, בסדר B, G, Y, W. תיקון: בגרסה הקודמת כתבתי שהסקריפט חסר. הוא חסר רק בעותק שב-titi3",
+-  "numbers_not_in_cited_lines": []
++  "note": "ההגדרות בסקריפט r1_reset_tests.py (Mor99 33479fe, שורות 2, 11–18): B = חילוף משטר; G = מרווח ארוך (h ≥ 14 ב-S1–S7, h ≥ 7 ב-S8–S11); Y = 1 בינואר לפני 1999-08-31; W = תחילת שבוע עברי בגרסה B (השבוע מתחיל בשבת). כל מעבר מקבל את הסוג הראשון שמתקיים, בסדר B, G, Y, W. תיקון: בגרסה הקודמת כתבתי שהסקריפט חסר. הוא חסר רק בעותק שב-titi3"
+  },
+  {
+   "id": "Γ-43",
+@@ -1173,8 +1155,7 @@
+    }
+   ],
+   "check": "נכשל ב-A1",
+-  "note": "תעודת k ≤ 13 של serene-meitner עצמה נשארת תקפה כשלילה על הרצף המלא, ותואמת את N18",
+-  "numbers_not_in_cited_lines": []
++  "note": "תעודת k ≤ 13 של serene-meitner עצמה נשארת תקפה כשלילה על הרצף המלא, ותואמת את N18"
+  },
+  {
+   "id": "Γ-44",
+@@ -1192,8 +1173,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "",
+-  "numbers_not_in_cited_lines": []
++  "note": ""
+  },
+  {
+   "id": "Γ-45",
+@@ -1217,8 +1197,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "הקישור בין סייג v6 לבין תוצאת הכיול הוא הסקה שלי [C]: הכיול נעשה על 217 ההדרות של 4_time_layer_v6, לא על 326 האילוצים של v6",
+-  "numbers_not_in_cited_lines": []
++  "note": "הקישור בין סייג v6 לבין תוצאת הכיול הוא הסקה שלי [C]: הכיול נעשה על 217 ההדרות של 4_time_layer_v6, לא על 326 האילוצים של v6"
+  },
+  {
+   "id": "Γ-46",
+@@ -1260,10 +1239,7 @@
+    }
+   ],
+   "check": "",
+-  "note": "מקור הבלבול, לפי הסקה שלי [C]: N19 בשורה 44 משתמש בצדק בתעודת U08. 06 כנראה העביר את התעודה הזו גם ל-N18",
+-  "numbers_not_in_cited_lines": [
+-   "10.8"
+-  ]
++  "note": "מקור הבלבול, לפי הסקה שלי [C]: N19 בשורה 44 משתמש בצדק בתעודת U08. 06 כנראה העביר את התעודה הזו גם ל-N18"
+  },
+  {
+   "id": "Γ-47",
+@@ -1281,9 +1257,6 @@
+    }
+   ],
+   "check": "",
+-  "note": "תאריכי הקומיטים מתוך git log של titi3",
+-  "numbers_not_in_cited_lines": [
+-   "2026"
+-  ]
++  "note": "תאריכי הקומיטים מתוך git log של titi3"
+  }
+ ]
+\ No newline at end of file
+-- 
+2.43.0
+

@@ -1,0 +1,6 @@
+CHECK 10.6
+TASK: 10.6 לחשב את Std(dz).
+Definition: z_t = z of S11 row t in chronological order (t=0..1748); dz_t = z_{t+1} - z_t (t=0..1747); window = ids 3649..3976 (328 rows)
+
+=== Result ===
+Std(dz) ddof=0 = 6497505.892450 ; ddof=1 = 6499365.244582

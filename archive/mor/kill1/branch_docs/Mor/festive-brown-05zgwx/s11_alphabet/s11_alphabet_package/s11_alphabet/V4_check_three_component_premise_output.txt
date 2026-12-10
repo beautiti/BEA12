@@ -1,0 +1,10 @@
+SYS vectors s: 2505 ; number of components of s: 7
+all entries integer and >= 0: True ; min per component: [0, 0, 0, 0, 0, 0, 0] ; max per component: [23, 26, 29, 27, 27, 21, 26]
+sum s = 31 on all vectors: True
+distinct vectors s: 2503
+premise check: nonnegative integer solutions of s1+s2+s3 = 31: C(33,2) = 528 ; with s_i >= 1: C(30,2) = 435
+actual space: nonnegative integer solutions of s0+...+s6 = 31: C(37,6) = 2324784 ; with all s_i >= 1: C(30,6) = 593775
+rank of the centred matrix (exact over Q): 6 -> intrinsic affine dimension 6 (7 components minus 1 linear constraint)
+convex hull of the s-cloud: vertices 351 ; a 6-simplex has 7 vertices -> hull is a simplex: False
+hull volume / volume of 31*Delta_6: 0.9724
+cloud points / lattice points of 31*Delta_6: 2503 / 2324784 = 0.001077

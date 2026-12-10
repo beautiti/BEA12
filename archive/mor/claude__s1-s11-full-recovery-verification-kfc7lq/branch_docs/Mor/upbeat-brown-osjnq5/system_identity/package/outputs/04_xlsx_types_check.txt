@@ -1,0 +1,22 @@
+/usr/local/lib/python3.13/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+('מספר מזהה ', 'תאריך ', 'Q', 'W', 'E', 'R', 'T', 'y', 'Abc', None, None)
+{'datetime': 19, 'str': 4539}
+['05/09/2026', '03/09/2026', '01/09/2026', '29/08/2026', '25/08/2026'] [datetime.datetime(2026, 9, 15, 0, 0), datetime.datetime(2026, 9, 13, 0, 0), datetime.datetime(2026, 9, 8, 0, 0)]
+True False
+        date    id
+0 1968-09-03  6801
+1 1968-09-10  6802
+2 1968-09-17  6803            date    id
+4555 2026-10-31  3980
+4556 2026-11-03  3981
+4557 2026-11-07  3982
+nonstrict rows 1
+          date    id  Q   W   E   R   T   y  Abc segment
+759 1983-04-19  8316  6  12  13  31  34  33   14      S4
+Traceback (most recent call last):
+  File "/home/user/Mor/system_identity/package/code/04_xlsx_types_check.py", line 18, in <module>
+    mis=[(i,raw[i][2:],tuple(seg.set_index('id').loc[i,['Q','W','E','R','T','y','Abc']])) for i in seg.id if tuple(raw[i][2:])!=tuple(seg.set_index('id').loc[i,['Q','W','E','R','T','y','Abc']])]
+                                                                                                                   ~~~^^^
+KeyError: 6801
+exit=1

@@ -1,0 +1,236 @@
+environment: Python 3.13.18 ; numpy 2.5.3 ; scipy 1.18.1 ; pycddlib (cddlib with GMP rationals)
+[S1] PASS lattice points of 36*Delta_7: 32224114 = C(43,7), all with sum 36
+[S2] PASS |S| = 10898616 = C(37,7) - C(30,7) + 7*C(36,5) (definition: Corollary 2.1)
+[C1] PASS candidates after exact midpoint pruning (d = e_a - e_b, 28 directions): 79   (time 194s)
+[H0] PASS cdd: no equations in the H-representation (conv(S) is full-dimensional in coordinates m0..m6)
+[H1] PASS cdd (exact) facet count: 128
+[H2] PASS every point of S (all 10898616) satisfies every facet inequality (exact int64)
+[H3] PASS every inequality is tight on 7 affinely independent points of S: each is a facet, none redundant (exact rank)
+     Qhull: 9430 triangulated boundary simplices, of which 3326 are degenerate (rank < 6) and carry no hyperplane
+[H4] PASS Qhull (float search + exact rebuild) gives exactly the same 128 facets as cdd (exact)
+[L1] PASS lattice points of 36*Delta_7 satisfying all 128 facet inequalities: 10898616 ; this set equals S point by point (conv(S) ∩ Z^8 = S, counted geometrically)
+[V0] PASS cdd H -> V: 79 generators, all points (no rays), all integral
+[V1] PASS vertices by cdd (H -> V) = vertices by exact rank of tight normals: 79
+[V2] PASS every vertex is a point of S
+[F1] PASS for each of the 5812 faces: affine dimension of its vertices = 7 - rank of the normals of the facets containing it (exact)
+[F2] PASS diamond property: every interval [G, H] with dim H = dim G + 2 (including the empty face and conv(S)) contains exactly 2 faces
+[F3] PASS f-vector (f0..f6) = [79, 465, 1224, 1775, 1476, 665, 128] ; Euler-Poincare f0 - f1 + ... + f6 = 2 (= 2 for a 7-polytope)
+     simplicial: False ; simple: False
+[W1] PASS normalized volume 7!*vol: pulling triangulation (exact lattice, 2915 simplices) = 33693524850 ; cone over Qhull boundary triangulation (exact dets) = 33693524850
+     vol(conv S) = 33693524850/7! ; vol(36*Delta_7) = 36^7/7! = 78364164096/7! ; ratio = 5615587475/13060694016 = 0.429961 ; Qhull float vol*7! = 33693524850.000
+[P1] PASS every vertex of conv(S) satisfies every inequality of P (exact): conv(S) ⊆ P
+[P2] PASS vertices of P (cdd, exact): 276 ; non-integral: 199 ; outside conv(S): 199 -> P ≠ conv(S)
+     example vertex of P outside conv(S): m = ['0', '1266/61', '30/61', '31/61', '961/1830', '29791/54900', '923521/1647000', '20780849/1647000']
+[K1] vertex types: {'C in x, doubled value v = 1': 6, 'C in x, doubled value v = 2': 5, 'C in x, doubled value v = 3': 4, 'C in x, doubled value v = 4': 3, 'C in x, doubled value v = 5': 2, 'C in x, doubled value v = 6': 1, 'C in x, doubled value v = 7': 56, 'distinct values (C not in x)': 2}
+[K2] PASS facet families (automatic classifier, no unclassified facet): {'F1: m_i >= 0': 8, 'F2: m0 <= 6': 1, 'F3: sum_{i in I} m_i >= |I|-1, I in {1..6}, |I|=2': 15, 'F3: sum_{i in I} m_i >= |I|-1, I in {1..6}, |I|=3': 20, 'F3: sum_{i in I} m_i >= |I|-1, I in {1..6}, |I|=4': 15, 'F4: m0 - sum_{i in J}(i-1) m_i <= 6 - sum_J (i-1), J in {2..6}': 31, 'F5: m0 [+ m_k] + m7 <= 31 [32]': 7, 'F6: prefix family (m0 + m1 [+ m2] - ...)': 19, 'F7: suffix family (... - m7)': 12}
+[V3] vertex list (m = m0..m7 ; y = the 7 merged values):
+       m = [0, 0, 1, 1, 1, 1, 1, 31]   y = [1, 1, 2, 3, 4, 5, 6]
+       m = [0, 0, 1, 1, 1, 1, 32, 0]   y = [1, 1, 2, 3, 4, 5, 37]
+       m = [0, 0, 1, 1, 1, 32, 1, 0]   y = [1, 1, 2, 3, 4, 36, 37]
+       m = [0, 0, 1, 1, 32, 1, 1, 0]   y = [1, 1, 2, 3, 35, 36, 37]
+       m = [0, 0, 1, 32, 1, 1, 1, 0]   y = [1, 1, 2, 34, 35, 36, 37]
+       m = [0, 0, 32, 1, 1, 1, 1, 0]   y = [1, 1, 33, 34, 35, 36, 37]
+       m = [0, 1, 0, 1, 1, 1, 1, 31]   y = [1, 2, 2, 3, 4, 5, 6]
+       m = [0, 1, 0, 1, 1, 1, 32, 0]   y = [1, 2, 2, 3, 4, 5, 37]
+       m = [0, 1, 0, 1, 1, 32, 1, 0]   y = [1, 2, 2, 3, 4, 36, 37]
+       m = [0, 1, 0, 1, 32, 1, 1, 0]   y = [1, 2, 2, 3, 35, 36, 37]
+       m = [0, 1, 0, 32, 1, 1, 1, 0]   y = [1, 2, 2, 34, 35, 36, 37]
+       m = [0, 1, 1, 0, 1, 1, 1, 31]   y = [1, 2, 3, 3, 4, 5, 6]
+       m = [0, 1, 1, 0, 1, 1, 32, 0]   y = [1, 2, 3, 3, 4, 5, 37]
+       m = [0, 1, 1, 0, 1, 32, 1, 0]   y = [1, 2, 3, 3, 4, 36, 37]
+       m = [0, 1, 1, 0, 32, 1, 1, 0]   y = [1, 2, 3, 3, 35, 36, 37]
+       m = [0, 1, 1, 1, 0, 1, 1, 31]   y = [1, 2, 3, 4, 4, 5, 6]
+       m = [0, 1, 1, 1, 0, 1, 32, 0]   y = [1, 2, 3, 4, 4, 5, 37]
+       m = [0, 1, 1, 1, 0, 32, 1, 0]   y = [1, 2, 3, 4, 4, 36, 37]
+       m = [0, 1, 1, 1, 1, 0, 1, 31]   y = [1, 2, 3, 4, 5, 5, 6]
+       m = [0, 1, 1, 1, 1, 0, 32, 0]   y = [1, 2, 3, 4, 5, 5, 37]
+       m = [0, 1, 1, 1, 1, 1, 0, 31]   y = [1, 2, 3, 4, 5, 6, 6]
+       m = [0, 1, 1, 1, 1, 2, 0, 30]   y = [1, 2, 3, 4, 5, 7, 7]
+       m = [0, 1, 1, 1, 2, 1, 0, 30]   y = [1, 2, 3, 4, 6, 7, 7]
+       m = [0, 1, 1, 1, 3, 0, 1, 29]   y = [1, 2, 3, 4, 7, 7, 8]
+       m = [0, 1, 1, 1, 3, 0, 30, 0]   y = [1, 2, 3, 4, 7, 7, 37]
+       m = [0, 1, 1, 2, 1, 1, 0, 30]   y = [1, 2, 3, 5, 6, 7, 7]
+       m = [0, 1, 1, 3, 1, 0, 1, 29]   y = [1, 2, 3, 6, 7, 7, 8]
+       m = [0, 1, 1, 3, 1, 0, 30, 0]   y = [1, 2, 3, 6, 7, 7, 37]
+       m = [0, 1, 1, 4, 0, 1, 1, 28]   y = [1, 2, 3, 7, 7, 8, 9]
+       m = [0, 1, 1, 4, 0, 1, 29, 0]   y = [1, 2, 3, 7, 7, 8, 37]
+       m = [0, 1, 1, 4, 0, 29, 1, 0]   y = [1, 2, 3, 7, 7, 36, 37]
+       m = [0, 1, 2, 1, 1, 1, 0, 30]   y = [1, 2, 4, 5, 6, 7, 7]
+       m = [0, 1, 3, 1, 1, 0, 1, 29]   y = [1, 2, 5, 6, 7, 7, 8]
+       m = [0, 1, 3, 1, 1, 0, 30, 0]   y = [1, 2, 5, 6, 7, 7, 37]
+       m = [0, 1, 4, 1, 0, 1, 1, 28]   y = [1, 2, 6, 7, 7, 8, 9]
+       m = [0, 1, 4, 1, 0, 1, 29, 0]   y = [1, 2, 6, 7, 7, 8, 37]
+       m = [0, 1, 4, 1, 0, 29, 1, 0]   y = [1, 2, 6, 7, 7, 36, 37]
+       m = [0, 1, 5, 0, 1, 1, 1, 27]   y = [1, 2, 7, 7, 8, 9, 10]
+       m = [0, 1, 5, 0, 1, 1, 28, 0]   y = [1, 2, 7, 7, 8, 9, 37]
+       m = [0, 1, 5, 0, 1, 28, 1, 0]   y = [1, 2, 7, 7, 8, 36, 37]
+       m = [0, 1, 5, 0, 28, 1, 1, 0]   y = [1, 2, 7, 7, 35, 36, 37]
+       m = [0, 2, 1, 1, 1, 1, 0, 30]   y = [1, 3, 4, 5, 6, 7, 7]
+       m = [0, 3, 1, 1, 1, 0, 1, 29]   y = [1, 4, 5, 6, 7, 7, 8]
+       m = [0, 3, 1, 1, 1, 0, 30, 0]   y = [1, 4, 5, 6, 7, 7, 37]
+       m = [0, 4, 1, 1, 0, 1, 1, 28]   y = [1, 5, 6, 7, 7, 8, 9]
+       m = [0, 4, 1, 1, 0, 1, 29, 0]   y = [1, 5, 6, 7, 7, 8, 37]
+       m = [0, 4, 1, 1, 0, 29, 1, 0]   y = [1, 5, 6, 7, 7, 36, 37]
+       m = [0, 5, 1, 0, 1, 1, 1, 27]   y = [1, 6, 7, 7, 8, 9, 10]
+       m = [0, 5, 1, 0, 1, 1, 28, 0]   y = [1, 6, 7, 7, 8, 9, 37]
+       m = [0, 5, 1, 0, 1, 28, 1, 0]   y = [1, 6, 7, 7, 8, 36, 37]
+       m = [0, 5, 1, 0, 28, 1, 1, 0]   y = [1, 6, 7, 7, 35, 36, 37]
+       m = [0, 6, 0, 1, 1, 1, 1, 26]   y = [1, 7, 7, 8, 9, 10, 11]
+       m = [0, 6, 0, 1, 1, 1, 27, 0]   y = [1, 7, 7, 8, 9, 10, 37]
+       m = [0, 6, 0, 1, 1, 27, 1, 0]   y = [1, 7, 7, 8, 9, 36, 37]
+       m = [0, 6, 0, 1, 27, 1, 1, 0]   y = [1, 7, 7, 8, 35, 36, 37]
+       m = [0, 6, 0, 27, 1, 1, 1, 0]   y = [1, 7, 7, 34, 35, 36, 37]
+       m = [0, 31, 1, 1, 1, 1, 1, 0]   y = [1, 32, 33, 34, 35, 36, 37]
+       m = [1, 1, 1, 1, 1, 1, 0, 30]   y = [2, 3, 4, 5, 6, 7, 7]
+       m = [2, 1, 1, 1, 1, 0, 1, 29]   y = [3, 4, 5, 6, 7, 7, 8]
+       m = [2, 1, 1, 1, 1, 0, 30, 0]   y = [3, 4, 5, 6, 7, 7, 37]
+       m = [3, 1, 1, 1, 0, 1, 1, 28]   y = [4, 5, 6, 7, 7, 8, 9]
+       m = [3, 1, 1, 1, 0, 1, 29, 0]   y = [4, 5, 6, 7, 7, 8, 37]
+       m = [3, 1, 1, 1, 0, 29, 1, 0]   y = [4, 5, 6, 7, 7, 36, 37]
+       m = [4, 1, 1, 0, 1, 1, 1, 27]   y = [5, 6, 7, 7, 8, 9, 10]
+       m = [4, 1, 1, 0, 1, 1, 28, 0]   y = [5, 6, 7, 7, 8, 9, 37]
+       m = [4, 1, 1, 0, 1, 28, 1, 0]   y = [5, 6, 7, 7, 8, 36, 37]
+       m = [4, 1, 1, 0, 28, 1, 1, 0]   y = [5, 6, 7, 7, 35, 36, 37]
+       m = [5, 1, 0, 1, 1, 1, 1, 26]   y = [6, 7, 7, 8, 9, 10, 11]
+       m = [5, 1, 0, 1, 1, 1, 27, 0]   y = [6, 7, 7, 8, 9, 10, 37]
+       m = [5, 1, 0, 1, 1, 27, 1, 0]   y = [6, 7, 7, 8, 9, 36, 37]
+       m = [5, 1, 0, 1, 27, 1, 1, 0]   y = [6, 7, 7, 8, 35, 36, 37]
+       m = [5, 1, 0, 27, 1, 1, 1, 0]   y = [6, 7, 7, 34, 35, 36, 37]
+       m = [6, 0, 1, 1, 1, 1, 1, 25]   y = [7, 7, 8, 9, 10, 11, 12]
+       m = [6, 0, 1, 1, 1, 1, 26, 0]   y = [7, 7, 8, 9, 10, 11, 37]
+       m = [6, 0, 1, 1, 1, 26, 1, 0]   y = [7, 7, 8, 9, 10, 36, 37]
+       m = [6, 0, 1, 1, 26, 1, 1, 0]   y = [7, 7, 8, 9, 35, 36, 37]
+       m = [6, 0, 1, 26, 1, 1, 1, 0]   y = [7, 7, 8, 34, 35, 36, 37]
+       m = [6, 0, 26, 1, 1, 1, 1, 0]   y = [7, 7, 33, 34, 35, 36, 37]
+       m = [6, 25, 1, 1, 1, 1, 1, 0]   y = [7, 32, 33, 34, 35, 36, 37]
+[F4] facet list (exact, coordinates m0..m7 with sum 36) with family and number of vertices on the facet:
+       F1:  -1*m0 <= 0                                                   vertices: 57
+       F1:  -1*m1 <= 0                                                   vertices: 12
+       F1:  -1*m2 <= 0                                                   vertices: 15
+       F1:  -1*m3 <= 0                                                   vertices: 16
+       F1:  -1*m4 <= 0                                                   vertices: 15
+       F1:  -1*m5 <= 0                                                   vertices: 12
+       F1:  -1*m6 <= 0                                                   vertices: 7
+       F1:  -1*m7 <= 0                                                   vertices: 52
+       F2:  1*m0 <= 6                                                    vertices: 7
+       F3:  -1*m1 + -1*m2 <= -1                                          vertices: 20
+       F3:  -1*m1 + -1*m3 <= -1                                          vertices: 22
+       F3:  -1*m1 + -1*m4 <= -1                                          vertices: 22
+       F3:  -1*m1 + -1*m5 <= -1                                          vertices: 20
+       F3:  -1*m1 + -1*m6 <= -1                                          vertices: 16
+       F3:  -1*m2 + -1*m3 <= -1                                          vertices: 24
+       F3:  -1*m2 + -1*m4 <= -1                                          vertices: 24
+       F3:  -1*m2 + -1*m5 <= -1                                          vertices: 22
+       F3:  -1*m2 + -1*m6 <= -1                                          vertices: 18
+       F3:  -1*m3 + -1*m4 <= -1                                          vertices: 24
+       F3:  -1*m3 + -1*m5 <= -1                                          vertices: 22
+       F3:  -1*m3 + -1*m6 <= -1                                          vertices: 18
+       F3:  -1*m4 + -1*m5 <= -1                                          vertices: 20
+       F3:  -1*m4 + -1*m6 <= -1                                          vertices: 16
+       F3:  -1*m5 + -1*m6 <= -1                                          vertices: 12
+       F3:  -1*m1 + -1*m2 + -1*m3 <= -2                                  vertices: 24
+       F3:  -1*m1 + -1*m2 + -1*m4 <= -2                                  vertices: 25
+       F3:  -1*m1 + -1*m2 + -1*m5 <= -2                                  vertices: 24
+       F3:  -1*m1 + -1*m2 + -1*m6 <= -2                                  vertices: 21
+       F3:  -1*m1 + -1*m3 + -1*m4 <= -2                                  vertices: 26
+       F3:  -1*m1 + -1*m3 + -1*m5 <= -2                                  vertices: 25
+       F3:  -1*m1 + -1*m3 + -1*m6 <= -2                                  vertices: 22
+       F3:  -1*m1 + -1*m4 + -1*m5 <= -2                                  vertices: 24
+       F3:  -1*m1 + -1*m4 + -1*m6 <= -2                                  vertices: 21
+       F3:  -1*m1 + -1*m5 + -1*m6 <= -2                                  vertices: 18
+       F3:  -1*m2 + -1*m3 + -1*m4 <= -2                                  vertices: 27
+       F3:  -1*m2 + -1*m3 + -1*m5 <= -2                                  vertices: 26
+       F3:  -1*m2 + -1*m3 + -1*m6 <= -2                                  vertices: 23
+       F3:  -1*m2 + -1*m4 + -1*m5 <= -2                                  vertices: 25
+       F3:  -1*m2 + -1*m4 + -1*m6 <= -2                                  vertices: 22
+       F3:  -1*m2 + -1*m5 + -1*m6 <= -2                                  vertices: 19
+       F3:  -1*m3 + -1*m4 + -1*m5 <= -2                                  vertices: 24
+       F3:  -1*m3 + -1*m4 + -1*m6 <= -2                                  vertices: 21
+       F3:  -1*m3 + -1*m5 + -1*m6 <= -2                                  vertices: 18
+       F3:  -1*m4 + -1*m5 + -1*m6 <= -2                                  vertices: 15
+       F3:  -1*m1 + -1*m2 + -1*m3 + -1*m4 <= -3                          vertices: 24
+       F3:  -1*m1 + -1*m2 + -1*m3 + -1*m5 <= -3                          vertices: 24
+       F3:  -1*m1 + -1*m2 + -1*m3 + -1*m6 <= -3                          vertices: 22
+       F3:  -1*m1 + -1*m2 + -1*m4 + -1*m5 <= -3                          vertices: 24
+       F3:  -1*m1 + -1*m2 + -1*m4 + -1*m6 <= -3                          vertices: 22
+       F3:  -1*m1 + -1*m2 + -1*m5 + -1*m6 <= -3                          vertices: 20
+       F3:  -1*m1 + -1*m3 + -1*m4 + -1*m5 <= -3                          vertices: 24
+       F3:  -1*m1 + -1*m3 + -1*m4 + -1*m6 <= -3                          vertices: 22
+       F3:  -1*m1 + -1*m3 + -1*m5 + -1*m6 <= -3                          vertices: 20
+       F3:  -1*m1 + -1*m4 + -1*m5 + -1*m6 <= -3                          vertices: 18
+       F3:  -1*m2 + -1*m3 + -1*m4 + -1*m5 <= -3                          vertices: 24
+       F3:  -1*m2 + -1*m3 + -1*m4 + -1*m6 <= -3                          vertices: 22
+       F3:  -1*m2 + -1*m3 + -1*m5 + -1*m6 <= -3                          vertices: 20
+       F3:  -1*m2 + -1*m4 + -1*m5 + -1*m6 <= -3                          vertices: 18
+       F3:  -1*m3 + -1*m4 + -1*m5 + -1*m6 <= -3                          vertices: 16
+       F4:  1*m0 + -1*m2 + -2*m3 + -3*m4 + -4*m5 + -5*m6 <= -9           vertices: 7
+       F4:  1*m0 + -1*m2 + -2*m3 + -3*m4 + -4*m5 <= -4                   vertices: 11
+       F4:  1*m0 + -1*m2 + -2*m3 + -3*m4 + -5*m6 <= -5                   vertices: 10
+       F4:  1*m0 + -1*m2 + -2*m3 + -3*m4 <= 0                            vertices: 13
+       F4:  1*m0 + -1*m2 + -2*m3 + -4*m5 + -5*m6 <= -6                   vertices: 9
+       F4:  1*m0 + -1*m2 + -2*m3 + -4*m5 <= -1                           vertices: 12
+       F4:  1*m0 + -1*m2 + -2*m3 + -5*m6 <= -2                           vertices: 11
+       F4:  1*m0 + -1*m2 + -2*m3 <= 3                                    vertices: 13
+       F4:  1*m0 + -1*m2 + -3*m4 + -4*m5 + -5*m6 <= -7                   vertices: 8
+       F4:  1*m0 + -1*m2 + -3*m4 + -4*m5 <= -2                           vertices: 11
+       F4:  1*m0 + -1*m2 + -3*m4 + -5*m6 <= -3                           vertices: 10
+       F4:  1*m0 + -1*m2 + -3*m4 <= 2                                    vertices: 12
+       F4:  1*m0 + -1*m2 + -4*m5 + -5*m6 <= -4                           vertices: 9
+       F4:  1*m0 + -1*m2 + -4*m5 <= 1                                    vertices: 11
+       F4:  1*m0 + -1*m2 + -5*m6 <= 0                                    vertices: 10
+       F4:  1*m0 + -1*m2 <= 5                                            vertices: 11
+       F4:  1*m0 + -2*m3 + -3*m4 + -4*m5 + -5*m6 <= -8                   vertices: 7
+       F4:  1*m0 + -2*m3 + -3*m4 + -4*m5 <= -3                           vertices: 10
+       F4:  1*m0 + -2*m3 + -3*m4 + -5*m6 <= -4                           vertices: 9
+       F4:  1*m0 + -2*m3 + -3*m4 <= 1                                    vertices: 11
+       F4:  1*m0 + -2*m3 + -4*m5 + -5*m6 <= -5                           vertices: 8
+       F4:  1*m0 + -2*m3 + -4*m5 <= 0                                    vertices: 10
+       F4:  1*m0 + -2*m3 + -5*m6 <= -1                                   vertices: 9
+       F4:  1*m0 + -2*m3 <= 4                                            vertices: 10
+       F4:  1*m0 + -3*m4 + -4*m5 + -5*m6 <= -6                           vertices: 7
+       F4:  1*m0 + -3*m4 + -4*m5 <= -1                                   vertices: 9
+       F4:  1*m0 + -3*m4 + -5*m6 <= -2                                   vertices: 8
+       F4:  1*m0 + -3*m4 <= 3                                            vertices: 9
+       F4:  1*m0 + -4*m5 + -5*m6 <= -3                                   vertices: 7
+       F4:  1*m0 + -4*m5 <= 2                                            vertices: 8
+       F4:  1*m0 + -5*m6 <= 1                                            vertices: 7
+       F5:  1*m0 + 1*m1 + 1*m7 <= 32                                     vertices: 15
+       F5:  1*m0 + 1*m2 + 1*m7 <= 32                                     vertices: 16
+       F5:  1*m0 + 1*m3 + 1*m7 <= 32                                     vertices: 17
+       F5:  1*m0 + 1*m4 + 1*m7 <= 32                                     vertices: 18
+       F5:  1*m0 + 1*m5 + 1*m7 <= 32                                     vertices: 19
+       F5:  1*m0 + 1*m6 + 1*m7 <= 32                                     vertices: 20
+       F5:  1*m0 + 1*m7 <= 31                                            vertices: 12
+       F6:  1*m0 + 1*m1 + -25*m2 + -26*m3 + -27*m4 + -28*m5 <= -75       vertices: 18
+       F6:  1*m0 + 1*m1 + -25*m2 + -26*m3 + -27*m4 + -29*m6 <= -76       vertices: 16
+       F6:  1*m0 + 1*m1 + -25*m2 + -26*m3 + -27*m4 <= -47                vertices: 20
+       F6:  1*m0 + 1*m1 + -25*m2 + -26*m3 + -28*m5 + -29*m6 <= -77       vertices: 14
+       F6:  1*m0 + 1*m1 + -25*m2 + -26*m3 + -28*m5 <= -48                vertices: 18
+       F6:  1*m0 + 1*m1 + -25*m2 + -26*m3 + -29*m6 <= -49                vertices: 16
+       F6:  1*m0 + 1*m1 + -25*m2 + -26*m3 <= -20                         vertices: 18
+       F6:  1*m0 + 1*m1 + -25*m2 + -27*m4 + -28*m5 + -29*m6 <= -78       vertices: 12
+       F6:  1*m0 + 1*m1 + -25*m2 + -27*m4 + -28*m5 <= -49                vertices: 16
+       F6:  1*m0 + 1*m1 + -25*m2 + -27*m4 + -29*m6 <= -50                vertices: 14
+       F6:  1*m0 + 1*m1 + -25*m2 + -27*m4 <= -21                         vertices: 16
+       F6:  1*m0 + 1*m1 + -25*m2 + -28*m5 + -29*m6 <= -51                vertices: 12
+       F6:  1*m0 + 1*m1 + -25*m2 + -28*m5 <= -22                         vertices: 14
+       F6:  1*m0 + 1*m1 + -25*m2 + -29*m6 <= -23                         vertices: 12
+       F6:  1*m0 + 1*m1 + -25*m2 <= 6                                    vertices: 12
+       F6:  1*m0 + 1*m1 + 1*m2 + -26*m3 + -27*m4 <= -21                  vertices: 22
+       F6:  1*m0 + 1*m1 + 1*m2 + -26*m3 + -28*m5 <= -22                  vertices: 19
+       F6:  1*m0 + 1*m1 + 1*m2 + -26*m3 + -29*m6 <= -23                  vertices: 16
+       F6:  1*m0 + 1*m1 + 1*m2 + -26*m3 <= 6                             vertices: 16
+       F7:  -26*m2 + -27*m3 + -28*m4 + -29*m5 + -30*m6 + -1*m7 <= -140   vertices: 12
+       F7:  -27*m3 + -1*m4 + -29*m5 + -30*m6 + -1*m7 <= -87              vertices: 16
+       F7:  -27*m3 + -28*m4 + -1*m5 + -30*m6 + -1*m7 <= -86              vertices: 19
+       F7:  -27*m3 + -28*m4 + -29*m5 + -1*m6 + -1*m7 <= -85              vertices: 22
+       F7:  -27*m3 + -28*m4 + -29*m5 + -30*m6 + -1*m7 <= -114            vertices: 16
+       F7:  -28*m4 + -1*m5 + -1*m6 + -1*m7 <= -30                        vertices: 21
+       F7:  -28*m4 + -1*m5 + -30*m6 + -1*m7 <= -59                       vertices: 21
+       F7:  -28*m4 + -29*m5 + -1*m6 + -1*m7 <= -58                       vertices: 25
+       F7:  -28*m4 + -29*m5 + -30*m6 + -1*m7 <= -87                      vertices: 21
+       F7:  -29*m5 + -1*m6 + -1*m7 <= -30                                vertices: 28
+       F7:  -29*m5 + -30*m6 + -1*m7 <= -59                               vertices: 28
+       F7:  -30*m6 + -1*m7 <= -30                                        vertices: 38
+total time 303s
+[X1] certificate written: certificates/convS_certificate.json (79 vertices, 128 inequalities, 465 edges, 2915 simplices) sha256 6138ff19a4cb80291fac9398f105ed1ca8a610616e2118522b652cca7c1e2f7d

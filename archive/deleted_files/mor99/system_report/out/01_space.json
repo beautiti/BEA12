@@ -1,0 +1,263 @@
+{
+ "N_D": 16273488,
+ "N_S": 10898616,
+ "Psi_injective": true,
+ "N_Q_cap_Lambda": 32224114,
+ "theorem_fibre_formula_f_eq_1_if_dup_else_r": true,
+ "theorem_fibre_pattern_initial_segment_for_distinct": true,
+ "theorem_fibre_pattern_single_for_dup": true,
+ "theorem_C_in_x_iff_dup": true,
+ "theorem_C_in_x_implies_f1": true,
+ "cells_D_j": [
+  9990681,
+  4836714,
+  1268583,
+  167308,
+  9983,
+  218,
+  1
+ ],
+ "cells_D_j_formula": [
+  9990681,
+  4836714,
+  1268583,
+  167308,
+  9983,
+  218,
+  1
+ ],
+ "cells_formula_ok": true,
+ "cell_overlap_matrix": [
+  [
+   9990681,
+   4103247,
+   1110621,
+   151446,
+   9346,
+   211,
+   1
+  ],
+  [
+   4103247,
+   4836714,
+   1110621,
+   151446,
+   9346,
+   211,
+   1
+  ],
+  [
+   1110621,
+   1110621,
+   1268583,
+   151446,
+   9346,
+   211,
+   1
+  ],
+  [
+   151446,
+   151446,
+   151446,
+   167308,
+   9346,
+   211,
+   1
+  ],
+  [
+   9346,
+   9346,
+   9346,
+   9346,
+   9983,
+   211,
+   1
+  ],
+  [
+   211,
+   211,
+   211,
+   211,
+   211,
+   218,
+   1
+  ],
+  [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ ],
+ "strata_S_dup": 2638944,
+ "strata_S_r": {
+  "0": 0,
+  "1": 4156425,
+  "2": 2992626,
+  "3": 959175,
+  "4": 142100,
+  "5": 9135,
+  "6": 210,
+  "7": 1
+ },
+ "strata_S_r_formula": {
+  "0": 2035800,
+  "1": 4156425,
+  "2": 2992626,
+  "3": 959175,
+  "4": 142100,
+  "5": 9135,
+  "6": 210,
+  "7": 1
+ },
+ "strata_formula_ok": true,
+ "fibre_size_distribution_over_S": {
+  "1": 6795369,
+  "2": 2992626,
+  "3": 959175,
+  "4": 142100,
+  "5": 9135,
+  "6": 210,
+  "7": 1
+ },
+ "generating_function_fibres_coeffs_t0_to_t7": [
+  0,
+  6795369,
+  2992626,
+  959175,
+  142100,
+  9135,
+  210,
+  1
+ ],
+ "generating_function_cells_coeffs_s0_to_s6": [
+  9990681,
+  4836714,
+  1268583,
+  167308,
+  9983,
+  218,
+  1
+ ],
+ "joint_counts_over_D_j_inner_f": {
+  "j=0,inner=0,f=1": 4156425,
+  "j=0,inner=0,f=2": 2992626,
+  "j=0,inner=0,f=3": 959175,
+  "j=0,inner=0,f=4": 142100,
+  "j=0,inner=0,f=5": 9135,
+  "j=0,inner=0,f=6": 210,
+  "j=0,inner=0,f=7": 1,
+  "j=0,inner=1,f=1": 1731009,
+  "j=1,inner=0,f=2": 2992626,
+  "j=1,inner=0,f=3": 959175,
+  "j=1,inner=0,f=4": 142100,
+  "j=1,inner=0,f=5": 9135,
+  "j=1,inner=0,f=6": 210,
+  "j=1,inner=0,f=7": 1,
+  "j=1,inner=1,f=1": 733467,
+  "j=2,inner=0,f=3": 959175,
+  "j=2,inner=0,f=4": 142100,
+  "j=2,inner=0,f=5": 9135,
+  "j=2,inner=0,f=6": 210,
+  "j=2,inner=0,f=7": 1,
+  "j=2,inner=1,f=1": 157962,
+  "j=3,inner=0,f=4": 142100,
+  "j=3,inner=0,f=5": 9135,
+  "j=3,inner=0,f=6": 210,
+  "j=3,inner=0,f=7": 1,
+  "j=3,inner=1,f=1": 15862,
+  "j=4,inner=0,f=5": 9135,
+  "j=4,inner=0,f=6": 210,
+  "j=4,inner=0,f=7": 1,
+  "j=4,inner=1,f=1": 637,
+  "j=5,inner=0,f=6": 210,
+  "j=5,inner=0,f=7": 1,
+  "j=5,inner=1,f=1": 7,
+  "j=6,inner=0,f=7": 1
+ },
+ "points_of_S_with_a_zero_coordinate": 5734876,
+ "pairs_of_D_whose_image_has_a_zero_coordinate": 8204064,
+ "double_counting": [
+  {
+   "identity": "|D| = 7*C(37,6)",
+   "lhs": 16273488,
+   "rhs": 16273488,
+   "holds": true
+  },
+  {
+   "identity": "|S| = C(37,7) - C(30,7) + 7*C(36,5)",
+   "lhs": 10898616,
+   "rhs": 10898616,
+   "holds": true
+  },
+  {
+   "identity": "sum_m f(m) = |D|  (fibres partition D)",
+   "lhs": 16273488,
+   "rhs": 16273488,
+   "holds": true
+  },
+  {
+   "identity": "sum_f f * n_f = |D|  (generating function G'(1))",
+   "lhs": 16273488,
+   "rhs": 16273488,
+   "holds": true
+  },
+  {
+   "identity": "sum_j |D_j| = |D|",
+   "lhs": 16273488,
+   "rhs": 16273488,
+   "holds": true
+  },
+  {
+   "identity": "sum_j |Phi(D_j)| = |D|  (Phi injective on each cell)",
+   "lhs": 16273488,
+   "rhs": 16273488,
+   "holds": true
+  },
+  {
+   "identity": "|S_dup| = 7*C(36,5)",
+   "lhs": 2638944,
+   "rhs": 2638944,
+   "holds": true
+  },
+  {
+   "identity": "sum_{r>=1} |S_r| = C(37,7) - C(30,7)  (Vandermonde)",
+   "lhs": 8259672,
+   "rhs": 8259672,
+   "holds": true
+  },
+  {
+   "identity": "|S_dup| + sum_r r*|S_r| = |D|",
+   "lhs": 16273488,
+   "rhs": 16273488,
+   "holds": true
+  },
+  {
+   "identity": "sum_r r*C(7,r)*C(30,7-r) = 7*C(36,6)",
+   "lhs": 13634544,
+   "rhs": 13634544,
+   "holds": true
+  },
+  {
+   "identity": "#{(x,C): C in x} = |S_dup| = 7*C(36,5)",
+   "lhs": 2638944,
+   "rhs": 2638944,
+   "holds": true
+  },
+  {
+   "identity": "|Q cap Lambda| = C(43,7) = sum_q C(8,q)*C(35,q-1)",
+   "lhs": 32224114,
+   "rhs": 32224114,
+   "holds": true
+  },
+  {
+   "identity": "#{(x,C): C in x} / |D| = 6/37  (numerator*37 = denominator*6)",
+   "lhs": 97640928,
+   "rhs": 97640928,
+   "holds": true
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+=== Q6 CLAIM A3 ===
+transitions: 1748; both ends in W: 1288; of these w_(t+1) = w-bar: 1285; w_(t+1) = w: 3; at least one end outside W (f undefined): 460
+third coordinate as a function of w (successor weekday sets): {'Tue': ['Fri', 'Sat', 'Sun', 'Thu', 'Tue'], 'Sat': ['Mon', 'Sat', 'Thu', 'Tue', 'Wed']}
+
+--- branches (pure logic, then counts) ---
+for every w in {0,1}: w-bar = 1-w != w (so each fibre maps to the other fibre): True
+branch f_Tue (Tue -> Sat) observed: 573; branch f_Sat (Sat -> Tue) observed: 712
+each branch acts on (s,C) in Delta x [7] -> Delta x [7]: all S11 (s,C) lie in Delta x [7] (Q4).
+
+--- g = f_Sat o f_Tue ---
+g on the w coordinate: Tue=0 -> 1-0 = 1 (Sat) -> 1-1 = 0 (Tue): True
+observed Tue->Sat->Tue triples: 540; day spans: {7: 539, 14: 1}
+consecutive Tuesday rows: 759 pairs; rows between them: {0: 1, 1: 584, 2: 138, 3: 26, 4: 2, 5: 7, 6: 1}
+days between consecutive Tuesday rows: {7: 719, 14: 28, 21: 10, 35: 1, 49: 1}
+
+--- comparison scales ---
+median step (days) per regime: {'S1': 7.0, 'S2': 7.0, 'S3': 7.0, 'S4': 7.0, 'S5': 7.0, 'S6': 7.0, 'S7': 7.0, 'S8': 3.0, 'S9': 3.0, 'S10': 3.0, 'S11': 3.0}
+regimes with a 7-day step (weekly): ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7']
+g-steps (Tuesdays) per month: [4, 5]; per full quarter: [12, 13, 14]; per full year: [52, 53]
+days per month/quarter/year divisible by 7 in every case? month False, quarter False, year False
+regimes with a step of >= 28 days (monthly or longer): []
+
+>> הצורה f(s,C,w) = (f_s, f_C, w̄): לא מתקיימת בנתונים. מתוך 1748 מעברים, רק 1285 עוברים שלישי↔שבת. 3 מעברים בתוך W אינם מחליפים יום, ו־460 מעברים יוצאים מ־W, ושם f אינה מוגדרת.
+>> הפירוק לשני ענפים: נכון לוגית בתנאי ש־w̄ = 1 − w (כן). כל ענף הוא העתקה Δ×[7] → Δ×[7]. נצפו 573 מעברים בענף שלישי→שבת ו־712 בענף שבת→שלישי.
+>> g = f_ש״ב ∘ f_ש׳ שולח שלישי לשלישי: נכון לוגית. בנתונים 540 מופעים של g, אורכם בימים: {7: 539, 14: 1}. רק ב־584 מתוך 759 זוגות של ימי שלישי עוקבים יש בדיוק שורה אחת ביניהם.
+>> g הוא שבוע (7 ימים) ולכן בר־השוואה לצעד אחד של המשטרים השבועיים ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7']. להשוואה לחודש/רבעון/שנה אין חזקה קבועה של g: בחודש [4, 5] צעדי g, ברבעון [12, 13, 14], בשנה [52, 53]. משטרים חודשיים או ארוכים יותר בקובץ: אין.

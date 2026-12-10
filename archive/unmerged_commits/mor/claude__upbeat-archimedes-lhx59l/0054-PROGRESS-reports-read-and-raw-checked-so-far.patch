@@ -1,0 +1,64 @@
+From 3b52e0830141fa41faa400ef5f479f70c98ef2a2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 10:36:56 +0000
+Subject: [PATCH 54/72] PROGRESS: reports read and raw-checked so far
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/sources_inventory/PROGRESS.md     | 34 +++++++++++++++++++++++
+ mapping/sources_inventory/PROGRESS.md.sig |  2 +-
+ 2 files changed, 35 insertions(+), 1 deletion(-)
+
+diff --git a/mapping/sources_inventory/PROGRESS.md b/mapping/sources_inventory/PROGRESS.md
+index 16f48f4..5950d89 100644
+--- a/mapping/sources_inventory/PROGRESS.md
++++ b/mapping/sources_inventory/PROGRESS.md
+@@ -42,3 +42,37 @@
+ - כל אחד מ-46 מסמכי החוקים מופיע לפחות בטבלת בדיקה אחת. כך גם 21 המפרטים.
+ - נבנתה רשימה מאוחדת: `FULL_LIST.tsv`, ‏1,019 שורות, שנבנית על ידי `build_full_list.py`. עדיין לא נבנה אף צומת.
+ - עוד לא נקראו ידנית: 219 דוחות, ושלושה קטלוגים משניים (FINDINGS, ‏M_registry, ‏LEDGER) שעברו רק בדיקות מדגמיות.
++
++## עדכון 2026-12-06 (המשך): דוחות שנקראו ידנית ונבדקו מול הגולמי
++בכל דוח רשמתי את הפריטים עם המקור, המעמד כפי שנכתב והאוכלוסייה. כל מספר שאפשר לחשב נבדק מול input_from_raw_S.csv. כל טבלה נוספה ל-FULL_LIST, שמכילה עכשיו 21,714 שורות. הקבצים חתומים ונשמרו ב-commit מקומי, בלי דחיפה.
++
++| דוח | טבלה | בדיקה | ממצא עיקרי |
++|---|---|---|---|
++| REPORT_maps3 | maps3_items.tsv | check_maps3.py | כל המספרים שוחזרו. ‏|Ω| מסוג I הוא C(N_A,7) |
++| AUDIT_77 | audit77_items.tsv | check_audit77.py | לוח עברי בחישוב שלי. ZT3 מתקיים: ‏0/3,404 לפי רשימת ישראל, כשיום הרשומה הוא התאריך ועוד יום. יש שלוש הגדרות של Ω_S11 |
++| ROOT_CAUSES | root_causes_items.tsv | check_root_causes.py | ‏P1: ‏26 או 53 בלוקים, כמו במקור. ‏P1 נשאר פתוח |
++| TOMI1_GAPS | tomi1_gaps_items.tsv | check_tomi1_gaps.py | ‏2,045/851/1,662 תואמים לגולמי לפי גבולות תקופה, וזה בניגוד ל-Tomi1 |
++| TOMI2 דוחות 1–3 | tomi2_*_items.tsv | check_tomi2_positive.py | ‏f-וקטורים תואמים. שורה 1983-04-19 לא ממוינת בגולמי. שלוש הגדרות של "פער" |
++| 18_SUMMARY_EPISTEMIC | epistemic18_items.tsv | check_epistemic18.py | שלושת החוקים שלך מתקיימים ב-S11 ב-1,749/1,749. בדיוק 22 מתוך 68 ההזזות רחוקות ביותר מ-±2 ימים מיום טוב, והן מתקבצות סביב ט'/י' באב וימי אייר. זו תצפית, לא חוק |
++| LIMIT_RUN2 | limit_run2_items.tsv | check_limit_run2.py | ‏3,775/772 ו-4,163/198/197 שוחזרו. ‏|Ω| מסוג I מסומן כאן C(N_A,6)(N_A−6). הקביעה "ב-S4–S5 רק כיפור נמנע" מתאימה רק בחלקה |
++| CLAUDE_RUN3B + USER_BRIEF_run3b | run3b_items.tsv, ‏owner_items O28–O35 | check_run3b.py | ההנחיה שלך נוספה כטקסט בעלים. ספירת החוקים הדינמיים: 3 ב-LIMIT, ‏1 ב-RUN3B |
++| BRIEF, VOCABULARY, 0023 | briefs_items.tsv | check_briefs.py | לפי BRIEF ‏Abc הוא איבר יחד עם x. לפי החוק השלישי שלך הוא רכיב נפרד |
++| REPORT_maps2 | maps2_items.tsv | check_maps2.py | ‏M3 שוחזר בדיוק. יש מוסכמה שלישית ל-m |
++| 02_GAP_UNITS_v2 | gap_units_v2_items.tsv | check_gap_units_v2.py | רשומת השבת היחידה היא 2012-07-27. הצעד הבא נופל על א' כסלו |
++
++**הגדרות שקיימות בכמה נוסחים ומוצגות זו לצד זו, בלי הכרעה:**
++- **|Ω| מסוג I:** ‏C(N_A,7) או C(N_A,6)(N_A−6).
++- **Ω_S11:** ‏16,273,488, ‏16,258,704, ‏16,249,065, ‏16,222,857 או 16,211,398. ‏14,821,216 עדיין בלי מקור.
++- **m:** ‏Σm = N_A−1 או Σm = N_A−7.
++- **פער:** ‏C003, טבלת AP1, או כלל ⌊h/7⌋. ההצעה של Tomi1 הופרכה על ידי 64 מעברים.
++- **φ:** שלוש מוסכמות.
++- **מספר החוקים הדינמיים:** 1 או 3.
++
++**עוד לא נקרא ידנית:**
++- REPORT_corrected_research (982 שורות);
++- 01_DS (3,055 שורות);
++- 01_DS_discrete_dynamical_systems;
++- 02_GAP_UNITS (גרסה 1);
++- יתרת law_cut.txt.
++
++עדיין לא נבנה אף צומת.
+diff --git a/mapping/sources_inventory/PROGRESS.md.sig b/mapping/sources_inventory/PROGRESS.md.sig
+index 952686a..7f16df7 100644
+--- a/mapping/sources_inventory/PROGRESS.md.sig
++++ b/mapping/sources_inventory/PROGRESS.md.sig
+@@ -1 +1 @@
+-d5cf435a6e4d5d227925970c7e9b6958470a94aa8de2fb0074dd1be5c97e8758bc5a38e8a7cbd152f7a38680d888118863dbcfe6dc7c92c6d574b0c398a7bb0a
++901e6eaaf86ee576d5be0ecc9f1558f140cac72b2af62f1e3a1f0039c1354d68e8d9400a537d421b17c8eca91d9f2586f40818835175816f394edbd372d2bc06
+-- 
+2.43.0
+

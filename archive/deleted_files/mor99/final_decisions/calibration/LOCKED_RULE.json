@@ -1,0 +1,15 @@
+{
+ "purpose": "Exact circular-shift reference (calibration) for the time-conditioned constraints of section_4_v6, population S11. Written and hashed BEFORE the reference set is computed.",
+ "steps": "v_n = m_n+1 - m_n, n = 0..1747 (fixed; geometry untouched)",
+ "labels": "time class c_n = (phi_n, phi_n+1, floor(h_n+1/7)) of transition n (22 classes); for state items: phi_n of state n",
+ "reference_set": "all circular shifts k = 0..1747 of the label sequences relative to the fixed state/step sequences (k = 0 is the observation); class sizes and serial structure of both sequences preserved; exact enumeration, no random numbers",
+ "statistics_fixed_in_advance": {
+  "T_cone": "number of time classes with >= 8 step vectors of rank 7 whose vectors lie in an open half-space (exact LP a.v >= 1)",
+  "T_sep": "number of unordered pairs of time classes, each side >= 9 vectors with affine dimension 7, strictly separable by a hyperplane (exact LP)",
+  "T_geo": "T_cone + T_sep",
+  "T_excl": "number of exclusions under config 'exclusion' (class >= 9 points never on an item holding >= 9 points of the other classes), items: carrier face, cell j, fibre f; state classes phi; transition classes source/target"
+ },
+ "decision_rule": "for each statistic: r = #{k : T(k) >= T(0)} over all 1748 shifts (k = 0 included). The observed value exceeds the structural baseline iff r / 1748 <= 1/100 (conventional level, fixed here). Otherwise: not distinguishable from the structural baseline.",
+ "family": "4 statistics are reported; the decision on coupling uses T_geo and T_excl (Bonferroni over 2: level 1/200 each)",
+ "status": "calibration after the observed constraints were known (not an independent confirmation); prospective confirmation remains open"
+}

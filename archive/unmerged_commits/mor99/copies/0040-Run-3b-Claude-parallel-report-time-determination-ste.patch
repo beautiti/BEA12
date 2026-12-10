@@ -1,0 +1,1268 @@
+From 7c747b6dfdd2f857bfa0ef584b3903ec054acd00 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 22:44:30 +0000
+Subject: [PATCH 040/100] Run 3b: Claude parallel report (time determination,
+ step lattice, memory, dynamic-law classification)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel33/SUPERVISOR_LOG.md                     |   1 +
+ .../CLAUDE_RUN3B_REPORT.md                    | 159 ++++++++++
+ .../computations/q1_lattice_time_memory.py    |  89 ++++++
+ .../computations/q1_out.txt                   |  55 ++++
+ .../run2/computations/01_system_laws.out      | 100 ++++++
+ .../limit/run2/computations/01_system_laws.py |  96 ++++++
+ .../run2/computations/02_hebrew_hour.out      | 142 +++++++++
+ .../limit/run2/computations/02_hebrew_hour.py |  61 ++++
+ .../run2/computations/02b_festival_slots.out  | 285 ++++++++++++++++++
+ .../run2/computations/02b_festival_slots.py   |  45 +++
+ angel33/limit/run2/computations/common.py     | 104 +++++++
+ angel33/limit/run2/computations/run.sh        |   6 +
+ angel33/limit/run2/computations/runs.log      |   6 +
+ 13 files changed, 1149 insertions(+)
+ create mode 100644 angel33/claude_parallel_run3b/CLAUDE_RUN3B_REPORT.md
+ create mode 100644 angel33/claude_parallel_run3b/computations/q1_lattice_time_memory.py
+ create mode 100644 angel33/claude_parallel_run3b/computations/q1_out.txt
+ create mode 100644 angel33/limit/run2/computations/01_system_laws.out
+ create mode 100644 angel33/limit/run2/computations/01_system_laws.py
+ create mode 100644 angel33/limit/run2/computations/02_hebrew_hour.out
+ create mode 100644 angel33/limit/run2/computations/02_hebrew_hour.py
+ create mode 100644 angel33/limit/run2/computations/02b_festival_slots.out
+ create mode 100644 angel33/limit/run2/computations/02b_festival_slots.py
+ create mode 100644 angel33/limit/run2/computations/common.py
+ create mode 100755 angel33/limit/run2/computations/run.sh
+ create mode 100644 angel33/limit/run2/computations/runs.log
+
+diff --git a/angel33/SUPERVISOR_LOG.md b/angel33/SUPERVISOR_LOG.md
+index a39451a..e9e520c 100644
+--- a/angel33/SUPERVISOR_LOG.md
++++ b/angel33/SUPERVISOR_LOG.md
+@@ -21,3 +21,4 @@
+ | 2026-12-01 22:12 | reset/r2 ו-r2b: בדיקות האיפוס לפי המפרט של המשתמשת (חפיפה מול ממוצע המרחב, קוסינוס בין צעדים מול ייחוס אמפירי, נורמות, חוקי C אחרי איפוס). הריצות הסתיימו (DONE). |
+ | 2026-12-01 22:35 | reset/r3 (הפרוטוקול של המשתמשת) הסתיים (DONE). |
+ | 2026-12-01 22:40 | ריצה 3ב: ההנחיה נשמרה (USER_BRIEF_run3b.md). הסוכן limit מופעל מחדש, ותוצריו נכתבים ל-limit/run2/. Claude מבצע מחקר מקביל ב-claude_parallel_run3b/. |
++| 2026-12-01 22:44 | Claude: CLAUDE_RUN3B_REPORT.md ו-q1 (זמן n→n+1, סריג הצעדים, זיכרון סופי של C). הריצה הסתיימה (DONE). limit run2 עדיין רץ. |
+diff --git a/angel33/claude_parallel_run3b/CLAUDE_RUN3B_REPORT.md b/angel33/claude_parallel_run3b/CLAUDE_RUN3B_REPORT.md
+new file mode 100644
+index 0000000..db8a7a1
+--- /dev/null
++++ b/angel33/claude_parallel_run3b/CLAUDE_RUN3B_REPORT.md
+@@ -0,0 +1,159 @@
++# ריצה 3ב: המחקר המקביל של Claude. כל המערכת S1–S11
++
++## הצהרות
++1. **היקף:** העבודה כוללת את כל המשטרים 1–11 במלואם: 4,558 רשומות ו-4,547 מעברים בתוך משטר. כל טענה מסומנת בהיקף שלה.
++2. **הגבלת זמן:** אף ריצה לא הוגבלה. כל פלט מסתיים בשורה `DONE`.
++3. **חוקי המערכת שנשמרו לאורך כל העבודה:**
++   - המשבצות: שלישי ב-S1–S7, שלישי ושבת ב-S8–S11.
++   - נומינלי ומוזז: 3,775 / 772.
++   - סיווג הרשומות: regular / added / replaced = 4,163 / 198 / 197.
++   - ב-S1–S3 אין אף הזזה.
++   - ‏`z mod K = C − 1`.
++   - החסמים על C: ‏R ≥ C ב-S10–S11, ‏x₅ ≥ C ב-S9, ו-C ∉ x בסוג I.
++   - ‏id סופר רשומות.
++   - השעה 23:00.
++
++**שפה:** כל הטענות בדוח הן ספירות מדויקות, זהויות, הוכחות או סתירות. החריג היחיד הוא סעיף 3.4, שמביא ממצא של בדיקת פרמוטציות (r3) ומסומן ככזה.
++
++**היכן נמצאים החישובים:**
++- החישובים החדשים: `computations/q1_lattice_time_memory.py` והפלט `q1_out.txt`.
++- חישובים קודמים: הם מופיעים בהפניות. כולם רצו על כל S1–S11.
++
++---
++
++## 1. הכרעה בטבלת הרכיבים
++
++| רכיב | הטענה | ההכרעה | היקף ומעמד |
++|---|---|---|---|
++| **הזמן t** | בוחר את Ω_n | **נכון.** כל משטר הוא קטע תאריכים רציף, והקטעים זרים זה לזה. לכן התאריך קובע את (N_A, K), ומכאן את Ω_n | S1–S11 [חושב 4,558/4,558] (`influence/i1` §0) |
++| | בתוך Ω_n הוא קובע את φ, ‏h, המשבצת והמחלקה | **נכון.** φ ו-h נגזרים מהתאריך. המחלקה נקבעת מהתאריך ומהשבוע העברי, ובשבוע הזה משתתפות גם רשומות קודמות | S1–S11 [הגדרה]. מספרי S11 שוחזרו במדויק |
++| **השעה** | בוחרת את היום העברי לפי גרסה B | **נכון ב-S6–S11:** בגרסה B יש 0 רשומות ביום טוב מתוך 3,404. **ב-S1–S5 לא מתיישב, לא עם גרסה A ולא עם גרסה B.** לכן השעה, או מוסכמת הלוח, ב-S1–S5 **אינה ידועה**. בקובץ הנתונים אין שדה של שעה | [חושב] (`system_profile/p1b`) |
++| **id** | סופר רשומות, לא ימים. עד 1999 נושא גם את השנה | **נכון** | S1–S11 [חושב 4,558/4,558] |
++| **x** | מגביל את C | **נכון.** בסוג I: ‏C ∉ x (2,036 מתוך 2,036). ב-S10 וב-S11: ‏C ≤ x₄ (221/221, ‏1,749/1,749). ב-S9: ‏C ≤ x₅ (549/549) | [חושב] |
++| **C** | מיקום בתוך Ω_n | **נכון, לפי הגדרה** | [הגדרה] |
++
++## 2. הכרעה בטבלת הטענות
++
++| הטענה | ההכרעה | מעמד |
++|---|---|---|
++| **‏C משפיע על x** | **אומת.** זה אילוץ מדויק בתוך הרשומה. ההיקף לפי שורה x בסעיף 1 | [חושב] |
++| **היום בשבוע משפיע על C** | **לא נמצאה השפעה מדויקת באף משטר.** <br>(1) אין יום שבו ערך של C אסור. ערך C חסר מופיע רק כשמספר הרשומות באותו יום קטן ביחס ל-K. <br>(2) הנוסחה `C_{n+1} = f(C_n, h_n, slot)` נשללה בכל משטר חוץ מ-S2. <br>(3) הנוסחה `C_{n+1} ≡ a·C_n + c·h_n + e (mod K)` נשללה בכל משטר ובכל בלוק. | S1–S11 [חושב] (`influence/i1` §2, ‏`system_profile/p2` 2F) |
++| **השארית של id משפיעה על C** | **נבדק, ולא נמצאה השפעה.** <br>**(1) בדיקה מול ביקורת:** הוספת id mod q (q ∈ {2, 3, 7, 14, 49}) לקלט (C_n, φ_{n+1}) סוגרת סתירות. אבל היא סוגרת **בדיוק** אותו מספר כמו בביקורת, שבה ה-id נלקח מהרשומה הבאה. כך בכל 10 המשטרים. לכן הסגירה נובעת מפיצול המפתחות, לא מהמידע שב-id. <br>**(2) נוסחה אפינית:** `C ≡ a·id + b (mod K)` — אין פתרון באף משטר. <br>**(3) שארית בלבד:** C כפונקציה של (N_A, id mod m), לכל m בין 2 ל-2000 — נשלל. | S1–S11 [חושב] (`influence/i1` §3–§5, ‏`claude_parallel/cp4`) |
++
++## 3. הכרעה בטבלת הערוצים
++
++| ערוץ | ההכרעה | מעמד |
++|---|---|---|
++| **מהזמן אל המרחב** | **כן.** ‏t_n בוחר את Ω_n ואת המחלקה | S1–S11 [חושב] |
++| **מהשעה אל הלוח העברי** | **כן ב-S6–S11.** ב-S1–S5 לא ידוע | [חושב] |
++| **באינדקס (id)** | **כן.** ‏`id_{n+1} = id_n + 1`. זה החוק הדינמי היחיד, ראו סעיף 5 | S1–S11 [חושב] |
++| **באינדקס (t, ‏φ)** | **זהות, לא העברת מידע.** ‏`t_{n+1} = t_n + h_n` ו-`φ_{n+1} ≡ φ_n + h_n` נכונים לפי הגדרה, אבל **רשומה n לא קובעת את h_n** (סעיף 3.1) | [הוכח] |
++| **מ-x אל C, בתוך הרשומה** | **כן, כאילוץ** | [חושב] |
++| **מ-(x_n, C_n) אל (x_{n+1}, C_{n+1})** | **לא נמצאה העברה** (סעיפים 3.2–3.4) | S1–S11 |
++| **מצב חבוי עם מפתח, עדכון לא-ליניארי, מצב מסונן, הצפנה** | **נבדק חלקית** (סעיף 3.5) | |
++
++### 3.1 האם רשומה n קובעת את הזמן של רשומה n+1? [חושב, `q1` Q-A]
++
++הבדיקה: האם מפתח מתוך רשומה n קובע את φ_{n+1} ואת h_n. "מפתחות סותרים" הם מפתחות שמהם יוצאים יותר מערך אחד.
++
++| מפתח מתוך רשומה n | φ_{n+1}: מפתחות סותרים | h_n: מפתחות סותרים |
++|---|---|---|
++| (משטר, φ_n) | 23 מתוך 45 | 24 מתוך 45 |
++| (משטר, φ_n, מחלקה_n) | 24 מתוך 50 | 25 מתוך 50 |
++| (משטר, φ_n, מחלקה_n, C_n) | 115 מתוך 543 | 121 מתוך 543 |
++| (משטר, φ_n, מחלקה_n, x_n, C_n) | 0 מתוך 4,546 | 0 מתוך 4,546. **הבדיקה ריקה מתוכן:** כל מפתח מופיע פעם אחת בלבד |
++
++**המסקנה:** רשומה n **לא קובעת** את המועד של רשומה n+1. הזמן נכנס למערכת מבחוץ, כקלט.
++
++### 3.2 צעדי הסימפלקס: האם יש אילוץ אלגברי נסתר? [הוכח, `q1` Q-B]
++
++**החישוב:** הסריג השלם שנוצר מכל הצעדים Δg_n = g_{n+1} − g_n, ומכל הצעדים Δ(x, C), וגורמי סמית' (invariant factors) שלו.
++
++**התוצאה:**
++- **Δg:** בכל משטר עם 3 מעברים או יותר, ובכל S1–S11 יחד, הדרגה היא 6 וכל הגורמים הם 1. כלומר הצעדים יוצרים את **כל** הסריג {Σ = 0} ∩ ℤ⁷.
++- **Δ(x, C):** הדרגה 7 וכל הגורמים הם 1.
++- **המצבים עצמם** (g_n − g_0): דרגה 6 וכל הגורמים הם 1, בכל משטר.
++
++**המשמעות:** אין שום קונגרואנציה ליניארית `a·Δ ≡ 0 (mod q)` לאף q > 1, ואין תת-סריג שהמערכת כלואה בו. האילוץ הליניארי היחיד על הצעד הוא Σg = קבוע, והוא חוק מבני.
++
++### 3.3 זיכרון סופי של C [חושב, `q1` Q-C]
++
++**הבדיקה:** ‏`C_{n+1} = f(משטר, C_{n−k+1}, …, C_n)`, עבור k מ-1 עד 8.
++
++| k | מפתחות סותרים | הערה |
++|---|---|---|
++| 1 | 311 מתוך 322 | |
++| 4 | 379 מתוך 3,973 | |
++| 7 | 2 מתוך 4,483 | |
++| 8 | 0 מתוך 4,475 | **בדיוק ב-k הזה כל המפתחות נעשים ייחודיים** |
++
++**המסקנה:** הסתירות נעלמות רק כשהבדיקה מתרוקנת מתוכן, כלומר כשכל מפתח מופיע פעם אחת. לכן **אין זיכרון סופי של C שאפשר לגלות בנתונים**. זו בדיקה של מצב חבוי שהוא היסטוריה של C.
++
++### 3.4 תלות בין S_n לבין S_{n+1}, אחרי התניה על הזמן [r3: בדיקת פרמוטציות, בשפה סטטיסטית]
++
++**הבדיקה:** במעברים הרגילים (n = 1,536), אחרי התניה על (משטר, φ_{n+1}, h_n), בדקתי 10 מדדי תלות בין S_n לבין S_{n+1}. בין המדדים: חפיפה, שימור C, שימור j, שימור תא, שימור מקום, מרחק, קוסינוס, ‏dCor ומידע הדדי.
++
++**התוצאה:** אף מדד לא חורג מתחום הביקורת (999 פרמוטציות). ה-p הקטן ביותר היה 0.10.
++
++### 3.5 מצב חבוי, עדכון לא-ליניארי, מסנן והצפנה: מה נבדק
++
++| מחלקה | תוצאה | מקור |
++|---|---|---|
++| מצב חבוי ליניארי מעל GF(p), כלומר מחולל ליניארי מכל סדר על הפלט, ב-11 ראשוניים | **נשלל** | `cp2`, ‏`cp3` |
++| מצב חבוי שהוא היסטוריה של C בגודל k ≤ 8 | **אין אף k שקובע**, עד ל-k שבו הבדיקה מתרוקנת מתוכן | `q1` Q-C |
++| מכונת Mealy (מצב חבוי סופי) על C, עם קלט לוח | נשללה ב-S11 עד k = 17, וב-(φ, h) עד k = 16. **בשאר המשטרים:** הריצות של limit נקטעו, ו-limit run2 בודק עכשיו | Tomi2 (S11) |
++| הצפנה בהחלפה (substitution): תמורה של ערכי x שהמפתח שלה הוא C_n, ‏h_n, המשבצת או id mod 7 | **נשללה** | `system_profile/p2` 2E |
++| הצפנה בהזזה שהמפתח שלה נגזר מהלוח, ‏`x_{n+1} ≡ x_n + k(t_n) (mod N_A)` | **נכללת בשלילה של T_slot ו-F^{h}** כשהמפתח הוא פונקציה של (φ, h). **לא נבדקה** כשהמפתח הוא פונקציה של התאריך העברי המלא | |
++| מצב חבוי לא-ליניארי כללי, עם מפתח שגדול מהנתונים | **לא ניתן להכרעה מהנתונים** (סעיף 6) | |
++
++---
++
++## 4. שתי השאלות המרכזיות
++
++### מי מעביר מידע בפועל מרשומה n לרשומה n+1?
++
++| רכיב | מה הוא מעביר | מעמד |
++|---|---|---|
++| **id** | את עצמו ועוד 1. זה **החוק הדינמי היחיד** | S1–S11 [חושב 2,947/2,947, ‏1,608/1,609] |
++| **המשטר** | את (N_A, K) ואת כל החוקים המבניים, ללא שינוי, חוץ מ-10 גבולות | S1–S11 [חושב] |
++| **השבוע העברי** | אילו משבצות כבר מולאו. זה קובע את הסיווג של n+1, אם היא באותו שבוע | [הגדרה] |
++| **הזמן t** | **לא עובר מ-n ל-n+1.** רשומה n לא קובעת את t_{n+1} (סעיף 3.1). הזמן הוא קלט חיצוני לכל רשומה | S1–S11 [חושב] |
++| **x ו-C** | **לא נמצא שהם מעבירים מידע.** כל המחלקות שנבדקו נשללו. אין אילוץ סריגי, אין זיכרון סופי, ואין תלות מעבר לתחום הביקורת | S1–S11 |
++
++### מי מעביר מידע בפועל מנקודה לנקודה בסימפלקס?
++
++**לא נמצא רכיב שמעביר את הנקודה g_n אל g_{n+1}.**
++- **מה הזמן מעביר:** את **הסימפלקס עצמו**. הוא קובע את N_A, ומכאן את קנה המידה N_A − 6. בגבולות המשטרים הוא מחליף את הסימפלקס.
++- **מה ידוע על הצעד בתוך הסימפלקס:**
++  - הצעד יוצר את כל הסריג {Σ = 0}, בלי אילוץ נסתר (סעיף 3.2).
++  - העתקה אפינית מעל ℚ נשללה ב-23 מתוך 23 בלוקים.
++  - תמורת פערים נשללה ב-4,542 מתוך 4,547 מעברים.
++  - תמורות שהבחירה בהן תלויה בזמן נשללו.
++
++---
++
++## 5. החוקים הדינמיים של המערכת
++
++**ההגדרה:** חוק דינמי הוא כלל שבו `רשומה_{n+1} = F(רשומה_n, קלט_n)`, והצד השמאלי נקבע על ידי הצד הימני.
++
++| ביטוי | הסיווג | הסבר |
++|---|---|---|
++| ‏`id_{n+1} = id_n + 1` (מונה). בתקופה השנתית: +1, או `100·YY + 1` כשהשנה מתחלפת (השנה היא קלט) | **חוק דינמי** | S1–S11. חריג אחד: 9540 חסר |
++| ‏`t_{n+1} = t_n + h_n` | **זהות** | ‏h_n מוגדר כהפרש. רשומה n לא קובעת את h_n |
++| ‏`φ_{n+1} ≡ φ_n + h_n (mod 7)` | **זהות** | נובעת מהזהות הקודמת |
++| ‏`h_n = r_n + 7w_n` | **הגדרה** | פירוק של מספר |
++| ‏`h_n ≥ 2` | **חסם** | |
++| שבת → שלישי עם h = 3, ושלישי → שבת עם h = 4 | **חוק מותנה, לא דינמי** | הוא תקף רק אם המעבר נומינלי. רשומה n לא קובעת אם המעבר יהיה נומינלי (סעיף 3.1) |
++| סיווג regular / added / replaced | **הגדרה** | |
++| החלפת חוקי C ו-Ω בגבול משטר, איפוס id ב-1 בינואר | **אירועים** | התאריך של n+1 קובע אותם, ולא רשומה n |
++| כל מחלקה של (x, C) שנבדקה | **אין חוק** | סעיפים 3.2 עד 3.5 |
++
++**המסקנה:** **למערכת יש חוק דינמי אחד שנמצא, והוא של id.** כל שאר מה שקשור לזמן אלה זהויות, הגדרות, חסמים או אירועים. עבור x ו-C לא נמצא חוק דינמי.
++
++## 6. מה פתוח, ומדוע
++
++1. **השעה ב-S1–S5.** אף גרסה של הלוח העברי לא מתיישבת עם הנתונים שם, ואין בנתונים שדה של שעה.
++2. **מצב חבוי לא-ליניארי כללי.** כל המצבים שונים זה מזה. לכן כל מנגנון כזה, כשהמפתח שלו גדול מספיק, מתיישב עם הנתונים. אפשר רק לשלול מחלקות מוגדרות.
++3. **מכונת Mealy ב-S1–S10.** limit run2 בודק את זה עכשיו.
++4. **הצפנה בהזזה עם מפתח מהתאריך העברי המלא.** לא נבדקה.
++5. **S2.** יש בו 3 רשומות בלבד, ואי אפשר להכריע עליו.
+diff --git a/angel33/claude_parallel_run3b/computations/q1_lattice_time_memory.py b/angel33/claude_parallel_run3b/computations/q1_lattice_time_memory.py
+new file mode 100644
+index 0000000..ec5cf3a
+--- /dev/null
++++ b/angel33/claude_parallel_run3b/computations/q1_lattice_time_memory.py
+@@ -0,0 +1,89 @@
++# Run 3b, Claude parallel. Whole system S1-S11. Exact, deterministic tests only.
++# Q-A  Does record n DETERMINE the time of record n+1?  key = (regime, φ_n, record class_n) -> target φ_{n+1}, h_n  (conflict counts)
++# Q-B  Lattice of simplex steps: the integer lattice generated by Δg_n = g_{n+1}-g_n (and by Δ(x,C)). Invariant factors (Smith form).
++#      All invariant factors = 1  <=>  the steps satisfy NO hidden linear congruence a·Δ ≡ 0 (mod q) for any q>1 (beyond Σg = const).
++# Q-C  Finite memory on C: smallest k such that (C_{n-k+1..n}) determines C_{n+1} with zero conflicts, compared with the k at which keys become all distinct.
++import csv,sys,datetime as dt,collections as co,itertools as it
++from math import gcd
++from fractions import Fraction
++R=list(csv.DictReader(open(sys.argv[1]))); N=len(R)
++D=[dt.date.fromisoformat(r['date']) for r in R]; T=[d.toordinal() for d in D]; PH=[d.weekday() for d in D]
++X=[tuple(sorted(int(r[k]) for k in ('Q','W','E','R','T','y'))) for r in R]
++C=[int(r['Abc']) for r in R]; NA=[int(r['N_A']) for r in R]; K=[int(r['K']) for r in R]; S=[r['segment'] for r in R]
++G=[(x[0]-1,)+tuple(x[i]-x[i-1]-1 for i in range(1,6))+(NA[n]-x[5],) for n,x in enumerate(X)]
++cls=dict(l.split(',') for l in open(sys.argv[2]).read().split('\n') if l)   # id -> regular/added/replaced  (from system_profile p1)
++CL=[cls[R[n]['id']] for n in range(N)]
++TR=[n for n in range(N-1) if S[n]==S[n+1]]
++P=print
++def conflicts(rows,key,tg):
++    m=co.defaultdict(set)
++    for n in rows: m[key(n)].add(tg(n))
++    return sum(len(v)>1 for v in m.values()),len(m)
++P('## Q-A  Does record n determine the time of record n+1? (whole system, transitions inside a regime)')
++for name,key in (('(regime, φ_n)',lambda n:(S[n],PH[n])),('(regime, φ_n, class_n)',lambda n:(S[n],PH[n],CL[n])),
++                 ('(regime, φ_n, class_n, C_n)',lambda n:(S[n],PH[n],CL[n],C[n])),('(regime, φ_n, class_n, x_n, C_n)',lambda n:(S[n],PH[n],CL[n],X[n],C[n]))):
++    a=conflicts(TR,key,lambda n:PH[n+1]); b=conflicts(TR,key,lambda n:T[n+1]-T[n])
++    P(f"  key {name:34s} -> φ_(n+1): conflicting keys {a[0]}/{a[1]} | -> h_n: conflicting keys {b[0]}/{b[1]}")
++# ---------- integer lattice tools ----------
++def hnf_basis(vecs):
++    # integer row echelon basis of the lattice generated by vecs (pivot column -> row); exact
++    piv={}
++    for v in vecs:
++        v=list(v)
++        for c in range(len(v)):
++            if v[c]==0: continue
++            if c not in piv:
++                if v[c]<0: v=[-x for x in v]
++                piv[c]=v; break
++            b=piv[c]; a,bb=b[c],v[c]; g=gcd(a,bb); x0,y0=egcd(a,bb)
++            nb=[x0*s+y0*t for s,t in zip(b,v)]; nv=[(a//g)*t-(bb//g)*s for s,t in zip(b,v)]
++            if nb[c]<0: nb=[-x for x in nb]
++            piv[c]=nb; v=nv
++    return [piv[c] for c in sorted(piv)]
++def egcd(a,b):
++    x0,x1,y0,y1=1,0,0,1
++    while b: q,a,b=a//b,b,a%b; x0,x1=x1,x0-q*x1; y0,y1=y1,y0-q*y1
++    return x0,y0
++def det(M):
++    M=[[Fraction(x) for x in r] for r in M]; n=len(M); d=Fraction(1)
++    for c in range(n):
++        p=next((i for i in range(c,n) if M[i][c]!=0),None)
++        if p is None: return 0
++        if p!=c: M[c],M[p]=M[p],M[c]; d=-d
++        d*=M[c][c]
++        for i in range(c+1,n):
++            f=M[i][c]/M[c][c]; M[i]=[a-f*b for a,b in zip(M[i],M[c])]
++    return int(d)
++def invariant_factors(basis):
++    r=len(basis); cols=len(basis[0]); dk=[1]
++    for k in range(1,r+1):
++        g=0
++        for rs in it.combinations(range(r),k):
++            for cs in it.combinations(range(cols),k):
++                g=gcd(g,det([[basis[i][j] for j in cs] for i in rs]))
++                if g==dk[-1]: break
++            if g==dk[-1]: break
++        dk.append(g)
++    return [dk[k]//dk[k-1] for k in range(1,r+1)]
++P('\n## Q-B  Lattice generated by simplex steps Δg (7 coordinates) and by Δ(x,C) (7 coordinates), inside each regime and over all S1-S11')
++def lat(name,vecs):
++    b=hnf_basis(vecs); inv=invariant_factors(b) if b else []
++    P(f"  {name:40s} rank={len(b)} invariant factors={inv} -> {'NO hidden congruence' if all(x==1 for x in inv) else 'HIDDEN CONGRUENCE (factor>1)'}")
++allg=[];allxc=[]
++for s in dict.fromkeys(S):
++    rows=[n for n in TR if S[n]==s]
++    if not rows: continue
++    dg=[[a-b for a,b in zip(G[n+1],G[n])] for n in rows]; dxc=[[a-b for a,b in zip(list(X[n+1])+[C[n+1]],list(X[n])+[C[n]])] for n in rows]
++    allg+=dg; allxc+=dxc
++    lat(f'{s} Δg ({len(rows)} steps)',dg); lat(f'{s} Δ(x,C)',dxc)
++lat('ALL S1-S11 Δg',allg); lat('ALL S1-S11 Δ(x,C)',allxc)
++P('  states themselves: lattice generated by g_n - g_first per regime:')
++for s in dict.fromkeys(S):
++    ns=[n for n in range(N) if S[n]==s]
++    if len(ns)>2: lat(f'  {s} g_n-g_0',[[a-b for a,b in zip(G[n],G[ns[0]])] for n in ns[1:]])
++P('\n## Q-C  Finite memory on C (inside regime, whole system): key (regime, C_{n-k+1..n}) -> C_{n+1}')
++for k in range(1,9):
++    rows=[n for n in range(k-1,N-1) if all(S[m]==S[n+1] for m in range(n-k+1,n+1))]
++    c,keys=conflicts(rows,lambda n:(S[n],)+tuple(C[n-k+1:n+1]),lambda n:C[n+1])
++    P(f"  k={k}: transitions={len(rows)} keys={keys} conflicting keys={c} keys seen once={sum(1 for v in co.Counter((S[n],)+tuple(C[n-k+1:n+1]) for n in rows).values() if v==1)}")
++P('DONE')
+diff --git a/angel33/claude_parallel_run3b/computations/q1_out.txt b/angel33/claude_parallel_run3b/computations/q1_out.txt
+new file mode 100644
+index 0000000..af998d2
+--- /dev/null
++++ b/angel33/claude_parallel_run3b/computations/q1_out.txt
+@@ -0,0 +1,55 @@
++## Q-A  Does record n determine the time of record n+1? (whole system, transitions inside a regime)
++  key (regime, φ_n)                      -> φ_(n+1): conflicting keys 23/45 | -> h_n: conflicting keys 24/45
++  key (regime, φ_n, class_n)             -> φ_(n+1): conflicting keys 24/50 | -> h_n: conflicting keys 25/50
++  key (regime, φ_n, class_n, C_n)        -> φ_(n+1): conflicting keys 115/543 | -> h_n: conflicting keys 121/543
++  key (regime, φ_n, class_n, x_n, C_n)   -> φ_(n+1): conflicting keys 0/4546 | -> h_n: conflicting keys 0/4546
++
++## Q-B  Lattice generated by simplex steps Δg (7 coordinates) and by Δ(x,C) (7 coordinates), inside each regime and over all S1-S11
++  S1 Δg (169 steps)                        rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S1 Δ(x,C)                                rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S2 Δg (2 steps)                          rank=2 invariant factors=[1, 2] -> HIDDEN CONGRUENCE (factor>1)
++  S2 Δ(x,C)                                rank=2 invariant factors=[1, 2] -> HIDDEN CONGRUENCE (factor>1)
++  S3 Δg (520 steps)                        rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S3 Δ(x,C)                                rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S4 Δg (229 steps)                        rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S4 Δ(x,C)                                rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S5 Δg (229 steps)                        rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S5 Δ(x,C)                                rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S6 Δg (146 steps)                        rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S6 Δ(x,C)                                rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S7 Δg (353 steps)                        rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S7 Δ(x,C)                                rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S8 Δg (383 steps)                        rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S8 Δ(x,C)                                rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S9 Δg (548 steps)                        rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S9 Δ(x,C)                                rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S10 Δg (220 steps)                       rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S10 Δ(x,C)                               rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S11 Δg (1748 steps)                      rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  S11 Δ(x,C)                               rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  ALL S1-S11 Δg                            rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  ALL S1-S11 Δ(x,C)                        rank=7 invariant factors=[1, 1, 1, 1, 1, 1, 1] -> NO hidden congruence
++  states themselves: lattice generated by g_n - g_first per regime:
++    S1 g_n-g_0                             rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++    S2 g_n-g_0                             rank=2 invariant factors=[1, 2] -> HIDDEN CONGRUENCE (factor>1)
++    S3 g_n-g_0                             rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++    S4 g_n-g_0                             rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++    S5 g_n-g_0                             rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++    S6 g_n-g_0                             rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++    S7 g_n-g_0                             rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++    S8 g_n-g_0                             rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++    S9 g_n-g_0                             rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++    S10 g_n-g_0                            rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++    S11 g_n-g_0                            rank=6 invariant factors=[1, 1, 1, 1, 1, 1] -> NO hidden congruence
++
++## Q-C  Finite memory on C (inside regime, whole system): key (regime, C_{n-k+1..n}) -> C_{n+1}
++  k=1: transitions=4547 keys=322 conflicting keys=311 keys seen once=10
++  k=2: transitions=4536 keys=2043 conflicting keys=371 keys seen once=1667
++  k=3: transitions=4525 keys=2965 conflicting keys=451 keys seen once=2502
++  k=4: transitions=4515 keys=3973 conflicting keys=379 keys seen once=3549
++  k=5: transitions=4505 keys=4413 conflicting keys=73 keys seen once=4325
++  k=6: transitions=4495 keys=4477 conflicting keys=16 keys seen once=4459
++  k=7: transitions=4485 keys=4483 conflicting keys=2 keys seen once=4481
++  k=8: transitions=4475 keys=4475 conflicting keys=0 keys seen once=4475
++DONE
++DONE exit=0
+diff --git a/angel33/limit/run2/computations/01_system_laws.out b/angel33/limit/run2/computations/01_system_laws.out
+new file mode 100644
+index 0000000..6197347
+--- /dev/null
++++ b/angel33/limit/run2/computations/01_system_laws.out
+@@ -0,0 +1,100 @@
++records 4558 sha ok
++t strictly increasing: 4558/4558 -> t injective (no two records same day)
++segment runs in time order: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11'] -> each segment one contiguous t-interval: True
++  S1: n=170 t∈[718678,719861] 1968-09-03..1971-11-30 N_A=39 K=39 type=I
++  S2: n=3 t∈[719868,719882] 1971-12-07..1971-12-21 N_A=36 K=8 type=II
++  S3: n=521 t∈[719896,723557] 1972-01-04..1982-01-12 N_A=39 K=39 type=I
++  S4: n=230 t∈[723564,725167] 1982-01-19..1986-06-10 N_A=40 K=40 type=I
++  S5: n=230 t∈[725174,726777] 1986-06-17..1990-11-06 N_A=42 K=42 type=I
++  S6: n=147 t∈[726784,727813] 1990-11-13..1993-09-07 N_A=45 K=45 type=I
++  S7: n=354 t∈[727820,730305] 1993-09-14..2000-07-04 N_A=49 K=49 type=I
++  S8: n=384 t∈[730309,731649] 2000-07-08..2004-03-09 N_A=45 K=45 type=I
++  S9: n=549 t∈[731652,733462] 2004-03-12..2009-02-24 N_A=34 K=10 type=II
++  S10: n=221 t∈[733466,734197] 2009-02-28..2011-03-01 N_A=37 K=8 type=II
++  S11: n=1749 t∈[734201,739927] 2011-03-05..2026-11-07 N_A=37 K=7 type=II
++rank recomputed == csv: 4558 /4558; z == csv: 4558 /4558; z mod K == C-1: 4558 /4558
++law range k<=x_k<=N_A-6+k: 4558 /4558; strictly increasing x: 4558
++1<=C<=K: 4558 /4558
++type I (K=N_A) segments: ['S1', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'] records 2036
++
++== bounds on C ==
++  S1 n=170 C∉x=170 C<=x4=94 C<=x5=121 j-dist={0: 20, 1: 26, 2: 27, 3: 21, 4: 27, 5: 32, 6: 17} records with x4<K (C<=x4 binding possible)=170 with x5<K=170
++  S2 n=3 C∉x=2 C<=x4=3 C<=x5=3 j-dist={0: 2, 1: 1} records with x4<K (C<=x4 binding possible)=0 with x5<K=0
++  S3 n=521 C∉x=521 C<=x4=302 C<=x5=364 j-dist={0: 85, 1: 73, 2: 80, 3: 64, 4: 62, 5: 85, 6: 72} records with x4<K (C<=x4 binding possible)=521 with x5<K=521
++  S4 n=230 C∉x=230 C<=x4=121 C<=x5=163 j-dist={0: 28, 1: 30, 2: 30, 3: 33, 4: 42, 5: 35, 6: 32} records with x4<K (C<=x4 binding possible)=230 with x5<K=230
++  S5 n=230 C∉x=230 C<=x4=128 C<=x5=162 j-dist={0: 40, 1: 28, 2: 25, 3: 35, 4: 34, 5: 39, 6: 29} records with x4<K (C<=x4 binding possible)=230 with x5<K=230
++  S6 n=147 C∉x=147 C<=x4=81 C<=x5=97 j-dist={0: 22, 1: 16, 2: 17, 3: 26, 4: 16, 5: 25, 6: 25} records with x4<K (C<=x4 binding possible)=147 with x5<K=147
++  S7 n=354 C∉x=354 C<=x4=203 C<=x5=253 j-dist={0: 42, 1: 55, 2: 58, 3: 48, 4: 50, 5: 43, 6: 58} records with x4<K (C<=x4 binding possible)=354 with x5<K=354
++  S8 n=384 C∉x=384 C<=x4=214 C<=x5=272 j-dist={0: 51, 1: 42, 2: 53, 3: 68, 4: 58, 5: 54, 6: 58} records with x4<K (C<=x4 binding possible)=384 with x5<K=384
++  S9 n=549 C∉x=454 C<=x4=547 C<=x5=549 j-dist={0: 232, 1: 179, 2: 108, 3: 28, 4: 2} records with x4<K (C<=x4 binding possible)=7 with x5<K=1
++  S10 n=221 C∉x=167 C<=x4=221 C<=x5=221 j-dist={0: 134, 1: 69, 2: 17, 3: 1} records with x4<K (C<=x4 binding possible)=1 with x5<K=0
++  S11 n=1749 C∉x=1455 C<=x4=1749 C<=x5=1749 j-dist={0: 1073, 1: 526, 2: 126, 3: 24} records with x4<K (C<=x4 binding possible)=6 with x5<K=0
++type I total 2036 C∉x 2036
++type II total 2522 edge (C∈x) 444
++R column == x4 (sorted): 4558 /4558 (R raw column vs sorted x4)
++  S9 R_raw>=C: 547 / 549
++  S10 R_raw>=C: 221 / 221
++  S11 R_raw>=C: 1749 / 1749
++
++== slots ==
++  S1: weekday counts {1: 170}
++  S2: weekday counts {1: 3}
++  S3: weekday counts {1: 521}
++  S4: weekday counts {0: 2, 1: 222, 2: 1, 3: 4, 4: 1}
++  S5: weekday counts {0: 2, 1: 213, 2: 6, 3: 9}
++  S6: weekday counts {0: 1, 1: 135, 2: 6, 3: 5}
++  S7: weekday counts {0: 1, 1: 323, 2: 7, 3: 23}
++  S8: weekday counts {1: 187, 2: 5, 3: 1, 4: 11, 5: 177, 6: 3}
++  S9: weekday counts {0: 1, 1: 246, 2: 12, 3: 34, 4: 6, 5: 246, 6: 4}
++  S10: weekday counts {1: 101, 2: 4, 3: 11, 5: 102, 6: 3}
++  S11: weekday counts {0: 9, 1: 760, 2: 21, 3: 164, 4: 1, 5: 757, 6: 37}
++within-regime transitions: 4547 ; regime boundaries: 10
++nominal 3775 shifted 772
++  S1: transitions 169 nominal 169 shifted 0
++  S2: transitions 2 nominal 2 shifted 0
++  S3: transitions 520 nominal 518 shifted 2
++  S4: transitions 229 nominal 216 shifted 13
++  S5: transitions 229 nominal 200 shifted 29
++  S6: transitions 146 nominal 126 shifted 20
++  S7: transitions 353 nominal 302 shifted 51
++  S8: transitions 383 nominal 342 shifted 41
++  S9: transitions 548 nominal 433 shifted 115
++  S10: transitions 220 nominal 184 shifted 36
++  S11: transitions 1748 nominal 1283 shifted 465
++classes Counter({'regular': 4163, 'added': 198, 'replaced': 197})
++  S1 {'regular': 170}
++  S2 {'regular': 3}
++  S3 {'regular': 521}
++  S4 {'regular': 222, 'added': 1, 'replaced': 7}
++  S5 {'regular': 213, 'added': 1, 'replaced': 16}
++  S6 {'regular': 135, 'replaced': 12}
++  S7 {'regular': 323, 'replaced': 31}
++  S8 {'regular': 364, 'replaced': 16, 'added': 4}
++  S9 {'replaced': 20, 'regular': 492, 'added': 37}
++  S10 {'regular': 203, 'added': 11, 'replaced': 7}
++  S11 {'regular': 1517, 'replaced': 88, 'added': 144}
++
++== id ==
++id formula (annual 100*(yy)+r / counter n-575): 4546 /4558; mismatches 12 [(1408, '1995-10-12', 9541, 9540), (1409, '1995-10-19', 9542, 9541), (1410, '1995-10-24', 9543, 9542), (1411, '1995-10-31', 9544, 9543), (1412, '1995-11-07', 9545, 9544), (1413, '1995-11-14', 9546, 9545), (1414, '1995-11-21', 9547, 9546), (1415, '1995-11-28', 9548, 9547), (1416, '1995-12-05', 9549, 9548), (1417, '1995-12-12', 9550, 9549)]
++id steps != +1 (excluding new-year resets in annual period): [('1995-09-28', 9539, '1995-10-12', 9541), ('1999-08-24', 9934, '1999-08-31', 1035)]
++9540 present? False ; 9539,9541 present? True True
++blocks: 26
++breaks (within regime): 15
++   ('1973-12-11', '1974-01-01', 21, 7350, 7401)
++   ('1978-12-19', '1979-01-02', 14, 7851, 7901)
++   ('1985-12-24', '1986-01-07', 14, 8553, 8601)
++   ('1991-01-08', '1991-01-22', 14, 9102, 9103)
++   ('1995-09-28', '1995-10-12', 14, 9539, 9541)
++   ('2003-12-09', '2003-12-16', 7, 1437, 1438)
++   ('2005-09-20', '2005-09-27', 7, 1623, 1624)
++   ('2006-12-05', '2006-12-12', 7, 1762, 1763)
++   ('2020-03-17', '2020-04-25', 39, 3234, 3235)
++   ('2020-04-25', '2020-05-02', 7, 3235, 3236)
++   ('2020-09-17', '2020-10-20', 33, 3283, 3284)
++   ('2023-10-03', '2023-10-24', 21, 3628, 3629)
++   ('2025-06-12', '2025-06-21', 9, 3819, 3820)
++   ('2025-06-21', '2025-06-28', 7, 3820, 3821)
++   ('2026-02-24', '2026-03-07', 11, 3902, 3903)
++id is injective on records: True
++DONE
++DONE exit=0
+diff --git a/angel33/limit/run2/computations/01_system_laws.py b/angel33/limit/run2/computations/01_system_laws.py
+new file mode 100644
+index 0000000..db848dd
+--- /dev/null
++++ b/angel33/limit/run2/computations/01_system_laws.py
+@@ -0,0 +1,96 @@
++# 01: אימות חוקי המערכת על כל S1–S11 (4,558 רשומות): קידוד, z mod K, חסמים על C, משבצות, מעברים, סיווג, id
++import sys; sys.path.insert(0, '/home/user/Mor99_titi2/angel33/limit/run2/computations')
++from common import *
++from collections import Counter, defaultdict
++
++R = load()
++print('records', len(R), 'sha ok')
++# --- סדר ותקינות
++assert all(R[i]['t'] < R[i + 1]['t'] for i in range(len(R) - 1))
++print('t strictly increasing: 4558/4558 -> t injective (no two records same day)')
++segorder = [r['seg'] for r in R]
++runs = [s for i, s in enumerate(segorder) if i == 0 or segorder[i - 1] != s]
++print('segment runs in time order:', runs, '-> each segment one contiguous t-interval:', runs == SEGS)
++for s in SEGS:
++    rs = [r for r in R if r['seg'] == s]
++    print(f"  {s}: n={len(rs)} t∈[{rs[0]['t']},{rs[-1]['t']}] {rs[0]['date']}..{rs[-1]['date']} N_A={rs[0]['NA']} K={rs[0]['K']} type={'I' if s in TYPE_I else 'II'}")
++# --- קידוד
++ok_rank = sum(r['rank'] == r['csv_rank'] for r in R)
++ok_z = sum(r['z'] == r['csv_z'] for r in R)
++zmod = sum(r['z'] % r['K'] == r['C'] - 1 for r in R)
++print('rank recomputed == csv:', ok_rank, '/4558; z == csv:', ok_z, '/4558; z mod K == C-1:', zmod, '/4558')
++rng = sum(all(k + 1 <= r['x'][k] <= r['NA'] - 6 + k + 1 for k in range(6)) for r in R)
++print('law range k<=x_k<=N_A-6+k:', rng, '/4558; strictly increasing x:', sum(len(set(r['x'])) == 6 for r in R))
++crng = sum(1 <= r['C'] <= r['K'] for r in R)
++print('1<=C<=K:', crng, '/4558')
++# --- K/N_A
++print('type I (K=N_A) segments:', sorted({r['seg'] for r in R if r['K'] == r['NA']}, key=lambda s: int(s[1:])),
++      'records', sum(r['K'] == r['NA'] for r in R))
++# --- חסמים על C
++print('\n== bounds on C ==')
++for s in SEGS:
++    rs = [r for r in R if r['seg'] == s]
++    notin = sum(not r['edge'] for r in rs)
++    le4 = sum(r['C'] <= r['x'][3] for r in rs)
++    le5 = sum(r['C'] <= r['x'][4] for r in rs)
++    jd = Counter(r['j'] for r in rs)
++    act4 = sum(r['x'][3] < r['K'] for r in rs)  # רשומות שבהן x4<K: החסם C<=x4 אינו טריוויאלי
++    act5 = sum(r['x'][4] < r['K'] for r in rs)
++    print(f"  {s} n={len(rs)} C∉x={notin} C<=x4={le4} C<=x5={le5} j-dist={dict(sorted(jd.items()))} "
++          f"records with x4<K (C<=x4 binding possible)={act4} with x5<K={act5}")
++tI = [r for r in R if r['seg'] in TYPE_I]
++print('type I total', len(tI), 'C∉x', sum(not r['edge'] for r in tI))
++tII = [r for r in R if r['seg'] not in TYPE_I]
++print('type II total', len(tII), 'edge (C∈x)', sum(r['edge'] for r in tII))
++print('R column == x4 (sorted):', sum(r['Rraw'] == r['x'][3] for r in R), '/4558 (R raw column vs sorted x4)')
++for s in ['S9', 'S10', 'S11']:
++    print(f"  {s} R_raw>=C:", sum(r['Rraw'] >= r['C'] for r in R if r['seg'] == s), '/', sum(1 for r in R if r['seg'] == s))
++# --- משבצות
++print('\n== slots ==')
++for s in SEGS:
++    rs = [r for r in R if r['seg'] == s]
++    print(f"  {s}: weekday counts", dict(sorted(Counter(r['phi'] for r in rs).items())))
++T = transitions(R)
++print('within-regime transitions:', len(T), '; regime boundaries:', len(R) - 1 - len(T))
++nom = [n for n in T if is_nominal(R[n], R[n + 1])]
++print('nominal', len(nom), 'shifted', len(T) - len(nom))
++for s in SEGS:
++    Ts = [n for n in T if R[n]['seg'] == s]
++    ns = sum(is_nominal(R[n], R[n + 1]) for n in Ts)
++    print(f"  {s}: transitions {len(Ts)} nominal {ns} shifted {len(Ts) - ns}")
++cls = classify(R)
++print('classes', Counter(cls.values()))
++for s in SEGS:
++    print(f"  {s}", dict(Counter(cls[r['n']] for r in R if r['seg'] == s)))
++# --- id
++print('\n== id ==')
++ok = 0; bad = []
++cnt = defaultdict(int)
++for r in R:
++    if r['date'] <= datetime.date(1999, 8, 24):
++        cnt[r['date'].year] += 1
++        pred = 100 * (r['date'].year % 100) + cnt[r['date'].year]
++    else:
++        pred = r['n'] - 575
++    if pred == r['id']: ok += 1
++    else: bad.append((r['n'], str(r['date']), r['id'], pred))
++print('id formula (annual 100*(yy)+r / counter n-575):', ok, '/4558; mismatches', len(bad), bad[:10])
++# בדיקת דילוג: בתוך שנה id עולה ב-1?
++jumps = []
++for i in range(len(R) - 1):
++    a, b = R[i], R[i + 1]
++    if a['date'].year == b['date'].year or b['date'] > datetime.date(1999, 8, 24):
++        if b['id'] - a['id'] != 1:
++            jumps.append((str(a['date']), a['id'], str(b['date']), b['id']))
++print('id steps != +1 (excluding new-year resets in annual period):', jumps)
++ids = sorted(r['id'] for r in R)
++print('9540 present?', 9540 in ids, '; 9539,9541 present?', 9539 in ids, 9541 in ids)
++# id לאורך הפסקות
++B = blocks(R)
++print('blocks:', B[-1] + 1)
++br = [(str(R[i]['date']), str(R[i + 1]['date']), R[i + 1]['t'] - R[i]['t'], R[i]['id'], R[i + 1]['id'])
++      for i in range(len(R) - 1) if R[i]['seg'] == R[i + 1]['seg'] and is_break(R[i], R[i + 1])]
++print('breaks (within regime):', len(br))
++for b in br: print('  ', b)
++print('id is injective on records:', len(set(ids)) == 4558)
++done()
+diff --git a/angel33/limit/run2/computations/02_hebrew_hour.out b/angel33/limit/run2/computations/02_hebrew_hour.out
+new file mode 100644
+index 0000000..c56bd14
+--- /dev/null
++++ b/angel33/limit/run2/computations/02_hebrew_hour.out
+@@ -0,0 +1,142 @@
++variant | israel | per-segment yom-tov counts | total
++A True {'S1': 3, 'S2': 0, 'S3': 12, 'S4': 2, 'S5': 1, 'S6': 0, 'S7': 1, 'S8': 15, 'S9': 14, 'S10': 6, 'S11': 24} 78
++A False {'S1': 8, 'S2': 0, 'S3': 19, 'S4': 4, 'S5': 3, 'S6': 3, 'S7': 5, 'S8': 18, 'S9': 21, 'S10': 8, 'S11': 54} 143
++B True {'S1': 4, 'S2': 0, 'S3': 10, 'S4': 3, 'S5': 2, 'S6': 0, 'S7': 0, 'S8': 0, 'S9': 0, 'S10': 0, 'S11': 0} 19
++B False {'S1': 5, 'S2': 0, 'S3': 18, 'S4': 5, 'S5': 3, 'S6': 0, 'S7': 1, 'S8': 11, 'S9': 10, 'S10': 5, 'S11': 22} 80
++
++S1–S5 vs S6–S11 sizes: 1154 3404
++
++Variant B (israel) yom-tov records:
++   ('S1', '1968-10-01', 'Yom Kippur')
++   ('S1', '1969-04-08', 'Pesach')
++   ('S1', '1970-06-09', 'Shavuos')
++   ('S1', '1971-09-28', 'Yom Kippur')
++   ('S3', '1972-04-04', 'Pesach')
++   ('S3', '1973-06-05', 'Shavuos')
++   ('S3', '1974-09-17', 'Rosh Hashana')
++   ('S3', '1975-04-01', 'Pesach')
++   ('S3', '1976-04-20', 'Pesach')
++   ('S3', '1977-09-13', 'Rosh Hashana')
++   ('S3', '1978-10-10', 'Yom Kippur')
++   ('S3', '1979-04-17', 'Pesach')
++   ('S3', '1980-05-20', 'Shavuos')
++   ('S3', '1981-09-29', 'Rosh Hashana')
++   ('S4', '1982-04-13', 'Pesach')
++   ('S4', '1983-05-17', 'Shavuos')
++   ('S4', '1984-06-05', 'Shavuos')
++   ('S5', '1989-04-25', 'Pesach')
++   ('S5', '1990-05-29', 'Shavuos')
++
++Variant A (israel) yom-tov records:
++   ('S1', '1968-09-24', 'Rosh Hashana')
++   ('S1', '1970-04-21', 'Pesach')
++   ('S1', '1971-09-21', 'Rosh Hashana')
++   ('S3', '1973-04-17', 'Pesach')
++   ('S3', '1974-09-17', 'Rosh Hashana')
++   ('S3', '1974-10-01', 'Succos')
++   ('S3', '1974-10-08', 'Shmini Atzeres')
++   ('S3', '1977-09-13', 'Rosh Hashana')
++   ('S3', '1977-09-27', 'Succos')
++   ('S3', '1977-10-04', 'Shmini Atzeres')
++   ('S3', '1978-10-03', 'Rosh Hashana')
++   ('S3', '1980-04-01', 'Pesach')
++   ('S3', '1981-09-29', 'Rosh Hashana')
++   ('S3', '1981-10-13', 'Succos')
++   ('S3', '1981-10-20', 'Shmini Atzeres')
++   ('S4', '1983-03-29', 'Pesach')
++   ('S4', '1984-04-17', 'Pesach')
++   ('S5', '1990-04-10', 'Pesach')
++   ('S7', '1999-04-07', 'Pesach')
++   ('S8', '2000-10-01', 'Rosh Hashana')
++   ('S8', '2000-10-14', 'Succos')
++   ('S8', '2000-10-21', 'Shmini Atzeres')
++   ('S8', '2001-04-14', 'Pesach')
++   ('S8', '2001-09-19', 'Rosh Hashana')
++   ('S8', '2001-10-02', 'Succos')
++   ('S8', '2001-10-09', 'Shmini Atzeres')
++   ('S8', '2002-04-03', 'Pesach')
++   ('S8', '2002-09-08', 'Rosh Hashana')
++   ('S8', '2002-09-21', 'Succos')
++   ('S8', '2002-09-28', 'Shmini Atzeres')
++   ('S8', '2003-04-23', 'Pesach')
++   ('S8', '2003-09-28', 'Rosh Hashana')
++   ('S8', '2003-10-11', 'Succos')
++   ('S8', '2003-10-18', 'Shmini Atzeres')
++   ('S9', '2004-05-26', 'Shavuos')
++   ('S9', '2004-09-25', 'Yom Kippur')
++   ('S9', '2005-04-30', 'Pesach')
++   ('S9', '2005-10-05', 'Rosh Hashana')
++   ('S9', '2005-10-18', 'Succos')
++   ('S9', '2005-10-25', 'Shmini Atzeres')
++   ('S9', '2006-04-19', 'Pesach')
++   ('S9', '2006-09-24', 'Rosh Hashana')
++   ('S9', '2006-10-07', 'Succos')
++   ('S9', '2006-10-14', 'Shmini Atzeres')
++   ('S9', '2007-05-23', 'Shavuos')
++   ('S9', '2008-04-26', 'Pesach')
++   ('S9', '2008-10-01', 'Rosh Hashana')
++   ('S9', '2008-10-14', 'Succos')
++   ('S10', '2009-04-15', 'Pesach')
++   ('S10', '2009-09-20', 'Rosh Hashana')
++   ('S10', '2009-10-03', 'Succos')
++   ('S10', '2009-10-10', 'Shmini Atzeres')
++   ('S10', '2010-03-30', 'Pesach')
++   ('S10', '2010-05-19', 'Shavuos')
++   ('S11', '2011-06-08', 'Shavuos')
++   ('S11', '2012-05-27', 'Shavuos')
++   ('S11', '2013-05-15', 'Shavuos')
++   ('S11', '2014-06-04', 'Shavuos')
++   ('S11', '2015-04-04', 'Pesach')
++   ('S11', '2015-05-24', 'Shavuos')
++   ('S11', '2016-04-23', 'Pesach')
++   ('S11', '2016-06-12', 'Shavuos')
++   ('S11', '2017-05-31', 'Shavuos')
++   ('S11', '2018-03-31', 'Pesach')
++   ('S11', '2018-05-20', 'Shavuos')
++   ('S11', '2019-04-20', 'Pesach')
++   ('S11', '2019-06-09', 'Shavuos')
++   ('S11', '2021-04-03', 'Pesach')
++   ('S11', '2022-04-16', 'Pesach')
++   ('S11', '2023-09-17', 'Rosh Hashana')
++   ('S11', '2023-09-30', 'Succos')
++   ('S11', '2024-04-23', 'Pesach')
++   ('S11', '2025-04-13', 'Pesach')
++   ('S11', '2025-04-19', 'Pesach')
++   ('S11', '2025-10-14', 'Shmini Atzeres')
++   ('S11', '2026-09-13', 'Rosh Hashana')
++   ('S11', '2026-09-26', 'Succos')
++   ('S11', '2026-10-03', 'Shmini Atzeres')
++hebrew-shabbat records variant A {'S1': 0, 'S2': 0, 'S3': 0, 'S4': 0, 'S5': 0, 'S6': 0, 'S7': 0, 'S8': 177, 'S9': 246, 'S10': 102, 'S11': 757}
++hebrew-shabbat records variant B {'S1': 0, 'S2': 0, 'S3': 0, 'S4': 1, 'S5': 0, 'S6': 0, 'S7': 0, 'S8': 11, 'S9': 6, 'S10': 0, 'S11': 1}
++
++B-yomtov records: phi, class
++   S1 1968-10-01 Yom Kippur phi= 1 regular
++   S1 1969-04-08 Pesach phi= 1 regular
++   S1 1970-06-09 Shavuos phi= 1 regular
++   S1 1971-09-28 Yom Kippur phi= 1 regular
++   S3 1972-04-04 Pesach phi= 1 regular
++   S3 1973-06-05 Shavuos phi= 1 regular
++   S3 1974-09-17 Rosh Hashana phi= 1 regular
++   S3 1975-04-01 Pesach phi= 1 regular
++   S3 1976-04-20 Pesach phi= 1 regular
++   S3 1977-09-13 Rosh Hashana phi= 1 regular
++   S3 1978-10-10 Yom Kippur phi= 1 regular
++   S3 1979-04-17 Pesach phi= 1 regular
++   S3 1980-05-20 Shavuos phi= 1 regular
++   S3 1981-09-29 Rosh Hashana phi= 1 regular
++   S4 1982-04-13 Pesach phi= 1 regular
++   S4 1983-05-17 Shavuos phi= 1 regular
++   S4 1984-06-05 Shavuos phi= 1 regular
++   S5 1989-04-25 Pesach phi= 1 regular
++   S5 1990-05-29 Shavuos phi= 1 regular
++
++non-regular records and nearest yom-tov (variant B, israel) within the same hebrew week:
++  S4: non-regular=8, with a yom-tov (B) in same hebrew week=6
++  S5: non-regular=17, with a yom-tov (B) in same hebrew week=9
++  S6: non-regular=12, with a yom-tov (B) in same hebrew week=9
++  S7: non-regular=31, with a yom-tov (B) in same hebrew week=18
++  S8: non-regular=20, with a yom-tov (B) in same hebrew week=6
++  S9: non-regular=57, with a yom-tov (B) in same hebrew week=14
++  S10: non-regular=18, with a yom-tov (B) in same hebrew week=5
++  S11: non-regular=232, with a yom-tov (B) in same hebrew week=52
++DONE exit=0
+diff --git a/angel33/limit/run2/computations/02_hebrew_hour.py b/angel33/limit/run2/computations/02_hebrew_hour.py
+new file mode 100644
+index 0000000..511cc26
+--- /dev/null
++++ b/angel33/limit/run2/computations/02_hebrew_hour.py
+@@ -0,0 +1,61 @@
++# 02: השעה והלוח העברי על כל S1–S11: גרסה A (התאריך) מול גרסה B (התאריך + יום), יום טוב, שבת
++import sys; sys.path.insert(0, '/home/user/Mor99_titi2/angel33/limit/run2/computations')
++from common import *
++from collections import Counter
++from pyluach import dates
++
++R = load()
++
++
++def fest(d, israel, working=False):
++    return dates.HebrewDate.from_pydate(d).festival(israel=israel, include_working_days=working)
++
++
++one = datetime.timedelta(days=1)
++print('variant | israel | per-segment yom-tov counts | total')
++for var in ['A', 'B']:
++    for israel in [True, False]:
++        per = Counter()
++        lst = []
++        for r in R:
++            d = r['date'] + (one if var == 'B' else datetime.timedelta(0))
++            f = fest(d, israel)
++            if f:
++                per[r['seg']] += 1
++                lst.append((r['seg'], str(r['date']), f))
++        print(var, israel, {s: per[s] for s in SEGS}, sum(per.values()))
++        if var == 'B' and israel:
++            LB = lst
++        if var == 'A' and israel:
++            LA = lst
++print('\nS1–S5 vs S6–S11 sizes:', sum(1 for r in R if r['seg'] in ('S1','S2','S3','S4','S5')),
++      sum(1 for r in R if r['seg'] not in ('S1','S2','S3','S4','S5')))
++print('\nVariant B (israel) yom-tov records:')
++for x in LB: print('  ', x)
++print('\nVariant A (israel) yom-tov records:')
++for x in LA: print('  ', x)
++# שבת עברית
++for var in ['A', 'B']:
++    c = Counter()
++    for r in R:
++        d = r['date'] + (one if var == 'B' else datetime.timedelta(0))
++        if d.weekday() == 5: c[r['seg']] += 1
++    print('hebrew-shabbat records variant', var, {s: c[s] for s in SEGS})
++# בדיקה מבנית: לכל רשומה ביום טוב בגרסה B -- איזה יום בשבוע, ואם היא נומינלית
++cls = classify(R)
++print('\nB-yomtov records: phi, class')
++for seg, ds, f in LB:
++    r = [q for q in R if str(q['date']) == ds][0]
++    print('  ', seg, ds, f, 'phi=', r['phi'], cls[r['n']])
++# הזזות: כמה מהרשומות שאינן regular סמוכות (±3 ימים) ליום טוב שבו לא נערכה רשומה
++print('\nnon-regular records and nearest yom-tov (variant B, israel) within the same hebrew week:')
++for s in SEGS:
++    rs = [r for r in R if r['seg'] == s and cls[r['n']] != 'regular']
++    if not rs: continue
++    near = 0
++    for r in rs:
++        wk = week_key(r['date'])
++        days = [wk + datetime.timedelta(days=i) for i in range(7)]
++        if any(fest(d + one, True) for d in days): near += 1
++    print(f'  {s}: non-regular={len(rs)}, with a yom-tov (B) in same hebrew week={near}')
++done()
+diff --git a/angel33/limit/run2/computations/02b_festival_slots.out b/angel33/limit/run2/computations/02b_festival_slots.out
+new file mode 100644
+index 0000000..487ccee
+--- /dev/null
++++ b/angel33/limit/run2/computations/02b_festival_slots.out
+@@ -0,0 +1,285 @@
++=== variant B (israel=True) ===
++  S1: nominal-slot days on yom-tov=4, of them with a record=4; per festival (slots,held): {'Pesach': (1, 1), 'Shavuos': (1, 1), 'Yom Kippur': (2, 2)}
++  S2: nominal-slot days on yom-tov=0, of them with a record=0; per festival (slots,held): {}
++  S3: nominal-slot days on yom-tov=10, of them with a record=10; per festival (slots,held): {'Pesach': (4, 4), 'Rosh Hashana': (3, 3), 'Shavuos': (2, 2), 'Yom Kippur': (1, 1)}
++  S4: nominal-slot days on yom-tov=5, of them with a record=3; per festival (slots,held): {'Pesach': (2, 1), 'Shavuos': (2, 2), 'Yom Kippur': (1, 0)}
++  S5: nominal-slot days on yom-tov=4, of them with a record=2; per festival (slots,held): {'Pesach': (1, 1), 'Shavuos': (2, 1), 'Yom Kippur': (1, 0)}
++  S6: nominal-slot days on yom-tov=3, of them with a record=0; per festival (slots,held): {'Shavuos': (1, 0), 'Yom Kippur': (2, 0)}
++  S7: nominal-slot days on yom-tov=7, of them with a record=0; per festival (slots,held): {'Pesach': (3, 0), 'Rosh Hashana': (1, 0), 'Shavuos': (1, 0), 'Yom Kippur': (2, 0)}
++  S8: nominal-slot days on yom-tov=7, of them with a record=0; per festival (slots,held): {'Pesach': (3, 0), 'Rosh Hashana': (4, 0)}
++  S9: nominal-slot days on yom-tov=8, of them with a record=0; per festival (slots,held): {'Pesach': (3, 0), 'Rosh Hashana': (3, 0), 'Shavuos': (2, 0)}
++  S10: nominal-slot days on yom-tov=3, of them with a record=0; per festival (slots,held): {'Pesach': (1, 0), 'Rosh Hashana': (1, 0), 'Shavuos': (1, 0)}
++  S11: nominal-slot days on yom-tov=27, of them with a record=0; per festival (slots,held): {'Pesach': (5, 0), 'Rosh Hashana': (5, 0), 'Shavuos': (11, 0), 'Yom Kippur': (6, 0)}
++=== variant A (israel=True) ===
++  S1: nominal-slot days on yom-tov=3, of them with a record=3; per festival (slots,held): {'Pesach': (1, 1), 'Rosh Hashana': (2, 2)}
++  S2: nominal-slot days on yom-tov=0, of them with a record=0; per festival (slots,held): {}
++  S3: nominal-slot days on yom-tov=12, of them with a record=12; per festival (slots,held): {'Pesach': (2, 2), 'Rosh Hashana': (4, 4), 'Shmini Atzeres': (3, 3), 'Succos': (3, 3)}
++  S4: nominal-slot days on yom-tov=3, of them with a record=2; per festival (slots,held): {'Pesach': (2, 2), 'Rosh Hashana': (1, 0)}
++  S5: nominal-slot days on yom-tov=3, of them with a record=1; per festival (slots,held): {'Pesach': (2, 1), 'Rosh Hashana': (1, 0)}
++  S6: nominal-slot days on yom-tov=3, of them with a record=0; per festival (slots,held): {'Pesach': (1, 0), 'Rosh Hashana': (2, 0)}
++  S7: nominal-slot days on yom-tov=6, of them with a record=0; per festival (slots,held): {'Pesach': (1, 0), 'Rosh Hashana': (3, 0), 'Shmini Atzeres': (1, 0), 'Succos': (1, 0)}
++  S8: nominal-slot days on yom-tov=13, of them with a record=9; per festival (slots,held): {'Pesach': (1, 1), 'Rosh Hashana': (4, 0), 'Shmini Atzeres': (4, 4), 'Succos': (4, 4)}
++  S9: nominal-slot days on yom-tov=15, of them with a record=8; per festival (slots,held): {'Pesach': (4, 2), 'Rosh Hashana': (3, 0), 'Shmini Atzeres': (3, 2), 'Succos': (3, 3), 'Yom Kippur': (2, 1)}
++  S10: nominal-slot days on yom-tov=5, of them with a record=3; per festival (slots,held): {'Pesach': (1, 1), 'Rosh Hashana': (1, 0), 'Shmini Atzeres': (1, 1), 'Succos': (1, 1), 'Yom Kippur': (1, 0)}
++  S11: nominal-slot days on yom-tov=39, of them with a record=12; per festival (slots,held): {'Pesach': (13, 8), 'Rosh Hashana': (11, 0), 'Shmini Atzeres': (5, 2), 'Succos': (5, 2), 'Yom Kippur': (5, 0)}
++
++=== nominal-slot days with no record (inside each regime), classified by variant-B festival / other ===
++  S1: missing nominal-slot days=0, festival under B=0, festival under A=0, neither=0
++  S2: missing nominal-slot days=0, festival under B=0, festival under A=0, neither=0
++  S3: missing nominal-slot days=3, festival under B=0, festival under A=0, neither=3
++      ('1973-12-18', '-', '-')
++      ('1973-12-25', '-', '-')
++      ('1978-12-26', '-', '-')
++  S4: missing nominal-slot days=8, festival under B=2, festival under A=1, neither=5
++      ('1985-09-17', '-', 'Rosh Hashana')
++      ('1985-09-24', 'Yom Kippur', '-')
++      ('1985-10-01', '-', '-')
++      ('1985-10-08', '-', '-')
++      ('1985-10-29', '-', '-')
++      ('1985-12-31', '-', '-')
++      ('1986-04-22', '-', '-')
++      ('1986-04-29', 'Pesach', '-')
++  S5: missing nominal-slot days=17, festival under B=2, festival under A=2, neither=13
++      ('1986-07-01', '-', '-')
++      ('1986-09-16', '-', '-')
++      ('1986-10-14', '-', '-')
++      ('1987-04-14', '-', 'Pesach')
++      ('1987-04-21', '-', '-')
++      ('1987-05-05', '-', '-')
++      ('1987-06-02', 'Shavuos', '-')
++      ('1987-09-22', '-', '-')
++      ('1988-09-13', '-', 'Rosh Hashana')
++      ('1988-09-20', 'Yom Kippur', '-')
++      ('1988-09-27', '-', '-')
++      ('1988-10-04', '-', '-')
++      ('1988-11-01', '-', '-')
++      ('1989-02-21', '-', '-')
++      ('1989-02-28', '-', '-')
++      ('1989-05-09', '-', '-')
++      ('1990-05-01', '-', '-')
++  S6: missing nominal-slot days=13, festival under B=3, festival under A=3, neither=7
++      ('1991-01-15', '-', '-')
++      ('1991-09-10', '-', 'Rosh Hashana')
++      ('1991-09-17', 'Yom Kippur', '-')
++      ('1992-05-05', '-', '-')
++      ('1992-06-23', '-', '-')
++      ('1992-09-29', '-', 'Rosh Hashana')
++      ('1992-10-06', 'Yom Kippur', '-')
++      ('1992-10-13', '-', '-')
++      ('1992-10-20', '-', '-')
++      ('1993-04-06', '-', 'Pesach')
++      ('1993-04-13', '-', '-')
++      ('1993-04-27', '-', '-')
++      ('1993-05-25', 'Shavuos', '-')
++  S7: missing nominal-slot days=33, festival under B=7, festival under A=6, neither=21
++      ('1994-04-12', '-', '-')
++      ('1994-09-06', 'Rosh Hashana', 'Rosh Hashana')
++      ('1994-09-20', '-', 'Succos')
++      ('1994-09-27', '-', 'Shmini Atzeres')
++      ('1995-05-02', '-', '-')
++      ('1995-09-26', '-', 'Rosh Hashana')
++      ('1995-10-03', 'Yom Kippur', '-')
++      ('1995-10-10', '-', '-')
++      ('1995-10-17', '-', '-')
++      ('1996-04-09', 'Pesach', '-')
++      ('1996-04-16', '-', '-')
++      ('1996-04-23', '-', '-')
++      ('1996-09-17', '-', '-')
++      ('1996-09-24', '-', '-')
++      ('1997-04-22', '-', 'Pesach')
++      ('1997-04-29', '-', '-')
++      ('1997-06-10', 'Shavuos', '-')
++      ('1997-07-29', '-', '-')
++      ('1997-08-12', '-', '-')
++      ('1997-10-07', '-', '-')
++      ('1997-11-11', '-', '-')
++      ('1998-03-31', '-', '-')
++      ('1998-04-28', '-', '-')
++      ('1998-09-22', '-', 'Rosh Hashana')
++      ('1998-09-29', 'Yom Kippur', '-')
++      ('1998-10-06', '-', '-')
++      ('1998-10-13', '-', '-')
++      ('1998-11-03', '-', '-')
++      ('1999-04-06', 'Pesach', '-')
++      ('1999-04-20', '-', '-')
++      ('2000-04-25', 'Pesach', '-')
++      ('2000-05-02', '-', '-')
++      ('2000-05-09', '-', '-')
++  S8: missing nominal-slot days=20, festival under B=7, festival under A=4, neither=13
++      ('2000-09-30', 'Rosh Hashana', 'Rosh Hashana')
++      ('2001-04-07', 'Pesach', '-')
++      ('2001-07-28', '-', '-')
++      ('2001-09-18', 'Rosh Hashana', 'Rosh Hashana')
++      ('2002-04-02', 'Pesach', '-')
++      ('2002-04-16', '-', '-')
++      ('2002-09-07', 'Rosh Hashana', 'Rosh Hashana')
++      ('2003-04-22', 'Pesach', '-')
++      ('2003-05-06', '-', '-')
++      ('2003-09-27', 'Rosh Hashana', 'Rosh Hashana')
++      ('2003-12-13', '-', '-')
++      ('2004-01-10', '-', '-')
++      ('2004-01-17', '-', '-')
++      ('2004-01-24', '-', '-')
++      ('2004-01-31', '-', '-')
++      ('2004-02-07', '-', '-')
++      ('2004-02-14', '-', '-')
++      ('2004-02-21', '-', '-')
++      ('2004-02-28', '-', '-')
++      ('2004-03-06', '-', '-')
++  S9: missing nominal-slot days=26, festival under B=8, festival under A=7, neither=14
++      ('2004-03-13', '-', '-')
++      ('2004-04-06', '-', 'Pesach')
++      ('2004-04-27', '-', '-')
++      ('2004-05-25', 'Shavuos', '-')
++      ('2004-09-18', '-', '-')
++      ('2005-01-01', '-', '-')
++      ('2005-04-23', 'Pesach', '-')
++      ('2005-08-13', '-', '-')
++      ('2005-09-24', '-', '-')
++      ('2005-10-04', 'Rosh Hashana', 'Rosh Hashana')
++      ('2006-04-18', 'Pesach', '-')
++      ('2006-05-02', '-', '-')
++      ('2006-09-23', 'Rosh Hashana', 'Rosh Hashana')
++      ('2006-12-09', '-', '-')
++      ('2007-04-03', '-', 'Pesach')
++      ('2007-04-24', '-', '-')
++      ('2007-05-22', 'Shavuos', '-')
++      ('2007-06-30', '-', '-')
++      ('2007-09-15', '-', '-')
++      ('2007-09-22', '-', 'Yom Kippur')
++      ('2008-01-01', '-', '-')
++      ('2008-04-19', 'Pesach', '-')
++      ('2008-06-10', '-', '-')
++      ('2008-08-09', '-', '-')
++      ('2008-09-30', 'Rosh Hashana', 'Rosh Hashana')
++      ('2008-10-21', '-', 'Shmini Atzeres')
++  S10: missing nominal-slot days=7, festival under B=3, festival under A=2, neither=3
++      ('2009-04-14', 'Pesach', '-')
++      ('2009-04-28', '-', '-')
++      ('2009-09-19', 'Rosh Hashana', 'Rosh Hashana')
++      ('2010-04-20', '-', '-')
++      ('2010-05-18', 'Shavuos', '-')
++      ('2010-09-11', '-', '-')
++      ('2010-09-18', '-', 'Yom Kippur')
++  S11: missing nominal-slot days=120, festival under B=27, festival under A=27, neither=71
++      ('2011-04-19', '-', 'Pesach')
++      ('2011-04-26', '-', '-')
++      ('2011-05-10', '-', '-')
++      ('2011-06-07', 'Shavuos', '-')
++      ('2011-10-01', '-', '-')
++      ('2011-10-08', '-', 'Yom Kippur')
++      ('2011-10-22', '-', '-')
++      ('2011-12-10', '-', '-')
++      ('2012-04-07', '-', 'Pesach')
++      ('2012-04-14', '-', '-')
++      ('2012-04-24', '-', '-')
++      ('2012-05-26', 'Shavuos', '-')
++      ('2012-07-28', '-', '-')
++      ('2012-09-18', '-', 'Rosh Hashana')
++      ('2012-09-25', 'Yom Kippur', '-')
++      ('2013-03-26', '-', 'Pesach')
++      ('2013-04-16', '-', '-')
++      ('2013-05-14', 'Shavuos', '-')
++      ('2013-09-07', '-', '-')
++      ('2013-09-14', '-', 'Yom Kippur')
++      ('2014-04-15', '-', 'Pesach')
++      ('2014-05-06', '-', '-')
++      ('2014-06-03', 'Shavuos', '-')
++      ('2014-09-27', '-', '-')
++      ('2014-10-04', '-', 'Yom Kippur')
++      ('2015-04-11', '-', '-')
++      ('2015-05-23', 'Shavuos', '-')
++      ('2015-07-25', '-', '-')
++      ('2015-09-15', '-', 'Rosh Hashana')
++      ('2015-09-22', 'Yom Kippur', '-')
++      ('2016-04-30', '-', '-')
++      ('2016-06-11', 'Shavuos', '-')
++      ('2016-08-13', '-', '-')
++      ('2016-10-04', '-', 'Rosh Hashana')
++      ('2016-10-11', 'Yom Kippur', '-')
++      ('2017-04-11', '-', 'Pesach')
++      ('2017-05-02', '-', '-')
++      ('2017-05-30', 'Shavuos', '-')
++      ('2017-09-23', '-', '-')
++      ('2017-09-30', '-', 'Yom Kippur')
++      ('2018-04-07', '-', '-')
++      ('2018-04-17', '-', '-')
++      ('2018-05-19', 'Shavuos', '-')
++      ('2018-07-21', '-', '-')
++      ('2018-09-11', '-', 'Rosh Hashana')
++      ('2018-09-18', 'Yom Kippur', '-')
++      ('2019-04-27', '-', '-')
++      ('2019-05-07', '-', '-')
++      ('2019-06-08', 'Shavuos', '-')
++      ('2019-08-10', '-', '-')
++      ('2019-10-01', '-', 'Rosh Hashana')
++      ('2019-10-08', 'Yom Kippur', '-')
++      ('2020-03-21', '-', '-')
++      ('2020-03-24', '-', '-')
++      ('2020-03-28', '-', '-')
++      ('2020-03-31', '-', '-')
++      ('2020-04-04', '-', '-')
++      ('2020-04-07', '-', '-')
++      ('2020-04-11', '-', '-')
++      ('2020-04-14', 'Pesach', '-')
++      ('2020-04-18', '-', '-')
++      ('2020-04-21', '-', '-')
++      ('2020-04-28', '-', '-')
++      ('2020-09-19', 'Rosh Hashana', 'Rosh Hashana')
++      ('2020-09-22', '-', '-')
++      ('2020-09-26', '-', '-')
++      ('2020-09-29', '-', '-')
++      ('2020-10-03', '-', 'Succos')
++      ('2020-10-06', '-', '-')
++      ('2020-10-10', '-', 'Shmini Atzeres')
++      ('2020-10-13', '-', '-')
++      ('2020-10-17', '-', '-')
++      ('2021-02-27', '-', '-')
++      ('2021-03-27', 'Pesach', '-')
++      ('2021-04-13', '-', '-')
++      ('2021-07-17', '-', '-')
++      ('2021-09-07', 'Rosh Hashana', 'Rosh Hashana')
++      ('2021-09-21', '-', 'Succos')
++      ('2021-09-28', '-', 'Shmini Atzeres')
++      ('2022-04-23', '-', '-')
++      ('2022-05-03', '-', '-')
++      ('2022-06-04', 'Shavuos', '-')
++      ('2022-08-06', '-', '-')
++      ('2022-09-27', '-', 'Rosh Hashana')
++      ('2022-10-04', 'Yom Kippur', '-')
++      ('2023-04-11', 'Pesach', '-')
++      ('2023-04-25', '-', '-')
++      ('2023-09-16', 'Rosh Hashana', 'Rosh Hashana')
++      ('2023-10-07', '-', 'Shmini Atzeres')
++      ('2023-10-10', '-', '-')
++      ('2023-10-14', '-', '-')
++      ('2023-10-17', '-', '-')
++      ('2023-10-21', '-', '-')
++      ('2023-10-28', '-', '-')
++      ('2023-11-04', '-', '-')
++      ('2023-11-11', '-', '-')
++      ('2023-11-18', '-', '-')
++      ('2023-11-25', '-', '-')
++      ('2023-12-02', '-', '-')
++      ('2023-12-09', '-', '-')
++      ('2024-05-14', '-', '-')
++      ('2024-06-11', 'Shavuos', '-')
++      ('2024-10-05', '-', '-')
++      ('2024-10-12', '-', 'Yom Kippur')
++      ('2025-04-12', 'Pesach', '-')
++      ('2025-04-29', '-', '-')
++      ('2025-06-14', '-', '-')
++      ('2025-06-17', '-', '-')
++      ('2025-06-24', '-', '-')
++      ('2025-08-02', '-', '-')
++      ('2025-09-23', 'Rosh Hashana', 'Rosh Hashana')
++      ('2025-10-04', '-', '-')
++      ('2025-10-07', '-', 'Succos')
++      ('2026-02-28', '-', '-')
++      ('2026-03-03', '-', '-')
++      ('2026-04-07', 'Pesach', '-')
++      ('2026-04-21', '-', '-')
++      ('2026-05-23', '-', '-')
++      ('2026-09-12', 'Rosh Hashana', 'Rosh Hashana')
++      ('2026-09-22', '-', '-')
++DONE exit=0
+diff --git a/angel33/limit/run2/computations/02b_festival_slots.py b/angel33/limit/run2/computations/02b_festival_slots.py
+new file mode 100644
+index 0000000..a3a8a4b
+--- /dev/null
++++ b/angel33/limit/run2/computations/02b_festival_slots.py
+@@ -0,0 +1,45 @@
++# 02b: לכל משטר ולכל חג: ימי משבצת נומינלית (בטווח המשטר) שבהם התאריך העברי בגרסה B הוא יום טוב -- האם יש בהם רשומה?
++import sys; sys.path.insert(0, '/home/user/Mor99_titi2/angel33/limit/run2/computations')
++from common import *
++from collections import defaultdict
++from pyluach import dates
++
++R = load()
++one = datetime.timedelta(days=1)
++days_with = {r['date'] for r in R}
++for var, off in [('B', one), ('A', datetime.timedelta(0))]:
++    print(f'=== variant {var} (israel=True) ===')
++    for s in SEGS:
++        rs = [r for r in R if r['seg'] == s]
++        d0, d1 = rs[0]['date'], rs[-1]['date']
++        nom = nominal_slots(s)
++        tab = defaultdict(lambda: [0, 0])
++        d = d0
++        while d <= d1:
++            if d.weekday() in nom:
++                f = dates.HebrewDate.from_pydate(d + off).festival(israel=True, include_working_days=False)
++                if f:
++                    tab[f][0] += 1
++                    if d in days_with: tab[f][1] += 1
++            d += one
++        tot = sum(v[0] for v in tab.values()); held = sum(v[1] for v in tab.values())
++        print(f'  {s}: nominal-slot days on yom-tov={tot}, of them with a record={held}; per festival (slots,held):',
++              {k: tuple(v) for k, v in sorted(tab.items())})
++# ימי משבצת נומינלית ללא רשומה (בתוך משטר): מה הם בגרסה B
++print('\n=== nominal-slot days with no record (inside each regime), classified by variant-B festival / other ===')
++for s in SEGS:
++    rs = [r for r in R if r['seg'] == s]
++    d0, d1 = rs[0]['date'], rs[-1]['date']
++    nom = nominal_slots(s)
++    miss = []
++    d = d0
++    while d <= d1:
++        if d.weekday() in nom and d not in days_with:
++            f = dates.HebrewDate.from_pydate(d + one).festival(israel=True, include_working_days=False)
++            fa = dates.HebrewDate.from_pydate(d).festival(israel=True, include_working_days=False)
++            miss.append((str(d), f or '-', fa or '-'))
++        d += one
++    fb = sum(1 for m in miss if m[1] != '-'); fa_ = sum(1 for m in miss if m[2] != '-')
++    print(f'  {s}: missing nominal-slot days={len(miss)}, festival under B={fb}, festival under A={fa_}, neither={sum(1 for m in miss if m[1]=="-" and m[2]=="-")}')
++    for m in miss: print('     ', m)
++done()
+diff --git a/angel33/limit/run2/computations/common.py b/angel33/limit/run2/computations/common.py
+new file mode 100644
+index 0000000..6f88f40
+--- /dev/null
++++ b/angel33/limit/run2/computations/common.py
+@@ -0,0 +1,104 @@
++# common.py -- טעינת כל 4,558 הרשומות של S1–S11 וחישוב השדות הנגזרים (לפי DEFINITIONS_AND_FORMULAS.md)
++import csv, hashlib, datetime, os
++from math import comb
++
++DATA = '/home/user/Mor99_titi2/angel33/data/stage2_colex_formal.csv'
++SHA = 'fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e'
++SEGS = ['S%d' % i for i in range(1, 12)]
++TYPE_I = {'S1', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'}
++BIWEEKLY = {'S8', 'S9', 'S10', 'S11'}
++
++
++def nominal_slots(seg):
++    return {1, 5} if seg in BIWEEKLY else {1}
++
++
++def load():
++    h = hashlib.sha256(open(DATA, 'rb').read()).hexdigest()
++    assert h == SHA, h
++    rows = list(csv.DictReader(open(DATA)))
++    assert len(rows) == 4558
++    R = []
++    for n, r in enumerate(rows):
++        d = datetime.date.fromisoformat(r['date'])
++        x = sorted(int(r[c]) for c in ['Q', 'W', 'E', 'R', 'T', 'y'])
++        NA, K = int(r['N_A']), int(r['K'])
++        C = int(r['Abc'])
++        rank = sum(comb(x[k] - 1, k + 1) for k in range(6))
++        g = [x[0] - 1] + [x[k] - x[k - 1] - 1 for k in range(1, 6)] + [NA - x[5]]
++        R.append(dict(n=n, date=d, t=d.toordinal(), phi=d.weekday(), id=int(r['id']),
++                      seg=r['segment'], NA=NA, K=K, x=tuple(x), C=C, rank=rank,
++                      z=K * rank + C - 1, g=tuple(g), j=sum(1 for v in x if v < C),
++                      edge=(C in x), Rraw=int(r['R']), csv_rank=int(r['rank']),
++                      csv_z=int(r['z=K*rank+d'])))
++    return R
++
++
++def transitions(R):
++    """מעברים בתוך משטר: (n, n+1) עם אותו segment"""
++    return [n for n in range(len(R) - 1) if R[n]['seg'] == R[n + 1]['seg']]
++
++
++def is_nominal(a, b):
++    h = b['t'] - a['t']
++    if a['seg'] in BIWEEKLY:
++        return (a['phi'] == 1 and b['phi'] == 5 and h == 4) or (a['phi'] == 5 and b['phi'] == 1 and h == 3)
++    return a['phi'] == 1 and b['phi'] == 1 and h == 7
++
++
++def is_break(a, b):
++    h = b['t'] - a['t']
++    return h >= (7 if a['seg'] in BIWEEKLY else 14)
++
++
++def blocks(R):
++    """בלוק = רצף מקסימלי באותו משטר בלי הפסקה"""
++    B = [0]
++    for n in range(1, len(R)):
++        a, b = R[n - 1], R[n]
++        new = (a['seg'] != b['seg']) or is_break(a, b)
++        B.append(B[-1] + (1 if new else 0))
++    return B
++
++
++def week_key(d):
++    # שבוע עברי בגרסה B: מתחיל בשבת האזרחית
++    return d - datetime.timedelta(days=(d.weekday() + 2) % 7)
++
++
++def classify(R):
++    """regular / added / replaced לכל רשומה, לפי שבוע עברי (גרסה B) בתוך משטר"""
++    from collections import defaultdict
++    W = defaultdict(list)
++    for r in R:
++        W[(r['seg'], week_key(r['date']))].append(r)
++    cls = {}
++    for (seg, wk), rs in W.items():
++        nom = nominal_slots(seg)
++        present = {r['phi'] for r in rs if r['phi'] in nom}
++        missing = len(nom - present)
++        off = sorted([r for r in rs if r['phi'] not in nom], key=lambda r: r['t'])
++        for r in rs:
++            if r['phi'] in nom:
++                cls[r['n']] = 'regular'
++        for i, r in enumerate(off):
++            cls[r['n']] = 'replaced' if i < missing else 'added'
++    return cls
++
++
++def conflicts(pairs):
++    """בדיקת פונקציה (§7.1): pairs = [(key, y)]. מחזיר (מפתחות, מפתחות סותרים, מפתחות עם >=2 מעברים)"""
++    from collections import defaultdict
++    D = defaultdict(set)
++    cnt = defaultdict(int)
++    for k, y in pairs:
++        D[k].add(y)
++        cnt[k] += 1
++    nkeys = len(D)
++    bad = sum(1 for k in D if len(D[k]) > 1)
++    multi = sum(1 for k in D if cnt[k] > 1)
++    return nkeys, bad, multi
++
++
++def done():
++    pass  # שורת DONE נכתבת על ידי run.sh בסוף הריצה
+diff --git a/angel33/limit/run2/computations/run.sh b/angel33/limit/run2/computations/run.sh
+new file mode 100755
+index 0000000..8504c49
+--- /dev/null
++++ b/angel33/limit/run2/computations/run.sh
+@@ -0,0 +1,6 @@
++#!/bin/bash
++# run.sh NAME : מריץ NAME.py כתהליך מנותק, ללא שום מגבלת זמן, ורושם התחלה/סיום ב-runs.log
++D=/home/user/Mor99_titi2/angel33/limit/run2/computations
++N=$1
++echo "START $N $(date -u +%FT%TZ)" >> $D/runs.log
++nohup setsid bash -c "python3 $D/$N.py > $D/$N.out 2>&1; echo \"DONE exit=\$?\" >> $D/$N.out; echo \"END $N \$(date -u +%FT%TZ)\" >> $D/runs.log" >/dev/null 2>&1 < /dev/null &
+diff --git a/angel33/limit/run2/computations/runs.log b/angel33/limit/run2/computations/runs.log
+new file mode 100644
+index 0000000..47998ea
+--- /dev/null
++++ b/angel33/limit/run2/computations/runs.log
+@@ -0,0 +1,6 @@
++START 01_system_laws 2026-12-01T22:43:22Z
++END 01_system_laws 2026-12-01T22:43:22Z
++START 02_hebrew_hour 2026-12-01T22:43:48Z
++END 02_hebrew_hour 2026-12-01T22:43:49Z
++START 02b_festival_slots 2026-12-01T22:44:10Z
++END 02b_festival_slots 2026-12-01T22:44:10Z
+-- 
+2.43.0
+

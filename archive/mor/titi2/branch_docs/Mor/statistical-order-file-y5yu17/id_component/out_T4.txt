@@ -1,0 +1,15 @@
+
+==== 4a pigeonhole bound: a rule key -> chosen candidate, with M_t = S for every t (the repository: L1-L4 do not reduce S)
+   key (CAL mod 2, class, Delta d): 23 distinct values ; distinct next states: 1748 -> a rule from the key alone can give at most 23 distinct states
+   key (base_slot mod 2, class, Delta d): 33 distinct values ; distinct next states: 1748 -> a rule from the key alone can give at most 33 distinct states
+
+==== 4b with the current state in M_t (selection depends on m_n): is the step size d_M = 1/2 |m_(n+1) - m_n|_1, or its sign pattern, a function of the key?
+   step size d_M from (CAL mod 2, class of n+1, Delta d_(n+1)) keys   23 | repeated   15 | consistent    0 | contradictory   15 -> not a function
+   sign pattern of m_(n+1)-m_n from (CAL mod 2, class of n+1, Delta d_(n+1)) keys   23 | repeated   15 | consistent    0 | contradictory   15 -> not a function
+   j_(n+1) from (CAL mod 2, class of n+1, Delta d_(n+1))      keys   23 | repeated   15 | consistent    1 | contradictory   14 -> not a function
+   step size d_M from (base_slot mod 2, class of n+1, Delta d_(n+1)) keys   33 | repeated   23 | consistent    0 | contradictory   23 -> not a function
+   sign pattern of m_(n+1)-m_n from (base_slot mod 2, class of n+1, Delta d_(n+1)) keys   33 | repeated   23 | consistent    0 | contradictory   23 -> not a function
+   j_(n+1) from (base_slot mod 2, class of n+1, Delta d_(n+1)) keys   33 | repeated   23 | consistent    2 | contradictory   21 -> not a function
+   step size d_M from (CAL mod 7, class of n+1, Delta d_(n+1)) keys   88 | repeated   68 | consistent    0 | contradictory   68 -> not a function
+   sign pattern of m_(n+1)-m_n from (CAL mod 7, class of n+1, Delta d_(n+1)) keys   88 | repeated   68 | consistent    0 | contradictory   68 -> not a function
+   j_(n+1) from (CAL mod 7, class of n+1, Delta d_(n+1))      keys   88 | repeated   68 | consistent    6 | contradictory   62 -> not a function

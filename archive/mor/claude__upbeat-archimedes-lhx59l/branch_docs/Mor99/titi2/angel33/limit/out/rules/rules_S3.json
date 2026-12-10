@@ -1,0 +1,258 @@
+{
+ "regime": "S3",
+ "n": 521,
+ "type": "I",
+ "N_A": 39,
+ "K": 39,
+ "date_first": "1972-01-04",
+ "date_last": "1982-01-12",
+ "id_first": 7201,
+ "id_last": 8202,
+ "slot_weekdays_tmod7": [
+  2
+ ],
+ "phi_counts": {
+  "2": 521
+ },
+ "h_counts": {
+  "7": 518,
+  "14": 1,
+  "21": 1
+ },
+ "onslot_records": 521,
+ "offslot_records": 0,
+ "transitions": 520,
+ "tr_counts": {
+  "N": 518,
+  "S": 2
+ },
+ "shifted_by_definition": {
+  "D_main(phi_n in slots and t_n+1 = next slot day)": 2,
+  "D1(phi_n+1 not in slots)": 0,
+  "D2(t_n+1 != next slot day after t_n)": 2,
+  "D3(either endpoint off-slot)": 0,
+  "D4(phi_n in slots and h = nominal gap of phi_n), same as D_main": 2
+ },
+ "shifted_list": [
+  {
+   "id": 7350,
+   "date": "1973-12-11",
+   "id_next": 7401,
+   "date_next": "1974-01-01",
+   "h": 21,
+   "phi": 2,
+   "phi_next": 2
+  },
+  {
+   "id": 7851,
+   "date": "1978-12-19",
+   "id_next": 7901,
+   "date_next": "1979-01-02",
+   "h": 14,
+   "phi": 2,
+   "phi_next": 2
+  }
+ ],
+ "skips_between_onslot_records": [
+  {
+   "id": 7350,
+   "date": "1973-12-11",
+   "id_next": 7401,
+   "date_next": "1974-01-01",
+   "h": 21,
+   "phi": 2,
+   "phi_next": 2
+  },
+  {
+   "id": 7851,
+   "date": "1978-12-19",
+   "id_next": 7901,
+   "date_next": "1979-01-02",
+   "h": 14,
+   "phi": 2,
+   "phi_next": 2
+  }
+ ],
+ "cls_counts": {
+  "R": 521
+ },
+ "class_ambiguous_weeks": [],
+ "added_by_definition": {
+  "week starting t%7==0: added": 0,
+  "week starting t%7==1: added": 0,
+  "week starting t%7==2: added": 0,
+  "week starting t%7==3: added": 0,
+  "week starting t%7==4: added": 0,
+  "week starting t%7==5: added": 0,
+  "week starting t%7==6: added": 0
+ },
+ "slot_days_in_span": 524,
+ "slot_days_without_record": 3,
+ "x_sorted_strict": 1,
+ "x_in_1_NA": 1,
+ "rank_equals_colex": 521,
+ "z_equals_K_rank_plus_C_minus_1": 521,
+ "z_mod_K_equals_C_minus_1": 521,
+ "C_in_1_K": 521,
+ "C_in_x": 0,
+ "j_counts": {
+  "0": 85,
+  "1": 73,
+  "2": 80,
+  "3": 64,
+  "4": 62,
+  "5": 85,
+  "6": 72
+ },
+ "records_R_ge_C": 302,
+ "records_x5_ge_C": 364,
+ "records_j4": [
+  7233,
+  7235,
+  7247,
+  7314,
+  7317,
+  7319,
+  7325,
+  7327,
+  7329,
+  7332,
+  7333,
+  7338,
+  7339,
+  7406,
+  7410,
+  7414,
+  7507,
+  7530,
+  7533,
+  7539,
+  7550,
+  7615,
+  7625,
+  7647,
+  7648,
+  7649,
+  7704,
+  7706,
+  7715,
+  7720,
+  7722,
+  7731,
+  7744,
+  7750,
+  7810,
+  7822,
+  7827,
+  7829,
+  7834,
+  7847,
+  7849,
+  7906,
+  7915,
+  7921,
+  7931,
+  7932,
+  7947,
+  8001,
+  8016,
+  8018,
+  8024,
+  8031,
+  8033,
+  8044,
+  8105,
+  8108,
+  8115,
+  8120,
+  8123,
+  8133,
+  8136,
+  8201
+ ],
+ "id_jumps": [
+  {
+   "id": 7252,
+   "date": "1972-12-26",
+   "id_next": 7301,
+   "date_next": "1973-01-02",
+   "diff": 49,
+   "kind": "year boundary"
+  },
+  {
+   "id": 7350,
+   "date": "1973-12-11",
+   "id_next": 7401,
+   "date_next": "1974-01-01",
+   "diff": 51,
+   "kind": "year boundary"
+  },
+  {
+   "id": 7453,
+   "date": "1974-12-31",
+   "id_next": 7501,
+   "date_next": "1975-01-07",
+   "diff": 48,
+   "kind": "year boundary"
+  },
+  {
+   "id": 7552,
+   "date": "1975-12-30",
+   "id_next": 7601,
+   "date_next": "1976-01-06",
+   "diff": 49,
+   "kind": "year boundary"
+  },
+  {
+   "id": 7652,
+   "date": "1976-12-28",
+   "id_next": 7701,
+   "date_next": "1977-01-04",
+   "diff": 49,
+   "kind": "year boundary"
+  },
+  {
+   "id": 7752,
+   "date": "1977-12-27",
+   "id_next": 7801,
+   "date_next": "1978-01-03",
+   "diff": 49,
+   "kind": "year boundary"
+  },
+  {
+   "id": 7851,
+   "date": "1978-12-19",
+   "id_next": 7901,
+   "date_next": "1979-01-02",
+   "diff": 50,
+   "kind": "year boundary"
+  },
+  {
+   "id": 7952,
+   "date": "1979-12-25",
+   "id_next": 8001,
+   "date_next": "1980-01-01",
+   "diff": 49,
+   "kind": "year boundary"
+  },
+  {
+   "id": 8053,
+   "date": "1980-12-30",
+   "id_next": 8101,
+   "date_next": "1981-01-06",
+   "diff": 48,
+   "kind": "year boundary"
+  },
+  {
+   "id": 8152,
+   "date": "1981-12-29",
+   "id_next": 8201,
+   "date_next": "1982-01-05",
+   "diff": 49,
+   "kind": "year boundary"
+  }
+ ],
+ "gaps_within_year_and_id_diff": [],
+ "rows_stored_unsorted_in_file": [],
+ "hour_23": "no time column in the file: not verifiable from the data"
+}

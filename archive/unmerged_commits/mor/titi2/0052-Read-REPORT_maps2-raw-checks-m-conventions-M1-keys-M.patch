@@ -1,0 +1,158 @@
+From 21e1814584fa3406a99ac82af92c39ea09d104bb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 10:35:28 +0000
+Subject: [PATCH 52/75] Read REPORT_maps2; raw checks (m conventions, M1 keys,
+ M2 dj, M3 Lipschitz S1/S11 exact)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+---
+ mapping/sources_inventory/FULL_LIST.tsv       |  4 +++
+ mapping/sources_inventory/FULL_LIST.tsv.sig   |  2 +-
+ mapping/sources_inventory/build_full_list.py  |  2 ++
+ .../sources_inventory/build_full_list.py.sig  |  2 +-
+ mapping/sources_inventory/check_maps2.py      | 30 +++++++++++++++++++
+ mapping/sources_inventory/check_maps2.py.sig  |  1 +
+ mapping/sources_inventory/check_maps2_out.txt | 15 ++++++++++
+ .../sources_inventory/check_maps2_out.txt.sig |  1 +
+ mapping/sources_inventory/maps2_items.tsv     |  5 ++++
+ mapping/sources_inventory/maps2_items.tsv.sig |  1 +
+ 10 files changed, 61 insertions(+), 2 deletions(-)
+ create mode 100644 mapping/sources_inventory/check_maps2.py
+ create mode 100644 mapping/sources_inventory/check_maps2.py.sig
+ create mode 100644 mapping/sources_inventory/check_maps2_out.txt
+ create mode 100644 mapping/sources_inventory/check_maps2_out.txt.sig
+ create mode 100644 mapping/sources_inventory/maps2_items.tsv
+ create mode 100644 mapping/sources_inventory/maps2_items.tsv.sig
+
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv b/mapping/sources_inventory/FULL_LIST.tsv
+index 9e8c7de..160b90f 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv
++++ b/mapping/sources_inventory/FULL_LIST.tsv
+@@ -21704,3 +21704,7 @@ BR-1	briefs_items.tsv (read; checked where numeric)	C__BRIEF.md (Mor:modest-cray
+ VOC-1	briefs_items.tsv (read; checked where numeric)	C__VOCABULARY.md (Mor:modest-cray:branch_docs/Mor/stoic-cannon-9xo0uh/mapping/VOCABULARY.md)	binding vocabulary from 2026-11-24 (as written)	documentation registers	assumption: "if there is information on a finding, the information exists … no burden of proof: we do not test whether the finding exists and do not try to refute it"; two fields quote (verbatim) and finding (in the vocabulary of §1–8); statistical names re-expressed deterministically (§9, e.g. mean = exact quotient, permutation p = count of arrangements ≥ observed out of M); §11 words not written in the finding field (probability, random, noise, distribution, model, hypothesis, test, significant, threshold, proved, verified …); object vocabulary §8: segments S1–S11 / N_A / K, ordinal vector A=(Q,W,E,R,T,Y), Abc / c, merge relation (A,c)⟷(S,pos), membership bits b1..b37, gaps G / slack S / Σg=36 / Σg′=31, z / Δz, colex	Σg′ = 37 − 6 = 31 (slack of x alone) and Σg = 36 (gaps including the 7th point) are arithmetic identities on S11 → RECORDED AS WRITTEN — a documentation regime; its "no refutation" assumption differs from the verification regime you asked me to use (verify against raw); both kept
+ D23-1	briefs_items.tsv (read; checked where numeric)	D__0023.txt (complete_export user_messages/0023.txt — a session summary containing owner quotes)	owner quotes inside a session summary	S11	owner demands quoted: "no hidden lottery assumptions and no working assumptions linking the data to a lottery"; "export outputs + full scripts without editing / make sure every number has an actual computational proof in code and matches machine output"; "I did not ask for only one step forward … I set no limits on the investigation"; tests must fit the system type: discrete mathematics, combinatorics, lattices; "I want everything to have a check mark"	quotes (not raw-checkable) → OWNER QUOTES (via summary) — methodological, consistent with the current instructions
+ D23-2	briefs_items.tsv (read; checked where numeric)	D__0023.txt §2	definitions as written	S11	space: D = Δ×{1..7}, |D| = 16,273,488, Δ = 6-subsets of 1..37 (2,324,784); z = 7·colex(x) + Abc − 1; S = gap composition of 31 into 7 parts; G = S + (0,1,1,1,1,1,0); (Δ,≤) componentwise is a distributive lattice, rank r(x) = Σ(x_k − k) in 0..186, 11,686,752 covering pairs, Aut = {id}, μ(x)_k = 38 − x_{7−k}; metrics d_J = 6 − |x∩y|, d_L1x = Σ|x_k − y_k| (= covering distance, BFS), d_L1S, d_eq for Abc; critique of investigation 2: lookup table exists for 91% of sequences ⇒ not determinism; families encoding-dependent; 24-bit baseline smuggles a uniform model; gf2_solve rank bug (true ranks 25/49, augmented 26/50); check2.py circular	C(37,6) = 2,324,784; covering pairs 11,686,752 (computed exhaustively here); rank range 0..6·31 = 186 → REPRODUCED (counts); Aut = {id} and metric facts not recomputed
++M2-0	maps2_items.tsv (read; checked on raw)	C__REPORT_maps2.md §0	definitions as written (limit, code/states.py)	S1–S11	x sorted ⊂ [N_A]; j = #{x_i < C}; tie = [C ∈ x] only type II; tie rule: C inserted BEFORE equal x_i; m = 8 gaps of y (y₁−1, y_{k+1}−y_k−1, N_A−y₇), Σm = N_A−7; type I m ≥ 0 (m ∈ Δ⁷(N_A−7)); type II a gap = −1 exactly when C = x_{j+1}; m^x = 7 gaps of x ∈ Δ⁶(N_A−6) (deleting vertex C); state s = m (type I), (m^x, C) (type II); test status: D > 0 refuted with explicit pair; D = 0 & injective key undecidable; D = 0 & non-injective proved only if no valid shift gives 0 and enough records	Σm = N_A−7 on all 4,558 with this m; min component in type II = −1 → REPRODUCED — this is a third m convention (Σ = N_A−7 with −1 gaps), next to Σm = N_A−1 (LIMIT / S11 "36") — kept side by side
++M2-S	maps2_items.tsv (read; checked on raw)	C__REPORT_maps2.md summary table	as written (status per map × regime)	S1–S11	M1 (face projection / boundary restriction): (a) m^x_n → m^x_{n+1} refuted in S3, S9, S10, undecidable elsewhere (all keys distinct); (b) no face π_G (255 for m, 127 for m^x, with/without (φ,h,class)) determines π_G(m_{n+1}) beyond control in any regime (proved 0 of 764); (c) between regimes: coordinate maps A·m + c impossible when S′ < S (S1→S2, S7→S8, S8→S9), exist but non-injective at S2→S3 (126) and S3→S4 (96), refuted elsewhere; constant affine map always exists (trivial). M2 (adjacent transposition / order isomorphism on x ∪ {C}): refuted in all regimes except S2; generated subgroup S₇ in type I, order 120 in S9, 24 in S10/S11, 2 in S2 — equivalent to static bounds j ≤ 4 / j ≤ 3 / j ≤ 1. M3 (non-expansive selector f_h): refuted in every regime except S2 (L₁ violations S1 6,670/14,196 L = 23/3 … S11 246,882/509,039 L = 35/2; Lipschitz 6.3–35)	M1a distinct keys: S3 519/520, S9 547/548, S10 219/220, all others distinct; |Δj| > 1 transitions S1 105 … S11 194, S2 0; M3 S1 6,670/14,196 L = 23/3; S11 246,882/509,039 L = 35/2 (state = m type I, (m^x, C) type II, L₁) → REPRODUCED (M1a keys, M2 Δj, M3 S1 and S11 exactly); "largest violation" example differs because I report max ratio (S1 6926→6927 vs 7143→7144, 6→46) while the source reports another pair (6912/6933, 10→60)
++M2-LEM	maps2_items.tsv (read; checked on raw)	C__REPORT_maps2.md M2 lemma	[הוכחה] as written	S1–S11	since x is sorted the order pattern of y is fixed by j; w_n = g_{n+1}g_n⁻¹ is the cycle moving C from place j_n+1 to j_{n+1}+1: identity ⇔ Δj = 0, adjacent transposition ⇔ |Δj| = 1, else cycle of length |Δj|+1; the only order isomorphism between two 7-chains is the rank map, preserving Cs place ⇔ Δj = 0. Example S1 6801→6802: j 0→6, w a 7-cycle; (d) key (j=0, φ=2, h=7, R) → j_{n+1} = 6 (6801→6802) and 2 (6806→6807)	S1 6801→6802 j 0→6; 6806→6807 j 0→2; 6801 is a Tuesday (φ=2 in Sunday=0) → REPRODUCED
++M2-THM	maps2_items.tsv (read; checked on raw)	C__REPORT_maps2.md M3 theorem	[הוכחה] as written	S1–S11	a non-expansive selector f_h: D_h → Ω with f_h(s_n) = s_{n+1} exists iff for all n, n′ with h_n = h_{n′} = h: d(s_{n+1}, s_{n′+1}) ≤ d(s_n, s_{n′}); every violating pair refutes every selector on a larger domain; F_h(m_n) = Ω (no proved law links next state to h or m_n; j bounds in type II are not laws, equivalent to control); |F_h| = C(N_A,7) type I (S1 15,380,937), C(N_A,6)·K type II	theorem is elementary (restriction argument) → RECORDED (proof checked by reading). Note: here type-I |Ω| = C(N_A,7) (unmarked), as maps3, vs LIMIT marked
+diff --git a/mapping/sources_inventory/FULL_LIST.tsv.sig b/mapping/sources_inventory/FULL_LIST.tsv.sig
+index 37a214b..6bbbd7a 100644
+--- a/mapping/sources_inventory/FULL_LIST.tsv.sig
++++ b/mapping/sources_inventory/FULL_LIST.tsv.sig
+@@ -1 +1 @@
+-d9dbd3f449435bd2c88b1a8d603554831108bea321912951fabb563ef9f326b34fdf5787fa3e992ceac5c6c593f652a014a1ca9a82cad57c441c8263e6056f01
++2ae709386fad4bf84368ae38aea56c148c5069cc868de4b573845d8bb0de8c371426668294ae733c8e5eb681a6fa83190bdc6f8ba07e7b03cbd2ba24e266f903
+diff --git a/mapping/sources_inventory/build_full_list.py b/mapping/sources_inventory/build_full_list.py
+index cad4265..4804df5 100644
+--- a/mapping/sources_inventory/build_full_list.py
++++ b/mapping/sources_inventory/build_full_list.py
+@@ -95,6 +95,8 @@ for r in csv.DictReader(open('run3b_items.tsv'),delimiter='	',quoting=csv.QUOTE_
+     add(item=r['item'],origin_table='run3b_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ for r in csv.DictReader(open('briefs_items.tsv'),delimiter='\t',quoting=csv.QUOTE_NONE):
+     add(item=r['item'],origin_table='briefs_items.tsv (read; checked where numeric)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
++for r in csv.DictReader(open('maps2_items.tsv'),delimiter='	',quoting=csv.QUOTE_NONE):
++    add(item=r['item'],origin_table='maps2_items.tsv (read; checked on raw)',source=r['source'],status_as_written=r['status_as_written'],population_as_written=r['population_as_written'],statement=r['statement_as_written'],raw_check=r['raw_result']+' → '+r['verdict'])
+ cols=['item','origin_table','source','status_as_written','population_as_written','statement','raw_check']
+ with open('FULL_LIST.tsv','w') as f:
+     f.write('\t'.join(cols)+'\n')
+diff --git a/mapping/sources_inventory/build_full_list.py.sig b/mapping/sources_inventory/build_full_list.py.sig
+index 3de7384..0ce5c3b 100644
+--- a/mapping/sources_inventory/build_full_list.py.sig
++++ b/mapping/sources_inventory/build_full_list.py.sig
+@@ -1 +1 @@
+-14f7f57fc7f918a0789496aebeca85d306d72794aee547aef105f5465e5bba0925285e22836bb963c51438c8e030c4c813ec9dce087883dc4e35e13885b78905
++c6ae0c417a5aa7b7981f04b3f2e5ca063cc8b7910a31e418af063aecda2a9039bfce492b7c6bfede12772d4998b4a04ab767b34c481faddec63cfc327cef550a
+diff --git a/mapping/sources_inventory/check_maps2.py b/mapping/sources_inventory/check_maps2.py
+new file mode 100644
+index 0000000..01bebb3
+--- /dev/null
++++ b/mapping/sources_inventory/check_maps2.py
+@@ -0,0 +1,30 @@
++"""C__REPORT_maps2.md claims on raw (x sorted). m = (y1-1, y_{k+1}-y_k-1, N_A-y7) per maps2 §0 (Sigma m = N_A-7; type II tie: C before equal x_i, gap -1).
++M3: pairs n<n' within a regime with h_n = h_n'; violation iff d(s_{n+1},s_{n'+1}) > d(s_n,s_{n'}); type I s=m, type II s=(m^x, C) (L1 on concatenation — my reading)."""
++import csv, datetime as dt, collections as co, itertools as it
++from fractions import Fraction as F
++R=list(csv.DictReader(open('../decisions/input_from_raw_S.csv')))
++for r in R:
++    r['d']=dt.date.fromisoformat(r['date']); r['C']=int(r['Abc']); r['x']=sorted(int(r[c]) for c in 'Q W E R T y'.split()); r['NA']=int(r['N_A']); r['K']=int(r['K'])
++    x=r['x']; j=sum(v<r['C'] for v in x); r['j']=j; y=x[:j]+[r['C']]+x[j:]
++    r['m']=[y[0]-1]+[y[k+1]-y[k]-1 for k in range(6)]+[r['NA']-y[6]]
++    r['mx']=[x[0]-1]+[x[k+1]-x[k]-1 for k in range(5)]+[r['NA']-x[5]]
++seg=co.OrderedDict()
++for r in R: seg.setdefault(r['segment'],[]).append(r)
++print('Sigma m = N_A-7 all:',all(sum(r['m'])==r['NA']-7 for r in R),'| min m component type II:',min(min(r['m']) for r in R if r['NA']!=r['K']))
++for s,L in seg.items():
++    keys=[tuple(r['mx']) for r in L[:-1]]
++    dj=co.Counter(L[i]['j']-L[i-1]['j'] for i in range(1,len(L)))
++    print(s,'M1a transitions',len(keys),'distinct m^x keys',len(set(keys)),'| M2 |dj|>1:',sum(v for k,v in dj.items() if abs(k)>1))
++L=seg['S1']; print('M2 S1 first transition ids',L[0]['id'],L[1]['id'],'j',L[0]['j'],'->',L[1]['j'],'| 6806->6807 j',[ (r['id'],r['j']) for r in L if r['id'] in ('6806','6807')], 'phi(6801)',L[0]['d'].weekday())
++def l1(a,b): return sum(abs(p-q) for p,q in zip(a,b))
++for s in ('S1','S11'):
++    L=seg[s]; st=[(r['m'] if r['NA']==r['K'] else r['mx']+[r['C']]) for r in L]
++    byh=co.defaultdict(list)
++    for i in range(len(L)-1): byh[(L[i+1]['d']-L[i]['d']).days].append(i)
++    viol=tot=0; Lmax=F(0); worst=None
++    for h,I in byh.items():
++        for a,b in it.combinations(I,2):
++            din=l1(st[a],st[b]); dout=l1(st[a+1],st[b+1]); tot+=1
++            if dout>din: viol+=1
++            if din>0 and F(dout,din)>Lmax: Lmax=F(dout,din); worst=(L[a]['id'],L[a+1]['id'],L[b]['id'],L[b+1]['id'],din,dout)
++    print('M3',s,'L1 violations',viol,'/',tot,'L =',Lmax,'worst',worst)
+diff --git a/mapping/sources_inventory/check_maps2.py.sig b/mapping/sources_inventory/check_maps2.py.sig
+new file mode 100644
+index 0000000..2a02e15
+--- /dev/null
++++ b/mapping/sources_inventory/check_maps2.py.sig
+@@ -0,0 +1 @@
++81a31424d283ffe0a790e042618d463dc4976347402954bc491b6ad85bc9ac772417f6a58f1688fa27c7a093a0ca10aa663d1b24d3b41665d11e1b04671dbe0d
+diff --git a/mapping/sources_inventory/check_maps2_out.txt b/mapping/sources_inventory/check_maps2_out.txt
+new file mode 100644
+index 0000000..511ee63
+--- /dev/null
++++ b/mapping/sources_inventory/check_maps2_out.txt
+@@ -0,0 +1,15 @@
++Sigma m = N_A-7 all: True | min m component type II: -1
++S1 M1a transitions 169 distinct m^x keys 169 | M2 |dj|>1: 105
++S2 M1a transitions 2 distinct m^x keys 2 | M2 |dj|>1: 0
++S3 M1a transitions 520 distinct m^x keys 519 | M2 |dj|>1: 320
++S4 M1a transitions 229 distinct m^x keys 229 | M2 |dj|>1: 137
++S5 M1a transitions 229 distinct m^x keys 229 | M2 |dj|>1: 141
++S6 M1a transitions 146 distinct m^x keys 146 | M2 |dj|>1: 90
++S7 M1a transitions 353 distinct m^x keys 353 | M2 |dj|>1: 226
++S8 M1a transitions 383 distinct m^x keys 383 | M2 |dj|>1: 249
++S9 M1a transitions 548 distinct m^x keys 547 | M2 |dj|>1: 140
++S10 M1a transitions 220 distinct m^x keys 219 | M2 |dj|>1: 21
++S11 M1a transitions 1748 distinct m^x keys 1748 | M2 |dj|>1: 194
++M2 S1 first transition ids 6801 6802 j 0 -> 6 | 6806->6807 j [('6806', 0), ('6807', 2)] phi(6801) 1
++M3 S1 L1 violations 6670 / 14196 L = 23/3 worst ('6926', '6927', '7143', '7144', 6, 46)
++M3 S11 L1 violations 246882 / 509039 L = 35/2 worst ('3128', '3129', '3495', '3496', 2, 35)
+diff --git a/mapping/sources_inventory/check_maps2_out.txt.sig b/mapping/sources_inventory/check_maps2_out.txt.sig
+new file mode 100644
+index 0000000..f99c3a7
+--- /dev/null
++++ b/mapping/sources_inventory/check_maps2_out.txt.sig
+@@ -0,0 +1 @@
++7472f2ccb6e2671efadb015297d5d43c7dfea6d9b7d3b9fe8ef369d923c8e646192cb8390a44b271b779884e53c7be09832fd019e15cd0c91bd33060bd29de02
+diff --git a/mapping/sources_inventory/maps2_items.tsv b/mapping/sources_inventory/maps2_items.tsv
+new file mode 100644
+index 0000000..4c3f261
+--- /dev/null
++++ b/mapping/sources_inventory/maps2_items.tsv
+@@ -0,0 +1,5 @@
++item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
++M2-0	C__REPORT_maps2.md §0	definitions as written (limit, code/states.py)	S1–S11	x sorted ⊂ [N_A]; j = #{x_i < C}; tie = [C ∈ x] only type II; tie rule: C inserted BEFORE equal x_i; m = 8 gaps of y (y₁−1, y_{k+1}−y_k−1, N_A−y₇), Σm = N_A−7; type I m ≥ 0 (m ∈ Δ⁷(N_A−7)); type II a gap = −1 exactly when C = x_{j+1}; m^x = 7 gaps of x ∈ Δ⁶(N_A−6) (deleting vertex C); state s = m (type I), (m^x, C) (type II); test status: D > 0 refuted with explicit pair; D = 0 & injective key undecidable; D = 0 & non-injective proved only if no valid shift gives 0 and enough records	Σm = N_A−7 on all 4,558 with this m; min component in type II = −1	REPRODUCED — this is a third m convention (Σ = N_A−7 with −1 gaps), next to Σm = N_A−1 (LIMIT / S11 "36") — kept side by side
++M2-S	C__REPORT_maps2.md summary table	as written (status per map × regime)	S1–S11	M1 (face projection / boundary restriction): (a) m^x_n → m^x_{n+1} refuted in S3, S9, S10, undecidable elsewhere (all keys distinct); (b) no face π_G (255 for m, 127 for m^x, with/without (φ,h,class)) determines π_G(m_{n+1}) beyond control in any regime (proved 0 of 764); (c) between regimes: coordinate maps A·m + c impossible when S′ < S (S1→S2, S7→S8, S8→S9), exist but non-injective at S2→S3 (126) and S3→S4 (96), refuted elsewhere; constant affine map always exists (trivial). M2 (adjacent transposition / order isomorphism on x ∪ {C}): refuted in all regimes except S2; generated subgroup S₇ in type I, order 120 in S9, 24 in S10/S11, 2 in S2 — equivalent to static bounds j ≤ 4 / j ≤ 3 / j ≤ 1. M3 (non-expansive selector f_h): refuted in every regime except S2 (L₁ violations S1 6,670/14,196 L = 23/3 … S11 246,882/509,039 L = 35/2; Lipschitz 6.3–35)	M1a distinct keys: S3 519/520, S9 547/548, S10 219/220, all others distinct; |Δj| > 1 transitions S1 105 … S11 194, S2 0; M3 S1 6,670/14,196 L = 23/3; S11 246,882/509,039 L = 35/2 (state = m type I, (m^x, C) type II, L₁)	REPRODUCED (M1a keys, M2 Δj, M3 S1 and S11 exactly); "largest violation" example differs because I report max ratio (S1 6926→6927 vs 7143→7144, 6→46) while the source reports another pair (6912/6933, 10→60)
++M2-LEM	C__REPORT_maps2.md M2 lemma	[הוכחה] as written	S1–S11	since x is sorted the order pattern of y is fixed by j; w_n = g_{n+1}g_n⁻¹ is the cycle moving C from place j_n+1 to j_{n+1}+1: identity ⇔ Δj = 0, adjacent transposition ⇔ |Δj| = 1, else cycle of length |Δj|+1; the only order isomorphism between two 7-chains is the rank map, preserving Cs place ⇔ Δj = 0. Example S1 6801→6802: j 0→6, w a 7-cycle; (d) key (j=0, φ=2, h=7, R) → j_{n+1} = 6 (6801→6802) and 2 (6806→6807)	S1 6801→6802 j 0→6; 6806→6807 j 0→2; 6801 is a Tuesday (φ=2 in Sunday=0)	REPRODUCED
++M2-THM	C__REPORT_maps2.md M3 theorem	[הוכחה] as written	S1–S11	a non-expansive selector f_h: D_h → Ω with f_h(s_n) = s_{n+1} exists iff for all n, n′ with h_n = h_{n′} = h: d(s_{n+1}, s_{n′+1}) ≤ d(s_n, s_{n′}); every violating pair refutes every selector on a larger domain; F_h(m_n) = Ω (no proved law links next state to h or m_n; j bounds in type II are not laws, equivalent to control); |F_h| = C(N_A,7) type I (S1 15,380,937), C(N_A,6)·K type II	theorem is elementary (restriction argument)	RECORDED (proof checked by reading). Note: here type-I |Ω| = C(N_A,7) (unmarked), as maps3, vs LIMIT marked
+diff --git a/mapping/sources_inventory/maps2_items.tsv.sig b/mapping/sources_inventory/maps2_items.tsv.sig
+new file mode 100644
+index 0000000..27d34a4
+--- /dev/null
++++ b/mapping/sources_inventory/maps2_items.tsv.sig
+@@ -0,0 +1 @@
++b3416ae13757eac48714f0f702bc745bb07d32bcbc6aaf8e7afebdb8be08516ba3774d9ddf3a55522207cc608e1c0883647e15adb565bdc355936a668dc1d50e
+-- 
+2.43.0
+

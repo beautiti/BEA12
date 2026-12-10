@@ -1,0 +1,5 @@
+R1. first S11 observation 2011-03-05 ; preceding observation in the full file 2011-03-01 ; Delta_0 = 4 ; Delta now defined for all 1749 observations; min Delta = 2
+R2. dates reconstructed from (preceding date, Delta_0..Delta_1748) equal the observed dates: True
+    Tuesday-anchored weeks spanned: 819 ; weeks with an observation: 809 ; empty weeks counted from consecutive observations (their Delta): 10 ; equals span - occupied: True
+R3. phi_(t+1) = phi_t + Delta_(t+1) (mod 7) on all 1748 transitions: True
+    interval values that occur: [2, 3, 4, 5, 7, 9, 11, 21, 33, 39] ( 10 values ); pairs (phi_t, Delta_t) that occur: 22 of 70

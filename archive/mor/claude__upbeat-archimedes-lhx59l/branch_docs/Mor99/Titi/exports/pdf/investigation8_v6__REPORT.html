@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>investigation8_v6__REPORT</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1
+id="investigation8_v6-הכרעה-גאומטרית-אלגברית-טהורה-על-צימוד-הזמן-תחום-xi">investigation8_v6:
+הכרעה גאומטרית-אלגברית טהורה על צימוד הזמן (תחום XI)</h1>
+<p><strong>מסגרת מחייבת:</strong> ההוראה החדשה (Σ_N מחוץ להכרעה),
+וההחלטות של בעלת המחקר מ-2026-11-21: - רק חלוקות המושרות מהזמן; - ספי
+ממד: M ≥ 9 להפרדה, M ≥ 8 לקונוס; - האילוץ מתקיים ב-100% מהמקרים ובכל
+תת-קטע כרונולוגי; - מקדמים שלמים על הסריג; - לא נובע מאינווריאנט
+עיוור-זמן ולא מ-L1–L4; - בלי חסמי מנייה ובלי ספירה על 2^{N−1} או על
+Σ_N.</p>
+<p>כל ההכרעות מדויקות: שלמים, שברים, ותכנות לינארי מדויק ב-cddlib עם
+GMP.</p>
+<h2 id="פרשנויות-שהוספתי-לאישורך">0. פרשנויות שהוספתי (לאישורך)</h2>
+<ol type="1">
+<li><strong>סף ההפרדה חל על כל צד של החלוקה, לא על האיחוד.</strong> אם
+הסף חל על האיחוד, החלוקה {Fri}|rest “מופרדת”: בצד Fri יש נקודה אחת, והיא
+קודקוד של קליפת האיחוד. זו טענה על נקודה בודדת, לא על מחלקה. לכן כל צד
+חייב להכיל לפחות 9 נקודות ולפרוש מרחב אפיני מלא (ממד 7).</li>
+<li><strong>תתי-קטעים:</strong> כל החלוקות הכרונולוגיות ל-k ∈ {2,3,4}
+קטעים שווים ורציפים, כלומר 9 תתי-קטעים. תת-קטע תקף רק אם המחלקה עוברת בו
+את הסף, ונדרש לפחות תת-קטע תקף אחד.</li>
+<li><strong>הקשר Θ</strong> הוא (חלק זמן, j_n), וסף ההקשר הוא לפחות 8
+מעברים.</li>
+<li><strong>הפרדה, קונוס, וערך אוניברסלי הם תורשתיים:</strong> אם הם
+מתקיימים על הכל, הם מתקיימים בכל תת-קבוצה. <strong>חיתוך, הכלה, פריט
+בלעדי והדרה אינם תורשתיים</strong>, ולכן נבדקים מחדש בכל תת-קטע
+תקף.</li>
+<li><strong>טעות הקלדה בהודעה:</strong> W(12,7) = 2,972/4,096 =
+743/1024, ולא 3,962/4,096. הערך W(9,7) = 494/512 נכון. המנייה המדויקת על
+האוריינטציות ב-04 (הגרסה הקודמת) נתנה בדיוק 743/1024.</li>
+</ol>
+<h2 id="החלוקות-שנבדקו-רק-אלה">1. החלוקות שנבדקו (רק אלה)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>רמה</th>
+<th>חלוקות</th>
+<th>קובץ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מצבים m_n</td>
+<td>63 חלוקות בינאריות של {E_Thu..E_Wed}. גודלי המחלקות: Tue 760, Sat
+757, Thu 164, Sun 37, Wed 21, Mon 9, Fri 1</td>
+<td>02, 03</td>
+</tr>
+<tr class="even">
+<td>מצבי הגעה m_{n+1}</td>
+<td>6 חלקים: Sat→Tue 712, Tue→Sat 571, Tue→Thu 151, Thu→Sat 150, ⌊h/7⌋≥1
+(7 מעברים), שאר ⌊h/7⌋=0 (157). מכאן 31 חלוקות בינאריות</td>
+<td>02, 03</td>
+</tr>
+<tr class="odd">
+<td>צעדים v_n</td>
+<td>אותם 6 חלקים</td>
+<td>04</td>
+</tr>
+<tr class="even">
+<td>Θ</td>
+<td>(חלק, j_n) ⇒ פריט של m_{n+1}</td>
+<td>05</td>
+</tr>
+<tr class="odd">
+<td>C_feedback</td>
+<td>לכל φ_n ∈ {Tue, Sat, Thu}: הקואורדינטה הבאה הראשית מול השאר</td>
+<td>02, 03</td>
+</tr>
+</tbody>
+</table>
+<h2 id="תוצאות">2. תוצאות</h2>
+<p><strong>הפרדה (03).</strong> לא נמצאה אף הפרדה בעל-מישור שלם שעוברת
+את הסף: - בכל 63 החלוקות של המצבים, בכל 31 החלוקות של מצבי ההגעה ובכל 3
+חלוקות C_feedback, הקליפות נחתכות. - ההפרדה היחידה היא {Fri}|rest, וצד
+Fri מכיל נקודה אחת, כך שהיא מתחת לסף. - החיתוך עקבי בכל תתי-הקטעים
+התקפים: 60/63, 30/31, 3/3. החלוקות החסרות הן אלה שאין להן אף תת-קטע תקף,
+כי מחלקה קטנה (Mon 9, Fri 1, ⌊h/7⌋≥1 עם 7) לא עוברת בהן את הסף.</p>
+<p><strong>הכלה (03).</strong> אין אף הכלה conv(E_a) ⊆ conv(E_b) בין
+מחלקות ימי השבוע. אי-ההכלה עקבית ב-20 מתוך 42 הזוגות. ב-22 האחרים אין
+תת-קטע תקף.</p>
+<p><strong>קונוסים (04).</strong> בכל חמשת החלקים שעוברים את הסף (M ≥ 8,
+דרגה 7), הקונוס הוא V₀ כולו. כך גם בכל אחד מ-9 תתי-הקטעים. בחלק ⌊h/7⌋≥1
+יש 7 וקטורים בלתי-תלויים, כך שהקונוס סימפליציאלי באופן טריוויאלי, והחלק
+מתחת לסף. הקונוסים של 22 המחלקות שמורים כתיאור בלבד,
+ב-<code>out/04_cones_22classes_descriptive.json</code>.</p>
+<p><strong>תומכים, הדרות ופריטים בלעדיים (02), ו-Θ (05).</strong> לפי
+לשון הכלל, 326 אילוצים נכנסים להכרעה, ו-307 מהם עובדות שונות. ה-19
+הנותרים כפולים: בחלוקה בינארית, “פריט בלעדי של A” ו”הדרה עבור B” הן אותה
+עובדה.</p>
+<table>
+<thead>
+<tr class="header">
+<th>מקור</th>
+<th>היקף</th>
+<th>סוג</th>
+<th>סדר</th>
+<th>סריג</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>02</td>
+<td>B_state</td>
+<td>הדרה</td>
+<td>7</td>
+<td>138</td>
+</tr>
+<tr class="even">
+<td>02</td>
+<td>B_arrival</td>
+<td>הדרה (Θ לפי חלק הזמן בלבד)</td>
+<td>1</td>
+<td>32</td>
+</tr>
+<tr class="odd">
+<td>02</td>
+<td>C_feedback</td>
+<td>הדרה או פריט בלעדי</td>
+<td>11</td>
+<td>57</td>
+</tr>
+<tr class="even">
+<td>05</td>
+<td>B_theta</td>
+<td>הדרה בהקשר (חלק, j_n)</td>
+<td>6</td>
+<td>74</td>
+</tr>
+</tbody>
+</table>
+<p>אף ערך אוניברסלי או פאה אוניברסלית לא עבר את הסף. הבולטים בין אילוצי
+הסדר: - (Thu→Sat, j_n=1) לא מגיע אף פעם ל-j_{n+1}=2. ההקשר מונה 34
+מעברים, ושאר החלקים עם j_n=1 מגיעים לערך הזה 35 פעמים. - (Tue→Thu,
+j_n=1) לא מגיע אף פעם ל-j_{n+1}=3.</p>
+<p><strong>הכרעה מכנית (06): מקרה C.</strong> יש אילוצים נכנסים
+ב-C_feedback. כל סוגי הצמצום של Θ שנמצאו הם הגבלה או הדרה של פאה או פֶּאָה
+(facet/face) של m_{n+1}, או הגבלת סדר על j_{n+1} או על השכבה.</p>
+<h2 id="ביקורת-דטרמיניסטית-של-ההכרעה-07-עיוורת-זמן-בלי-הסתברות">3.
+ביקורת דטרמיניסטית של ההכרעה (07, עיוורת-זמן, בלי הסתברות)</h2>
+<ol type="1">
+<li><strong>כל 307 העובדות הנכנסות הן היעדרויות (הדרות). אף אחת מהן אינה
+הפרדה או קונוס.</strong> כלומר, לאף אחת אין תעודה בצורת על-מישור או
+קונוס.</li>
+<li><strong>קיומה של הדרה כפוי מעוצמה, לפי עקרון שובך היונים, בכל 307
+המקרים.</strong> אם המחלקה c תופסת K_c פריטים שונים, והמחלקות האחרות
+תופסות K_o &gt; K_c, אז חייב להיות פריט שהאחרות תופסות ו-c לא. זו עובדה
+על גדלים, והיא מתקיימת בכל תיוג זמן. לדוגמה: מחלקה של 21 מצבים (Wed)
+תופסת לכל היותר Σ|T_s| פֶּאוֹת מתוך 128. המידע היחיד שתלוי בנתונים הוא
+<strong>איזה</strong> פריט מודר, ושהוא נשאר מודר בכל תת-קטע תקף.</li>
+<li><strong>בדיקת תתי-הקטעים חלשה בפועל:</strong>
+<ul>
+<li>99 מהדרות B_state, 29 מהדרות Θ ו-33 מ-C_feedback נבדקו ב-3 תתי-קטעים
+תקפים בלבד, ואלה בדרך כלל (2,1), (3,2) ו-(4,3). שלושת הקטעים מקוננים
+סביב סוף הסדרה, ולכן אינם בדיקות נפרדות.</li>
+<li>17 פריטי Θ מודרים, אבל שאר החלקים מגיעים אליהם פעמיים לכל
+היותר.</li>
+</ul></li>
+<li><strong>מסקנה אפיסטמית:</strong>
+<ul>
+<li><strong>ההכרעה “C” נכונה רק ביחס לכלל כפי שנוסח.</strong> הכלל מקבל
+הדרה של פֶּאָה כצמצום Θ, אבל אינו מבחין בין הדרה שקיומה כפוי מעוצמה לבין
+הגבלה מבנית.</li>
+<li><strong>מה שכן ניתן לקבוע בוודאות:</strong>
+<ul>
+<li>(א) אין צימוד ברמת האילוצים שיש להם תעודה (הפרדה בעל-מישור שלם,
+קונוס סריגי, הכלת קליפות, פאה או ערך אוניברסליים), בשום חלוקה שמושרית
+מהזמן ועוברת את הסף.</li>
+<li>(ב) ברמת התומכים יש הדרות עקביות, אבל קיומן מתחייב מגודלי
+המחלקות.</li>
+</ul></li>
+<li><strong>נדרשת החלטה שלך:</strong> האם הדרה (היעדרות) בלי תעודה
+גאומטרית נכנסת להכרעה? אם לא, ההכרעה היא <strong>A</strong>: אין צימוד
+מאושר. אם כן, ההכרעה היא <strong>C</strong>, עם ההסתייגות שבסעיף
+3.2.</li>
+</ul></li>
+</ol>
+<h2 id="קבצים">4. קבצים</h2>
+<ul>
+<li><code>config_v6.json</code>: עודכן לפי ההחלטות. העותק הקודם, עם חסמי
+המנייה, נשמר
+ב-<code>out/superseded_config_v6_countingbounds.json</code>.</li>
+<li>הקוד ב-<code>code/</code>:
+<ul>
+<li><code>01_time.py</code></li>
+<li><code>02_supports.py</code></li>
+<li><code>03_separation_hulls.py</code></li>
+<li><code>04_cones.py</code></li>
+<li><code>05_theta.py</code></li>
+<li><code>06_decision.py</code></li>
+<li><code>07_pigeonhole.py</code></li>
+<li><code>superseded_05_theta_trans.py</code> (העיצוב הקודם)</li>
+</ul></li>
+<li>הפלטים ב-<code>out/</code>:
+<ul>
+<li><code>01_time.json</code></li>
+<li><code>02_supports.json</code></li>
+<li><code>03_separation_hulls.json</code></li>
+<li><code>04_cones.json</code></li>
+<li><code>05_theta.json</code></li>
+<li><code>06_decision.json</code></li>
+<li><code>07_pigeonhole.json</code></li>
+<li><code>04_cones_22classes_descriptive.json</code></li>
+<li><code>superseded_*</code> (פלטים לפי העיצוב הקודם עם חסמי מנייה;
+אינם חלק מההכרעה)</li>
+</ul></li>
+<li>הרצה:
+<code>cd code &amp;&amp; for s in 0[1-7]_*.py; do python3 $s; done</code>.
+זמן הריצה הכולל קטן מדקה.</li>
+</ul>
+<h2
+id="כלל-השער-של-בעלת-המחקר-2026-11-22-ויישומו-08_gate.py-out08_gate.json">5.
+כלל השער של בעלת המחקר (2026-11-22) ויישומו (<code>08_gate.py</code>,
+<code>out/08_gate.json</code>)</h2>
+<p><strong>הכלל:</strong> הדרה נכנסת להכרעה רק אם היא עקבית בכל תת-קטע
+תקף, <strong>וגם</strong> מתקיים אחד משני התנאים: - <strong>G1:</strong>
+ההדרה מלווה באילוץ גאומטרי סגור על אותה מחלקה: חצי-מרחב או הפרדה, קונוס
+ב-V₀, או פאה אוניברסלית. - <strong>G2:</strong> ההדרה חורגת ממה שמחייבים
+גדלי המחלקות.</p>
+<p><strong>הפירוש הדטרמיניסטי שלי ל-G2</strong> (שלושה תנאים מצטברים): -
+(a) <strong>הקיום אינו כפוי מעוצמה:</strong> K_מדיר ≥ K_מגיע. כאן K הוא
+מספר הפריטים השונים שכל צד תופס, ו”המדיר” הוא הצד שאינו נוגע בפריט. -
+(b) <strong>מחלקה גדולה ביחס למרחב הפריטים:</strong> M_C ≥ K_type. זו
+הקריאה המינימלית של “M_C ≫ K”; כל קריאה חזקה יותר רק מצמצמת. גודלי מרחבי
+הפריטים: פֶּאוֹת 128, פאות נושאות-S‏ 954, j‏ 7, f‏ 7, שכבה 8, ממד פאה 8. - (c)
+<strong>פריט שכיח:</strong> הצד המגיע תופס את הפריט לפחות כמו הממוצע שלו
+לכל פריט שהוא תופס.</p>
+<p><strong>התוצאות על 307 העובדות השונות:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>תנאי</th>
+<th>עוברות</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G1</td>
+<td>0 (אין הפרדה, קונוס או פאה אוניברסלית מעל הסף)</td>
+</tr>
+<tr class="even">
+<td>G2a</td>
+<td><strong>0</strong></td>
+</tr>
+<tr class="odd">
+<td>G2b</td>
+<td>47</td>
+</tr>
+<tr class="even">
+<td>G2c</td>
+<td>32</td>
+</tr>
+<tr class="odd">
+<td>G2b וגם G2c</td>
+<td><strong>2</strong></td>
+</tr>
+<tr class="even">
+<td>נכנסות לפי הכלל המלא</td>
+<td><strong>0, כלומר הכרעה A</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>שתי העובדות שעוברות את (b) ו-(c), אבל לא את (a), הן אותה
+תופעה:</strong> 1. <strong>ההדרה:</strong> מצבי ההגעה של Tue→Sat‏ (M =
+571) לא נוגעים אף פעם בפֶּאָה 28, ובהקשר j_n=0‏ (M = 336) גם לא. -
+<strong>המחלקות האחרות מגיעות לפֶּאָה 28 עשרים ושלוש פעמים:</strong>
+Sat→Tue‏ 16, Thu→Sat‏ 4, Tue→Thu‏ 2, אחר 1. - <strong>יציבות:</strong>
+ההדרה עקבית בכל 9 תתי-הקטעים. 2. <strong>כל 23 המצבים על פֶּאָה 28 שייכים
+ל-S_dup</strong> (C ∈ x), ו-22 מהם עם j=0. 3. <strong>ההדרה אינה מוסברת
+בהיעדר מצבי S_dup.</strong> בין מצבי ההגעה של Tue→Sat יש 89 מצבי S_dup,
+ואף אחד מהם לא על פֶּאָה 28. לעומת זאת, ב-Thu→Sat, שגם הוא מגיע לשבת, יש 23
+מצבי S_dup, ו-4 מהם על פֶּאָה 28. 4. <strong>(a) נכשל</strong> כי צד
+Tue→Sat תופס 42 פֶּאוֹת והצד המגיע תופס 74. לכן קיומן של לפחות 32 החמצות
+כפוי מעוצמה, ופֶּאָה 28 היא אחת מהן.</p>
+<p><strong>שתי קריאות של הכלל:</strong> - <strong>קריאה מלאה (כולל a),
+שלדעתי היא הניסוח המדויק של “חורגת ממה שמחייבים גדלי המחלקות”:</strong>
+הכרעה <strong>A</strong>. - <strong>קריאה מילולית (b ו-c בלבד):</strong>
+הכרעה <strong>B</strong>. סיבה: נכנסת הדרה אחת, בהיקף B_arrival ו-Θ ולא
+ב-C_feedback. זה בתנאי ש-“≫” מתקיים ביחס של 571/128 ≈ 4.5. אם הסף הוא
+M_C ≥ 5K, אין שום כניסה, וההכרעה שוב A.</p>
+</body>
+</html>

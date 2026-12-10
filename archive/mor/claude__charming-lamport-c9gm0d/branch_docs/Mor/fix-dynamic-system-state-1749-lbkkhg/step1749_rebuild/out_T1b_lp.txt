@@ -1,0 +1,6 @@
+N_J1 (|x cap x_t| >= 1)  classes (phi_t, Delta)            : {'feasible': 1} ; test steps predicted 1, correct 0   (220s)
+N_J1 (|x cap x_t| >= 1)  classes (phi_t, Delta, heb month) : {'acyclic, no train/test pair': 4, 'feasible': 1, 'infeasible': 2} ; test steps predicted 1, correct 0   (1941s)
+N_J1 (|x cap x_t| >= 1)  classes (phi_t, Delta, metonic)   : {'acyclic, no train/test pair': 7} ; test steps predicted 0, correct 0   (1941s)
+
+control: a planted linear objective must be recovered and predict its own held-out step
+exit=124

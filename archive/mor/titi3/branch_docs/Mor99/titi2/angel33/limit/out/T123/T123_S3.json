@@ -1,0 +1,310 @@
+{
+ "regime": "S3",
+ "n": 521,
+ "type": "I",
+ "N_A": 39,
+ "K": 39,
+ "T1": {
+  "records_C_in_x": 0,
+  "ids_C_in_x_first20": [],
+  "ctrl_C_in_x_under_shifts": {
+   "shifts": 520,
+   "min": 57,
+   "max": 107,
+   "shifts_with_0": 0
+  },
+  "j_counts": {
+   "0": 85,
+   "1": 73,
+   "2": 80,
+   "3": 64,
+   "4": 62,
+   "5": 85,
+   "6": 72
+  },
+  "j_max": 6,
+  "bounds": {
+   "C<=x1": {
+    "violations": 436,
+    "violations_of_C<x1": 436,
+    "records_where_bound_can_bind(x1<K)": 521,
+    "ctrl_violations_under_shifts": {
+     "min": 426,
+     "max": 457,
+     "shifts_with_0": 0
+    },
+    "violating_ids_first20": [
+     7201,
+     7202,
+     7203,
+     7205,
+     7207,
+     7208,
+     7209,
+     7211,
+     7212,
+     7213,
+     7214,
+     7216,
+     7218,
+     7219,
+     7220,
+     7221,
+     7222,
+     7223,
+     7224,
+     7225
+    ]
+   },
+   "C<=x2": {
+    "violations": 363,
+    "violations_of_C<x2": 363,
+    "records_where_bound_can_bind(x2<K)": 521,
+    "ctrl_violations_under_shifts": {
+     "min": 345,
+     "max": 380,
+     "shifts_with_0": 0
+    },
+    "violating_ids_first20": [
+     7201,
+     7202,
+     7203,
+     7205,
+     7208,
+     7209,
+     7211,
+     7212,
+     7214,
+     7216,
+     7219,
+     7221,
+     7223,
+     7224,
+     7225,
+     7226,
+     7227,
+     7228,
+     7230,
+     7233
+    ]
+   },
+   "C<=x3": {
+    "violations": 283,
+    "violations_of_C<x3": 283,
+    "records_where_bound_can_bind(x3<K)": 521,
+    "ctrl_violations_under_shifts": {
+     "min": 266,
+     "max": 301,
+     "shifts_with_0": 0
+    },
+    "violating_ids_first20": [
+     7202,
+     7203,
+     7205,
+     7208,
+     7209,
+     7211,
+     7212,
+     7216,
+     7221,
+     7224,
+     7225,
+     7227,
+     7228,
+     7233,
+     7235,
+     7238,
+     7239,
+     7240,
+     7241,
+     7247
+    ]
+   },
+   "C<=x4": {
+    "violations": 219,
+    "violations_of_C<x4": 219,
+    "records_where_bound_can_bind(x4<K)": 521,
+    "ctrl_violations_under_shifts": {
+     "min": 195,
+     "max": 232,
+     "shifts_with_0": 0
+    },
+    "violating_ids_first20": [
+     7202,
+     7203,
+     7205,
+     7208,
+     7211,
+     7212,
+     7216,
+     7224,
+     7225,
+     7227,
+     7228,
+     7233,
+     7235,
+     7239,
+     7241,
+     7247,
+     7250,
+     7251,
+     7301,
+     7302
+    ]
+   },
+   "C<=x5": {
+    "violations": 157,
+    "violations_of_C<x5": 157,
+    "records_where_bound_can_bind(x5<K)": 521,
+    "ctrl_violations_under_shifts": {
+     "min": 120,
+     "max": 155,
+     "shifts_with_0": 0
+    },
+    "violating_ids_first20": [
+     7202,
+     7203,
+     7205,
+     7208,
+     7211,
+     7212,
+     7216,
+     7224,
+     7225,
+     7227,
+     7228,
+     7239,
+     7241,
+     7250,
+     7251,
+     7301,
+     7302,
+     7304,
+     7308,
+     7310
+    ]
+   },
+   "C<=x6": {
+    "violations": 72,
+    "violations_of_C<x6": 72,
+    "records_where_bound_can_bind(x6<K)": 445,
+    "ctrl_violations_under_shifts": {
+     "min": 47,
+     "max": 76,
+     "shifts_with_0": 0
+    },
+    "violating_ids_first20": [
+     7202,
+     7211,
+     7212,
+     7216,
+     7224,
+     7239,
+     7302,
+     7308,
+     7310,
+     7316,
+     7334,
+     7336,
+     7340,
+     7343,
+     7417,
+     7418,
+     7426,
+     7427,
+     7429,
+     7436
+    ]
+   }
+  },
+  "tightest_bound_C<=x_i": null,
+  "C_min_max": [
+   1,
+   39
+  ]
+ },
+ "T2": {
+  "2": {
+   "records": 521,
+   "C_values_seen": 39,
+   "K": 39,
+   "missing": [],
+   "status": "all K values seen: phi does not constrain C [exhaustive]"
+  }
+ },
+ "T3": {
+  "(C_n,phi_n+1)": {
+   "classes": 39,
+   "max_class": 22,
+   "D": 444,
+   "contra_classes": 39,
+   "ctrl_minD": 429,
+   "ctrl_shifts_D0": 0
+  },
+  "q=2": {
+   "classes": 77,
+   "max_class": 12,
+   "classes_of_size_1": 2,
+   "possible_keys": 78,
+   "transitions": 520,
+   "D": 416,
+   "contra_classes": 75,
+   "ctrl_shifts": 516,
+   "ctrl_minD": 395,
+   "ctrl_shifts_D0": 0,
+   "verdict": "does not determine (D>0)"
+  },
+  "q=3": {
+   "classes": 112,
+   "max_class": 11,
+   "classes_of_size_1": 4,
+   "possible_keys": 117,
+   "transitions": 520,
+   "D": 379,
+   "contra_classes": 108,
+   "ctrl_shifts": 516,
+   "ctrl_minD": 367,
+   "ctrl_shifts_D0": 0,
+   "verdict": "does not determine (D>0)"
+  },
+  "q=7": {
+   "classes": 232,
+   "max_class": 7,
+   "classes_of_size_1": 80,
+   "possible_keys": 273,
+   "transitions": 520,
+   "D": 272,
+   "contra_classes": 151,
+   "ctrl_shifts": 516,
+   "ctrl_minD": 264,
+   "ctrl_shifts_D0": 0,
+   "verdict": "does not determine (D>0)"
+  },
+  "q=14": {
+   "classes": 344,
+   "max_class": 5,
+   "classes_of_size_1": 210,
+   "possible_keys": 546,
+   "transitions": 520,
+   "D": 171,
+   "contra_classes": 134,
+   "ctrl_shifts": 516,
+   "ctrl_minD": 161,
+   "ctrl_shifts_D0": 0,
+   "verdict": "does not determine (D>0)"
+  },
+  "q=49": {
+   "classes": 462,
+   "max_class": 3,
+   "classes_of_size_1": 408,
+   "possible_keys": 1911,
+   "transitions": 520,
+   "D": 58,
+   "contra_classes": 54,
+   "ctrl_shifts": 516,
+   "ctrl_minD": 50,
+   "ctrl_shifts_D0": 0,
+   "verdict": "does not determine (D>0)"
+  }
+ }
+}

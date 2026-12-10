@@ -1,0 +1,352 @@
+RUN TYPE: FINAL ; B = 10000 ; B_RQA = 500 ; seed = 20261121 ; workers = 4
+config sha256: 4e2b156c2503f3fc7bfe33fb2e85045a560bd87a066f23d5c5f9184bfe6c10c4
+data sha256:   92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a
+[1] N = 1749 ; 2011-03-05 .. 2026-11-07 ; all states m_n distinct: True ; phi -> weekday {0: 'Sun', 1: 'Mon', 2: 'Tue', 3: 'Wed', 4: 'Thu', 5: 'Fri', 6: 'Sat'}
+[1] Phi, Psi, pi validated on all 1749 observations ; P_128 certificate validated (79 vertices, 128 facets, 465 edges, 2915 simplices)
+[1] exact tables written: time_layer_S11_states.csv (1749 rows), time_layer_S11_transitions.csv (1748 rows)
+
+============================== PART I - deterministic (primary) ==============================
+[I.1] phi_n counts {0: 37, 1: 9, 2: 760, 3: 21, 4: 164, 5: 1, 6: 757} ; h_n+1 counts {2: 346, 3: 737, 4: 594, 5: 64, 7: 2, 9: 1, 11: 1, 21: 1, 33: 1, 39: 1} ; fibre sizes {1: 746, 2: 638, 3: 308, 4: 56, 5: 1}
+
+--- 2A facet incidence F(m_n) (exact; full per-observation list in time_layer_S11_states.csv) ---
+[2A] |F(m_n)| {0: 820, 1: 554, 2: 212, 3: 61, 4: 63, 5: 17, 6: 6, 8: 11, 9: 3, 16: 2} ; dim of minimal face {2: 6, 3: 40, 4: 117, 5: 212, 6: 554, 7: 820} ; distinct facet sets 133 ; facets tight at >= 1 observation: 77 of 128
+[2A] tight-facet frequency (facet index: number of observations): {0: 499, 4: 2, 6: 1, 8: 10, 9: 1, 10: 3, 11: 1, 12: 10, 13: 1, 14: 11, 15: 5, 16: 51, 18: 1, 20: 2, 21: 1, 22: 4, 23: 6, 24: 35, 25: 2, 26: 7, 27: 3, 28: 23, 29: 7, 30: 34, 31: 31, 32: 189, 36: 3, 38: 2, 39: 2, 40: 17, 42: 3, 43: 1, 44: 19, 45: 1, 46: 11, 47: 11, 48: 84, 52: 2, 54: 3, 55: 2, 56: 19, 60: 2, 71: 2, 75: 1, 77: 3, 78: 2, 79: 12, 83: 1, 84: 1, 85: 7, 86: 3, 87: 14, 89: 1, 91: 13, 92: 1, 93: 19, 94: 14, 95: 80, 99: 1, 103: 2, 105: 1, 107: 5, 109: 4, 110: 1, 111: 20, 115: 2, 117: 1, 118: 1, 119: 7, 120: 1, 121: 1, 122: 1, 123: 2, 124: 4, 125: 4, 126: 38, 127: 289}
+[2A] phi_n=0  n=  37 |F| {0: 19, 1: 11, 2: 3, 3: 1, 4: 1, 5: 2} dim {3: 2, 4: 2, 5: 3, 6: 11, 7: 19} ; facets present 14
+[2A] phi_n=1  n=   9 |F| {0: 4, 1: 2, 3: 1, 4: 1, 8: 1} dim {3: 2, 4: 1, 6: 2, 7: 4} ; facets present 14
+[2A] phi_n=2  n= 760 |F| {0: 359, 1: 239, 2: 89, 3: 28, 4: 25, 5: 8, 6: 4, 8: 7, 16: 1} dim {2: 1, 3: 23, 4: 49, 5: 89, 6: 239, 7: 359} ; facets present 64
+[2A] phi_n=3  n=  21 |F| {0: 10, 1: 6, 2: 3, 3: 1, 5: 1} dim {3: 1, 4: 1, 5: 3, 6: 6, 7: 10} ; facets present 8
+[2A] phi_n=4  n= 164 |F| {0: 79, 1: 50, 2: 18, 3: 6, 4: 10, 8: 1} dim {3: 2, 4: 15, 5: 18, 6: 50, 7: 79} ; facets present 30
+[2A] phi_n=5  n=   1 |F| {2: 1} dim {5: 1} ; facets present 2
+[2A] phi_n=6  n= 757 |F| {0: 349, 1: 246, 2: 98, 3: 24, 4: 26, 5: 6, 6: 2, 8: 2, 9: 3, 16: 1} dim {2: 5, 3: 10, 4: 49, 5: 98, 6: 246, 7: 349} ; facets present 57
+[2A] h_n=2  n= 346 |F| {0: 157, 1: 114, 2: 32, 3: 17, 4: 19, 5: 2, 6: 1, 8: 3, 16: 1} dim {2: 2, 3: 7, 4: 34, 5: 32, 6: 114, 7: 157} ; facets present 55
+[2A] h_n=3  n= 737 |F| {0: 354, 1: 228, 2: 86, 3: 26, 4: 25, 5: 7, 6: 3, 8: 6, 9: 1, 16: 1} dim {2: 2, 3: 20, 4: 47, 5: 86, 6: 228, 7: 354} ; facets present 59
+[2A] h_n=4  n= 594 |F| {0: 273, 1: 191, 2: 87, 3: 16, 4: 16, 5: 6, 6: 1, 8: 2, 9: 2} dim {2: 2, 3: 10, 4: 31, 5: 87, 6: 191, 7: 273} ; facets present 42
+[2A] h_n=5  n=  64 |F| {0: 32, 1: 20, 2: 5, 3: 2, 4: 2, 5: 2, 6: 1} dim {3: 3, 4: 4, 5: 5, 6: 20, 7: 32} ; facets present 22
+[2A] h_n=7  n=   2 |F| {0: 1, 2: 1} dim {5: 1, 7: 1} ; facets present 2
+[2A] h_n=9  n=   1 |F| {4: 1} dim {4: 1} ; facets present 4
+[2A] h_n=11 n=   1 |F| {0: 1} dim {7: 1} ; facets present 0
+[2A] h_n=21 n=   1 |F| {2: 1} dim {5: 1} ; facets present 2
+[2A] h_n=33 n=   1 |F| {0: 1} dim {7: 1} ; facets present 0
+[2A] h_n=39 n=   1 |F| {1: 1} dim {6: 1} ; facets present 1
+[2A] h_n+1=2  n= 346 |F| {0: 167, 1: 98, 2: 45, 3: 12, 4: 16, 5: 4, 6: 2, 8: 2} dim {3: 10, 4: 26, 5: 45, 6: 98, 7: 167} ; facets present 43
+[2A] h_n+1=3  n= 737 |F| {0: 333, 1: 242, 2: 99, 3: 24, 4: 25, 5: 7, 6: 2, 8: 1, 9: 3, 16: 1} dim {2: 5, 3: 10, 4: 48, 5: 99, 6: 242, 7: 333} ; facets present 57
+[2A] h_n+1=4  n= 594 |F| {0: 282, 1: 196, 2: 63, 3: 22, 4: 18, 5: 6, 6: 2, 8: 5} dim {3: 16, 4: 37, 5: 63, 6: 196, 7: 282} ; facets present 52
+[2A] h_n+1=5  n=  64 |F| {0: 36, 1: 15, 2: 5, 3: 2, 4: 2, 8: 3, 16: 1} dim {2: 1, 3: 4, 4: 3, 5: 5, 6: 15, 7: 36} ; facets present 41
+[2A] h_n+1=7  n=   2 |F| {1: 1, 4: 1} dim {4: 1, 6: 1} ; facets present 5
+[2A] h_n+1=9  n=   1 |F| {1: 1} dim {6: 1} ; facets present 1
+[2A] h_n+1=11 n=   1 |F| {4: 1} dim {4: 1} ; facets present 4
+[2A] h_n+1=21 n=   1 |F| {3: 1} dim {4: 1} ; facets present 3
+[2A] h_n+1=33 n=   1 |F| {1: 1} dim {6: 1} ; facets present 1
+[2A] h_n+1=39 n=   1 |F| {0: 1} dim {7: 1} ; facets present 0
+[2A] support: phi_n=2 (n=760): facets tight overall but never tight in this group: [6, 9, 11, 13, 38, 75, 99, 110, 117, 120, 121, 122, 123]
+[2A] support: phi_n=4 (n=164): facets tight overall but never tight in this group: [4, 9, 10, 11, 13, 15, 18, 20, 21, 22, 23, 25, 26, 27, 36, 39, 42, 43, 45, 47, 52, 55, 60, 71, 75, 77, 78, 83, 84, 86, 89, 91, 92, 99, 103, 105, 107, 109, 110, 115, 118, 120, 121, 122, 123, 124, 125]
+[2A] support: phi_n=6 (n=757): facets tight overall but never tight in this group: [6, 18, 20, 21, 39, 43, 45, 52, 55, 60, 83, 84, 89, 92, 99, 103, 105, 115, 117, 118]
+[2A] support: h_n+1=2 (n=346): facets tight overall but never tight in this group: [4, 9, 10, 11, 13, 18, 20, 21, 22, 25, 27, 36, 45, 52, 60, 71, 75, 77, 78, 83, 84, 86, 89, 92, 99, 103, 110, 115, 120, 121, 122, 123, 124, 125]
+[2A] support: h_n+1=3 (n=737): facets tight overall but never tight in this group: [6, 18, 20, 21, 39, 43, 45, 52, 55, 60, 83, 84, 89, 92, 99, 103, 105, 115, 117, 118]
+[2A] support: h_n+1=4 (n=594): facets tight overall but never tight in this group: [6, 9, 10, 11, 13, 21, 38, 39, 42, 43, 55, 75, 84, 85, 86, 92, 99, 105, 110, 117, 118, 120, 121, 122, 123]
+[2A] (support differences are listed only for groups with >= 100 observations; smaller groups cannot show absence meaningfully)
+
+--- 2A sub-clouds E_phi ---
+[2A] phi=0 n=  37 conv(E_phi) ⊆ P_128 (all points satisfy all 128 inequalities, exact): True
+      barycentre = (57/37, 153/37, 209/37, 168/37, 216/37, 193/37, 172/37, 164/37)
+      inertia matrix (covariance, exact, shown to 3 decimals) = [[2.032, 0.576, -1.648, 1.329, -0.02, 0.397, -1.972, -0.693], [0.576, 9.09, -1.871, 1.143, -1.546, -2.435, -1.439, -3.518], [-1.648, -1.871, 15.904, -0.513, -2.516, -8.627, 2.039, -2.767], [1.329, 1.143, -0.513, 10.951, 1.007, -3.82, -3.945, -6.153], [-0.02, -1.546, -2.516, 1.007, 14.839, -3.424, -0.976, -7.362], [0.397, -2.435, -8.627, -3.82, -3.424, 20.332, -0.438, -1.985], [-1.972, -1.439, 2.039, -3.945, -0.976, -0.438, 11.525, -4.794], [-0.693, -3.518, -2.767, -6.153, -7.362, -1.985, -4.794, 27.272]] ; trace = 153252/1369
+[2A] phi=1 n=   9 conv(E_phi) ⊆ P_128 (all points satisfy all 128 inequalities, exact): True
+      barycentre = (10/9, 19/9, 14/3, 32/9, 17/3, 7, 62/9, 5)
+      inertia matrix (covariance, exact, shown to 3 decimals) = [[1.432, -0.123, -1.852, 0.605, -2.074, -2.889, 0.679, 4.222], [-0.123, 2.099, -1.63, -2.284, 5.704, -1.778, -1.099, -0.889], [-1.852, -1.63, 15.333, -3.259, 2.444, 1.778, 0.074, -12.889], [0.605, -2.284, -3.259, 7.802, -5.259, 0.444, -1.383, 3.333], [-2.074, 5.704, 2.444, -5.259, 36.444, -12.0, -15.926, -9.333], [-2.889, -1.778, 1.778, 0.444, -12.0, 17.556, 2.667, -5.778], [0.679, -1.099, 0.074, -1.383, -15.926, 2.667, 14.099, 0.889], [4.222, -0.889, -12.889, 3.333, -9.333, -5.778, 0.889, 20.444]] ; trace = 9332/81
+[2A] phi=2 n= 760 conv(E_phi) ⊆ P_128 (all points satisfy all 128 inequalities, exact): True
+      barycentre = (711/380, 2519/760, 1749/380, 4023/760, 3967/760, 4279/760, 221/40, 3453/760)
+      inertia matrix (covariance, exact, shown to 3 decimals) = [[3.136, 0.231, -0.042, -0.373, -0.545, -0.836, -0.384, -1.188], [0.231, 11.097, -1.35, -1.166, -2.257, -2.951, -1.544, -2.06], [-0.042, -1.35, 17.013, -3.093, -2.948, -3.771, -2.745, -3.064], [-0.373, -1.166, -3.093, 19.268, -4.186, -3.055, -3.528, -3.869], [-0.545, -2.257, -2.948, -4.186, 18.503, -3.358, -3.271, -1.938], [-0.836, -2.951, -3.771, -3.055, -3.358, 21.778, -4.027, -3.781], [-0.384, -1.544, -2.745, -3.528, -3.271, -4.027, 17.607, -2.109], [-1.188, -2.06, -3.064, -3.869, -1.938, -3.781, -2.109, 18.009]] ; trace = 36507461/288800
+[2A] phi=3 n=  21 conv(E_phi) ⊆ P_128 (all points satisfy all 128 inequalities, exact): True
+      barycentre = (50/21, 23/7, 5, 85/21, 122/21, 19/3, 131/21, 61/21)
+      inertia matrix (covariance, exact, shown to 3 decimals) = [[3.76, -1.728, -5.048, -0.447, 0.406, 1.778, 1.624, -0.345], [-1.728, 9.633, 1.905, -1.823, -0.279, -5.286, -1.068, -1.354], [-5.048, 1.905, 32.476, 2.0, -7.19, -11.333, -11.857, -0.952], [-0.447, -1.823, 2.0, 9.569, -3.943, -1.683, -2.916, -0.757], [0.406, -0.279, -7.19, -3.943, 16.44, 1.873, -2.05, -5.256], [1.778, -5.286, -11.333, -1.683, 1.873, 18.794, -1.651, -2.492], [1.624, -1.068, -11.857, -2.916, -2.05, -1.651, 20.086, -2.168], [-0.345, -1.354, -0.952, -0.757, -5.256, -2.492, -2.168, 13.324]] ; trace = 6080/49
+[2A] phi=4 n= 164 conv(E_phi) ⊆ P_128 (all points satisfy all 128 inequalities, exact): True
+      barycentre = (321/164, 527/164, 407/82, 903/164, 877/164, 887/164, 871/164, 176/41)
+      inertia matrix (covariance, exact, shown to 3 decimals) = [[2.895, -0.357, 0.657, -0.795, -0.796, 0.115, -0.914, -0.805], [-0.357, 9.668, -0.687, -0.431, -3.562, -2.075, -1.243, -1.312], [0.657, -0.687, 15.584, -4.238, -4.823, -1.906, -2.147, -2.441], [-0.795, -0.431, -4.238, 17.006, -3.786, -1.347, -2.773, -3.636], [-0.796, -3.562, -4.823, -3.786, 19.678, -4.069, -2.017, -0.626], [0.115, -2.075, -1.906, -1.347, -4.069, 15.827, -3.078, -3.467], [-0.914, -1.243, -2.147, -2.773, -2.017, -3.078, 16.117, -3.945], [-0.805, -1.312, -2.441, -3.636, -0.626, -3.467, -3.945, 16.231]] ; trace = 1519699/13448
+[2A] phi=5 n=   1 conv(E_phi) ⊆ P_128 (all points satisfy all 128 inequalities, exact): True
+      barycentre = (2, 2, 10, 11, 1, 9, 1, 0)
+      inertia matrix (covariance, exact, shown to 3 decimals) = [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]] ; trace = 0
+[2A] phi=6 n= 757 conv(E_phi) ⊆ P_128 (all points satisfy all 128 inequalities, exact): True
+      barycentre = (2, 2742/757, 3562/757, 3943/757, 4080/757, 4048/757, 4136/757, 3227/757)
+      inertia matrix (covariance, exact, shown to 3 decimals) = [[3.45, -0.259, 0.091, -0.827, -0.502, -0.876, -0.653, -0.425], [-0.259, 12.967, -1.825, -1.604, -2.834, -2.708, -1.982, -1.755], [0.091, -1.825, 17.439, -3.261, -2.589, -3.344, -3.91, -2.602], [-0.827, -1.604, -3.261, 18.654, -3.213, -2.807, -2.879, -4.063], [-0.502, -2.834, -2.589, -3.213, 16.425, -2.727, -2.097, -2.462], [-0.876, -2.708, -3.344, -2.807, -2.727, 18.713, -2.798, -3.453], [-0.653, -1.982, -3.91, -2.879, -2.097, -2.798, 16.51, -2.192], [-0.425, -1.755, -2.602, -4.063, -2.462, -3.453, -2.192, 16.952]] ; trace = 69402428/573049
+[2A] centroid of P_128 (exact, volume-weighted): (103806990617/44924699800, 1147739899369/269548198800, 120777617833/26954819880, 51059251165/10781927952, 22332267023/4492469980, 466274978303/89849399600, 485925554727/89849399600, 104363186317/22462349900)
+[2A] conv(E_phi) phi=0 n=  37: affine dim 7, vertices 36, facets 2515, normalized volume 702811321 = 702811321/33693524850 of P_128
+[2A] conv(E_phi) phi=1 n=   9: affine dim 7, vertices 9, facets 18, normalized volume 376668 = 62778/5615587475 of P_128
+[2A] conv(E_phi) phi=2 n= 760: affine dim 7, vertices 367, facets 66602, normalized volume 19270937395 = 3854187479/6738704970 of P_128
+[2A] conv(E_phi) phi=3 n=  21: affine dim 7, vertices 21, facets 642, normalized volume 367458743 = 367458743/33693524850 of P_128
+[2A] conv(E_phi) phi=4 n= 164: affine dim 7, vertices 139, facets 25678, normalized volume 6933801436 = 3466900718/16846762425 of P_128
+[2A] conv(E_phi) phi=5: a single point
+[2A] conv(E_phi) phi=6 n= 757: affine dim 7, vertices 392, facets 69129, normalized volume 18321030219 = 6107010073/11231174950 of P_128
+
+--- 2A interior / boundary / inner boundary along n ---
+[2A] class counts {'interior': 820, 'boundary(C not in x)': 635, 'inner boundary(C in x)': 294} ; transition matrix (rows class_n, cols class_n+1; order ['interior', 'boundary(C not in x)', 'inner boundary(C in x)']): [[385, 286, 148], [281, 261, 93], [153, 88, 53]]
+[2A] binary sequence interior/boundary: 868 switches in 1748 steps ; inner-boundary on/off: 482 switches
+[2A] class by phi=0: {'interior': 19, 'boundary(C not in x)': 13, 'inner boundary(C in x)': 5}
+[2A] class by phi=1: {'interior': 4, 'boundary(C not in x)': 1, 'inner boundary(C in x)': 4}
+[2A] class by phi=2: {'interior': 359, 'boundary(C not in x)': 268, 'inner boundary(C in x)': 133}
+[2A] class by phi=3: {'interior': 10, 'boundary(C not in x)': 8, 'inner boundary(C in x)': 3}
+[2A] class by phi=4: {'interior': 79, 'boundary(C not in x)': 52, 'inner boundary(C in x)': 33}
+[2A] class by phi=5: {'interior': 0, 'boundary(C not in x)': 1, 'inner boundary(C in x)': 0}
+[2A] class by phi=6: {'interior': 349, 'boundary(C not in x)': 292, 'inner boundary(C in x)': 116}
+
+--- 2B step vectors v_n in V_0 (exact; full list in time_layer_S11_transitions.csv) ---
+[2B] distinct v_n: 1748 of 1748 ; sum(v_n) = 0 for all n: True ; max ||v||_inf = 26
+[2B] h=2   n= 346 | L1 min 10 q25 26 med 32 q75 38 max 56 mean 5510/173=31.850 | L2^2 min 24 q25 130 med 208 q75 312 max 744 mean 40650/173=234.971 | Linf min 3 q25 7 med 10 q75 13 max 22 mean 1763/173=10.191
+[2B] h=3   n= 737 | L1 min 6 q25 26 med 32 q75 38 max 60 mean 23604/737=32.027 | L2^2 min 8 q25 140 med 218 q75 318 max 932 mean 180822/737=245.349 | Linf min 2 q25 8 med 10 q75 13 max 26 mean 7814/737=10.602
+[2B] h=4   n= 594 | L1 min 8 q25 26 med 32 q75 40 max 58 mean 3188/99=32.202 | L2^2 min 10 q25 132 med 218 q75 332 max 1066 mean 73181/297=246.401 | Linf min 2 q25 8 med 10 q75 13 max 25 mean 6329/594=10.655
+[2B] h=5   n=  64 | L1 min 18 q25 26 med 34 q75 40 max 52 mean 531/16=33.188 | L2^2 min 58 q25 140 med 224 q75 326 max 696 mean 7999/32=249.969 | Linf min 4 q25 8 med 11 q75 13 max 22 mean 691/64=10.797
+[2B] h=7   n=   2 | L1 min 32 q25 32 med 32 q75 32 max 50 mean 41=41.000 | L2^2 min 192 q25 192 med 192 q75 192 max 480 mean 336=336.000 | Linf min 8 q25 8 med 8 q75 8 max 14 mean 11=11.000
+[2B] h=9   n=   1 | L1 min 32 q25 32 med 32 q75 32 max 32 mean 32=32.000 | L2^2 min 200 q25 200 med 200 q75 200 max 200 mean 200=200.000 | Linf min 9 q25 9 med 9 q75 9 max 9 mean 9=9.000
+[2B] h=11  n=   1 | L1 min 20 q25 20 med 20 q75 20 max 20 mean 20=20.000 | L2^2 min 66 q25 66 med 66 q75 66 max 66 mean 66=66.000 | Linf min 5 q25 5 med 5 q75 5 max 5 mean 5=5.000
+[2B] h=21  n=   1 | L1 min 26 q25 26 med 26 q75 26 max 26 mean 26=26.000 | L2^2 min 144 q25 144 med 144 q75 144 max 144 mean 144=144.000 | Linf min 9 q25 9 med 9 q75 9 max 9 mean 9=9.000
+[2B] h=33  n=   1 | L1 min 34 q25 34 med 34 q75 34 max 34 mean 34=34.000 | L2^2 min 196 q25 196 med 196 q75 196 max 196 mean 196=196.000 | Linf min 8 q25 8 med 8 q75 8 max 8 mean 8=8.000
+[2B] h=39  n=   1 | L1 min 34 q25 34 med 34 q75 34 max 34 mean 34=34.000 | L2^2 min 280 q25 280 med 280 q75 280 max 280 mean 280=280.000 | Linf min 12 q25 12 med 12 q75 12 max 12 mean 12=12.000
+[2B] h=>=7 n=   7 | L1 min 20 q25 26 med 32 q75 34 max 50 mean 228/7=32.571 | L2^2 min 66 q25 144 med 196 q75 200 max 480 mean 1558/7=222.571 | Linf min 5 q25 8 med 9 q75 9 max 14 mean 65/7=9.286
+[2B] exact distributions of L1 by h: h=3:{6: 1, 8: 2, 10: 3, 12: 9, 14: 8, 16: 12, 18: 15, 20: 34, 22: 43, 24: 46, 26: 49, 28: 49, 30: 72, 32: 59, 34: 63, 36: 47, 38: 50, 40: 50, 42: 38, 44: 29, 46: 21, 48: 14, 50: 12, 52: 5, 54: 2, 56: 1, 58: 1, 60: 2} ; h=4:{8: 2, 10: 2, 12: 4, 14: 8, 16: 9, 18: 18, 20: 34, 22: 32, 24: 36, 26: 42, 28: 36, 30: 50, 32: 45, 34: 37, 36: 45, 38: 34, 40: 42, 42: 41, 44: 23, 46: 29, 48: 9, 50: 10, 52: 2, 54: 2, 56: 1, 58: 1} ; h=>=7:{20: 1, 26: 1, 32: 2, 34: 2, 50: 1}
+[2B] v_n . v_n+1 (exact integers): mean -210721/1747 = -120.619 ; negative 1562, zero 6, positive 179 ; mean cos -0.4592
+[2B] lag  1: mean v_n.v_n+k = -120.619 ; mean cos = -0.4592
+[2B] lag  2: mean v_n.v_n+k =    0.304 ; mean cos = -0.0070
+[2B] lag  3: mean v_n.v_n+k =   -2.895 ; mean cos = -0.0030
+[2B] lag  4: mean v_n.v_n+k =    0.440 ; mean cos = 0.0002
+[2B] lag  5: mean v_n.v_n+k =    0.322 ; mean cos = -0.0031
+[2B] lag  6: mean v_n.v_n+k =    0.588 ; mean cos = 0.0019
+[2B] lag  7: mean v_n.v_n+k =    0.461 ; mean cos = 0.0044
+[2B] lag  8: mean v_n.v_n+k =   -0.893 ; mean cos = -0.0004
+[2B] lag  9: mean v_n.v_n+k =   -0.650 ; mean cos = -0.0012
+[2B] lag 10: mean v_n.v_n+k =    4.120 ; mean cos = 0.0121
+[2B] cos(v_n, centroid(P_128) - m_n): mean 0.6687 ; fraction > 0 (step towards the centroid): 0.9708
+[2B] D1(dn=k): 1:32.096, 2:32.252, 3:32.451, 4:32.345, 5:32.007, 6:32.131, 7:31.901, 8:32.046, 9:31.982, 10:31.784, 11:32.239, 12:32.018, 13:32.371, 14:32.213, 15:32.135, 16:32.163, 17:32.061, 18:31.998, 19:32.489, 20:32.526, 21:32.156, 22:32.281, 23:32.323, 24:32.379, 25:32.118, 26:32.052, 27:32.310, 28:32.432, 29:32.190, 30:32.234
+[2B] D1(dt), dt with >= 30 pairs: 2:31.850, 3:32.027, 4:32.497, 5:32.284, 6:30.393, 7:32.279, 8:32.030, 9:32.090, 10:32.690, 11:32.497, 12:32.755, 13:32.776, 14:32.187, 15:32.522, 16:32.424, 17:31.688, 18:32.101, 19:31.866, 20:31.134, 21:32.249, 22:30.424, 23:31.738, 24:31.986, 25:32.276, 26:32.140, 27:29.656, 28:32.029, 29:31.273, 30:31.571, 31:31.995, 32:32.285, 33:32.012, 34:33.352, 35:31.940, 36:32.822, 37:31.587, 38:31.867, 39:32.395, 40:31.893, 41:31.250, 42:32.262, 43:30.492, 44:31.690, 45:32.447, 46:32.482, 47:33.101, 48:30.820, 49:32.155, 50:33.143, 51:31.697, 52:32.174, 53:32.333, 54:31.534, 55:32.400, 56:32.184, 57:33.657, 58:31.864, 59:32.424, 60:33.022, 61:31.631, 62:34.203, 63:32.050, 64:33.250, 65:32.147, 66:32.689, 67:32.522, 68:32.272, 69:33.559, 70:32.350, 71:33.667, 72:32.153, 73:32.430, 74:32.240, 75:31.251, 76:32.646, 77:32.588, 78:33.194, 79:31.448, 80:32.372, 81:32.317, 82:31.446, 83:31.412, 84:32.348, 85:32.912, 86:32.889, 87:32.365, 88:31.905, 89:30.887, 90:31.433, 91:31.885, 92:31.770, 93:32.166, 94:32.655, 95:32.717, 96:31.721, 97:31.943, 98:32.231, 99:30.133, 100:31.973, 101:31.749, 102:32.052, 103:31.755, 105:31.418, 108:34.375, 112:32.091, 115:33.152, 116:33.419, 119:32.615
+[2B] skeleton step distance (nearest vertices, L1 on y; 465-edge graph): {0: 162, 1: 636, 2: 451, 3: 499} ; by h: {2: 1.697, 3: 1.718, 4: 1.776, 5: 1.766, 7: 2.0, 9: 3.0, 11: 0.0, 21: 2.0, 33: 3.0, 39: 2.0}
+
+--- 2C insertion cells j_n, contraction, fibres ---
+[2C] T(h=2), n=346, j in [0, 1, 2, 3]: [[139, 56, 17, 2], [67, 28, 6, 2], [18, 4, 2, 0], [4, 1, 0, 0]]
+[2C] T(h=3), n=737, j in [0, 1, 2, 3]: [[269, 154, 28, 8], [131, 64, 12, 3], [31, 21, 6, 1], [5, 4, 0, 0]]
+[2C] T(h=4), n=594, j in [0, 1, 2, 3]: [[224, 103, 21, 5], [115, 61, 17, 1], [24, 8, 6, 1], [4, 1, 3, 0]]
+[2C] T(h=5), n=64, j in [0, 1, 2, 3]: [[24, 9, 8, 0], [11, 5, 0, 1], [4, 0, 0, 0], [1, 1, 0, 0]]
+[2C] T(h=7), n=2, j in [0, 1]: [[0, 2], [0, 0]]
+[2C] T(h=9), n=1, j in [0]: [[1]]
+[2C] T(h=11), n=1, j in [0, 1]: [[0, 1], [0, 0]]
+[2C] T(h=21), n=1, j in [0, 1]: [[0, 1], [0, 0]]
+[2C] T(h=33), n=1, j in [0, 1]: [[0, 1], [0, 0]]
+[2C] T(h=39), n=1, j in [0, 1]: [[0, 0], [1, 0]]
+[2C] T(h=all), n=1748, j in [0, 1, 2, 3]: [[657, 327, 74, 15], [325, 158, 35, 7], [77, 33, 14, 2], [14, 7, 3, 0]]
+[2C] j distribution at phi=0: {0: 24, 1: 9, 2: 4}
+[2C] j distribution at phi=1: {0: 4, 1: 4, 3: 1}
+[2C] j distribution at phi=2: {0: 445, 1: 254, 2: 48, 3: 13}
+[2C] j distribution at phi=3: {0: 13, 1: 8}
+[2C] j distribution at phi=4: {0: 111, 1: 36, 2: 16, 3: 1}
+[2C] j distribution at phi=5: {1: 1}
+[2C] j distribution at phi=6: {0: 476, 1: 214, 2: 58, 3: 9}
+[2C] support: h=2 (n=346): transitions (j,j') occurring overall but never at this h: [(np.int64(2), np.int64(3)), (np.int64(3), np.int64(2))]
+[2C] support: h=3 (n=737): transitions (j,j') occurring overall but never at this h: [(np.int64(3), np.int64(2))]
+[2C] support: h=4 (n=594): transitions (j,j') occurring overall but never at this h: []
+[2C] rho_n exact (full list in transitions table): rho <= 1 at all steps: True ; isometries (Delta_n = 0): 1236 ; strict contractions (Delta_n > 0): 512
+[2C] Delta_n distribution: {0: 1236, 2: 244, 4: 124, 6: 84, 8: 50, 10: 9, 12: 1}
+[2C] h= 2: n= 346 isometries  235 ; mean rho 0.9660 ; Delta {0: 235, 2: 59, 4: 27, 6: 13, 8: 11, 10: 1}
+[2C] h= 3: n= 737 isometries  517 ; mean rho 0.9631 ; Delta {0: 517, 2: 94, 4: 64, 6: 43, 8: 14, 10: 5}
+[2C] h= 4: n= 594 isometries  440 ; mean rho 0.9707 ; Delta {0: 440, 2: 78, 4: 27, 6: 23, 8: 22, 10: 3, 12: 1}
+[2C] h= 5: n=  64 isometries   38 ; mean rho 0.9635 ; Delta {0: 38, 2: 12, 4: 6, 6: 5, 8: 3}
+[2C] h= 7: n=   2 isometries    2 ; mean rho 1.0000 ; Delta {0: 2}
+[2C] h= 9: n=   1 isometries    1 ; mean rho 1.0000 ; Delta {0: 1}
+[2C] h=11: n=   1 isometries    1 ; mean rho 1.0000 ; Delta {0: 1}
+[2C] h=21: n=   1 isometries    1 ; mean rho 1.0000 ; Delta {0: 1}
+[2C] h=33: n=   1 isometries    1 ; mean rho 1.0000 ; Delta {0: 1}
+[2C] h=39: n=   1 isometries    0 ; mean rho 0.9512 ; Delta {2: 1}
+[2C] (j_n,j_n+1)=(0,0): n= 657 isometries  657 ; mean rho 1.0000
+[2C] (j_n,j_n+1)=(0,1): n= 327 isometries  160 ; mean rho 0.9469
+[2C] (j_n,j_n+1)=(0,2): n=  74 isometries   15 ; mean rho 0.9067
+[2C] (j_n,j_n+1)=(0,3): n=  15 isometries    1 ; mean rho 0.9110
+[2C] (j_n,j_n+1)=(1,0): n= 325 isometries  170 ; mean rho 0.9455
+[2C] (j_n,j_n+1)=(1,1): n= 158 isometries  158 ; mean rho 1.0000
+[2C] (j_n,j_n+1)=(1,2): n=  35 isometries   18 ; mean rho 0.9439
+[2C] (j_n,j_n+1)=(1,3): n=   7 isometries    2 ; mean rho 0.9554
+[2C] (j_n,j_n+1)=(2,0): n=  77 isometries   18 ; mean rho 0.9009
+[2C] (j_n,j_n+1)=(2,1): n=  33 isometries   15 ; mean rho 0.9190
+[2C] (j_n,j_n+1)=(2,2): n=  14 isometries   14 ; mean rho 1.0000
+[2C] (j_n,j_n+1)=(2,3): n=   2 isometries    1 ; mean rho 0.8333
+[2C] (j_n,j_n+1)=(3,0): n=  14 isometries    1 ; mean rho 0.8621
+[2C] (j_n,j_n+1)=(3,1): n=   7 isometries    3 ; mean rho 0.9086
+[2C] (j_n,j_n+1)=(3,2): n=   3 isometries    3 ; mean rho 1.0000
+[2C] f_n -> f_n+1 counts (rows f_n=1..5, cols f_n+1=1..5): [[303, 289, 129, 25, 0], [281, 233, 100, 22, 1], [135, 99, 65, 9, 0], [26, 16, 14, 0, 0], [1, 0, 0, 0, 0]]
+[2C] f distribution at phi=0: {1: 17, 2: 16, 3: 4}
+[2C] f distribution at phi=1: {1: 4, 2: 5}
+[2C] f distribution at phi=2: {1: 306, 2: 290, 3: 134, 4: 29, 5: 1}
+[2C] f distribution at phi=3: {1: 9, 2: 7, 3: 3, 4: 2}
+[2C] f distribution at phi=4: {1: 78, 2: 51, 3: 32, 4: 3}
+[2C] f distribution at phi=5: {2: 1}
+[2C] f distribution at phi=6: {1: 332, 2: 268, 3: 135, 4: 22}
+[2C] f_n+1 after (f_n=1, C_n in x_n) [n=294]: {1: 127, 2: 108, 3: 49, 4: 10} ; after (f_n=1, C_n not in x_n) [n=452]: {1: 176, 2: 181, 3: 80, 4: 15}
+
+--- functional-rule tests: does (R_{n-k+1..n}, phi_n, h_{n+1}) determine R_{n+1}? ---
+[FR] R=facet_set    k=1 without time   contexts   133 ; repeated    60 ; repeated with >1 successor    55 -> functional rule FALSIFIED
+[FR] R=facet_set    k=1 with (phi,h)   contexts   272 ; repeated    96 ; repeated with >1 successor    87 -> functional rule FALSIFIED
+[FR] R=facet_set    k=2 without time   contexts   424 ; repeated   112 ; repeated with >1 successor    97 -> functional rule FALSIFIED
+[FR] R=facet_set    k=2 with (phi,h)   contexts   652 ; repeated   145 ; repeated with >1 successor   126 -> functional rule FALSIFIED
+[FR] R=facet_set    k=3 without time   contexts   784 ; repeated   161 ; repeated with >1 successor   139 -> functional rule FALSIFIED
+[FR] R=facet_set    k=3 with (phi,h)   contexts  1040 ; repeated   153 ; repeated with >1 successor   132 -> functional rule FALSIFIED
+[FR] R=class3       k=1 without time   contexts     3 ; repeated     3 ; repeated with >1 successor     3 -> functional rule FALSIFIED
+[FR] R=class3       k=1 with (phi,h)   contexts    47 ; repeated    34 ; repeated with >1 successor    34 -> functional rule FALSIFIED
+[FR] R=class3       k=2 without time   contexts     9 ; repeated     9 ; repeated with >1 successor     9 -> functional rule FALSIFIED
+[FR] R=class3       k=2 with (phi,h)   contexts   103 ; repeated    70 ; repeated with >1 successor    62 -> functional rule FALSIFIED
+[FR] R=class3       k=3 without time   contexts    27 ; repeated    27 ; repeated with >1 successor    27 -> functional rule FALSIFIED
+[FR] R=class3       k=3 with (phi,h)   contexts   206 ; repeated   139 ; repeated with >1 successor   122 -> functional rule FALSIFIED
+[FR] R=j            k=1 without time   contexts     4 ; repeated     4 ; repeated with >1 successor     4 -> functional rule FALSIFIED
+[FR] R=j            k=1 with (phi,h)   contexts    47 ; repeated    35 ; repeated with >1 successor    30 -> functional rule FALSIFIED
+[FR] R=j            k=2 without time   contexts    15 ; repeated    15 ; repeated with >1 successor    14 -> functional rule FALSIFIED
+[FR] R=j            k=2 with (phi,h)   contexts   108 ; repeated    74 ; repeated with >1 successor    60 -> functional rule FALSIFIED
+[FR] R=j            k=3 without time   contexts    48 ; repeated    40 ; repeated with >1 successor    36 -> functional rule FALSIFIED
+[FR] R=j            k=3 with (phi,h)   contexts   215 ; repeated   130 ; repeated with >1 successor   105 -> functional rule FALSIFIED
+[FR] R=f            k=1 without time   contexts     5 ; repeated     4 ; repeated with >1 successor     4 -> functional rule FALSIFIED
+[FR] R=f            k=1 with (phi,h)   contexts    54 ; repeated    39 ; repeated with >1 successor    36 -> functional rule FALSIFIED
+[FR] R=f            k=2 without time   contexts    17 ; repeated    15 ; repeated with >1 successor    15 -> functional rule FALSIFIED
+[FR] R=f            k=2 with (phi,h)   contexts   133 ; repeated    89 ; repeated with >1 successor    82 -> functional rule FALSIFIED
+[FR] R=f            k=3 without time   contexts    58 ; repeated    54 ; repeated with >1 successor    50 -> functional rule FALSIFIED
+[FR] R=f            k=3 with (phi,h)   contexts   291 ; repeated   169 ; repeated with >1 successor   146 -> functional rule FALSIFIED
+[FR] R=dim_min_face k=1 without time   contexts     6 ; repeated     6 ; repeated with >1 successor     6 -> functional rule FALSIFIED
+[FR] R=dim_min_face k=1 with (phi,h)   contexts    67 ; repeated    45 ; repeated with >1 successor    40 -> functional rule FALSIFIED
+[FR] R=dim_min_face k=2 without time   contexts    27 ; repeated    27 ; repeated with >1 successor    25 -> functional rule FALSIFIED
+[FR] R=dim_min_face k=2 with (phi,h)   contexts   172 ; repeated    96 ; repeated with >1 successor    88 -> functional rule FALSIFIED
+[FR] R=dim_min_face k=3 without time   contexts    99 ; repeated    77 ; repeated with >1 successor    74 -> functional rule FALSIFIED
+[FR] R=dim_min_face k=3 with (phi,h)   contexts   363 ; repeated   189 ; repeated with >1 successor   165 -> functional rule FALSIFIED
+[FR] R=n_facets     k=1 without time   contexts    10 ; repeated    10 ; repeated with >1 successor     9 -> functional rule FALSIFIED
+[FR] R=n_facets     k=1 with (phi,h)   contexts    81 ; repeated    49 ; repeated with >1 successor    43 -> functional rule FALSIFIED
+[FR] R=n_facets     k=2 without time   contexts    48 ; repeated    39 ; repeated with >1 successor    36 -> functional rule FALSIFIED
+[FR] R=n_facets     k=2 with (phi,h)   contexts   213 ; repeated   105 ; repeated with >1 successor    89 -> functional rule FALSIFIED
+[FR] R=n_facets     k=3 without time   contexts   152 ; repeated   101 ; repeated with >1 successor    92 -> functional rule FALSIFIED
+[FR] R=n_facets     k=3 with (phi,h)   contexts   421 ; repeated   203 ; repeated with >1 successor   170 -> functional rule FALSIFIED
+[FR] raw states m_n: all 1749 states distinct, so every history is unique and a functional rule on raw m cannot be falsified by repetition ; the nearest-neighbour test below is the configured non-degenerate replacement
+[FR] nearest-neighbour determinism, k=1: mean successor distance of nearest-history pairs 36.517 (median pairwise distance 33.0) ; fraction of false neighbours (successor distance > median) 0.4931
+[FR] nearest-neighbour determinism, k=2: mean successor distance of nearest-history pairs 36.749 (median pairwise distance 33.0) ; fraction of false neighbours (successor distance > median) 0.4911
+[FR] nearest-neighbour determinism, k=3: mean successor distance of nearest-history pairs 36.665 (median pairwise distance 33.0) ; fraction of false neighbours (successor distance > median) 0.4914
+[2D] RQA eps=11 (L1 on y, quantile): RR 0.014233, DET 0.027669, ENTR 0.057778 ; RR is invariant under any reordering (fixed point set), DET and ENTR are order-dependent
+[2D] RQA eps=15 (L1 on y, quantile): RR 0.053290, DET 0.102197, ENTR 0.315131 ; RR is invariant under any reordering (fixed point set), DET and ENTR are order-dependent
+
+============================== PART II - Sigma_N (secondary) ==============================
+permutation streams: SeedSequence(20261121).spawn(8) ; 4 workers ; B = 10000 ; B_RQA = 500
+     permutations done (1097s)
+[II] no quantity is constant over Sigma_N (degeneracy check passed for all 110 quantities)
+p: two-sided permutation p-value (Phipson & Smyth 2010 form, (1+b)/(B+1), doubled minimum tail) ; MCSE: Monte Carlo standard error of p ; z: standardised effect (observed - mean_perm) / sd_perm ; q_BH: Benjamini-Hochberg ; q_BY: Benjamini-Yekutieli (valid under arbitrary dependence)
+quantity                                                                  observed       Sigma_N central 95%       z   p(2s)    MCSE    q_BH    q_BY flag
+C1 dCor(m_n, m_n+1) [raw states]                                           0.10489 [    0.09609,    0.11129]    0.43  0.6415  0.0048  0.9777  1.0000 
+C2 dCor((phi_n,h_n+1), m_n+1) [raw states]                                0.065934 [   0.055368,   0.078885]    0.05  0.8915  0.0031  0.9777  1.0000 
+C1 I(R_n; R_n+1) R=facet_set                                               0.48365 [    0.49915,    0.58835]   -2.61  0.0086  0.0009  0.5455  1.0000 OUTSIDE
+C2 I((phi_n,h_n+1); R_n+1) R=facet_set                                     0.26739 [    0.23016,    0.28116]    0.98  0.3146  0.0046  0.9314  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=facet_set                                 0.45295 [    0.40932,    0.47291]    0.75  0.4568  0.0050  0.9662  1.0000 
+C1 I(R_n; R_n+1) R=class3                                                0.0054576 [ 0.00020598,   0.004651]    3.25  0.0230  0.0015  0.5455  1.0000 OUTSIDE
+C2 I((phi_n,h_n+1); R_n+1) R=class3                                       0.013399 [   0.012906,   0.025251]   -1.56  0.0808  0.0027  0.9314  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=class3                                   0.033781 [   0.030853,   0.049631]   -1.22  0.2152  0.0041  0.9314  1.0000 
+C1 I(R_n; R_n+1) R=j                                                     0.0020261 [  0.0012271,  0.0077449]   -1.05  0.2688  0.0044  0.9314  1.0000 
+C2 I((phi_n,h_n+1); R_n+1) R=j                                            0.025621 [   0.014912,   0.029447]    1.11  0.2702  0.0044  0.9314  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=j                                        0.057424 [   0.035917,   0.057957]    1.98  0.0624  0.0024  0.9314  1.0000 
+C1 I(R_n; R_n+1) R=f                                                     0.0072492 [  0.0028034,   0.010164]    0.82  0.3776  0.0048  0.9399  1.0000 
+C2 I((phi_n,h_n+1); R_n+1) R=f                                            0.022326 [   0.018844,   0.033795]   -0.85  0.4028  0.0049  0.9399  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=f                                        0.054063 [   0.048898,   0.072996]   -1.02  0.3042  0.0046  0.9314  1.0000 
+C1 I(R_n; R_n+1) R=dim_min_face                                           0.016002 [  0.0055266,   0.016148]    2.13  0.0562  0.0023  0.9314  1.0000 
+C2 I((phi_n,h_n+1); R_n+1) R=dim_min_face                                 0.033379 [   0.024672,   0.042099]    0.14  0.8533  0.0035  0.9777  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=dim_min_face                              0.10017 [    0.07406,    0.10449]    1.50  0.1424  0.0035  0.9314  1.0000 
+C1 I(R_n; R_n+1) R=n_facets                                                0.02316 [   0.017223,     0.0334]   -0.34  0.7779  0.0042  0.9777  1.0000 
+C2 I((phi_n,h_n+1); R_n+1) R=n_facets                                     0.045551 [   0.034213,   0.054887]    0.32  0.7237  0.0045  0.9777  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=n_facets                                  0.13241 [    0.09961,     0.1359]    1.65  0.1074  0.0031  0.9314  1.0000 
+C1 I(R_n; R_n+1) R=m0                                                     0.010773 [  0.0088371,   0.022609]   -1.20  0.2092  0.0041  0.9314  1.0000 
+C2 I((phi_n,h_n+1); R_n+1) R=m0                                           0.048428 [   0.036866,    0.05616]    0.51  0.5877  0.0049  0.9777  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=m0                                        0.16979 [    0.15493,    0.19257]   -0.34  0.7339  0.0044  0.9777  1.0000 
+C1 I(R_n; R_n+1) R=m1                                                      0.12643 [    0.10869,    0.14247]    0.16  0.8519  0.0036  0.9777  1.0000 
+C2 I((phi_n,h_n+1); R_n+1) R=m1                                           0.095605 [   0.081467,    0.11009]    0.06  0.9307  0.0025  0.9777  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=m1                                        0.39687 [    0.38305,    0.44255]   -1.03  0.3070  0.0046  0.9314  1.0000 
+C1 I(R_n; R_n+1) R=m2                                                       0.1735 [    0.15853,    0.19718]   -0.38  0.7171  0.0045  0.9777  1.0000 
+C2 I((phi_n,h_n+1); R_n+1) R=m2                                            0.10836 [   0.098122,    0.12935]   -0.58  0.5655  0.0050  0.9777  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=m2                                         0.5467 [    0.49971,     0.5631]    0.99  0.3218  0.0047  0.9314  1.0000 
+C1 I(R_n; R_n+1) R=m3                                                      0.20106 [    0.16695,    0.20789]    1.38  0.1708  0.0038  0.9314  1.0000 
+C2 I((phi_n,h_n+1); R_n+1) R=m3                                             0.1061 [   0.099234,    0.13073]   -1.04  0.2934  0.0046  0.9314  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=m3                                        0.53901 [    0.51755,    0.58193]   -0.64  0.5267  0.0050  0.9777  1.0000 
+C1 I(R_n; R_n+1) R=m4                                                      0.18196 [     0.1494,    0.18717]    1.47  0.1458  0.0035  0.9314  1.0000 
+C2 I((phi_n,h_n+1); R_n+1) R=m4                                             0.1205 [   0.096131,    0.12609]    1.28  0.2138  0.0041  0.9314  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=m4                                        0.53923 [    0.49557,    0.55869]    0.75  0.4482  0.0050  0.9662  1.0000 
+C1 I(R_n; R_n+1) R=m5                                                      0.16913 [     0.1583,    0.19766]   -0.83  0.4090  0.0049  0.9399  1.0000 
+C2 I((phi_n,h_n+1); R_n+1) R=m5                                            0.11679 [   0.098876,    0.12932]    0.40  0.6767  0.0047  0.9777  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=m5                                        0.53009 [    0.51655,    0.58097]   -1.12  0.2562  0.0044  0.9314  1.0000 
+C1 I(R_n; R_n+1) R=m6                                                      0.15725 [    0.13598,    0.17396]    0.28  0.7657  0.0042  0.9777  1.0000 
+C2 I((phi_n,h_n+1); R_n+1) R=m6                                           0.098261 [    0.09275,    0.12244]   -1.12  0.2576  0.0044  0.9314  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=m6                                         0.5343 [    0.50156,    0.56354]    0.14  0.8867  0.0032  0.9777  1.0000 
+C1 I(R_n; R_n+1) R=m7                                                      0.15864 [    0.15123,    0.18917]   -1.14  0.2518  0.0043  0.9314  1.0000 
+C2 I((phi_n,h_n+1); R_n+1) R=m7                                            0.10517 [   0.096413,    0.12703]   -0.74  0.4714  0.0050  0.9777  1.0000 
+TE (phi_n,h_n+1)->R_n+1 | R_n, R=m7                                        0.54291 [     0.4952,    0.55689]    1.09  0.2790  0.0045  0.9314  1.0000 
+C3 D1(dt) between-dt SS                                                     8625.8 [     5614.4,      11145]    0.53  0.5059  0.0050  0.9777  1.0000 
+C3 D1(dt) slope                                                         0.00036742 [ -0.0025891,  0.0026275]    0.27  0.7759  0.0042  0.9777  1.0000 
+2B D1(dn) between-k SS                                                      1633.9 [     893.14,     2537.7]    0.06  0.8731  0.0033  0.9777  1.0000 
+2A I(phi_n; facet set)                                                      0.1516 [      0.132,    0.16727]    0.29  0.7553  0.0043  0.9777  1.0000 
+2A I(phi_n; dim)                                                          0.011794 [  0.0063844,   0.017291]    0.24  0.7463  0.0044  0.9777  1.0000 
+2A I(phi_n; class)                                                       0.0050465 [  0.0021501,  0.0097084]   -0.05  0.9229  0.0027  0.9777  1.0000 
+2A I(h_n+1; facet set_n)                                                   0.17739 [    0.14069,     0.1737]    2.48  0.0184  0.0013  0.5455  1.0000 OUTSIDE
+2A I(h_n+1; dim_n)                                                        0.020023 [  0.0082528,   0.018968]    2.57  0.0248  0.0016  0.5455  1.0000 OUTSIDE
+2A I(h_n; facet set_n)                                                     0.16374 [    0.14071,    0.17329]    0.87  0.3804  0.0049  0.9399  1.0000 
+2A I(h_n; dim_n)                                                          0.014953 [  0.0081608,    0.01912]    0.72  0.4478  0.0050  0.9662  1.0000 
+2A I(class_n; class_n+1)                                                 0.0054576 [ 0.00020598,   0.004651]    3.25  0.0230  0.0015  0.5455  1.0000 OUTSIDE
+2A between-phi barycentre SS                                                617.29 [     441.67,     1122.4]   -0.69  0.5121  0.0050  0.9777  1.0000 
+2A support asymmetry: facets absent in a large phi group but present o          80 [         72,         92]   -0.26  0.8893  0.0031  0.9777  1.0000 
+2B between-h ||v||_L1                                                        456.7 [     222.01,     1447.7]   -0.79  0.4452  0.0050  0.9662  1.0000 
+2B KS ||v||_L1 h=3 vs 4                                                   0.033293 [   0.018066,   0.067392]   -0.30  0.8771  0.0033  0.9777  1.0000 
+2B KS ||v||_L1 h=3 vs >=7                                                  0.22621 [    0.13433,    0.50166]   -0.57  0.6359  0.0048  0.9777  1.0000 
+2B KS ||v||_L1 h=4 vs >=7                                                   0.2595 [     0.1366,    0.50192]   -0.22  0.9421  0.0023  0.9777  1.0000 
+2B between-h ||v||_L2                                                       108.15 [     54.543,     385.55]   -0.83  0.4102  0.0049  0.9399  1.0000 
+2B KS ||v||_L2 h=3 vs 4                                                   0.047942 [   0.023443,   0.070959]    0.47  0.5589  0.0050  0.9777  1.0000 
+2B KS ||v||_L2 h=3 vs >=7                                                  0.25838 [    0.16573,    0.54332]   -0.56  0.6689  0.0047  0.9777  1.0000 
+2B KS ||v||_L2 h=4 vs >=7                                                  0.25806 [    0.16546,    0.54426]   -0.56  0.6659  0.0047  0.9777  1.0000 
+2B between-h ||v||_Linf                                                     101.58 [     39.401,     307.89]   -0.49  0.7267  0.0045  0.9777  1.0000 
+2B KS ||v||_Linf h=3 vs 4                                                 0.036836 [   0.016256,   0.061913]    0.21  0.7303  0.0044  0.9777  1.0000 
+2B KS ||v||_Linf h=3 vs >=7                                                0.29638 [    0.13433,    0.50805]    0.18  0.7385  0.0044  0.9777  1.0000 
+2B KS ||v||_Linf h=4 vs >=7                                                0.29004 [    0.13324,    0.51035]    0.11  0.7921  0.0041  0.9777  1.0000 
+2B mean v_n.v_n+1                                                          -120.62 [    -127.97,    -117.73]    0.83  0.4054  0.0049  0.9399  1.0000 
+2B mean cos(v_n,v_n+1)                                                    -0.45921 [   -0.48167,    -0.4523]    1.07  0.2810  0.0045  0.9314  1.0000 
+2B mean v_n.v_n+2                                                          0.30412 [    -5.7189,     5.7584]    0.11  0.9115  0.0028  0.9777  1.0000 
+2B mean v_n.v_n+3                                                          -2.8946 [    -5.8076,     5.6987]   -1.00  0.3162  0.0046  0.9314  1.0000 
+2B mean v_n.v_n+4                                                          0.43979 [    -5.6147,      5.691]    0.15  0.8717  0.0033  0.9777  1.0000 
+2B mean v_n.v_n+5                                                          0.32243 [     -5.509,     5.7332]    0.10  0.9095  0.0029  0.9777  1.0000 
+2B mean v_n.v_n+6                                                          0.58783 [    -5.6573,     5.5632]    0.23  0.8211  0.0038  0.9777  1.0000 
+2B mean v_n.v_n+7                                                          0.46123 [     -5.714,     5.7978]    0.15  0.8807  0.0032  0.9777  1.0000 
+2B mean v_n.v_n+8                                                          -0.8931 [    -5.6438,     5.7345]   -0.31  0.7627  0.0043  0.9777  1.0000 
+2B mean v_n.v_n+9                                                         -0.65037 [    -5.7442,     5.6188]   -0.23  0.8161  0.0039  0.9777  1.0000 
+2B mean v_n.v_n+10                                                          4.1197 [    -5.6617,     5.7268]    1.42  0.1590  0.0037  0.9314  1.0000 
+2B mean cos(v_n, centroid - m_n)                                           0.66875 [    0.66158,    0.67973]   -0.41  0.6713  0.0047  0.9777  1.0000 
+2B mean skeleton step distance                                              1.7363 [     1.7174,     1.8003]   -1.07  0.2976  0.0046  0.9314  1.0000 
+2B between-h skeleton distance                                              8.2826 [     3.3785,     15.871]   -0.09  0.9793  0.0014  0.9925  1.0000 
+2C I(j_n; j_n+1)                                                         0.0020261 [  0.0012271,  0.0077449]   -1.05  0.2688  0.0044  0.9314  1.0000 
+2C I(phi_n; j_n)                                                           0.01121 [  0.0034329,   0.012001]    1.89  0.0928  0.0029  0.9314  1.0000 
+2C I(j_n+1; h_n+1 | j_n)                                                  0.023008 [   0.012539,   0.026584]    1.15  0.2534  0.0043  0.9314  1.0000 
+2C support asymmetry: (j,j') absent at a large h but present overall             3 [          1,          8]   -0.60  0.7813  0.0041  0.9777  1.0000 
+2C isometry count (Delta_n = 0)                                               1236 [       1218,       1281]   -0.85  0.4062  0.0049  0.9399  1.0000 
+2C between-h rho                                                          0.026605 [  0.0087919,    0.13568]   -0.37  0.9249  0.0026  0.9777  1.0000 
+2C between-(j,j') rho                                                       2.1497 [     1.8098,     2.4876]    0.12  0.8783  0.0033  0.9777  1.0000 
+2C I(h_n+1; isometry)                                                    0.0062157 [  0.0021055,   0.007261]    1.52  0.1586  0.0037  0.9314  1.0000 
+2C I(f_n; f_n+1)                                                         0.0072492 [  0.0028034,   0.010164]    0.82  0.3776  0.0048  0.9399  1.0000 
+2C I(phi_n; f_n)                                                         0.0086871 [  0.0045308,   0.013783]    0.15  0.7945  0.0040  0.9777  1.0000 
+2C KS f_n+1 after f_n=1 (C in x vs not)                                   0.042592 [    0.00859,   0.084599]    0.24  0.6997  0.0046  0.9777  1.0000 
+FR conflict fraction k=1 with (phi,h), R=facet_set                         0.90625 [    0.81633,     0.9375]    0.88  0.3960  0.0049  0.9399  1.0000 
+FR conflict fraction k=1 with (phi,h), R=class3                                  1 [    0.85714,          1]    1.61  0.1984  0.0040  0.9314  1.0000 
+FR conflict fraction k=1 with (phi,h), R=j                                 0.85714 [        0.8,    0.97222]   -0.89  0.4046  0.0049  0.9399  1.0000 
+FR conflict fraction k=1 with (phi,h), R=f                                 0.92308 [    0.86842,          1]   -0.51  0.5985  0.0049  0.9777  1.0000 
+FR conflict fraction k=1 with (phi,h), R=dim_min_face                      0.88889 [    0.84783,          1]   -1.01  0.3110  0.0046  0.9314  1.0000 
+FR conflict fraction k=1 with (phi,h), R=n_facets                          0.87755 [    0.84314,    0.98077]   -1.14  0.2596  0.0044  0.9314  1.0000 
+FR nearest-neighbour mean successor distance k=1                            36.517 [     35.653,     37.324]    0.04  0.9751  0.0016  0.9925  1.0000 
+FR false-neighbour fraction k=1                                            0.49314 [    0.46396,    0.51773]    0.17  0.8735  0.0033  0.9777  1.0000 
+FR nearest-neighbour mean successor distance k=2                            36.749 [     35.678,     37.337]    0.59  0.5543  0.0050  0.9777  1.0000 
+FR false-neighbour fraction k=2                                            0.49113 [    0.46422,    0.51689]    0.04  0.9925  0.0009  0.9925  1.0000 
+FR nearest-neighbour mean successor distance k=3                            36.665 [     35.667,     37.335]    0.36  0.7213  0.0045  0.9777  1.0000 
+FR false-neighbour fraction k=3                                            0.49141 [    0.46449,    0.51775]    0.04  0.9867  0.0011  0.9925  1.0000 
+2D RQA DET (eps=11)                                                       0.027669 [   0.025095,   0.031508]   -0.31  0.7904  0.0182  0.9777  1.0000 
+2D RQA ENTR (eps=11)                                                      0.057778 [   0.031043,    0.18717]   -1.09  0.3114  0.0207  0.9314  1.0000 
+2D RQA DET (eps=15)                                                         0.1022 [   0.099716,    0.10689]   -0.67  0.4950  0.0223  0.9777  1.0000 
+2D RQA ENTR (eps=15)                                                       0.31513 [     0.2836,    0.34772]   -0.09  0.9421  0.0104  0.9777  1.0000 
+
+============================== PART II-b - positive controls (power of the decision statistics) ==============================
+planted orderings of the SAME 1,749 states (same dates): R = 200 per strength ; power = fraction outside the Sigma_N central 95% interval
+[II-b] condition 1 (state persistence)    alpha=0.05: power 0.500 ; alpha=0.10: power 1.000 ; alpha=0.20: power 1.000 ; alpha=0.30: power 1.000
+[II-b] condition 2 (dependence on phi)    alpha=0.05: power 0.095 ; alpha=0.10: power 0.210 ; alpha=0.20: power 0.930 ; alpha=0.30: power 1.000
+[II-b] condition 3 (drift in time)        alpha=0.05: power 0.045 ; alpha=0.10: power 0.055 ; alpha=0.20: power 0.090 ; alpha=0.30: power 0.195
+     positive controls done (1265s)
+
+============================== PART III - decision (section 4) ==============================
+quantities outside the central 95% of Sigma_N: 5 of 110 (5.5 expected by chance) ; significant after BH (q < 0.05): 0
+DECISION: every specified quantity was measured on a non-degenerate representation with B = 10000 (RQA 500); none deviates from Sigma_N after BH or BY. Conditions 1-3 are inside the Sigma_N concentration bounds. Case B and case C are therefore NOT supported by these data at the measured sensitivity, and the data are CONSISTENT WITH case A. Non-rejection is not proof of case A: the sensitivity is quantified by the positive controls above (a coupling weaker than the smallest planted strength with high power can be present without being detected).
+total time 1265s
+exit status: 0

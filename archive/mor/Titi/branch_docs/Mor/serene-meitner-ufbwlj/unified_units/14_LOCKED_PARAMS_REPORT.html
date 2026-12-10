@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>14</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"Noto Sans Hebrew",Arial,sans-serif;max-width:1100px;margin:auto;padding:16px;line-height:1.5}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}th,td{border:1px solid #bbb;padding:4px 6px;vertical-align:top}th{background:#eee}
+  code{direction:ltr;unicode-bidi:embed} table{font-size:11px}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">14</h1>
+</header>
+<h1 id="14-הרצה-לפי-הפרמטרים-הנעולים">14: הרצה לפי הפרמטרים הנעולים</h1>
+<p><strong>הקוד:</strong> <code>LOCKED/p3e2_locked.py</code>,
+‏<code>LOCKED/p2_locked.py</code>, ‏<code>LOCKED/p3e13_locked.py</code>
+ו־<code>LOCKED/solvers.py</code>.</p>
+<p><strong>השלמות שהפרמטרים לא קובעים, ודורשות אישור שלך:</strong></p>
+<ul>
+<li><strong>5,000 הרביעיות ב־TUE וב־SAT:</strong> קודם כל הרביעיות
+העוקבות, ואחר כך (i, i+s, i+2s, i+3s) עבור s = 2, 3, … עד 5,000.
+<strong>בדיקת רגישות:</strong> על רביעיות עוקבות בלבד מתקבל אותו G₂ =
+2.</li>
+<li><strong>‏z₀ של השרשרת השתולה:</strong> z₀ של S11.</li>
+</ul>
+<p><strong>לא הורץ מחדש:</strong> P1-cycle. התוצאה שלו נלקחה ממסמך 12,
+כי הפרמטרים הנעולים לא שינו אותו.</p>
+<h2 id="1-טבלת-אימות-בקרות-החיוב">1. טבלת אימות בקרות החיוב</h2>
+<table>
+<thead>
+<tr class="header">
+<th>תת־מודול</th>
+<th>תוצאה</th>
+<th>מקור</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P3-ext.1</td>
+<td>עבר</td>
+<td>p3e13_locked.py</td>
+</tr>
+<tr class="even">
+<td>P3-ext.2</td>
+<td>עבר</td>
+<td>p3e2_locked.py</td>
+</tr>
+<tr class="odd">
+<td>P3-ext.3</td>
+<td>עבר</td>
+<td>p3e13_locked.py</td>
+</tr>
+<tr class="even">
+<td>P2-fiber</td>
+<td>עבר</td>
+<td>p2_locked.py</td>
+</tr>
+<tr class="odd">
+<td>P1-cycle</td>
+<td>עבר</td>
+<td>מסמך 12</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-תוצאות-על-s11-משטרים-tue-760-sat-756-shifted_other-232">2.
+תוצאות על S11 (משטרים: TUE 760, ‏SAT 756, ‏SHIFTED_OTHER 232)</h2>
+<h3 id="p3-ext1-וp3-ext3">P3-ext.1 ו־P3-ext.3</h3>
+<ul>
+<li><strong>ביקורת P3-ext.1, TUE:</strong> gcd = 2324784. ‏M = 2324784.
+‏(a, c) יחיד: True.</li>
+<li><strong>ביקורת P3-ext.1, לא TUE:</strong> gcd = 2324784. ‏M =
+2324784. ‏(a, c) יחיד: True.</li>
+<li><strong>בקרת P3-ext.1:</strong> עברה. | משטר | מעברים | gcd (רביעיות
+עוקבות) | M עקבי &gt; max z | |---|---|---|---| | TUE | 760 | 1 | אין |
+| SAT | 756 | 1 | אין | | SHIFTED_OTHER | 232 | 1 | אין | | all | 1748 |
+1 | אין |</li>
+<li><strong>ביקורת P3-ext.3, Xorshift24:</strong> המטריצה מדויקת: True.
+הפולינום המינימלי ב־24/24 ביטים.</li>
+<li><strong>ביקורת P3-ext.3, LFSR24:</strong> המטריצה מדויקת: True.
+הפולינום המינימלי ב־24/24 ביטים.</li>
+<li><strong>בקרת P3-ext.3:</strong> עברה. | משטר | מעברים | ‏L קיימת |
+|---|---|---| | TUE | 760 | אין | | SAT | 756 | אין | | SHIFTED_OTHER |
+232 | אין | | all | 1748 | אין |</li>
+</ul>
+<h2 id="p3-ext2-מחולל-קונגרואנטי-ריבועי-לפי-הפרמטרים-הנעולים">P3-ext.2:
+מחולל קונגרואנטי ריבועי, לפי הפרמטרים הנעולים</h2>
+<p><strong>הבקרה:</strong> M = 16211383. נבדק שהוא ראשוני. המקדמים: TUE
+(3, 5, 7), ‏SAT (11, 13, 17), ‏SHIFTED_OTHER (19, 23, 29). ערך ההתחלה: z₀
+של S11 mod M, כלומר 4568814.</p>
+<ul>
+<li><strong>ביקורת, TUE (760 מעברים, 5000 רביעיות):</strong> ‏G₂ =
+32422766. ‏M שחוזר: 16211383. המקדמים שחוזרו: [[3, 5, 7]].
+<strong>עבר</strong>.</li>
+<li><strong>ביקורת, SAT (756 מעברים, 5000 רביעיות):</strong> ‏G₂ =
+32422766. ‏M שחוזר: 16211383. המקדמים שחוזרו: [[11, 13, 17]].
+<strong>עבר</strong>.</li>
+<li><strong>ביקורת, SHIFTED_OTHER (232 מעברים, 229 רביעיות):</strong> ‏G₂
+= 32422766. ‏M שחוזר: 16211383. המקדמים שחוזרו: [[19, 23, 29]].
+<strong>עבר</strong>.</li>
+<li><strong>בקרת P3-ext.2:</strong> <strong>עברה (100%)</strong>.</li>
+</ul>
+<h3
+id="s11-פתירות-מדויקת-mod-pk-אם-קיימים-a₂-a₁-c-בℤpk-עקביים-בכל-המשטר">‏S11:
+פתירות מדויקת mod p^k (אם קיימים a₂, a₁, c ב־ℤ/p^k עקביים בכל
+המשטר)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>משטר</th>
+<th>מעברים</th>
+<th>2</th>
+<th>4</th>
+<th>8</th>
+<th>16</th>
+<th>3</th>
+<th>7</th>
+<th>49</th>
+<th>11</th>
+<th>17</th>
+<th>37</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TUE</td>
+<td>760</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+</tr>
+<tr class="even">
+<td>SAT</td>
+<td>756</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+</tr>
+<tr class="odd">
+<td>SHIFTED_OTHER</td>
+<td>232</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+<td>לא פתיר</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s11-שחזור-m-לא-ידוע">‏S11: שחזור M לא ידוע</h3>
+<table>
+<thead>
+<tr class="header">
+<th>משטר</th>
+<th>רביעיות</th>
+<th>G₂</th>
+<th>M &gt; max z שעקבי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TUE</td>
+<td>5000</td>
+<td>2</td>
+<td>אין</td>
+</tr>
+<tr class="even">
+<td>SAT</td>
+<td>5000</td>
+<td>2</td>
+<td>אין</td>
+</tr>
+<tr class="odd">
+<td>SHIFTED_OTHER</td>
+<td>229</td>
+<td>2</td>
+<td>אין</td>
+</tr>
+</tbody>
+</table>
+<p><strong>בדיקת רגישות להשלמה שלי:</strong> ‏G₂ על רביעיות עוקבות בלבד
+ב־TUE וב־SAT:</p>
+<ul>
+<li>TUE: ‏G₂ = 2</li>
+<li>SAT: ‏G₂ = 2</li>
+</ul>
+<h2 id="p2-fiber-לפי-הפרמטרים-הנעולים">P2-fiber, לפי הפרמטרים
+הנעולים</h2>
+<p><strong>הבקרה:</strong> שרשרת שתולה על אותם m_{n+1}, עם מצב ההתחלה של
+S11. הכללים: TUE → כלל 9, ‏SAT → כלל 8, ‏SHIFTED_OTHER → כלל 12. מעברים עם
+f_valid ≥ 2: 1002.</p>
+<ul>
+<li><strong>ביקורת, TUE:</strong> כלל 9 נותן באימון 373/373 ובמבחן
+81/81. כללים עם 100% בשני החלקים: [9]. <strong>עבר</strong>.</li>
+<li><strong>ביקורת, SAT:</strong> כלל 8 נותן באימון 344/344 ובמבחן
+80/80. כללים עם 100% בשני החלקים: [8]. <strong>עבר</strong>.</li>
+<li><strong>ביקורת, SHIFTED_OTHER:</strong> כלל 12 נותן באימון 95/95
+ובמבחן 29/29. כללים עם 100% בשני החלקים: [12].
+<strong>עבר</strong>.</li>
+<li><strong>בקרת P2-fiber:</strong> <strong>עברה (100%)</strong>.</li>
+</ul>
+<h3 id="s11-מעברים-עם-f_valid--2-1002">‏S11: מעברים עם f_valid ≥ 2:
+1002</h3>
+<p><strong>TUE</strong> (נכונים / לא מוכרע / סה״כ, ובסוגריים אחוז
+נכונים)</p>
+<table>
+<thead>
+<tr class="header">
+<th>כלל</th>
+<th>אימון</th>
+<th>מבחן</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1: min z′</td>
+<td>157 / 0 / 373 (42.1%)</td>
+<td>35 / 0 / 81 (43.2%)</td>
+</tr>
+<tr class="even">
+<td>2: max z′</td>
+<td>165 / 0 / 373 (44.2%)</td>
+<td>28 / 0 / 81 (34.6%)</td>
+</tr>
+<tr class="odd">
+<td>3: min L1(x′,x_n)</td>
+<td>134 / 16 / 373 (35.9%)</td>
+<td>32 / 5 / 81 (39.5%)</td>
+</tr>
+<tr class="even">
+<td>4: max ∣x′∩x_n∣</td>
+<td>22 / 309 / 373 (5.9%)</td>
+<td>11 / 64 / 81 (13.6%)</td>
+</tr>
+<tr class="odd">
+<td>5: min j′</td>
+<td>165 / 0 / 373 (44.2%)</td>
+<td>28 / 0 / 81 (34.6%)</td>
+</tr>
+<tr class="even">
+<td>6: min ∣C′−C_n∣</td>
+<td>159 / 25 / 373 (42.6%)</td>
+<td>33 / 8 / 81 (40.7%)</td>
+</tr>
+<tr class="odd">
+<td>7: (min L1, min z′)</td>
+<td>140 / 0 / 373 (37.5%)</td>
+<td>34 / 0 / 81 (42.0%)</td>
+</tr>
+<tr class="even">
+<td>8: (min L1, max z′)</td>
+<td>139 / 0 / 373 (37.3%)</td>
+<td>32 / 0 / 81 (39.5%)</td>
+</tr>
+<tr class="odd">
+<td>9: (max ∣x′∩x_n∣, min z′)</td>
+<td>147 / 0 / 373 (39.4%)</td>
+<td>37 / 0 / 81 (45.7%)</td>
+</tr>
+<tr class="even">
+<td>10: (max ∣x′∩x_n∣, max z′)</td>
+<td>150 / 0 / 373 (40.2%)</td>
+<td>33 / 0 / 81 (40.7%)</td>
+</tr>
+<tr class="odd">
+<td>11: (min j′, min z′)</td>
+<td>165 / 0 / 373 (44.2%)</td>
+<td>28 / 0 / 81 (34.6%)</td>
+</tr>
+<tr class="even">
+<td>12: (min ∣C′−C_n∣, min z′)</td>
+<td>173 / 0 / 373 (46.4%)</td>
+<td>35 / 0 / 81 (43.2%)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>SAT</strong> (נכונים / לא מוכרע / סה״כ, ובסוגריים אחוז
+נכונים)</p>
+<table>
+<thead>
+<tr class="header">
+<th>כלל</th>
+<th>אימון</th>
+<th>מבחן</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1: min z′</td>
+<td>152 / 0 / 344 (44.2%)</td>
+<td>36 / 0 / 80 (45.0%)</td>
+</tr>
+<tr class="even">
+<td>2: max z′</td>
+<td>152 / 0 / 344 (44.2%)</td>
+<td>31 / 0 / 80 (38.8%)</td>
+</tr>
+<tr class="odd">
+<td>3: min L1(x′,x_n)</td>
+<td>141 / 18 / 344 (41.0%)</td>
+<td>32 / 1 / 80 (40.0%)</td>
+</tr>
+<tr class="even">
+<td>4: max ∣x′∩x_n∣</td>
+<td>31 / 280 / 344 (9.0%)</td>
+<td>7 / 61 / 80 (8.8%)</td>
+</tr>
+<tr class="odd">
+<td>5: min j′</td>
+<td>152 / 0 / 344 (44.2%)</td>
+<td>31 / 0 / 80 (38.8%)</td>
+</tr>
+<tr class="even">
+<td>6: min ∣C′−C_n∣</td>
+<td>157 / 26 / 344 (45.6%)</td>
+<td>29 / 5 / 80 (36.2%)</td>
+</tr>
+<tr class="odd">
+<td>7: (min L1, min z′)</td>
+<td>151 / 0 / 344 (43.9%)</td>
+<td>33 / 0 / 80 (41.2%)</td>
+</tr>
+<tr class="even">
+<td>8: (min L1, max z′)</td>
+<td>147 / 0 / 344 (42.7%)</td>
+<td>32 / 0 / 80 (40.0%)</td>
+</tr>
+<tr class="odd">
+<td>9: (max ∣x′∩x_n∣, min z′)</td>
+<td>149 / 0 / 344 (43.3%)</td>
+<td>31 / 0 / 80 (38.8%)</td>
+</tr>
+<tr class="even">
+<td>10: (max ∣x′∩x_n∣, max z′)</td>
+<td>155 / 0 / 344 (45.1%)</td>
+<td>31 / 0 / 80 (38.8%)</td>
+</tr>
+<tr class="odd">
+<td>11: (min j′, min z′)</td>
+<td>152 / 0 / 344 (44.2%)</td>
+<td>31 / 0 / 80 (38.8%)</td>
+</tr>
+<tr class="even">
+<td>12: (min ∣C′−C_n∣, min z′)</td>
+<td>167 / 0 / 344 (48.5%)</td>
+<td>30 / 0 / 80 (37.5%)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>SHIFTED_OTHER</strong> (נכונים / לא מוכרע / סה״כ, ובסוגריים
+אחוז נכונים)</p>
+<table>
+<thead>
+<tr class="header">
+<th>כלל</th>
+<th>אימון</th>
+<th>מבחן</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1: min z′</td>
+<td>41 / 0 / 95 (43.2%)</td>
+<td>15 / 0 / 29 (51.7%)</td>
+</tr>
+<tr class="even">
+<td>2: max z′</td>
+<td>47 / 0 / 95 (49.5%)</td>
+<td>9 / 0 / 29 (31.0%)</td>
+</tr>
+<tr class="odd">
+<td>3: min L1(x′,x_n)</td>
+<td>40 / 1 / 95 (42.1%)</td>
+<td>13 / 0 / 29 (44.8%)</td>
+</tr>
+<tr class="even">
+<td>4: max ∣x′∩x_n∣</td>
+<td>9 / 74 / 95 (9.5%)</td>
+<td>7 / 21 / 29 (24.1%)</td>
+</tr>
+<tr class="odd">
+<td>5: min j′</td>
+<td>47 / 0 / 95 (49.5%)</td>
+<td>9 / 0 / 29 (31.0%)</td>
+</tr>
+<tr class="even">
+<td>6: min ∣C′−C_n∣</td>
+<td>35 / 9 / 95 (36.8%)</td>
+<td>9 / 6 / 29 (31.0%)</td>
+</tr>
+<tr class="odd">
+<td>7: (min L1, min z′)</td>
+<td>41 / 0 / 95 (43.2%)</td>
+<td>13 / 0 / 29 (44.8%)</td>
+</tr>
+<tr class="even">
+<td>8: (min L1, max z′)</td>
+<td>40 / 0 / 95 (42.1%)</td>
+<td>13 / 0 / 29 (44.8%)</td>
+</tr>
+<tr class="odd">
+<td>9: (max ∣x′∩x_n∣, min z′)</td>
+<td>42 / 0 / 95 (44.2%)</td>
+<td>19 / 0 / 29 (65.5%)</td>
+</tr>
+<tr class="even">
+<td>10: (max ∣x′∩x_n∣, max z′)</td>
+<td>45 / 0 / 95 (47.4%)</td>
+<td>13 / 0 / 29 (44.8%)</td>
+</tr>
+<tr class="odd">
+<td>11: (min j′, min z′)</td>
+<td>47 / 0 / 95 (49.5%)</td>
+<td>9 / 0 / 29 (31.0%)</td>
+</tr>
+<tr class="even">
+<td>12: (min ∣C′−C_n∣, min z′)</td>
+<td>39 / 0 / 95 (41.1%)</td>
+<td>10 / 0 / 29 (34.5%)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>כללים עם 0 סתירות באימון ובמבחן:</strong> אין.</p>
+<ul>
+<li><strong>‏P1-cycle (ממסמך 12):</strong> אין מפתח עם 0 סתירות.</li>
+</ul>
+<h2 id="3-הכרעת-גבול-אפיסטמית">3. הכרעת גבול אפיסטמית</h2>
+<ul>
+<li><strong>אפשרות א, כלל או אופרטור עם 0 סתירות באימון (1,400) ובמבחן
+(348):</strong> לא נמצא.</li>
+<li><strong>אפשרות ב:</strong> כל הבדיקות ב־P3-ext וב־P2-fiber נכשלו,
+וכל בקרות החיוב עברו ב־100%. לכן, כנדרש:
+<ul>
+<li><strong>נסגרה</strong> משפחת המחוללים בדרגה נמוכה וכללי הסיב
+הגלויים.</li>
+<li><strong>בהינתן 1,749 תצפיות בלי גישה למצב הפנימי הנסתר של המחולל
+(רגיסטר רחב או גרעין שחורגים מ־24 הביטים של z_n), חצינו את גבול הכריעות
+של שחזור המנגנון המלא מתוך הסדרה הנצפית לבדה.</strong></li>
+</ul></li>
+</ul>
+</body>
+</html>

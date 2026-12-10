@@ -1,0 +1,12021 @@
+From 790a63d075cf648cdbe1a90e815bc3766b689d2a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 08:59:17 +0000
+Subject: [PATCH 50/77] =?UTF-8?q?angel33/limit/maps4:=20interim=20?=
+ =?UTF-8?q?=E2=80=94=20system=20polytope=20P=20per=20regime=20(S11=20ident?=
+ =?UTF-8?q?ical=20to=20geometric=5Fstudy=20certificate:=20128=20facets,=20?=
+ =?UTF-8?q?79=20vertices),=20code?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa4Uw6PSd9FwstGsaHr
+---
+ angel33/limit/maps4/LOG.md                  |   34 +
+ angel33/limit/maps4/code/a_maps.py          |  334 +++
+ angel33/limit/maps4/code/b_maps.py          |  313 +++
+ angel33/limit/maps4/code/cone_test.py       |   88 +
+ angel33/limit/maps4/code/cones.py           |  106 +
+ angel33/limit/maps4/code/faces_test.py      |  139 ++
+ angel33/limit/maps4/code/j_test.py          |   62 +
+ angel33/limit/maps4/code/p_build.py         |  104 +
+ angel33/limit/maps4/code/q_maps.py          |  105 +
+ angel33/limit/maps4/code/states.py          |   15 +
+ angel33/limit/maps4/code/states_base.py     |   22 +
+ angel33/limit/maps4/code/sysstate.py        |   63 +
+ angel33/limit/maps4/code/u_misc.py          |  109 +
+ angel33/limit/maps4/out/P/P_S1.json         |  100 +
+ angel33/limit/maps4/out/P/P_S10.json        | 2215 ++++++++++++++++++
+ angel33/limit/maps4/out/P/P_S11.json        | 2222 +++++++++++++++++++
+ angel33/limit/maps4/out/P/P_S2.json         | 2215 ++++++++++++++++++
+ angel33/limit/maps4/out/P/P_S3.json         |  100 +
+ angel33/limit/maps4/out/P/P_S4.json         |  100 +
+ angel33/limit/maps4/out/P/P_S5.json         |  100 +
+ angel33/limit/maps4/out/P/P_S6.json         |  100 +
+ angel33/limit/maps4/out/P/P_S7.json         |  100 +
+ angel33/limit/maps4/out/P/P_S8.json         |  100 +
+ angel33/limit/maps4/out/P/P_S9.json         | 2215 ++++++++++++++++++
+ angel33/limit/maps4/out/cones/cones_S1.json |   45 +
+ angel33/limit/maps4/out/faces/faces_S1.json |  324 +++
+ angel33/limit/maps4/out/j/j_S1.json         |  124 ++
+ angel33/limit/maps4/out/misc/misc_S1.json   |  208 ++
+ 28 files changed, 11762 insertions(+)
+ create mode 100644 angel33/limit/maps4/code/a_maps.py
+ create mode 100644 angel33/limit/maps4/code/b_maps.py
+ create mode 100644 angel33/limit/maps4/code/cone_test.py
+ create mode 100644 angel33/limit/maps4/code/cones.py
+ create mode 100644 angel33/limit/maps4/code/faces_test.py
+ create mode 100644 angel33/limit/maps4/code/j_test.py
+ create mode 100644 angel33/limit/maps4/code/p_build.py
+ create mode 100644 angel33/limit/maps4/code/q_maps.py
+ create mode 100644 angel33/limit/maps4/code/states.py
+ create mode 100644 angel33/limit/maps4/code/states_base.py
+ create mode 100644 angel33/limit/maps4/code/sysstate.py
+ create mode 100644 angel33/limit/maps4/code/u_misc.py
+ create mode 100644 angel33/limit/maps4/out/P/P_S1.json
+ create mode 100644 angel33/limit/maps4/out/P/P_S10.json
+ create mode 100644 angel33/limit/maps4/out/P/P_S11.json
+ create mode 100644 angel33/limit/maps4/out/P/P_S2.json
+ create mode 100644 angel33/limit/maps4/out/P/P_S3.json
+ create mode 100644 angel33/limit/maps4/out/P/P_S4.json
+ create mode 100644 angel33/limit/maps4/out/P/P_S5.json
+ create mode 100644 angel33/limit/maps4/out/P/P_S6.json
+ create mode 100644 angel33/limit/maps4/out/P/P_S7.json
+ create mode 100644 angel33/limit/maps4/out/P/P_S8.json
+ create mode 100644 angel33/limit/maps4/out/P/P_S9.json
+ create mode 100644 angel33/limit/maps4/out/cones/cones_S1.json
+ create mode 100644 angel33/limit/maps4/out/faces/faces_S1.json
+ create mode 100644 angel33/limit/maps4/out/j/j_S1.json
+ create mode 100644 angel33/limit/maps4/out/misc/misc_S1.json
+
+diff --git a/angel33/limit/maps4/LOG.md b/angel33/limit/maps4/LOG.md
+index 15d4731..dfec0ed 100644
+--- a/angel33/limit/maps4/LOG.md
++++ b/angel33/limit/maps4/LOG.md
+@@ -1,3 +1,37 @@
+ # LOG — maps4 (סוכן limit)
+ קלט: `angel33/data/stage2_colex_formal.csv`, SHA-256 `fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e`.
+ אובייקטי המערכת נלקחים מהמאגר (ראה ACK.md). הסביבה: python3, numpy, scipy 1.18.1 (qhull מציע הצעות בלבד, וכל החלטה נבדקת במדויק בשברים, כמו ב-`investigation8_v4/code/03_P128.py`). pycddlib אינו ניתן להתקנה כאן (הבנייה נכשלה). לכן חרוטי הצעדים נבנים בשיטה מדויקת עצמאית: qhull מציע, ואימות מדויק נעשה בשברים. התוצאה מושווית למספרי המערכת ב-S11.
++
++### p_build.py `python3 code/p_build.py S1`
++- start 2026-12-02T08:45:44, 1.1 s, status **OK** (exit 0)
++- `out/P/P_S1.json` sha256 `db2a4fe828a18c8e00b4484891f0565bcb8f93dfc6731b564662e573f7bdd320`
++
++### cone_test.py `python3 code/cone_test.py S1`
++- start 2026-12-02T08:47:22, 16.0 s, status **OK** (exit 0)
++- `out/cones/cones_S1.json` sha256 `57902e2f61c63c1bc47ec38a79b14021687b78fcd9815f30b590825a9bf51730`
++
++### faces_test.py `python3 code/faces_test.py S1`
++- start 2026-12-02T08:49:02, 1.1 s, status **OK** (exit 0)
++- `out/faces/faces_S1.json` sha256 `c2c109eecd8831970f20daf3fbc8597156464fffb94442d46c3ca55a75ce704b`
++
++### j_test.py `python3 code/j_test.py S1`
++- start 2026-12-02T08:49:26, 0.9 s, status **OK** (exit 0)
++- `out/j/j_S1.json` sha256 `1ceef53779f7eb2514ba14d4dd04a3d474b6555edc5a62a184029181d94f7c93`
++
++### u_misc.py `python3 code/u_misc.py S1`
++- start 2026-12-02T08:49:58, 1.4 s, status **OK** (exit 0)
++- `out/misc/misc_S1.json` sha256 `7dde4024675c9f7c77134c068e2a6e4510338ac78b8ab19d1871603a791a0bb1`
++
++### p_build.py `python3 code/p_build.py all`
++- start 2026-12-02T08:45:45, 797.6 s, status **OK** (exit 0)
++- `out/P/P_S1.json` sha256 `db2a4fe828a18c8e00b4484891f0565bcb8f93dfc6731b564662e573f7bdd320`
++- `out/P/P_S2.json` sha256 `f9f7d2c3617cec23396223d463bfbd200b49c105f150f289efb50435b8557615`
++- `out/P/P_S3.json` sha256 `1b4a3d906b05facb6afc528cdcf9e6fdbc72051fd4408fa506d39cb637e6f802`
++- `out/P/P_S4.json` sha256 `25f0c36248d7e0e3f289036320ed539e53901b966862e30dd1b550ce645bffa1`
++- `out/P/P_S5.json` sha256 `17113509da80d32045ca57b0cbd4724759cd491e7f100b279d0c650ac585640b`
++- `out/P/P_S6.json` sha256 `c7acf9d0e1ce72e3d4f82522c6e96a788b8e097dd915feab502f420dd7664068`
++- `out/P/P_S7.json` sha256 `8e861ab6385757de8905871b9bcd618ace20295fed25926f66e7cf0cd42796ad`
++- `out/P/P_S8.json` sha256 `503f9cf148417da6c2cc64301ff86460218fce4cfe3639c1206c3c9ed4fc4929`
++- `out/P/P_S9.json` sha256 `09941cc9c0e6f0761dc6b14c94e596425121c0178aee13d199ffc56eee6a2e57`
++- `out/P/P_S10.json` sha256 `acf7fca09aa5765a99ab6125c939af9d17756ba4213eeec6bc1db0c5c9d3f838`
++- `out/P/P_S11.json` sha256 `4fe5bfbdba771ca4591f69ed002a8ad595354801c897d9adf18a3a79a461a8e4`
+diff --git a/angel33/limit/maps4/code/a_maps.py b/angel33/limit/maps4/code/a_maps.py
+new file mode 100644
+index 0000000..d7323a6
+--- /dev/null
++++ b/angel33/limit/maps4/code/a_maps.py
+@@ -0,0 +1,334 @@
++"""a_maps.py REGIMES|all -- maps A1-A6 as FORWARD questions (BRIEF_maps3).
++For every map: (i) candidate-set size for record n+1 before / after the map, (ii) is the true n+1 always inside (else first
++counterexample with ids and values), (iii) the same with the target decoupled by every valid cyclic shift (control).
++State s_n: type I m_n (8 gaps of y); type II (m^x_n, C_n).  Omega = all states of the regime: |Omega| = C(N_A,7) (I), C(N_A,6)*K (II).
++"Online" = built only from records before n (a genuine forward test); "in-sample" = built from all records (retrospective, labelled so)."""
++import sys, os, itertools, json
++from math import comb, gcd
++from fractions import Fraction
++import numpy as np
++from common import load, regime, dump, OUT, REGIMES
++from engine import codes, defect, zero_shifts, valid_shifts
++from states import states
++from fwd import count_ball, count_ball_II, n_simplex, n_steps
++
++regs = REGIMES if sys.argv[1:] == ['all'] else sys.argv[1:]
++d = load()
++od = os.path.join(OUT, 'A'); os.makedirs(od, exist_ok=True)
++
++
++def st_vec(st):
++    return st['m']  # system state (sum = N_A - 1)
++
++
++def ball(st, p, r):
++    # counted in Lambda = (N_A-1) Delta_7 cap Z^8, which contains S (exact count of a stated superset)
++    return count_ball(st['NA'] - 1, [int(v) for v in p], int(r))
++
++
++def omega(st):
++    return st['S_size']
++
++
++# ---------------- A1 semidirect product ----------------
++def A1(g, st):
++    K = st['K']; C0 = st['C'] - 1; n = len(C0); phi = g['phi'].to_numpy(); h = g['h'].to_numpy(); j = st['j']
++    units = [u for u in range(1, K) if gcd(u, K) == 1] if K > 1 else [0]
++    # composition law of Aff(Z_K) = Z_K x| Z_K^*: (a,u)*(b,v) = (a+u b, u v); action (a,u).c = u c + a
++    cc = np.arange(K)
++    ok = True
++    for u in units:
++        for v in units:
++            A, B, Cc = np.meshgrid(np.arange(K), np.arange(K), cc, indexing='ij')
++            lhs = (u * ((v * Cc + B) % K) + A) % K
++            rhs = (((u * v) % K) * Cc + (A + u * B) % K) % K
++            ok &= bool((lhs == rhs).all())
++    res = {'group': 'Aff(Z_K) = Z_K x| Z_K^*, |G| = %d' % (K * len(units)), 'composition_law_verified_exhaustively': ok,
++           'time_part': 'Z_7 acting on phi by phi -> phi + h (mod 7)'}
++    # time: phi_{n+1} = phi_n + h_n mod 7
++    tl = int(((phi[:-1] + h[:-1]) % 7 == phi[1:]).sum())
++    res['time_law_phi_n+1=phi_n+h_n_mod7'] = '%d/%d' % (tl, n - 1)
++    # orbits of C under the full group: transitive -> candidate set = Z_K
++    res['C_orbit_under_full_group'] = K
++    # cyclic subgroups <g>: candidate C_{n+1} in <g>.C_n ; exhaustive over all g; control over all valid shifts
++    T = n - 1
++    vs = valid_shifts(T)
++    P = np.zeros((len(vs) + 1, K * K))
++    src = C0[:-1]; tgt = C0[1:]
++    for r_, s in enumerate([0] + list(vs)):
++        P[r_] = np.bincount(src * K + np.roll(tgt, -int(s)), minlength=K * K)
++    elems = [(a, u) for u in units for a in range(K)]
++    M = np.zeros((K * K, len(elems)))
++    sizes = []
++    for e, (a, u) in enumerate(elems):
++        orb_mean = 0
++        for c in range(K):
++            orb = set(); x = c
++            while x not in orb:
++                orb.add(x); x = (u * x + a) % K
++            for y in orb:
++                M[c * K + y, e] = 1
++            orb_mean += len(orb)
++        sizes.append(Fraction(orb_mean, K))
++    cov = P @ M  # rows: observed + shifts, cols: elements
++    obs = cov[0]; ctl = cov[1:] if len(vs) else np.zeros((1, len(elems)))
++    beyond = [e for e in range(len(elems)) if len(vs) and obs[e] > ctl[:, e].max() and sizes[e] < K]
++    # family-level control: treat each row (observed or a shift) as 'observed' and count elements beating every other row
++    small = np.array([sz < K for sz in sizes])
++    fam = []
++    if len(vs):
++        for r_ in range(cov.shape[0]):
++            others = np.delete(cov, r_, axis=0).max(0)
++            fam.append(int(((cov[r_] > others) & small).sum()))
++    best = max(range(len(elems)), key=lambda e: (obs[e] - (ctl[:, e].max() if len(vs) else 0), -sizes[e]))
++    res['cyclic_subgroups'] = {'elements_tested': len(elems), 'transitions': T, 'valid_shifts': len(vs),
++                               'elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K': len(beyond),
++                               'family_control(same count when a shift plays the observed role): min,max over shifts': [min(fam[1:]), max(fam[1:])] if len(fam) > 1 else None,
++                               'family_verdict': ('beyond family control' if len(fam) > 1 and fam[0] > max(fam[1:]) else 'family split: shifted targets produce as many such elements'),
++                               'example': ({'g=(a,u)': elems[best], 'mean_orbit_size': str(sizes[best]), 'coverage': int(obs[best]),
++                                            'ctrl_max': int(ctl[:, best].max()) if len(vs) else None} if T else None),
++                               'all_elements_full_coverage': [elems[e] for e in range(len(elems)) if obs[e] == T][:5],
++                               'full_coverage_needs_mean_orbit': min([sizes[e] for e in range(len(elems)) if obs[e] == T], default=None).__str__()}
++    res['forward'] = {'before': {'C': K, 'j': 7, 'phi': 7, 'joint': K * 49},
++                      'after_full_group_orbit': {'C': K, 'j': 7, 'phi': 1, 'joint': K * 7},
++                      'true_n+1_inside': '%d/%d (phi via h exactly; C, j: orbit = whole set)' % (tl, T),
++                      'reduction': 'phi only (7 -> 1, given h_n); C and j: none'}
++    return res
++
++
++# ---------------- A2 Babai / unimodular rounding ----------------
++def round_An(x, S):
++    """closest point of {m in Z^k, sum m = S} to real x (Conway-Sloane for A_n cosets): round, then correct the sum
++    along the largest/smallest fractional parts."""
++    f = np.floor(x + 0.5); dd = int(round(S - f.sum()))
++    if dd != 0:
++        frac = x - f
++        order = np.argsort(-frac) if dd > 0 else np.argsort(frac)
++        for i in order[:abs(dd)]:
++            f[i] += 1 if dd > 0 else -1
++    return f.astype(int)
++
++
++def babai_np(x, S):
++    """Babai nearest plane in the root basis b_i = e_i - e_{i+1} of A_{k-1}, coset sum = S (start at S e_1)."""
++    k = len(x)
++    B = np.array([[1 if c == i else (-1 if c == i + 1 else 0) for c in range(k)] for i in range(k - 1)], float)
++    Q = B.copy()
++    for i in range(k - 1):
++        for jj in range(i):
++            Q[i] -= (B[i] @ Q[jj]) / (Q[jj] @ Q[jj]) * Q[jj]
++    base = np.zeros(k); base[0] = S
++    t = x - base; coef = np.zeros(k - 1)
++    for i in range(k - 2, -1, -1):
++        c = round((t @ Q[i]) / (Q[i] @ Q[i])); coef[i] = c; t = t - c * B[i]
++    return (base + coef @ B).astype(int)
++
++
++def A2(g, st):
++    V = st_vec(st).astype(float); n = len(V); typ = 'I'; S = st['NA'] - 1; K = st['K']
++    kk = V.shape[1]
++    cbar = np.full(kk, S / (kk if typ == 'I' else kk - 1)); 
++    if typ == 'II':
++        cbar[-1] = (K + 1) / 2
++    grid = [-1, -0.5, 0, 0.5, 1]
++    out = []
++    for al, be, ga in itertools.product(grid, repeat=3):
++        de = 1 - al - be - ga
++        rows = []
++        for i in range(2, n - 1):
++            x = al * V[i] + be * V[i - 1] + ga * V[i - 2] + de * cbar
++            if typ == 'I':
++                pr = [round_An(x, S), babai_np(x, S)]
++            else:
++                pr = [np.r_[round_An(x[:-1], S), min(max(int(np.floor(x[-1] + 0.5)), 1), K)],
++                      np.r_[babai_np(x[:-1], S), min(max(int(np.floor(x[-1] + 0.5)), 1), K)]]
++            rows.append([int(np.abs(V[i + 1] - p).sum()) for p in pr])
++        if not rows:
++            continue
++        R = np.array(rows)
++        out.append({'alpha,beta,gamma,delta(centroid)': [al, be, ga, de],
++                    'exact_hits_canonical': int((R[:, 0] == 0).sum()), 'exact_hits_babai_root_basis': int((R[:, 1] == 0).sum()),
++                    'residual_L1_min': int(R[:, 0].min()), 'residual_L1_max': int(R[:, 0].max()), 'transitions': len(R)})
++    res = {'combinations': len(out), 'any_exact_hit': max((o['exact_hits_canonical'] + o['exact_hits_babai_root_basis'] for o in out), default=0),
++           'best_by_max_residual': min(out, key=lambda o: o['residual_L1_max']) if out else None,
++           'lll_note': 'the root basis e_i - e_{i+1} of A_n is LLL-reduced (Gram = Cartan matrix, |mu| = 1/2, Lovasz 3/4 <= 1 - 1/4); Voronoi cell of A_n contains one lattice point, so "reduction to the Voronoi cell" = exact hit'}
++    # forward ball around centroid prediction (delta=1) and around m_n (alpha=1), online radius
++    fw = {}
++    for name, coef in (('centroid', (0, 0, 0)), ('previous_state', (1, 0, 0))):
++        al, be, ga = coef; de = 1 - al - be - ga
++        preds, resid = [], []
++        for i in range(0, n - 1):
++            x = al * V[i] + de * cbar
++            p = round_An(x, S) if typ == 'I' else np.r_[round_An(x[:-1], S), min(max(int(np.floor(x[-1] + 0.5)), 1), K)]
++            preds.append(p); resid.append(int(np.abs(V[i + 1] - p).sum()))
++        resid = np.array(resid)
++        inside = 0; sizes = []; first_out = None
++        for i in range(1, n - 1):
++            r = resid[:i].max()
++            if resid[i] <= r:
++                inside += 1
++            elif first_out is None:
++                first_out = {'id_n+1': int(g['id'].iloc[i + 1]), 'residual': int(resid[i]), 'online_radius': int(r)}
++            sizes.append(ball(st, preds[i], r))
++        Rall = int(resid.max()) if len(resid) else 0
++        shift_r = [int(np.abs(np.roll(V[1:], -int(s), axis=0) - np.array(preds)).sum(1).max()) for s in valid_shifts(n - 1)]
++        fw[name] = {'online': {'tested': n - 2, 'true_inside': inside, 'first_outside': first_out,
++                               'candidate_size_min': min(sizes) if sizes else None, 'candidate_size_max': max(sizes) if sizes else None},
++                    'in_sample_radius_R': Rall, 'in_sample_ball_size_at_last_prediction': ball(st, preds[-1], Rall) if preds else None,
++                    'ctrl_shift_radius_min_max': [min(shift_r), max(shift_r)] if shift_r else None}
++    res['forward'] = {'before': omega(st), 'balls': fw}
++    return res
++
++
++# ---------------- A3/A4 faces and facets ----------------
++def A34(g, st):
++    V = st['m'] if st['type'] == 'I' else st['mx']; n = len(V); k = V.shape[1]; S = int(V[0].sum())
++    ids = g['id'].to_numpy()
++    Z = [tuple(np.flatnonzero(r == 0).tolist()) for r in V]
++    # A3: minimal face Z_n -> Z_{n+1}
++    a, na = codes(Z[:-1]); b, nb = codes(Z[1:])
++    D, nc = defect(a, b)
++    rel = lambda z: comb(S - 1, k - len(z) - 1) if k - len(z) - 1 >= 0 and S >= 1 else 0  # points with exactly zero set z
++    faces_possible = sum(1 for r_ in range(k) for _ in itertools.combinations(range(k), r_))
++    # online forward: candidate faces = faces that followed Z_n earlier
++    hist = {}; inside = 0; tested = 0; sizes = []; first = None
++    for i in range(n - 1):
++        cand = hist.get(Z[i])
++        if cand:
++            tested += 1
++            sz = sum(rel(z) for z in cand); sizes.append(sz)
++            if Z[i + 1] in cand:
++                inside += 1
++            elif first is None:
++                first = {'id_n': int(ids[i]), 'Z_n': list(Z[i]), 'Z_n+1': list(Z[i + 1]), 'candidate_faces': [list(z) for z in sorted(cand)]}
++        hist.setdefault(Z[i], set()).add(Z[i + 1])
++    vs = valid_shifts(n - 1)
++    ctl_inside = []
++    for s in vs:
++        hh = {}; ins = 0
++        Zt = [Z[(i + 1 + int(s)) % n] if (i + 1 + int(s)) % n != 0 else Z[0] for i in range(n - 1)]
++        for i in range(n - 1):
++            c = hh.get(Z[i])
++            if c and Zt[i] in c:
++                ins += 1
++            hh.setdefault(Z[i], set()).add(Zt[i])
++        ctl_inside.append(ins)
++    cex = None
++    seen = {}
++    for i in range(n - 1):
++        if Z[i] in seen and Z[seen[Z[i]] + 1] != Z[i + 1]:
++            a0 = seen[Z[i]]
++            cex = {'pair1': [int(ids[a0]), int(ids[a0 + 1])], 'pair2': [int(ids[i]), int(ids[i + 1])], 'Z_n': list(Z[i]),
++                   'Z_n+1 (pair1, pair2)': [list(Z[a0 + 1]), list(Z[i + 1])], 'm (pair1 n, n+1)': [V[a0].tolist(), V[a0 + 1].tolist()],
++                   'm (pair2 n, n+1)': [V[i].tolist(), V[i + 1].tolist()]}
++            break
++        seen.setdefault(Z[i], i)
++    A3 = {'faces_of_Delta(proper nonempty minimal faces)': faces_possible, 'D(Z_n -> Z_n+1)': D, 'classes': na, 'contra_classes': nc, 'counterexample': cex,
++          'online': {'tested(Z_n seen before)': tested, 'true_face_in_candidate_faces': inside, 'first_outside': first,
++                     'candidate_states_min': min(sizes) if sizes else None, 'candidate_states_max': max(sizes) if sizes else None},
++          'before_states': n_simplex(k, S),
++          'ctrl_online_inside_min_max': [min(ctl_inside), max(ctl_inside)] if ctl_inside else None,
++          'lifting': 'lifting a face transition Z_n -> Z_n+1 back to Delta leaves every point of the relative interior of face Z_n+1 possible: %s states for |Z|=0' % rel(())}
++    # A4: facets F_i = {m_i = 0} and boundary
++    fac = {}
++    for i in range(k):
++        on = V[:-1, i] == 0; stay = on & (V[1:, i] == 0)
++        ctl = [int((on & (np.roll(V[1:, i], -int(s)) == 0)).sum()) for s in vs]
++        sub = np.flatnonzero(on)
++        aa, naa = codes([tuple(V[t]) for t in sub]); bb, _ = codes([tuple(V[t + 1]) for t in sub])
++        Df = defect(aa, bb)[0] if len(sub) else 0
++        lv = np.flatnonzero(on & (V[1:, i] != 0))
++        fac['facet m_%d=0' % (i + 1)] = {'first_leaving(id_n,id_n+1,m_n,m_n+1)': [int(ids[lv[0]]), int(ids[lv[0] + 1]), V[lv[0]].tolist(), V[lv[0] + 1].tolist()] if len(lv) else None,'size_facet': n_simplex(k - 1, S), 'size_Delta': n_simplex(k, S), 'transitions_from_facet': int(on.sum()),
++                                         'stay_on_facet': int(stay.sum()), 'ctrl_stay_min_max': [min(ctl), max(ctl)] if ctl else None,
++                                         'restricted_dynamics_D': Df, 'restricted_keys_distinct': naa == len(sub)}
++    bnd = np.array([len(z) > 0 for z in Z])
++    st_b = bnd[:-1] & bnd[1:]
++    ctlb = [int((bnd[:-1] & np.roll(bnd[1:], -int(s))).sum()) for s in vs]
++    lb = np.flatnonzero(bnd[:-1] & ~bnd[1:])
++    A4 = {'facets': fac, 'boundary': {'first_leaving(id_n,id_n+1)': [int(ids[lb[0]]), int(ids[lb[0] + 1])] if len(lb) else None,'size_boundary': n_simplex(k, S) - comb(S - 1, k - 1), 'size_Delta': n_simplex(k, S),
++                                      'records_on_boundary': int(bnd.sum()), 'transitions_boundary_to_boundary': int(st_b.sum()),
++                                      'from_boundary': int(bnd[:-1].sum()), 'ctrl_min_max': [min(ctlb), max(ctlb)] if ctlb else None}}
++    return A3, A4
++
++
++# ---------------- A5 Minkowski ----------------
++def A5(g, st):
++    V = st_vec(st); n = len(V); h = g['h'].to_numpy(); ids = g['id'].to_numpy()
++    steps = [tuple((V[i + 1] - V[i]).tolist()) for i in range(n - 1)]
++    seen = set(); hits = 0; first = None
++    for i, v in enumerate(steps):
++        if v in seen:
++            hits += 1
++        elif first is None and i > 0:
++            first = {'id_n': int(ids[i]), 'id_n+1': int(ids[i + 1]), 'step': list(v), 'steps_seen_before': i}
++        seen.add(v)
++    half = [int(np.abs(np.array(v)).sum()) for v in steps]
++    S = st['NA'] - 1
++    # online radius ball m_n + ball(R_online)
++    inside = 0; sizes = []; fo = None
++    for i in range(1, n - 1):
++        r = max(half[:i])
++        if half[i] <= r:
++            inside += 1
++        elif fo is None:
++            fo = {'id_n': int(ids[i]), 'L1_step': half[i], 'online_radius': r}
++        sizes.append(ball(st, V[i], r))
++    vs = valid_shifts(n - 1)
++    ctl = [int(np.abs(np.roll(V[1:], -int(s), axis=0) - V[:-1]).sum(1).max()) for s in vs]
++    byh = {}
++    for hv in sorted(set(h[:-1].tolist())):
++        idx = [i for i in range(n - 1) if h[i] == hv]
++        byh[str(hv)] = {'transitions': len(idx), 'distinct_steps': len({steps[i] for i in idx}), 'max_L1_step': max(half[i] for i in idx)}
++    return {'transitions': n - 1, 'distinct_steps(minimal B covering all = the observed set)': len(set(steps)),
++            'S-S_size(all possible steps, in Lambda - Lambda, contains S - S)': n_steps(8, S),
++            'online_exact_step_reuse': {'steps_already_seen': hits, 'first_new_step': first},
++            'online_L1_ball': {'tested': n - 2, 'true_inside': inside, 'first_outside': fo,
++                               'candidate_size_min': min(sizes) if sizes else None, 'candidate_size_max': max(sizes) if sizes else None, 'before': omega(st)},
++            'in_sample_max_L1_step': max(half) if half else None, 'ctrl_shift_max_L1_min_max': [min(ctl), max(ctl)] if ctl else None,
++            'by_h': byh}
++
++
++# ---------------- A6 Gomory-Chvatal / cone & sublattice ----------------
++def A6(g, st):
++    from scipy.optimize import linprog
++    V = st_vec(st).astype(float); n = len(V); kk = V.shape[1]
++    res = {'GC_closure': 'Delta = {m >= 0, sum m = S} has integral vertices S e_i (and Delta^6 x [1,K] for type II), so P = P_I and the '
++                         'Gomory-Chvatal closure P\' satisfies P_I <= P\' <= P = P_I: P\' = P. No state and no step is removed. [proved]'}
++    steps = V[1:] - V[:-1]
++    if True:
++        dirs = []
++        for i in range(kk - 1):
++            e = np.zeros(kk); e[i] = 1; e[i + 1] = -1; dirs += [e, -e]
++    else:
++        dirs = []
++        for i in range(kk - 2):
++            e = np.zeros(kk); e[i] = 1; e[i + 1] = -1; dirs += [e, -e]
++        e = np.zeros(kk); e[-1] = 1; dirs += [e, -e]
++    def in_cone(P, v):
++        if len(P) == 0:
++            return False
++        r = linprog(np.zeros(len(P)), A_eq=P.T, b_eq=v, bounds=[(0, None)] * len(P), method='highs')
++        return r.status == 0
++    first_full = None
++    for t in range(1, n):
++        if all(in_cone(steps[:t], dv) for dv in dirs):
++            first_full = t; break
++    res['cone_of_steps'] = {'transitions': n - 1, 'first_prefix_length_whose_cone_is_the_whole_space': first_full,
++                            'meaning': 'from that prefix on, every later step lies in the cone of earlier steps: the cone gives no reduction'}
++    res['sublattice'] = 'see maps2/REPORT_maps2 and REPORT.md Q-B: the steps generate the full lattice (index 1) in every regime except S2; no proper sublattice'
++    return res
++
++
++summary = {}
++for s in regs:
++    g = regime(d, s); st = states(g)
++    r = {'regime': s, 'type': st['type'], 'N_A': st['NA'], 'K': st['K'], 'Omega': omega(st), 'transitions': len(g) - 1}
++    r['A1'] = A1(g, st)
++    r['A2'] = A2(g, st)
++    r['A5'] = A5(g, st)
++    r['A6'] = A6(g, st)
++    summary[s] = r
++    p = os.path.join(od, 'A_%s.json' % s); dump(r, p); print('OUT: ' + p, flush=True)
++    print(s, 'A1 beyond', r['A1']['cyclic_subgroups']['elements_whose_coverage_exceeds_every_shift_with_orbits_smaller_than_K'],
++          'A2 hits', r['A2']['any_exact_hit'], 'A5 reuse', r['A5']['online_exact_step_reuse']['steps_already_seen'],
++          'A6 cone', r['A6']['cone_of_steps']['first_prefix_length_whose_cone_is_the_whole_space'], flush=True)
+diff --git a/angel33/limit/maps4/code/b_maps.py b/angel33/limit/maps4/code/b_maps.py
+new file mode 100644
+index 0000000..607da07
+--- /dev/null
++++ b/angel33/limit/maps4/code/b_maps.py
+@@ -0,0 +1,313 @@
++"""b_maps.py REGIMES|all -- maps B7-B21 (BRIEF_maps3, section B), each as a FORWARD question:
++candidate-set size for n+1 before/after, is the true n+1 always inside (else first counterexample), cyclic-shift control.
++Infeasible enumerations are stated with their size (Bell numbers) and replaced by a stated sub-family; see LOG.md."""
++import sys, os, itertools, collections
++from math import comb, gcd
++from fractions import Fraction
++import numpy as np
++from common import load, regime, dump, OUT, REGIMES
++from engine import codes, defect, zero_shifts, valid_shifts
++from states import states
++from fwd import count_ball, n_simplex
++
++regs = REGIMES if sys.argv[1:] == ['all'] else sys.argv[1:]
++d = load()
++od = os.path.join(OUT, 'B'); os.makedirs(od, exist_ok=True)
++BELL = [1, 1, 2, 5, 15, 52, 203, 877, 4140, 21147, 115975]
++
++
++def omega(st):
++    return st['S_size']
++
++
++def svec(st):
++    return st['m']
++
++
++def dtest(key, tgt, ids):
++    a, na = codes(key); b, nb = codes(tgt); D, nc = defect(a, b); N = len(a)
++    e = {'transitions': N, 'classes': na, 'target_values': nb, 'D': D}
++    if D:
++        seen = {}
++        for i, (k, t) in enumerate(zip(key, tgt)):
++            if k in seen and tgt[seen[k]] != t:
++                e['counterexample'] = {'pair1': [int(ids[seen[k]]), int(ids[seen[k] + 1])], 'pair2': [int(ids[i]), int(ids[i + 1])], 'key': str(k),
++                                       'targets': [str(tgt[seen[k]]), str(t)]}
++                break
++            seen.setdefault(k, i)
++        e['verdict'] = 'refuted'
++    else:
++        zs, nv = zero_shifts(a, b)
++        e.update(ctrl_zero_shifts=zs, ctrl_valid_shifts=nv)
++        e['verdict'] = ('undecidable: injective key' if na == N else ('undecidable: no valid shift' if nv == 0 else
++                        ('undecidable: split closure (%d/%d shifts)' % (zs, nv) if zs else ('undecidable: counting bound' if N - na < nb else 'proven_on_data'))))
++    return e
++
++
++def set_partitions(n):
++    """restricted growth strings of length n"""
++    def rec(i, a, m):
++        if i == n:
++            yield tuple(a); return
++        for v in range(m + 2):
++            a.append(v); yield from rec(i + 1, a, max(m, v)); a.pop()
++    if n == 0:
++        yield (); return
++    yield from rec(1, [0], 0)
++
++
++def box_count(S, lo, hi):
++    """# m in Z^k, sum m = S, lo <= m <= hi (DP)"""
++    dp = np.zeros(S + 1, dtype=object); dp[0] = 1
++    for l, h_ in zip(lo, hi):
++        nd = np.zeros(S + 1, dtype=object)
++        for v in range(int(l), int(min(h_, S)) + 1):
++            nd[v:] += dp[:S + 1 - v]
++        dp = nd
++    return int(dp[S])
++
++
++def run(s):
++    g = regime(d, s); st = states(g); n = len(g); T = n - 1
++    ids = g['id'].to_numpy(); phi = g['phi'].to_numpy(); h = g['h'].to_numpy(); cls = g['cls'].to_numpy()
++    C = st['C']; j = st['j']; X = st['X']; V = svec(st); K = st['K']; NA = st['NA']; typ = st['type']
++    vs = valid_shifts(T)
++    r = {'regime': s, 'type': typ, 'N_A': NA, 'K': K, 'transitions': T, 'Omega': omega(st)}
++    tim = list(zip(phi[:-1].tolist(), h[:-1].tolist(), cls[:-1].tolist()))
++    # ---- B7 time monoid action
++    tl = int(((phi[:-1] + h[:-1]) % 7 == phi[1:]).sum())
++    keyh = [(int(a), tuple(v)) for a, v in zip(h[:-1], V[:-1].tolist())]
++    tau = dtest(keyh, [tuple(v) for v in V[1:].tolist()], ids)
++    # composition law testable triples: n with (h_n=a, h_n+1=b) and some n' with h_n'=a+b and s_n' = s_n
++    idx = {}
++    for i in range(T):
++        idx.setdefault((int(h[i]), tuple(V[i])), []).append(i)
++    testable = sum(1 for i in range(T - 1) if (int(h[i] + h[i + 1]), tuple(V[i])) in idx)
++    r['B7'] = {'time_coordinate': {'tau_h(phi)=phi+h mod 7': '%d/%d' % (tl, T), 'law tau_(a+b)=tau_a o tau_b': 'proved: (phi+a)+b = phi+(a+b) mod 7'},
++               'content (h_n, s_n) -> s_n+1': tau, 'composition_law_testable_triples_on_content': testable,
++               'forward': {'before': omega(st), 'after': 'phi: 7 -> 1 ; content: %d (no reduction)' % omega(st)}}
++    # ---- B8 contraction (all pairs, pooled and by h)
++    def lip(groups, metric):
++        worst = Fraction(0); arg = None; viol = 0; pairs = 0
++        for idxs in groups:
++            idxs = np.array(idxs)
++            if len(idxs) < 2:
++                continue
++            A = V[idxs]; B = V[idxs + 1]
++            DA = A[:, None, :] - A[None, :, :]; DB = B[:, None, :] - B[None, :, :]
++            if metric == 'L1':
++                a_, b_ = np.abs(DA).sum(2), np.abs(DB).sum(2)
++            elif metric == 'Linf':
++                a_, b_ = np.abs(DA).max(2), np.abs(DB).max(2)
++            else:
++                a_, b_ = (DA * DA).sum(2), (DB * DB).sum(2)
++            iu = np.triu_indices(len(idxs), 1); a_, b_ = a_[iu], b_[iu]
++            pairs += len(a_); viol += int((b_ > a_).sum())
++            pos = a_ > 0
++            if pos.any():
++                q = int(np.argmax(np.where(pos, b_ / np.where(pos, a_, 1), -1)))
++                fr = Fraction(int(b_[q]), int(a_[q]))
++                if fr > worst:
++                    worst = fr; arg = [int(ids[idxs[iu[0][q]]]), int(ids[idxs[iu[1][q]]]), int(a_[q]), int(b_[q])]
++        return {'pairs': pairs, 'pairs_with_d_out>d_in': viol, 'L_data': str(worst) if metric != 'L2sq' else 'L^2=' + str(worst), 'attained(id_n,id_n\',d_in,d_out)': arg}
++    byh = collections.defaultdict(list)
++    for i in range(T):
++        byh[int(h[i])].append(i)
++    r['B8'] = {m_: {'pooled': lip([list(range(T))], m_), 'by_h': lip(list(byh.values()), m_)} for m_ in ('L1', 'Linf', 'L2sq')}
++    r['B8']['verdict'] = 'refuted (contraction needs L<1; data L >= %s in L1)' % r['B8']['L1']['by_h']['L_data'] if r['B8']['L1']['by_h']['pairs_with_d_out>d_in'] else 'undecidable: %d pairs' % r['B8']['L1']['by_h']['pairs']
++    # ---- B9 closure operators: box closure (counted exactly) and convex-hull closure (membership by LP)
++    from scipy.optimize import linprog
++    S = int(V[0].sum())
++    inside_box = 0; sizes = []; first = None
++    for i in range(1, T):
++        lo = V[:i + 1].min(0); hi = V[:i + 1].max(0)
++        tgt = V[i + 1]
++        ok = bool(((tgt >= lo) & (tgt <= hi)).all())
++        inside_box += ok
++        if not ok and first is None:
++            first = {'id_n+1': int(ids[i + 1]), 'state': tgt.tolist(), 'box_lo': lo.tolist(), 'box_hi': hi.tolist()}
++        sizes.append(box_count(S, lo, hi))  # counted in Lambda (superset of S)
++    LO = np.minimum.accumulate(V, axis=0); HI = np.maximum.accumulate(V, axis=0)
++    ctl_box = []
++    ii = np.arange(1, T)
++    for sft in vs:
++        tg = V[(ii + 1 + int(sft)) % n]
++        ctl_box.append(int(((tg >= LO[ii]) & (tg <= HI[ii])).all(1).sum()))
++    hull_in = 0; hull_first = None
++    for i in range(1, T):
++        P = V[:i + 1].astype(float)
++        res = linprog(np.zeros(len(P)), A_eq=np.r_[P.T, np.ones((1, len(P)))], b_eq=np.r_[V[i + 1].astype(float), 1.0],
++                      bounds=[(0, None)] * len(P), method='highs')
++        if res.status == 0:
++            hull_in += 1
++        elif hull_first is None:
++            hull_first = int(ids[i + 1])
++    r['B9'] = {'box_closure(online)': {'tested': T - 1, 'true_inside': inside_box, 'first_outside': first, 'before': omega(st),
++                                       'after_min': min(sizes) if sizes else None, 'after_max': max(sizes) if sizes else None,
++                                       'after_last': sizes[-1] if sizes else None, 'ctrl_inside_min_max': [min(ctl_box), max(ctl_box)] if ctl_box else None},
++               'convex_hull_closure(online)': {'tested': T - 1, 'true_inside': hull_in, 'first_outside_id': hull_first},
++               'axioms': 'box(X) and conv(X) are extensive, monotone and idempotent [proved]'}
++    # ---- B10 canonical quotient
++    r['B10'] = {'state_quotient': dtest([tuple(v) for v in V[:-1].tolist()], [tuple(v) for v in V[1:].tolist()], ids),
++                'observation_quotients': 'the data form a path of %d records; two records are congruent only if the observation sequences from them are equal to the end; all suffix lengths differ, so the coarsest congruence compatible with any non-constant observation separates every record (blocks = %d) [proved]' % (n, n)}
++    # ---- B11 partitions
++    b11 = {}
++    if K <= 10:
++        parts = list(set_partitions(K)); fam = 'all set partitions of [K] (Bell(%d) = %d)' % (K, len(parts))
++    else:
++        parts = []
++        for q in range(2, K):
++            parts.append(tuple(c % q for c in range(K)))
++        for t1 in range(1, K):
++            parts.append(tuple(0 if c < t1 else 1 for c in range(K)))
++        for t1 in range(1, K):
++            for t2 in range(t1 + 1, K):
++                parts.append(tuple(0 if c < t1 else (1 if c < t2 else 2) for c in range(K)))
++        fam = 'Bell(%d) is infeasible (Bell(39) > 7e33); sub-family: residues mod q (q=2..K-1), all 2- and 3-block interval partitions: %d partitions' % (K, len(parts))
++    cnt = collections.Counter(); proven = []
++    for P in parts:
++        nb = len(set(P))
++        if nb < 2 or nb == K:
++            continue
++        key = [P[c - 1] for c in C[:-1]]; tg = [P[c - 1] for c in C[1:]]
++        e1 = dtest(key, tg, ids); e2 = dtest([(a,) + t for a, t in zip(key, tim)], tg, ids)
++        cnt[e1['verdict'].split(':')[0]] += 1; cnt['with_time ' + e2['verdict'].split(':')[0]] += 1
++        if e1['verdict'] == 'proven_on_data' or e2['verdict'] == 'proven_on_data':
++            proven.append(P)
++    b11['C'] = {'family': fam, 'tested_nontrivial': sum(v for k_, v in cnt.items() if not k_.startswith('with_time')), 'verdict_counts': dict(cnt), 'proven': proven[:20]}
++    cnt = collections.Counter(); proven = []
++    for P in set_partitions(7):
++        if len(set(P)) < 2 or len(set(P)) == 7:
++            continue
++        key = [P[v] for v in j[:-1]]; tg = [P[v] for v in j[1:]]
++        e1 = dtest(key, tg, ids); cnt[e1['verdict'].split(':')[0]] += 1
++        if e1['verdict'] == 'proven_on_data':
++            proven.append(P)
++    b11['j'] = {'family': 'all set partitions of {0..6} (Bell(7)=877)', 'verdict_counts': dict(cnt), 'proven': proven}
++    cnt = collections.Counter(); ex = None
++    for t in range(1, NA):
++        low = (X <= t).sum(1)
++        e1 = dtest(list(low[:-1]), list(low[1:]), ids); cnt[e1['verdict'].split(':')[0]] += 1
++        if ex is None and 'counterexample' in e1:
++            ex = {'threshold': t, **e1['counterexample']}
++    b11['x_threshold_counts'] = {'family': '#{x_i <= t}, t = 1..N_A-1', 'verdict_counts': dict(cnt), 'example_counterexample': ex}
++    r['B11'] = b11
++    # ---- B12 monotone maps (Gale order on x, lexicographic order on x, majorization on m, order on C)
++    def mono(le, name):
++        comp = viol = 0; ex = None
++        for a in range(T):
++            for b in range(T):
++                if a != b and le(a, b):
++                    comp += 1
++                    if not le(a + 1, b + 1) if (a + 1 < n and b + 1 < n) else False:
++                        viol += 1
++                        if ex is None:
++                            ex = [int(ids[a]), int(ids[a + 1]), int(ids[b]), int(ids[b + 1])]
++        return {'order': name, 'comparable_pairs': comp, 'violations': viol, 'counterexample(n,n+1,n\',n\'+1)': ex}
++    M = st['m'] if typ == 'I' else st['mx']
++    Ms = -np.sort(-M, axis=1); Pm = np.cumsum(Ms, axis=1)
++    lexkey = [tuple(x) for x in X.tolist()]
++    r['B12'] = [mono(lambda a, b: bool((X[a] <= X[b]).all()), 'Gale (componentwise on sorted x)'),
++                mono(lambda a, b: lexkey[a] < lexkey[b], 'lexicographic on x'),
++                mono(lambda a, b: bool((Pm[a] <= Pm[b]).all()) and not (Pm[a] == Pm[b]).all(), 'majorization on m (m_a strictly majorized by m_b)'),
++                mono(lambda a, b: C[a] < C[b], 'order on C')]
++    # ---- B13/B14/B15 automata
++    sig = list(zip(phi[1:].tolist(), h[:-1].tolist(), cls[1:].tolist()))
++    outC = C[1:].tolist()
++    per = collections.defaultdict(set)
++    for a_, o in zip(sig, outC):
++        per[a_].add(o)
++    lb = max(len(v) for v in per.values()) if per else 0
++    ctl_lb = []
++    for sft in vs:
++        pp = collections.defaultdict(set)
++        for a_, o in zip(sig, np.roll(np.array(outC), -int(sft)).tolist()):
++            pp[a_].add(o)
++        ctl_lb.append(max(len(v) for v in pp.values()))
++    auto = {'input_alphabet_used': len(per), 'output': 'C_{n+1}', 'lower_bound_states(max_sigma #outputs)': lb, 'upper_bound_states(path machine)': T,
++            'ctrl_lower_bound_min_max': [min(ctl_lb), max(ctl_lb)] if ctl_lb else None}
++    if len(per) == 1:
++        seq = outC
++        best = None
++        for p in range(1, len(seq) + 1):
++            n0 = len(seq) - p
++            while n0 > 0 and n0 - 1 + p < len(seq) and seq[n0 - 1] == seq[n0 - 1 + p]:
++                n0 -= 1
++            q = n0 + p
++            if best is None or q < best[0]:
++                best = (q, n0, p)
++        auto['autonomous_exact_minimum_states'] = {'states': best[0], 'preperiod': best[1], 'period': best[2], 'sequence_length': len(seq)}
++    r['B13'] = auto
++    r['B14'] = {'lambda(q,sigma)=C_{n+1} needs at least %d states (same bound as B13)' % lb: True,
++                'forward': 'with q states fitted to the past, the output for a new (state,input) is unconstrained: no reduction of C_{n+1} (%d values)' % K}
++    r['B15'] = {'homomorphism_to_smaller_automaton': 'a homomorphism onto a smaller automaton is a congruence of the data automaton; by B10 the only congruence on the record path separating outputs is the identity, and by B11 no non-trivial partition of C or j is a congruence (see verdict counts)'}
++    # ---- B17 retraction / absorbing subset
++    jmax = int(j.max())
++    if typ == 'II':
++        A_size = sum(comb(c - 1, t) * comb(NA - c + 1, 6 - t) for c in range(1, K + 1) for t in range(0, jmax + 1))
++        D_size = comb(NA, 6) * K  # counted in D = {(x, C)} (the bound is a statement on (x, C))
++    else:
++        A_size = D_size = omega(st)
++    vs_ok = [bool((np.roll(j, -int(sft)) <= jmax).all()) for sft in vs]
++    r['B17'] = {'A = {states with j <= %d}' % jmax: {'size_A(in D)': A_size, 'size_Omega': D_size, 'excluded': D_size - A_size,
++                                                    'orbit_enters_at_record_1_and_stays': bool((j <= jmax).all()),
++                                                    'ctrl_shifts_also_inside': '%d/%d' % (sum(vs_ok), len(vs_ok))},
++                'note': 'type I: j takes all values 0..6, so A = Omega (no proper subset); type II: the static bound j <= jmax (C <= x_(jmax+1)) is a proper subset, holds for every record, and equally for every shifted sequence (it is a property of each record, not of the transition)'}
++    # ---- B18 lattice endomorphism (meet/join in Gale order on x)
++    pos = {tuple(x): i for i, x in enumerate(X.tolist()[:-1])}
++    test = 0; bad = 0
++    for a in range(T):
++        for b in range(a + 1, T):
++            jn = tuple(np.maximum(X[a], X[b]).tolist())
++            if jn in pos:
++                test += 1
++                c = pos[jn]
++                if tuple(np.maximum(X[a + 1], X[b + 1]).tolist()) != tuple(X[c + 1].tolist()):
++                    bad += 1
++    r['B18'] = {'join_preservation_testable_triples': test, 'violations': bad,
++                'necessary_condition': 'a lattice endomorphism is monotone in the Gale order; see B12 (violations there refute it)'}
++    # ---- B19 band / idempotent resets
++    yr = g['date'].str[:4].astype(int).to_numpy()
++    firsts = [i for i in range(1, n) if yr[i] != yr[i - 1]]
++    yynn = [i for i in firsts if ids[i] >= 6800 and ids[i] % 100 == 1]
++    r['B19'] = {'year_reset_on_id(YYNN period)': '%d of %d year-first records have id = YY01 (e(e(id)) = e(id): idempotent) [proved on id]' % (len(yynn), len(firsts)),
++                'content_at_reset': {'year_first_records': len(firsts), 'distinct_x_among_them': len({tuple(X[i]) for i in firsts}),
++                                     'distinct_C_among_them': len({int(C[i]) for i in firsts})},
++                'verdict': 'reset acts on the index (id) only; it fixes no content value'}
++    # ---- B20 interior/kernel operator via the fibres of f = j
++    hist = set(); inside_cl = 0; inside_int = 0
++    for i in range(T):
++        if int(j[i + 1]) in hist:
++            inside_cl += 1
++        hist.add(int(j[i + 1]))
++    r['B20'] = {'f = j; f*f_* (closure) candidate = states whose j occurred before': {'tested': T, 'true_inside': inside_cl, 'candidate_fraction': 'the union of fibres of all j values seen: = Omega once all j values appeared'},
++                'interior k(H) = {s : f^-1(f(s)) subset of H}, H = past states': {'size': 0, 'reason': 'every fibre f^-1(j) has more than %d states while H has at most %d', 'true_inside': 0}}
++    r['B20']['interior k(H) = {s : f^-1(f(s)) subset of H}, H = past states']['reason'] %= (T, T)
++    # ---- B21 quantale of time shifts
++    r['B21'] = {'tensor t (x) phi = phi + t mod 7 on subsets of Z_7': 'distributes over unions (image of a union = union of images) [proved]; phi_{n+1} = h_n (x) phi_n: %d/%d' % (tl, T),
++                'residual phi \\ Y = largest Z with t(x)Z <= Y = Y - t': 'exists for every t (translation is invertible) [proved]',
++                'absorbing element': 'empty set (bottom): t (x) {} = {} [proved]; it carries no record',
++                'content': 'a quantale morphism on content must be monotone; refuted through B12'}
++    # ---- B16 handled in summary (needs two regimes)
++    return r
++
++
++summary = {}
++for s in regs:
++    r = run(s); summary[s] = r
++    p = os.path.join(od, 'B_%s.json' % s); dump(r, p); print('OUT: ' + p, flush=True)
++    print(s, 'B7', r['B7']['content (h_n, s_n) -> s_n+1']['verdict'], 'B8', r['B8']['verdict'][:40], 'B9 box', r['B9']['box_closure(online)']['true_inside'], 'hull', r['B9']['convex_hull_closure(online)']['true_inside'],
++          'B11C', r['B11']['C']['verdict_counts'], 'B11j', r['B11']['j']['verdict_counts'], 'B12', [(m['violations'], m['comparable_pairs']) for m in r['B12']], 'B13', r['B13']['lower_bound_states(max_sigma #outputs)'], flush=True)
++if regs == REGIMES:
++    bd = {}
++    for s1, s2 in zip(REGIMES[:-1], REGIMES[1:]):
++        g1, g2 = regime(d, s1), regime(d, s2)
++        bd['%s->%s' % (s1, s2)] = {'id_last_first': [int(g1['id'].iloc[-1]), int(g2['id'].iloc[0])], 'id_diff': int(g2['id'].iloc[0] - g1['id'].iloc[-1]),
++                                   'days': int(g2['t'].iloc[0] - g1['t'].iloc[-1]), 'phi_last_first': [int(g1['phi'].iloc[-1]), int(g2['phi'].iloc[0])],
++                                   'N_A': [int(g1['NA'].iloc[0]), int(g2['NA'].iloc[0])], 'K': [int(g1['K'].iloc[0]), int(g2['K'].iloc[0])],
++                                   'C_last_first': [int(g1['C'].iloc[-1]), int(g2['C'].iloc[0])],
++                                   'x_last': g1[['x1', 'x2', 'x3', 'x4', 'x5', 'x6']].iloc[-1].tolist(), 'x_first': g2[['x1', 'x2', 'x3', 'x4', 'x5', 'x6']].iloc[0].tolist(),
++                                   'common_x_values': len(set(g1[['x1', 'x2', 'x3', 'x4', 'x5', 'x6']].iloc[-1].tolist()) & set(g2[['x1', 'x2', 'x3', 'x4', 'x5', 'x6']].iloc[0].tolist()))}
++    p = os.path.join(od, 'B16_boundaries.json')
++    dump({'boundaries': bd, 'epimorphism': 'any surjection pi:[K_t] ->> [K_t+1] or Omega_t ->> Omega_t+1 can be chosen to send the last record to the first (one pair per boundary): existence is trivial [proved], uniqueness/information undecidable (1 pair per boundary); coordinate maps between the simplices: see maps2/out/m1/m1_boundaries.json'}, p)
++    print('OUT: ' + p)
+diff --git a/angel33/limit/maps4/code/cone_test.py b/angel33/limit/maps4/code/cone_test.py
+new file mode 100644
+index 0000000..2b40af9
+--- /dev/null
++++ b/angel33/limit/maps4/code/cone_test.py
+@@ -0,0 +1,88 @@
++"""cone_test.py REGIMES|all -- U2/U16/A6/F_h: the system's step cones C(phi_n -> phi_{n+1} | floor(h/7)) (comparison_v6/other/4_time_layer_v6.py
++sec. 4.8-4.10) per regime: (1) in-sample (the system's own construction: cone of ALL steps of the class, threshold M >= 8), whole space or
++proper, inequalities, other steps outside, Theta candidate counts; (2) FORWARD (online): for each transition of a class, the cone of the
++class's EARLIER steps (only when >= 8 earlier steps, the system threshold) must contain v_n; candidate count for m_{n+1} = #{m' in S :
++m' - m_n in cone}; (3) control: the same online cone tested on the steps v_{n+s} of every valid cyclic shift."""
++import sys, os, collections, json
++import numpy as np
++from common import load, regime, dump, OUT, REGIMES
++from engine import valid_shifts
++from sysstate import sysstate, label, S_iter
++from cones import whole, hrep, contains
++
++regs = REGIMES if sys.argv[1:] == ['all'] else sys.argv[1:]
++d = load()
++od = os.path.join(OUT, 'cones'); os.makedirs(od, exist_ok=True)
++TH = 8
++
++for s in regs:
++    g = regime(d, s); st = sysstate(g); n = len(g); T = n - 1
++    V = np.diff(st['m'], axis=0); V7 = V[:, :7]
++    assert (V.sum(1) == 0).all()
++    byc = collections.defaultdict(list)
++    for i, c in enumerate(st['cls']):
++        byc[c].append(i)
++    S = None
++    def Sblocks():
++        return S_iter(st['NA'], st['K'], st['type'])
++    def count_cands(i, ineq, eqs):
++        """#{m' in S : m' - m_i in cone}"""
++        tot = 0
++        mi7 = st['m'][i, :7]
++        for Sb in Sblocks():
++            D7 = Sb[:, :7] - mi7
++            tot += int(contains(ineq, eqs, D7).sum())
++        return tot
++    res = {'regime': s, 'type': st['type'], 'S_size': st['S_size'], 'transitions': T, 'classes': {}}
++    # (1) in-sample
++    for c, idx in sorted(byc.items(), key=lambda kv: -len(kv[1])):
++        e = {'label': label(c), 'M': len(idx)}
++        G = V7[idx]
++        e['affdim'] = int(np.linalg.matrix_rank(G.astype(float)))
++        if len(idx) >= TH:
++            if whole(G):
++                e['cone'] = 'whole V_0'
++            else:
++                ineq, eqs = hrep(G)
++                outside = int((~contains(ineq, eqs, V7)).sum())
++                e.update(cone='proper', inequalities=len(ineq), equations=len(eqs), steps_outside=outside, H=[ineq, eqs])
++                sizes = [count_cands(i, ineq, eqs) for i in idx]
++                e['Theta_in_sample_candidates_min_max'] = [min(sizes), max(sizes)]
++                e['Theta_in_sample_true_inside'] = int(contains(ineq, eqs, V7[idx]).sum())
++        else:
++            e['cone'] = 'below threshold (M < 8)'
++        res['classes'][e['label']] = e
++    # (2) online forward + (3) control
++    fw = {'tested': 0, 'inside': 0, 'whole_space_cases': 0, 'proper_cases': 0, 'first_outside': None, 'cand_min': None, 'cand_max': None,
++          'ctrl_inside_rate_by_shift': None}
++    vs = valid_shifts(T)
++    ctl = np.zeros(len(vs), dtype=np.int64); ctl_tested = 0
++    cache = {}
++    for c, idx in byc.items():
++        for pos_, i in enumerate(idx):
++            if pos_ < TH:
++                continue
++            G = V7[idx[:pos_]]
++            fw['tested'] += 1
++            key = (c, pos_)
++            if whole(G):
++                fw['whole_space_cases'] += 1; fw['inside'] += 1
++                ctl += 1; ctl_tested += 1
++                sz = st['S_size']
++            else:
++                ineq, eqs = hrep(G)
++                fw['proper_cases'] += 1
++                ok = bool(contains(ineq, eqs, V7[i:i + 1])[0])
++                fw['inside'] += ok
++                if not ok and fw['first_outside'] is None:
++                    fw['first_outside'] = {'class': label(c), 'id_n': int(st['ids'][i]), 'id_n+1': int(st['ids'][i + 1]), 'v_n': V[i].tolist(),
++                                           'earlier_class_steps': pos_, 'inequalities': len(ineq), 'equations': len(eqs)}
++                tg = V7[(i + vs) % T]
++                ctl += contains(ineq, eqs, tg).astype(np.int64); ctl_tested += 1
++                sz = count_cands(i, ineq, eqs)
++            fw['cand_min'] = sz if fw['cand_min'] is None else min(fw['cand_min'], sz)
++            fw['cand_max'] = sz if fw['cand_max'] is None else max(fw['cand_max'], sz)
++    fw['ctrl_inside_min_max_over_shifts'] = [int(ctl.min()), int(ctl.max())] if len(vs) and ctl_tested else None
++    res['forward_online'] = fw
++    p = os.path.join(od, 'cones_%s.json' % s); dump(res, p); print('OUT: ' + p, flush=True)
++    print(s, {k: (v['M'], v.get('cone'), v.get('inequalities'), v.get('steps_outside'), v.get('Theta_in_sample_candidates_min_max')) for k, v in res['classes'].items() if v['M'] >= TH}, fw, flush=True)
+diff --git a/angel33/limit/maps4/code/cones.py b/angel33/limit/maps4/code/cones.py
+new file mode 100644
+index 0000000..518f15e
+--- /dev/null
++++ b/angel33/limit/maps4/code/cones.py
+@@ -0,0 +1,106 @@
++"""cones.py -- exact H-representation of the cone generated by integer vectors G in R^7 (V_0 coordinates v_0..v_6, v_7 = -sum).
++whole(G): the cone is all of R^7 iff +-e_i are in it (LP feasibility, scipy HiGHS) -- the system's test (investigation8_v4 10_steps).
++hrep(G): rank r = rank(G). Equations = integer basis of the orthogonal complement of span(G). Inside span(G): Qhull proposes facets of
++conv({0} u {g/|g|_1}), each proposal re-derived exactly as the integer normal of >= r-1 independent generators with all generators on one
++side; the result is checked: every generator satisfies all inequalities, and every inequality is tight on r-1 independent generators."""
++import itertools
++from fractions import Fraction
++import numpy as np
++
++
++def nullspace_int(rows, n):
++    A = [[Fraction(int(x)) for x in r] for r in rows]; piv = []; r = 0
++    for c in range(n):
++        p = next((i for i in range(r, len(A)) if A[i][c] != 0), None)
++        if p is None: continue
++        A[r], A[p] = A[p], A[r]; A[r] = [x / A[r][c] for x in A[r]]
++        for i in range(len(A)):
++            if i != r and A[i][c] != 0: A[i] = [x - A[i][c] * y for x, y in zip(A[i], A[r])]
++        piv.append(c); r += 1
++    out = []
++    for f in [c for c in range(n) if c not in piv]:
++        v = [Fraction(0)] * n; v[f] = Fraction(1)
++        for i, c in enumerate(piv): v[c] = -A[i][f]
++        den = int(np.lcm.reduce([x.denominator for x in v])); w = [int(x * den) for x in v]
++        g = int(np.gcd.reduce([abs(x) for x in w if x])); out.append([x // g for x in w])
++    return out
++
++
++def whole(G):
++    from scipy.optimize import linprog
++    G = np.asarray(G, float)
++    if len(G) == 0:
++        return False
++    for i in range(7):
++        for s in (1, -1):
++            e = np.zeros(7); e[i] = s
++            r = linprog(np.zeros(len(G)), A_eq=G.T, b_eq=e, bounds=[(0, None)] * len(G), method='highs')
++            if r.status != 0:
++                return False
++    return True
++
++
++def hrep(G):
++    """returns (ineq rows a with a.v >= 0, eq rows e with e.v = 0), exact integers; None if not resolvable"""
++    G = np.asarray(G, dtype=np.int64)
++    r = int(np.linalg.matrix_rank(G.astype(float)))
++    eqs = nullspace_int(G.tolist(), 7) if r < 7 else []
++    # basis of span(G) to work in r dimensions
++    if r < 7:
++        Bs = []
++        for g in G.tolist():
++            if int(np.linalg.matrix_rank(np.array(Bs + [g], float))) > len(Bs):
++                Bs.append(g)
++        Bm = np.array(Bs, float)
++        coords = np.linalg.lstsq(Bm.T, G.T.astype(float), rcond=None)[0].T  # r-dim coordinates
++    else:
++        coords = G.astype(float)
++    ineqs = set()
++    if r == 1:
++        # half-line or line
++        pass
++    pts = np.r_[np.zeros((1, r)), coords / np.abs(G).sum(1, keepdims=True)]
++    cand_sets = []
++    if r >= 2 and len(G) >= r:
++        try:
++            from scipy.spatial import ConvexHull
++            hull = ConvexHull(pts, qhull_options='QJ' if len(pts) < r + 2 else '')
++            for eq in hull.equations:
++                if abs(eq[-1]) < 1e-9:
++                    on = [i for i in range(len(G)) if abs(coords[i] @ eq[:-1] / np.abs(G[i]).sum()) < 1e-9]
++                    cand_sets.append(on)
++        except Exception:
++            pass
++        if not cand_sets and len(G) <= 16:
++            cand_sets = [list(c) for c in itertools.combinations(range(len(G)), r - 1)]
++    for on in cand_sets:
++        sub = G[on].tolist()
++        if int(np.linalg.matrix_rank(np.array(sub, float))) < r - 1:
++            continue
++        ns = nullspace_int(sub + eqs, 7)
++        if len(ns) != 1:
++            continue
++        a = np.array(ns[0], dtype=np.int64)
++        vals = G @ a
++        if (vals >= 0).all() and (vals > 0).any():
++            ineqs.add(tuple(a.tolist()))
++        elif (vals <= 0).all() and (vals < 0).any():
++            ineqs.add(tuple((-a).tolist()))
++    ineqs = sorted(ineqs)
++    # checks
++    for a in ineqs:
++        on = [g for g in G.tolist() if np.dot(a, g) == 0]
++        assert int(np.linalg.matrix_rank(np.array(on + eqs, float))) == 6 if on else False, 'not a facet'
++    assert all((G @ np.array(a) >= 0).all() for a in ineqs)
++    assert all((G @ np.array(e) == 0).all() for e in eqs)
++    return [list(a) for a in ineqs], eqs
++
++
++def contains(ineq, eqs, V):
++    V = np.asarray(V, dtype=np.int64)
++    ok = np.ones(len(V), bool)
++    if ineq:
++        ok &= (V @ np.array(ineq, dtype=np.int64).T >= 0).all(1)
++    if eqs:
++        ok &= (V @ np.array(eqs, dtype=np.int64).T == 0).all(1)
++    return ok
+diff --git a/angel33/limit/maps4/code/faces_test.py b/angel33/limit/maps4/code/faces_test.py
+new file mode 100644
+index 0000000..a208026
+--- /dev/null
++++ b/angel33/limit/maps4/code/faces_test.py
+@@ -0,0 +1,139 @@
++"""faces_test.py REGIMES|all -- U3, U5, U13, A3, A4, M1 with the system's polytope P (out/P) and T(m_n) (tight inequalities).
++U3: d(m_n) = 7 - rank(A_T) < 7 iff T(m_n) != {} (proof: rank(A_empty) = 0).  U5/U13: when T(m_n) != {}, is v_n tangent to the face
++sigma = {m in P : A_T m = b_T}, i.e. does m_{n+1} stay on sigma?  Candidate set if the restriction held: S cap sigma (exact count).
++A3/M1(b): face of m_n -> face of m_{n+1} (exact tight sets T): determination D, contradiction pair, online candidate faces, control.
++A4: every inequality (facet) of P: transitions from the facet, staying on it, control, first leaving.  M1(a): m^x_n -> m^x_{n+1}."""
++import sys, os, collections
++from math import comb
++import numpy as np
++from common import load, regime, dump, OUT, REGIMES
++from engine import codes, defect, zero_shifts, valid_shifts
++from sysstate import sysstate, S_iter
++
++regs = REGIMES if sys.argv[1:] == ['all'] else sys.argv[1:]
++d = load()
++od = os.path.join(OUT, 'faces'); os.makedirs(od, exist_ok=True)
++
++
++def face_counts(st):
++    """exact number of points of S whose tight set is exactly Z, for every Z (dict frozenset -> count)"""
++    A8, b = st['A8'], st['b']; nf = len(b)
++    if st['type'] == 'I':
++        NA = st['NA']; out = {}
++        # facets: 0: m0>=0, 1..6: m_k>=1, 7: m7>=0 ; exact tight set Z: coordinates in Z at their bound, others strictly above
++        import itertools
++        for r in range(0, 8):
++            for Z in itertools.combinations(range(8), r):
++                f = 8 - r
++                out[frozenset(Z)] = comb(NA - 8, f - 1) if f >= 1 and NA - 8 >= f - 1 else 0
++        return out
++    cnt = collections.Counter()
++    for Sb in S_iter(st['NA'], st['K'], st['type']):
++        for s0 in range(0, len(Sb), 1_000_000):
++            blk = Sb[s0:s0 + 1_000_000]
++            tight = (blk @ A8.T) == b
++            keys = np.packbits(tight, axis=1)
++            u, c = np.unique(keys, axis=0, return_counts=True)
++            for kk, cc in zip(u, c):
++                bits = np.unpackbits(kk)[:nf]
++                cnt[frozenset(np.flatnonzero(bits).tolist())] += int(cc)
++    return dict(cnt)
++
++
++def on_face_count(fc, T):
++    """# points of S on the face {A_T m = b_T}: tight set contains T"""
++    return sum(c for Z, c in fc.items() if T <= Z)
++
++
++for s in regs:
++    g = regime(d, s); st = sysstate(g); n = len(g); T_ = st['T']; ids = st['ids']; Nt = n - 1
++    vs = valid_shifts(Nt)
++    fc = face_counts(st)
++    assert sum(fc.values()) == st['S_size'], (sum(fc.values()), st['S_size'])
++    r = {'regime': s, 'type': st['type'], 'facets_of_P': int(len(st['b'])), 'S_size': st['S_size']}
++    dims = collections.Counter(st['dim'].tolist())
++    r['U3'] = {'face_dimension_distribution': {int(k): int(v) for k, v in sorted(dims.items())},
++               'records_with_T_empty(dim 7)': int(sum(1 for t in T_ if not t)),
++               'd<7_iff_T_nonempty_checked_on_all_records': all((st['dim'][i] < 7) == bool(T_[i]) for i in range(n)),
++               'proof': 'd = 7 - rank(A_T); rank(A_empty) = 0 and rank(A_T) >= 1 for T non-empty (every row is non-zero): d < 7 iff T != {}'}
++    # U5 / U13 tangency
++    act = [i for i in range(Nt) if T_[i]]
++    stay = [i for i in act if T_[i] <= T_[i + 1]]
++    leave = [i for i in act if not (T_[i] <= T_[i + 1])]
++    ctl = [sum(1 for i in act if T_[i] <= T_[(i + 1 + int(sh)) % n]) for sh in vs]
++    sizes = {}
++    for i in act:
++        key = T_[i]
++        if key not in sizes:
++            sizes[key] = on_face_count(fc, key)
++    r['U5_U13'] = {'transitions_from_a_face(T active)': len(act), 'v_tangent(m_n+1 stays on sigma)': len(stay), 'leaves_sigma': len(leave),
++                   'first_leaving': ({'id_n': int(ids[leave[0]]), 'id_n+1': int(ids[leave[0] + 1]), 'm_n': st['m'][leave[0]].tolist(), 'm_n+1': st['m'][leave[0] + 1].tolist(),
++                                      'T(m_n)': sorted(T_[leave[0]]), 'T(m_n+1)': sorted(T_[leave[0] + 1])} if leave else None),
++                   'ctrl_stay_min_max': [min(ctl), max(ctl)] if ctl else None,
++                   'candidate_if_restricted(S cap sigma)_min_max': [min(sizes[T_[i]] for i in act), max(sizes[T_[i]] for i in act)] if act else None,
++                   'before': st['S_size'],
++                   'non_injective_collapse': 'the map m -> face(m) is many-to-one: %d records share %d distinct faces' % (n, len(set(T_)))}
++    # A3 / M1(b): face -> face
++    a, na = codes([tuple(sorted(t)) for t in T_[:-1]]); b, nb = codes([tuple(sorted(t)) for t in T_[1:]])
++    D, nc = defect(a, b)
++    cex = None; seen = {}
++    for i in range(Nt):
++        if T_[i] in seen and T_[seen[T_[i]] + 1] != T_[i + 1]:
++            a0 = seen[T_[i]]
++            cex = {'pair1': [int(ids[a0]), int(ids[a0 + 1])], 'pair2': [int(ids[i]), int(ids[i + 1])], 'face_n': sorted(T_[i]),
++                   'face_n+1': [sorted(T_[a0 + 1]), sorted(T_[i + 1])]}
++            break
++        seen.setdefault(T_[i], i)
++    hist = {}; ins = tested = 0; csz = []; first = None
++    exact = lambda Z: fc.get(Z, 0)
++    for i in range(Nt):
++        cand = hist.get(T_[i])
++        if cand:
++            tested += 1; csz.append(sum(exact(z) for z in cand))
++            if T_[i + 1] in cand: ins += 1
++            elif first is None: first = {'id_n': int(ids[i]), 'face_n+1': sorted(T_[i + 1]), 'candidate_faces': [sorted(z) for z in cand]}
++        hist.setdefault(T_[i], set()).add(T_[i + 1])
++    ctl3 = []
++    for sh in vs:
++        hh = {}; c_ = 0
++        for i in range(Nt):
++            tgt = T_[(i + 1 + int(sh)) % n]
++            cc = hh.get(T_[i])
++            if cc and tgt in cc: c_ += 1
++            hh.setdefault(T_[i], set()).add(tgt)
++        ctl3.append(c_)
++    r['A3_M1b'] = {'distinct_faces_occupied': len(set(T_)), 'D(face_n -> face_n+1)': D, 'contra_classes': nc, 'counterexample': cex,
++                   'online': {'tested': tested, 'true_inside': ins, 'first_outside': first, 'candidates_min_max': [min(csz), max(csz)] if csz else None},
++                   'ctrl_online_inside_min_max': [min(ctl3), max(ctl3)] if ctl3 else None, 'before': st['S_size']}
++    # A4 facets
++    fac = {}
++    for f in range(len(st['b'])):
++        on = np.array([f in t for t in T_])
++        fr = int(on[:-1].sum())
++        if fr == 0:
++            continue
++        stv = int((on[:-1] & on[1:]).sum())
++        lv = np.flatnonzero(on[:-1] & ~on[1:])
++        c4 = [int((on[:-1] & np.roll(on[1:], -int(sh))).sum()) for sh in vs]
++        fac[f] = {'inequality': st['P']['inequalities_8(a0..a7,b)'][f], 'from': fr, 'stay': stv, 'ctrl_stay_min_max': [min(c4), max(c4)] if c4 else None,
++                  'first_leaving': [int(ids[lv[0]]), int(ids[lv[0] + 1])] if len(lv) else None, 'points_of_S_on_facet': on_face_count(fc, frozenset([f]))}
++    r['A4'] = {'facets_touched': len(fac), 'from_total': sum(v['from'] for v in fac.values()), 'stay_total': sum(v['stay'] for v in fac.values()), 'facets': fac}
++    # M1(a) boundary restriction m -> m^x (delete C)
++    X = st['X']; MX = np.c_[X[:, :1] - 1, np.diff(X, axis=1), st['NA'] - X[:, -1:]]
++    a, na = codes([tuple(v) for v in MX[:-1].tolist()]); b, nb = codes([tuple(v) for v in MX[1:].tolist()])
++    D1, _ = defect(a, b)
++    e = {'transitions': Nt, 'distinct_keys': na, 'D': D1}
++    if D1:
++        seen = {}
++        for i in range(Nt):
++            k = tuple(MX[i])
++            if k in seen and tuple(MX[seen[k] + 1]) != tuple(MX[i + 1]):
++                e['counterexample'] = {'pair1': [int(ids[seen[k]]), int(ids[seen[k] + 1])], 'pair2': [int(ids[i]), int(ids[i + 1])], 'm^x': list(k)}
++                break
++            seen.setdefault(k, i)
++        e['verdict'] = 'refuted'
++    else:
++        e['verdict'] = 'undecidable: all keys distinct (%d of %d), every function fits' % (na, Nt) if na == Nt else 'see zero_shifts'
++    r['M1a'] = e
++    p = os.path.join(od, 'faces_%s.json' % s); dump(r, p); print('OUT: ' + p, flush=True)
++    print(s, 'U5 stay/act', len(stay), len(act), 'ctrl', r['U5_U13']['ctrl_stay_min_max'], 'A3 D', D, 'online', ins, tested, r['A3_M1b']['ctrl_online_inside_min_max'], 'M1a', e['verdict'][:12], flush=True)
+diff --git a/angel33/limit/maps4/code/j_test.py b/angel33/limit/maps4/code/j_test.py
+new file mode 100644
+index 0000000..e681cb8
+--- /dev/null
++++ b/angel33/limit/maps4/code/j_test.py
+@@ -0,0 +1,62 @@
++"""j_test.py REGIMES|all -- U6, U8, U14, M2 on the system state.
++U6: forbidden 'j != 3 -> 3' (transitions with j_n != 3 and j_{n+1} = 3); Coxeter generator s_j: when j changes, do m_n and m_{n+1}
++differ only in the two coordinates adjacent to C (positions j_n, j_n+1 of m)?  |Delta j| = 1?
++U8: is a change of cell j preceded by a meeting C = x_i (a zero interior gap of m adjacent to C at n)?
++U14: Minkowski fibre: candidates for m_{n+1} inside cell j' = #{m' in S having a representation with j = j'} (exact, from S) when j_{n+1}
++were known; forward: j_{n+1} must first be determined (see M2(d)).
++M2: (a) Delta j in {-1,0,1}; (b) w_n = g_{n+1} g_n^{-1} adjacent transposition, generated subgroup; (c) order isomorphism keeps C;
++(d) j_{n+1} from (j_n, phi_n, h_n, class_n) -- identical definitions to maps2/m2.py (j is the same in both conventions)."""
++import sys, os, collections, itertools
++import numpy as np
++from common import load, regime, dump, OUT, REGIMES
++from engine import codes, defect, zero_shifts, valid_shifts
++from sysstate import sysstate
++
++regs = REGIMES if sys.argv[1:] == ['all'] else sys.argv[1:]
++d = load()
++od = os.path.join(OUT, 'j'); os.makedirs(od, exist_ok=True)
++
++for s in regs:
++    g = regime(d, s); st = sysstate(g); n = len(g); Nt = n - 1; ids = st['ids']; j = st['j']; m = st['m']; X = st['X']; C = st['C']
++    cls = g['cls'].to_numpy(); phi = st['phi']; h = st['h']
++    r = {'regime': s, 'type': st['type'], 'transitions': Nt, 'j_values': {int(k): int(v) for k, v in sorted(collections.Counter(j).items())}}
++    into3 = [i for i in range(Nt) if j[i] != 3 and j[i + 1] == 3]
++    r['U6_forbidden_j!=3->3'] = {'count': len(into3), 'transitions_with_j_n+1=3': int((j[1:] == 3).sum()),
++                                 'first': [int(ids[into3[0]]), int(ids[into3[0] + 1]), int(j[into3[0]]), 3] if into3 else None,
++                                 'verdict': 'refuted' if into3 else ('holds (no transition into j=3 from j!=3)' if Nt else 'no transition')}
++    ch = [i for i in range(Nt) if j[i] != j[i + 1]]
++    adj_only = [i for i in ch if set(np.flatnonzero(m[i] != m[i + 1]).tolist()) <= {int(j[i]), int(j[i]) + 1}]
++    r['U6_coxeter'] = {'transitions_with_j_change': len(ch), 'Delta_j=+-1': int(sum(1 for i in ch if abs(int(j[i + 1] - j[i])) == 1)),
++                       'm_changes_only_in_the_two_coordinates_next_to_C': len(adj_only),
++                       'first_counterexample': ({'id_n': int(ids[ch[0]]), 'id_n+1': int(ids[ch[0] + 1]), 'm_n': m[ch[0]].tolist(), 'm_n+1': m[ch[0] + 1].tolist(),
++                                                 'j': [int(j[ch[0]]), int(j[ch[0] + 1])], 'coordinates_changed': np.flatnonzero(m[ch[0]] != m[ch[0] + 1]).tolist()}
++                                                if ch and ch[0] not in adj_only else None)}
++    tie = np.array([c in row for c, row in zip(C, X)])
++    r['U8'] = {'records_with_C_equal_x_i(meeting, zero interior gap)': int(tie.sum()), 'j_changes': len(ch),
++               'j_changes_preceded_by_a_meeting_at_n': int(sum(1 for i in ch if tie[i])),
++               'j_changes_followed_by_a_meeting_at_n+1': int(sum(1 for i in ch if tie[i + 1]))}
++    # U14 fibre sizes: #{(x', C') in D with j' = value} and #{m' in S with a representation of that j} -- D-level counts (exact)
++    from math import comb
++    NA, K = st['NA'], st['K']
++    Cmax = K if st['type'] == 'II' else NA
++    fib = {}
++    for jj in range(7):
++        if st['type'] == 'II':
++            fib[jj] = sum(comb(c - 1, jj) * comb(NA - c + (1 if True else 0), 6 - jj) - 0 for c in range(1, K + 1))
++        else:
++            fib[jj] = sum(comb(c - 1, jj) * comb(NA - c, 6 - jj) for c in range(1, NA + 1))
++    r['U14_fibres_in_D(x,C)_by_j'] = fib
++    # M2
++    dj = np.diff(j)
++    r['M2'] = {'a_Delta_j_counts': {int(k): int(v) for k, v in sorted(collections.Counter(dj).items())}, 'a_violations': int((np.abs(dj) > 1).sum()),
++               'c_position_of_C_not_preserved': int((dj != 0).sum())}
++    key = list(zip(j[:-1].tolist(), phi[:-1].tolist(), h[:-1].tolist(), cls[:-1].tolist()))
++    a, na = codes(key); b, nb = codes(j[1:].tolist()); D, nc = defect(a, b)
++    ex = None; seen = {}
++    for i, (k, t) in enumerate(zip(key, j[1:].tolist())):
++        if k in seen and j[1:][seen[k]] != t:
++            ex = {'key': [str(v) for v in k], 'pair1': [int(ids[seen[k]]), int(ids[seen[k] + 1]), int(j[seen[k] + 1])], 'pair2': [int(ids[i]), int(ids[i + 1]), t]}; break
++        seen.setdefault(k, i)
++    r['M2']['d'] = {'D': D, 'classes': na, 'counterexample': ex}
++    p = os.path.join(od, 'j_%s.json' % s); dump(r, p); print('OUT: ' + p, flush=True)
++    print(s, r['U6_forbidden_j!=3->3']['count'], r['U6_coxeter']['m_changes_only_in_the_two_coordinates_next_to_C'], len(ch), r['M2']['a_violations'], D, flush=True)
+diff --git a/angel33/limit/maps4/code/p_build.py b/angel33/limit/maps4/code/p_build.py
+new file mode 100644
+index 0000000..1363662
+--- /dev/null
++++ b/angel33/limit/maps4/code/p_build.py
+@@ -0,0 +1,104 @@
++"""p_build.py REGIMES|all -- the system's polytope P = conv(S), S = Phi(D), per regime, by the system's own construction
++(investigation8_v4/code/03_P128.py): Phi(x, C) = (y1-1, y2-y1, ..., y7-y6, N_A-y7), y = sorted(x + [C]); D = 6-sets x of [N_A]
++times C in [K] (type II); type I (K = N_A, C not in x): S = all 7-subsets, P = {m_0 >= 0, m_1..m_6 >= 1, m_7 >= 0, sum = N_A-1}
++(lattice simplex; proof in REPORT_maps4.md).  Type II: midpoint pruning along e_a - e_b, Qhull proposes, every facet re-derived exactly
++(Fractions) from its incident vertices, no point of S may violate.  S11: also compared facet-by-facet with the certificate
++geometric_study/1_hull_certificate.json (the system's P_128)."""
++import sys, os, itertools, json
++from fractions import Fraction
++from math import comb
++import numpy as np
++from common import dump, OUT, REGIMES, load, regime
++
++regs = REGIMES if sys.argv[1:] == ['all'] else sys.argv[1:]
++d = load()
++od = os.path.join(OUT, 'P'); os.makedirs(od, exist_ok=True)
++CERT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'geometric_study', '1_hull_certificate.json')
++
++
++def nullvec(rows):
++    A = [[Fraction(int(x)) for x in r] for r in rows]; n = len(A[0]); piv = []; r = 0
++    for c in range(n):
++        p = next((i for i in range(r, len(A)) if A[i][c] != 0), None)
++        if p is None: continue
++        A[r], A[p] = A[p], A[r]; A[r] = [x / A[r][c] for x in A[r]]
++        for i in range(len(A)):
++            if i != r and A[i][c] != 0: A[i] = [x - A[i][c] * y for x, y in zip(A[i], A[r])]
++        piv.append(c); r += 1
++    free = [c for c in range(n) if c not in piv]
++    if len(free) != 1:
++        return None
++    v = [Fraction(0)] * n; v[free[0]] = Fraction(1)
++    for i, c in enumerate(piv): v[c] = -A[i][free[0]]
++    den = int(np.lcm.reduce([x.denominator for x in v])); w = [int(x * den) for x in v]
++    g = int(np.gcd.reduce([abs(x) for x in w if x])); return [x // g for x in w]
++
++
++def build_II(NA, K):
++    from scipy.spatial import ConvexHull
++    combs = np.array(list(itertools.combinations(range(1, NA + 1), 6)), dtype=np.int64)
++    ms = []
++    for c in range(1, K + 1):
++        Y = np.sort(np.c_[combs, np.full(len(combs), c)], axis=1)
++        ms.append(np.c_[Y[:, 0] - 1, np.diff(Y, axis=1), NA - Y[:, 6]].astype(np.int16))
++    S = np.unique(np.concatenate(ms), axis=0).astype(np.int64); del ms
++    B = 64
++    key = lambda A: (A[:, :7] * (B ** np.arange(7))).sum(1)
++    ks = np.sort(key(S))
++    def inS(A):
++        ok = (A >= 0).all(1); kk = key(A); i = np.minimum(np.searchsorted(ks, kk), len(ks) - 1)
++        return ok & (ks[i] == kk)
++    cand = np.ones(len(S), bool)
++    for a, b in itertools.combinations(range(8), 2):
++        e = np.zeros(8, np.int64); e[a] = 1; e[b] = -1
++        cand &= ~(inS(S + e) & inS(S - e))
++    V = S[cand]
++    P7 = V[:, :7].astype(float); hull = ConvexHull(P7)
++    facets = {}
++    for eq in hull.equations:
++        on = tuple(np.where(np.abs(P7 @ eq[:7] + eq[7]) < 1e-7)[0])
++        if on in facets.values(): continue
++        Vf = V[list(on), :7]; a = nullvec([Vf[i] - Vf[0] for i in range(1, len(Vf))]); b = int(np.dot(a, Vf[0]))
++        vals = V[:, :7] @ np.array(a)
++        if vals.max() > b: a = [-x for x in a]; b = -b; vals = -vals
++        assert vals.max() == b and tuple(np.where(vals == b)[0]) == on
++        facets[tuple(a) + (b,)] = on
++    F = np.array(sorted(facets), dtype=np.int64)
++    viol = max(int((S[s:s + 2_000_000, :7] @ F[:, :7].T - F[:, 7]).max()) for s in range(0, len(S), 2_000_000))
++    assert viol <= 0
++    vert = sorted(map(tuple, V.tolist()))
++    hv = set(map(int, hull.vertices))
++    return {'S_size': int(len(S)), 'vertices_after_pruning': int(len(V)), 'qhull_vertices': len(hv), 'all_pruned_points_are_vertices': len(hv) == len(V),
++            'facets_7coord(a.m0..m6<=b)': F.tolist(), 'n_facets': int(len(F)), 'max_violation_over_S': viol, 'vertices': [list(v) for v in vert]}
++
++
++def to8(F7, NA):
++    """a.(m0..m6) <= b with m7 = (NA-1) - sum  ->  8-coordinate form with a_7 = 0"""
++    return [list(r[:7]) + [0, r[7]] for r in F7]
++
++
++for s in regs:
++    g = regime(d, s); NA = int(g['NA'].iloc[0]); K = int(g['K'].iloc[0]); typ = g['type'].iloc[0]
++    r = {'regime': s, 'type': typ, 'N_A': NA, 'K': K, 'sum_m': NA - 1}
++    if typ == 'I':
++        r['construction'] = 'type I: S = Phi(D) = all 7-subsets (C not in x), P = {m_0>=0, m_1..m_6>=1, m_7>=0, sum=N_A-1} (lattice simplex, proof in report)'
++        ineq = [[-1, 0, 0, 0, 0, 0, 0, 0, 0]] + [[0] * k + [-1] + [0] * (7 - k) + [-1] for k in range(1, 7)] + [[0, 0, 0, 0, 0, 0, 0, -1, 0]]
++        r['inequalities_8(a0..a7,b)'] = ineq; r['n_facets'] = 8; r['S_size'] = comb(NA, 7)
++    else:
++        b = build_II(NA, K)
++        r.update({k: v for k, v in b.items() if k != 'facets_7coord(a.m0..m6<=b)'})
++        F7 = b['facets_7coord(a.m0..m6<=b)']
++        r['inequalities_8(a0..a7,b)'] = to8(F7, NA)
++        if s == 'S11':
++            cert = json.load(open(CERT))
++            # certificate inequalities in 8 coordinates; normalise both to 7-coordinate form a'.m0..6 <= b' by eliminating m7
++            def norm7(a, bb):
++                a7 = a[7]; aa = [a[i] - a7 for i in range(7)]; b2 = bb - a7 * 36
++                gg = int(np.gcd.reduce([abs(x) for x in aa + [b2] if x])) or 1
++                return tuple([x // gg for x in aa] + [b2 // gg])
++            C7 = {norm7(c['a'], c['b']) for c in cert['inequalities_a_dot_m_le_b']}
++            M7 = {tuple(f) for f in F7}
++            r['certificate_comparison'] = {'certificate_facets': len(C7), 'computed_facets': len(M7), 'identical_sets': C7 == M7,
++                                           'certificate_vertices': len(cert['vertices']), 'computed_vertices': b['vertices_after_pruning']}
++    p = os.path.join(od, 'P_%s.json' % s); dump(r, p); print('OUT: ' + p, flush=True)
++    print(s, typ, r['n_facets'], r.get('certificate_comparison'), flush=True)
+diff --git a/angel33/limit/maps4/code/q_maps.py b/angel33/limit/maps4/code/q_maps.py
+new file mode 100644
+index 0000000..8e0b323
+--- /dev/null
++++ b/angel33/limit/maps4/code/q_maps.py
+@@ -0,0 +1,105 @@
++"""q_maps.py REGIMES|all -- computations behind the user's questions:
++Q5/Q6 transition matrices (counts) for the information carriers and for every component: C, j, phi, h, class, N/S, face size |Z|,
++       x_1..x_6, overlap; with support size, zero entries, and which zeros are decidable by the counting bound (row total >= #columns).
++Q9  topology: directed transition graphs of C, j, phi (strong components, directed diameter, undirected beta0 and beta1 = E - V + beta0),
++    and the state path (step complex) : beta0, beta1.
++Q16 momentum / isotropy per value: for every v in 1..N_A: occurrences in x, enter / leave / stay counts, net flow = enter - leave;
++    for every C value c: next C larger / equal / smaller (directionality), and mean of C_{n+1} - c as an exact fraction.
++Q17 types of states and transitions actually present."""
++import sys, os, collections
++from fractions import Fraction
++import numpy as np
++from common import load, regime, dump, OUT, REGIMES
++from states import states
++
++regs = REGIMES if sys.argv[1:] == ['all'] else sys.argv[1:]
++d = load()
++od = os.path.join(OUT, 'Q'); os.makedirs(od, exist_ok=True)
++
++
++def tmat(a, b, labels):
++    L = sorted(labels); ix = {v: i for i, v in enumerate(L)}
++    M = np.zeros((len(L), len(L)), dtype=int)
++    for u, v in zip(a, b):
++        M[ix[u], ix[v]] += 1
++    rows = M.sum(1)
++    dec = int(sum(1 for i in range(len(L)) if rows[i] >= len(L)))
++    zeros_dec = int(sum(int((M[i] == 0).sum()) for i in range(len(L)) if rows[i] >= len(L)))
++    return {'labels': [str(v) for v in L], 'matrix': M.tolist(), 'support': int((M > 0).sum()), 'cells': len(L) ** 2,
++            'zero_cells': int((M == 0).sum()), 'rows_with_total>=#columns': dec, 'zero_cells_in_those_rows(not observed, still not a proven exclusion)': zeros_dec}
++
++
++def graph(a, b, labels):
++    L = sorted(set(labels)); ix = {v: i for i, v in enumerate(L)}; nV = len(L)
++    adj = [set() for _ in L]
++    for u, v in zip(a, b):
++        adj[ix[u]].add(ix[v])
++    # directed BFS distances
++    INF = 10 ** 9; diam = 0; strongly = True
++    for s in range(nV):
++        dist = [INF] * nV; dist[s] = 0; q = [s]
++        for x in q:
++            for y in adj[x]:
++                if dist[y] == INF:
++                    dist[y] = dist[x] + 1; q.append(y)
++        if INF in dist:
++            strongly = False
++        diam = max(diam, max(v for v in dist if v < INF))
++    und = set()
++    for x in range(nV):
++        for y in adj[x]:
++            if x != y:
++                und.add((min(x, y), max(x, y)))
++    # components (undirected)
++    par = list(range(nV))
++    def f(x):
++        while par[x] != x:
++            par[x] = par[par[x]]; x = par[x]
++        return x
++    for x, y in und:
++        par[f(x)] = f(y)
++    b0 = len({f(x) for x in range(nV)})
++    return {'vertices': nV, 'directed_edges(incl loops)': sum(len(s) for s in adj), 'loops': sum(1 for x in range(nV) if x in adj[x]),
++            'strongly_connected': strongly, 'directed_diameter(over reachable pairs)': diam,
++            'undirected_edges': len(und), 'beta0': b0, 'beta1=E-V+beta0': len(und) - nV + b0}
++
++
++summary = {}
++for s in regs:
++    g = regime(d, s); st = states(g); n = len(g); NA = st['NA']; K = st['K']
++    C = st['C'].tolist(); j = st['j'].tolist(); phi = g['phi'].tolist(); h = g['h'].tolist(); cls = g['cls'].tolist(); tr = g['tr'].tolist()
++    X = st['X']; M = st['m']
++    Z = [int((r == 0).sum()) for r in M]
++    r = {'regime': s, 'type': st['type'], 'records': n}
++    mats = {'C': tmat(C[:-1], C[1:], range(1, K + 1)), 'j': tmat(j[:-1], j[1:], range(7)), 'phi': tmat(phi[:-1], phi[1:], range(7)),
++            'h': tmat(h[:-2], h[1:-1], set(h[:-1])) if n > 2 else None, 'class': tmat(cls[:-1], cls[1:], {'R', 'A', 'P'}),
++            'N/S': tmat(tr[:-2], tr[1:-1], {'N', 'S'}) if n > 2 else None, 'face_zeros': tmat(Z[:-1], Z[1:], range(M.shape[1]))}
++    for i in range(6):
++        mats['x%d' % (i + 1)] = tmat(X[:-1, i].tolist(), X[1:, i].tolist(), range(1, NA + 1))
++    ov = [len(set(X[i]) & set(X[i + 1])) for i in range(n - 1)]
++    mats['overlap'] = tmat(ov[:-1], ov[1:], range(7)) if n > 2 else None
++    r['Q5_Q6_transition_matrices'] = mats
++    r['Q9_topology'] = {'C_graph': graph(C[:-1], C[1:], C), 'j_graph': graph(j[:-1], j[1:], j), 'phi_graph': graph(phi[:-1], phi[1:], phi),
++                        'state_path(step complex)': {'vertices(distinct states)': len({tuple(v) for v in st['m'].tolist()}),
++                                                     'edges': n - 1, 'beta0': 1, 'beta1': 'number of distinct states revisited (cycles) = %d' % (n - len({tuple(v) for v in st['m'].tolist()}))}}
++    mom = {}
++    for v in range(1, NA + 1):
++        inx = (X == v).any(1)
++        enter = int((~inx[:-1] & inx[1:]).sum()); leave = int((inx[:-1] & ~inx[1:]).sum()); stay = int((inx[:-1] & inx[1:]).sum())
++        mom[v] = {'occurrences': int(inx.sum()), 'enter': enter, 'leave': leave, 'stay': stay, 'net_flow': enter - leave}
++    cm = {}
++    for c in range(1, K + 1):
++        nxt = [C[i + 1] for i in range(n - 1) if C[i] == c]
++        if nxt:
++            cm[c] = {'count': len(nxt), 'up': sum(1 for v in nxt if v > c), 'same': sum(1 for v in nxt if v == c), 'down': sum(1 for v in nxt if v < c),
++                     'mean_velocity(C_next - c)': str(Fraction(sum(v - c for v in nxt), len(nxt)))}
++    r['Q16_momentum'] = {'x_values': mom, 'C_values': cm,
++                         'note': 'net_flow = enter - leave = [v in x_last] - [v in x_first] for every v (telescoping identity, proved); velocity of C: exact mean of C_next - c over occurrences'}
++    r['Q17_types'] = {'state_types': {'face_zeros(|Z|)': dict(collections.Counter(Z)), 'j': dict(collections.Counter(j)),
++                                      'tie(C in x)': int(st['tie'].sum()), 'class': dict(collections.Counter(cls)), 'phi': dict(collections.Counter(phi))},
++                      'transition_types': {'N/S': dict(collections.Counter(tr[:-1])), 'h': dict(collections.Counter(h[:-1])),
++                                           'Delta_j': dict(collections.Counter(np.diff(st['j']).tolist())), 'overlap': dict(collections.Counter(ov)),
++                                           'class_pair': dict(collections.Counter(zip(cls[:-1], cls[1:])).__iter__() and {('%s->%s' % k): v for k, v in collections.Counter(zip(cls[:-1], cls[1:])).items()})}}
++    summary[s] = r
++    p = os.path.join(od, 'Q_%s.json' % s); dump(r, p); print('OUT: ' + p)
++    print(s, 'C support', mats['C']['support'], '/', mats['C']['cells'], 'Cgraph', r['Q9_topology']['C_graph']['strongly_connected'], r['Q9_topology']['C_graph']['directed_diameter(over reachable pairs)'], r['Q9_topology']['C_graph']['beta1=E-V+beta0'])
+diff --git a/angel33/limit/maps4/code/states.py b/angel33/limit/maps4/code/states.py
+new file mode 100644
+index 0000000..e740501
+--- /dev/null
++++ b/angel33/limit/maps4/code/states.py
+@@ -0,0 +1,15 @@
++"""states.py (maps4 shim) -- same dictionary as maps3/states.py, but the state vector 'm' is the SYSTEM state
++m = Phi(x, C) = (y1-1, y2-y1, ..., y7-y6, N_A-y7) (comparison_v6/other/config.json), for every regime; 'S_size' = |S| from out/P."""
++import os, json
++import numpy as np
++from states_base import states as _states
++from common import OUT
++
++
++def states(g):
++    st = _states(g)
++    Y = np.sort(np.c_[st['X'], st['C']], axis=1)
++    st['m'] = np.c_[Y[:, :1] - 1, np.diff(Y, axis=1), st['NA'] - Y[:, -1:]]
++    st['type_orig'] = st['type']
++    st['S_size'] = json.load(open(os.path.join(OUT, 'P', 'P_%s.json' % g['reg'].iloc[0])))['S_size']
++    return st
+diff --git a/angel33/limit/maps4/code/states_base.py b/angel33/limit/maps4/code/states_base.py
+new file mode 100644
+index 0000000..2c64e67
+--- /dev/null
++++ b/angel33/limit/maps4/code/states_base.py
+@@ -0,0 +1,22 @@
++"""states.py -- formal state vectors used by M1-M3 (definitions in REPORT_maps2.md, section 0).
++x = sorted 6-set (x1<...<x6) in [N_A];  C = Abc;  j = #{i : x_i < C}  (0..6);  tie = [C in x] (only possible in type II).
++y  = the 7-term sequence obtained by inserting C into x at index j (C is placed BEFORE an equal x_i; this is the tie rule).
++m  = 8 gaps of y : (y1-1, y2-y1-1, ..., y7-y6-1, N_A-y7); sum m = N_A-7.
++     type I : m >= 0, m in the lattice simplex Delta^7(N_A-7).
++     type II: a gap equals -1 exactly when C = x_{j+1} (tie); otherwise >= 0.
++mx = 7 gaps of x : (x1-1, x2-x1-1, ..., N_A-x6); sum = N_A-6; mx in Delta^6(N_A-6)  (boundary restriction: delete vertex C).
++"""
++import numpy as np
++
++
++def states(g):
++    X = g[['x1', 'x2', 'x3', 'x4', 'x5', 'x6']].to_numpy().astype(int)
++    C = g['C'].to_numpy().astype(int)
++    NA = int(g['NA'].iloc[0])
++    j = (X < C[:, None]).sum(1)
++    tie = np.array([c in row for c, row in zip(C, X)])
++    Y = np.array([list(r[:k]) + [c] + list(r[k:]) for r, c, k in zip(X, C, j)])
++    m = np.c_[Y[:, :1] - 1, np.diff(Y, axis=1) - 1, NA - Y[:, -1:]]
++    mx = np.c_[X[:, :1] - 1, np.diff(X, axis=1) - 1, NA - X[:, -1:]]
++    assert (m.sum(1) == NA - 7).all() and (mx.sum(1) == NA - 6).all()
++    return {'X': X, 'C': C, 'j': j, 'tie': tie, 'Y': Y, 'm': m, 'mx': mx, 'NA': NA, 'K': int(g['K'].iloc[0]), 'type': g['type'].iloc[0]}
+diff --git a/angel33/limit/maps4/code/sysstate.py b/angel33/limit/maps4/code/sysstate.py
+new file mode 100644
+index 0000000..31b7dbf
+--- /dev/null
++++ b/angel33/limit/maps4/code/sysstate.py
+@@ -0,0 +1,63 @@
++"""sysstate.py -- the system's state and objects per regime (definitions cited in ACK.md).
++m = Phi(x, C) = (y1-1, y2-y1, ..., y7-y6, N_A-y7), y = sorted(x + [C]) (duplicates kept), sum m = N_A - 1 (comparison_v6/other/config.json).
++j = #{x_i < C} (= index of the first occurrence of C in y, Psi of the system). phi = t mod 7, t = proleptic Gregorian day number,
++h_{n+1} = t_{n+1} - t_n, w = floor(h/7); transition class = (phi_n, phi_{n+1}, w)  (comparison_v6/other/4_time_layer_v6.py).
++P = conv(S) from out/P/P_<regime>.json (S11: identical to geometric_study/1_hull_certificate.json); T(m) = tight inequalities,
++face dimension d = 7 - rank(A_T) in V_0 coordinates (investigation8_v4/code/05_state_geometry.py)."""
++import os, json, itertools
++import numpy as np
++from math import comb
++from common import OUT
++
++WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
++
++
++def wname(phi):  # phi = ordinal mod 7, ordinal 1 = Monday 0001-01-01 -> phi 1 = Mon
++    return WD[(phi - 1) % 7]
++
++
++def sysstate(g):
++    X = g[['x1', 'x2', 'x3', 'x4', 'x5', 'x6']].to_numpy().astype(np.int64)
++    C = g['C'].to_numpy().astype(np.int64); NA = int(g['NA'].iloc[0])
++    Y = np.sort(np.c_[X, C], axis=1)
++    m = np.c_[Y[:, :1] - 1, np.diff(Y, axis=1), NA - Y[:, -1:]]
++    assert (m.sum(1) == NA - 1).all() and (m >= 0).all()
++    j = (X < C[:, None]).sum(1)
++    phi = g['phi'].to_numpy(); t = g['t'].to_numpy()
++    h = np.r_[np.diff(t), -1]
++    w = np.where(h >= 0, h // 7, -1)
++    P = json.load(open(os.path.join(OUT, 'P', 'P_%s.json' % g['reg'].iloc[0])))
++    A8 = np.array([r[:8] for r in P['inequalities_8(a0..a7,b)']], dtype=np.int64); b = np.array([r[8] for r in P['inequalities_8(a0..a7,b)']], dtype=np.int64)
++    assert ((m @ A8.T) <= b).all(), 'a record violates P'
++    tight = (m @ A8.T) == b
++    A7 = A8[:, :7] - A8[:, 7:8]  # eliminate m7 = (N_A-1) - sum(m0..m6)
++    dims = []
++    for row in tight:
++        idx = np.flatnonzero(row)
++        dims.append(7 - (int(np.linalg.matrix_rank(A7[idx].astype(float))) if len(idx) else 0))
++    cls = [(int(phi[i]), int(phi[i + 1]), int(w[i])) for i in range(len(g) - 1)]
++    return {'m': m, 'X': X, 'C': C, 'Y': Y, 'j': j, 'phi': phi, 'h': h, 'w': w, 'NA': NA, 'K': int(g['K'].iloc[0]), 'type': g['type'].iloc[0],
++            'A8': A8, 'b': b, 'A7': A7, 'T': [frozenset(np.flatnonzero(r).tolist()) for r in tight], 'dim': np.array(dims), 'cls': cls,
++            'S_size': P['S_size'], 'P': P, 'ids': g['id'].to_numpy()}
++
++
++def label(c):
++    return '%s->%s,w=%d' % (wname(c[0]), wname(c[1]), c[2])
++
++
++def S_iter(NA, K, typ, chunk_first=True):
++    """yield blocks of S (8-coordinate m vectors) exactly: type II = unique Phi over all (x, C); type I = all 7-subsets"""
++    if typ == 'II':
++        combs = np.array(list(itertools.combinations(range(1, NA + 1), 6)), dtype=np.int64)
++        ms = []
++        for c in range(1, K + 1):
++            Y = np.sort(np.c_[combs, np.full(len(combs), c)], axis=1)
++            ms.append(np.c_[Y[:, 0] - 1, np.diff(Y, axis=1), NA - Y[:, 6]].astype(np.int16))
++        yield np.unique(np.concatenate(ms), axis=0).astype(np.int64)
++    else:
++        for f in range(1, NA - 5):
++            rest = np.array(list(itertools.combinations(range(f + 1, NA + 1), 6)), dtype=np.int64)
++            if len(rest) == 0:
++                continue
++            Y = np.c_[np.full(len(rest), f), rest]
++            yield np.c_[Y[:, :1] - 1, np.diff(Y, axis=1), NA - Y[:, -1:]]
+diff --git a/angel33/limit/maps4/code/u_misc.py b/angel33/limit/maps4/code/u_misc.py
+new file mode 100644
+index 0000000..8a516fe
+--- /dev/null
++++ b/angel33/limit/maps4/code/u_misc.py
+@@ -0,0 +1,109 @@
++"""u_misc.py REGIMES|all -- U1, U9, U10/U11, U15, U17 + M3 (system state; split by the system's transition class (phi_n, phi_{n+1}, w)),
++and (when 'all') U12/T1: coordinate maps between the regimes' simplices in the system coordinates.
++U1: every v_n is an integer vector with sum 0 (V_0 cap Z^8 = A_7); the finite step set S - S, counted in Lambda - Lambda (closed form).
++U9: the inequality matrix of P restricted to V_0: rank, and the sign pattern A v for the basis e_i - e_7 of V_0.
++U10/U11: lattice rounding of an integer vector of V_0 cap Z^8 is the identity (proof); the data contain no continuous pre-image.
++U15: cyclic permutation of the 8 coordinate indices: count n with m_{n+1} = sigma^k(m_n) for each k; candidate set {sigma^k m_n} (8 points).
++U17/M3: pairs n<n' in the same group: ||m_{n+1}-m_{n'+1}||_1 <= ||m_n-m_{n'}||_1 ? groups: all, h, class (phi_n,phi_{n+1},w)."""
++import sys, os, collections
++from fractions import Fraction
++from math import comb
++import numpy as np
++from common import load, regime, dump, OUT, REGIMES
++from engine import valid_shifts
++from sysstate import sysstate, label
++from fwd import n_steps
++
++regs = REGIMES if sys.argv[1:] == ['all'] else sys.argv[1:]
++d = load()
++od = os.path.join(OUT, 'misc'); os.makedirs(od, exist_ok=True)
++
++
++def nonexp(Mx, groups, ids):
++    viol = pairs = 0; worst = None; L = Fraction(0); Larg = None
++    for idx in groups:
++        idx = np.array(idx)
++        if len(idx) < 2: continue
++        A = Mx[idx]; B = Mx[idx + 1]
++        a_ = np.abs(A[:, None] - A[None]).sum(2); b_ = np.abs(B[:, None] - B[None]).sum(2)
++        iu = np.triu_indices(len(idx), 1); a_, b_ = a_[iu], b_[iu]
++        pairs += len(a_); v = b_ > a_; viol += int(v.sum())
++        if v.any():
++            q = int(np.argmax(np.where(v, b_ - a_, -1)))
++            if worst is None or b_[q] - a_[q] > worst['excess']:
++                i1, i2 = int(idx[iu[0][q]]), int(idx[iu[1][q]])
++                worst = {'n': [int(ids[i1]), int(ids[i1 + 1])], "n'": [int(ids[i2]), int(ids[i2 + 1])], 'm_n': Mx[i1].tolist(), "m_n'": Mx[i2].tolist(),
++                         'm_n+1': Mx[i1 + 1].tolist(), "m_n'+1": Mx[i2 + 1].tolist(), 'd_in': int(a_[q]), 'd_out': int(b_[q]), 'excess': int(b_[q] - a_[q])}
++        pos = a_ > 0
++        if pos.any():
++            q = int(np.argmax(np.where(pos, b_ / np.where(pos, a_, 1), -1))); fr = Fraction(int(b_[q]), int(a_[q]))
++            if fr > L: L = fr
++    return {'pairs': pairs, 'violations': viol, 'L_data': str(L), 'largest_violation': worst}
++
++
++summ = {}
++for s in regs:
++    g = regime(d, s); st = sysstate(g); n = len(g); Nt = n - 1; m = st['m']; ids = st['ids']; V = np.diff(m, axis=0)
++    r = {'regime': s, 'type': st['type'], 'transitions': Nt}
++    r['U1'] = {'all_steps_integer_sum0': bool((V.sum(1) == 0).all()), 'distinct_steps': len({tuple(v) for v in V.tolist()}),
++               'Lambda-Lambda_size(contains S-S)': n_steps(8, st['NA'] - 1), 'S_size': st['S_size'],
++               'forward': 'the set of steps admissible from m_n is S - m_n (|S| = %d); V_0 as a finite set gives no further reduction' % st['S_size']}
++    A7 = st['A7']
++    basis = np.array([[1 if c == i else (-1 if c == 7 else 0) for c in range(8)] for i in range(7)])
++    AV = st['A8'] @ basis.T
++    r['U9'] = {'facets': int(len(st['b'])), 'rank_of_A_on_V0': int(np.linalg.matrix_rank(A7.astype(float))),
++               'sign_pattern_of_A(e_i-e_7)': {'positive': int((AV > 0).sum()), 'zero': int((AV == 0).sum()), 'negative': int((AV < 0).sum())}}
++    r['U10_U11'] = {'proof': 'v_n = m_{n+1} - m_n is integral with sum 0, so v_n in A_7; the nearest point of A_7 (or of the coset sum = N_A-1) to an '
++                              'integer point is the point itself; rounding acts as the identity on every state and step of the data and cannot be many-to-one on them',
++                    'steps_already_integral': '%d/%d' % (int((V.sum(1) == 0).sum()), Nt)}
++    perm = collections.Counter()
++    for i in range(Nt):
++        for k in range(8):
++            if (np.roll(m[i], k) == m[i + 1]).all():
++                perm[k] += 1
++    vs = valid_shifts(Nt)
++    r['U15'] = {'transitions_with_m_n+1=sigma^k(m_n)': {int(k): int(v) for k, v in perm.items()}, 'any_k': int(sum(perm.values())),
++                'candidate_set_size_if_it_held': 8, 'before': st['S_size'],
++                'note': 'sigma^k is an L1 isometry of Z^8 (permutation of coordinates); the data map would be nonexpansive only if the pairs satisfy U17 below'}
++    h = st['h'][:-1]
++    groups = {'all': [list(range(Nt))], 'h': list(collections.defaultdict(list, {}).values())}
++    gh = collections.defaultdict(list); gc = collections.defaultdict(list)
++    for i in range(Nt):
++        gh[int(h[i])].append(i); gc[st['cls'][i]].append(i)
++    r['U17_M3'] = {'L1_all': nonexp(m, [list(range(Nt))], ids), 'L1_by_h': nonexp(m, list(gh.values()), ids),
++                   'L1_by_class(phi_n,phi_n+1,w)': nonexp(m, list(gc.values()), ids)}
++    summ[s] = st
++    p = os.path.join(od, 'misc_%s.json' % s); dump(r, p); print('OUT: ' + p, flush=True)
++    print(s, r['U15']['any_k'], r['U17_M3']['L1_by_class(phi_n,phi_n+1,w)']['violations'], r['U17_M3']['L1_by_class(phi_n,phi_n+1,w)']['pairs'], r['U17_M3']['L1_by_class(phi_n,phi_n+1,w)']['L_data'], flush=True)
++
++if regs == REGIMES:
++    def maps(src, dst, injective):
++        k, k2 = len(src), len(dst); sols = []
++        def rec(i, load_, used, a):
++            if i == k:
++                sols.append(tuple(a)); return
++            for jj in range(k2):
++                if injective and jj in used: continue
++                if load_[jj] + src[i] <= dst[jj]:
++                    load_[jj] += src[i]; a.append(jj); used.add(jj)
++                    rec(i + 1, load_, used, a)
++                    load_[jj] -= src[i]; a.pop()
++                    if jj not in a: used.discard(jj)
++        rec(0, [0] * k2, set(), [])
++        return sols
++    bd = {}
++    for s1, s2 in zip(REGIMES[:-1], REGIMES[1:]):
++        a1, a2 = summ[s1], summ[s2]
++        src, dst = a1['m'][-1].tolist(), a2['m'][0].tolist()
++        e = {'last_id': int(a1['ids'][-1]), 'first_id': int(a2['ids'][0]), 'source': src, 'target': dst, 'S_source': sum(src), 'S_target': sum(dst)}
++        if sum(dst) < sum(src):
++            e.update(maps=0, injective_maps=0, verdict='refuted (proof: sum(Am+c) >= sum(m) > target sum)')
++        else:
++            sol = maps(src, dst, False); soli = maps(src, dst, True)
++            ok = sum(1 for row in a2['m'].tolist() if maps(src, row, False)); oki = sum(1 for row in a2['m'].tolist() if maps(src, row, True))
++            e.update(maps=len(sol), injective_maps=len(soli), ctrl_records_of_next_regime_reachable=[ok, oki, len(a2['m'])],
++                     verdict=('exists: %d maps (%d injective); %d/%d records of %s reachable the same way -> no information' % (len(sol), len(soli), ok, len(a2['m']), s2))
++                     if sol else 'refuted (exhaustive)')
++        bd['%s->%s' % (s1, s2)] = e
++        print(s1, s2, e.get('maps'), e.get('injective_maps'))
++    p = os.path.join(od, 'boundaries.json'); dump(bd, p); print('OUT: ' + p)
+diff --git a/angel33/limit/maps4/out/P/P_S1.json b/angel33/limit/maps4/out/P/P_S1.json
+new file mode 100644
+index 0000000..e6c1d3a
+--- /dev/null
++++ b/angel33/limit/maps4/out/P/P_S1.json
+@@ -0,0 +1,100 @@
++{
++ "regime": "S1",
++ "type": "I",
++ "N_A": 39,
++ "K": 39,
++ "sum_m": 38,
++ "construction": "type I: S = Phi(D) = all 7-subsets (C not in x), P = {m_0>=0, m_1..m_6>=1, m_7>=0, sum=N_A-1} (lattice simplex, proof in report)",
++ "inequalities_8(a0..a7,b)": [
++  [
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0
++  ]
++ ],
++ "n_facets": 8,
++ "S_size": 15380937
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/P/P_S10.json b/angel33/limit/maps4/out/P/P_S10.json
+new file mode 100644
+index 0000000..8aebb89
+--- /dev/null
++++ b/angel33/limit/maps4/out/P/P_S10.json
+@@ -0,0 +1,2215 @@
++{
++ "regime": "S10",
++ "type": "II",
++ "N_A": 37,
++ "K": 8,
++ "sum_m": 36,
++ "S_size": 11750628,
++ "vertices_after_pruning": 79,
++ "qhull_vertices": 79,
++ "all_pruned_points_are_vertices": true,
++ "n_facets": 128,
++ "max_violation_over_S": 0,
++ "vertices": [
++  [
++   0,
++   0,
++   1,
++   1,
++   1,
++   1,
++   1,
++   31
++  ],
++  [
++   0,
++   0,
++   1,
++   1,
++   1,
++   1,
++   32,
++   0
++  ],
++  [
++   0,
++   0,
++   1,
++   1,
++   1,
++   32,
++   1,
++   0
++  ],
++  [
++   0,
++   0,
++   1,
++   1,
++   32,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   0,
++   1,
++   32,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   0,
++   32,
++   1,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   1,
++   1,
++   1,
++   31
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   1,
++   1,
++   32,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   1,
++   32,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   32,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   32,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   1,
++   1,
++   1,
++   31
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   1,
++   1,
++   32,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   1,
++   32,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   32,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   0,
++   1,
++   1,
++   31
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   0,
++   1,
++   32,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   0,
++   32,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   0,
++   1,
++   31
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   0,
++   32,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0,
++   31
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   3,
++   0,
++   29
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   3,
++   1,
++   0,
++   29
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   4,
++   0,
++   1,
++   28
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   4,
++   0,
++   29,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   3,
++   1,
++   1,
++   0,
++   29
++  ],
++  [
++   0,
++   1,
++   1,
++   4,
++   1,
++   0,
++   1,
++   28
++  ],
++  [
++   0,
++   1,
++   1,
++   4,
++   1,
++   0,
++   29,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   5,
++   0,
++   1,
++   1,
++   27
++  ],
++  [
++   0,
++   1,
++   1,
++   5,
++   0,
++   1,
++   28,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   5,
++   0,
++   28,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   3,
++   1,
++   1,
++   1,
++   0,
++   29
++  ],
++  [
++   0,
++   1,
++   4,
++   1,
++   1,
++   0,
++   1,
++   28
++  ],
++  [
++   0,
++   1,
++   4,
++   1,
++   1,
++   0,
++   29,
++   0
++  ],
++  [
++   0,
++   1,
++   5,
++   1,
++   0,
++   1,
++   1,
++   27
++  ],
++  [
++   0,
++   1,
++   5,
++   1,
++   0,
++   1,
++   28,
++   0
++  ],
++  [
++   0,
++   1,
++   5,
++   1,
++   0,
++   28,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   6,
++   0,
++   1,
++   1,
++   1,
++   26
++  ],
++  [
++   0,
++   1,
++   6,
++   0,
++   1,
++   1,
++   27,
++   0
++  ],
++  [
++   0,
++   1,
++   6,
++   0,
++   1,
++   27,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   6,
++   0,
++   27,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   3,
++   1,
++   1,
++   1,
++   1,
++   0,
++   29
++  ],
++  [
++   0,
++   4,
++   1,
++   1,
++   1,
++   0,
++   1,
++   28
++  ],
++  [
++   0,
++   4,
++   1,
++   1,
++   1,
++   0,
++   29,
++   0
++  ],
++  [
++   0,
++   5,
++   1,
++   1,
++   0,
++   1,
++   1,
++   27
++  ],
++  [
++   0,
++   5,
++   1,
++   1,
++   0,
++   1,
++   28,
++   0
++  ],
++  [
++   0,
++   5,
++   1,
++   1,
++   0,
++   28,
++   1,
++   0
++  ],
++  [
++   0,
++   6,
++   1,
++   0,
++   1,
++   1,
++   1,
++   26
++  ],
++  [
++   0,
++   6,
++   1,
++   0,
++   1,
++   1,
++   27,
++   0
++  ],
++  [
++   0,
++   6,
++   1,
++   0,
++   1,
++   27,
++   1,
++   0
++  ],
++  [
++   0,
++   6,
++   1,
++   0,
++   27,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   7,
++   0,
++   1,
++   1,
++   1,
++   1,
++   25
++  ],
++  [
++   0,
++   7,
++   0,
++   1,
++   1,
++   1,
++   26,
++   0
++  ],
++  [
++   0,
++   7,
++   0,
++   1,
++   1,
++   26,
++   1,
++   0
++  ],
++  [
++   0,
++   7,
++   0,
++   1,
++   26,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   7,
++   0,
++   26,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   31,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   2,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0,
++   29
++  ],
++  [
++   3,
++   1,
++   1,
++   1,
++   1,
++   0,
++   1,
++   28
++  ],
++  [
++   3,
++   1,
++   1,
++   1,
++   1,
++   0,
++   29,
++   0
++  ],
++  [
++   4,
++   1,
++   1,
++   1,
++   0,
++   1,
++   1,
++   27
++  ],
++  [
++   4,
++   1,
++   1,
++   1,
++   0,
++   1,
++   28,
++   0
++  ],
++  [
++   4,
++   1,
++   1,
++   1,
++   0,
++   28,
++   1,
++   0
++  ],
++  [
++   5,
++   1,
++   1,
++   0,
++   1,
++   1,
++   1,
++   26
++  ],
++  [
++   5,
++   1,
++   1,
++   0,
++   1,
++   1,
++   27,
++   0
++  ],
++  [
++   5,
++   1,
++   1,
++   0,
++   1,
++   27,
++   1,
++   0
++  ],
++  [
++   5,
++   1,
++   1,
++   0,
++   27,
++   1,
++   1,
++   0
++  ],
++  [
++   6,
++   1,
++   0,
++   1,
++   1,
++   1,
++   1,
++   25
++  ],
++  [
++   6,
++   1,
++   0,
++   1,
++   1,
++   1,
++   26,
++   0
++  ],
++  [
++   6,
++   1,
++   0,
++   1,
++   1,
++   26,
++   1,
++   0
++  ],
++  [
++   6,
++   1,
++   0,
++   1,
++   26,
++   1,
++   1,
++   0
++  ],
++  [
++   6,
++   1,
++   0,
++   26,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   7,
++   0,
++   1,
++   1,
++   1,
++   1,
++   1,
++   24
++  ],
++  [
++   7,
++   0,
++   1,
++   1,
++   1,
++   1,
++   25,
++   0
++  ],
++  [
++   7,
++   0,
++   1,
++   1,
++   1,
++   25,
++   1,
++   0
++  ],
++  [
++   7,
++   0,
++   1,
++   1,
++   25,
++   1,
++   1,
++   0
++  ],
++  [
++   7,
++   0,
++   1,
++   25,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   7,
++   0,
++   25,
++   1,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   7,
++   24,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0
++  ]
++ ],
++ "inequalities_8(a0..a7,b)": [
++  [
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -5
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   -4,
++   -5,
++   0,
++   -8
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   -4,
++   0,
++   0,
++   -3
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   0,
++   -5,
++   0,
++   -4
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   0,
++   0,
++   0,
++   1
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   -4,
++   -5,
++   0,
++   -5
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   -4,
++   0,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   0,
++   -5,
++   0,
++   -1
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   0,
++   0,
++   0,
++   4
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   -4,
++   -5,
++   0,
++   -6
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   -4,
++   0,
++   0,
++   -1
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   0,
++   -5,
++   0,
++   -2
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   0,
++   0,
++   0,
++   3
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   -4,
++   -5,
++   0,
++   -3
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   -4,
++   0,
++   0,
++   2
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -5,
++   0,
++   1
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   6
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   -4,
++   -5,
++   0,
++   -7
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   -4,
++   0,
++   0,
++   -2
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   0,
++   -5,
++   0,
++   -3
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   0,
++   0,
++   0,
++   2
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   -4,
++   -5,
++   0,
++   -4
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   -4,
++   0,
++   0,
++   1
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   0,
++   -5,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   0,
++   0,
++   0,
++   5
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   -4,
++   -5,
++   0,
++   -5
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   -4,
++   0,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   0,
++   -5,
++   0,
++   -1
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   0,
++   0,
++   0,
++   4
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   -4,
++   -5,
++   0,
++   -2
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   -4,
++   0,
++   0,
++   3
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -5,
++   0,
++   2
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   7
++  ],
++  [
++   1,
++   1,
++   -24,
++   -25,
++   -26,
++   -27,
++   -28,
++   0,
++   -99
++  ],
++  [
++   1,
++   1,
++   -24,
++   -25,
++   -26,
++   -27,
++   0,
++   0,
++   -71
++  ],
++  [
++   1,
++   1,
++   -24,
++   -25,
++   -26,
++   0,
++   -28,
++   0,
++   -72
++  ],
++  [
++   1,
++   1,
++   -24,
++   -25,
++   -26,
++   0,
++   0,
++   0,
++   -44
++  ],
++  [
++   1,
++   1,
++   -24,
++   -25,
++   0,
++   -27,
++   -28,
++   0,
++   -73
++  ],
++  [
++   1,
++   1,
++   -24,
++   -25,
++   0,
++   -27,
++   0,
++   0,
++   -45
++  ],
++  [
++   1,
++   1,
++   -24,
++   -25,
++   0,
++   0,
++   -28,
++   0,
++   -46
++  ],
++  [
++   1,
++   1,
++   -24,
++   -25,
++   0,
++   0,
++   0,
++   0,
++   -18
++  ],
++  [
++   1,
++   1,
++   -24,
++   0,
++   -26,
++   -27,
++   -28,
++   0,
++   -74
++  ],
++  [
++   1,
++   1,
++   -24,
++   0,
++   -26,
++   -27,
++   0,
++   0,
++   -46
++  ],
++  [
++   1,
++   1,
++   -24,
++   0,
++   -26,
++   0,
++   -28,
++   0,
++   -47
++  ],
++  [
++   1,
++   1,
++   -24,
++   0,
++   -26,
++   0,
++   0,
++   0,
++   -19
++  ],
++  [
++   1,
++   1,
++   -24,
++   0,
++   0,
++   -27,
++   -28,
++   0,
++   -48
++  ],
++  [
++   1,
++   1,
++   -24,
++   0,
++   0,
++   -27,
++   0,
++   0,
++   -20
++  ],
++  [
++   1,
++   1,
++   -24,
++   0,
++   0,
++   0,
++   -28,
++   0,
++   -21
++  ],
++  [
++   1,
++   1,
++   -24,
++   0,
++   0,
++   0,
++   0,
++   0,
++   7
++  ],
++  [
++   1,
++   1,
++   1,
++   -25,
++   -26,
++   -27,
++   -28,
++   0,
++   -74
++  ],
++  [
++   1,
++   1,
++   1,
++   -25,
++   -26,
++   -27,
++   0,
++   0,
++   -46
++  ],
++  [
++   1,
++   1,
++   1,
++   -25,
++   -26,
++   0,
++   -28,
++   0,
++   -47
++  ],
++  [
++   1,
++   1,
++   1,
++   -25,
++   -26,
++   0,
++   0,
++   0,
++   -19
++  ],
++  [
++   1,
++   1,
++   1,
++   -25,
++   0,
++   -27,
++   -28,
++   0,
++   -48
++  ],
++  [
++   1,
++   1,
++   1,
++   -25,
++   0,
++   -27,
++   0,
++   0,
++   -20
++  ],
++  [
++   1,
++   1,
++   1,
++   -25,
++   0,
++   0,
++   -28,
++   0,
++   -21
++  ],
++  [
++   1,
++   1,
++   1,
++   -25,
++   0,
++   0,
++   0,
++   0,
++   7
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -26,
++   -27,
++   -28,
++   0,
++   -48
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -26,
++   -27,
++   0,
++   0,
++   -20
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -26,
++   0,
++   -28,
++   0,
++   -21
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -26,
++   0,
++   0,
++   0,
++   7
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   -27,
++   -28,
++   0,
++   -21
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   -27,
++   0,
++   0,
++   7
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   1,
++   -28,
++   0,
++   7
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0,
++   36
++  ]
++ ]
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/P/P_S11.json b/angel33/limit/maps4/out/P/P_S11.json
+new file mode 100644
+index 0000000..af5247f
+--- /dev/null
++++ b/angel33/limit/maps4/out/P/P_S11.json
+@@ -0,0 +1,2222 @@
++{
++ "regime": "S11",
++ "type": "II",
++ "N_A": 37,
++ "K": 7,
++ "sum_m": 36,
++ "S_size": 10898616,
++ "vertices_after_pruning": 79,
++ "qhull_vertices": 79,
++ "all_pruned_points_are_vertices": true,
++ "n_facets": 128,
++ "max_violation_over_S": 0,
++ "vertices": [
++  [
++   0,
++   0,
++   1,
++   1,
++   1,
++   1,
++   1,
++   31
++  ],
++  [
++   0,
++   0,
++   1,
++   1,
++   1,
++   1,
++   32,
++   0
++  ],
++  [
++   0,
++   0,
++   1,
++   1,
++   1,
++   32,
++   1,
++   0
++  ],
++  [
++   0,
++   0,
++   1,
++   1,
++   32,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   0,
++   1,
++   32,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   0,
++   32,
++   1,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   1,
++   1,
++   1,
++   31
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   1,
++   1,
++   32,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   1,
++   32,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   32,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   32,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   1,
++   1,
++   1,
++   31
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   1,
++   1,
++   32,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   1,
++   32,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   32,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   0,
++   1,
++   1,
++   31
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   0,
++   1,
++   32,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   0,
++   32,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   0,
++   1,
++   31
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   0,
++   32,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0,
++   31
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   2,
++   0,
++   30
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   2,
++   1,
++   0,
++   30
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   3,
++   0,
++   1,
++   29
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   3,
++   0,
++   30,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   2,
++   1,
++   1,
++   0,
++   30
++  ],
++  [
++   0,
++   1,
++   1,
++   3,
++   1,
++   0,
++   1,
++   29
++  ],
++  [
++   0,
++   1,
++   1,
++   3,
++   1,
++   0,
++   30,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   4,
++   0,
++   1,
++   1,
++   28
++  ],
++  [
++   0,
++   1,
++   1,
++   4,
++   0,
++   1,
++   29,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   4,
++   0,
++   29,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   2,
++   1,
++   1,
++   1,
++   0,
++   30
++  ],
++  [
++   0,
++   1,
++   3,
++   1,
++   1,
++   0,
++   1,
++   29
++  ],
++  [
++   0,
++   1,
++   3,
++   1,
++   1,
++   0,
++   30,
++   0
++  ],
++  [
++   0,
++   1,
++   4,
++   1,
++   0,
++   1,
++   1,
++   28
++  ],
++  [
++   0,
++   1,
++   4,
++   1,
++   0,
++   1,
++   29,
++   0
++  ],
++  [
++   0,
++   1,
++   4,
++   1,
++   0,
++   29,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   5,
++   0,
++   1,
++   1,
++   1,
++   27
++  ],
++  [
++   0,
++   1,
++   5,
++   0,
++   1,
++   1,
++   28,
++   0
++  ],
++  [
++   0,
++   1,
++   5,
++   0,
++   1,
++   28,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   5,
++   0,
++   28,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   2,
++   1,
++   1,
++   1,
++   1,
++   0,
++   30
++  ],
++  [
++   0,
++   3,
++   1,
++   1,
++   1,
++   0,
++   1,
++   29
++  ],
++  [
++   0,
++   3,
++   1,
++   1,
++   1,
++   0,
++   30,
++   0
++  ],
++  [
++   0,
++   4,
++   1,
++   1,
++   0,
++   1,
++   1,
++   28
++  ],
++  [
++   0,
++   4,
++   1,
++   1,
++   0,
++   1,
++   29,
++   0
++  ],
++  [
++   0,
++   4,
++   1,
++   1,
++   0,
++   29,
++   1,
++   0
++  ],
++  [
++   0,
++   5,
++   1,
++   0,
++   1,
++   1,
++   1,
++   27
++  ],
++  [
++   0,
++   5,
++   1,
++   0,
++   1,
++   1,
++   28,
++   0
++  ],
++  [
++   0,
++   5,
++   1,
++   0,
++   1,
++   28,
++   1,
++   0
++  ],
++  [
++   0,
++   5,
++   1,
++   0,
++   28,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   6,
++   0,
++   1,
++   1,
++   1,
++   1,
++   26
++  ],
++  [
++   0,
++   6,
++   0,
++   1,
++   1,
++   1,
++   27,
++   0
++  ],
++  [
++   0,
++   6,
++   0,
++   1,
++   1,
++   27,
++   1,
++   0
++  ],
++  [
++   0,
++   6,
++   0,
++   1,
++   27,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   6,
++   0,
++   27,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   31,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0,
++   30
++  ],
++  [
++   2,
++   1,
++   1,
++   1,
++   1,
++   0,
++   1,
++   29
++  ],
++  [
++   2,
++   1,
++   1,
++   1,
++   1,
++   0,
++   30,
++   0
++  ],
++  [
++   3,
++   1,
++   1,
++   1,
++   0,
++   1,
++   1,
++   28
++  ],
++  [
++   3,
++   1,
++   1,
++   1,
++   0,
++   1,
++   29,
++   0
++  ],
++  [
++   3,
++   1,
++   1,
++   1,
++   0,
++   29,
++   1,
++   0
++  ],
++  [
++   4,
++   1,
++   1,
++   0,
++   1,
++   1,
++   1,
++   27
++  ],
++  [
++   4,
++   1,
++   1,
++   0,
++   1,
++   1,
++   28,
++   0
++  ],
++  [
++   4,
++   1,
++   1,
++   0,
++   1,
++   28,
++   1,
++   0
++  ],
++  [
++   4,
++   1,
++   1,
++   0,
++   28,
++   1,
++   1,
++   0
++  ],
++  [
++   5,
++   1,
++   0,
++   1,
++   1,
++   1,
++   1,
++   26
++  ],
++  [
++   5,
++   1,
++   0,
++   1,
++   1,
++   1,
++   27,
++   0
++  ],
++  [
++   5,
++   1,
++   0,
++   1,
++   1,
++   27,
++   1,
++   0
++  ],
++  [
++   5,
++   1,
++   0,
++   1,
++   27,
++   1,
++   1,
++   0
++  ],
++  [
++   5,
++   1,
++   0,
++   27,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   6,
++   0,
++   1,
++   1,
++   1,
++   1,
++   1,
++   25
++  ],
++  [
++   6,
++   0,
++   1,
++   1,
++   1,
++   1,
++   26,
++   0
++  ],
++  [
++   6,
++   0,
++   1,
++   1,
++   1,
++   26,
++   1,
++   0
++  ],
++  [
++   6,
++   0,
++   1,
++   1,
++   26,
++   1,
++   1,
++   0
++  ],
++  [
++   6,
++   0,
++   1,
++   26,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   6,
++   0,
++   26,
++   1,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   6,
++   25,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0
++  ]
++ ],
++ "inequalities_8(a0..a7,b)": [
++  [
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -5
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   -4,
++   -5,
++   0,
++   -9
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   -4,
++   0,
++   0,
++   -4
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   0,
++   -5,
++   0,
++   -5
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   -4,
++   -5,
++   0,
++   -6
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   -4,
++   0,
++   0,
++   -1
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   0,
++   -5,
++   0,
++   -2
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   0,
++   0,
++   0,
++   3
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   -4,
++   -5,
++   0,
++   -7
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   -4,
++   0,
++   0,
++   -2
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   0,
++   -5,
++   0,
++   -3
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   0,
++   0,
++   0,
++   2
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   -4,
++   -5,
++   0,
++   -4
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   -4,
++   0,
++   0,
++   1
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -5,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   5
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   -4,
++   -5,
++   0,
++   -8
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   -4,
++   0,
++   0,
++   -3
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   0,
++   -5,
++   0,
++   -4
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   0,
++   0,
++   0,
++   1
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   -4,
++   -5,
++   0,
++   -5
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   -4,
++   0,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   0,
++   -5,
++   0,
++   -1
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   0,
++   0,
++   0,
++   4
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   -4,
++   -5,
++   0,
++   -6
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   -4,
++   0,
++   0,
++   -1
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   0,
++   -5,
++   0,
++   -2
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   0,
++   0,
++   0,
++   3
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   -4,
++   -5,
++   0,
++   -3
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   -4,
++   0,
++   0,
++   2
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -5,
++   0,
++   1
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   6
++  ],
++  [
++   1,
++   1,
++   -25,
++   -26,
++   -27,
++   -28,
++   -29,
++   0,
++   -104
++  ],
++  [
++   1,
++   1,
++   -25,
++   -26,
++   -27,
++   -28,
++   0,
++   0,
++   -75
++  ],
++  [
++   1,
++   1,
++   -25,
++   -26,
++   -27,
++   0,
++   -29,
++   0,
++   -76
++  ],
++  [
++   1,
++   1,
++   -25,
++   -26,
++   -27,
++   0,
++   0,
++   0,
++   -47
++  ],
++  [
++   1,
++   1,
++   -25,
++   -26,
++   0,
++   -28,
++   -29,
++   0,
++   -77
++  ],
++  [
++   1,
++   1,
++   -25,
++   -26,
++   0,
++   -28,
++   0,
++   0,
++   -48
++  ],
++  [
++   1,
++   1,
++   -25,
++   -26,
++   0,
++   0,
++   -29,
++   0,
++   -49
++  ],
++  [
++   1,
++   1,
++   -25,
++   -26,
++   0,
++   0,
++   0,
++   0,
++   -20
++  ],
++  [
++   1,
++   1,
++   -25,
++   0,
++   -27,
++   -28,
++   -29,
++   0,
++   -78
++  ],
++  [
++   1,
++   1,
++   -25,
++   0,
++   -27,
++   -28,
++   0,
++   0,
++   -49
++  ],
++  [
++   1,
++   1,
++   -25,
++   0,
++   -27,
++   0,
++   -29,
++   0,
++   -50
++  ],
++  [
++   1,
++   1,
++   -25,
++   0,
++   -27,
++   0,
++   0,
++   0,
++   -21
++  ],
++  [
++   1,
++   1,
++   -25,
++   0,
++   0,
++   -28,
++   -29,
++   0,
++   -51
++  ],
++  [
++   1,
++   1,
++   -25,
++   0,
++   0,
++   -28,
++   0,
++   0,
++   -22
++  ],
++  [
++   1,
++   1,
++   -25,
++   0,
++   0,
++   0,
++   -29,
++   0,
++   -23
++  ],
++  [
++   1,
++   1,
++   -25,
++   0,
++   0,
++   0,
++   0,
++   0,
++   6
++  ],
++  [
++   1,
++   1,
++   1,
++   -26,
++   -27,
++   -28,
++   -29,
++   0,
++   -78
++  ],
++  [
++   1,
++   1,
++   1,
++   -26,
++   -27,
++   -28,
++   0,
++   0,
++   -49
++  ],
++  [
++   1,
++   1,
++   1,
++   -26,
++   -27,
++   0,
++   -29,
++   0,
++   -50
++  ],
++  [
++   1,
++   1,
++   1,
++   -26,
++   -27,
++   0,
++   0,
++   0,
++   -21
++  ],
++  [
++   1,
++   1,
++   1,
++   -26,
++   0,
++   -28,
++   -29,
++   0,
++   -51
++  ],
++  [
++   1,
++   1,
++   1,
++   -26,
++   0,
++   -28,
++   0,
++   0,
++   -22
++  ],
++  [
++   1,
++   1,
++   1,
++   -26,
++   0,
++   0,
++   -29,
++   0,
++   -23
++  ],
++  [
++   1,
++   1,
++   1,
++   -26,
++   0,
++   0,
++   0,
++   0,
++   6
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -27,
++   -28,
++   -29,
++   0,
++   -51
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -27,
++   -28,
++   0,
++   0,
++   -22
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -27,
++   0,
++   -29,
++   0,
++   -23
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -27,
++   0,
++   0,
++   0,
++   6
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   -28,
++   -29,
++   0,
++   -23
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   -28,
++   0,
++   0,
++   6
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   1,
++   -29,
++   0,
++   6
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0,
++   36
++  ]
++ ],
++ "certificate_comparison": {
++  "certificate_facets": 128,
++  "computed_facets": 128,
++  "identical_sets": true,
++  "certificate_vertices": 79,
++  "computed_vertices": 79
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/P/P_S2.json b/angel33/limit/maps4/out/P/P_S2.json
+new file mode 100644
+index 0000000..b62b066
+--- /dev/null
++++ b/angel33/limit/maps4/out/P/P_S2.json
+@@ -0,0 +1,2215 @@
++{
++ "regime": "S2",
++ "type": "II",
++ "N_A": 36,
++ "K": 8,
++ "sum_m": 35,
++ "S_size": 9760696,
++ "vertices_after_pruning": 79,
++ "qhull_vertices": 79,
++ "all_pruned_points_are_vertices": true,
++ "n_facets": 128,
++ "max_violation_over_S": 0,
++ "vertices": [
++  [
++   0,
++   0,
++   1,
++   1,
++   1,
++   1,
++   1,
++   30
++  ],
++  [
++   0,
++   0,
++   1,
++   1,
++   1,
++   1,
++   31,
++   0
++  ],
++  [
++   0,
++   0,
++   1,
++   1,
++   1,
++   31,
++   1,
++   0
++  ],
++  [
++   0,
++   0,
++   1,
++   1,
++   31,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   0,
++   1,
++   31,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   0,
++   31,
++   1,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   1,
++   1,
++   1,
++   30
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   1,
++   1,
++   31,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   1,
++   31,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   31,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   31,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   1,
++   1,
++   1,
++   30
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   1,
++   1,
++   31,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   1,
++   31,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   31,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   0,
++   1,
++   1,
++   30
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   0,
++   1,
++   31,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   0,
++   31,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   0,
++   1,
++   30
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   0,
++   31,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0,
++   30
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   3,
++   0,
++   28
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   3,
++   1,
++   0,
++   28
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   4,
++   0,
++   1,
++   27
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   4,
++   0,
++   28,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   3,
++   1,
++   1,
++   0,
++   28
++  ],
++  [
++   0,
++   1,
++   1,
++   4,
++   1,
++   0,
++   1,
++   27
++  ],
++  [
++   0,
++   1,
++   1,
++   4,
++   1,
++   0,
++   28,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   5,
++   0,
++   1,
++   1,
++   26
++  ],
++  [
++   0,
++   1,
++   1,
++   5,
++   0,
++   1,
++   27,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   5,
++   0,
++   27,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   3,
++   1,
++   1,
++   1,
++   0,
++   28
++  ],
++  [
++   0,
++   1,
++   4,
++   1,
++   1,
++   0,
++   1,
++   27
++  ],
++  [
++   0,
++   1,
++   4,
++   1,
++   1,
++   0,
++   28,
++   0
++  ],
++  [
++   0,
++   1,
++   5,
++   1,
++   0,
++   1,
++   1,
++   26
++  ],
++  [
++   0,
++   1,
++   5,
++   1,
++   0,
++   1,
++   27,
++   0
++  ],
++  [
++   0,
++   1,
++   5,
++   1,
++   0,
++   27,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   6,
++   0,
++   1,
++   1,
++   1,
++   25
++  ],
++  [
++   0,
++   1,
++   6,
++   0,
++   1,
++   1,
++   26,
++   0
++  ],
++  [
++   0,
++   1,
++   6,
++   0,
++   1,
++   26,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   6,
++   0,
++   26,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   3,
++   1,
++   1,
++   1,
++   1,
++   0,
++   28
++  ],
++  [
++   0,
++   4,
++   1,
++   1,
++   1,
++   0,
++   1,
++   27
++  ],
++  [
++   0,
++   4,
++   1,
++   1,
++   1,
++   0,
++   28,
++   0
++  ],
++  [
++   0,
++   5,
++   1,
++   1,
++   0,
++   1,
++   1,
++   26
++  ],
++  [
++   0,
++   5,
++   1,
++   1,
++   0,
++   1,
++   27,
++   0
++  ],
++  [
++   0,
++   5,
++   1,
++   1,
++   0,
++   27,
++   1,
++   0
++  ],
++  [
++   0,
++   6,
++   1,
++   0,
++   1,
++   1,
++   1,
++   25
++  ],
++  [
++   0,
++   6,
++   1,
++   0,
++   1,
++   1,
++   26,
++   0
++  ],
++  [
++   0,
++   6,
++   1,
++   0,
++   1,
++   26,
++   1,
++   0
++  ],
++  [
++   0,
++   6,
++   1,
++   0,
++   26,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   7,
++   0,
++   1,
++   1,
++   1,
++   1,
++   24
++  ],
++  [
++   0,
++   7,
++   0,
++   1,
++   1,
++   1,
++   25,
++   0
++  ],
++  [
++   0,
++   7,
++   0,
++   1,
++   1,
++   25,
++   1,
++   0
++  ],
++  [
++   0,
++   7,
++   0,
++   1,
++   25,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   7,
++   0,
++   25,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   30,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   2,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0,
++   28
++  ],
++  [
++   3,
++   1,
++   1,
++   1,
++   1,
++   0,
++   1,
++   27
++  ],
++  [
++   3,
++   1,
++   1,
++   1,
++   1,
++   0,
++   28,
++   0
++  ],
++  [
++   4,
++   1,
++   1,
++   1,
++   0,
++   1,
++   1,
++   26
++  ],
++  [
++   4,
++   1,
++   1,
++   1,
++   0,
++   1,
++   27,
++   0
++  ],
++  [
++   4,
++   1,
++   1,
++   1,
++   0,
++   27,
++   1,
++   0
++  ],
++  [
++   5,
++   1,
++   1,
++   0,
++   1,
++   1,
++   1,
++   25
++  ],
++  [
++   5,
++   1,
++   1,
++   0,
++   1,
++   1,
++   26,
++   0
++  ],
++  [
++   5,
++   1,
++   1,
++   0,
++   1,
++   26,
++   1,
++   0
++  ],
++  [
++   5,
++   1,
++   1,
++   0,
++   26,
++   1,
++   1,
++   0
++  ],
++  [
++   6,
++   1,
++   0,
++   1,
++   1,
++   1,
++   1,
++   24
++  ],
++  [
++   6,
++   1,
++   0,
++   1,
++   1,
++   1,
++   25,
++   0
++  ],
++  [
++   6,
++   1,
++   0,
++   1,
++   1,
++   25,
++   1,
++   0
++  ],
++  [
++   6,
++   1,
++   0,
++   1,
++   25,
++   1,
++   1,
++   0
++  ],
++  [
++   6,
++   1,
++   0,
++   25,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   7,
++   0,
++   1,
++   1,
++   1,
++   1,
++   1,
++   23
++  ],
++  [
++   7,
++   0,
++   1,
++   1,
++   1,
++   1,
++   24,
++   0
++  ],
++  [
++   7,
++   0,
++   1,
++   1,
++   1,
++   24,
++   1,
++   0
++  ],
++  [
++   7,
++   0,
++   1,
++   1,
++   24,
++   1,
++   1,
++   0
++  ],
++  [
++   7,
++   0,
++   1,
++   24,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   7,
++   0,
++   24,
++   1,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   7,
++   23,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0
++  ]
++ ],
++ "inequalities_8(a0..a7,b)": [
++  [
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -5
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   -4,
++   -5,
++   0,
++   -8
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   -4,
++   0,
++   0,
++   -3
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   0,
++   -5,
++   0,
++   -4
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   0,
++   0,
++   0,
++   1
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   -4,
++   -5,
++   0,
++   -5
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   -4,
++   0,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   0,
++   -5,
++   0,
++   -1
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   0,
++   0,
++   0,
++   4
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   -4,
++   -5,
++   0,
++   -6
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   -4,
++   0,
++   0,
++   -1
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   0,
++   -5,
++   0,
++   -2
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   0,
++   0,
++   0,
++   3
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   -4,
++   -5,
++   0,
++   -3
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   -4,
++   0,
++   0,
++   2
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -5,
++   0,
++   1
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   6
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   -4,
++   -5,
++   0,
++   -7
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   -4,
++   0,
++   0,
++   -2
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   0,
++   -5,
++   0,
++   -3
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   0,
++   0,
++   0,
++   2
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   -4,
++   -5,
++   0,
++   -4
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   -4,
++   0,
++   0,
++   1
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   0,
++   -5,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   0,
++   0,
++   0,
++   5
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   -4,
++   -5,
++   0,
++   -5
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   -4,
++   0,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   0,
++   -5,
++   0,
++   -1
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   0,
++   0,
++   0,
++   4
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   -4,
++   -5,
++   0,
++   -2
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   -4,
++   0,
++   0,
++   3
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -5,
++   0,
++   2
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   7
++  ],
++  [
++   1,
++   1,
++   -23,
++   -24,
++   -25,
++   -26,
++   -27,
++   0,
++   -95
++  ],
++  [
++   1,
++   1,
++   -23,
++   -24,
++   -25,
++   -26,
++   0,
++   0,
++   -68
++  ],
++  [
++   1,
++   1,
++   -23,
++   -24,
++   -25,
++   0,
++   -27,
++   0,
++   -69
++  ],
++  [
++   1,
++   1,
++   -23,
++   -24,
++   -25,
++   0,
++   0,
++   0,
++   -42
++  ],
++  [
++   1,
++   1,
++   -23,
++   -24,
++   0,
++   -26,
++   -27,
++   0,
++   -70
++  ],
++  [
++   1,
++   1,
++   -23,
++   -24,
++   0,
++   -26,
++   0,
++   0,
++   -43
++  ],
++  [
++   1,
++   1,
++   -23,
++   -24,
++   0,
++   0,
++   -27,
++   0,
++   -44
++  ],
++  [
++   1,
++   1,
++   -23,
++   -24,
++   0,
++   0,
++   0,
++   0,
++   -17
++  ],
++  [
++   1,
++   1,
++   -23,
++   0,
++   -25,
++   -26,
++   -27,
++   0,
++   -71
++  ],
++  [
++   1,
++   1,
++   -23,
++   0,
++   -25,
++   -26,
++   0,
++   0,
++   -44
++  ],
++  [
++   1,
++   1,
++   -23,
++   0,
++   -25,
++   0,
++   -27,
++   0,
++   -45
++  ],
++  [
++   1,
++   1,
++   -23,
++   0,
++   -25,
++   0,
++   0,
++   0,
++   -18
++  ],
++  [
++   1,
++   1,
++   -23,
++   0,
++   0,
++   -26,
++   -27,
++   0,
++   -46
++  ],
++  [
++   1,
++   1,
++   -23,
++   0,
++   0,
++   -26,
++   0,
++   0,
++   -19
++  ],
++  [
++   1,
++   1,
++   -23,
++   0,
++   0,
++   0,
++   -27,
++   0,
++   -20
++  ],
++  [
++   1,
++   1,
++   -23,
++   0,
++   0,
++   0,
++   0,
++   0,
++   7
++  ],
++  [
++   1,
++   1,
++   1,
++   -24,
++   -25,
++   -26,
++   -27,
++   0,
++   -71
++  ],
++  [
++   1,
++   1,
++   1,
++   -24,
++   -25,
++   -26,
++   0,
++   0,
++   -44
++  ],
++  [
++   1,
++   1,
++   1,
++   -24,
++   -25,
++   0,
++   -27,
++   0,
++   -45
++  ],
++  [
++   1,
++   1,
++   1,
++   -24,
++   -25,
++   0,
++   0,
++   0,
++   -18
++  ],
++  [
++   1,
++   1,
++   1,
++   -24,
++   0,
++   -26,
++   -27,
++   0,
++   -46
++  ],
++  [
++   1,
++   1,
++   1,
++   -24,
++   0,
++   -26,
++   0,
++   0,
++   -19
++  ],
++  [
++   1,
++   1,
++   1,
++   -24,
++   0,
++   0,
++   -27,
++   0,
++   -20
++  ],
++  [
++   1,
++   1,
++   1,
++   -24,
++   0,
++   0,
++   0,
++   0,
++   7
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -25,
++   -26,
++   -27,
++   0,
++   -46
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -25,
++   -26,
++   0,
++   0,
++   -19
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -25,
++   0,
++   -27,
++   0,
++   -20
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -25,
++   0,
++   0,
++   0,
++   7
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   -26,
++   -27,
++   0,
++   -20
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   -26,
++   0,
++   0,
++   7
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   1,
++   -27,
++   0,
++   7
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0,
++   35
++  ]
++ ]
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/P/P_S3.json b/angel33/limit/maps4/out/P/P_S3.json
+new file mode 100644
+index 0000000..3833653
+--- /dev/null
++++ b/angel33/limit/maps4/out/P/P_S3.json
+@@ -0,0 +1,100 @@
++{
++ "regime": "S3",
++ "type": "I",
++ "N_A": 39,
++ "K": 39,
++ "sum_m": 38,
++ "construction": "type I: S = Phi(D) = all 7-subsets (C not in x), P = {m_0>=0, m_1..m_6>=1, m_7>=0, sum=N_A-1} (lattice simplex, proof in report)",
++ "inequalities_8(a0..a7,b)": [
++  [
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0
++  ]
++ ],
++ "n_facets": 8,
++ "S_size": 15380937
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/P/P_S4.json b/angel33/limit/maps4/out/P/P_S4.json
+new file mode 100644
+index 0000000..6f808aa
+--- /dev/null
++++ b/angel33/limit/maps4/out/P/P_S4.json
+@@ -0,0 +1,100 @@
++{
++ "regime": "S4",
++ "type": "I",
++ "N_A": 40,
++ "K": 40,
++ "sum_m": 39,
++ "construction": "type I: S = Phi(D) = all 7-subsets (C not in x), P = {m_0>=0, m_1..m_6>=1, m_7>=0, sum=N_A-1} (lattice simplex, proof in report)",
++ "inequalities_8(a0..a7,b)": [
++  [
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0
++  ]
++ ],
++ "n_facets": 8,
++ "S_size": 18643560
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/P/P_S5.json b/angel33/limit/maps4/out/P/P_S5.json
+new file mode 100644
+index 0000000..4d79862
+--- /dev/null
++++ b/angel33/limit/maps4/out/P/P_S5.json
+@@ -0,0 +1,100 @@
++{
++ "regime": "S5",
++ "type": "I",
++ "N_A": 42,
++ "K": 42,
++ "sum_m": 41,
++ "construction": "type I: S = Phi(D) = all 7-subsets (C not in x), P = {m_0>=0, m_1..m_6>=1, m_7>=0, sum=N_A-1} (lattice simplex, proof in report)",
++ "inequalities_8(a0..a7,b)": [
++  [
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0
++  ]
++ ],
++ "n_facets": 8,
++ "S_size": 26978328
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/P/P_S6.json b/angel33/limit/maps4/out/P/P_S6.json
+new file mode 100644
+index 0000000..20fdbc8
+--- /dev/null
++++ b/angel33/limit/maps4/out/P/P_S6.json
+@@ -0,0 +1,100 @@
++{
++ "regime": "S6",
++ "type": "I",
++ "N_A": 45,
++ "K": 45,
++ "sum_m": 44,
++ "construction": "type I: S = Phi(D) = all 7-subsets (C not in x), P = {m_0>=0, m_1..m_6>=1, m_7>=0, sum=N_A-1} (lattice simplex, proof in report)",
++ "inequalities_8(a0..a7,b)": [
++  [
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0
++  ]
++ ],
++ "n_facets": 8,
++ "S_size": 45379620
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/P/P_S7.json b/angel33/limit/maps4/out/P/P_S7.json
+new file mode 100644
+index 0000000..f320cfd
+--- /dev/null
++++ b/angel33/limit/maps4/out/P/P_S7.json
+@@ -0,0 +1,100 @@
++{
++ "regime": "S7",
++ "type": "I",
++ "N_A": 49,
++ "K": 49,
++ "sum_m": 48,
++ "construction": "type I: S = Phi(D) = all 7-subsets (C not in x), P = {m_0>=0, m_1..m_6>=1, m_7>=0, sum=N_A-1} (lattice simplex, proof in report)",
++ "inequalities_8(a0..a7,b)": [
++  [
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0
++  ]
++ ],
++ "n_facets": 8,
++ "S_size": 85900584
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/P/P_S8.json b/angel33/limit/maps4/out/P/P_S8.json
+new file mode 100644
+index 0000000..dc22a20
+--- /dev/null
++++ b/angel33/limit/maps4/out/P/P_S8.json
+@@ -0,0 +1,100 @@
++{
++ "regime": "S8",
++ "type": "I",
++ "N_A": 45,
++ "K": 45,
++ "sum_m": 44,
++ "construction": "type I: S = Phi(D) = all 7-subsets (C not in x), P = {m_0>=0, m_1..m_6>=1, m_7>=0, sum=N_A-1} (lattice simplex, proof in report)",
++ "inequalities_8(a0..a7,b)": [
++  [
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0
++  ]
++ ],
++ "n_facets": 8,
++ "S_size": 45379620
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/P/P_S9.json b/angel33/limit/maps4/out/P/P_S9.json
+new file mode 100644
+index 0000000..4f11ef5
+--- /dev/null
++++ b/angel33/limit/maps4/out/P/P_S9.json
+@@ -0,0 +1,2215 @@
++{
++ "regime": "S9",
++ "type": "II",
++ "N_A": 34,
++ "K": 10,
++ "sum_m": 33,
++ "S_size": 7406872,
++ "vertices_after_pruning": 79,
++ "qhull_vertices": 79,
++ "all_pruned_points_are_vertices": true,
++ "n_facets": 128,
++ "max_violation_over_S": 0,
++ "vertices": [
++  [
++   0,
++   0,
++   1,
++   1,
++   1,
++   1,
++   1,
++   28
++  ],
++  [
++   0,
++   0,
++   1,
++   1,
++   1,
++   1,
++   29,
++   0
++  ],
++  [
++   0,
++   0,
++   1,
++   1,
++   1,
++   29,
++   1,
++   0
++  ],
++  [
++   0,
++   0,
++   1,
++   1,
++   29,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   0,
++   1,
++   29,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   0,
++   29,
++   1,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   1,
++   1,
++   1,
++   28
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   1,
++   1,
++   29,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   1,
++   29,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   1,
++   29,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   0,
++   29,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   1,
++   1,
++   1,
++   28
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   1,
++   1,
++   29,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   1,
++   29,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   0,
++   29,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   0,
++   1,
++   1,
++   28
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   0,
++   1,
++   29,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   0,
++   29,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   0,
++   1,
++   28
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   0,
++   29,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0,
++   28
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   1,
++   5,
++   0,
++   24
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   5,
++   1,
++   0,
++   24
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   6,
++   0,
++   1,
++   23
++  ],
++  [
++   0,
++   1,
++   1,
++   1,
++   6,
++   0,
++   24,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   5,
++   1,
++   1,
++   0,
++   24
++  ],
++  [
++   0,
++   1,
++   1,
++   6,
++   1,
++   0,
++   1,
++   23
++  ],
++  [
++   0,
++   1,
++   1,
++   6,
++   1,
++   0,
++   24,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   7,
++   0,
++   1,
++   1,
++   22
++  ],
++  [
++   0,
++   1,
++   1,
++   7,
++   0,
++   1,
++   23,
++   0
++  ],
++  [
++   0,
++   1,
++   1,
++   7,
++   0,
++   23,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   5,
++   1,
++   1,
++   1,
++   0,
++   24
++  ],
++  [
++   0,
++   1,
++   6,
++   1,
++   1,
++   0,
++   1,
++   23
++  ],
++  [
++   0,
++   1,
++   6,
++   1,
++   1,
++   0,
++   24,
++   0
++  ],
++  [
++   0,
++   1,
++   7,
++   1,
++   0,
++   1,
++   1,
++   22
++  ],
++  [
++   0,
++   1,
++   7,
++   1,
++   0,
++   1,
++   23,
++   0
++  ],
++  [
++   0,
++   1,
++   7,
++   1,
++   0,
++   23,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   8,
++   0,
++   1,
++   1,
++   1,
++   21
++  ],
++  [
++   0,
++   1,
++   8,
++   0,
++   1,
++   1,
++   22,
++   0
++  ],
++  [
++   0,
++   1,
++   8,
++   0,
++   1,
++   22,
++   1,
++   0
++  ],
++  [
++   0,
++   1,
++   8,
++   0,
++   22,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   5,
++   1,
++   1,
++   1,
++   1,
++   0,
++   24
++  ],
++  [
++   0,
++   6,
++   1,
++   1,
++   1,
++   0,
++   1,
++   23
++  ],
++  [
++   0,
++   6,
++   1,
++   1,
++   1,
++   0,
++   24,
++   0
++  ],
++  [
++   0,
++   7,
++   1,
++   1,
++   0,
++   1,
++   1,
++   22
++  ],
++  [
++   0,
++   7,
++   1,
++   1,
++   0,
++   1,
++   23,
++   0
++  ],
++  [
++   0,
++   7,
++   1,
++   1,
++   0,
++   23,
++   1,
++   0
++  ],
++  [
++   0,
++   8,
++   1,
++   0,
++   1,
++   1,
++   1,
++   21
++  ],
++  [
++   0,
++   8,
++   1,
++   0,
++   1,
++   1,
++   22,
++   0
++  ],
++  [
++   0,
++   8,
++   1,
++   0,
++   1,
++   22,
++   1,
++   0
++  ],
++  [
++   0,
++   8,
++   1,
++   0,
++   22,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   9,
++   0,
++   1,
++   1,
++   1,
++   1,
++   20
++  ],
++  [
++   0,
++   9,
++   0,
++   1,
++   1,
++   1,
++   21,
++   0
++  ],
++  [
++   0,
++   9,
++   0,
++   1,
++   1,
++   21,
++   1,
++   0
++  ],
++  [
++   0,
++   9,
++   0,
++   1,
++   21,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   9,
++   0,
++   21,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   0,
++   28,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   4,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0,
++   24
++  ],
++  [
++   5,
++   1,
++   1,
++   1,
++   1,
++   0,
++   1,
++   23
++  ],
++  [
++   5,
++   1,
++   1,
++   1,
++   1,
++   0,
++   24,
++   0
++  ],
++  [
++   6,
++   1,
++   1,
++   1,
++   0,
++   1,
++   1,
++   22
++  ],
++  [
++   6,
++   1,
++   1,
++   1,
++   0,
++   1,
++   23,
++   0
++  ],
++  [
++   6,
++   1,
++   1,
++   1,
++   0,
++   23,
++   1,
++   0
++  ],
++  [
++   7,
++   1,
++   1,
++   0,
++   1,
++   1,
++   1,
++   21
++  ],
++  [
++   7,
++   1,
++   1,
++   0,
++   1,
++   1,
++   22,
++   0
++  ],
++  [
++   7,
++   1,
++   1,
++   0,
++   1,
++   22,
++   1,
++   0
++  ],
++  [
++   7,
++   1,
++   1,
++   0,
++   22,
++   1,
++   1,
++   0
++  ],
++  [
++   8,
++   1,
++   0,
++   1,
++   1,
++   1,
++   1,
++   20
++  ],
++  [
++   8,
++   1,
++   0,
++   1,
++   1,
++   1,
++   21,
++   0
++  ],
++  [
++   8,
++   1,
++   0,
++   1,
++   1,
++   21,
++   1,
++   0
++  ],
++  [
++   8,
++   1,
++   0,
++   1,
++   21,
++   1,
++   1,
++   0
++  ],
++  [
++   8,
++   1,
++   0,
++   21,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   9,
++   0,
++   1,
++   1,
++   1,
++   1,
++   1,
++   19
++  ],
++  [
++   9,
++   0,
++   1,
++   1,
++   1,
++   1,
++   20,
++   0
++  ],
++  [
++   9,
++   0,
++   1,
++   1,
++   1,
++   20,
++   1,
++   0
++  ],
++  [
++   9,
++   0,
++   1,
++   1,
++   20,
++   1,
++   1,
++   0
++  ],
++  [
++   9,
++   0,
++   1,
++   20,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   9,
++   0,
++   20,
++   1,
++   1,
++   1,
++   1,
++   0
++  ],
++  [
++   9,
++   19,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0
++  ]
++ ],
++ "inequalities_8(a0..a7,b)": [
++  [
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -5
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -4
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   -1,
++   0,
++   -3
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   -1,
++   0,
++   -2
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   -1,
++   0,
++   -1
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0,
++   0
++  ],
++  [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -1,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   -4,
++   -5,
++   0,
++   -6
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   -4,
++   0,
++   0,
++   -1
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   0,
++   -5,
++   0,
++   -2
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   -3,
++   0,
++   0,
++   0,
++   3
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   -4,
++   -5,
++   0,
++   -3
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   -4,
++   0,
++   0,
++   2
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   0,
++   -5,
++   0,
++   1
++  ],
++  [
++   1,
++   0,
++   -1,
++   -2,
++   0,
++   0,
++   0,
++   0,
++   6
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   -4,
++   -5,
++   0,
++   -4
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   -4,
++   0,
++   0,
++   1
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   0,
++   -5,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   -3,
++   0,
++   0,
++   0,
++   5
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   -4,
++   -5,
++   0,
++   -1
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   -4,
++   0,
++   0,
++   4
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   -5,
++   0,
++   3
++  ],
++  [
++   1,
++   0,
++   -1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   8
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   -4,
++   -5,
++   0,
++   -5
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   -4,
++   0,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   0,
++   -5,
++   0,
++   -1
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   -3,
++   0,
++   0,
++   0,
++   4
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   -4,
++   -5,
++   0,
++   -2
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   -4,
++   0,
++   0,
++   3
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   0,
++   -5,
++   0,
++   2
++  ],
++  [
++   1,
++   0,
++   0,
++   -2,
++   0,
++   0,
++   0,
++   0,
++   7
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   -4,
++   -5,
++   0,
++   -3
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   -4,
++   0,
++   0,
++   2
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   0,
++   -5,
++   0,
++   1
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   -3,
++   0,
++   0,
++   0,
++   6
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   -4,
++   -5,
++   0,
++   0
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   -4,
++   0,
++   0,
++   5
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   -5,
++   0,
++   4
++  ],
++  [
++   1,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   9
++  ],
++  [
++   1,
++   1,
++   -19,
++   -20,
++   -21,
++   -22,
++   -23,
++   0,
++   -77
++  ],
++  [
++   1,
++   1,
++   -19,
++   -20,
++   -21,
++   -22,
++   0,
++   0,
++   -54
++  ],
++  [
++   1,
++   1,
++   -19,
++   -20,
++   -21,
++   0,
++   -23,
++   0,
++   -55
++  ],
++  [
++   1,
++   1,
++   -19,
++   -20,
++   -21,
++   0,
++   0,
++   0,
++   -32
++  ],
++  [
++   1,
++   1,
++   -19,
++   -20,
++   0,
++   -22,
++   -23,
++   0,
++   -56
++  ],
++  [
++   1,
++   1,
++   -19,
++   -20,
++   0,
++   -22,
++   0,
++   0,
++   -33
++  ],
++  [
++   1,
++   1,
++   -19,
++   -20,
++   0,
++   0,
++   -23,
++   0,
++   -34
++  ],
++  [
++   1,
++   1,
++   -19,
++   -20,
++   0,
++   0,
++   0,
++   0,
++   -11
++  ],
++  [
++   1,
++   1,
++   -19,
++   0,
++   -21,
++   -22,
++   -23,
++   0,
++   -57
++  ],
++  [
++   1,
++   1,
++   -19,
++   0,
++   -21,
++   -22,
++   0,
++   0,
++   -34
++  ],
++  [
++   1,
++   1,
++   -19,
++   0,
++   -21,
++   0,
++   -23,
++   0,
++   -35
++  ],
++  [
++   1,
++   1,
++   -19,
++   0,
++   -21,
++   0,
++   0,
++   0,
++   -12
++  ],
++  [
++   1,
++   1,
++   -19,
++   0,
++   0,
++   -22,
++   -23,
++   0,
++   -36
++  ],
++  [
++   1,
++   1,
++   -19,
++   0,
++   0,
++   -22,
++   0,
++   0,
++   -13
++  ],
++  [
++   1,
++   1,
++   -19,
++   0,
++   0,
++   0,
++   -23,
++   0,
++   -14
++  ],
++  [
++   1,
++   1,
++   -19,
++   0,
++   0,
++   0,
++   0,
++   0,
++   9
++  ],
++  [
++   1,
++   1,
++   1,
++   -20,
++   -21,
++   -22,
++   -23,
++   0,
++   -57
++  ],
++  [
++   1,
++   1,
++   1,
++   -20,
++   -21,
++   -22,
++   0,
++   0,
++   -34
++  ],
++  [
++   1,
++   1,
++   1,
++   -20,
++   -21,
++   0,
++   -23,
++   0,
++   -35
++  ],
++  [
++   1,
++   1,
++   1,
++   -20,
++   -21,
++   0,
++   0,
++   0,
++   -12
++  ],
++  [
++   1,
++   1,
++   1,
++   -20,
++   0,
++   -22,
++   -23,
++   0,
++   -36
++  ],
++  [
++   1,
++   1,
++   1,
++   -20,
++   0,
++   -22,
++   0,
++   0,
++   -13
++  ],
++  [
++   1,
++   1,
++   1,
++   -20,
++   0,
++   0,
++   -23,
++   0,
++   -14
++  ],
++  [
++   1,
++   1,
++   1,
++   -20,
++   0,
++   0,
++   0,
++   0,
++   9
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -21,
++   -22,
++   -23,
++   0,
++   -36
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -21,
++   -22,
++   0,
++   0,
++   -13
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -21,
++   0,
++   -23,
++   0,
++   -14
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   -21,
++   0,
++   0,
++   0,
++   9
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   -22,
++   -23,
++   0,
++   -14
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   -22,
++   0,
++   0,
++   9
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   1,
++   -23,
++   0,
++   9
++  ],
++  [
++   1,
++   1,
++   1,
++   1,
++   1,
++   1,
++   1,
++   0,
++   33
++  ]
++ ]
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/cones/cones_S1.json b/angel33/limit/maps4/out/cones/cones_S1.json
+new file mode 100644
+index 0000000..a73b9c0
+--- /dev/null
++++ b/angel33/limit/maps4/out/cones/cones_S1.json
+@@ -0,0 +1,45 @@
++{
++ "regime": "S1",
++ "type": "I",
++ "S_size": 15380937,
++ "transitions": 169,
++ "classes": {
++  "Tue->Tue,w=1": {
++   "label": "Tue->Tue,w=1",
++   "M": 169,
++   "affdim": 7,
++   "cone": "whole V_0"
++  }
++ },
++ "forward_online": {
++  "tested": 161,
++  "inside": 160,
++  "whole_space_cases": 160,
++  "proper_cases": 1,
++  "first_outside": {
++   "class": "Tue->Tue,w=1",
++   "id_n": 6809,
++   "id_n+1": 6810,
++   "v_n": [
++    1,
++    1,
++    -4,
++    -15,
++    4,
++    4,
++    -1,
++    10
++   ],
++   "earlier_class_steps": 8,
++   "inequalities": 12,
++   "equations": 0
++  },
++  "cand_min": 2452995,
++  "cand_max": 15380937,
++  "ctrl_inside_rate_by_shift": null,
++  "ctrl_inside_min_max_over_shifts": [
++   160,
++   161
++  ]
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/faces/faces_S1.json b/angel33/limit/maps4/out/faces/faces_S1.json
+new file mode 100644
+index 0000000..0db70a7
+--- /dev/null
++++ b/angel33/limit/maps4/out/faces/faces_S1.json
+@@ -0,0 +1,324 @@
++{
++ "regime": "S1",
++ "type": "I",
++ "facets_of_P": 8,
++ "S_size": 15380937,
++ "U3": {
++  "face_dimension_distribution": {
++   "3": 2,
++   "4": 22,
++   "5": 49,
++   "6": 72,
++   "7": 25
++  },
++  "records_with_T_empty(dim 7)": 25,
++  "d<7_iff_T_nonempty_checked_on_all_records": true,
++  "proof": "d = 7 - rank(A_T); rank(A_empty) = 0 and rank(A_T) >= 1 for T non-empty (every row is non-zero): d < 7 iff T != {}"
++ },
++ "U5_U13": {
++  "transitions_from_a_face(T active)": 144,
++  "v_tangent(m_n+1 stays on sigma)": 21,
++  "leaves_sigma": 123,
++  "first_leaving": {
++   "id_n": 6801,
++   "id_n+1": 6802,
++   "m_n": [
++    1,
++    1,
++    11,
++    4,
++    4,
++    3,
++    8,
++    6
++   ],
++   "m_n+1": [
++    12,
++    7,
++    3,
++    6,
++    3,
++    2,
++    1,
++    4
++   ],
++   "T(m_n)": [
++    1
++   ],
++   "T(m_n+1)": [
++    6
++   ]
++  },
++  "ctrl_stay_min_max": [
++   5,
++   23
++  ],
++  "candidate_if_restricted(S cap sigma)_min_max": [
++   6545,
++   2760681
++  ],
++  "before": 15380937,
++  "non_injective_collapse": "the map m -> face(m) is many-to-one: 170 records share 57 distinct faces"
++ },
++ "A3_M1b": {
++  "distinct_faces_occupied": 57,
++  "D(face_n -> face_n+1)": 103,
++  "contra_classes": 26,
++  "counterexample": {
++   "pair1": [
++    6803,
++    6804
++   ],
++   "pair2": [
++    6806,
++    6807
++   ],
++   "face_n": [
++    3
++   ],
++   "face_n+1": [
++    [
++     0,
++     7
++    ],
++    [
++     0,
++     2,
++     6
++    ]
++   ]
++  },
++  "online": {
++   "tested": 113,
++   "true_inside": 23,
++   "first_outside": {
++    "id_n": 6806,
++    "face_n+1": [
++     0,
++     2,
++     6
++    ],
++    "candidate_faces": [
++     [
++      0,
++      7
++     ]
++    ]
++   },
++   "candidates_min_max": [
++    31465,
++    9061021
++   ]
++  },
++  "ctrl_online_inside_min_max": [
++   14,
++   28
++  ],
++  "before": 15380937
++ },
++ "A4": {
++  "facets_touched": 8,
++  "from_total": 241,
++  "stay_total": 49,
++  "facets": {
++   "0": {
++    "inequality": [
++     -1,
++     0,
++     0,
++     0,
++     0,
++     0,
++     0,
++     0,
++     0
++    ],
++    "from": 28,
++    "stay": 4,
++    "ctrl_stay_min_max": [
++     1,
++     8
++    ],
++    "first_leaving": [
++     6805,
++     6806
++    ],
++    "points_of_S_on_facet": 2760681
++   },
++   "1": {
++    "inequality": [
++     0,
++     -1,
++     0,
++     0,
++     0,
++     0,
++     0,
++     0,
++     -1
++    ],
++    "from": 31,
++    "stay": 5,
++    "ctrl_stay_min_max": [
++     2,
++     10
++    ],
++    "first_leaving": [
++     6801,
++     6802
++    ],
++    "points_of_S_on_facet": 2760681
++   },
++   "2": {
++    "inequality": [
++     0,
++     0,
++     -1,
++     0,
++     0,
++     0,
++     0,
++     0,
++     -1
++    ],
++    "from": 34,
++    "stay": 9,
++    "ctrl_stay_min_max": [
++     2,
++     13
++    ],
++    "first_leaving": [
++     6807,
++     6808
++    ],
++    "points_of_S_on_facet": 2760681
++   },
++   "3": {
++    "inequality": [
++     0,
++     0,
++     0,
++     -1,
++     0,
++     0,
++     0,
++     0,
++     -1
++    ],
++    "from": 27,
++    "stay": 6,
++    "ctrl_stay_min_max": [
++     1,
++     8
++    ],
++    "first_leaving": [
++     6803,
++     6804
++    ],
++    "points_of_S_on_facet": 2760681
++   },
++   "4": {
++    "inequality": [
++     0,
++     0,
++     0,
++     0,
++     -1,
++     0,
++     0,
++     0,
++     -1
++    ],
++    "from": 33,
++    "stay": 7,
++    "ctrl_stay_min_max": [
++     3,
++     11
++    ],
++    "first_leaving": [
++     6805,
++     6806
++    ],
++    "points_of_S_on_facet": 2760681
++   },
++   "5": {
++    "inequality": [
++     0,
++     0,
++     0,
++     0,
++     0,
++     -1,
++     0,
++     0,
++     -1
++    ],
++    "from": 27,
++    "stay": 5,
++    "ctrl_stay_min_max": [
++     1,
++     9
++    ],
++    "first_leaving": [
++     6808,
++     6809
++    ],
++    "points_of_S_on_facet": 2760681
++   },
++   "6": {
++    "inequality": [
++     0,
++     0,
++     0,
++     0,
++     0,
++     0,
++     -1,
++     0,
++     -1
++    ],
++    "from": 32,
++    "stay": 5,
++    "ctrl_stay_min_max": [
++     0,
++     11
++    ],
++    "first_leaving": [
++     6802,
++     6803
++    ],
++    "points_of_S_on_facet": 2760681
++   },
++   "7": {
++    "inequality": [
++     0,
++     0,
++     0,
++     0,
++     0,
++     0,
++     0,
++     -1,
++     0
++    ],
++    "from": 29,
++    "stay": 8,
++    "ctrl_stay_min_max": [
++     1,
++     10
++    ],
++    "first_leaving": [
++     6804,
++     6805
++    ],
++    "points_of_S_on_facet": 2760681
++   }
++  }
++ },
++ "M1a": {
++  "transitions": 169,
++  "distinct_keys": 169,
++  "D": 0,
++  "verdict": "undecidable: all keys distinct (169 of 169), every function fits"
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/j/j_S1.json b/angel33/limit/maps4/out/j/j_S1.json
+new file mode 100644
+index 0000000..210678c
+--- /dev/null
++++ b/angel33/limit/maps4/out/j/j_S1.json
+@@ -0,0 +1,124 @@
++{
++ "regime": "S1",
++ "type": "I",
++ "transitions": 169,
++ "j_values": {
++  "0": 20,
++  "1": 26,
++  "2": 27,
++  "3": 21,
++  "4": 27,
++  "5": 32,
++  "6": 17
++ },
++ "U6_forbidden_j!=3->3": {
++  "count": 17,
++  "transitions_with_j_n+1=3": 21,
++  "first": [
++   6810,
++   6811,
++   4,
++   3
++  ],
++  "verdict": "refuted"
++ },
++ "U6_coxeter": {
++  "transitions_with_j_change": 140,
++  "Delta_j=+-1": 35,
++  "m_changes_only_in_the_two_coordinates_next_to_C": 0,
++  "first_counterexample": {
++   "id_n": 6801,
++   "id_n+1": 6802,
++   "m_n": [
++    1,
++    1,
++    11,
++    4,
++    4,
++    3,
++    8,
++    6
++   ],
++   "m_n+1": [
++    12,
++    7,
++    3,
++    6,
++    3,
++    2,
++    1,
++    4
++   ],
++   "j": [
++    0,
++    6
++   ],
++   "coordinates_changed": [
++    0,
++    1,
++    2,
++    3,
++    4,
++    5,
++    6,
++    7
++   ]
++  }
++ },
++ "U8": {
++  "records_with_C_equal_x_i(meeting, zero interior gap)": 0,
++  "j_changes": 140,
++  "j_changes_preceded_by_a_meeting_at_n": 0,
++  "j_changes_followed_by_a_meeting_at_n+1": 0
++ },
++ "U14_fibres_in_D(x,C)_by_j": {
++  "0": 15380937,
++  "1": 15380937,
++  "2": 15380937,
++  "3": 15380937,
++  "4": 15380937,
++  "5": 15380937,
++  "6": 15380937
++ },
++ "M2": {
++  "a_Delta_j_counts": {
++   "-6": 1,
++   "-5": 5,
++   "-4": 14,
++   "-3": 17,
++   "-2": 16,
++   "-1": 19,
++   "0": 29,
++   "1": 16,
++   "2": 14,
++   "3": 19,
++   "4": 11,
++   "5": 4,
++   "6": 4
++  },
++  "a_violations": 105,
++  "c_position_of_C_not_preserved": 140,
++  "d": {
++   "D": 127,
++   "classes": 7,
++   "counterexample": {
++    "key": [
++     "0",
++     "2",
++     "7",
++     "R"
++    ],
++    "pair1": [
++     6801,
++     6802,
++     6
++    ],
++    "pair2": [
++     6806,
++     6807,
++     2
++    ]
++   }
++  }
++ }
++}
+\ No newline at end of file
+diff --git a/angel33/limit/maps4/out/misc/misc_S1.json b/angel33/limit/maps4/out/misc/misc_S1.json
+new file mode 100644
+index 0000000..492c3a3
+--- /dev/null
++++ b/angel33/limit/maps4/out/misc/misc_S1.json
+@@ -0,0 +1,208 @@
++{
++ "regime": "S1",
++ "type": "I",
++ "transitions": 169,
++ "U1": {
++  "all_steps_integer_sum0": true,
++  "distinct_steps": 169,
++  "Lambda-Lambda_size(contains S-S)": 85710846155,
++  "S_size": 15380937,
++  "forward": "the set of steps admissible from m_n is S - m_n (|S| = 15380937); V_0 as a finite set gives no further reduction"
++ },
++ "U9": {
++  "facets": 8,
++  "rank_of_A_on_V0": 7,
++  "sign_pattern_of_A(e_i-e_7)": {
++   "positive": 7,
++   "zero": 42,
++   "negative": 7
++  }
++ },
++ "U10_U11": {
++  "proof": "v_n = m_{n+1} - m_n is integral with sum 0, so v_n in A_7; the nearest point of A_7 (or of the coset sum = N_A-1) to an integer point is the point itself; rounding acts as the identity on every state and step of the data and cannot be many-to-one on them",
++  "steps_already_integral": "169/169"
++ },
++ "U15": {
++  "transitions_with_m_n+1=sigma^k(m_n)": {},
++  "any_k": 0,
++  "candidate_set_size_if_it_held": 8,
++  "before": 15380937,
++  "note": "sigma^k is an L1 isometry of Z^8 (permutation of coordinates); the data map would be nonexpansive only if the pairs satisfy U17 below"
++ },
++ "U17_M3": {
++  "L1_all": {
++   "pairs": 14196,
++   "violations": 6670,
++   "L_data": "23/3",
++   "largest_violation": {
++    "n": [
++     6912,
++     6913
++    ],
++    "n'": [
++     6933,
++     6934
++    ],
++    "m_n": [
++     4,
++     9,
++     3,
++     2,
++     4,
++     1,
++     6,
++     9
++    ],
++    "m_n'": [
++     2,
++     11,
++     1,
++     3,
++     4,
++     1,
++     5,
++     11
++    ],
++    "m_n+1": [
++     0,
++     1,
++     16,
++     2,
++     1,
++     1,
++     14,
++     3
++    ],
++    "m_n'+1": [
++     12,
++     1,
++     2,
++     5,
++     12,
++     5,
++     1,
++     0
++    ],
++    "d_in": 10,
++    "d_out": 60,
++    "excess": 50
++   }
++  },
++  "L1_by_h": {
++   "pairs": 14196,
++   "violations": 6670,
++   "L_data": "23/3",
++   "largest_violation": {
++    "n": [
++     6912,
++     6913
++    ],
++    "n'": [
++     6933,
++     6934
++    ],
++    "m_n": [
++     4,
++     9,
++     3,
++     2,
++     4,
++     1,
++     6,
++     9
++    ],
++    "m_n'": [
++     2,
++     11,
++     1,
++     3,
++     4,
++     1,
++     5,
++     11
++    ],
++    "m_n+1": [
++     0,
++     1,
++     16,
++     2,
++     1,
++     1,
++     14,
++     3
++    ],
++    "m_n'+1": [
++     12,
++     1,
++     2,
++     5,
++     12,
++     5,
++     1,
++     0
++    ],
++    "d_in": 10,
++    "d_out": 60,
++    "excess": 50
++   }
++  },
++  "L1_by_class(phi_n,phi_n+1,w)": {
++   "pairs": 14196,
++   "violations": 6670,
++   "L_data": "23/3",
++   "largest_violation": {
++    "n": [
++     6912,
++     6913
++    ],
++    "n'": [
++     6933,
++     6934
++    ],
++    "m_n": [
++     4,
++     9,
++     3,
++     2,
++     4,
++     1,
++     6,
++     9
++    ],
++    "m_n'": [
++     2,
++     11,
++     1,
++     3,
++     4,
++     1,
++     5,
++     11
++    ],
++    "m_n+1": [
++     0,
++     1,
++     16,
++     2,
++     1,
++     1,
++     14,
++     3
++    ],
++    "m_n'+1": [
++     12,
++     1,
++     2,
++     5,
++     12,
++     5,
++     1,
++     0
++    ],
++    "d_in": 10,
++    "d_out": 60,
++    "excess": 50
++   }
++  }
++ }
++}
+\ No newline at end of file
+-- 
+2.43.0
+

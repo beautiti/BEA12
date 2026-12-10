@@ -1,0 +1,23 @@
+From bf677a75a170a8b486443c9f6eb8befa701a82cb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 15:17:57 +0000
+Subject: [PATCH 011/100] Tomi2 work in progress (snapshot while agent runs)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel/Tomi2/computations/t2_c1d_out_k14_17.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/angel/Tomi2/computations/t2_c1d_out_k14_17.txt b/angel/Tomi2/computations/t2_c1d_out_k14_17.txt
+index 255852f..44aba2d 100644
+--- a/angel/Tomi2/computations/t2_c1d_out_k14_17.txt
++++ b/angel/Tomi2/computations/t2_c1d_out_k14_17.txt
+@@ -1,3 +1,4 @@
+ v0 K=14 reset=free gaps(h>=7) sb=on planted=False: blocks=8 steps=1741 symbols=16 clauses=648236 -> UNSAT (31s)
+ v2 K=14 reset=free gaps(h>=7) sb=on planted=False: blocks=8 steps=1741 symbols=17 clauses=649832 -> UNSAT (26s)
+ v0 K=15 reset=free gaps(h>=7) sb=on planted=False: blocks=8 steps=1741 symbols=16 clauses=737131 -> UNSAT (112s)
++v2 K=15 reset=free gaps(h>=7) sb=on planted=False: blocks=8 steps=1741 symbols=17 clauses=739051 -> UNSAT (106s)
+-- 
+2.43.0
+

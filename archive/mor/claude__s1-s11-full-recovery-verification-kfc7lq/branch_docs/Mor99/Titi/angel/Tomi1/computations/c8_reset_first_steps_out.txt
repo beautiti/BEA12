@@ -1,0 +1,18 @@
+variant v0
+  block start 2011-03-05 first input ('Sat', 3) first output C = 3 | second input ('Tue', 4) output 1
+  block start 2020-04-25 single record, no step
+  block start 2020-05-02 first input ('Sat', 3) first output C = 1 | second input ('Tue', 2) output 3
+  block start 2020-10-20 first input ('Tue', 4) first output C = 3 | second input ('Sat', 3) output 3
+  block start 2023-10-24 first input ('Tue', 2) first output C = 1 | second input ('Thu', 5) output 6
+  block start 2025-06-21 single record, no step
+  block start 2025-06-28 first input ('Sat', 3) first output C = 6 | second input ('Tue', 2) output 5
+  block start 2026-03-07 first input ('Sat', 3) first output C = 6 | second input ('Tue', 2) output 7
+variant v2
+  block start 2011-03-05 first input ('Sat', 'Tue', 3, 'regular') first output C = 3 | second input ('Tue', 'Sat', 4, 'regular') output 1
+  block start 2020-04-25 single record, no step
+  block start 2020-05-02 first input ('Sat', 'Tue', 3, 'regular') first output C = 1 | second input ('Tue', 'Thu', 2, 'added') output 3
+  block start 2020-10-20 first input ('Tue', 'Sat', 4, 'regular') first output C = 3 | second input ('Sat', 'Tue', 3, 'regular') output 3
+  block start 2023-10-24 first input ('Tue', 'Thu', 2, 'replaced') first output C = 1 | second input ('Thu', 'Tue', 5, 'regular') output 6
+  block start 2025-06-21 single record, no step
+  block start 2025-06-28 first input ('Sat', 'Tue', 3, 'regular') first output C = 6 | second input ('Tue', 'Thu', 2, 'added') output 5
+  block start 2026-03-07 first input ('Sat', 'Tue', 3, 'regular') first output C = 6 | second input ('Tue', 'Thu', 2, 'added') output 7

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>comparison_v6__COMPARISON</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1
+id="השוואה-מדעית-investigation8_v6-שלי-מול-geometric_study4_time_layer_v6-המחקר-האחר">השוואה
+מדעית: investigation8_v6 (שלי) מול geometric_study/4_time_layer_v6
+(המחקר האחר)</h1>
+<p><strong>שאלת המחקר המשותפת:</strong> הכרעה גאומטרית-אלגברית טהורה, אם
+יש צימוד לזמן (תחום XI), לפי המפרט של בעלת המחקר ולפי תשובותיה
+מ-2026-11-21: - חלוקות שמושרות מהזמן בלבד; - ספים M ≥ 9 להפרדה ו-M ≥ 8
+לקונוס; - האילוץ מתקיים ב-100% מהמקרים ובכל תת-קטע; - מקדמים שלמים; - לא
+נובע מ-L1–L4; - Θ הוא צמצום של קבוצת המועמדים.</p>
+<p><strong>קלט משותף:</strong> אותם 1,749 מצבים ואותו P_128. התעודה שלהם
+זהה בקודקודים לתעודה שלי.</p>
+<h2 id="מה-חושב-בפועל">1. מה חושב בפועל</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>נושא</th>
+<th>המחקר האחר (<code>4_time_layer_v6.py</code>)</th>
+<th>שלי (<code>investigation8_v6</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>קלט</td>
+<td><strong>קובץ הנתונים הגולמי (xlsx)</strong>, עם אימות מחדש של Φ, ‏Ψ,
+‏π, הסיב ו-P_128 על כל תצפית</td>
+<td><code>01_states.csv</code> של v4, שאומת קודם בייט אחר בייט.
+<strong>הנתונים הגולמיים לא נקראו מחדש</strong></td>
+</tr>
+<tr class="even">
+<td>אימות L1–L4</td>
+<td><strong>L4 על כל 16,273,488 הזוגות של D. ‏L2 ו-L3 לכל n מול כל
+D.</strong> מוכח שאחרי L1–L4 נשארת <strong>כל S</strong> (10,898,616
+נקודות)</td>
+<td><strong>לא אומת.</strong> L1–L4 נלקחו כקו בסיס, לפי הצהרת בעלת
+המחקר</td>
+</tr>
+<tr class="odd">
+<td>מחלקות מצבים</td>
+<td>‏21 זוגות E_φ ועוד 63 חלוקות בינאריות</td>
+<td>63 חלוקות בינאריות בלבד (לפי הלשון שלך)</td>
+</tr>
+<tr class="even">
+<td>מחלקות מעבר</td>
+<td><strong>כל 22 המחלקות (φ_n, φ_{n+1}, w)</strong>: ‏231 זוגות, ‏22
+מחלקה-מול-השאר, ו-w≥1 מול w=0</td>
+<td><strong>6 חלקים:</strong> 4 העיקריות, w≥1 מבודד, ו<strong>“שאר w=0”
+כגוש אחד</strong> (‏157 מעברים מ-14 מחלקות). <strong>הגוש הזה הוא פרשנות
+שלי</strong>; לא אמרת לאחד</td>
+</tr>
+<tr class="odd">
+<td>סף ההפרדה</td>
+<td><strong>על האיחוד:</strong> n_A + n_B ≥ 9</td>
+<td><strong>על כל צד:</strong> כל צד מכיל לפחות 9 נקודות ופורש ממד אפיני
+7</td>
+</tr>
+<tr class="even">
+<td>הפרדה</td>
+<td>LP מדויק (cdd-GMP) עם על-מישור שלם ואימות</td>
+<td>אותו כלי</td>
+</tr>
+<tr class="odd">
+<td>חיתוך קליפות</td>
+<td>פנים יחסי (רוקפלר 11.3)</td>
+<td>חיתוך = היעדר הפרדה חמורה</td>
+</tr>
+<tr class="even">
+<td>הכלה</td>
+<td>מדויקת, וגם על מחלקות הצעדים</td>
+<td>מדויקת, על E_φ בלבד</td>
+</tr>
+<tr class="odd">
+<td>קונוסים</td>
+<td>22 מחלקות, H-rep מדויק, וספירת צעדים מחוץ לקונוס</td>
+<td>6 חלקים בהכרעה. 22 המחלקות כתיאור בלבד (ובהן אותם 4 קונוסים)</td>
+</tr>
+<tr class="even">
+<td>תתי-קטעים</td>
+<td><strong>כל תת-קטע רציף ששייך לחלוקה כרונולוגית שעוברת את
+הסף</strong> (מינימליים לפי הכלה). זה מלא יותר</td>
+<td>חלוקות שוות בלבד, k = 2, 3, 4 (‏9 תתי-קטעים). <strong>חלש יותר
+מהמפרט</strong></td>
+</tr>
+<tr class="odd">
+<td>הדרות ותומכים</td>
+<td>רק “פריט שתפוס בידי מחלקה אחת עם ≥ 8 נקודות” (פאה נושאת, j, ‏f).
+התוצאה: 0</td>
+<td>הדרות ופריטים בלעדיים לפריטי סריג ולפריטי סדר. <strong>ביקורת
+שובך-יונים</strong> (07) ו<strong>כלל השער שלך</strong> (08)</td>
+</tr>
+<tr class="even">
+<td>Θ</td>
+<td><strong>ספירה מדויקת של המועמדים ל-m_{n+1}</strong> אחרי כל אילוץ
+(חצי-מרחב או קונוס), עם וידוא שה-m_{n+1} האמיתי בפנים</td>
+<td>Θ כהדרה של פריט (פֶּאָה, j, שכבה) בהקשר (חלק, j_n). <strong>בלי ספירת
+מועמדים</strong></td>
+</tr>
+<tr class="odd">
+<td>סדר לעומת סריג</td>
+<td><strong>אימות בפועל</strong> בארבע תוויות-מחדש עולות ממש: j, ‏f
+ו-[C∈x] לא משתנים, ו-m משתנה</td>
+<td>סיווג לפי הגדרה, בלי אימות</td>
+</tr>
+<tr class="even">
+<td>Σ_N</td>
+<td>מחוץ להכרעה</td>
+<td>מחוץ להכרעה</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מושאי-המחקר-מה-חקרו-בעצם">2. מושאי המחקר: מה חקרו בעצם</h2>
+<ul>
+<li><strong>המחקר האחר</strong> חקר את <strong>הגאומטריה של מחלקות הזמן
+ברזולוציה המלאה</strong>: כל 22 המחלקות, כולל מחלקות של נקודה אחת. ושאל:
+<strong>האם קיים</strong> אילוץ סגור (על-מישור, קונוס, פאה),
+ו<strong>בכמה</strong> הוא מצמצם את S.
+<ul>
+<li>מושא המחקר: <strong>האילוץ וכוח הצמצום שלו</strong>.</li>
+</ul></li>
+<li><strong>אני</strong> חקרתי את <strong>החלוקה שהגדרת</strong>, כפי
+שקראתי אותה (4 עיקריות, w≥1, ושאר), ואת <strong>שאלת התוקף</strong>: האם
+ממצא עמיד בתתי-קטעים, האם הוא כפוי מעוצמה, והאם הוא עובר את השער.
+<ul>
+<li>מושא המחקר: <strong>הממצא והתוקף האפיסטמי שלו</strong>.</li>
+</ul></li>
+</ul>
+<h2 id="מה-ניסו-לגלות">3. מה ניסו לגלות</h2>
+<ul>
+<li><strong>המחקר האחר:</strong> האם Θ מצמצם מעבר ל-L1–L4. התשובה שלו:
+<strong>“NOT CASE A”</strong>, ‏117 אילוצים (113 הפרדות ו-4 קונוסים).
+לגבי B מול C: “קיים אילוץ על מחלקה עם w ≥ 1”.</li>
+<li><strong>אני:</strong> האם יש אילוץ שעובר את כל הקריטריונים כולל
+השער. התשובה שלי: <strong>A</strong>. אין הפרדה, קונוס או פאה מעל הסף
+בחלוקה שלי, וכל ההדרות כפויות מעוצמה.</li>
+</ul>
+<h2 id="הפערים-המהותיים-מאומתים">4. הפערים המהותיים (מאומתים)</h2>
+<ol type="1">
+<li><strong>סף ההפרדה על האיחוד אצלהם מכניס הפרדות מנוונות.</strong>
+<ul>
+<li>ב-156 מתוך 158 ההפרדות שמצאו, יש צד עם פחות מ-9 נקודות. רובן מפרידות
+נקודה אחת (‏{Fri} עם n=1, או מעבר בודד עם w≥1) משאר הנקודות.</li>
+<li>הפרדה של נקודה אחת אומרת רק שהנקודה היא קודקוד של קליפת האיחוד. זו
+טענה על נקודה, לא על מחלקה.</li>
+<li><strong>שבע הפרדות המצבים שלהם כולן מפרידות את Fri
+(n=1).</strong></li>
+<li><strong>ההכרעה שלהם ב-B מול C (“w ≥ 1 exists”) נשענת רק על מחלקות של
+וקטור אחד.</strong></li>
+<li><strong>לכן ההכרעה “NOT A” אצלם מבוססת ברובה על נימוק
+פסול.</strong></li>
+</ul></li>
+<li><strong>הגוש “שאר w=0” אצלי מסתיר אילוצים אמיתיים.</strong>
+<ul>
+<li>הרצתי את 22 המחלקות עם הסף <strong>שלי</strong> (לכל צד). שחזרתי
+בדיוק את 4 הקונוסים שלהם: Mon→Sat ‏9, ‏Sat→Mon ‏9, ‏Thu→Tue ‏9, ‏Sat→Thu
+‏12.</li>
+<li>שחזרתי גם את 2 ההפרדות שבהן שני הצדדים עם 9 צעדים (Mon→Sat | Thu→Tue
+ו-Sat→Mon | Thu→Tue).</li>
+<li><strong>אלה אילוצים סגורים (G1), תורשתיים, מעל הספים שקבעת.</strong>
+לפי הקריאה של 22 המחלקות, <strong>ההכרעה היא B ולא A</strong>: אילוצי
+צעדים במחלקות עם w=0.</li>
+<li><strong>ההכרעה A שלי תלויה בגוש שהוספתי.</strong></li>
+</ul></li>
+<li><strong>האילוצים האמיתיים יושבים על קצה הסף.</strong>
+<ul>
+<li>M = 9 בממד 7, ו-W(9,7) = 494/512: מתוך 512 האוריינטציות של 9 וקטורים
+במצב כללי, ב-494 הקונוס אמיתי. זו עובדה קומבינטורית על אוריינטציות, לא
+הסתברות.</li>
+<li>המחלקות הן ימי חול נדירים בלוח השנה (Mon, ‏Wed, ‏Sun). זה מסביר את
+גודלן, לא את הגאומטריה שלהן.</li>
+<li>הצמצום של Θ שלהן (ספירה מדויקת אצל המחקר האחר): מ-80 עד 628,272
+מועמדים מתוך 10,898,616 ב-Mon→Sat, ועד 10,853,940 ב-Sat→Thu.</li>
+</ul></li>
+<li><strong>אימות היסודות: המחקר האחר עדיף.</strong>
+<ul>
+<li>הוא קורא את הנתונים הגולמיים, מוכיח L1–L4 על כל D, ומוכיח ש-L1–L4 לא
+מצמצמים את S.</li>
+<li>הוא מאמת בפועל את ההבחנה בין גדלי סדר לגדלי סריג.</li>
+<li><strong>אני לא עשיתי אף אחד מאלה.</strong></li>
+</ul></li>
+<li><strong>תוקף ועמידות: אצלי מלא יותר בתחום ההדרות, אצלם בתחום
+תתי-הקטעים.</strong>
+<ul>
+<li>בצד שלי: רק אצלי יש ביקורת שובך-יונים, כלל השער ובדיקה של 307
+הדרות.</li>
+<li>בצד שלהם: תתי-הקטעים שלהם הם <strong>כל</strong> החלוקות
+הכרונולוגיות שעוברות את הסף, ואילו שלי הם חלוקות שוות בלבד.</li>
+</ul></li>
+<li><strong>Θ:</strong>
+<ul>
+<li><strong>אצלם:</strong> ספירת מועמדים מדויקת. זו ההגדרה המילולית שלך
+(“צמצום ממש של קבוצת המועמדים”).</li>
+<li><strong>אצלי:</strong> הדרה של פֶּאָה או של ערך j. גם זה מופיע ברשימה
+שלך, אבל בלי גודל צמצום.</li>
+<li><strong>אצלם חסרות:</strong> הגבלות סדר על j_{n+1} ועל השכבה בהקשר
+(חלק, j_n).</li>
+</ul></li>
+</ol>
+<h2 id="איזה-קוד-זיהה-טוב-יותר-את-מטרות-המחקר">5. איזה קוד זיהה טוב יותר
+את מטרות המחקר</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מטרה (מהמפרט ומהתשובות שלך)</th>
+<th>המחקר האחר</th>
+<th>שלי</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>זהות המרחב, האובייקטים, L1–L4 כזהויות של Φ</td>
+<td><strong>✔ מלא</strong></td>
+<td>✘ (נלקח כנתון)</td>
+</tr>
+<tr class="even">
+<td>חלוקות המושרות מהזמן בלבד</td>
+<td>✔ (22 מחלקות, ובנוסף 21 זוגות מצבים)</td>
+<td>✔ (63 חלוקות ו-6 חלקים). <strong>הגוש לא נובע מהמפרט</strong></td>
+</tr>
+<tr class="odd">
+<td>סף הממד כסף על <strong>מחלקה</strong></td>
+<td>✘ (על האיחוד, ולכן הפרדות מנוונות)</td>
+<td><strong>✔</strong></td>
+</tr>
+<tr class="even">
+<td>100% מהמקרים ובכל תת-קטע</td>
+<td><strong>✔</strong> (כל החלוקות הכרונולוגיות)</td>
+<td>חלקי (k = 2, 3, 4)</td>
+</tr>
+<tr class="odd">
+<td>Θ כצמצום ממש של S</td>
+<td><strong>✔</strong> (ספירה מדויקת)</td>
+<td>חלקי (הדרות בלי ספירה)</td>
+</tr>
+<tr class="even">
+<td>הגבלת סדר על j_{n+1} או על השכבה</td>
+<td>✘</td>
+<td><strong>✔</strong></td>
+</tr>
+<tr class="odd">
+<td>הבחנה בין ממצא כפוי-עוצמה לממצא מבני</td>
+<td>✘</td>
+<td><strong>✔</strong></td>
+</tr>
+<tr class="even">
+<td>הכרעה נכונה ומנומקת</td>
+<td>✘ “NOT A” ברובו מנימוק פסול, ו-B/C מבוסס על מחלקה של וקטור אחד</td>
+<td>✘ “A” תלוי בגוש שלא הוגדר במפרט</td>
+</tr>
+</tbody>
+</table>
+<p><strong>שורה תחתונה:</strong> - <strong>המחקר האחר זיהה טוב יותר את
+מושאי המחקר:</strong> המרחב, L1–L4 ו-Θ כספירת מועמדים, ברזולוציית
+המחלקות המלאה. <strong>אבל הוא נכשל בקריטריון הכניסה להכרעה:</strong>
+הסף על האיחוד מכניס הפרדות של נקודה אחת. - <strong>אני זיהיתי טוב יותר
+את שאלת התוקף:</strong> סף לכל מחלקה, כפייה מעוצמה ושער. <strong>אבל
+איחדתי מחלקות בלי הרשאה, ופספסתי בכך 6 אילוצים אמיתיים.</strong> -
+<strong>שילוב של שני הקודים נותן תמונה עקבית אחת:</strong> 22 מחלקות, סף
+לכל צד, ותתי-קטעים מלאים. בתמונה הזאת נכנסים בדיוק <strong>4 קונוסים ו-2
+הפרדות</strong> במחלקות של 9–12 צעדים עם w=0. ההכרעה: <strong>B</strong>
+(צימוד ברמת הצעדים במחלקות w=0, בלי הבחנה בין B ל-C דרך w≥1). זאת בתנאי
+שאת מקבלת את ספי הממד כפי שקבעת (M ≥ 8 ו-M ≥ 9), למרות ש-W(9,7) =
+494/512 מראה שהם על הקצה.</p>
+<h2 id="החלטות-שנדרשות-ממך">6. החלטות שנדרשות ממך</h2>
+<ol type="1">
+<li><strong>רזולוציית חלוקת המעברים:</strong> כל 22 המחלקות, כמו אצלם,
+או 4 עיקריות + w≥1 + גוש אחד, כמו אצלי? ההכרעה תלויה בזה: B או A.</li>
+<li><strong>סף ההפרדה:</strong> לכל צד (אצלי) או על האיחוד (אצלם)? לדעתי
+חייב להיות לכל צד, אחרת נקודה אחת היא “מחלקה”.</li>
+<li><strong>האם M = 9 בממד 7 מספיק לקונוס,</strong> כשבתנאים האלה קונוס
+אמיתי הוא המקרה הנפוץ (494 מתוך 512 אוריינטציות)?</li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,1225 @@
+From 9c59613eaa37ffd3b2bcbc164d2b8fffe9b63c69 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 13:39:34 +0000
+Subject: [PATCH 60/77] Remove unrequested logged rule-search rerun (stopped)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ .../s11_feasible/computations/f5_logged.py    |  82 ---
+ .../computations/f5_logged_lag0_out.txt       |   3 -
+ .../computations/f5_logged_lag400_out.txt     |   4 -
+ .../computations/f5_rules_lag0.csv            | 543 ------------------
+ .../computations/f5_rules_lag400.csv          | 540 -----------------
+ 5 files changed, 1172 deletions(-)
+ delete mode 100644 angel33/s11_feasible/computations/f5_logged.py
+ delete mode 100644 angel33/s11_feasible/computations/f5_logged_lag0_out.txt
+ delete mode 100644 angel33/s11_feasible/computations/f5_logged_lag400_out.txt
+ delete mode 100644 angel33/s11_feasible/computations/f5_rules_lag0.csv
+ delete mode 100644 angel33/s11_feasible/computations/f5_rules_lag400.csv
+
+diff --git a/angel33/s11_feasible/computations/f5_logged.py b/angel33/s11_feasible/computations/f5_logged.py
+deleted file mode 100644
+index 68ed254..0000000
+--- a/angel33/s11_feasible/computations/f5_logged.py
++++ /dev/null
+@@ -1,82 +0,0 @@
+-# Computation 5: multi-step windows (k = 2..50) on S11 and normalised moving averages (k = 10, 30, 50, 100) on the whole system,
+-# searched for HARD bounds on the next record, accepted only through walk-forward on the last third of S11.
+-# Rule form: feature f(n) computed from records <= n ; "f >= θ  =>  target(n+1) <= U"  or  "f <= θ  =>  target(n+1) >= L".
+-# Learning on S11 steps of the first two thirds; θ in the training deciles; U (or L) = extreme of the target on the training steps
+-# that satisfy the condition (support >= 20). A rule is a candidate only if it is tighter than the UNCONDITIONAL training bound
+-# of the same target (control). Acceptance (user's rule): on the test third, zero violations on the triggered steps (100% containment)
+-# AND at least one triggered step AND the bound removes states from F0 (|F| really decreases).
+-import csv,sys,itertools as it,collections as co
+-import numpy as np
+-DATA=sys.argv[1]; LAG=int(sys.argv[2]) if len(sys.argv)>2 else 0   # control: features taken from record i-LAG (misaligned)
+-R=list(csv.DictReader(open(DATA))); NN=len(R)
+-def m_of(x,c,na):
+-    y=sorted(list(x)+[c]); return [y[0]-1]+[y[i]-y[i-1] for i in range(1,7)]+[na-y[6]]
+-XA=[sorted(int(r[k]) for k in ('Q','W','E','R','T','y')) for r in R]; CA=[int(r['Abc']) for r in R]; NAa=[int(r['N_A']) for r in R]
+-MA=np.array([m_of(XA[n],CA[n],NAa[n]) for n in range(NN)],dtype=float); UA=MA/(np.array(NAa)[:,None]-1)
+-S=[n for n in range(NN) if R[n]['segment']=='S11']; N=len(S); s0=S[0]
+-m=MA[S].astype(int); C=np.array([CA[n] for n in S]); X=np.array([XA[n] for n in S]); J=(X<C[:,None]).sum(1); E=np.array([C[i] in X[i] for i in range(N)])
+-cut=int(round(N*2/3)); train=[i for i in range(50,cut-1)]; test=[i for i in range(cut-1,N-1)]
+-print(f'S11 records {N}; training steps i in [50,{cut-2}] ({len(train)}), walk-forward test steps i in [{cut-1},{N-2}] ({len(test)})')
+-# targets on record i+1
+-T={f'm{c}':m[:,c] for c in range(8)}; T['C']=C; T['j']=J
+-# F0 for the |F| effect (same definition as computation 2)
+-comb=np.array(list(it.combinations(range(1,38),6)),dtype=np.int16); XX=np.repeat(comb,7,axis=0); CC=np.tile(np.arange(1,8,dtype=np.int16),len(comb))
+-F0=(XX[:,3]>=CC)&(XX[:,0]<=24)&(XX[:,5]>=11)&~np.isin(XX[:,1],[29,30,31,33])&~np.isin(XX[:,4],[5,6,8])
+-y=np.sort(np.concatenate([XX[F0],CC[F0][:,None]],axis=1),axis=1)
+-MF=np.empty((len(y),8),dtype=np.int16); MF[:,0]=y[:,0]-1; MF[:,1:7]=np.diff(y,axis=1); MF[:,7]=37-y[:,6]
+-TF={f'm{c}':MF[:,c] for c in range(8)}; TF['C']=CC[F0]; TF['j']=(XX[F0]<CC[F0][:,None]).sum(1)
+-print('|F0| =',len(MF))
+-# features
+-feats={}
+-cs=np.vstack([np.zeros((1,8)),np.cumsum(m,0)]); cj=np.vstack([np.zeros((1,4)),np.cumsum(np.eye(4)[J],0)]); ce=np.concatenate([[0],np.cumsum(E)])
+-for k in range(2,51):
+-    for c in range(8): feats[f'W{k}_m{c}']=np.array([cs[i+1,c]-cs[max(0,i+1-k),c] for i in range(N)])
+-    for q in range(4): feats[f'W{k}_j{q}']=np.array([cj[i+1,q]-cj[max(0,i+1-k),q] for i in range(N)])
+-    feats[f'W{k}_edge']=np.array([ce[i+1]-ce[max(0,i+1-k)] for i in range(N)])
+-cu=np.vstack([np.zeros((1,8)),np.cumsum(UA,0)])
+-for k in (10,30,50,100):
+-    ub=np.array([(cu[n+1]-cu[max(0,n+1-k)])/min(k,n+1) for n in range(NN)])
+-    for c in range(8): feats[f'U{k}_u{c}']=ub[S,c]
+-if LAG:
+-    for k_ in list(feats): feats[k_]=np.roll(feats[k_],LAG)
+-    print(f'CONTROL RUN: every feature is taken from record i-{LAG} (circular shift inside S11), so it carries no information about record i+1 beyond chance')
+-print('features:',len(feats),' targets:',len(T))
+-tr=np.array(train); te=np.array(test)
+-cand=acc=0; accepted=[]; uncond={}; LOG=open(sys.argv[3],'w'); LOG.write('feature,cond,theta,target,side,bound,gap_to_uncond,train_support,test_triggered,test_violations,removed_from_F0,accepted\n')
+-for tn,tv in T.items():
+-    nxt=tv[1:]                        # target of record i+1 indexed by i
+-    uncond[tn]=(nxt[tr].min(),nxt[tr].max())
+-for fn,fv in feats.items():
+-    ftr=fv[tr]; qs=np.unique(np.quantile(ftr,np.linspace(0.1,0.9,9)))
+-    for tn,tv in T.items():
+-        nxt=tv[1:]; Lu,Uu=uncond[tn]
+-        for th in qs:
+-            for direction in ('ge','le'):
+-                sel=ftr>=th if direction=='ge' else ftr<=th
+-                if sel.sum()<20: continue
+-                vals=nxt[tr][sel]
+-                for side in ('upper','lower'):
+-                    bnd=vals.max() if side=='upper' else vals.min()
+-                    tighter=(bnd<Uu) if side=='upper' else (bnd>Lu)
+-                    if not tighter: continue
+-                    cand+=1
+-                    tsel=(fv[te]>=th) if direction=='ge' else (fv[te]<=th)
+-                    if tsel.sum()==0: continue
+-                    tv_=nxt[te][tsel]; viol=int((tv_>bnd).sum()) if side=='upper' else int((tv_<bnd).sum())
+-                    removed=int((TF[tn]>bnd).sum()) if side=='upper' else int((TF[tn]<bnd).sum())
+-                    gap=int(Uu-bnd) if side=='upper' else int(bnd-Lu)
+-                    LOG.write(f"{fn},{direction},{th},{tn},{side},{int(bnd)},{gap},{int(sel.sum())},{int(tsel.sum())},{viol},{removed},{int(viol==0 and removed>0)}\n")
+-                    if viol==0 and removed>0:
+-                        acc+=1; accepted.append((removed,fn,direction,float(th),tn,side,int(bnd),int(sel.sum()),int(tsel.sum())))
+-LOG.close()
+-print(f'candidate rules tighter than the unconditional training bound: {cand}')
+-print(f'accepted by walk-forward (0 violations on the test third, >=1 triggered test step, removes states from F0): {acc}')
+-print('unconditional training bounds (control) and their walk-forward violations on the test third:')
+-for tn,(lo,hi) in uncond.items():
+-    nxt=T[tn][1:]; v=int(((nxt[te]>hi)|(nxt[te]<lo)).sum()); print(f'  {tn}: [{lo},{hi}] violations on test = {v}')
+-accepted.sort(reverse=True)
+-print('top accepted rules by number of F0 states removed (removed, feature, cond, θ, target, side, bound, train support, test triggered):')
+-for a in accepted[:40]: print('  ',a)
+-if accepted:
+-    trig=co.Counter(a[4] for a in accepted); print('accepted rules per target:',dict(trig))
+-print('DONE')
+diff --git a/angel33/s11_feasible/computations/f5_logged_lag0_out.txt b/angel33/s11_feasible/computations/f5_logged_lag0_out.txt
+deleted file mode 100644
+index ba6c8db..0000000
+--- a/angel33/s11_feasible/computations/f5_logged_lag0_out.txt
++++ /dev/null
+@@ -1,3 +0,0 @@
+-S11 records 1749; training steps i in [50,1164] (1115), walk-forward test steps i in [1165,1747] (583)
+-|F0| = 16222857
+-features: 669  targets: 10
+diff --git a/angel33/s11_feasible/computations/f5_logged_lag400_out.txt b/angel33/s11_feasible/computations/f5_logged_lag400_out.txt
+deleted file mode 100644
+index c979663..0000000
+--- a/angel33/s11_feasible/computations/f5_logged_lag400_out.txt
++++ /dev/null
+@@ -1,4 +0,0 @@
+-S11 records 1749; training steps i in [50,1164] (1115), walk-forward test steps i in [1165,1747] (583)
+-|F0| = 16222857
+-CONTROL RUN: every feature is taken from record i-400 (circular shift inside S11), so it carries no information about record i+1 beyond chance
+-features: 669  targets: 10
+diff --git a/angel33/s11_feasible/computations/f5_rules_lag0.csv b/angel33/s11_feasible/computations/f5_rules_lag0.csv
+deleted file mode 100644
+index 185822a..0000000
+--- a/angel33/s11_feasible/computations/f5_rules_lag0.csv
++++ /dev/null
+@@ -1,543 +0,0 @@
+-feature,cond,theta,target,side,bound,gap_to_uncond,train_support,test_triggered,test_violations,removed_from_F0,accepted
+-W2_m0,ge,6.0,m1,upper,19,1,308,151,1,20318,0
+-W2_m0,ge,7.0,m1,upper,19,1,184,97,1,20318,0
+-W2_m0,ge,1.0,m2,upper,23,2,1018,534,1,6001,0
+-W2_m0,ge,2.0,m2,upper,23,2,876,469,1,6001,0
+-W2_m0,ge,3.0,m2,upper,23,2,719,394,1,6001,0
+-W2_m0,ge,4.0,m2,upper,23,2,578,316,1,6001,0
+-W2_m0,ge,5.0,m2,upper,23,2,433,233,1,6001,0
+-W2_m0,ge,6.0,m2,upper,23,2,308,151,0,6001,1
+-W2_m0,ge,7.0,m2,upper,19,6,184,97,0,69750,1
+-W2_m0,le,1.0,m3,upper,20,6,239,114,0,72320,1
+-W2_m0,le,2.0,m3,upper,22,4,396,189,0,27275,1
+-W2_m0,ge,6.0,m3,upper,20,6,308,151,1,72320,0
+-W2_m0,ge,7.0,m3,upper,20,6,184,97,1,72320,0
+-W2_m0,le,1.0,m4,lower,1,1,239,114,0,14580,1
+-W2_m0,le,2.0,m4,lower,1,1,396,189,0,14580,1
+-W2_m0,le,3.0,m4,lower,1,1,537,267,0,14580,1
+-W2_m0,ge,4.0,m4,upper,23,1,578,316,1,19429,0
+-W2_m0,ge,5.0,m4,upper,23,1,433,233,0,19429,1
+-W2_m0,ge,6.0,m4,upper,20,4,308,151,0,83528,1
+-W2_m0,ge,6.0,m4,lower,1,1,308,151,0,14580,1
+-W2_m0,ge,7.0,m4,upper,20,4,184,97,0,83528,1
+-W2_m0,ge,7.0,m4,lower,1,1,184,97,0,14580,1
+-W2_m0,le,1.0,m5,upper,22,3,239,114,0,34150,1
+-W2_m0,le,2.0,m5,upper,22,3,396,189,1,34150,0
+-W2_m0,ge,4.0,m5,upper,23,2,578,316,1,20318,0
+-W2_m0,ge,5.0,m5,upper,23,2,433,233,1,20318,0
+-W2_m0,ge,6.0,m5,upper,23,2,308,151,0,20318,1
+-W2_m0,ge,7.0,m5,upper,22,3,184,97,0,34150,1
+-W2_m0,le,1.0,m6,upper,21,1,239,114,0,52892,1
+-W2_m0,le,2.0,m6,upper,21,1,396,189,0,52892,1
+-W2_m0,le,3.0,m6,upper,21,1,537,267,0,52892,1
+-W2_m0,le,4.0,m6,upper,21,1,682,350,1,52892,0
+-W2_m0,le,5.0,m6,upper,21,1,807,432,1,52892,0
+-W2_m0,ge,7.0,m6,upper,19,3,184,97,1,125811,0
+-W2_m0,le,1.0,m7,upper,20,4,239,114,0,52171,1
+-W2_m0,le,2.0,m7,upper,20,4,396,189,1,52171,0
+-W2_m0,ge,4.0,m7,upper,22,2,578,316,2,18025,0
+-W2_m0,ge,5.0,m7,upper,22,2,433,233,1,18025,0
+-W2_m0,ge,6.0,m7,upper,21,3,308,151,1,31605,0
+-W2_m0,ge,7.0,m7,upper,21,3,184,97,1,31605,0
+-W2_m1,ge,14.0,m1,upper,17,3,118,58,0,61251,1
+-W2_m1,le,2.0,m2,upper,19,6,167,87,2,69750,0
+-W2_m1,le,3.0,m2,upper,19,6,290,157,3,69750,0
+-W2_m1,le,4.0,m2,upper,19,6,414,235,3,69750,0
+-W2_m1,le,5.0,m2,upper,19,6,546,284,4,69750,0
+-W2_m1,le,6.0,m2,upper,19,6,642,324,4,69750,0
+-W2_m1,le,7.0,m2,upper,19,6,720,358,4,69750,0
+-W2_m1,ge,10.0,m2,upper,23,2,254,149,0,6001,1
+-W2_m1,ge,14.0,m2,upper,23,2,118,58,0,6001,1
+-W2_m1,le,2.0,m3,upper,19,7,167,87,2,111282,0
+-W2_m1,le,3.0,m3,upper,23,3,290,157,0,15599,1
+-W2_m1,le,2.0,m4,upper,19,5,167,87,1,126228,0
+-W2_m1,le,2.0,m4,lower,1,1,167,87,0,14580,1
+-W2_m1,le,3.0,m4,upper,22,2,290,157,2,32995,0
+-W2_m1,le,4.0,m4,upper,22,2,414,235,2,32995,0
+-W2_m1,ge,14.0,m4,upper,23,1,118,58,0,19429,1
+-W2_m1,le,2.0,m5,upper,22,3,167,87,0,34150,1
+-W2_m1,le,3.0,m5,upper,22,3,290,157,1,34150,0
+-W2_m1,le,4.0,m5,upper,22,3,414,235,1,34150,0
+-W2_m1,le,5.0,m5,upper,23,2,546,284,1,20318,0
+-W2_m1,le,6.0,m5,upper,24,1,642,324,2,11470,0
+-W2_m1,le,7.0,m5,upper,24,1,720,358,2,11470,0
+-W2_m1,le,8.0,m5,upper,24,1,801,395,2,11470,0
+-W2_m1,le,10.0,m5,upper,24,1,901,466,2,11470,0
+-W2_m1,le,14.0,m5,upper,24,1,1019,538,2,11470,0
+-W2_m1,le,2.0,m6,upper,21,1,167,87,0,52892,1
+-W2_m1,ge,4.0,m6,upper,21,1,825,426,1,52892,0
+-W2_m1,ge,5.0,m6,upper,21,1,701,348,1,52892,0
+-W2_m1,ge,6.0,m6,upper,21,1,569,299,1,52892,0
+-W2_m1,ge,7.0,m6,upper,21,1,473,259,1,52892,0
+-W2_m1,ge,8.0,m6,upper,21,1,395,225,1,52892,0
+-W2_m1,ge,10.0,m6,upper,21,1,254,149,1,52892,0
+-W2_m1,ge,14.0,m6,upper,19,3,118,58,0,125811,1
+-W2_m1,le,2.0,m7,upper,20,4,167,87,0,52171,1
+-W2_m1,le,3.0,m7,upper,20,4,290,157,0,52171,1
+-W2_m1,ge,5.0,m7,upper,22,2,701,348,2,18025,0
+-W2_m1,ge,6.0,m7,upper,22,2,569,299,2,18025,0
+-W2_m1,ge,7.0,m7,upper,22,2,473,259,2,18025,0
+-W2_m1,ge,8.0,m7,upper,22,2,395,225,2,18025,0
+-W2_m1,ge,10.0,m7,upper,19,5,254,149,4,82271,0
+-W2_m1,ge,14.0,m7,upper,17,7,118,58,1,184548,0
+-W2_m2,le,3.0,m1,upper,16,4,147,90,0,97448,1
+-W2_m2,le,4.0,m1,upper,17,3,240,136,0,61251,1
+-W2_m2,le,5.0,m1,upper,17,3,337,175,1,61251,0
+-W2_m2,ge,10.0,m1,upper,18,2,452,252,1,36561,0
+-W2_m2,ge,11.0,m1,upper,18,2,387,222,1,36561,0
+-W2_m2,ge,14.0,m1,upper,18,2,234,133,0,36561,1
+-W2_m2,ge,18.0,m1,upper,18,2,131,60,0,36561,1
+-W2_m2,le,3.0,m2,upper,17,8,147,90,0,166840,1
+-W2_m2,le,4.0,m2,upper,20,5,240,136,1,42093,0
+-W2_m2,le,5.0,m2,upper,20,5,337,175,1,42093,0
+-W2_m2,le,7.0,m2,upper,23,2,501,260,1,6001,0
+-W2_m2,le,8.0,m2,upper,23,2,587,306,1,6001,0
+-W2_m2,le,10.0,m2,upper,24,1,728,361,0,2549,1
+-W2_m2,le,11.0,m2,upper,24,1,783,400,0,2549,1
+-W2_m2,le,14.0,m2,upper,24,1,913,482,0,2549,1
+-W2_m2,ge,18.0,m2,upper,23,2,131,60,0,6001,1
+-W2_m2,le,3.0,m3,upper,21,5,147,90,0,45356,1
+-W2_m2,le,4.0,m3,upper,21,5,240,136,0,45356,1
+-W2_m2,le,5.0,m3,upper,21,5,337,175,1,45356,0
+-W2_m2,ge,11.0,m3,upper,23,3,387,222,0,15599,1
+-W2_m2,ge,14.0,m3,upper,20,6,234,133,1,72320,0
+-W2_m2,ge,18.0,m3,upper,19,7,131,60,1,111282,0
+-W2_m2,le,3.0,m4,upper,19,5,147,90,1,126228,0
+-W2_m2,le,3.0,m4,lower,1,1,147,90,0,14580,1
+-W2_m2,le,4.0,m4,upper,21,3,240,136,1,53512,0
+-W2_m2,le,4.0,m4,lower,1,1,240,136,0,14580,1
+-W2_m2,le,5.0,m4,upper,23,1,337,175,1,19429,0
+-W2_m2,le,7.0,m4,upper,23,1,501,260,1,19429,0
+-W2_m2,le,8.0,m4,upper,23,1,587,306,1,19429,0
+-W2_m2,le,10.0,m4,upper,23,1,728,361,1,19429,0
+-W2_m2,le,11.0,m4,upper,23,1,783,400,1,19429,0
+-W2_m2,ge,14.0,m4,lower,1,1,234,133,0,14580,1
+-W2_m2,le,14.0,m4,upper,23,1,913,482,1,19429,0
+-W2_m2,ge,18.0,m4,upper,16,8,131,60,0,373944,1
+-W2_m2,ge,18.0,m4,lower,1,1,131,60,0,14580,1
+-W2_m2,le,3.0,m5,upper,22,3,147,90,0,34150,1
+-W2_m2,ge,5.0,m5,upper,24,1,875,447,2,11470,0
+-W2_m2,ge,7.0,m5,upper,23,2,692,360,2,20318,0
+-W2_m2,ge,8.0,m5,upper,23,2,614,323,2,20318,0
+-W2_m2,ge,10.0,m5,upper,23,2,452,252,2,20318,0
+-W2_m2,ge,11.0,m5,upper,23,2,387,222,1,20318,0
+-W2_m2,ge,14.0,m5,upper,23,2,234,133,0,20318,1
+-W2_m2,ge,18.0,m5,upper,22,3,131,60,0,34150,1
+-W2_m2,le,3.0,m6,upper,20,2,147,90,1,82992,0
+-W2_m2,le,4.0,m6,upper,20,2,240,136,1,82992,0
+-W2_m2,le,5.0,m6,upper,20,2,337,175,1,82992,0
+-W2_m2,le,7.0,m6,upper,21,1,501,260,0,52892,1
+-W2_m2,ge,10.0,m6,upper,20,2,452,252,2,82992,0
+-W2_m2,ge,11.0,m6,upper,20,2,387,222,2,82992,0
+-W2_m2,ge,14.0,m6,upper,20,2,234,133,2,82992,0
+-W2_m2,ge,18.0,m6,upper,20,2,131,60,1,82992,0
+-W2_m2,le,3.0,m7,upper,20,4,147,90,2,52171,0
+-W2_m2,le,4.0,m7,upper,20,4,240,136,2,52171,0
+-W2_m2,le,5.0,m7,upper,20,4,337,175,2,52171,0
+-W2_m2,le,7.0,m7,upper,21,3,501,260,3,31605,0
+-W2_m2,le,8.0,m7,upper,21,3,587,306,3,31605,0
+-W2_m2,le,10.0,m7,upper,22,2,728,361,2,18025,0
+-W2_m2,ge,14.0,m7,upper,20,4,234,133,0,52171,1
+-W2_m2,ge,18.0,m7,upper,20,4,131,60,0,52171,1
+-W2_m3,le,4.0,m1,upper,12,8,157,89,4,430088,0
+-W2_m3,le,5.0,m1,upper,18,2,232,135,0,36561,1
+-W2_m3,le,7.0,m1,upper,18,2,403,230,0,36561,1
+-W2_m3,le,8.0,m1,upper,18,2,493,268,0,36561,1
+-W2_m3,le,4.0,m2,upper,19,6,157,89,0,69750,1
+-W2_m3,le,5.0,m2,upper,21,4,232,135,0,23732,1
+-W2_m3,le,7.0,m2,upper,23,2,403,230,0,6001,1
+-W2_m3,le,8.0,m2,upper,23,2,493,268,0,6001,1
+-W2_m3,le,9.0,m2,upper,24,1,576,309,0,2549,1
+-W2_m3,ge,13.0,m2,upper,18,7,348,174,2,109979,0
+-W2_m3,ge,15.0,m2,upper,18,7,248,121,2,109979,0
+-W2_m3,ge,19.0,m2,upper,16,9,119,66,2,245289,0
+-W2_m3,le,4.0,m3,upper,18,8,157,89,2,166092,0
+-W2_m3,le,5.0,m3,upper,19,7,232,135,2,111282,0
+-W2_m3,le,7.0,m3,upper,20,6,403,230,2,72320,0
+-W2_m3,ge,11.0,m3,upper,23,3,474,241,0,15599,1
+-W2_m3,ge,13.0,m3,upper,23,3,348,174,0,15599,1
+-W2_m3,ge,15.0,m3,upper,23,3,248,121,0,15599,1
+-W2_m3,ge,19.0,m3,upper,15,11,119,66,2,477389,0
+-W2_m3,ge,7.0,m4,upper,23,1,796,402,1,19429,0
+-W2_m3,ge,8.0,m4,upper,23,1,712,353,1,19429,0
+-W2_m3,ge,8.0,m4,lower,1,1,712,353,0,14580,1
+-W2_m3,ge,9.0,m4,upper,22,2,622,315,2,32995,0
+-W2_m3,ge,9.0,m4,lower,1,1,622,315,0,14580,1
+-W2_m3,ge,11.0,m4,upper,22,2,474,241,2,32995,0
+-W2_m3,ge,11.0,m4,lower,1,1,474,241,0,14580,1
+-W2_m3,ge,13.0,m4,upper,22,2,348,174,2,32995,0
+-W2_m3,ge,13.0,m4,lower,1,1,348,174,0,14580,1
+-W2_m3,ge,15.0,m4,upper,22,2,248,121,1,32995,0
+-W2_m3,ge,15.0,m4,lower,1,1,248,121,0,14580,1
+-W2_m3,ge,19.0,m4,upper,22,2,119,66,1,32995,0
+-W2_m3,ge,19.0,m4,lower,1,1,119,66,0,14580,1
+-W2_m3,le,4.0,m5,upper,23,2,157,89,1,20318,0
+-W2_m3,le,5.0,m5,upper,23,2,232,135,1,20318,0
+-W2_m3,le,7.0,m5,upper,23,2,403,230,1,20318,0
+-W2_m3,le,8.0,m5,upper,23,2,493,268,1,20318,0
+-W2_m3,le,9.0,m5,upper,23,2,576,309,1,20318,0
+-W2_m3,le,11.0,m5,upper,23,2,712,381,1,20318,0
+-W2_m3,ge,15.0,m5,upper,24,1,248,121,1,11470,0
+-W2_m3,ge,19.0,m5,upper,24,1,119,66,0,11470,1
+-W2_m3,le,4.0,m6,upper,19,3,157,89,1,125811,0
+-W2_m3,le,5.0,m6,upper,21,1,232,135,1,52892,0
+-W2_m3,le,7.0,m6,upper,21,1,403,230,1,52892,0
+-W2_m3,le,8.0,m6,upper,21,1,493,268,1,52892,0
+-W2_m3,le,9.0,m6,upper,21,1,576,309,1,52892,0
+-W2_m3,le,11.0,m6,upper,21,1,712,381,1,52892,0
+-W2_m3,le,13.0,m6,upper,21,1,816,426,1,52892,0
+-W2_m3,le,15.0,m6,upper,21,1,907,475,1,52892,0
+-W2_m3,le,4.0,m7,upper,18,6,157,89,1,125090,0
+-W2_m3,le,5.0,m7,upper,21,3,232,135,1,31605,0
+-W2_m3,le,7.0,m7,upper,21,3,403,230,1,31605,0
+-W2_m3,le,8.0,m7,upper,21,3,493,268,1,31605,0
+-W2_m3,le,9.0,m7,upper,21,3,576,309,1,31605,0
+-W2_m3,le,11.0,m7,upper,21,3,712,381,1,31605,0
+-W2_m3,le,13.0,m7,upper,22,2,816,426,1,18025,0
+-W2_m3,le,15.0,m7,upper,22,2,907,475,2,18025,0
+-W2_m3,le,19.0,m7,upper,22,2,1008,536,2,18025,0
+-W2_m4,le,4.0,m1,upper,16,4,155,98,2,97448,0
+-W2_m4,le,5.0,m1,upper,16,4,227,133,3,97448,0
+-W2_m4,le,7.0,m1,upper,17,3,393,209,1,61251,0
+-W2_m4,le,8.0,m1,upper,19,1,495,252,1,20318,0
+-W2_m4,ge,13.0,m1,upper,17,3,366,204,1,61251,0
+-W2_m4,ge,15.200000000000045,m1,upper,15,5,223,122,1,147862,0
+-W2_m4,ge,19.0,m1,upper,15,5,115,66,1,147862,0
+-W2_m4,ge,4.0,m2,upper,24,1,1028,531,0,2549,1
+-W2_m4,ge,5.0,m2,upper,24,1,960,485,0,2549,1
+-W2_m4,ge,7.0,m2,upper,24,1,793,415,0,2549,1
+-W2_m4,ge,8.0,m2,upper,24,1,722,374,0,2549,1
+-W2_m4,ge,10.0,m2,upper,24,1,563,301,0,2549,1
+-W2_m4,ge,11.0,m2,upper,24,1,493,277,0,2549,1
+-W2_m4,ge,13.0,m2,upper,22,3,366,204,0,12490,1
+-W2_m4,ge,15.200000000000045,m2,upper,22,3,223,122,0,12490,1
+-W2_m4,ge,19.0,m2,upper,14,11,115,66,1,491976,0
+-W2_m4,le,4.0,m3,upper,19,7,155,98,0,111282,1
+-W2_m4,le,4.0,m3,lower,1,1,155,98,0,156645,1
+-W2_m4,ge,19.0,m3,lower,1,1,115,66,2,156645,0
+-W2_m4,le,4.0,m4,upper,18,6,155,98,2,185532,0
+-W2_m4,le,4.0,m4,lower,1,1,155,98,0,14580,1
+-W2_m4,le,5.0,m4,upper,18,6,227,133,2,185532,0
+-W2_m4,le,5.0,m4,lower,1,1,227,133,0,14580,1
+-W2_m4,le,7.0,m4,upper,19,5,393,209,1,126228,0
+-W2_m4,le,7.0,m4,lower,1,1,393,209,0,14580,1
+-W2_m4,le,8.0,m4,upper,19,5,495,252,2,126228,0
+-W2_m4,le,10.0,m4,upper,20,4,622,306,2,83528,0
+-W2_m4,le,11.0,m4,upper,21,3,688,338,2,53512,0
+-W2_m4,ge,15.200000000000045,m4,lower,1,1,223,122,0,14580,1
+-W2_m4,ge,19.0,m4,upper,19,5,115,66,0,126228,1
+-W2_m4,ge,19.0,m4,lower,1,1,115,66,0,14580,1
+-W2_m4,le,4.0,m5,upper,23,2,155,98,1,20318,0
+-W2_m4,le,5.0,m5,upper,23,2,227,133,1,20318,0
+-W2_m4,ge,8.0,m5,upper,22,3,722,374,1,34150,0
+-W2_m4,ge,10.0,m5,upper,22,3,563,301,0,34150,1
+-W2_m4,ge,11.0,m5,upper,22,3,493,277,0,34150,1
+-W2_m4,ge,13.0,m5,upper,22,3,366,204,0,34150,1
+-W2_m4,ge,15.200000000000045,m5,upper,22,3,223,122,0,34150,1
+-W2_m4,ge,19.0,m5,upper,22,3,115,66,0,34150,1
+-W2_m4,le,4.0,m6,upper,20,2,155,98,0,82992,1
+-W2_m4,le,5.0,m6,upper,20,2,227,133,1,82992,0
+-W2_m4,le,7.0,m6,upper,20,2,393,209,2,82992,0
+-W2_m4,le,8.0,m6,upper,20,2,495,252,2,82992,0
+-W2_m4,le,10.0,m6,upper,20,2,622,306,2,82992,0
+-W2_m4,le,11.0,m6,upper,21,1,688,338,1,52892,0
+-W2_m4,le,13.0,m6,upper,21,1,799,416,1,52892,0
+-W2_m4,le,15.200000000000045,m6,upper,21,1,892,461,1,52892,0
+-W2_m4,ge,19.0,m6,upper,21,1,115,66,0,52892,1
+-W2_m4,le,4.0,m7,upper,20,4,155,98,0,52171,1
+-W2_m4,le,5.0,m7,upper,20,4,227,133,0,52171,1
+-W2_m4,le,7.0,m7,upper,20,4,393,209,0,52171,1
+-W2_m4,le,8.0,m7,upper,21,3,495,252,1,31605,0
+-W2_m4,le,10.0,m7,upper,21,3,622,306,1,31605,0
+-W2_m4,le,11.0,m7,upper,22,2,688,338,1,18025,0
+-W2_m4,le,13.0,m7,upper,22,2,799,416,1,18025,0
+-W2_m4,ge,15.200000000000045,m7,upper,18,6,223,122,1,125090,0
+-W2_m4,ge,19.0,m7,upper,17,7,115,66,0,184548,1
+-W2_m5,le,4.0,m1,upper,17,3,141,84,1,61251,0
+-W2_m5,le,6.0,m1,upper,17,3,307,148,1,61251,0
+-W2_m5,ge,11.0,m1,upper,17,3,491,264,0,61251,1
+-W2_m5,ge,13.0,m1,upper,17,3,386,206,0,61251,1
+-W2_m5,ge,16.0,m1,upper,17,3,239,129,0,61251,1
+-W2_m5,ge,20.0,m1,upper,17,3,117,73,0,61251,1
+-W2_m5,le,4.0,m2,upper,23,2,141,84,0,6001,1
+-W2_m5,le,6.0,m2,upper,23,2,307,148,0,6001,1
+-W2_m5,le,7.0,m2,upper,23,2,392,199,0,6001,1
+-W2_m5,ge,10.0,m2,upper,24,1,563,298,0,2549,1
+-W2_m5,ge,11.0,m2,upper,24,1,491,264,0,2549,1
+-W2_m5,ge,13.0,m2,upper,24,1,386,206,0,2549,1
+-W2_m5,ge,16.0,m2,upper,19,6,239,129,3,69750,0
+-W2_m5,ge,20.0,m2,upper,18,7,117,73,2,109979,0
+-W2_m5,le,4.0,m3,upper,20,6,141,84,0,72320,1
+-W2_m5,ge,11.0,m3,upper,23,3,491,264,0,15599,1
+-W2_m5,ge,13.0,m3,upper,22,4,386,206,0,27275,1
+-W2_m5,ge,16.0,m3,upper,22,4,239,129,0,27275,1
+-W2_m5,ge,20.0,m3,upper,20,6,117,73,0,72320,1
+-W2_m5,ge,20.0,m3,lower,1,1,117,73,1,156645,0
+-W2_m5,le,4.0,m4,upper,20,4,141,84,0,83528,1
+-W2_m5,le,4.0,m4,lower,1,1,141,84,0,14580,1
+-W2_m5,le,6.0,m4,upper,23,1,307,148,0,19429,1
+-W2_m5,le,6.0,m4,lower,1,1,307,148,0,14580,1
+-W2_m5,le,7.0,m4,upper,23,1,392,199,0,19429,1
+-W2_m5,le,7.0,m4,lower,1,1,392,199,0,14580,1
+-W2_m5,le,8.0,m4,upper,23,1,475,245,0,19429,1
+-W2_m5,le,8.0,m4,lower,1,1,475,245,0,14580,1
+-W2_m5,le,10.0,m4,upper,23,1,624,319,0,19429,1
+-W2_m5,le,10.0,m4,lower,1,1,624,319,0,14580,1
+-W2_m5,le,11.0,m4,upper,23,1,674,345,0,19429,1
+-W2_m5,le,11.0,m4,lower,1,1,674,345,0,14580,1
+-W2_m5,le,13.0,m4,lower,1,1,784,412,0,14580,1
+-W2_m5,ge,16.0,m4,upper,19,5,239,129,0,126228,1
+-W2_m5,ge,20.0,m4,upper,19,5,117,73,0,126228,1
+-W2_m5,le,4.0,m5,upper,22,3,141,84,0,34150,1
+-W2_m5,ge,7.0,m5,upper,24,1,808,435,1,11470,0
+-W2_m5,ge,8.0,m5,upper,23,2,723,384,1,20318,0
+-W2_m5,ge,10.0,m5,upper,23,2,563,298,1,20318,0
+-W2_m5,ge,11.0,m5,upper,23,2,491,264,0,20318,1
+-W2_m5,ge,13.0,m5,upper,23,2,386,206,0,20318,1
+-W2_m5,ge,16.0,m5,upper,23,2,239,129,0,20318,1
+-W2_m5,ge,20.0,m5,upper,23,2,117,73,0,20318,1
+-W2_m5,le,4.0,m6,upper,19,3,141,84,1,125811,0
+-W2_m5,le,6.0,m6,upper,19,3,307,148,1,125811,0
+-W2_m5,le,7.0,m6,upper,20,2,392,199,3,82992,0
+-W2_m5,ge,10.0,m6,upper,21,1,563,298,0,52892,1
+-W2_m5,ge,11.0,m6,upper,21,1,491,264,0,52892,1
+-W2_m5,ge,13.0,m6,upper,21,1,386,206,0,52892,1
+-W2_m5,ge,16.0,m6,upper,21,1,239,129,0,52892,1
+-W2_m5,ge,20.0,m6,upper,21,1,117,73,0,52892,1
+-W2_m5,le,4.0,m7,upper,20,4,141,84,2,52171,0
+-W2_m5,le,6.0,m7,upper,20,4,307,148,2,52171,0
+-W2_m5,le,7.0,m7,upper,20,4,392,199,2,52171,0
+-W2_m5,le,8.0,m7,upper,20,4,475,245,2,52171,0
+-W2_m5,le,10.0,m7,upper,22,2,624,319,1,18025,0
+-W2_m5,le,11.0,m7,upper,22,2,674,345,1,18025,0
+-W2_m5,ge,16.0,m7,upper,21,3,239,129,1,31605,0
+-W2_m5,ge,20.0,m7,upper,17,7,117,73,0,184548,1
+-W2_m6,ge,9.0,m1,upper,17,3,683,348,0,61251,1
+-W2_m6,ge,10.0,m1,upper,17,3,626,313,0,61251,1
+-W2_m6,ge,12.0,m1,upper,17,3,466,239,0,61251,1
+-W2_m6,ge,13.0,m1,upper,17,3,394,202,0,61251,1
+-W2_m6,ge,15.0,m1,upper,17,3,267,149,0,61251,1
+-W2_m6,ge,18.0,m1,upper,17,3,129,79,0,61251,1
+-W2_m6,le,4.0,m2,upper,18,7,120,68,3,109979,0
+-W2_m6,ge,7.0,m2,upper,24,1,823,420,0,2549,1
+-W2_m6,ge,9.0,m2,upper,24,1,683,348,0,2549,1
+-W2_m6,ge,10.0,m2,upper,24,1,626,313,0,2549,1
+-W2_m6,ge,12.0,m2,upper,24,1,466,239,0,2549,1
+-W2_m6,ge,13.0,m2,upper,22,3,394,202,0,12490,1
+-W2_m6,ge,15.0,m2,upper,21,4,267,149,0,23732,1
+-W2_m6,ge,18.0,m2,upper,21,4,129,79,0,23732,1
+-W2_m6,le,4.0,m3,upper,20,6,120,68,0,72320,1
+-W2_m6,ge,10.0,m3,upper,22,4,626,313,0,27275,1
+-W2_m6,ge,12.0,m3,upper,22,4,466,239,0,27275,1
+-W2_m6,ge,13.0,m3,upper,22,4,394,202,0,27275,1
+-W2_m6,ge,15.0,m3,upper,19,7,267,149,1,111282,0
+-W2_m6,ge,18.0,m3,upper,19,7,129,79,0,111282,1
+-W2_m6,le,4.0,m4,upper,23,1,120,68,0,19429,1
+-W2_m6,le,4.0,m4,lower,1,1,120,68,0,14580,1
+-W2_m6,le,6.0,m4,upper,23,1,292,163,0,19429,1
+-W2_m6,ge,13.0,m4,upper,20,4,394,202,0,83528,1
+-W2_m6,ge,13.0,m4,lower,1,1,394,202,0,14580,1
+-W2_m6,ge,15.0,m4,upper,20,4,267,149,0,83528,1
+-W2_m6,ge,15.0,m4,lower,1,1,267,149,0,14580,1
+-W2_m6,ge,18.0,m4,upper,20,4,129,79,0,83528,1
+-W2_m6,ge,18.0,m4,lower,1,1,129,79,0,14580,1
+-W2_m6,le,4.0,m5,upper,23,2,120,68,0,20318,1
+-W2_m6,le,6.0,m5,upper,23,2,292,163,0,20318,1
+-W2_m6,le,7.0,m5,upper,23,2,369,195,0,20318,1
+-W2_m6,le,9.0,m5,upper,23,2,489,270,1,20318,0
+-W2_m6,le,10.0,m5,upper,23,2,586,302,1,20318,0
+-W2_m6,le,12.0,m5,upper,23,2,721,381,1,20318,0
+-W2_m6,le,13.0,m5,upper,24,1,799,408,1,11470,0
+-W2_m6,ge,15.0,m5,upper,22,3,267,149,1,34150,0
+-W2_m6,ge,18.0,m5,upper,22,3,129,79,0,34150,1
+-W2_m6,le,4.0,m6,upper,19,3,120,68,0,125811,1
+-W2_m6,le,6.0,m6,upper,21,1,292,163,0,52892,1
+-W2_m6,le,7.0,m6,upper,21,1,369,195,0,52892,1
+-W2_m6,le,9.0,m6,upper,21,1,489,270,0,52892,1
+-W2_m6,ge,12.0,m6,upper,20,2,466,239,1,82992,0
+-W2_m6,ge,13.0,m6,upper,20,2,394,202,1,82992,0
+-W2_m6,ge,15.0,m6,upper,19,3,267,149,1,125811,0
+-W2_m6,ge,18.0,m6,upper,19,3,129,79,0,125811,1
+-W2_m6,ge,6.0,m7,upper,22,2,907,467,2,18025,0
+-W2_m6,ge,7.0,m7,upper,22,2,823,420,1,18025,0
+-W2_m6,ge,9.0,m7,upper,22,2,683,348,0,18025,1
+-W2_m6,ge,10.0,m7,upper,22,2,626,313,0,18025,1
+-W2_m6,ge,12.0,m7,upper,21,3,466,239,0,31605,1
+-W2_m6,ge,13.0,m7,upper,20,4,394,202,0,52171,1
+-W2_m6,ge,15.0,m7,upper,20,4,267,149,0,52171,1
+-W2_m6,ge,18.0,m7,upper,20,4,129,79,0,52171,1
+-W2_m7,le,2.0,m1,upper,17,3,156,78,0,61251,1
+-W2_m7,le,4.0,m1,upper,17,3,302,165,0,61251,1
+-W2_m7,le,5.0,m1,upper,17,3,382,216,0,61251,1
+-W2_m7,le,6.0,m1,upper,17,3,452,270,1,61251,0
+-W2_m7,le,8.0,m1,upper,19,1,609,348,1,20318,0
+-W2_m7,le,10.0,m1,upper,19,1,734,411,1,20318,0
+-W2_m7,le,11.0,m1,upper,19,1,785,440,1,20318,0
+-W2_m7,le,14.0,m1,upper,19,1,914,500,1,20318,0
+-W2_m7,le,2.0,m2,upper,14,11,156,78,3,491976,0
+-W2_m7,le,4.0,m2,upper,23,2,302,165,1,6001,0
+-W2_m7,le,5.0,m2,upper,23,2,382,216,1,6001,0
+-W2_m7,le,6.0,m2,upper,23,2,452,270,1,6001,0
+-W2_m7,le,8.0,m2,upper,24,1,609,348,0,2549,1
+-W2_m7,le,10.0,m2,upper,24,1,734,411,0,2549,1
+-W2_m7,le,11.0,m2,upper,24,1,785,440,0,2549,1
+-W2_m7,le,14.0,m2,upper,24,1,914,500,0,2549,1
+-W2_m7,le,17.0,m2,upper,24,1,1008,526,0,2549,1
+-W2_m7,le,2.0,m3,upper,22,4,156,78,0,27275,1
+-W2_m7,le,4.0,m3,upper,23,3,302,165,0,15599,1
+-W2_m7,le,5.0,m3,upper,23,3,382,216,0,15599,1
+-W2_m7,le,6.0,m3,upper,23,3,452,270,0,15599,1
+-W2_m7,ge,6.0,m4,upper,23,1,733,367,1,19429,0
+-W2_m7,ge,8.0,m4,upper,23,1,582,280,1,19429,0
+-W2_m7,ge,10.0,m4,upper,23,1,453,203,1,19429,0
+-W2_m7,ge,11.0,m4,upper,23,1,381,172,1,19429,0
+-W2_m7,ge,11.0,m4,lower,1,1,381,172,0,14580,1
+-W2_m7,ge,14.0,m4,upper,23,1,232,98,1,19429,0
+-W2_m7,ge,14.0,m4,lower,1,1,232,98,0,14580,1
+-W2_m7,ge,17.0,m4,upper,15,9,129,65,3,515547,0
+-W2_m7,ge,17.0,m4,lower,1,1,129,65,0,14580,1
+-W2_m7,le,2.0,m5,upper,24,1,156,78,0,11470,1
+-W2_m7,le,4.0,m5,upper,24,1,302,165,0,11470,1
+-W2_m7,le,5.0,m5,upper,24,1,382,216,0,11470,1
+-W2_m7,le,6.0,m5,upper,24,1,452,270,0,11470,1
+-W2_m7,ge,8.0,m5,upper,22,3,582,280,2,34150,0
+-W2_m7,ge,10.0,m5,upper,22,3,453,203,1,34150,0
+-W2_m7,ge,11.0,m5,upper,22,3,381,172,1,34150,0
+-W2_m7,ge,14.0,m5,upper,22,3,232,98,1,34150,0
+-W2_m7,ge,17.0,m5,upper,22,3,129,65,1,34150,0
+-W2_m7,ge,4.0,m6,upper,21,1,901,473,1,52892,0
+-W2_m7,ge,5.0,m6,upper,21,1,813,418,1,52892,0
+-W2_m7,ge,6.0,m6,upper,21,1,733,367,1,52892,0
+-W2_m7,ge,8.0,m6,upper,21,1,582,280,1,52892,0
+-W2_m7,ge,10.0,m6,upper,21,1,453,203,0,52892,1
+-W2_m7,ge,11.0,m6,upper,21,1,381,172,0,52892,1
+-W2_m7,ge,14.0,m6,upper,18,4,232,98,1,185269,0
+-W2_m7,ge,17.0,m6,upper,18,4,129,65,1,185269,0
+-W2_m7,ge,4.0,m7,upper,22,2,901,473,2,18025,0
+-W2_m7,ge,5.0,m7,upper,22,2,813,418,2,18025,0
+-W2_m7,ge,6.0,m7,upper,22,2,733,367,2,18025,0
+-W2_m7,ge,8.0,m7,upper,21,3,582,280,1,31605,0
+-W2_m7,ge,10.0,m7,upper,21,3,453,203,1,31605,0
+-W2_m7,ge,11.0,m7,upper,21,3,381,172,1,31605,0
+-W2_m7,ge,14.0,m7,upper,20,4,232,98,0,52171,1
+-W2_m7,ge,17.0,m7,upper,15,9,129,65,3,373373,0
+-W2_m7,ge,17.0,j,upper,2,1,129,65,3,165312,0
+-W2_j0,le,0.0,m1,upper,17,3,159,94,0,61251,1
+-W2_j0,le,0.0,m2,upper,24,1,159,94,0,2549,1
+-W2_j0,le,1.0,m2,upper,24,1,699,362,0,2549,1
+-W2_j0,le,0.0,m3,upper,22,4,159,94,0,27275,1
+-W2_j0,ge,2.0,m3,upper,22,4,416,221,1,27275,0
+-W2_j0,le,0.0,m4,upper,22,2,159,94,0,32995,1
+-W2_j0,le,0.0,m4,lower,1,1,159,94,0,14580,1
+-W2_j0,le,1.0,m4,upper,23,1,699,362,1,19429,0
+-W2_j0,le,0.0,m5,upper,20,5,159,94,0,85320,1
+-W2_j0,ge,2.0,m5,upper,23,2,416,221,1,20318,0
+-W2_j0,le,0.0,m6,upper,19,3,159,94,0,125811,1
+-W2_j0,ge,2.0,m6,upper,20,2,416,221,3,82992,0
+-W2_j0,le,0.0,m7,upper,20,4,159,94,0,52171,1
+-W2_j0,ge,2.0,m7,upper,22,2,416,221,1,18025,0
+-W2_j1,ge,1.0,m1,upper,17,3,582,291,0,61251,1
+-W2_j1,ge,1.0,m2,upper,24,1,582,291,0,2549,1
+-W2_j1,ge,1.0,m4,upper,20,4,582,291,2,83528,0
+-W2_j1,le,0.0,m5,upper,24,1,533,292,1,11470,0
+-W2_j1,le,0.0,m6,upper,21,1,533,292,1,52892,0
+-W2_j1,ge,1.0,m7,upper,21,3,582,291,2,31605,0
+-W2_j2,ge,1.0,m2,upper,19,6,134,91,1,69750,0
+-W2_j2,ge,1.0,m4,upper,23,1,134,91,0,19429,1
+-W2_j2,ge,1.0,m4,lower,1,1,134,91,0,14580,1
+-W2_j2,ge,1.0,m5,upper,24,1,134,91,0,11470,1
+-W2_j2,ge,1.0,m6,upper,21,1,134,91,0,52892,1
+-W2_j2,le,0.0,m7,upper,22,2,981,492,2,18025,0
+-W2_edge,ge,1.0,m2,upper,19,6,345,182,4,69750,0
+-W2_edge,ge,1.0,m4,upper,21,3,345,182,2,53512,0
+-W2_edge,ge,1.0,m4,lower,1,1,345,182,0,14580,1
+-W2_edge,le,0.0,m5,upper,24,1,770,401,2,11470,0
+-W2_edge,ge,1.0,m6,upper,20,2,345,182,0,82992,1
+-W2_edge,le,0.0,m7,upper,22,2,770,401,2,18025,0
+-W3_m0,ge,7.0,m1,upper,19,1,448,245,2,20318,0
+-W3_m0,ge,9.0,m1,upper,19,1,226,101,0,20318,1
+-W3_m0,ge,10.0,m1,upper,15,5,143,69,0,147862,1
+-W3_m0,ge,2.0,m2,upper,24,1,1026,545,0,2549,1
+-W3_m0,ge,3.0,m2,upper,24,1,933,503,0,2549,1
+-W3_m0,ge,4.0,m2,upper,23,2,815,444,1,6001,0
+-W3_m0,ge,5.0,m2,upper,23,2,701,382,1,6001,0
+-W3_m0,ge,6.0,m2,upper,23,2,571,309,1,6001,0
+-W3_m0,ge,7.0,m2,upper,23,2,448,245,0,6001,1
+-W3_m0,ge,9.0,m2,upper,21,4,226,101,0,23732,1
+-W3_m0,ge,10.0,m2,upper,21,4,143,69,0,23732,1
+-W3_m0,le,2.0,m3,upper,22,4,182,80,0,27275,1
+-W3_m0,le,2.0,m4,upper,20,4,182,80,0,83528,1
+-W3_m0,le,2.0,m4,lower,1,1,182,80,0,14580,1
+-W3_m0,le,3.0,m4,lower,1,1,300,139,0,14580,1
+-W3_m0,le,4.0,m4,lower,1,1,414,201,0,14580,1
+-W3_m0,le,5.0,m4,lower,1,1,544,274,0,14580,1
+-W3_m0,ge,7.0,m4,upper,21,3,448,245,0,53512,1
+-W3_m0,ge,7.0,m4,lower,1,1,448,245,0,14580,1
+-W3_m0,ge,9.0,m4,upper,20,4,226,101,0,83528,1
+-W3_m0,ge,9.0,m4,lower,1,1,226,101,0,14580,1
+-W3_m0,ge,10.0,m4,upper,19,5,143,69,0,126228,1
+-W3_m0,ge,10.0,m4,lower,1,1,143,69,0,14580,1
+-W3_m0,le,2.0,m5,upper,22,3,182,80,1,34150,0
+-W3_m0,le,3.0,m5,upper,24,1,300,139,1,11470,0
+-W3_m0,le,4.0,m5,upper,24,1,414,201,1,11470,0
+-W3_m0,le,5.0,m5,upper,24,1,544,274,1,11470,0
+-W3_m0,ge,7.0,m5,upper,23,2,448,245,1,20318,0
+-W3_m0,ge,9.0,m5,upper,23,2,226,101,0,20318,1
+-W3_m0,ge,10.0,m5,upper,23,2,143,69,0,20318,1
+-W3_m0,le,2.0,m6,upper,18,4,182,80,0,185269,1
+-W3_m0,le,3.0,m6,upper,20,2,300,139,0,82992,1
+-W3_m0,le,4.0,m6,upper,21,1,414,201,0,52892,1
+-W3_m0,le,5.0,m6,upper,21,1,544,274,0,52892,1
+-W3_m0,ge,7.0,m6,upper,19,3,448,245,3,125811,0
+-W3_m0,ge,9.0,m6,upper,19,3,226,101,1,125811,0
+-W3_m0,ge,10.0,m6,upper,13,9,143,69,3,934612,0
+-W3_m0,le,2.0,m7,upper,20,4,182,80,0,52171,1
+-W3_m0,le,3.0,m7,upper,20,4,300,139,0,52171,1
+-W3_m0,le,4.0,m7,upper,20,4,414,201,1,52171,0
+-W3_m0,le,5.0,m7,upper,20,4,544,274,2,52171,0
+-W3_m0,le,6.0,m7,upper,20,4,667,338,3,52171,0
+-W3_m0,le,7.0,m7,upper,20,4,793,410,3,52171,0
+-W3_m0,ge,9.0,m7,upper,22,2,226,101,1,18025,0
+-W3_m0,ge,10.0,m7,upper,19,5,143,69,1,82271,0
+-W3_m1,ge,18.0,m1,upper,17,3,135,67,2,61251,0
+-W3_m1,le,4.0,m2,upper,19,6,141,78,1,69750,0
+-W3_m1,le,5.0,m2,upper,19,6,234,130,2,69750,0
+-W3_m1,le,7.0,m2,upper,19,6,404,219,3,69750,0
+-W3_m1,ge,9.0,m2,upper,24,1,620,327,0,2549,1
+-W3_m1,ge,10.0,m2,upper,24,1,519,290,0,2549,1
+-W3_m1,ge,12.0,m2,upper,23,2,380,220,0,6001,1
+-W3_m1,ge,15.0,m2,upper,23,2,233,117,0,6001,1
+-W3_m1,ge,18.0,m2,upper,23,2,135,67,0,6001,1
+-W3_m1,le,4.0,m3,upper,19,7,141,78,1,111282,0
+-W3_m1,le,4.0,m4,upper,18,6,141,78,1,185532,0
+-W3_m1,le,4.0,m4,lower,1,1,141,78,0,14580,1
+-W3_m1,le,5.0,m4,upper,22,2,234,130,1,32995,0
+-W3_m1,ge,12.0,m4,upper,23,1,380,220,0,19429,1
+-W3_m1,ge,15.0,m4,upper,23,1,233,117,0,19429,1
+-W3_m1,ge,18.0,m4,upper,23,1,135,67,0,19429,1
+-W3_m1,le,4.0,m5,upper,22,3,141,78,0,34150,1
+-W3_m1,le,5.0,m5,upper,22,3,234,130,1,34150,0
+-W3_m1,le,7.0,m5,upper,24,1,404,219,1,11470,0
+-W3_m1,le,8.0,m5,upper,24,1,495,256,2,11470,0
+-W3_m1,le,9.0,m5,upper,24,1,596,293,2,11470,0
+-W3_m1,le,10.0,m5,upper,24,1,673,321,2,11470,0
+-W3_m1,le,12.0,m5,upper,24,1,788,402,2,11470,0
+-W3_m1,le,15.0,m5,upper,24,1,917,484,2,11470,0
+-W3_m1,le,18.0,m5,upper,24,1,1004,529,2,11470,0
+-W3_m1,le,4.0,m6,upper,19,3,141,78,0,125811,1
+-W3_m1,le,5.0,m6,upper,21,1,234,130,0,52892,1
+-W3_m1,ge,7.0,m6,upper,21,1,782,404,1,52892,0
+-W3_m1,ge,8.0,m6,upper,21,1,711,364,1,52892,0
+-W3_m1,ge,9.0,m6,upper,21,1,620,327,1,52892,0
+-W3_m1,ge,10.0,m6,upper,21,1,519,290,1,52892,0
+-W3_m1,ge,12.0,m6,upper,21,1,380,220,1,52892,0
+-W3_m1,ge,15.0,m6,upper,19,3,233,117,0,125811,1
+-W3_m1,ge,18.0,m6,upper,19,3,135,67,0,125811,1
+-W3_m1,le,4.0,m7,upper,17,7,141,78,0,184548,1
+-W3_m1,le,5.0,m7,upper,17,7,234,130,0,184548,1
+-W3_m1,ge,7.0,m7,upper,22,2,782,404,2,18025,0
+-W3_m1,ge,8.0,m7,upper,22,2,711,364,2,18025,0
+-W3_m1,ge,9.0,m7,upper,21,3,620,327,3,31605,0
+-W3_m1,ge,10.0,m7,upper,21,3,519,290,3,31605,0
+-W3_m1,ge,12.0,m7,upper,19,5,380,220,4,82271,0
+-W3_m1,ge,15.0,m7,upper,19,5,233,117,2,82271,0
+diff --git a/angel33/s11_feasible/computations/f5_rules_lag400.csv b/angel33/s11_feasible/computations/f5_rules_lag400.csv
+deleted file mode 100644
+index 2345055..0000000
+--- a/angel33/s11_feasible/computations/f5_rules_lag400.csv
++++ /dev/null
+@@ -1,540 +0,0 @@
+-feature,cond,theta,target,side,bound,gap_to_uncond,train_support,test_triggered,test_violations,removed_from_F0,accepted
+-W2_m0,le,1.0,m1,upper,19,1,242,122,0,20318,1
+-W2_m0,le,2.0,m1,upper,19,1,385,210,2,20318,0
+-W2_m0,ge,2.0,m2,upper,24,1,873,461,0,2549,1
+-W2_m0,ge,3.0,m2,upper,24,1,730,373,0,2549,1
+-W2_m0,ge,4.0,m2,upper,24,1,578,311,0,2549,1
+-W2_m0,ge,5.0,m2,upper,23,2,431,231,1,6001,0
+-W2_m0,ge,6.0,m2,upper,23,2,283,177,0,6001,1
+-W2_m0,ge,7.0,m2,upper,23,2,173,109,0,6001,1
+-W2_m0,ge,6.0,m3,upper,22,4,283,177,0,27275,1
+-W2_m0,ge,7.0,m3,upper,22,4,173,109,0,27275,1
+-W2_m0,le,1.0,m4,upper,21,3,242,122,1,53512,0
+-W2_m0,le,2.0,m4,upper,22,2,385,210,2,32995,0
+-W2_m0,ge,3.0,m4,lower,1,1,730,373,0,14580,1
+-W2_m0,ge,4.0,m4,lower,1,1,578,311,0,14580,1
+-W2_m0,ge,5.0,m4,lower,1,1,431,231,0,14580,1
+-W2_m0,ge,6.0,m4,upper,20,4,283,177,0,83528,1
+-W2_m0,ge,6.0,m4,lower,1,1,283,177,0,14580,1
+-W2_m0,ge,7.0,m4,upper,20,4,173,109,0,83528,1
+-W2_m0,ge,7.0,m4,lower,1,1,173,109,0,14580,1
+-W2_m0,le,1.0,m5,upper,24,1,242,122,0,11470,1
+-W2_m0,le,2.0,m5,upper,24,1,385,210,0,11470,1
+-W2_m0,ge,4.0,m5,upper,23,2,578,311,2,20318,0
+-W2_m0,ge,5.0,m5,upper,23,2,431,231,2,20318,0
+-W2_m0,ge,6.0,m5,upper,23,2,283,177,2,20318,0
+-W2_m0,ge,7.0,m5,upper,18,7,173,109,1,188101,0
+-W2_m0,le,1.0,m6,upper,19,3,242,122,3,125811,0
+-W2_m0,le,2.0,m6,upper,20,2,385,210,3,82992,0
+-W2_m0,le,3.0,m6,upper,20,2,537,272,3,82992,0
+-W2_m0,le,4.0,m6,upper,20,2,684,352,3,82992,0
+-W2_m0,le,5.0,m6,upper,20,2,832,406,3,82992,0
+-W2_m0,le,6.0,m6,upper,21,1,942,474,1,52892,0
+-W2_m0,le,1.0,m7,upper,21,3,242,122,1,31605,0
+-W2_m0,le,2.0,m7,upper,21,3,385,210,3,31605,0
+-W2_m0,le,3.0,m7,upper,21,3,537,272,3,31605,0
+-W2_m0,le,4.0,m7,upper,21,3,684,352,3,31605,0
+-W2_m0,le,5.0,m7,upper,22,2,832,406,2,18025,0
+-W2_m0,le,6.0,m7,upper,22,2,942,474,2,18025,0
+-W2_m0,le,7.0,m7,upper,22,2,1019,531,2,18025,0
+-W2_m1,le,2.0,m1,upper,19,1,171,80,0,20318,1
+-W2_m1,le,3.0,m1,upper,19,1,293,149,0,20318,1
+-W2_m1,le,4.0,m1,upper,19,1,422,227,1,20318,0
+-W2_m1,le,5.0,m1,upper,19,1,545,284,1,20318,0
+-W2_m1,le,6.0,m1,upper,19,1,629,340,2,20318,0
+-W2_m1,le,7.0,m1,upper,19,1,689,396,2,20318,0
+-W2_m1,le,2.0,m2,upper,22,3,171,80,0,12490,1
+-W2_m1,le,3.0,m2,upper,22,3,293,149,1,12490,0
+-W2_m1,le,4.0,m2,upper,23,2,422,227,1,6001,0
+-W2_m1,le,5.0,m2,upper,23,2,545,284,1,6001,0
+-W2_m1,le,6.0,m2,upper,23,2,629,340,1,6001,0
+-W2_m1,le,7.0,m2,upper,23,2,689,396,1,6001,0
+-W2_m1,ge,11.0,m2,upper,20,5,235,92,1,42093,0
+-W2_m1,ge,14.0,m2,upper,20,5,135,43,0,42093,1
+-W2_m1,le,2.0,m3,lower,1,1,171,80,0,156645,1
+-W2_m1,le,3.0,m3,lower,1,1,293,149,0,156645,1
+-W2_m1,ge,14.0,m3,upper,22,4,135,43,0,27275,1
+-W2_m1,le,2.0,m4,upper,20,4,171,80,1,83528,0
+-W2_m1,le,2.0,m4,lower,1,1,171,80,0,14580,1
+-W2_m1,le,3.0,m4,lower,1,1,293,149,0,14580,1
+-W2_m1,le,4.0,m4,lower,1,1,422,227,0,14580,1
+-W2_m1,le,5.0,m4,lower,1,1,545,284,0,14580,1
+-W2_m1,le,6.0,m4,lower,1,1,629,340,0,14580,1
+-W2_m1,le,7.0,m4,lower,1,1,689,396,0,14580,1
+-W2_m1,ge,9.0,m4,upper,19,5,357,140,0,126228,1
+-W2_m1,le,9.0,m4,lower,1,1,830,471,0,14580,1
+-W2_m1,ge,11.0,m4,upper,17,7,235,92,0,266200,1
+-W2_m1,ge,14.0,m4,upper,17,7,135,43,0,266200,1
+-W2_m1,le,2.0,m5,upper,23,2,171,80,0,20318,1
+-W2_m1,le,3.0,m5,upper,23,2,293,149,0,20318,1
+-W2_m1,le,4.0,m5,upper,23,2,422,227,0,20318,1
+-W2_m1,ge,6.0,m5,upper,22,3,570,299,2,34150,0
+-W2_m1,ge,7.0,m5,upper,22,3,486,243,1,34150,0
+-W2_m1,ge,9.0,m5,upper,22,3,357,140,0,34150,1
+-W2_m1,ge,11.0,m5,upper,22,3,235,92,0,34150,1
+-W2_m1,ge,14.0,m5,upper,22,3,135,43,0,34150,1
+-W2_m1,le,2.0,m6,upper,18,4,171,80,2,185269,0
+-W2_m1,le,3.0,m6,upper,20,2,293,149,1,82992,0
+-W2_m1,le,4.0,m6,upper,21,1,422,227,0,52892,1
+-W2_m1,le,5.0,m6,upper,21,1,545,284,0,52892,1
+-W2_m1,le,6.0,m6,upper,21,1,629,340,0,52892,1
+-W2_m1,le,7.0,m6,upper,21,1,689,396,0,52892,1
+-W2_m1,ge,9.0,m6,upper,21,1,357,140,1,52892,0
+-W2_m1,ge,11.0,m6,upper,21,1,235,92,1,52892,0
+-W2_m1,ge,14.0,m6,upper,19,3,135,43,0,125811,1
+-W2_m1,le,2.0,m7,upper,20,4,171,80,1,52171,0
+-W2_m1,le,3.0,m7,upper,20,4,293,149,1,52171,0
+-W2_m1,le,4.0,m7,upper,22,2,422,227,1,18025,0
+-W2_m1,le,5.0,m7,upper,22,2,545,284,1,18025,0
+-W2_m1,le,6.0,m7,upper,22,2,629,340,2,18025,0
+-W2_m1,le,7.0,m7,upper,22,2,689,396,2,18025,0
+-W2_m1,le,9.0,m7,upper,22,2,830,471,2,18025,0
+-W2_m1,le,11.0,m7,upper,22,2,929,506,2,18025,0
+-W2_m1,le,14.0,m7,upper,22,2,1004,551,2,18025,0
+-W2_m2,le,3.0,m1,upper,17,3,145,83,0,61251,1
+-W2_m2,le,4.0,m1,upper,17,3,246,120,1,61251,0
+-W2_m2,ge,7.0,m1,upper,19,1,676,386,1,20318,0
+-W2_m2,ge,8.0,m1,upper,19,1,605,341,1,20318,0
+-W2_m2,ge,9.0,m1,upper,19,1,512,300,1,20318,0
+-W2_m2,ge,11.0,m1,upper,18,2,375,236,1,36561,0
+-W2_m2,ge,14.0,m1,upper,15,5,227,142,2,147862,0
+-W2_m2,ge,17.0,m1,upper,11,9,122,92,4,587777,0
+-W2_m2,le,3.0,m2,upper,21,4,145,83,0,23732,1
+-W2_m2,le,4.0,m2,upper,21,4,246,120,0,23732,1
+-W2_m2,le,5.0,m2,upper,22,3,336,166,0,12490,1
+-W2_m2,le,7.0,m2,upper,23,2,510,242,1,6001,0
+-W2_m2,le,8.0,m2,upper,23,2,603,283,1,6001,0
+-W2_m2,le,9.0,m2,upper,23,2,671,319,1,6001,0
+-W2_m2,le,11.0,m2,upper,23,2,796,386,1,6001,0
+-W2_m2,le,14.0,m2,upper,23,2,930,463,1,6001,0
+-W2_m2,ge,17.0,m2,upper,24,1,122,92,0,2549,1
+-W2_m2,ge,17.0,m3,upper,20,6,122,92,0,72320,1
+-W2_m2,le,3.0,m4,upper,23,1,145,83,1,19429,0
+-W2_m2,le,3.0,m4,lower,1,1,145,83,0,14580,1
+-W2_m2,le,4.0,m4,upper,23,1,246,120,1,19429,0
+-W2_m2,le,4.0,m4,lower,1,1,246,120,0,14580,1
+-W2_m2,le,5.0,m4,upper,23,1,336,166,1,19429,0
+-W2_m2,le,5.0,m4,lower,1,1,336,166,0,14580,1
+-W2_m2,le,7.0,m4,upper,23,1,510,242,1,19429,0
+-W2_m2,le,7.0,m4,lower,1,1,510,242,0,14580,1
+-W2_m2,le,8.0,m4,lower,1,1,603,283,0,14580,1
+-W2_m2,ge,14.0,m4,lower,1,1,227,142,0,14580,1
+-W2_m2,ge,17.0,m4,lower,1,1,122,92,0,14580,1
+-W2_m2,le,3.0,m5,upper,19,6,145,83,0,128391,1
+-W2_m2,le,4.0,m5,upper,19,6,246,120,0,128391,1
+-W2_m2,le,5.0,m5,upper,22,3,336,166,1,34150,0
+-W2_m2,ge,7.0,m5,upper,24,1,676,386,1,11470,0
+-W2_m2,ge,8.0,m5,upper,24,1,605,341,1,11470,0
+-W2_m2,ge,9.0,m5,upper,24,1,512,300,1,11470,0
+-W2_m2,ge,11.0,m5,upper,24,1,375,236,1,11470,0
+-W2_m2,ge,14.0,m5,upper,24,1,227,142,0,11470,1
+-W2_m2,ge,17.0,m5,upper,24,1,122,92,0,11470,1
+-W2_m2,le,3.0,m6,upper,21,1,145,83,0,52892,1
+-W2_m2,le,4.0,m6,upper,21,1,246,120,0,52892,1
+-W2_m2,le,5.0,m6,upper,21,1,336,166,0,52892,1
+-W2_m2,le,7.0,m6,upper,21,1,510,242,1,52892,0
+-W2_m2,le,8.0,m6,upper,21,1,603,283,1,52892,0
+-W2_m2,le,9.0,m6,upper,21,1,671,319,1,52892,0
+-W2_m2,le,11.0,m6,upper,21,1,796,386,1,52892,0
+-W2_m2,ge,14.0,m6,upper,19,3,227,142,1,125811,0
+-W2_m2,ge,17.0,m6,upper,19,3,122,92,1,125811,0
+-W2_m2,ge,4.0,m7,upper,22,2,970,500,2,18025,0
+-W2_m2,ge,5.0,m7,upper,22,2,869,463,2,18025,0
+-W2_m2,ge,7.0,m7,upper,22,2,676,386,2,18025,0
+-W2_m2,ge,8.0,m7,upper,22,2,605,341,2,18025,0
+-W2_m2,ge,9.0,m7,upper,21,3,512,300,3,31605,0
+-W2_m2,ge,11.0,m7,upper,20,4,375,236,4,52171,0
+-W2_m2,ge,14.0,m7,upper,20,4,227,142,3,52171,0
+-W2_m2,ge,17.0,m7,upper,17,7,122,92,3,184548,0
+-W2_m3,le,4.0,m1,upper,16,4,154,89,1,97448,0
+-W2_m3,le,5.0,m1,upper,18,2,227,135,0,36561,1
+-W2_m3,le,7.0,m1,upper,18,2,402,231,0,36561,1
+-W2_m3,le,8.0,m1,upper,18,2,489,277,0,36561,1
+-W2_m3,le,10.0,m1,upper,18,2,626,364,1,36561,0
+-W2_m3,le,11.0,m1,upper,18,2,694,403,2,36561,0
+-W2_m3,le,13.0,m1,upper,18,2,800,446,2,36561,0
+-W2_m3,le,4.0,m2,upper,23,2,154,89,0,6001,1
+-W2_m3,le,5.0,m2,upper,23,2,227,135,0,6001,1
+-W2_m3,le,7.0,m2,upper,23,2,402,231,0,6001,1
+-W2_m3,le,8.0,m2,upper,24,1,489,277,0,2549,1
+-W2_m3,ge,11.0,m2,upper,19,6,489,219,1,69750,0
+-W2_m3,ge,13.0,m2,upper,18,7,363,153,2,109979,0
+-W2_m3,ge,15.0,m2,upper,18,7,251,115,0,109979,1
+-W2_m3,ge,19.0,m2,upper,18,7,127,56,0,109979,1
+-W2_m3,ge,7.0,m3,upper,23,3,800,402,0,15599,1
+-W2_m3,ge,8.0,m3,upper,23,3,713,352,0,15599,1
+-W2_m3,ge,10.0,m3,upper,23,3,563,248,0,15599,1
+-W2_m3,ge,11.0,m3,upper,23,3,489,219,0,15599,1
+-W2_m3,ge,13.0,m3,upper,21,5,363,153,0,45356,1
+-W2_m3,ge,15.0,m3,upper,20,6,251,115,0,72320,1
+-W2_m3,ge,19.0,m3,upper,19,7,127,56,0,111282,1
+-W2_m3,le,4.0,m4,upper,20,4,154,89,1,83528,0
+-W2_m3,le,4.0,m4,lower,1,1,154,89,0,14580,1
+-W2_m3,le,5.0,m4,upper,20,4,227,135,1,83528,0
+-W2_m3,le,5.0,m4,lower,1,1,227,135,0,14580,1
+-W2_m3,le,7.0,m4,upper,22,2,402,231,2,32995,0
+-W2_m3,le,7.0,m4,lower,1,1,402,231,0,14580,1
+-W2_m3,le,8.0,m4,upper,22,2,489,277,2,32995,0
+-W2_m3,le,4.0,m5,upper,23,2,154,89,0,20318,1
+-W2_m3,le,5.0,m5,upper,23,2,227,135,0,20318,1
+-W2_m3,ge,8.0,m5,upper,22,3,713,352,1,34150,0
+-W2_m3,ge,10.0,m5,upper,22,3,563,248,1,34150,0
+-W2_m3,ge,11.0,m5,upper,22,3,489,219,1,34150,0
+-W2_m3,ge,13.0,m5,upper,22,3,363,153,0,34150,1
+-W2_m3,ge,15.0,m5,upper,22,3,251,115,0,34150,1
+-W2_m3,ge,19.0,m5,upper,22,3,127,56,0,34150,1
+-W2_m3,le,4.0,m6,upper,18,4,154,89,1,185269,0
+-W2_m3,le,5.0,m6,upper,19,3,227,135,0,125811,1
+-W2_m3,ge,7.0,m6,upper,21,1,800,402,1,52892,0
+-W2_m3,ge,8.0,m6,upper,21,1,713,352,1,52892,0
+-W2_m3,ge,10.0,m6,upper,21,1,563,248,1,52892,0
+-W2_m3,ge,11.0,m6,upper,21,1,489,219,1,52892,0
+-W2_m3,ge,13.0,m6,upper,21,1,363,153,1,52892,0
+-W2_m3,ge,15.0,m6,upper,21,1,251,115,1,52892,0
+-W2_m3,ge,19.0,m6,upper,16,6,127,56,2,374094,0
+-W2_m3,le,4.0,m7,upper,20,4,154,89,1,52171,0
+-W2_m3,le,5.0,m7,upper,20,4,227,135,1,52171,0
+-W2_m3,le,7.0,m7,upper,20,4,402,231,2,52171,0
+-W2_m3,le,8.0,m7,upper,22,2,489,277,2,18025,0
+-W2_m3,ge,11.0,m7,upper,21,3,489,219,1,31605,0
+-W2_m3,ge,13.0,m7,upper,21,3,363,153,1,31605,0
+-W2_m3,ge,15.0,m7,upper,19,5,251,115,1,82271,0
+-W2_m3,ge,19.0,m7,upper,19,5,127,56,1,82271,0
+-W2_m4,le,4.0,m1,upper,16,4,175,84,0,97448,1
+-W2_m4,le,5.0,m1,upper,17,3,251,115,0,61251,1
+-W2_m4,le,4.0,m2,upper,21,4,175,84,1,23732,0
+-W2_m4,le,5.0,m2,upper,24,1,251,115,0,2549,1
+-W2_m4,le,6.2000000000000455,m2,upper,24,1,335,167,0,2549,1
+-W2_m4,ge,10.0,m2,upper,23,2,564,281,1,6001,0
+-W2_m4,ge,11.0,m2,upper,23,2,501,251,1,6001,0
+-W2_m4,ge,13.0,m2,upper,23,2,373,187,1,6001,0
+-W2_m4,ge,15.0,m2,upper,23,2,266,139,1,6001,0
+-W2_m4,ge,19.0,m2,upper,22,3,122,57,1,12490,0
+-W2_m4,ge,15.0,m3,upper,23,3,266,139,0,15599,1
+-W2_m4,ge,19.0,m3,upper,20,6,122,57,0,72320,1
+-W2_m4,le,4.0,m4,upper,19,5,175,84,0,126228,1
+-W2_m4,le,4.0,m4,lower,1,1,175,84,0,14580,1
+-W2_m4,le,5.0,m4,upper,19,5,251,115,0,126228,1
+-W2_m4,le,5.0,m4,lower,1,1,251,115,0,14580,1
+-W2_m4,ge,10.0,m4,upper,22,2,564,281,2,32995,0
+-W2_m4,ge,11.0,m4,upper,22,2,501,251,2,32995,0
+-W2_m4,ge,13.0,m4,upper,22,2,373,187,1,32995,0
+-W2_m4,ge,15.0,m4,upper,22,2,266,139,1,32995,0
+-W2_m4,ge,19.0,m4,upper,22,2,122,57,0,32995,1
+-W2_m4,ge,19.0,m4,lower,1,1,122,57,0,14580,1
+-W2_m4,le,4.0,m5,upper,22,3,175,84,1,34150,0
+-W2_m4,le,5.0,m5,upper,22,3,251,115,1,34150,0
+-W2_m4,le,6.2000000000000455,m5,upper,24,1,335,167,2,11470,0
+-W2_m4,le,8.0,m5,upper,24,1,499,267,2,11470,0
+-W2_m4,le,10.0,m5,upper,24,1,614,332,2,11470,0
+-W2_m4,le,11.0,m5,upper,24,1,679,362,2,11470,0
+-W2_m4,ge,15.0,m5,upper,22,3,266,139,0,34150,1
+-W2_m4,ge,19.0,m5,upper,22,3,122,57,0,34150,1
+-W2_m4,le,4.0,m6,upper,21,1,175,84,0,52892,1
+-W2_m4,le,5.0,m6,upper,21,1,251,115,0,52892,1
+-W2_m4,le,6.2000000000000455,m6,upper,21,1,335,167,0,52892,1
+-W2_m4,le,8.0,m6,upper,21,1,499,267,1,52892,0
+-W2_m4,ge,10.0,m6,upper,21,1,564,281,0,52892,1
+-W2_m4,ge,11.0,m6,upper,21,1,501,251,0,52892,1
+-W2_m4,ge,13.0,m6,upper,21,1,373,187,0,52892,1
+-W2_m4,ge,15.0,m6,upper,21,1,266,139,0,52892,1
+-W2_m4,ge,19.0,m6,upper,21,1,122,57,0,52892,1
+-W2_m4,ge,4.0,m7,upper,22,2,1019,536,2,18025,0
+-W2_m4,ge,5.0,m7,upper,22,2,940,499,2,18025,0
+-W2_m4,ge,6.2000000000000455,m7,upper,22,2,780,416,2,18025,0
+-W2_m4,ge,8.0,m7,upper,22,2,709,373,2,18025,0
+-W2_m4,ge,10.0,m7,upper,22,2,564,281,1,18025,0
+-W2_m4,ge,11.0,m7,upper,22,2,501,251,1,18025,0
+-W2_m4,ge,13.0,m7,upper,22,2,373,187,1,18025,0
+-W2_m4,ge,15.0,m7,upper,22,2,266,139,0,18025,1
+-W2_m4,ge,19.0,m7,upper,22,2,122,57,0,18025,1
+-W2_m4,ge,19.0,j,upper,2,1,122,57,2,165312,0
+-W2_m5,ge,5.0,m1,upper,19,1,962,519,2,20318,0
+-W2_m5,ge,7.0,m1,upper,19,1,804,442,2,20318,0
+-W2_m5,ge,8.0,m1,upper,19,1,708,404,2,20318,0
+-W2_m5,ge,9.0,m1,upper,18,2,622,360,2,36561,0
+-W2_m5,ge,11.0,m1,upper,18,2,482,273,2,36561,0
+-W2_m5,ge,13.0,m1,upper,18,2,379,210,2,36561,0
+-W2_m5,ge,16.0,m1,upper,17,3,250,116,0,61251,1
+-W2_m5,ge,20.0,m1,upper,17,3,133,58,0,61251,1
+-W2_m5,le,4.0,m2,upper,18,7,153,64,0,109979,1
+-W2_m5,le,5.0,m2,upper,18,7,234,103,1,109979,0
+-W2_m5,ge,8.0,m2,upper,23,2,708,404,0,6001,1
+-W2_m5,ge,9.0,m2,upper,23,2,622,360,0,6001,1
+-W2_m5,ge,11.0,m2,upper,23,2,482,273,0,6001,1
+-W2_m5,ge,13.0,m2,upper,22,3,379,210,1,12490,0
+-W2_m5,ge,16.0,m2,upper,19,6,250,116,1,69750,0
+-W2_m5,ge,20.0,m2,upper,17,8,133,58,1,166840,0
+-W2_m5,le,4.0,m3,upper,23,3,153,64,0,15599,1
+-W2_m5,ge,13.0,m3,upper,23,3,379,210,0,15599,1
+-W2_m5,ge,16.0,m3,upper,19,7,250,116,0,111282,1
+-W2_m5,ge,20.0,m3,upper,19,7,133,58,0,111282,1
+-W2_m5,ge,7.0,m4,lower,1,1,804,442,0,14580,1
+-W2_m5,ge,8.0,m4,lower,1,1,708,404,0,14580,1
+-W2_m5,ge,9.0,m4,lower,1,1,622,360,0,14580,1
+-W2_m5,ge,11.0,m4,lower,1,1,482,273,0,14580,1
+-W2_m5,ge,13.0,m4,lower,1,1,379,210,0,14580,1
+-W2_m5,ge,16.0,m4,upper,22,2,250,116,0,32995,1
+-W2_m5,ge,16.0,m4,lower,1,1,250,116,0,14580,1
+-W2_m5,ge,20.0,m4,upper,16,8,133,58,2,373944,0
+-W2_m5,ge,20.0,m4,lower,1,1,133,58,0,14580,1
+-W2_m5,ge,4.0,m5,upper,24,1,1027,550,2,11470,0
+-W2_m5,ge,5.0,m5,upper,24,1,962,519,2,11470,0
+-W2_m5,ge,7.0,m5,upper,24,1,804,442,2,11470,0
+-W2_m5,ge,8.0,m5,upper,24,1,708,404,2,11470,0
+-W2_m5,ge,9.0,m5,upper,24,1,622,360,2,11470,0
+-W2_m5,ge,11.0,m5,upper,23,2,482,273,2,20318,0
+-W2_m5,ge,13.0,m5,upper,23,2,379,210,1,20318,0
+-W2_m5,ge,16.0,m5,upper,23,2,250,116,1,20318,0
+-W2_m5,ge,20.0,m5,upper,19,6,133,58,1,128391,0
+-W2_m5,ge,5.0,m6,upper,21,1,962,519,1,52892,0
+-W2_m5,ge,7.0,m6,upper,21,1,804,442,1,52892,0
+-W2_m5,ge,8.0,m6,upper,21,1,708,404,1,52892,0
+-W2_m5,ge,9.0,m6,upper,21,1,622,360,0,52892,1
+-W2_m5,ge,11.0,m6,upper,21,1,482,273,0,52892,1
+-W2_m5,ge,13.0,m6,upper,21,1,379,210,0,52892,1
+-W2_m5,ge,16.0,m6,upper,21,1,250,116,0,52892,1
+-W2_m5,ge,20.0,m6,upper,18,4,133,58,1,185269,0
+-W2_m5,le,4.0,m7,upper,16,8,153,64,0,265405,1
+-W2_m5,le,5.0,m7,upper,20,4,234,103,1,52171,0
+-W2_m5,le,7.0,m7,upper,20,4,407,179,1,52171,0
+-W2_m5,ge,9.0,m7,upper,22,2,622,360,2,18025,0
+-W2_m5,ge,11.0,m7,upper,21,3,482,273,2,31605,0
+-W2_m5,ge,13.0,m7,upper,21,3,379,210,1,31605,0
+-W2_m5,ge,16.0,m7,upper,21,3,250,116,1,31605,0
+-W2_m5,ge,20.0,m7,upper,21,3,133,58,0,31605,1
+-W2_m5,ge,20.0,j,upper,2,1,133,58,0,165312,1
+-W2_m6,le,4.0,m1,upper,14,6,121,62,2,216623,0
+-W2_m6,le,6.0,m1,upper,17,3,299,148,1,61251,0
+-W2_m6,le,7.0,m1,upper,17,3,367,188,1,61251,0
+-W2_m6,ge,10.0,m1,upper,19,1,604,337,1,20318,0
+-W2_m6,ge,12.0,m1,upper,19,1,458,248,1,20318,0
+-W2_m6,ge,13.0,m1,upper,19,1,391,206,1,20318,0
+-W2_m6,ge,16.0,m1,upper,19,1,225,118,1,20318,0
+-W2_m6,ge,18.0,m1,upper,19,1,136,77,1,20318,0
+-W2_m6,le,4.0,m2,upper,23,2,121,62,1,6001,0
+-W2_m6,le,6.0,m2,upper,23,2,299,148,1,6001,0
+-W2_m6,le,7.0,m2,upper,23,2,367,188,1,6001,0
+-W2_m6,le,8.0,m2,upper,24,1,448,216,0,2549,1
+-W2_m6,le,10.0,m2,upper,24,1,587,300,0,2549,1
+-W2_m6,le,12.0,m2,upper,24,1,724,377,0,2549,1
+-W2_m6,le,13.0,m2,upper,24,1,794,414,0,2549,1
+-W2_m6,le,16.0,m2,upper,24,1,939,484,0,2549,1
+-W2_m6,le,18.0,m2,upper,24,1,1006,516,0,2549,1
+-W2_m6,le,4.0,m3,upper,20,6,121,62,1,72320,0
+-W2_m6,le,4.0,m3,lower,1,1,121,62,0,156645,1
+-W2_m6,le,6.0,m3,lower,1,1,299,148,1,156645,0
+-W2_m6,le,7.0,m3,lower,1,1,367,188,1,156645,0
+-W2_m6,ge,16.0,m3,upper,23,3,225,118,0,15599,1
+-W2_m6,ge,18.0,m3,upper,19,7,136,77,0,111282,1
+-W2_m6,ge,18.0,m3,lower,1,1,136,77,2,156645,0
+-W2_m6,le,4.0,m4,lower,1,1,121,62,0,14580,1
+-W2_m6,ge,6.0,m4,upper,23,1,901,479,1,19429,0
+-W2_m6,ge,7.0,m4,upper,23,1,816,435,1,19429,0
+-W2_m6,ge,7.0,m4,lower,1,1,816,435,0,14580,1
+-W2_m6,ge,8.0,m4,upper,23,1,748,395,1,19429,0
+-W2_m6,ge,8.0,m4,lower,1,1,748,395,0,14580,1
+-W2_m6,ge,10.0,m4,upper,23,1,604,337,1,19429,0
+-W2_m6,ge,10.0,m4,lower,1,1,604,337,0,14580,1
+-W2_m6,ge,12.0,m4,upper,23,1,458,248,1,19429,0
+-W2_m6,ge,12.0,m4,lower,1,1,458,248,0,14580,1
+-W2_m6,ge,13.0,m4,upper,23,1,391,206,1,19429,0
+-W2_m6,ge,13.0,m4,lower,1,1,391,206,0,14580,1
+-W2_m6,ge,16.0,m4,upper,23,1,225,118,1,19429,0
+-W2_m6,ge,16.0,m4,lower,1,1,225,118,0,14580,1
+-W2_m6,ge,18.0,m4,upper,17,7,136,77,2,266200,0
+-W2_m6,ge,18.0,m4,lower,1,1,136,77,0,14580,1
+-W2_m6,ge,6.0,m5,upper,24,1,901,479,2,11470,0
+-W2_m6,ge,7.0,m5,upper,24,1,816,435,2,11470,0
+-W2_m6,ge,8.0,m5,upper,24,1,748,395,2,11470,0
+-W2_m6,ge,10.0,m5,upper,24,1,604,337,2,11470,0
+-W2_m6,ge,12.0,m5,upper,24,1,458,248,2,11470,0
+-W2_m6,ge,13.0,m5,upper,24,1,391,206,1,11470,0
+-W2_m6,ge,16.0,m5,upper,24,1,225,118,1,11470,0
+-W2_m6,ge,18.0,m5,upper,24,1,136,77,0,11470,1
+-W2_m6,le,4.0,m6,upper,21,1,121,62,0,52892,1
+-W2_m6,le,6.0,m6,upper,21,1,299,148,0,52892,1
+-W2_m6,le,7.0,m6,upper,21,1,367,188,0,52892,1
+-W2_m6,le,8.0,m6,upper,21,1,448,216,0,52892,1
+-W2_m6,le,10.0,m6,upper,21,1,587,300,0,52892,1
+-W2_m6,le,12.0,m6,upper,21,1,724,377,0,52892,1
+-W2_m6,le,13.0,m6,upper,21,1,794,414,0,52892,1
+-W2_m6,ge,16.0,m6,upper,19,3,225,118,0,125811,1
+-W2_m6,ge,18.0,m6,upper,19,3,136,77,0,125811,1
+-W2_m6,le,4.0,m7,upper,17,7,121,62,2,184548,0
+-W2_m6,le,6.0,m7,upper,21,3,299,148,1,31605,0
+-W2_m6,le,7.0,m7,upper,21,3,367,188,1,31605,0
+-W2_m6,ge,10.0,m7,upper,21,3,604,337,2,31605,0
+-W2_m6,ge,12.0,m7,upper,21,3,458,248,2,31605,0
+-W2_m6,ge,13.0,m7,upper,21,3,391,206,2,31605,0
+-W2_m6,ge,16.0,m7,upper,19,5,225,118,1,82271,0
+-W2_m6,ge,18.0,m7,upper,16,8,136,77,0,265405,1
+-W2_m6,le,4.0,j,upper,2,1,121,62,1,165312,0
+-W2_m7,ge,11.0,m1,upper,17,3,377,180,1,61251,0
+-W2_m7,ge,14.0,m1,upper,17,3,224,111,0,61251,1
+-W2_m7,ge,17.0,m1,upper,17,3,120,73,0,61251,1
+-W2_m7,ge,2.0,m2,upper,24,1,1039,531,0,2549,1
+-W2_m7,ge,4.0,m2,upper,24,1,908,464,0,2549,1
+-W2_m7,ge,5.0,m2,upper,24,1,819,413,0,2549,1
+-W2_m7,ge,6.0,m2,upper,24,1,725,376,0,2549,1
+-W2_m7,ge,8.0,m2,upper,23,2,569,295,0,6001,1
+-W2_m7,ge,9.0,m2,upper,23,2,491,255,0,6001,1
+-W2_m7,ge,11.0,m2,upper,23,2,377,180,0,6001,1
+-W2_m7,ge,14.0,m2,upper,23,2,224,111,0,6001,1
+-W2_m7,ge,17.0,m2,upper,23,2,120,73,0,6001,1
+-W2_m7,le,2.0,m3,upper,19,7,150,85,0,111282,1
+-W2_m7,le,2.0,m3,lower,1,1,150,85,1,156645,0
+-W2_m7,le,4.0,m3,upper,20,6,296,170,0,72320,1
+-W2_m7,le,5.0,m3,upper,20,6,390,207,0,72320,1
+-W2_m7,ge,11.0,m3,upper,23,3,377,180,0,15599,1
+-W2_m7,ge,14.0,m3,upper,23,3,224,111,0,15599,1
+-W2_m7,ge,17.0,m3,upper,23,3,120,73,0,15599,1
+-W2_m7,le,2.0,m4,upper,20,4,150,85,0,83528,1
+-W2_m7,le,2.0,m4,lower,1,1,150,85,0,14580,1
+-W2_m7,le,4.0,m4,upper,23,1,296,170,0,19429,1
+-W2_m7,le,5.0,m4,upper,23,1,390,207,0,19429,1
+-W2_m7,ge,17.0,m4,lower,1,1,120,73,0,14580,1
+-W2_m7,le,2.0,m5,upper,22,3,150,85,0,34150,1
+-W2_m7,le,4.0,m5,upper,22,3,296,170,1,34150,0
+-W2_m7,le,5.0,m5,upper,24,1,390,207,2,11470,0
+-W2_m7,le,6.0,m5,upper,24,1,472,248,2,11470,0
+-W2_m7,le,8.0,m5,upper,24,1,624,328,2,11470,0
+-W2_m7,le,9.0,m5,upper,24,1,682,357,2,11470,0
+-W2_m7,le,11.0,m5,upper,24,1,794,425,2,11470,0
+-W2_m7,le,14.0,m5,upper,24,1,926,483,2,11470,0
+-W2_m7,le,17.0,m5,upper,24,1,1014,520,2,11470,0
+-W2_m7,le,2.0,m6,upper,14,8,150,85,5,699692,0
+-W2_m7,le,4.0,m6,upper,19,3,296,170,2,125811,0
+-W2_m7,le,5.0,m6,upper,20,2,390,207,2,82992,0
+-W2_m7,le,6.0,m6,upper,20,2,472,248,2,82992,0
+-W2_m7,le,8.0,m6,upper,21,1,624,328,1,52892,0
+-W2_m7,le,9.0,m6,upper,21,1,682,357,1,52892,0
+-W2_m7,ge,11.0,m6,upper,21,1,377,180,0,52892,1
+-W2_m7,ge,14.0,m6,upper,19,3,224,111,2,125811,0
+-W2_m7,ge,17.0,m6,upper,19,3,120,73,1,125811,0
+-W2_m7,le,2.0,m7,upper,19,5,150,85,0,82271,1
+-W2_m7,le,4.0,m7,upper,21,3,296,170,1,31605,0
+-W2_m7,le,5.0,m7,upper,21,3,390,207,1,31605,0
+-W2_m7,le,6.0,m7,upper,21,3,472,248,1,31605,0
+-W2_m7,le,8.0,m7,upper,22,2,624,328,2,18025,0
+-W2_m7,le,9.0,m7,upper,22,2,682,357,2,18025,0
+-W2_m7,le,11.0,m7,upper,22,2,794,425,2,18025,0
+-W2_m7,le,14.0,m7,upper,22,2,926,483,2,18025,0
+-W2_m7,ge,17.0,m7,upper,20,4,120,73,0,52171,1
+-W2_m7,ge,17.0,j,upper,2,1,120,73,2,165312,0
+-W2_j0,le,0.0,m1,upper,17,3,176,82,1,61251,0
+-W2_j0,le,1.0,m1,upper,18,2,704,365,1,36561,0
+-W2_j0,le,0.0,m2,upper,23,2,176,82,0,6001,1
+-W2_j0,ge,2.0,m2,upper,24,1,411,218,0,2549,1
+-W2_j0,ge,2.0,m3,upper,23,3,411,218,0,15599,1
+-W2_j0,le,0.0,m4,upper,22,2,176,82,0,32995,1
+-W2_j0,le,0.0,m4,lower,1,1,176,82,0,14580,1
+-W2_j0,le,1.0,m4,lower,1,1,704,365,0,14580,1
+-W2_j0,ge,2.0,m4,upper,20,4,411,218,0,83528,1
+-W2_j0,le,0.0,m5,upper,24,1,176,82,0,11470,1
+-W2_j0,le,1.0,m5,upper,24,1,704,365,2,11470,0
+-W2_j0,le,0.0,m6,upper,19,3,176,82,0,125811,1
+-W2_j0,le,1.0,m6,upper,21,1,704,365,1,52892,0
+-W2_j0,le,0.0,m7,upper,21,3,176,82,1,31605,0
+-W2_j0,ge,2.0,m7,upper,20,4,411,218,1,52171,0
+-W2_j1,ge,1.0,m1,upper,17,3,564,309,1,61251,0
+-W2_j1,le,0.0,m2,upper,24,1,551,274,0,2549,1
+-W2_j1,le,0.0,m4,upper,20,4,551,274,0,83528,1
+-W2_j1,ge,1.0,m4,lower,1,1,564,309,0,14580,1
+-W2_j1,ge,1.0,m5,upper,24,1,564,309,1,11470,0
+-W2_j1,ge,1.0,m6,upper,21,1,564,309,1,52892,0
+-W2_j1,ge,1.0,m7,upper,22,2,564,309,2,18025,0
+-W2_j2,ge,1.0,m1,upper,17,3,170,65,0,61251,1
+-W2_j2,ge,1.0,m2,upper,19,6,170,65,1,69750,0
+-W2_j2,ge,1.0,m4,upper,22,2,170,65,0,32995,1
+-W2_j2,ge,1.0,m4,lower,1,1,170,65,0,14580,1
+-W2_j2,ge,1.0,m5,upper,24,1,170,65,1,11470,0
+-W2_j2,ge,1.0,m6,upper,20,2,170,65,0,82992,1
+-W2_j2,le,0.0,m7,upper,22,2,945,518,2,18025,0
+-W2_edge,ge,0.8000000000000682,m1,upper,19,1,335,180,0,20318,1
+-W2_edge,ge,1.0,m1,upper,19,1,335,180,0,20318,1
+-W2_edge,ge,0.8000000000000682,m2,upper,21,4,335,180,0,23732,1
+-W2_edge,ge,1.0,m2,upper,21,4,335,180,0,23732,1
+-W2_edge,ge,0.8000000000000682,m3,lower,1,1,335,180,2,156645,0
+-W2_edge,ge,1.0,m3,lower,1,1,335,180,2,156645,0
+-W2_edge,ge,0.8000000000000682,m4,upper,22,2,335,180,1,32995,0
+-W2_edge,ge,0.8000000000000682,m4,lower,1,1,335,180,0,14580,1
+-W2_edge,ge,1.0,m4,upper,22,2,335,180,1,32995,0
+-W2_edge,ge,1.0,m4,lower,1,1,335,180,0,14580,1
+-W2_edge,le,0.0,m5,upper,24,1,780,403,2,11470,0
+-W2_edge,le,0.8000000000000682,m5,upper,24,1,780,403,2,11470,0
+-W2_edge,le,0.0,m6,upper,21,1,780,403,1,52892,0
+-W2_edge,le,0.8000000000000682,m6,upper,21,1,780,403,1,52892,0
+-W2_edge,ge,0.8000000000000682,m7,upper,22,2,335,180,0,18025,1
+-W2_edge,ge,1.0,m7,upper,22,2,335,180,0,18025,1
+-W3_m0,le,2.0,m1,upper,17,3,171,102,1,61251,0
+-W3_m0,ge,8.0,m1,upper,18,2,312,181,0,36561,1
+-W3_m0,ge,10.0,m1,upper,13,7,130,82,1,308715,0
+-W3_m0,ge,2.0,m2,upper,24,1,1024,539,0,2549,1
+-W3_m0,ge,3.0,m2,upper,24,1,944,481,0,2549,1
+-W3_m0,ge,4.0,m2,upper,24,1,825,427,0,2549,1
+-W3_m0,ge,5.0,m2,upper,24,1,710,367,0,2549,1
+-W3_m0,ge,6.0,m2,upper,24,1,564,308,0,2549,1
+-W3_m0,ge,7.0,m2,upper,24,1,437,253,0,2549,1
+-W3_m0,ge,8.0,m2,upper,24,1,312,181,0,2549,1
+-W3_m0,ge,10.0,m2,upper,22,3,130,82,0,12490,1
+-W3_m0,ge,7.0,m3,upper,23,3,437,253,0,15599,1
+-W3_m0,ge,8.0,m3,upper,23,3,312,181,0,15599,1
+-W3_m0,ge,10.0,m3,upper,22,4,130,82,0,27275,1
+-W3_m0,le,2.0,m4,upper,19,5,171,102,0,126228,1
+-W3_m0,ge,6.0,m4,upper,23,1,564,308,0,19429,1
+-W3_m0,ge,7.0,m4,upper,23,1,437,253,0,19429,1
+-W3_m0,ge,8.0,m4,upper,23,1,312,181,0,19429,1
+-W3_m0,ge,8.0,m4,lower,1,1,312,181,0,14580,1
+-W3_m0,ge,10.0,m4,upper,23,1,130,82,0,19429,1
+-W3_m0,ge,10.0,m4,lower,1,1,130,82,0,14580,1
+-W3_m0,le,2.0,m5,upper,24,1,171,102,0,11470,1
+-W3_m0,le,3.0,m5,upper,24,1,290,156,0,11470,1
+-W3_m0,le,4.0,m5,upper,24,1,405,216,0,11470,1
+-W3_m0,ge,6.0,m5,upper,23,2,564,308,2,20318,0
+-W3_m0,ge,7.0,m5,upper,23,2,437,253,1,20318,0
+-W3_m0,ge,8.0,m5,upper,23,2,312,181,1,20318,0
+-W3_m0,ge,10.0,m5,upper,22,3,130,82,0,34150,1
+-W3_m0,le,2.0,m6,upper,19,3,171,102,1,125811,0
+-W3_m0,le,3.0,m6,upper,20,2,290,156,1,82992,0
+-W3_m0,le,4.0,m6,upper,20,2,405,216,3,82992,0
+-W3_m0,le,5.0,m6,upper,20,2,551,275,3,82992,0
+-W3_m0,le,6.0,m6,upper,20,2,678,330,4,82992,0
+-W3_m0,le,7.0,m6,upper,20,2,803,402,4,82992,0
+-W3_m0,ge,10.0,m6,upper,19,3,130,82,0,125811,1
+-W3_m0,le,2.0,m7,upper,21,3,171,102,1,31605,0
+-W3_m0,le,3.0,m7,upper,21,3,290,156,1,31605,0
+-W3_m0,le,4.0,m7,upper,21,3,405,216,1,31605,0
+-W3_m0,le,5.0,m7,upper,21,3,551,275,2,31605,0
+-W3_m0,le,6.0,m7,upper,21,3,678,330,2,31605,0
+-W3_m0,le,7.0,m7,upper,21,3,803,402,2,31605,0
+-W3_m0,le,8.0,m7,upper,21,3,916,455,3,31605,0
+-W3_m0,le,10.0,m7,upper,22,2,1031,535,2,18025,0
+-W3_m1,le,4.0,m1,upper,19,1,151,69,0,20318,1
+-W3_m1,le,5.0,m1,upper,19,1,248,121,1,20318,0
+-W3_m1,le,6.0,m1,upper,19,1,341,170,1,20318,0
+-W3_m1,le,4.0,m2,upper,22,3,151,69,1,12490,0
+-W3_m1,le,5.0,m2,upper,23,2,248,121,1,6001,0
+-W3_m1,le,6.0,m2,upper,23,2,341,170,1,6001,0
+-W3_m1,le,8.0,m2,upper,23,2,490,266,1,6001,0
+-W3_m1,le,9.0,m2,upper,23,2,571,323,1,6001,0
+-W3_m1,ge,11.0,m2,upper,24,1,484,213,0,2549,1
+-W3_m1,ge,13.0,m2,upper,24,1,359,144,0,2549,1
+-W3_m1,ge,16.0,m2,upper,20,5,225,74,0,42093,1
+-W3_m1,ge,19.600000000000023,m2,upper,20,5,112,30,0,42093,1
+-W3_m1,le,4.0,m3,lower,1,1,151,69,0,156645,1
+-W3_m1,le,5.0,m3,lower,1,1,248,121,0,156645,1
+-W3_m1,ge,19.600000000000023,m3,upper,22,4,112,30,0,27275,1
+-W3_m1,le,4.0,m4,upper,20,4,151,69,1,83528,0
+-W3_m1,le,4.0,m4,lower,1,1,151,69,0,14580,1
+-W3_m1,le,5.0,m4,upper,20,4,248,121,1,83528,0
+-W3_m1,le,5.0,m4,lower,1,1,248,121,0,14580,1
+-W3_m1,le,6.0,m4,upper,22,2,341,170,1,32995,0
+-W3_m1,le,6.0,m4,lower,1,1,341,170,0,14580,1
+-W3_m1,le,8.0,m4,upper,23,1,490,266,1,19429,0
+-W3_m1,le,8.0,m4,lower,1,1,490,266,0,14580,1
+-W3_m1,le,9.0,m4,lower,1,1,571,323,0,14580,1
+-W3_m1,ge,11.0,m4,upper,20,4,484,213,0,83528,1
+-W3_m1,le,11.0,m4,lower,1,1,696,407,0,14580,1
+-W3_m1,ge,13.0,m4,upper,19,5,359,144,0,126228,1
+-W3_m1,ge,16.0,m4,upper,19,5,225,74,0,126228,1
+-- 
+2.43.0
+

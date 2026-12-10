@@ -1,0 +1,162 @@
+{
+ "N": 1749,
+ "transitions": 1748,
+ "identity_verified": true,
+ "h_is_function_of_phi_pair_when_h_lt_7": true,
+ "phi_weekday": {
+  "0": "Thu",
+  "1": "Fri",
+  "2": "Sat",
+  "3": "Sun",
+  "4": "Mon",
+  "5": "Tue",
+  "6": "Wed"
+ },
+ "phi_counts": {
+  "Thu": 164,
+  "Fri": 1,
+  "Sat": 757,
+  "Sun": 37,
+  "Mon": 9,
+  "Tue": 760,
+  "Wed": 21
+ },
+ "h_counts": {
+  "2": 346,
+  "3": 737,
+  "4": 594,
+  "5": 64,
+  "7": 2,
+  "9": 1,
+  "11": 1,
+  "21": 1,
+  "33": 1,
+  "39": 1
+ },
+ "transitions_h_ge_7": [
+  {
+   "n": 1000,
+   "date": "2020-03-17",
+   "next_date": "2020-04-25",
+   "phi_n": 5,
+   "phi_n1": 2,
+   "day_n": "Tue",
+   "day_n1": "Sat",
+   "h": 39,
+   "q": 5
+  },
+  {
+   "n": 1001,
+   "date": "2020-04-25",
+   "next_date": "2020-05-02",
+   "phi_n": 2,
+   "phi_n1": 2,
+   "day_n": "Sat",
+   "day_n1": "Sat",
+   "h": 7,
+   "q": 1
+  },
+  {
+   "n": 1049,
+   "date": "2020-09-17",
+   "next_date": "2020-10-20",
+   "phi_n": 0,
+   "phi_n1": 5,
+   "day_n": "Thu",
+   "day_n1": "Tue",
+   "h": 33,
+   "q": 4
+  },
+  {
+   "n": 1394,
+   "date": "2023-10-03",
+   "next_date": "2023-10-24",
+   "phi_n": 5,
+   "phi_n1": 5,
+   "day_n": "Tue",
+   "day_n1": "Tue",
+   "h": 21,
+   "q": 3
+  },
+  {
+   "n": 1585,
+   "date": "2025-06-12",
+   "next_date": "2025-06-21",
+   "phi_n": 0,
+   "phi_n1": 2,
+   "day_n": "Thu",
+   "day_n1": "Sat",
+   "h": 9,
+   "q": 1
+  },
+  {
+   "n": 1586,
+   "date": "2025-06-21",
+   "next_date": "2025-06-28",
+   "phi_n": 2,
+   "phi_n1": 2,
+   "day_n": "Sat",
+   "day_n1": "Sat",
+   "h": 7,
+   "q": 1
+  },
+  {
+   "n": 1668,
+   "date": "2026-02-24",
+   "next_date": "2026-03-07",
+   "phi_n": 5,
+   "phi_n1": 2,
+   "day_n": "Tue",
+   "day_n1": "Sat",
+   "h": 11,
+   "q": 1
+  }
+ ],
+ "transition_classes": {
+  "Sat->Tue|0": 712,
+  "Tue->Sat|0": 571,
+  "Tue->Thu|0": 151,
+  "Thu->Sat|0": 150,
+  "Sun->Tue|0": 36,
+  "Tue->Sun|0": 34,
+  "Sat->Wed|0": 21,
+  "Wed->Sat|0": 21,
+  "Sat->Thu|0": 12,
+  "Sat->Mon|0": 9,
+  "Mon->Sat|0": 9,
+  "Thu->Tue|0": 9,
+  "Thu->Sun|0": 3,
+  "Sat->Sat|1": 2,
+  "Tue->Fri|0": 1,
+  "Fri->Tue|0": 1,
+  "Tue->Sat|5": 1,
+  "Thu->Tue|4": 1,
+  "Tue->Tue|3": 1,
+  "Thu->Sat|1": 1,
+  "Sun->Thu|0": 1,
+  "Tue->Sat|1": 1
+ },
+ "blocks": [
+  [
+   0,
+   437,
+   438
+  ],
+  [
+   438,
+   874,
+   437
+  ],
+  [
+   875,
+   1311,
+   437
+  ],
+  [
+   1312,
+   1748,
+   437
+  ]
+ ],
+ "sigma_N": "outside the decision (unlike v2 and v5)"
+}

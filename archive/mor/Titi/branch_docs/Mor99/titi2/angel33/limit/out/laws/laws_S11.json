@@ -1,0 +1,285 @@
+{
+ "regime": "S11",
+ "pair_laws": [
+  {
+   "law": "x_{n+1} != x_n (no repeated 6-set)",
+   "checked": 1748,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 1744,
+   "ctrl_shifts_where_it_also_holds": 1744,
+   "status": "holds, but also on decoupled pairs: population property (split)"
+  },
+  {
+   "law": "(x,C)_{n+1} != (x,C)_n",
+   "checked": 1748,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 1744,
+   "ctrl_shifts_where_it_also_holds": 1744,
+   "status": "holds, but also on decoupled pairs: population property (split)"
+  },
+  {
+   "law": "C_{n+1} != C_n",
+   "checked": 1748,
+   "exceptions": 232,
+   "counterexamples_first10": [
+    [
+     2243,
+     2244
+    ],
+    [
+     2261,
+     2262
+    ],
+    [
+     2268,
+     2269
+    ],
+    [
+     2280,
+     2281
+    ],
+    [
+     2297,
+     2298
+    ],
+    [
+     2305,
+     2306
+    ],
+    [
+     2306,
+     2307
+    ],
+    [
+     2311,
+     2312
+    ],
+    [
+     2332,
+     2333
+    ],
+    [
+     2337,
+     2338
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "|x_n & x_{n+1}| <= 4 (observed maximum)",
+   "checked": 1748,
+   "exceptions": 0,
+   "counterexamples_first10": [],
+   "holds": true,
+   "ctrl_valid_shifts": 1744,
+   "ctrl_shifts_where_it_also_holds": 1510,
+   "status": "holds, but also on decoupled pairs: population property (split)",
+   "overlap_counts": {
+    "0": 517,
+    "1": 820,
+    "2": 326,
+    "3": 77,
+    "4": 8
+   }
+  },
+  {
+   "law": "|x_n & x_{n+1}| <= 3",
+   "checked": 1748,
+   "exceptions": 8,
+   "counterexamples_first10": [
+    [
+     2289,
+     2290
+    ],
+    [
+     2464,
+     2465
+    ],
+    [
+     2657,
+     2658
+    ],
+    [
+     2748,
+     2749
+    ],
+    [
+     3126,
+     3127
+    ],
+    [
+     3455,
+     3456
+    ],
+    [
+     3925,
+     3926
+    ],
+    [
+     3926,
+     3927
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "C_{n+1} not in x_n",
+   "checked": 1748,
+   "exceptions": 292,
+   "counterexamples_first10": [
+    [
+     2250,
+     2251
+    ],
+    [
+     2269,
+     2270
+    ],
+    [
+     2270,
+     2271
+    ],
+    [
+     2271,
+     2272
+    ],
+    [
+     2296,
+     2297
+    ],
+    [
+     2297,
+     2298
+    ],
+    [
+     2302,
+     2303
+    ],
+    [
+     2305,
+     2306
+    ],
+    [
+     2307,
+     2308
+    ],
+    [
+     2310,
+     2311
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "no two consecutive shifted transitions (tr_n=S => tr_{n+1}!=S)",
+   "checked": 1748,
+   "exceptions": 261,
+   "counterexamples_first10": [
+    [
+     2246,
+     2247
+    ],
+    [
+     2247,
+     2248
+    ],
+    [
+     2248,
+     2249
+    ],
+    [
+     2252,
+     2253
+    ],
+    [
+     2260,
+     2261
+    ],
+    [
+     2293,
+     2294
+    ],
+    [
+     2294,
+     2295
+    ],
+    [
+     2295,
+     2296
+    ],
+    [
+     2299,
+     2300
+    ],
+    [
+     2313,
+     2314
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  },
+  {
+   "law": "an off-slot record is followed by an on-slot record",
+   "checked": 1748,
+   "exceptions": 4,
+   "counterexamples_first10": [
+    [
+     3141,
+     3142
+    ],
+    [
+     3162,
+     3163
+    ],
+    [
+     3799,
+     3800
+    ],
+    [
+     3854,
+     3855
+    ]
+   ],
+   "holds": false,
+   "status": "fails"
+  }
+ ],
+ "id_law": {
+  "law": "id_{n+1} = id_n + 1 inside a calendar year (YYNN period) / always (running counter from id 1035, 1999-08-31)",
+  "checked": 1748,
+  "exceptions": [],
+  "holds": true
+ },
+ "h_values": [
+  2,
+  3,
+  4,
+  5,
+  7,
+  9,
+  11,
+  21,
+  33,
+  39
+ ],
+ "class_pairs": {
+  "A->P": 3,
+  "A->R": 141,
+  "P->P": 1,
+  "P->R": 87,
+  "R->A": 144,
+  "R->P": 84,
+  "R->R": 1288
+ },
+ "max_records_per_Sat_Fri_week": 3,
+ "slots_per_week": 2,
+ "weeks_with_more_than_slots+1": []
+}

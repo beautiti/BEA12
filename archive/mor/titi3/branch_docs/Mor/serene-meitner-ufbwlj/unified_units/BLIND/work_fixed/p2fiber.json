@@ -1,0 +1,2209 @@
+{
+ "control": {
+  "f_valid_dist": {
+   "edge": {
+    "1": 294
+   },
+   "interior": {
+    "1": 452,
+    "2": 637,
+    "3": 308,
+    "4": 57
+   }
+  },
+  "n_edge": 294,
+  "n_interior": 1454,
+  "domain_size": 1002,
+  "domain_train": 812,
+  "domain_test": 190,
+  "actual_in_valid_fiber_on_domain": 1002,
+  "tables": {
+   "TUE": {
+    "1": {
+     "train": {
+      "correct": 325,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 63,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 31,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 11,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 136,
+      "undecided": 17,
+      "total": 373
+     },
+     "test": {
+      "correct": 25,
+      "undecided": 6,
+      "total": 81
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 65,
+      "undecided": 308,
+      "total": 373
+     },
+     "test": {
+      "correct": 17,
+      "undecided": 64,
+      "total": 81
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 31,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 11,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 155,
+      "undecided": 21,
+      "total": 373
+     },
+     "test": {
+      "correct": 40,
+      "undecided": 7,
+      "total": 81
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 148,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 30,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 136,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 25,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 373,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 81,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 65,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 17,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 31,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 11,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 167,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 45,
+      "undecided": 0,
+      "total": 81
+     }
+    }
+   },
+   "SAT": {
+    "1": {
+     "train": {
+      "correct": 150,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 26,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 164,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 43,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 335,
+      "undecided": 9,
+      "total": 344
+     },
+     "test": {
+      "correct": 77,
+      "undecided": 3,
+      "total": 80
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 55,
+      "undecided": 284,
+      "total": 344
+     },
+     "test": {
+      "correct": 10,
+      "undecided": 68,
+      "total": 80
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 164,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 43,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 121,
+      "undecided": 32,
+      "total": 344
+     },
+     "test": {
+      "correct": 27,
+      "undecided": 4,
+      "total": 80
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 335,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 77,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 344,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 80,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 160,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 29,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 222,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 54,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 164,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 43,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 138,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 27,
+      "undecided": 0,
+      "total": 80
+     }
+    }
+   },
+   "SHIFTED_OTHER": {
+    "1": {
+     "train": {
+      "correct": 57,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 15,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 30,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 8,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 31,
+      "undecided": 2,
+      "total": 95
+     },
+     "test": {
+      "correct": 11,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 10,
+      "undecided": 74,
+      "total": 95
+     },
+     "test": {
+      "correct": 2,
+      "undecided": 22,
+      "total": 29
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 30,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 8,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 88,
+      "undecided": 7,
+      "total": 95
+     },
+     "test": {
+      "correct": 24,
+      "undecided": 5,
+      "total": 29
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 31,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 11,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 33,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 11,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 47,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 13,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 38,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 8,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 30,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 8,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 95,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 29,
+      "undecided": 0,
+      "total": 29
+     }
+    }
+   },
+   "cls_regular": {
+    "1": {
+     "train": {
+      "correct": 426,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 78,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 154,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 39,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 392,
+      "undecided": 24,
+      "total": 618
+     },
+     "test": {
+      "correct": 74,
+      "undecided": 9,
+      "total": 131
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 113,
+      "undecided": 500,
+      "total": 618
+     },
+     "test": {
+      "correct": 22,
+      "undecided": 109,
+      "total": 131
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 154,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 39,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 240,
+      "undecided": 39,
+      "total": 618
+     },
+     "test": {
+      "correct": 55,
+      "undecided": 10,
+      "total": 131
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 404,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 79,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 400,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 77,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 480,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 97,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 237,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 53,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 154,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 39,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 261,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 60,
+      "undecided": 0,
+      "total": 131
+     }
+    }
+   },
+   "cls_added": {
+    "1": {
+     "train": {
+      "correct": 37,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 10,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 17,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 3,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 19,
+      "undecided": 1,
+      "total": 59
+     },
+     "test": {
+      "correct": 7,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 8,
+      "undecided": 41,
+      "total": 59
+     },
+     "test": {
+      "correct": 1,
+      "undecided": 14,
+      "total": 17
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 17,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 3,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 52,
+      "undecided": 7,
+      "total": 59
+     },
+     "test": {
+      "correct": 14,
+      "undecided": 3,
+      "total": 17
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 19,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 7,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 20,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 7,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 28,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 9,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 24,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 4,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 17,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 3,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 59,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 17,
+      "undecided": 0,
+      "total": 17
+     }
+    }
+   },
+   "cls_replaced": {
+    "1": {
+     "train": {
+      "correct": 20,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 5,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 13,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 5,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 12,
+      "undecided": 1,
+      "total": 36
+     },
+     "test": {
+      "correct": 4,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 2,
+      "undecided": 33,
+      "total": 36
+     },
+     "test": {
+      "correct": 1,
+      "undecided": 8,
+      "total": 12
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 13,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 5,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 36,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 10,
+      "undecided": 2,
+      "total": 12
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 12,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 4,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 13,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 4,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 19,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 4,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 14,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 4,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 13,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 5,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 36,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 12,
+      "undecided": 0,
+      "total": 12
+     }
+    }
+   },
+   "all": {
+    "1": {
+     "train": {
+      "correct": 532,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 104,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 225,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 62,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 502,
+      "undecided": 28,
+      "total": 812
+     },
+     "test": {
+      "correct": 113,
+      "undecided": 9,
+      "total": 190
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 130,
+      "undecided": 666,
+      "total": 812
+     },
+     "test": {
+      "correct": 29,
+      "undecided": 154,
+      "total": 190
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 225,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 62,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 364,
+      "undecided": 60,
+      "total": 812
+     },
+     "test": {
+      "correct": 91,
+      "undecided": 16,
+      "total": 190
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 514,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 118,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 513,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 116,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 580,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 123,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 325,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 79,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 225,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 62,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 400,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 101,
+      "undecided": 0,
+      "total": 190
+     }
+    }
+   }
+  },
+  "planted_rule": {
+   "TUE": 9,
+   "SAT": 8,
+   "SHIFTED_OTHER": 12
+  },
+  "empty_fiber_fallbacks": 0,
+  "passed": true
+ },
+ "S11": {
+  "f_valid_dist": {
+   "edge": {
+    "1": 294
+   },
+   "interior": {
+    "1": 452,
+    "2": 637,
+    "3": 308,
+    "4": 57
+   }
+  },
+  "n_edge": 294,
+  "n_interior": 1454,
+  "domain_size": 1002,
+  "domain_train": 812,
+  "domain_test": 190,
+  "actual_in_valid_fiber_on_domain": 1002,
+  "tables": {
+   "TUE": {
+    "1": {
+     "train": {
+      "correct": 157,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 35,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 165,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 28,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 134,
+      "undecided": 16,
+      "total": 373
+     },
+     "test": {
+      "correct": 32,
+      "undecided": 5,
+      "total": 81
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 22,
+      "undecided": 309,
+      "total": 373
+     },
+     "test": {
+      "correct": 11,
+      "undecided": 64,
+      "total": 81
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 165,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 28,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 159,
+      "undecided": 25,
+      "total": 373
+     },
+     "test": {
+      "correct": 33,
+      "undecided": 8,
+      "total": 81
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 140,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 34,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 139,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 32,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 147,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 37,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 150,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 33,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 165,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 28,
+      "undecided": 0,
+      "total": 81
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 173,
+      "undecided": 0,
+      "total": 373
+     },
+     "test": {
+      "correct": 35,
+      "undecided": 0,
+      "total": 81
+     }
+    }
+   },
+   "SAT": {
+    "1": {
+     "train": {
+      "correct": 152,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 36,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 152,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 31,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 141,
+      "undecided": 18,
+      "total": 344
+     },
+     "test": {
+      "correct": 32,
+      "undecided": 1,
+      "total": 80
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 31,
+      "undecided": 280,
+      "total": 344
+     },
+     "test": {
+      "correct": 7,
+      "undecided": 61,
+      "total": 80
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 152,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 31,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 157,
+      "undecided": 26,
+      "total": 344
+     },
+     "test": {
+      "correct": 29,
+      "undecided": 5,
+      "total": 80
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 151,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 33,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 147,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 32,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 149,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 31,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 155,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 31,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 152,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 31,
+      "undecided": 0,
+      "total": 80
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 167,
+      "undecided": 0,
+      "total": 344
+     },
+     "test": {
+      "correct": 30,
+      "undecided": 0,
+      "total": 80
+     }
+    }
+   },
+   "SHIFTED_OTHER": {
+    "1": {
+     "train": {
+      "correct": 41,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 15,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 47,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 9,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 40,
+      "undecided": 1,
+      "total": 95
+     },
+     "test": {
+      "correct": 13,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 9,
+      "undecided": 74,
+      "total": 95
+     },
+     "test": {
+      "correct": 7,
+      "undecided": 21,
+      "total": 29
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 47,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 9,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 35,
+      "undecided": 9,
+      "total": 95
+     },
+     "test": {
+      "correct": 9,
+      "undecided": 6,
+      "total": 29
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 41,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 13,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 40,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 13,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 42,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 19,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 45,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 13,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 47,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 9,
+      "undecided": 0,
+      "total": 29
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 39,
+      "undecided": 0,
+      "total": 95
+     },
+     "test": {
+      "correct": 10,
+      "undecided": 0,
+      "total": 29
+     }
+    }
+   },
+   "cls_regular": {
+    "1": {
+     "train": {
+      "correct": 270,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 54,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 272,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 49,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 237,
+      "undecided": 30,
+      "total": 618
+     },
+     "test": {
+      "correct": 52,
+      "undecided": 6,
+      "total": 131
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 48,
+      "undecided": 500,
+      "total": 618
+     },
+     "test": {
+      "correct": 15,
+      "undecided": 104,
+      "total": 131
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 272,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 49,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 273,
+      "undecided": 39,
+      "total": 618
+     },
+     "test": {
+      "correct": 49,
+      "undecided": 12,
+      "total": 131
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 250,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 55,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 248,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 52,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 255,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 53,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 258,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 55,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 272,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 49,
+      "undecided": 0,
+      "total": 131
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 293,
+      "undecided": 0,
+      "total": 618
+     },
+     "test": {
+      "correct": 51,
+      "undecided": 0,
+      "total": 131
+     }
+    }
+   },
+   "cls_added": {
+    "1": {
+     "train": {
+      "correct": 23,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 8,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 32,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 4,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 25,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 7,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 8,
+      "undecided": 42,
+      "total": 59
+     },
+     "test": {
+      "correct": 4,
+      "undecided": 13,
+      "total": 17
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 32,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 4,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 23,
+      "undecided": 8,
+      "total": 59
+     },
+     "test": {
+      "correct": 7,
+      "undecided": 5,
+      "total": 17
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 25,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 7,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 25,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 7,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 24,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 11,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 30,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 7,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 32,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 4,
+      "undecided": 0,
+      "total": 17
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 27,
+      "undecided": 0,
+      "total": 59
+     },
+     "test": {
+      "correct": 8,
+      "undecided": 0,
+      "total": 17
+     }
+    }
+   },
+   "cls_replaced": {
+    "1": {
+     "train": {
+      "correct": 18,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 7,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 15,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 5,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 15,
+      "undecided": 1,
+      "total": 36
+     },
+     "test": {
+      "correct": 6,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 1,
+      "undecided": 32,
+      "total": 36
+     },
+     "test": {
+      "correct": 3,
+      "undecided": 8,
+      "total": 12
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 15,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 5,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 12,
+      "undecided": 1,
+      "total": 36
+     },
+     "test": {
+      "correct": 2,
+      "undecided": 1,
+      "total": 12
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 16,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 6,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 15,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 6,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 18,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 8,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 15,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 6,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 15,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 5,
+      "undecided": 0,
+      "total": 12
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 12,
+      "undecided": 0,
+      "total": 36
+     },
+     "test": {
+      "correct": 2,
+      "undecided": 0,
+      "total": 12
+     }
+    }
+   },
+   "all": {
+    "1": {
+     "train": {
+      "correct": 350,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 86,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "2": {
+     "train": {
+      "correct": 364,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 68,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "3": {
+     "train": {
+      "correct": 315,
+      "undecided": 35,
+      "total": 812
+     },
+     "test": {
+      "correct": 77,
+      "undecided": 6,
+      "total": 190
+     }
+    },
+    "4": {
+     "train": {
+      "correct": 62,
+      "undecided": 663,
+      "total": 812
+     },
+     "test": {
+      "correct": 25,
+      "undecided": 146,
+      "total": 190
+     }
+    },
+    "5": {
+     "train": {
+      "correct": 364,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 68,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "6": {
+     "train": {
+      "correct": 351,
+      "undecided": 60,
+      "total": 812
+     },
+     "test": {
+      "correct": 71,
+      "undecided": 19,
+      "total": 190
+     }
+    },
+    "7": {
+     "train": {
+      "correct": 332,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 80,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "8": {
+     "train": {
+      "correct": 326,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 77,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "9": {
+     "train": {
+      "correct": 338,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 87,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "10": {
+     "train": {
+      "correct": 350,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 77,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "11": {
+     "train": {
+      "correct": 364,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 68,
+      "undecided": 0,
+      "total": 190
+     }
+    },
+    "12": {
+     "train": {
+      "correct": 379,
+      "undecided": 0,
+      "total": 812
+     },
+     "test": {
+      "correct": 75,
+      "undecided": 0,
+      "total": 190
+     }
+    }
+   }
+  },
+  "best": {
+   "TUE": {
+    "rule": 12,
+    "correct": 208,
+    "total": 454,
+    "train": {
+     "correct": 173,
+     "undecided": 0,
+     "total": 373
+    },
+    "test": {
+     "correct": 35,
+     "undecided": 0,
+     "total": 81
+    },
+    "zero_contradiction": false
+   },
+   "SAT": {
+    "rule": 12,
+    "correct": 197,
+    "total": 424,
+    "train": {
+     "correct": 167,
+     "undecided": 0,
+     "total": 344
+    },
+    "test": {
+     "correct": 30,
+     "undecided": 0,
+     "total": 80
+    },
+    "zero_contradiction": false
+   },
+   "SHIFTED_OTHER": {
+    "rule": 9,
+    "correct": 61,
+    "total": 124,
+    "train": {
+     "correct": 42,
+     "undecided": 0,
+     "total": 95
+    },
+    "test": {
+     "correct": 19,
+     "undecided": 0,
+     "total": 29
+    },
+    "zero_contradiction": false
+   },
+   "cls_regular": {
+    "rule": 12,
+    "correct": 344,
+    "total": 749,
+    "train": {
+     "correct": 293,
+     "undecided": 0,
+     "total": 618
+    },
+    "test": {
+     "correct": 51,
+     "undecided": 0,
+     "total": 131
+    },
+    "zero_contradiction": false
+   },
+   "cls_added": {
+    "rule": 10,
+    "correct": 37,
+    "total": 76,
+    "train": {
+     "correct": 30,
+     "undecided": 0,
+     "total": 59
+    },
+    "test": {
+     "correct": 7,
+     "undecided": 0,
+     "total": 17
+    },
+    "zero_contradiction": false
+   },
+   "cls_replaced": {
+    "rule": 9,
+    "correct": 26,
+    "total": 48,
+    "train": {
+     "correct": 18,
+     "undecided": 0,
+     "total": 36
+    },
+    "test": {
+     "correct": 8,
+     "undecided": 0,
+     "total": 12
+    },
+    "zero_contradiction": false
+   },
+   "all": {
+    "rule": 12,
+    "correct": 454,
+    "total": 1002,
+    "train": {
+     "correct": 379,
+     "undecided": 0,
+     "total": 812
+    },
+    "test": {
+     "correct": 75,
+     "undecided": 0,
+     "total": 190
+    },
+    "zero_contradiction": false
+   }
+  }
+ }
+}

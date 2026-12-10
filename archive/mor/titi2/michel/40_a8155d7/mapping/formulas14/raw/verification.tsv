@@ -1,0 +1,228 @@
+check	variant	population	n_records	numerator	denominator	value	verdict	detail
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	POP-ALL	4558	4557	4557	4557/4557	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	POP-ALL	4558	6	7	pairs=4557; distinct keys=7; repeated keys=7; conflicting keys=6	NOT A FUNCTION (6 conflicting keys)	first witness: key 2 at 1968-09-10, 1968-09-17, 1968-09-24, 1968-10-01
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	POP-ALL	4558	6	7	distinct gap values=15; weekdays present=7; weekdays with >1 gap value=6 [0, 1, 2, 3, 4, 6]	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	POP-ALL	4558	6	7	distinct gap values=15; weekdays present=7; weekdays with >1 gap value=6 [0, 1, 2, 3, 4, 6]	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	POP-ALL	4558	4557	4558	4557/4558	REPEATS	
+C-DISTINCT-STATES	x only	POP-ALL	4558	4553	4558	4553/4558	REPEATS	
+C-F	x_{n+1} = F(x_n)	POP-ALL	4558	5	4552	pairs=4557; distinct keys=4552; repeated keys=5; conflicting keys=5	NOT A FUNCTION (5 conflicting keys)	first witness: key (1, 11, 15, 16, 23, 32) at 1978-05-02, 2014-01-21
+C-F	s_{n+1} = F(s_n), s = (x, C)	POP-ALL	4558	1	4556	pairs=4557; distinct keys=4556; repeated keys=1; conflicting keys=1	NOT A FUNCTION (1 conflicting keys)	first witness: key ((4, 7, 19, 28, 31, 32), 18) at 1981-12-29, 1982-01-05
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	POP-ALL	4558	1	4556	pairs=4557; distinct keys=4556; repeated keys=1; conflicting keys=1	NOT A FUNCTION (1 conflicting keys)	first witness: key ((4, 7, 19, 28, 31, 32), 18, 7) at 1981-12-29, 1982-01-05
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	POP-ALL	4558	1	4556	pairs=4557; distinct keys=4556; repeated keys=1; conflicting keys=1	NOT A FUNCTION (1 conflicting keys)	first witness: key ((4, 7, 19, 28, 31, 32), 18, 7, 2) at 1981-12-29, 1982-01-05
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	POP-ALL	4558	1	4555	pairs=4557; distinct keys=4555; repeated keys=1; conflicting keys=1	NOT A FUNCTION (1 conflicting keys)	first witness: key ((4, 7, 19, 28, 31, 32), 18, 7, 2) at 1981-12-29, 1982-01-05
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	POP-ALL	4558	226	361	pairs=4557; distinct keys=361; repeated keys=228; conflicting keys=226	NOT A FUNCTION (226 conflicting keys)	first witness: key (2, 7, (2, 2)) at 1968-09-10, 1969-01-07, 1969-03-11, 1969-04-08
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	POP-ALL	4558	257	495	pairs=4557; distinct keys=495; repeated keys=258; conflicting keys=257	NOT A FUNCTION (257 conflicting keys)	first witness: key (35, 7, (2, 2)) at 1968-09-17, 1970-03-10, 1971-02-02, 1973-04-24
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	POP-ALL	4558	1966	4558	1966/4558	PARTIAL	
+C-M4	C ∉ x	POP-ALL	4558	4114	4558	4114/4558	PARTIAL	
+C-M4	C ≤ x₄	POP-ALL	4558	3663	4558	3663/4558	PARTIAL	
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	POP-S1	170	169	169	169/169	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	POP-S1	170	0	1	pairs=169; distinct keys=1; repeated keys=1; conflicting keys=0	FUNCTION ON DATA (no conflicting key)	
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	POP-S1	170	0	7	distinct gap values=1; weekdays present=1; weekdays with >1 gap value=0 []	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	POP-S1	170	0	7	distinct gap values=1; weekdays present=1; weekdays with >1 gap value=0 []	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	POP-S1	170	170	170	170/170	ALL DISTINCT	
+C-DISTINCT-STATES	x only	POP-S1	170	170	170	170/170	ALL DISTINCT	
+C-F	x_{n+1} = F(x_n)	POP-S1	170	0	169	pairs=169; distinct keys=169; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n), s = (x, C)	POP-S1	170	0	169	pairs=169; distinct keys=169; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	POP-S1	170	0	169	pairs=169; distinct keys=169; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	POP-S1	170	0	169	pairs=169; distinct keys=169; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	POP-S1	170	0	168	pairs=169; distinct keys=168; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	POP-S1	170	35	38	pairs=169; distinct keys=38; repeated keys=35; conflicting keys=35	NOT A FUNCTION (35 conflicting keys)	first witness: key (2, 7, (2, 2)) at 1968-09-10, 1969-01-07, 1969-03-11, 1969-04-08
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	POP-S1	170	35	38	pairs=169; distinct keys=38; repeated keys=35; conflicting keys=35	NOT A FUNCTION (35 conflicting keys)	first witness: key (35, 7, (2, 2)) at 1968-09-17, 1970-03-10, 1971-02-02
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	POP-S1	170	7	170	7/170	PARTIAL	
+C-M4	C ∉ x	POP-S1	170	170	170	170/170	HOLDS	
+C-M4	C ≤ x₄	POP-S1	170	94	170	94/170	PARTIAL	
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	POP-S2	3	2	2	2/2	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	POP-S2	3	0	1	pairs=2; distinct keys=1; repeated keys=1; conflicting keys=0	FUNCTION ON DATA (no conflicting key)	
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	POP-S2	3	0	7	distinct gap values=1; weekdays present=1; weekdays with >1 gap value=0 []	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	POP-S2	3	0	7	distinct gap values=1; weekdays present=1; weekdays with >1 gap value=0 []	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	POP-S2	3	3	3	3/3	ALL DISTINCT	
+C-DISTINCT-STATES	x only	POP-S2	3	3	3	3/3	ALL DISTINCT	
+C-F	x_{n+1} = F(x_n)	POP-S2	3	0	2	pairs=2; distinct keys=2; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n), s = (x, C)	POP-S2	3	0	2	pairs=2; distinct keys=2; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	POP-S2	3	0	2	pairs=2; distinct keys=2; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	POP-S2	3	0	2	pairs=2; distinct keys=2; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	POP-S2	3	0	2	pairs=2; distinct keys=2; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	POP-S2	3	0	2	pairs=2; distinct keys=2; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	POP-S2	3	0	2	pairs=2; distinct keys=2; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	POP-S2	3	0	3	0/3	PARTIAL	
+C-M4	C ∉ x	POP-S2	3	2	3	2/3	PARTIAL	
+C-M4	C ≤ x₄	POP-S2	3	3	3	3/3	HOLDS	
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	POP-S3	521	520	520	520/520	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	POP-S3	521	1	1	pairs=520; distinct keys=1; repeated keys=1; conflicting keys=1	NOT A FUNCTION (1 conflicting keys)	first witness: key 2 at 1972-01-11, 1972-01-18, 1972-01-25, 1972-02-01
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	POP-S3	521	1	7	distinct gap values=3; weekdays present=1; weekdays with >1 gap value=1 [2]	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	POP-S3	521	1	7	distinct gap values=3; weekdays present=1; weekdays with >1 gap value=1 [2]	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	POP-S3	521	520	521	520/521	REPEATS	
+C-DISTINCT-STATES	x only	POP-S3	521	520	521	520/521	REPEATS	
+C-F	x_{n+1} = F(x_n)	POP-S3	521	1	519	pairs=520; distinct keys=519; repeated keys=1; conflicting keys=1	NOT A FUNCTION (1 conflicting keys)	first witness: key (4, 7, 19, 28, 31, 32) at 1981-12-29, 1982-01-05
+C-F	s_{n+1} = F(s_n), s = (x, C)	POP-S3	521	1	519	pairs=520; distinct keys=519; repeated keys=1; conflicting keys=1	NOT A FUNCTION (1 conflicting keys)	first witness: key ((4, 7, 19, 28, 31, 32), 18) at 1981-12-29, 1982-01-05
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	POP-S3	521	1	519	pairs=520; distinct keys=519; repeated keys=1; conflicting keys=1	NOT A FUNCTION (1 conflicting keys)	first witness: key ((4, 7, 19, 28, 31, 32), 18, 7) at 1981-12-29, 1982-01-05
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	POP-S3	521	1	519	pairs=520; distinct keys=519; repeated keys=1; conflicting keys=1	NOT A FUNCTION (1 conflicting keys)	first witness: key ((4, 7, 19, 28, 31, 32), 18, 7, 2) at 1981-12-29, 1982-01-05
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	POP-S3	521	1	519	pairs=520; distinct keys=519; repeated keys=1; conflicting keys=1	NOT A FUNCTION (1 conflicting keys)	first witness: key ((4, 7, 19, 28, 31, 32), 18, 7, 2) at 1981-12-29, 1982-01-05
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	POP-S3	521	39	41	pairs=520; distinct keys=41; repeated keys=39; conflicting keys=39	NOT A FUNCTION (39 conflicting keys)	first witness: key (19, 7, (2, 2)) at 1972-01-11, 1972-09-19, 1973-04-10, 1973-07-17
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	POP-S3	521	39	42	pairs=520; distinct keys=42; repeated keys=39; conflicting keys=39	NOT A FUNCTION (39 conflicting keys)	first witness: key (38, 7, (2, 2)) at 1972-01-18, 1972-03-28, 1972-10-03, 1973-01-16
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	POP-S3	521	14	521	14/521	PARTIAL	
+C-M4	C ∉ x	POP-S3	521	521	521	521/521	HOLDS	
+C-M4	C ≤ x₄	POP-S3	521	302	521	302/521	PARTIAL	
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	POP-S4	230	229	229	229/229	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	POP-S4	230	3	5	pairs=229; distinct keys=5; repeated keys=3; conflicting keys=3	NOT A FUNCTION (3 conflicting keys)	first witness: key 2 at 1982-01-26, 1982-02-02, 1982-02-09, 1982-02-16
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	POP-S4	230	3	7	distinct gap values=8; weekdays present=5; weekdays with >1 gap value=3 [1, 2, 4]	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	POP-S4	230	3	7	distinct gap values=8; weekdays present=5; weekdays with >1 gap value=3 [1, 2, 4]	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	POP-S4	230	230	230	230/230	ALL DISTINCT	
+C-DISTINCT-STATES	x only	POP-S4	230	230	230	230/230	ALL DISTINCT	
+C-F	x_{n+1} = F(x_n)	POP-S4	230	0	229	pairs=229; distinct keys=229; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n), s = (x, C)	POP-S4	230	0	229	pairs=229; distinct keys=229; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	POP-S4	230	0	229	pairs=229; distinct keys=229; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	POP-S4	230	0	229	pairs=229; distinct keys=229; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	POP-S4	230	0	229	pairs=229; distinct keys=229; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	POP-S4	230	39	53	pairs=229; distinct keys=53; repeated keys=39; conflicting keys=39	NOT A FUNCTION (39 conflicting keys)	first witness: key (17, 7, (2, 2)) at 1982-01-26, 1982-08-24, 1982-12-07, 1983-08-30
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	POP-S4	230	39	57	pairs=229; distinct keys=57; repeated keys=39; conflicting keys=39	NOT A FUNCTION (39 conflicting keys)	first witness: key (17, 7, (2, 2)) at 1982-01-26, 1982-08-24, 1982-12-07, 1983-08-30
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	POP-S4	230	7	230	7/230	PARTIAL	
+C-M4	C ∉ x	POP-S4	230	230	230	230/230	HOLDS	
+C-M4	C ≤ x₄	POP-S4	230	121	230	121/230	PARTIAL	
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	POP-S5	230	229	229	229/229	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	POP-S5	230	3	4	pairs=229; distinct keys=4; repeated keys=4; conflicting keys=3	NOT A FUNCTION (3 conflicting keys)	first witness: key 2 at 1986-06-24, 1986-06-26, 1986-07-15, 1986-07-22
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	POP-S5	230	3	7	distinct gap values=7; weekdays present=4; weekdays with >1 gap value=3 [2, 3, 4]	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	POP-S5	230	3	7	distinct gap values=7; weekdays present=4; weekdays with >1 gap value=3 [2, 3, 4]	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	POP-S5	230	230	230	230/230	ALL DISTINCT	
+C-DISTINCT-STATES	x only	POP-S5	230	230	230	230/230	ALL DISTINCT	
+C-F	x_{n+1} = F(x_n)	POP-S5	230	0	229	pairs=229; distinct keys=229; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n), s = (x, C)	POP-S5	230	0	229	pairs=229; distinct keys=229; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	POP-S5	230	0	229	pairs=229; distinct keys=229; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	POP-S5	230	0	229	pairs=229; distinct keys=229; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	POP-S5	230	0	229	pairs=229; distinct keys=229; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	POP-S5	230	41	70	pairs=229; distinct keys=70; repeated keys=41; conflicting keys=41	NOT A FUNCTION (41 conflicting keys)	first witness: key (35, 7, (2, 2)) at 1986-06-24, 1986-11-11, 1989-06-13, 1989-12-26
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	POP-S5	230	42	80	pairs=229; distinct keys=80; repeated keys=42; conflicting keys=42	NOT A FUNCTION (42 conflicting keys)	first witness: key (35, 7, (2, 2)) at 1986-06-24, 1986-11-11, 1989-06-13, 1989-12-26
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	POP-S5	230	39	230	39/230	PARTIAL	
+C-M4	C ∉ x	POP-S5	230	230	230	230/230	HOLDS	
+C-M4	C ≤ x₄	POP-S5	230	128	230	128/230	PARTIAL	
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	POP-S6	147	146	146	146/146	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	POP-S6	147	3	4	pairs=146; distinct keys=4; repeated keys=3; conflicting keys=3	NOT A FUNCTION (3 conflicting keys)	first witness: key 2 at 1990-11-20, 1990-11-27, 1990-12-04, 1990-12-11
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	POP-S6	147	3	7	distinct gap values=6; weekdays present=4; weekdays with >1 gap value=3 [2, 3, 4]	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	POP-S6	147	3	7	distinct gap values=6; weekdays present=4; weekdays with >1 gap value=3 [2, 3, 4]	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	POP-S6	147	147	147	147/147	ALL DISTINCT	
+C-DISTINCT-STATES	x only	POP-S6	147	147	147	147/147	ALL DISTINCT	
+C-F	x_{n+1} = F(x_n)	POP-S6	147	0	146	pairs=146; distinct keys=146; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n), s = (x, C)	POP-S6	147	0	146	pairs=146; distinct keys=146; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	POP-S6	147	0	146	pairs=146; distinct keys=146; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	POP-S6	147	0	146	pairs=146; distinct keys=146; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	POP-S6	147	0	146	pairs=146; distinct keys=146; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	POP-S6	147	34	58	pairs=146; distinct keys=58; repeated keys=34; conflicting keys=34	NOT A FUNCTION (34 conflicting keys)	first witness: key (12, 7, (2, 2)) at 1990-11-20, 1991-03-12, 1991-10-01, 1991-10-08
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	POP-S6	147	33	64	pairs=146; distinct keys=64; repeated keys=33; conflicting keys=33	NOT A FUNCTION (33 conflicting keys)	first witness: key (12, 7, (2, 2)) at 1990-11-20, 1991-03-12, 1991-10-08
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	POP-S6	147	3	147	3/147	PARTIAL	
+C-M4	C ∉ x	POP-S6	147	147	147	147/147	HOLDS	
+C-M4	C ≤ x₄	POP-S6	147	81	147	81/147	PARTIAL	
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	POP-S7	354	353	353	353/353	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	POP-S7	354	3	4	pairs=353; distinct keys=4; repeated keys=3; conflicting keys=3	NOT A FUNCTION (3 conflicting keys)	first witness: key 2 at 1993-09-21, 1993-09-28, 1993-10-05, 1993-10-12
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	POP-S7	354	3	7	distinct gap values=7; weekdays present=4; weekdays with >1 gap value=3 [2, 3, 4]	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	POP-S7	354	3	7	distinct gap values=7; weekdays present=4; weekdays with >1 gap value=3 [2, 3, 4]	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	POP-S7	354	354	354	354/354	ALL DISTINCT	
+C-DISTINCT-STATES	x only	POP-S7	354	354	354	354/354	ALL DISTINCT	
+C-F	x_{n+1} = F(x_n)	POP-S7	354	0	353	pairs=353; distinct keys=353; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n), s = (x, C)	POP-S7	354	0	353	pairs=353; distinct keys=353; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	POP-S7	354	0	353	pairs=353; distinct keys=353; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	POP-S7	354	0	353	pairs=353; distinct keys=353; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	POP-S7	354	0	353	pairs=353; distinct keys=353; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	POP-S7	354	53	96	pairs=353; distinct keys=96; repeated keys=53; conflicting keys=53	NOT A FUNCTION (53 conflicting keys)	first witness: key (46, 7, (2, 2)) at 1993-09-21, 1994-03-08, 1994-11-22, 1997-12-30
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	POP-S7	354	54	111	pairs=353; distinct keys=111; repeated keys=54; conflicting keys=54	NOT A FUNCTION (54 conflicting keys)	first witness: key (46, 7, (2, 2)) at 1993-09-21, 1994-03-08, 1994-11-22, 1997-12-30
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	POP-S7	354	49	354	49/354	PARTIAL	
+C-M4	C ∉ x	POP-S7	354	354	354	354/354	HOLDS	
+C-M4	C ≤ x₄	POP-S7	354	203	354	203/354	PARTIAL	
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	POP-S8	384	383	383	383/383	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	POP-S8	384	2	6	pairs=383; distinct keys=6; repeated keys=5; conflicting keys=2	NOT A FUNCTION (2 conflicting keys)	first witness: key 6 at 2000-07-11, 2000-07-18, 2000-07-25, 2000-08-01
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	POP-S8	384	2	7	distinct gap values=5; weekdays present=6; weekdays with >1 gap value=2 [2, 6]	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	POP-S8	384	2	7	distinct gap values=5; weekdays present=6; weekdays with >1 gap value=2 [2, 6]	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	POP-S8	384	384	384	384/384	ALL DISTINCT	
+C-DISTINCT-STATES	x only	POP-S8	384	384	384	384/384	ALL DISTINCT	
+C-F	x_{n+1} = F(x_n)	POP-S8	384	0	383	pairs=383; distinct keys=383; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n), s = (x, C)	POP-S8	384	0	383	pairs=383; distinct keys=383; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	POP-S8	384	0	383	pairs=383; distinct keys=383; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	POP-S8	384	0	383	pairs=383; distinct keys=383; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	POP-S8	384	0	383	pairs=383; distinct keys=383; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	POP-S8	384	86	129	pairs=383; distinct keys=129; repeated keys=86; conflicting keys=86	NOT A FUNCTION (86 conflicting keys)	first witness: key (10, 3, (6, 2)) at 2000-07-11, 2002-01-08
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	POP-S8	384	85	140	pairs=383; distinct keys=140; repeated keys=85; conflicting keys=85	NOT A FUNCTION (85 conflicting keys)	first witness: key (10, 4, (6, 2)) at 2000-07-11, 2002-01-08
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	POP-S8	384	6	384	6/384	PARTIAL	
+C-M4	C ∉ x	POP-S8	384	384	384	384/384	HOLDS	
+C-M4	C ≤ x₄	POP-S8	384	214	384	214/384	PARTIAL	
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	POP-S9	549	548	548	548/548	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	POP-S9	549	3	7	pairs=548; distinct keys=7; repeated keys=6; conflicting keys=3	NOT A FUNCTION (3 conflicting keys)	first witness: key 2 at 2004-03-20, 2004-03-27, 2004-04-03, 2004-04-17
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	POP-S9	549	3	7	distinct gap values=5; weekdays present=7; weekdays with >1 gap value=3 [2, 4, 6]	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	POP-S9	549	2	7	distinct gap values=5; weekdays present=7; weekdays with >1 gap value=2 [2, 6]	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	POP-S9	549	549	549	549/549	ALL DISTINCT	
+C-DISTINCT-STATES	x only	POP-S9	549	548	549	548/549	REPEATS	
+C-F	x_{n+1} = F(x_n)	POP-S9	549	1	547	pairs=548; distinct keys=547; repeated keys=1; conflicting keys=1	NOT A FUNCTION (1 conflicting keys)	first witness: key (5, 14, 15, 23, 25, 34) at 2005-11-19, 2008-12-04
+C-F	s_{n+1} = F(s_n), s = (x, C)	POP-S9	549	0	548	pairs=548; distinct keys=548; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	POP-S9	549	0	548	pairs=548; distinct keys=548; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	POP-S9	549	0	548	pairs=548; distinct keys=548; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	POP-S9	549	0	548	pairs=548; distinct keys=548; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	POP-S9	549	47	76	pairs=548; distinct keys=76; repeated keys=48; conflicting keys=47	NOT A FUNCTION (47 conflicting keys)	first witness: key (3, 4, (2, 6)) at 2004-03-20, 2004-08-07, 2004-11-20, 2005-01-22
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	POP-S9	549	59	106	pairs=548; distinct keys=106; repeated keys=60; conflicting keys=59	NOT A FUNCTION (59 conflicting keys)	first witness: key (7, 4, (6, 2)) at 2004-03-23, 2004-06-22, 2004-07-20, 2004-08-17
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	POP-S9	549	61	549	61/549	PARTIAL	
+C-M4	C ∉ x	POP-S9	549	454	549	454/549	PARTIAL	
+C-M4	C ≤ x₄	POP-S9	549	547	549	547/549	PARTIAL	
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	POP-S10	221	220	220	220/220	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	POP-S10	221	2	5	pairs=220; distinct keys=5; repeated keys=5; conflicting keys=2	NOT A FUNCTION (2 conflicting keys)	first witness: key 6 at 2009-03-03, 2009-03-10, 2009-03-17, 2009-03-24
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	POP-S10	221	2	7	distinct gap values=4; weekdays present=5; weekdays with >1 gap value=2 [2, 6]	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	POP-S10	221	2	7	distinct gap values=4; weekdays present=5; weekdays with >1 gap value=2 [2, 6]	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	POP-S10	221	221	221	221/221	ALL DISTINCT	
+C-DISTINCT-STATES	x only	POP-S10	221	220	221	220/221	REPEATS	
+C-F	x_{n+1} = F(x_n)	POP-S10	221	1	219	pairs=220; distinct keys=219; repeated keys=1; conflicting keys=1	NOT A FUNCTION (1 conflicting keys)	first witness: key (13, 14, 26, 32, 33, 36) at 2010-09-25, 2010-10-19
+C-F	s_{n+1} = F(s_n), s = (x, C)	POP-S10	221	0	220	pairs=220; distinct keys=220; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	POP-S10	221	0	220	pairs=220; distinct keys=220; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	POP-S10	221	0	220	pairs=220; distinct keys=220; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	POP-S10	221	0	220	pairs=220; distinct keys=220; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	POP-S10	221	24	40	pairs=220; distinct keys=40; repeated keys=24; conflicting keys=24	NOT A FUNCTION (24 conflicting keys)	first witness: key (8, 3, (6, 2)) at 2009-03-03, 2010-03-02, 2010-06-08, 2010-06-15
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	POP-S10	221	28	53	pairs=220; distinct keys=53; repeated keys=28; conflicting keys=28	NOT A FUNCTION (28 conflicting keys)	first witness: key (8, 4, (6, 2)) at 2009-03-03, 2010-03-02, 2010-06-15, 2010-08-10
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	POP-S10	221	31	221	31/221	PARTIAL	
+C-M4	C ∉ x	POP-S10	221	167	221	167/221	PARTIAL	
+C-M4	C ≤ x₄	POP-S10	221	221	221	221/221	HOLDS	
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	POP-S11	1749	1748	1748	1748/1748	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	POP-S11	1749	4	7	pairs=1748; distinct keys=7; repeated keys=6; conflicting keys=4	NOT A FUNCTION (4 conflicting keys)	first witness: key 6 at 2011-03-08, 2011-03-15, 2011-03-22, 2011-03-29
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	POP-S11	1749	4	7	distinct gap values=10; weekdays present=7; weekdays with >1 gap value=4 [0, 2, 4, 6]	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	POP-S11	1749	4	7	distinct gap values=10; weekdays present=7; weekdays with >1 gap value=4 [0, 2, 4, 6]	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	POP-S11	1749	1749	1749	1749/1749	ALL DISTINCT	
+C-DISTINCT-STATES	x only	POP-S11	1749	1749	1749	1749/1749	ALL DISTINCT	
+C-F	x_{n+1} = F(x_n)	POP-S11	1749	0	1748	pairs=1748; distinct keys=1748; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n), s = (x, C)	POP-S11	1749	0	1748	pairs=1748; distinct keys=1748; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	POP-S11	1749	0	1748	pairs=1748; distinct keys=1748; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	POP-S11	1749	0	1748	pairs=1748; distinct keys=1748; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	POP-S11	1749	0	1748	pairs=1748; distinct keys=1748; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	POP-S11	1749	62	92	pairs=1748; distinct keys=92; repeated keys=64; conflicting keys=62	NOT A FUNCTION (62 conflicting keys)	first witness: key (6, 3, (6, 2)) at 2011-03-08, 2011-05-03, 2011-06-21, 2011-08-02
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	POP-S11	1749	89	149	pairs=1748; distinct keys=149; repeated keys=90; conflicting keys=89	NOT A FUNCTION (89 conflicting keys)	first witness: key (6, 4, (6, 2)) at 2011-03-08, 2011-06-21, 2011-08-02, 2011-08-09
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	POP-S11	1749	1749	1749	1749/1749	HOLDS	
+C-M4	C ∉ x	POP-S11	1749	1455	1749	1455/1749	PARTIAL	
+C-M4	C ≤ x₄	POP-S11	1749	1749	1749	1749/1749	HOLDS	
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	POP-Z1966	1966	1763	1763	1763/1763	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	POP-Z1966	1966	5	7	pairs=1763; distinct keys=7; repeated keys=6; conflicting keys=5	NOT A FUNCTION (5 conflicting keys)	first witness: key 2 at 1980-05-13, 1987-03-31, 1989-04-11, 1989-10-10
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	POP-Z1966	1966	5	7	distinct gap values=11; weekdays present=7; weekdays with >1 gap value=5 [0, 2, 3, 4, 6]	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	POP-Z1966	1966	4	7	distinct gap values=11; weekdays present=7; weekdays with >1 gap value=4 [0, 2, 4, 6]	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	POP-Z1966	1966	1966	1966	1966/1966	ALL DISTINCT	
+C-DISTINCT-STATES	x only	POP-Z1966	1966	1966	1966	1966/1966	ALL DISTINCT	
+C-F	x_{n+1} = F(x_n)	POP-Z1966	1966	0	1763	pairs=1763; distinct keys=1763; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n), s = (x, C)	POP-Z1966	1966	0	1763	pairs=1763; distinct keys=1763; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	POP-Z1966	1966	0	1763	pairs=1763; distinct keys=1763; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	POP-Z1966	1966	0	1763	pairs=1763; distinct keys=1763; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	POP-Z1966	1966	0	1763	pairs=1763; distinct keys=1763; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	POP-Z1966	1966	65	99	pairs=1763; distinct keys=99; repeated keys=67; conflicting keys=65	NOT A FUNCTION (65 conflicting keys)	first witness: key (1, 7, (2, 2)) at 1980-05-13, 1990-02-13
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	POP-Z1966	1966	92	156	pairs=1763; distinct keys=156; repeated keys=93; conflicting keys=92	NOT A FUNCTION (92 conflicting keys)	first witness: key (1, 7, (2, 2)) at 1980-05-13, 1990-02-13
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	POP-Z1966	1966	1966	1966	1966/1966	HOLDS	
+C-M4	C ∉ x	POP-Z1966	1966	1661	1966	1661/1966	PARTIAL	
+C-M4	C ≤ x₄	POP-Z1966	1966	1965	1966	1965/1966	PARTIAL	
+C-WEEKDAY	φ_{n+1} ≡ φ_n + (t_{n+1} − t_n) (mod 7)	GRP-S9-S7-S2	906	903	903	903/903	ANALYTIC IDENTITY	
+C-DELTA-OF-STATE	Δ = t_{n+1} − t_n as a function of φ_n (item 4 needs Δ(s_t))	GRP-S9-S7-S2	906	5	7	pairs=903; distinct keys=7; repeated keys=7; conflicting keys=5	NOT A FUNCTION (5 conflicting keys)	first witness: key 2 at 1971-12-14, 1971-12-21, 1993-09-21, 1993-09-28
+C-GAP-BY-WEEKDAY	grouped by φ of the earlier record (φ_n)	GRP-S9-S7-S2	906	5	7	distinct gap values=10; weekdays present=7; weekdays with >1 gap value=5 [1, 2, 3, 4, 6]	COMPUTED	
+C-GAP-BY-WEEKDAY	grouped by φ of the later record (φ_{n+1})	GRP-S9-S7-S2	906	5	7	distinct gap values=10; weekdays present=7; weekdays with >1 gap value=5 [1, 2, 3, 4, 6]	COMPUTED	
+C-DISTINCT-STATES	s = (x, C)	GRP-S9-S7-S2	906	906	906	906/906	ALL DISTINCT	
+C-DISTINCT-STATES	x only	GRP-S9-S7-S2	906	905	906	905/906	REPEATS	
+C-F	x_{n+1} = F(x_n)	GRP-S9-S7-S2	906	1	902	pairs=903; distinct keys=902; repeated keys=1; conflicting keys=1	NOT A FUNCTION (1 conflicting keys)	first witness: key (5, 14, 15, 23, 25, 34) at 2005-11-19, 2008-12-04
+C-F	s_{n+1} = F(s_n), s = (x, C)	GRP-S9-S7-S2	906	0	903	pairs=903; distinct keys=903; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = t_{n+1} − t_n	GRP-S9-S7-S2	906	0	903	pairs=903; distinct keys=903; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(s_n, u_n), u_n = (t_{n+1} − t_n, φ_{n+1})	GRP-S9-S7-S2	906	0	903	pairs=903; distinct keys=903; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-F	s_{n+1} = F(x_n, C_n, h_n, slot), h_n = t_n − t_{n−1}, slot = φ_{n+1}	GRP-S9-S7-S2	906	0	903	pairs=903; distinct keys=903; repeated keys=0; conflicting keys=0	FUNCTION ON DATA (no conflicting key); no key repeats, so the test cannot refute	
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_{n+1} − t_n	GRP-S9-S7-S2	906	100	170	pairs=903; distinct keys=170; repeated keys=101; conflicting keys=100	NOT A FUNCTION (100 conflicting keys)	first witness: key (8, 7, (2, 2)) at 1971-12-14, 1994-10-18, 1996-07-23, 1997-01-14
+C-C-F	C_{n+1} = f(C_n, h, (φ_n, φ_{n+1})), h = t_n − t_{n−1}	GRP-S9-S7-S2	906	113	217	pairs=903; distinct keys=217; repeated keys=114; conflicting keys=113	NOT A FUNCTION (113 conflicting keys)	first witness: key (8, 7, (2, 2)) at 1971-12-14, 1994-10-18, 1996-07-23, 1997-01-14
+C-ZMOD7	z mod 7 = C − 1 (z = K_r·rank + C − 1)	GRP-S9-S7-S2	906	110	906	110/906	PARTIAL	
+C-M4	C ∉ x	GRP-S9-S7-S2	906	810	906	810/906	PARTIAL	
+C-M4	C ≤ x₄	GRP-S9-S7-S2	906	753	906	753/906	PARTIAL	
+C-1981-DUP	consecutive identical s = (x, C)	POP-S3	521	1	1	1981-12-22 = 1981-12-29 = (4, 7, 19, 28, 31, 32)+18; next 1982-01-05 = (4, 7, 12, 15, 27, 29)+21	FOUND	F(s) = s would force the next state to equal s; it does not
+C-NVIABLE	C(37,6)·7 (S11 parameters N_A = 37, K = 7)	POP-S11	1749	16273488	1	2324784·7 = 16273488	COMPUTED	
+C-NVIABLE	C(37,6)·8 (S10 parameters N_A = 37, K = 8)	POP-S10	221	18598272	1	2324784·8 = 18598272	COMPUTED	

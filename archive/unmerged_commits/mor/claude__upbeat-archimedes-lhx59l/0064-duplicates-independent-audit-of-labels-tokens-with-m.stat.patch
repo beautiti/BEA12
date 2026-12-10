@@ -1,0 +1,70 @@
+From 27199f9e687fade2296aeb8b89798e6152652357 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 16:31:05 +0000
+Subject: [PATCH] duplicates: independent audit of labels/tokens with multiple
+ meanings across all history of Mor and mor99
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BnjUbLbajrXExtiBTi6Wbd
+
+ mapping/duplicates/DUPLICATES.md              |  3305 +++++++
+ mapping/duplicates/METHOD.md                  |    64 +
+ mapping/duplicates/aliases.tsv                |   245 +
+ mapping/duplicates/labels_meanings.tsv        |  6384 +++++++++++++
+ mapping/duplicates/raw/alias_groups.tsv       |    96 +
+ mapping/duplicates/raw/alias_pairs.tsv        |  2006 ++++
+ mapping/duplicates/raw/auto_meanings.tsv      | 11519 +++++++++++++++++++++++
+ mapping/duplicates/raw/auto_multiplicity.tsv  | 12053 ++++++++++++++++++++++++
+ mapping/duplicates/raw/auto_quotes.tsv        | 17164 +++++++++++++++++++++++++++++++++++
+ mapping/duplicates/raw/blob_index.tsv.gz      |   Bin 0 -> 3070244 bytes
+ mapping/duplicates/raw/curated_meanings.tsv   |   482 +
+ mapping/duplicates/raw/curated_quotes.tsv     |  4409 +++++++++
+ mapping/duplicates/raw/dump1.txt              |   560 ++
+ mapping/duplicates/raw/dump2.txt              |   832 ++
+ mapping/duplicates/raw/strings_scanned.tsv    | 71906 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ mapping/duplicates/raw/strong_defs.tsv.gz     |   Bin 0 -> 4988262 bytes
+ mapping/duplicates/raw/weak_usage.tsv         |  9151 +++++++++++++++++++
+ mapping/duplicates/scripts/01_build_corpus.py |   125 +
+ mapping/duplicates/scripts/02_extract.py      |   227 +
+ mapping/duplicates/scripts/03_group.py        |   189 +
+ mapping/duplicates/scripts/04_curated.py      |   106 +
+ mapping/duplicates/scripts/05_aliases.py      |    81 +
+ mapping/duplicates/scripts/06_report.py       |   213 +
+ mapping/duplicates/scripts/ctx.sh             |     5 +
+ mapping/duplicates/scripts/dump.sh            |     4 +
+ mapping/duplicates/scripts/show.py            |    15 +
+ mapping/duplicates/scripts/spec.py            |   675 ++
+ mapping/duplicates/tokens_meanings.tsv        |  1380 +++
+ mapping/duplicates/totals.json                |    95 +
+ 29 files changed, 143291 insertions(+)
+ create mode 100644 mapping/duplicates/DUPLICATES.md
+ create mode 100644 mapping/duplicates/METHOD.md
+ create mode 100644 mapping/duplicates/aliases.tsv
+ create mode 100644 mapping/duplicates/labels_meanings.tsv
+ create mode 100644 mapping/duplicates/raw/alias_groups.tsv
+ create mode 100644 mapping/duplicates/raw/alias_pairs.tsv
+ create mode 100644 mapping/duplicates/raw/auto_meanings.tsv
+ create mode 100644 mapping/duplicates/raw/auto_multiplicity.tsv
+ create mode 100644 mapping/duplicates/raw/auto_quotes.tsv
+ create mode 100644 mapping/duplicates/raw/blob_index.tsv.gz
+ create mode 100644 mapping/duplicates/raw/curated_meanings.tsv
+ create mode 100644 mapping/duplicates/raw/curated_quotes.tsv
+ create mode 100644 mapping/duplicates/raw/dump1.txt
+ create mode 100644 mapping/duplicates/raw/dump2.txt
+ create mode 100644 mapping/duplicates/raw/strings_scanned.tsv
+ create mode 100644 mapping/duplicates/raw/strong_defs.tsv.gz
+ create mode 100644 mapping/duplicates/raw/weak_usage.tsv
+ create mode 100644 mapping/duplicates/scripts/01_build_corpus.py
+ create mode 100644 mapping/duplicates/scripts/02_extract.py
+ create mode 100644 mapping/duplicates/scripts/03_group.py
+ create mode 100644 mapping/duplicates/scripts/04_curated.py
+ create mode 100644 mapping/duplicates/scripts/05_aliases.py
+ create mode 100644 mapping/duplicates/scripts/06_report.py
+ create mode 100755 mapping/duplicates/scripts/ctx.sh
+ create mode 100755 mapping/duplicates/scripts/dump.sh
+ create mode 100644 mapping/duplicates/scripts/show.py
+ create mode 100644 mapping/duplicates/scripts/spec.py
+ create mode 100644 mapping/duplicates/tokens_meanings.tsv
+ create mode 100644 mapping/duplicates/totals.json
+
+[Kim3 archive note] Full diff omitted: patch exceeded 2 MB (26974516 bytes). Commit 27199f9e687fade2296aeb8b89798e6152652357 remains reachable on its live remote branch; recover with: git format-patch -1 27199f9e687fade2296aeb8b89798e6152652357

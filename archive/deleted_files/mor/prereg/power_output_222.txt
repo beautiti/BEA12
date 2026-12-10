@@ -1,0 +1,16 @@
+n_records=222 pairs=221 level per test (Holm worst case)=0.025
+H0 overlap pmf: ['35061/110704', '24273/55352', '22475/110704', '22475/581196', '2325/774928', '31/387464', '1/2324784']  mean = 0.972972972972973
+C2 reject if repeats <= 19 or >= 45; exact size = 0.01575
+  power if P(repeat)=0.17: 0.109
+  power if P(repeat)=0.20: 0.473
+  power if P(repeat)=0.22: 0.746
+  power if P(repeat)=0.25: 0.955
+  power if P(repeat)=0.10: 0.287
+  power if P(repeat)=0.08: 0.684
+C1 reject if total overlap <= 186 or >= 244; exact size = 0.02206
+  power if mean overlap=1.045 (theta=0.1): 0.162
+  power if mean overlap=1.120 (theta=0.2): 0.620
+  power if mean overlap=1.199 (theta=0.3): 0.947
+  power if mean overlap=0.839 (theta=-0.2): 0.536
+  power if mean overlap=0.778 (theta=-0.3): 0.897
+MDL track: bits per record of the reference code = log2|D| = 23.95602017035295

@@ -1,0 +1,172 @@
+From a35af4aec79e692937301ce64cd27862d4c14026 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 21:50:55 +0000
+Subject: [PATCH 16/77] Influence of id residue, weekday and x on C across
+ S1-S11 with alignment control
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UxBFa478fRuzJqRR81QHyt
+---
+ angel33/SUPERVISOR_LOG.md                     |   1 +
+ angel33/exports/angel33_package.zip           | Bin 558755 -> 562997 bytes
+ .../influence/computations/i1_influence.py    |  60 ++++++++++++++++
+ .../computations/i1_influence_out.txt         |  68 ++++++++++++++++++
+ 4 files changed, 129 insertions(+)
+ create mode 100644 angel33/influence/computations/i1_influence.py
+ create mode 100644 angel33/influence/computations/i1_influence_out.txt
+
+diff --git a/angel33/SUPERVISOR_LOG.md b/angel33/SUPERVISOR_LOG.md
+index c2b7e2b..d75abd3 100644
+--- a/angel33/SUPERVISOR_LOG.md
++++ b/angel33/SUPERVISOR_LOG.md
+@@ -16,3 +16,4 @@
+ | 2026-12-01 21:17 | ‏DEFINITIONS §10: סוג ההעתקה בכל בדיקה (תחום, טווח, משתנים). החבילה נארזה מחדש. |
+ | 2026-12-01 21:23 | transfer/t1: ספירה של מה שמופיע בפועל ברשומה n+1 מתוך רשומה n. הריצה הסתיימה (DONE). |
+ | 2026-12-01 21:25 | transfer/DECISIONS_FROM_TRANSFER.md: ההחלטות ה1–ה10. החבילה נארזה מחדש. |
++| 2026-12-01 21:50 | influence/i1: השפעת id mod q, היום בשבוע ו-x על C, על כל S1–S11, כולל ביקורת (id של הרשומה הבאה). הריצה הסתיימה (DONE). |
+diff --git a/angel33/exports/angel33_package.zip b/angel33/exports/angel33_package.zip
+index 350c75f..c87c7d9 100644
+Binary files a/angel33/exports/angel33_package.zip and b/angel33/exports/angel33_package.zip differ
+diff --git a/angel33/influence/computations/i1_influence.py b/angel33/influence/computations/i1_influence.py
+new file mode 100644
+index 0000000..fc20ad6
+--- /dev/null
++++ b/angel33/influence/computations/i1_influence.py
+@@ -0,0 +1,60 @@
++# Influence checks on the WHOLE system S1-S11, per regime, with an alignment control.
++# A component "influences" a target here in one of two exact senses:
++#  (E) exact constraint: some combinations never occur although allowed by the laws (reported with record counts);
++#  (R) refinement: adding the component to a key closes conflicts (two rows, same key, different target).
++#  Refinement always closes some conflicts just by splitting keys, so each result is compared with a CONTROL
++#  key of identical structure but shifted by one record (component taken from record n+1 instead of n).
++import csv,sys,datetime as dt,collections as co
++R=list(csv.DictReader(open(sys.argv[1]))); N=len(R)
++D=[dt.date.fromisoformat(r['date']) for r in R]; PH=[d.weekday() for d in D]
++X=[tuple(sorted(int(r[k]) for k in ('Q','W','E','R','T','y'))) for r in R]
++C=[int(r['Abc']) for r in R]; NA=[int(r['N_A']) for r in R]; K=[int(r['K']) for r in R]; I=[int(r['id']) for r in R]; S=[r['segment'] for r in R]
++seg=co.OrderedDict()
++for n in range(N): seg.setdefault(S[n],[]).append(n)
++P=print
++P('## 0. Is the regime (hence Omega_n) a function of the date? segments as date intervals:')
++iv=[(s,str(D[ns[0]]),str(D[ns[-1]])) for s,ns in seg.items()]
++P(iv); P('intervals disjoint and ordered:',all(D[seg[a][-1]]<D[seg[b][0]] for a,b in zip(list(seg)[:-1],list(seg)[1:])))
++def conflicts(rows,keyf,tg):
++    m=co.defaultdict(set)
++    for n in rows: m[keyf(n)].add(tg(n))
++    return sum(1 for v in m.values() if len(v)>1),len(m)
++P('\n## 1. C ← x (same record): exact constraints')
++for s,ns in seg.items():
++    k=K[ns[0]]; na=NA[ns[0]]
++    tI=sum(C[n] not in X[n] for n in ns)
++    bnd=[sum(C[n]<=X[n][q] for n in ns) for q in range(6)]
++    P(f"{s}| type {'I' if k==na else 'II'} rows={len(ns)} | C∉x: {tI} | C<=x_k counts {bnd}")
++P('\n## 2. C ← weekday φ (same record): for each weekday with >= 3K records, C values that never occur')
++for s,ns in seg.items():
++    k=K[ns[0]]; byd=co.defaultdict(list)
++    for n in ns: byd[PH[n]].append(C[n])
++    out=[]
++    for d,vs in sorted(byd.items()):
++        miss=sorted(set(range(1,k+1))-set(vs))
++        out.append(f"φ={d}:n={len(vs)}{' missing '+str(miss) if (miss and len(vs)>=3*k) else ''}")
++    P(f"{s}| K={k} | "+' ; '.join(out))
++P('\n## 3. C_{n+1} ← (C_n, φ_{n+1}) and the added effect of id mod q, with control (id taken from the next record)')
++for s,ns in seg.items():
++    rows=[n for n in ns if n+1<N and S[n+1]==s and n+2<N]
++    if len(rows)<20: continue
++    base=conflicts(rows,lambda n:(C[n],PH[n+1]),lambda n:C[n+1])
++    line=[f"base(C_n,φ)={base[0]}/{base[1]}"]
++    for q in (2,3,7,14,49):
++        a=conflicts(rows,lambda n:(C[n],PH[n+1],I[n+1]%q),lambda n:C[n+1])
++        c=conflicts(rows,lambda n:(C[n],PH[n+1],I[n+2]%q),lambda n:C[n+1])
++        line.append(f"q={q}: with id {a[0]}/{a[1]} | control {c[0]}/{c[1]}")
++    P(f"{s}| "+' ; '.join(line))
++P('\n## 4. C_n ← id_n mod q (same record): conflicts with id vs control (id of next record), q in {2,3,7,14,49}')
++for s,ns in seg.items():
++    rows=[n for n in ns if n+1<N]
++    out=[]
++    for q in (2,3,7,14,49):
++        a=conflicts(rows,lambda n:I[n]%q,lambda n:C[n]); c=conflicts(rows,lambda n:I[n+1]%q,lambda n:C[n])
++        out.append(f"q={q}: id {a[0]}/{a[1]} control {c[0]}/{c[1]}")
++    P(f"{s}| "+' ; '.join(out))
++P('\n## 5. exact relation C ≡ a·id + b (mod K) inside each regime (all a,b)')
++for s,ns in seg.items():
++    k=K[ns[0]]; sol=[(a,b) for a in range(k) for b in range(k) if all((C[n]-1-a*I[n]-b)%k==0 for n in ns)]
++    P(f"{s}| K={k} solutions={sol}")
++P('DONE')
+diff --git a/angel33/influence/computations/i1_influence_out.txt b/angel33/influence/computations/i1_influence_out.txt
+new file mode 100644
+index 0000000..2893ebc
+--- /dev/null
++++ b/angel33/influence/computations/i1_influence_out.txt
+@@ -0,0 +1,68 @@
++## 0. Is the regime (hence Omega_n) a function of the date? segments as date intervals:
++[('S1', '1968-09-03', '1971-11-30'), ('S2', '1971-12-07', '1971-12-21'), ('S3', '1972-01-04', '1982-01-12'), ('S4', '1982-01-19', '1986-06-10'), ('S5', '1986-06-17', '1990-11-06'), ('S6', '1990-11-13', '1993-09-07'), ('S7', '1993-09-14', '2000-07-04'), ('S8', '2000-07-08', '2004-03-09'), ('S9', '2004-03-12', '2009-02-24'), ('S10', '2009-02-28', '2011-03-01'), ('S11', '2011-03-05', '2026-11-07')]
++intervals disjoint and ordered: True
++
++## 1. C ← x (same record): exact constraints
++S1| type I rows=170 | C∉x: 170 | C<=x_k counts [20, 46, 73, 94, 121, 153]
++S2| type II rows=3 | C∉x: 2 | C<=x_k counts [2, 3, 3, 3, 3, 3]
++S3| type I rows=521 | C∉x: 521 | C<=x_k counts [85, 158, 238, 302, 364, 449]
++S4| type I rows=230 | C∉x: 230 | C<=x_k counts [28, 58, 88, 121, 163, 198]
++S5| type I rows=230 | C∉x: 230 | C<=x_k counts [40, 68, 93, 128, 162, 201]
++S6| type I rows=147 | C∉x: 147 | C<=x_k counts [22, 38, 55, 81, 97, 122]
++S7| type I rows=354 | C∉x: 354 | C<=x_k counts [42, 97, 155, 203, 253, 296]
++S8| type I rows=384 | C∉x: 384 | C<=x_k counts [51, 93, 146, 214, 272, 326]
++S9| type II rows=549 | C∉x: 454 | C<=x_k counts [232, 411, 519, 547, 549, 549]
++S10| type II rows=221 | C∉x: 167 | C<=x_k counts [134, 203, 220, 221, 221, 221]
++S11| type II rows=1749 | C∉x: 1455 | C<=x_k counts [1073, 1599, 1725, 1749, 1749, 1749]
++
++## 2. C ← weekday φ (same record): for each weekday with >= 3K records, C values that never occur
++S1| K=39 | φ=1:n=170 missing [37]
++S2| K=8 | φ=1:n=3
++S3| K=39 | φ=1:n=521
++S4| K=40 | φ=0:n=2 ; φ=1:n=222 ; φ=2:n=1 ; φ=3:n=4 ; φ=4:n=1
++S5| K=42 | φ=0:n=2 ; φ=1:n=213 ; φ=2:n=6 ; φ=3:n=9
++S6| K=45 | φ=0:n=1 ; φ=1:n=135 missing [9, 14, 35, 43] ; φ=2:n=6 ; φ=3:n=5
++S7| K=49 | φ=0:n=1 ; φ=1:n=323 ; φ=2:n=7 ; φ=3:n=23
++S8| K=45 | φ=1:n=187 ; φ=2:n=5 ; φ=3:n=1 ; φ=4:n=11 ; φ=5:n=177 ; φ=6:n=3
++S9| K=10 | φ=0:n=1 ; φ=1:n=246 ; φ=2:n=12 ; φ=3:n=34 ; φ=4:n=6 ; φ=5:n=246 ; φ=6:n=4
++S10| K=8 | φ=1:n=101 ; φ=2:n=4 ; φ=3:n=11 ; φ=5:n=102 ; φ=6:n=3
++S11| K=7 | φ=0:n=9 ; φ=1:n=760 ; φ=2:n=21 missing [3] ; φ=3:n=164 ; φ=4:n=1 ; φ=5:n=757 ; φ=6:n=37
++
++## 3. C_{n+1} ← (C_n, φ_{n+1}) and the added effect of id mod q, with control (id taken from the next record)
++S1| base(C_n,φ)=35/38 ; q=2: with id 51/68 | control 51/68 ; q=3: with id 51/92 | control 52/91 ; q=7: with id 29/131 | control 29/131 ; q=14: with id 16/150 | control 17/149 ; q=49: with id 2/167 | control 2/167
++S3| base(C_n,φ)=39/39 ; q=2: with id 75/77 | control 75/77 ; q=3: with id 109/113 | control 108/113 ; q=7: with id 152/231 | control 154/231 ; q=14: with id 135/341 | control 136/341 ; q=49: with id 57/458 | control 56/460
++S4| base(C_n,φ)=39/48 ; q=2: with id 59/81 | control 58/81 ; q=3: with id 64/108 | control 65/108 ; q=7: with id 49/164 | control 48/163 ; q=14: with id 29/194 | control 29/193 ; q=49: with id 8/221 | control 8/221
++S5| base(C_n,φ)=42/57 ; q=2: with id 61/91 | control 61/91 ; q=3: with id 57/115 | control 57/115 ; q=7: with id 49/167 | control 47/169 ; q=14: with id 35/194 | control 33/196 ; q=49: with id 12/217 | control 11/218
++S6| base(C_n,φ)=35/53 ; q=2: with id 40/78 | control 40/78 ; q=3: with id 36/98 | control 36/98 ; q=7: with id 22/121 | control 20/123 ; q=14: with id 13/131 | control 12/132 ; q=49: with id 8/138 | control 7/139
++S7| base(C_n,φ)=53/74 ; q=2: with id 91/123 | control 91/123 ; q=3: with id 104/163 | control 104/163 ; q=7: with id 90/239 | control 89/239 ; q=14: with id 59/288 | control 59/287 ; q=49: with id 20/331 | control 19/331
++S8| base(C_n,φ)=84/110 ; q=2: with id 84/113 | control 84/113 ; q=3: with id 116/224 | control 116/224 ; q=7: with id 71/298 | control 71/298 ; q=14: with id 70/299 | control 70/299 ; q=49: with id 13/369 | control 13/369
++S9| base(C_n,φ)=32/47 ; q=2: with id 52/78 | control 52/78 ; q=3: with id 70/101 | control 70/101 ; q=7: with id 129/189 | control 129/189 ; q=14: with id 134/285 | control 134/285 ; q=49: with id 74/454 | control 74/454
++S10| base(C_n,φ)=21/28 ; q=2: with id 29/47 | control 29/47 ; q=3: with id 47/62 | control 47/62 ; q=7: with id 57/113 | control 57/113 ; q=14: with id 50/138 | control 50/138 ; q=49: with id 20/198 | control 20/198
++S11| base(C_n,φ)=36/42 ; q=2: with id 60/73 | control 60/73 ; q=3: with id 77/102 | control 77/102 ; q=7: with id 150/197 | control 150/197 ; q=14: with id 246/329 | control 246/329 ; q=49: with id 448/800 | control 448/800
++
++## 4. C_n ← id_n mod q (same record): conflicts with id vs control (id of next record), q in {2,3,7,14,49}
++S1| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
++S2| q=2: id 1/2 control 1/2 ; q=3: id 0/3 control 1/2 ; q=7: id 0/3 control 0/3 ; q=14: id 0/3 control 0/3 ; q=49: id 0/3 control 0/3
++S3| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
++S4| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
++S5| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
++S6| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 48/49 control 48/49
++S7| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
++S8| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
++S9| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
++S10| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
++S11| q=2: id 2/2 control 2/2 ; q=3: id 3/3 control 3/3 ; q=7: id 7/7 control 7/7 ; q=14: id 14/14 control 14/14 ; q=49: id 49/49 control 49/49
++
++## 5. exact relation C ≡ a·id + b (mod K) inside each regime (all a,b)
++S1| K=39 solutions=[]
++S2| K=8 solutions=[]
++S3| K=39 solutions=[]
++S4| K=40 solutions=[]
++S5| K=42 solutions=[]
++S6| K=45 solutions=[]
++S7| K=49 solutions=[]
++S8| K=45 solutions=[]
++S9| K=10 solutions=[]
++S10| K=8 solutions=[]
++S11| K=7 solutions=[]
++DONE
+-- 
+2.43.0
+

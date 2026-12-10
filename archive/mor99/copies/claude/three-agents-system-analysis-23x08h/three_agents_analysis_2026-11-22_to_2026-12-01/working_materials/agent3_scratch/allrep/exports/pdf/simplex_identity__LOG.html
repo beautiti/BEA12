@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>simplex_identity__LOG</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1 id="יומן-רישום-simplex_identity">יומן רישום: simplex_identity</h1>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>תאריך</th>
+<th>פעולה</th>
+<th>תוצאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2026-11-21</td>
+<td>יצרתי את <code>simplex_identity/</code> ואת
+<code>certificates/</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2026-11-21</td>
+<td>יצרתי את <code>hull_convS.py</code>: העתק של
+<code>geometric_study/1_hull_certificate.py</code>, ואחריו הבלוק החדש של
+סעיף 11, בדיוק כמו פקודת <code>cat &gt;&gt;</code> שסופקה</td>
+<td><strong>הנחה</strong>: קובץ הבסיס
+<code>simplex_identity/hull_convS.py</code> לא סופק, והנחתי שהוא זהה
+ל-<code>1_hull_certificate.py</code>. במקרה כזה הסקריפט כותב שתי תעודות:
+הישנה (עם log) והחדשה (בלי log)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2026-11-21</td>
+<td><strong>שחזרתי את <code>convS_certificate.json</code> בלי להריץ
+מחדש</strong>: לקחתי את
+<code>geometric_study/1_hull_certificate.json</code>, הסרתי את המפתח
+<code>log</code> וסידרתי באותה סריאליזציה</td>
+<td>sha256 =
+<code>6138ff19a4cb80291fac9398f105ed1ca8a610616e2118522b652cca7c1e2f7d</code>,
+<strong>זהה בדיוק</strong> ל-X1 ול-Z0 שדווחו</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2026-11-21</td>
+<td>שמרתי את קטעי הפלט שסופקו:
+<code>hull_convS_output_excerpt.txt</code>
+ו-<code>verify_convS_output.txt</code></td>
+<td>הם הורצו אצל בעלת המחקר. אין כאן cdd ואין את קובץ הנתונים, ולכן לא
+הרצתי מחדש</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>2026-11-21</td>
+<td>שמרתי את הקטע של סעיף E (2,505 רשומות):
+<code>space_identity_E2505_fragment.py</code></td>
+<td>קטע בלבד. הוא לא רץ לבדו</td>
+</tr>
+</tbody>
+</table>
+<h2 id="מסקנות-האימות">מסקנות האימות</h2>
+<ol type="1">
+<li><strong>התעודה החדשה זהה לתעודה הקודמת בכל התוכן המתמטי.</strong>
+ההבדל היחיד הוא שהשדה <code>log</code> הוסר. כל מה שאומת קודם (lrs,
+cddlib, Normaliz, בלינסקי, טריאנגולציה וארהרט) חל עליה במלואו, ופלט
+המאמת החדש תואם את <code>2_verify_certificate.txt</code> שורה אחר שורה.
+ההבדלים היחידים הם Z0 (חדש) וזמני הריצה.</li>
+<li><strong>השינוי משפר את השחזוריות.</strong> השדה <code>log</code>
+בתעודה הישנה כלל זמני ריצה (<code>time %.0fs</code>), ולכן ה-hash הישן
+(<code>955447…</code>) <strong>השתנה בכל ריצה</strong>. התעודה החדשה
+דטרמיניסטית: כל ריצה תיתן את אותו <code>6138ff19…</code>.</li>
+<li><strong>מגבלה של Z0</strong>: ה-digest נכתב באותה ריצה שבה נכתבה
+התעודה. לכן Z0 מוכיח שלמות בין הכתיבה לאימות, לא מקור בלתי תלוי. מה שכן
+מוכיח מקור בלתי תלוי הוא השחזור בשורה 3 של היומן, מתוך תעודה שנוצרה
+בריצה אחרת.</li>
+</ol>
+<h2 id="הערות-על-סעיף-e-2505-רשומות">הערות על סעיף E (2,505 רשומות)</h2>
+<ul>
+<li><strong>הגדרת האוכלוסייה</strong>: הרשומות נבחרות לפי <strong>ערכי
+התוצאה</strong> (max(x) ≤ 37 ו-C ≤ 7) מכל הקובץ, לא לפי משטר או תאריך.
+1,749 רשומות S11 הן תת-קבוצה, ו-<strong>756</strong> הרשומות הנוספות
+באות מתקופות קודמות.
+<ul>
+<li>אם בתקופות האלה התחום היה רחב יותר, נבחרות רק ההגרלות שבמקרה נפלו
+בתוך 1..37 ו-1..7. זה <strong>מדגם קטוע</strong> (בחירה לפי
+התוצאה).</li>
+<li>עבור טענות שהן משפטים זה לא משנה דבר. אבל לכל שימוש אמפירי או זמני
+ב-2,505 הרשומות זו הטיית בחירה וערבוב משטרים.</li>
+<li><strong>צריך לבדוק מה היו כללי המשחק בכל תקופה.</strong></li>
+</ul></li>
+<li><strong>E3 (“כל 2,505 ב-S”) הוא טאוטולוגיה בהינתן הסינון.</strong>
+כל (x, C) עם x עולה ממש ב-[1, 37] ו-C ∈ [1, 7] נמצא ב-D, ולכן Φ(x, C) ∈
+S (משפט 2). E3 בודק עקביות של הקוד ולא את הנתונים.</li>
+<li><strong>E7 הוא מופע של משפט</strong>: מיזוג וקטור ממוין עם ערך נוסף
+אינו מרחיב מרחקי L1 (משפט 7). הבדיקה על 3,136,260 זוגות היא המחשה ובדיקת
+קוד, לא ממצא אמפירי.</li>
+<li><strong>E4–E6 הן ספירות</strong> (2,505 שונות, 405 עם C ∈ x, 1,211
+עם קואורדינטה אפס). הערכים הצפויים <strong>קבועים בקוד</strong>
+(<code>== 405</code> ו-<code>== 1211</code>). זו בדיקת רגרסיה מול ריצה
+קודמת, לא ממצא עצמאי.</li>
+<li><strong>E8</strong>: עד לאי-אפיניות (משפט 5), זהה לסט הקודם.</li>
+</ul>
+</body>
+</html>

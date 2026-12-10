@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>investigation8_v4__out__17_REPORT_v4</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{direction:rtl;font-family:"DejaVu Sans",Arial,sans-serif;font-size:11px;max-width:1100px;margin:auto;line-height:1.45}
+  table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #999;padding:3px 5px;vertical-align:top}th{background:#eee}
+  code{font-family:"DejaVu Sans Mono",monospace;font-size:10px;direction:ltr;unicode-bidi:embed}h1,h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}td,th{word-break:break-word;overflow-wrap:anywhere}td code{white-space:normal;word-break:break-all}table{table-layout:auto}</style>
+</head>
+<body>
+<h1 id="חקירה-8-גרסה-4-מחקר-גיאומטרי-אלגברי-וקומבינטורי-טהור">חקירה 8,
+גרסה 4: מחקר גיאומטרי, אלגברי וקומבינטורי טהור</h1>
+<p>‏S11, ‏N = 1749, מ־2011-03-05 עד 2026-11-07. כל המספרים בדוח נלקחים
+מפלטים 01–16 של אותה ריצה. אין בדוח שום גודל הסתברותי, ו־Σ_N נמצא מחוץ
+להכרעה.</p>
+<h2 id="הכרעה">הכרעה</h2>
+<p><strong>מקרה לא א׳</strong>. מספר האילוצים שתלויים בזמן: 4. מספר
+אילוצי TRANS: 1.</p>
+<p>רכיבים: (phi_n, phi_n+1): phi and h jointly (h &lt; 7 determined by
+the pair) - not separable; TRANS: transition constraint in the cells of
+the map (operator F)</p>
+<p>מקור לכל אילוץ, לפי קובץ הפלט שבו הוא נמצא: - 10 proper cone of
+steps: 4 - 13 absent j-transition (time-free): 1</p>
+<p>מחלקות שלא עומדות בתנאי הגודל, ולכן לא נכנסות להכרעה: φ: [‘1’]; מעבר:
+[‘0-&gt;2|1’, ‘0-&gt;3|0’, ‘0-&gt;5|4’, ‘1-&gt;5|0’, ‘2-&gt;2|1’,
+‘3-&gt;0|0’, ‘5-&gt;1|0’, ‘5-&gt;2|1’, ‘5-&gt;2|5’, ‘5-&gt;5|3’]</p>
+<p><strong>מקרה ג’:</strong> M = Z7 x P128 x {0..6} has no floor(h/7)
+coordinate; relevant only to the 7 steps with h &gt;= 7 (all in classes
+below the size condition)</p>
+<h2 id="אובייקטים-ותעודות">1. אובייקטים ותעודות</h2>
+<ul>
+<li>‏|D| = 16,273,488. ‏Ψ חד־חד־ערכית, ו־Ψ⁻¹∘Ψ = id. ‏C ∈ x ⟺ קיים מרווח
+פנימי m_k = 0, על כל D. ‏|S| = 10,898,616. התפלגות f על S: {‘1’: 6795369,
+‘2’: 2992626, ‘3’: 959175, ‘4’: 142100, ‘5’: 9135, ‘6’: 210, ‘7’:
+1}.</li>
+<li>‏P₁₂₈ = conv(Φ(D)): 79 קודקודים, 128 פאות ו־465 צלעות. וקטור f: [79,
+465, 1224, 1775, 1476, 665, 128], ומאפיין אוילר 2. טריאנגולציית המשיכה
+(pulling) בסדר לקסיקוגרפי: 2,915 סימפלקסים. ‏7!·Vol = 33,693,524,850. ‏S =
+P ∩ Λ: True. הפאות של 36Δ₇ הן פאות של P₁₂₈: {‘m0&gt;=0’: True,
+‘m1&gt;=0’: True, ‘m2&gt;=0’: True, ‘m3&gt;=0’: True, ‘m4&gt;=0’: True,
+‘m5&gt;=0’: True, ‘m6&gt;=0’: True, ‘m7&gt;=0’: True}.</li>
+<li><strong>הנחת הסריג:</strong> הגיאומטריה של P₁₂₈ מניחה את מבנה הסריג
+של הערכים, כי Φ בנויה מההפרשים y_i − y_{i−1}. ‏j, ‏f ו־C ∈ x הם של סדר
+בלבד. אומת שהם לא משתנים תחת g(v) = v², כש־K ממופה ל־49: True. ספירת
+הגדלים בפלט 14: {‘total’: 56, ‘set_invariant’: 6, ‘order_only’: 27,
+‘lattice_dependent’: 29}.</li>
+<li><strong>אינווריאנטים של הקבוצה שהוצאו מההכרעה:</strong> [‘overall:
+support j’, ‘overall: support f’, ‘overall: support facets’, ‘overall:
+#faces’, ‘overall: RR(eps=0)’, ‘overall: I(S_n;S_n+1) bits (all states
+distinct)’]</li>
+</ul>
+<h2 id="זמן">2. זמן</h2>
+<ul>
+<li>‏h ≡ φ_{n+1} − φ_n (mod 7) אומת: True. מספר המעברים עם h ≥ 7: 7: [(5,
+2, 39), (2, 2, 7), (0, 5, 33), (5, 5, 21), (0, 2, 9), (2, 2, 7), (5, 2,
+11)].</li>
+<li>ספירת המחלקות לפי (φ_n → φ_{n+1} | ⌊h/7⌋): 2-&gt;5|0: 712,
+5-&gt;2|0: 571, 5-&gt;0|0: 151, 0-&gt;2|0: 150, 3-&gt;5|0: 36,
+5-&gt;3|0: 34, 2-&gt;6|0: 21, 6-&gt;2|0: 21, 2-&gt;0|0: 12, 0-&gt;5|0:
+9, 2-&gt;4|0: 9, 4-&gt;2|0: 9, 0-&gt;3|0: 3, 2-&gt;2|1: 2, 0-&gt;2|1: 1,
+0-&gt;5|4: 1, 1-&gt;5|0: 1, 3-&gt;0|0: 1, 5-&gt;1|0: 1, 5-&gt;2|1: 1,
+5-&gt;2|5: 1, 5-&gt;5|3: 1</li>
+<li>הבלוקים (אינדקס ראשון, אינדקס אחרון, גודל): [[0, 437, 438], [438,
+874, 437], [875, 1311, 437], [1312, 1748, 437]]</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>מחלקת φ</th>
+<th>n</th>
+<th>ממד אפיני</th>
+<th>עומדת בתנאי?</th>
+<th>עומדת בתנאי בבלוקים 1–4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>164</td>
+<td>7</td>
+<td>True</td>
+<td>[True, True, True, True]</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>False</td>
+<td>[False, False, False, False]</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>757</td>
+<td>7</td>
+<td>True</td>
+<td>[True, True, True, True]</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>37</td>
+<td>7</td>
+<td>True</td>
+<td>[True, True, False, True]</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>9</td>
+<td>7</td>
+<td>True</td>
+<td>[False, False, False, False]</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>760</td>
+<td>7</td>
+<td>True</td>
+<td>[True, True, True, True]</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>21</td>
+<td>7</td>
+<td>True</td>
+<td>[True, False, False, False]</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>מחלקת מעבר</th>
+<th>n</th>
+<th>ממד אפיני</th>
+<th>עומדת בתנאי?</th>
+<th>עומדת בתנאי בבלוקים 1–4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0-&gt;2</td>
+<td>0</td>
+<td>150</td>
+<td>7</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td>0-&gt;2</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>0-&gt;3</td>
+<td>0</td>
+<td>3</td>
+<td>2</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>0-&gt;5</td>
+<td>0</td>
+<td>9</td>
+<td>7</td>
+<td>True</td>
+</tr>
+<tr class="odd">
+<td>0-&gt;5</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>1-&gt;5</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>2-&gt;0</td>
+<td>0</td>
+<td>12</td>
+<td>7</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td>2-&gt;2</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>2-&gt;4</td>
+<td>0</td>
+<td>9</td>
+<td>7</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td>2-&gt;5</td>
+<td>0</td>
+<td>712</td>
+<td>7</td>
+<td>True</td>
+</tr>
+<tr class="odd">
+<td>2-&gt;6</td>
+<td>0</td>
+<td>21</td>
+<td>7</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td>3-&gt;0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>3-&gt;5</td>
+<td>0</td>
+<td>36</td>
+<td>7</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td>4-&gt;2</td>
+<td>0</td>
+<td>9</td>
+<td>7</td>
+<td>True</td>
+</tr>
+<tr class="odd">
+<td>5-&gt;0</td>
+<td>0</td>
+<td>151</td>
+<td>7</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td>5-&gt;1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>5-&gt;2</td>
+<td>0</td>
+<td>571</td>
+<td>7</td>
+<td>True</td>
+</tr>
+<tr class="even">
+<td>5-&gt;2</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>5-&gt;2</td>
+<td>5</td>
+<td>1</td>
+<td>0</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>5-&gt;3</td>
+<td>0</td>
+<td>34</td>
+<td>7</td>
+<td>True</td>
+</tr>
+<tr class="odd">
+<td>5-&gt;5</td>
+<td>3</td>
+<td>1</td>
+<td>0</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>6-&gt;2</td>
+<td>0</td>
+<td>21</td>
+<td>7</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<h2 id="א-פאות-קליפות-והפרדות">3.א פאות, קליפות והפרדות</h2>
+<p><strong>מחלקות φ: פאה אוניברסלית (פלט 07)</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מחלקה</th>
+<th>n</th>
+<th>T_∩</th>
+<th>ממד הפאה</th>
+<th>נספרת?</th>
+<th>נקודות של מחלקות אחרות מחוץ לפאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>164</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>[126, 127]</td>
+<td>5</td>
+<td>False</td>
+<td>1711</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>757</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>37</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>9</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>760</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>21</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>מחלקות φ: קליפות (פלט 08)</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מחלקה</th>
+<th>n</th>
+<th>קודקודי הקליפה</th>
+<th>vol / vol(P)</th>
+<th>קודקודי P ב־E</th>
+<th>האוסדורף L1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>164</td>
+<td>139</td>
+<td>6933801436/33693524850 ≈ 0.2058</td>
+<td>0</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>757</td>
+<td>402</td>
+<td>18321030219/33693524850 ≈ 0.5438</td>
+<td>0</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>37</td>
+<td>36</td>
+<td>702811321/33693524850 ≈ 0.0209</td>
+<td>0</td>
+<td>42</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>9</td>
+<td>9</td>
+<td>376668/33693524850 ≈ 0.0000</td>
+<td>0</td>
+<td>54</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>760</td>
+<td>385</td>
+<td>19270937395/33693524850 ≈ 0.5719</td>
+<td>0</td>
+<td>22</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>21</td>
+<td>21</td>
+<td>367458743/33693524850 ≈ 0.0109</td>
+<td>0</td>
+<td>42</td>
+</tr>
+</tbody>
+</table>
+<p>זוגות: ‏30. הכלות בכל הנתונים: 0, מהן עקביות: 0. חיתוך לא ריק: 30, מהם
+עקביים: 20.</p>
+<p><strong>הפרדה בעל־מישור עם מקדמים שלמים (פלט 09):</strong> 0 זוגות
+ניתנים להפרדה, מתוך 15.</p>
+<p><strong>פריטים שתפוסים רק במחלקה אחת (פלט 06):</strong> - פריטים
+שתפוסים במחלקה אחת בלבד, בכל כמות: 471. - מהם עומדים בתנאי (לפחות 8
+נקודות, ומחלקה שעומדת בתנאי הגודל): 0. - מהם עקביים בבלוקים: 0.</p>
+<p><strong>מחלקות מעבר: פאה אוניברסלית (פלט 07)</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מחלקה</th>
+<th>n</th>
+<th>T_∩</th>
+<th>ממד הפאה</th>
+<th>נספרת?</th>
+<th>נקודות של מחלקות אחרות מחוץ לפאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0-&gt;2</td>
+<td>0</td>
+<td>150</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>0-&gt;2</td>
+<td>1</td>
+<td>1</td>
+<td>[85, 87, 93, 95]</td>
+<td>4</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>0-&gt;3</td>
+<td>0</td>
+<td>3</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>0-&gt;5</td>
+<td>0</td>
+<td>9</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>0-&gt;5</td>
+<td>4</td>
+<td>1</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>1-&gt;5</td>
+<td>0</td>
+<td>1</td>
+<td>[0]</td>
+<td>6</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>2-&gt;0</td>
+<td>0</td>
+<td>12</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>2-&gt;2</td>
+<td>1</td>
+<td>2</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>2-&gt;4</td>
+<td>0</td>
+<td>9</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>2-&gt;5</td>
+<td>0</td>
+<td>712</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>2-&gt;6</td>
+<td>0</td>
+<td>21</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>3-&gt;0</td>
+<td>0</td>
+<td>1</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>3-&gt;5</td>
+<td>0</td>
+<td>36</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>4-&gt;2</td>
+<td>0</td>
+<td>9</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>5-&gt;0</td>
+<td>0</td>
+<td>151</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>5-&gt;1</td>
+<td>0</td>
+<td>1</td>
+<td>[126, 127]</td>
+<td>5</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>5-&gt;2</td>
+<td>0</td>
+<td>571</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>5-&gt;2</td>
+<td>1</td>
+<td>1</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>5-&gt;2</td>
+<td>5</td>
+<td>1</td>
+<td>[127]</td>
+<td>6</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>5-&gt;3</td>
+<td>0</td>
+<td>34</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<td>5-&gt;5</td>
+<td>3</td>
+<td>1</td>
+<td>[48, 127]</td>
+<td>5</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<td>6-&gt;2</td>
+<td>0</td>
+<td>21</td>
+<td>[]</td>
+<td>7</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<p><strong>מחלקות מעבר: קליפות (פלט 08)</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>מחלקה</th>
+<th>n</th>
+<th>קודקודי הקליפה</th>
+<th>vol / vol(P)</th>
+<th>קודקודי P ב־E</th>
+<th>האוסדורף L1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0-&gt;2</td>
+<td>0</td>
+<td>150</td>
+<td>129</td>
+<td>9216646924/33693524850 ≈ 0.2735</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0-&gt;5</td>
+<td>0</td>
+<td>9</td>
+<td>9</td>
+<td>899696/33693524850 ≈ 0.0000</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>2-&gt;0</td>
+<td>0</td>
+<td>12</td>
+<td>12</td>
+<td>28895841/33693524850 ≈ 0.0009</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>2-&gt;4</td>
+<td>0</td>
+<td>9</td>
+<td>9</td>
+<td>376668/33693524850 ≈ 0.0000</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>2-&gt;5</td>
+<td>0</td>
+<td>712</td>
+<td>365</td>
+<td>18746817556/33693524850 ≈ 0.5564</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>2-&gt;6</td>
+<td>0</td>
+<td>21</td>
+<td>21</td>
+<td>367458743/33693524850 ≈ 0.0109</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>3-&gt;5</td>
+<td>0</td>
+<td>36</td>
+<td>35</td>
+<td>1687683699/33693524850 ≈ 0.0501</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>4-&gt;2</td>
+<td>0</td>
+<td>9</td>
+<td>9</td>
+<td>3037280/33693524850 ≈ 0.0001</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>5-&gt;0</td>
+<td>0</td>
+<td>151</td>
+<td>128</td>
+<td>6493525979/33693524850 ≈ 0.1927</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>5-&gt;2</td>
+<td>0</td>
+<td>571</td>
+<td>346</td>
+<td>15970307322/33693524850 ≈ 0.4740</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>5-&gt;3</td>
+<td>0</td>
+<td>34</td>
+<td>33</td>
+<td>570646495/33693524850 ≈ 0.0169</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>6-&gt;2</td>
+<td>0</td>
+<td>21</td>
+<td>21</td>
+<td>204830877/33693524850 ≈ 0.0061</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>זוגות: ‏132. הכלות בכל הנתונים: 0, מהן עקביות: 0. חיתוך לא ריק: 132,
+מהם עקביים: 56.</p>
+<p><strong>הפרדה בעל־מישור עם מקדמים שלמים (פלט 09):</strong> 0 זוגות
+ניתנים להפרדה, מתוך 66.</p>
+<p><strong>פריטים שתפוסים רק במחלקה אחת (פלט 06):</strong> - פריטים
+שתפוסים במחלקה אחת בלבד, בכל כמות: 464. - מהם עומדים בתנאי (לפחות 8
+נקודות, ומחלקה שעומדת בתנאי הגודל): 0. - מהם עקביים בבלוקים: 0.</p>
+<p><strong>עובדות הסימפלקס שעליהן נשען תנאי הגודל (פלט 09):</strong> 8
+נקודות בלתי תלויות אפינית מתוך S: כל 127 החלוקות ניתנות להפרדה (True). 9
+נקודות: חלוקות רדון (שהקליפות שלהן נחתכות): [[0, 1, 3, 5]].</p>
+<h2 id="ב-צעדים-בv₀-קונוסים-פיגורים-ושלד">3.ב צעדים ב־V₀, קונוסים,
+פיגורים ושלד</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>h</th>
+<th>n</th>
+<th>ממוצע ‖v‖₁</th>
+<th>ממוצע ‖v‖₂²</th>
+<th>ממוצע ‖v‖∞</th>
+<th>‖v‖₁: התפלגות מדויקת</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>346</td>
+<td>5510/173</td>
+<td>40650/173</td>
+<td>1763/173</td>
+<td>{‘10’: 3, ‘12’: 2, ‘14’: 5, ‘16’: 4, ‘18’: 7, ‘20’: 16, ‘22’: 17,
+‘24’: 25, ‘26’: 28, ‘28’: 27, ‘30’: 35, ‘32’: 25, ‘34’: 30, ‘36’: 23,
+‘38’: 21, ‘40’: 24, ‘42’: 11, ‘44’: 14, ‘46’: 11, ‘48’: 11, ‘50’: 4,
+‘52’: 2, ‘56’: 1}</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>737</td>
+<td>23604/737</td>
+<td>180822/737</td>
+<td>7814/737</td>
+<td>{‘6’: 1, ‘8’: 2, ‘10’: 3, ‘12’: 9, ‘14’: 8, ‘16’: 12, ‘18’: 15,
+‘20’: 34, ‘22’: 43, ‘24’: 46, ‘26’: 49, ‘28’: 49, ‘30’: 72, ‘32’: 59,
+‘34’: 63, ‘36’: 47, ‘38’: 50, ‘40’: 50, ‘42’: 38, ‘44’: 29, ‘46’: 21,
+‘48’: 14, ‘50’: 12, ‘52’: 5, ‘54’: 2, ‘56’: 1, ‘58’: 1, ‘60’: 2}</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>594</td>
+<td>3188/99</td>
+<td>73181/297</td>
+<td>6329/594</td>
+<td>{‘8’: 2, ‘10’: 2, ‘12’: 4, ‘14’: 8, ‘16’: 9, ‘18’: 18, ‘20’: 34,
+‘22’: 32, ‘24’: 36, ‘26’: 42, ‘28’: 36, ‘30’: 50, ‘32’: 45, ‘34’: 37,
+‘36’: 45, ‘38’: 34, ‘40’: 42, ‘42’: 41, ‘44’: 23, ‘46’: 29, ‘48’: 9,
+‘50’: 10, ‘52’: 2, ‘54’: 2, ‘56’: 1, ‘58’: 1}</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>64</td>
+<td>531/16</td>
+<td>7999/32</td>
+<td>691/64</td>
+<td>{‘18’: 2, ‘20’: 2, ‘22’: 5, ‘24’: 4, ‘26’: 6, ‘28’: 1, ‘30’: 5,
+‘32’: 5, ‘34’: 3, ‘36’: 9, ‘38’: 5, ‘40’: 7, ‘42’: 2, ‘44’: 4, ‘46’: 2,
+‘48’: 1, ‘52’: 1}</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>2</td>
+<td>41</td>
+<td>336</td>
+<td>11</td>
+<td>{‘32’: 1, ‘50’: 1}</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>1</td>
+<td>32</td>
+<td>200</td>
+<td>9</td>
+<td>{‘32’: 1}</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>1</td>
+<td>20</td>
+<td>66</td>
+<td>5</td>
+<td>{‘20’: 1}</td>
+</tr>
+<tr class="even">
+<td>21</td>
+<td>1</td>
+<td>26</td>
+<td>144</td>
+<td>9</td>
+<td>{‘26’: 1}</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>1</td>
+<td>34</td>
+<td>196</td>
+<td>8</td>
+<td>{‘34’: 1}</td>
+</tr>
+<tr class="even">
+<td>39</td>
+<td>1</td>
+<td>34</td>
+<td>280</td>
+<td>12</td>
+<td>{‘34’: 1}</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>L1: ממוצע(h = 4) − ממוצע(h = 3) = 1160/6633. ממוצע(h ≥ 7) − ממוצע(h
+∈ {3, 4}) = 4344/9317. הערכים ב־h ≥ 7: [34, 50, 34, 26, 32, 32,
+20].</li>
+<li>L2sq: ממוצע(h = 4) − ממוצע(h = 3) = 1903/1809. ממוצע(h ≥ 7) −
+ממוצע(h ∈ {3, 4}) = -1790/77. הערכים ב־h ≥ 7: [280, 480, 196, 144, 200,
+192, 66].</li>
+<li>Linf: ממוצע(h = 4) − ממוצע(h = 3) = 2087/39798. ממוצע(h ≥ 7) −
+ממוצע(h ∈ {3, 4}) = -12486/9317. הערכים ב־h ≥ 7: [12, 14, 8, 9, 9, 8,
+5].</li>
+<li>ערכי נורמה שמופיעים רק במחלקת מעבר אחת ועומדים בתנאי: 0. מהם עקביים:
+0.</li>
+<li><strong>קונוסים:</strong> 0-&gt;2|0: כל V₀; 0-&gt;2|1: לא נספר;
+0-&gt;3|0: לא נספר; 0-&gt;5|0: קונוס חלקי; 0-&gt;5|4: לא נספר;
+1-&gt;5|0: לא נספר; 2-&gt;0|0: קונוס חלקי; 2-&gt;2|1: לא נספר;
+2-&gt;4|0: קונוס חלקי; 2-&gt;5|0: כל V₀; 2-&gt;6|0: כל V₀; 3-&gt;0|0: לא
+נספר; 3-&gt;5|0: כל V₀; 4-&gt;2|0: קונוס חלקי; 5-&gt;0|0: כל V₀;
+5-&gt;1|0: לא נספר; 5-&gt;2|0: כל V₀; 5-&gt;2|1: לא נספר; 5-&gt;2|5: לא
+נספר; 5-&gt;3|0: כל V₀; 5-&gt;5|3: לא נספר; 6-&gt;2|0: כל V₀</li>
+<li><strong>‏D₁ ו־cos לפי Δn = k:</strong> k = 1: D₁ = 14026/437, cos =
+-0.4592; k = 2: D₁ = 56344/1747, cos = -0.0070; k = 3: D₁ = 28330/873,
+cos = -0.0030; k = 4: D₁ = 56442/1745, cos = 0.0002; k = 5: D₁ =
+13955/436, cos = -0.0031; k = 6: D₁ = 18668/581, cos = 0.0019; k = 7: D₁
+= 27786/871, cos = 0.0044; k = 8: D₁ = 55792/1741, cos = -0.0004</li>
+<li><strong>‏D₁ לפי Δt</strong> (עשרת הערכים הראשונים): 2: 5510/173
+(זוגות: 346); 3: 23604/737 (זוגות: 737); 4: 23820/733 (זוגות: 733); 5:
+11590/359 (זוגות: 359); 6: 851/28 (זוגות: 56); 7: 3357/104 (זוגות:
+1456); 8: 2146/67 (זוגות: 67); 9: 5359/167 (זוגות: 334); 10: 6113/187
+(זוגות: 748); 11: 23820/733 (זוגות: 733)</li>
+<li><strong>שלד</strong> (קוטר הגרף: 3):
+<ul>
+<li>‏d_P, בין פאות מינימליות: {‘0’: 1669, ‘1’: 77, ‘2’: 2}.</li>
+<li>‏d_T, בין פאות נושאות בטריאנגולציה: {‘0’: 1490, ‘1’: 243, ‘2’:
+15}.</li>
+<li>מספר מעברי הפאות השונים: 424.</li>
+<li>לפי h: h = 2: d_P {‘0’: 327, ‘1’: 18, ‘2’: 1}; h = 3: d_P {‘0’: 707,
+‘1’: 30}; h = 4: d_P {‘0’: 568, ‘1’: 25, ‘2’: 1}; h = 5: d_P {‘0’: 61,
+‘1’: 3}; h = 7: d_P {‘0’: 2}; h = 9: d_P {‘0’: 1}; h = 11: d_P {‘0’: 1};
+h = 21: d_P {‘1’: 1}; h = 33: d_P {‘0’: 1}; h = 39: d_P {‘0’: 1}</li>
+</ul></li>
+</ul>
+<h2 id="ג-תאים-ρ-וסיבים">3.ג תאים, ρ וסיבים</h2>
+<ul>
+<li>התפלגות j: [1073, 526, 126, 24, 0, 0, 0]. התפלגות j לפי φ: {‘0’:
+[111, 36, 16, 1, 0, 0, 0], ‘1’: [0, 1, 0, 0, 0, 0, 0], ‘2’: [476, 214,
+58, 9, 0, 0, 0], ‘3’: [24, 9, 4, 0, 0, 0, 0], ‘4’: [4, 4, 0, 1, 0, 0,
+0], ‘5’: [445, 254, 48, 13, 0, 0, 0], ‘6’: [13, 8, 0, 0, 0, 0, 0]}.</li>
+<li>מטריצת המעברים של j בכל הנתונים: [[657, 327, 74, 15], [325, 158, 35,
+7], [77, 33, 14, 2], [14, 7, 3, 0]].</li>
+<li>מטריצות המעבר לפי h: h = 2: [[139, 56, 17, 2], [67, 28, 6, 2], [18,
+4, 2, 0], [4, 1, 0, 0]]; h = 3: [[269, 154, 28, 8], [131, 64, 12, 3],
+[31, 21, 6, 1], [5, 4, 0, 0]]; h = 4: [[224, 103, 21, 5], [115, 61, 17,
+1], [24, 8, 6, 1], [4, 1, 3, 0]]; h = 5: [[24, 9, 8, 0], [11, 5, 0, 1],
+[4, 0, 0, 0], [1, 1, 0, 0]]; h = 7: [[0, 2, 0, 0], [0, 0, 0, 0], [0, 0,
+0, 0], [0, 0, 0, 0]]; h = 9: [[1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0],
+[0, 0, 0, 0]]; h = 11: [[0, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0,
+0, 0]]; h = 21: [[0, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0,
+0]]; h = 33: [[0, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]; h
+= 39: [[0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]</li>
+<li>‏ρ = ||Delta m||_2 / ||Delta u||_2. ‏[min, ממוצע, max] לפי h: {‘2’:
+[0.4511614412894783, 0.9595156449194641, 1.7677669529663687], ‘3’:
+[0.4218602869374116, 0.949172653849943, 1.8425411754403964], ‘4’:
+[0.45768581934219094, 0.9207069492816747, 1.8540496217739157], ‘5’:
+[0.49785866253711797, 0.91512931242111, 1.6379642332078843], ‘7’:
+[0.892569603966722, 1.0067632811905918, 1.1209569584144616], ‘9’:
+[0.8247860988423225, 0.8247860988423225, 0.8247860988423225], ‘11’:
+[0.5345224838248488, 0.5345224838248488, 0.5345224838248488], ‘21’:
+[0.8593378488473195, 0.8593378488473195, 0.8593378488473195], ‘33’:
+[1.247219128924647, 1.247219128924647, 1.247219128924647], ‘39’:
+[0.9061536125301639, 0.9061536125301639, 0.9061536125301639]}. במעבר
+בתוך אותו תא, ρ חסום בין הערכים הסינגולריים: True.</li>
+<li>התפלגות f: {‘1’: 746, ‘2’: 638, ‘3’: 308, ‘4’: 56, ‘5’: 1}.
+<ul>
+<li>אם C ∈ x אז f = 1: 294 מתוך 294. זה משפט, ולכן מנוון.</li>
+<li>אם C ∉ x: ‏f = 1 ב־452 מתוך 1455.</li>
+</ul></li>
+<li><strong>TRANS, מעברי j שלא מופיעים</strong> (שורה עם לפחות 8 צעדים,
+וערך יעד שתופסים לפחות 8 מצבים): [{‘a’: 3, ‘b’: 3, ‘row_steps’: 24,
+‘states_with_b’: 24}].</li>
+</ul>
+<h2 id="σ_n-תיאורי-בלבד-מחוץ-להכרעה">4. ‏Σ_N: תיאורי בלבד, מחוץ
+להכרעה</h2>
+<p>‏B = 999, ‏seed = 20261121. השוואת הערך הנצפה לתחום [min, max] של Σ_N,
+במחלקות הגדולות: - phi 0: #facets: 30 [15, 49]; #minimal faces: 30 [19,
+46]; #j values: 4 [3, 4]; #f values: 4 [3, 5] - phi 2: #facets: 57 [45,
+71]; #minimal faces: 79 [70, 98]; #j values: 4 [4, 4]; #f values: 4 [4,
+5] - phi 5: #facets: 64 [42, 72]; #minimal faces: 85 [65, 98]; #j
+values: 4 [4, 4]; #f values: 5 [4, 5] - tr 2-&gt;5|0: #facets: 59 [39,
+72]; #minimal faces: 77 [63, 95]; #j values: 4 [4, 4]; #f values: 5 [4,
+5] - tr 5-&gt;2|0: #facets: 42 [38, 69]; #minimal faces: 65 [54, 83]; #j
+values: 4 [4, 4]; #f values: 4 [4, 5]</p>
+<h2 id="שחזור">5. שחזור</h2>
+<p>כל קוד בתיקייה <code>code/</code> יצר פלט אחד בדיוק. הקבצים מוצמדים
+זה לזה ב־<code>18_MANIFEST.json</code>.</p>
+</body>
+</html>

@@ -1,0 +1,205 @@
+{
+ "regime": "S10",
+ "type": "II",
+ "transitions": 220,
+ "tie_records(C in x)": 54,
+ "j_values": {
+  "0": 134,
+  "1": 69,
+  "2": 17,
+  "3": 1
+ },
+ "a": {
+  "Delta_j_counts": {
+   "-3": 1,
+   "-2": 11,
+   "-1": 35,
+   "0": 122,
+   "1": 42,
+   "2": 9
+  },
+  "violations(|Dj|>1)": 21,
+  "counterexample_first": {
+   "id_n": 2032,
+   "id_n+1": 2033,
+   "x_n": [
+    2,
+    6,
+    13,
+    21,
+    27,
+    31
+   ],
+   "C_n": 7,
+   "j_n": 2,
+   "x_n+1": [
+    5,
+    11,
+    15,
+    20,
+    21,
+    26
+   ],
+   "C_n+1": 5,
+   "j_n+1": 0
+  },
+  "counterexample_largest": {
+   "id_n": 2097,
+   "id_n+1": 2098,
+   "j_n": 3,
+   "j_n+1": 0
+  },
+  "verdict": "refuted"
+ },
+ "b": {
+  "w_kinds": {
+   "identity": 122,
+   "adjacent transposition": 77,
+   "other": 21
+  },
+  "distinct_w": 7,
+  "counterexample": {
+   "id_n": 2032,
+   "id_n+1": 2033,
+   "j_n": 2,
+   "j_n+1": 0,
+   "g_n(label->position)": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    3
+   ],
+   "g_n+1": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "w=g_n+1 g_n^-1": [
+    2,
+    3,
+    1,
+    4,
+    5,
+    6,
+    7
+   ],
+   "w_cycle": "cycle of positions 1..3 (length 3)"
+  },
+  "generated_subgroup_order": 24,
+  "is_S7": false,
+  "verdict_adjacent": "refuted",
+  "verdict_proper_subgroup": "holds: generated subgroup of order 24"
+ },
+ "c": {
+  "transitions_with_C_position_preserved": 122,
+  "not_preserved": 98,
+  "counterexample": {
+   "id_n": 2020,
+   "id_n+1": 2021,
+   "y_n": [
+    2,
+    3,
+    4,
+    12,
+    14,
+    20,
+    31
+   ],
+   "C_n": 2,
+   "j_n": 0,
+   "y_n+1": [
+    2,
+    5,
+    8,
+    12,
+    21,
+    26,
+    28
+   ],
+   "C_n+1": 5,
+   "j_n+1": 1
+  },
+  "verdict": "refuted"
+ },
+ "d": {
+  "(j_n,phi_n,h_n,cls_n)": {
+   "classes": 21,
+   "transitions": 220,
+   "D": 77,
+   "contra_classes": 11,
+   "counterexample": {
+    "key": [
+     0,
+     6,
+     3,
+     "R"
+    ],
+    "pair1": [
+     2013,
+     2014,
+     0
+    ],
+    "pair2": [
+     2020,
+     2021,
+     1
+    ]
+   },
+   "verdict": "refuted"
+  },
+  "(j_n,phi_n+1,h_n,cls_n+1)": {
+   "classes": 21,
+   "transitions": 220,
+   "D": 77,
+   "contra_classes": 11,
+   "counterexample": {
+    "key": [
+     0,
+     2,
+     3,
+     "R"
+    ],
+    "pair1": [
+     2013,
+     2014,
+     0
+    ],
+    "pair2": [
+     2020,
+     2021,
+     1
+    ]
+   },
+   "verdict": "refuted"
+  },
+  "j_n": {
+   "classes": 4,
+   "transitions": 220,
+   "D": 87,
+   "contra_classes": 3,
+   "counterexample": {
+    "key": [
+     0
+    ],
+    "pair1": [
+     2013,
+     2014,
+     0
+    ],
+    "pair2": [
+     2020,
+     2021,
+     1
+    ]
+   },
+   "verdict": "refuted"
+  }
+ }
+}

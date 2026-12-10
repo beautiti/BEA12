@@ -1,0 +1,28 @@
+# Independent re-execution of the simplex_identity pipeline on GitHub-hosted runners, inside the pinned container.
+# Trigger manually (Actions tab -> "simplex_identity reproduce" -> Run workflow). The full run takes about 1 hour.
+name: simplex_identity reproduce
+on:
+  workflow_dispatch:
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: keep the committed outputs for comparison
+        run: mkdir -p committed && cp -r simplex_identity/. committed/
+      - name: build the pinned environment
+        run: docker build -f simplex_identity/Dockerfile -t simplex-identity simplex_identity
+      - name: run the whole pipeline in the container
+        run: docker run --rm -v "$PWD":/work simplex-identity
+      - name: compare with the committed outputs
+        run: python3 -I simplex_identity/compare_reproduction.py committed simplex_identity
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simplex_identity-outputs
+          path: |
+            simplex_identity/*_output.txt
+            simplex_identity/*.csv
+            simplex_identity/certificates/
+            simplex_identity/SHA256SUMS

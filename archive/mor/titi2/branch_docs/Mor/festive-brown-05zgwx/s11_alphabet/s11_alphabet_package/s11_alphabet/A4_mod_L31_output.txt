@@ -1,0 +1,19 @@
+=== PART 1: the quotient on Delta ===
+s ~ s'  <=>  s - s' in 31*A6. For s, s' with equal sum, s - s' is in A6, so s ~ s' <=> s_i = s'_i (mod 31) for every i.
+number of classes of the affine lattice mod L31: 31^6 = 887503681
+points of Delta: 2324784 ; vertices: 7 ; classes hit: 2324778 -> the map Delta -> torus is injective except that the 7 vertices fall into ONE class (31e_i - 31e_j in L31)
+fraction of the torus covered by Delta: 2324778 / 887503681 = 0.002619
+a class with representative r in {0..30}^7, sum r = 0 mod 31 lies in Delta only if sum r = 31 (or r = 0, the vertex class);
+   the representative sums 0, 31, 62, ..., 186 are all possible, so 'wrapping' lands in Delta only on the sum-31 slice
+
+=== PART 2: one global clock d (days since 2011-03-01), 1749 events, 1748 transitions, no branches ===
+d_t = d_{t-1} + h_t on all transitions: True
+  s'_i = A_i.s + b_i(C)            [b arbitrary function of C] 
+    unknowns per coordinate: 14 ; per coordinate i=0..6 (solution?, rank, longest consistent prefix): [(False, 13, 11), (False, 13, 11), (False, 13, 11), (False, 13, 11), (False, 13, 11), (False, 13, 11), (False, 13, 11)]
+  s'_i = A_i.s + b_i(C) + g_i*h'   [+ clock step of the new event] 
+    unknowns per coordinate: 15 ; per coordinate i=0..6 (solution?, rank, longest consistent prefix): [(False, 14, 12), (False, 14, 12), (False, 14, 12), (False, 14, 12), (False, 14, 12), (False, 14, 12), (False, 14, 12)]
+  s'_i = A_i.s + b_i(C) + g_i*h' + e_i*d' [+ clock position] 
+    unknowns per coordinate: 16 ; per coordinate i=0..6 (solution?, rank, longest consistent prefix): [(False, 15, 15), (False, 15, 15), (False, 15, 15), (False, 15, 15), (False, 15, 15), (False, 15, 15), (False, 15, 15)]
+
+C-law over F_7 on the same global clock: d' mod 7 is the weekday phase, already a column in A3;
+A3 found no solution with (s, C, h, phase), so the C-law has no solution on the global clock either.

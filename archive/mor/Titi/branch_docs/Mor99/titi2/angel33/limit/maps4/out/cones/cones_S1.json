@@ -1,0 +1,45 @@
+{
+ "regime": "S1",
+ "type": "I",
+ "S_size": 15380937,
+ "transitions": 169,
+ "classes": {
+  "Tue->Tue,w=1": {
+   "label": "Tue->Tue,w=1",
+   "M": 169,
+   "affdim": 7,
+   "cone": "whole V_0"
+  }
+ },
+ "forward_online": {
+  "tested": 161,
+  "inside": 160,
+  "whole_space_cases": 160,
+  "proper_cases": 1,
+  "first_outside": {
+   "class": "Tue->Tue,w=1",
+   "id_n": 6809,
+   "id_n+1": 6810,
+   "v_n": [
+    1,
+    1,
+    -4,
+    -15,
+    4,
+    4,
+    -1,
+    10
+   ],
+   "earlier_class_steps": 8,
+   "inequalities": 12,
+   "equations": 0
+  },
+  "cand_min": 2452995,
+  "cand_max": 15380937,
+  "ctrl_inside_rate_by_shift": null,
+  "ctrl_inside_min_max_over_shifts": [
+   160,
+   161
+  ]
+ }
+}
