@@ -218,3 +218,29 @@ def in_Omega(r: str, x: Sequence[int], C: int) -> bool:
 def in_E(theta: Envelope, x: Sequence[int], C: int) -> bool:
     return (holds(theta.E2 + theta.E3, x, C) and x[0] <= theta.x1_max and x[-1] >= theta.x6_min
             and maxrun(x) <= theta.run_max and theta.sum_lo <= sum(x) <= theta.sum_hi)
+
+
+# ---------------------------------------------------------------- M2: the per-coordinate observed-value envelope (L3, SAMPLE)
+def observed_values(path) -> List[List[int]]:
+    """For each coordinate i, the sorted set of values x_i observed on the path (a property of im γ)."""
+    return [sorted({p[2][i] for p in path}) for i in range(K_CHAIN)]
+
+
+def size_M2_envelope(r: str, path, fill_holes_in: Sequence[int] = ()) -> int:
+    """|Ω_r ∩ M2_r|, M2_r = {x : x_i ∈ observed values of coordinate i}.  fill_holes_in: coordinates
+    (1-based) whose unobserved values inside [min,max] are re-admitted (corpus variant 'without holes')."""
+    N, K = REGIME_PARAMS[r]
+    obs = observed_values(path)
+    masks = []
+    for i in range(K_CHAIN):
+        a = np.zeros(N + 1, dtype=bool)
+        if (i + 1) in fill_holes_in:
+            a[obs[i][0]:obs[i][-1] + 1] = True
+        else:
+            a[obs[i]] = True
+        masks.append(a)
+    tot = 0
+    for C in range(1, K + 1):
+        A = _allowed_sets(N, K_CHAIN, C, M4[r], [1] * K_CHAIN, [N] * K_CHAIN)
+        tot += count_chains(N, K_CHAIN, [a & m for a, m in zip(A, masks)])
+    return tot

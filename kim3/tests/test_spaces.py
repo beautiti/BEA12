@@ -110,3 +110,20 @@ def test_regime_params_from_raw():
     assert data.sha256() == data.SHA256
     assert {r: (v["N"], v["K"]) for r, v in d.items()} == sp.REGIME_PARAMS
     assert sum(len(v["path"]) for v in d.values()) == 4558
+
+
+def test_M2_envelope_variants_of_the_symbol_Omega():
+    """The corpus writes |Ω_S11| for 16,211,398 and 16,222,857.  Both are Ω ∩ M2 (sample envelopes)."""
+    P = data.load()["S11"]["path"]
+    assert sp.size_M2_envelope("S11", P) == 16_211_398
+    assert sp.size_M2_envelope("S11", P, fill_holes_in=(6,)) == 16_222_857
+
+
+def test_phi_domain_gap_and_C_in_x_records():
+    """Φ(x,C) = gaps of sort(x ∪ {C}) needs 7 distinct values; on Ω_S11 it fails exactly where C ∈ x."""
+    N, K = 37, 7
+    om = sp.size_Omega("S11")
+    om_I = sp.count_states(N, K, sp.M4["S11"] + (sp.CNotIn(),))
+    assert om - om_I == 2_638_300
+    P = data.load()["S11"]["path"]
+    assert sum(1 for p in P if p[3] in p[2]) == 294
