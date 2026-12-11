@@ -1,0 +1,118 @@
+INPUT | ../analysis_scripts/stage2_formal/stage2_colex_formal.csv | sha256 fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e | OK
+INPUT | inputs/records_titi2.csv | sha256 f733cd8e52d1a2bbb6209ea464949fbabf085e5356ce3c7b46bba4672ff33926 | OK
+INPUT | inputs/06_records_full.csv | sha256 06fe0fd4a1232d451f7726f37aa5ac1aac3ecc581a7af3e4a019ebe36382859b | OK
+V001 | records in RAW | 4558 | 4558 | PASS
+V002 | records whose raw Q..y are not ascending (id, date) | [(8316, '1983-04-19', [6, 12, 13, 31, 34, 33])] | [(8316, '1983-04-19', [6, 12, 13, 31, 34, 33])] | PASS
+V003 | regime table (first date, last date, records, N_A, K) | {'S1': ('1968-09-03', '1971-11-30', 170, 39, 39), 'S2': ('1971-12-07', '1971-12-21', 3, 36, 8), 'S3': ('1972-01-04', '1982-01-12', 521, 39, 39), 'S4': ('1982-01-19', '1986-06-10', 230, 40, 40), 'S5': ('1986-06-17', '1990-11-06', 230, 42, 42), 'S6': ('1990-11-13', '1993-09-07', 147, 45, 45), 'S7': ('1993-09-14', '2000-07-04', 354, 49, 49), 'S8': ('2000-07-08', '2004-03-09', 384, 45, 45), 'S9': ('2004-03-12', '2009-02-24', 549, 34, 10), 'S10': ('2009-02-28', '2011-03-01', 221, 37, 8), 'S11': ('2011-03-05', '2026-11-07', 1749, 37, 7)} | {'S1': ('1968-09-03', '1971-11-30', 170, 39, 39), 'S2': ('1971-12-07', '1971-12-21', 3, 36, 8), 'S3': ('1972-01-04', '1982-01-12', 521, 39, 39), 'S4': ('1982-01-19', '1986-06-10', 230, 40, 40), 'S5': ('1986-06-17', '1990-11-06', 230, 42, 42), 'S6': ('1990-11-13', '1993-09-07', 147, 45, 45), 'S7': ('1993-09-14', '2000-07-04', 354, 49, 49), 'S8': ('2000-07-08', '2004-03-09', 384, 45, 45), 'S9': ('2004-03-12', '2009-02-24', 549, 34, 10), 'S10': ('2009-02-28', '2011-03-01', 221, 37, 8), 'S11': ('2011-03-05', '2026-11-07', 1749, 37, 7)} | PASS
+V004 | each regime is one contiguous run of records | True | True | PASS
+V005 | N_A and K constant inside each regime | True | True | PASS
+V006 | transitions inside regimes | 4547 | 4547 | PASS
+V007 | type II regimes (K < N_A) | ['S2', 'S9', 'S10', 'S11'] | ['S2', 'S9', 'S10', 'S11'] | PASS
+V010 | t = date.toordinal(); example 2011-03-05 | 734201 | 734201 | PASS
+V019 | Excel serial of 2011-03-05; (serial-1) mod 7 == t mod 7 for all records | (40607, 4558) | (40607, 4558) | PASS
+V011 | (t-1) mod 7 == date.weekday() (Mon=0), all records | 4558 | 4558 | PASS
+V012 | t mod 7 == (date.isoweekday() mod 7) (Sun=0), all records | 4558 | 4558 | PASS
+V013 | formula (t-5) mod 7 equals the Sun=0 weekday, records | 0 | 0 | PASS
+V014 | Z1: phi_{n+1} == phi_n + h_n (mod 7), consecutive records | 4557 | 4557 | PASS
+V015 | Z1 holds also with Mon=0 coding (shift invariance) | 4557 | 4557 | PASS
+V016 | records.csv column t == ordinal | 4558 | 4558 | PASS
+V017 | records.csv column phi == t mod 7 | 4558 | 4558 | PASS
+V018 | records.csv column wd == (t-1) mod 7 | 4558 | 4558 | PASS
+V020 | nominal / shifted transitions, all regimes | (3775, 772) | (3775, 772) | PASS
+V021 | nominal / shifted transitions, S11 | (1283, 465) | (1283, 465) | PASS
+V022 | nominal (wd_n, wd_n+1, h) triples | [(1, 1, 7, 'S1-7'), (1, 5, 4, 'S8-11'), (5, 1, 3, 'S8-11')] | [(1, 1, 7, 'S1-7'), (1, 5, 4, 'S8-11'), (5, 1, 3, 'S8-11')] | PASS
+V023 | records on Thursday (wd=3) by regime | {'S4': 4, 'S5': 9, 'S6': 5, 'S7': 23, 'S8': 1, 'S9': 34, 'S10': 11, 'S11': 164} | {'S4': 4, 'S5': 9, 'S6': 5, 'S7': 23, 'S8': 1, 'S9': 34, 'S10': 11, 'S11': 164} | PASS
+V024 | Thursday records: S1-S8 total / S9-S11 total | (42, 209) | (42, 209) | PASS
+V024a | Thursday records in S1-S8 that are on a nominal transition | 0 | 0 | PASS
+V025 | S11 step lengths {2,3,4,5,>=7} | {2: 346, 3: 737, 4: 594, 5: 64, 7: 7} | {2: 346, 3: 737, 4: 594, 5: 64, 7: 7} | PASS
+V026 | S11 distinct step lengths (hSet) | [2, 3, 4, 5, 7, 9, 11, 21, 33, 39] | [2, 3, 4, 5, 7, 9, 11, 21, 33, 39] | PASS
+V027 | Z3: records in S6-S11 / records on a festival (version B, pyluach 2.3.0) | (3404, 0) | (3404, 0) | PASS
+V028 | week(t)=t-((wd+2)%7) == t-((phi+1)%7) (canonical form), all records | True | True | PASS
+V029 | week start is a Saturday, all records | True | True | PASS
+V030 | S11 Hebrew weeks: total, sizes | (806, {1: 7, 2: 655, 3: 144}) | (806, {1: 7, 2: 655, 3: 144}) | PASS
+V031 | S11 consecutive pairs where Sat-week and Tue-week disagree on same-week | 1561 | 1561 | PASS
+V032 | canonical class == records.csv cls, all records | 4558 | 4558 | PASS
+V033 | canonical class regular/replaced/added, all | (4163, 198, 197) | (4163, 198, 197) | PASS
+V034 | canonical class regular/replaced/added, S11 | (1517, 82, 150) | (1517, 82, 150) | PASS
+V035 | comp1 regular/replaced/added, all | (4163, 197, 198) | (4163, 197, 198) | PASS
+V036 | comp1 regular/replaced/added, S11 | (1517, 88, 144) | (1517, 88, 144) | PASS
+V037 | records where comp1 != canonical: all, S11 | (33, 22) | (33, 22) | PASS
+V038 | 06_records_full cls == comp1 on S11 | 1749 | 1749 | PASS
+V039 | 06_records_full phi == t mod 7 on S11 | 1749 | 1749 | PASS
+V040 | nominal transitions that are regular->regular, all | 3775 | 3775 | PASS
+V041 | shifted: touching replaced/added, regular->regular skip (all) | (760, 12) | (760, 12) | PASS
+V042 | skips by family: S1-S7 with h>7, S8-S11 with h>4 | (4, 8) | (4, 8) | PASS
+V043 | S11 shifted: touching, skip | (460, 5) | (460, 5) | PASS
+V044 | S11 shifted split by comp1 class of n+1 (regular, added, replaced) | (233, 144, 88) | (233, 144, 88) | PASS
+V045 | annual period records by regime | {'S1': 170, 'S2': 3, 'S3': 521, 'S4': 230, 'S5': 230, 'S6': 147, 'S7': 309} | {'S1': 170, 'S2': 3, 'S3': 521, 'S4': 230, 'S5': 230, 'S6': 147, 'S7': 309} | PASS
+V046 | counter period: records of S7 / total | (45, 2948) | (45, 2948) | PASS
+V047 | counter period: id == n - 575 | 2948 | 2948 | PASS
+V048 | annual period: id == 100*(yy)+ord: matches of 1610; mismatching ids (first,last,count) | (1598, ((9541, '1995-10-12'), (9552, '1995-12-26'), 12)) | (1598, ((9541, '1995-10-12'), (9552, '1995-12-26'), 12)) | PASS
+V049 | annual period: within-year id gaps (id 9540 missing) | [(9539, 9541)] | [(9539, 9541)] | PASS
+V050 | Jan-1 events (year change between consecutive annual-period records) | 31 | 31 | PASS
+V051 | regime changes | 10 | 10 | PASS
+V052 | breaks (h>=14 S1-S7, h>=7 S8-S11, inside regime) | 15 | 15 | PASS
+V053 | time blocks by breaks only (whole system) = breaks+1 | 16 | 16 | PASS
+V054 | combined segments (regime change or break) = 10+15+1 | 26 | 26 | PASS
+V055 | combined segments per regime | {'S1': 1, 'S2': 1, 'S3': 3, 'S4': 2, 'S5': 1, 'S6': 2, 'S7': 2, 'S8': 2, 'S9': 3, 'S10': 1, 'S11': 8} | {'S1': 1, 'S2': 1, 'S3': 3, 'S4': 2, 'S5': 1, 'S6': 2, 'S7': 2, 'S8': 2, 'S9': 3, 'S10': 1, 'S11': 8} | PASS
+V056 | S11 break transitions (index inside S11) and h | [(1000, 39), (1001, 7), (1049, 33), (1394, 21), (1585, 9), (1586, 7), (1668, 11)] | [(1000, 39), (1001, 7), (1049, 33), (1394, 21), (1585, 9), (1586, 7), (1668, 11)] | PASS
+V057 | S11 memory block sizes (sorted) | [1, 1, 48, 80, 82, 191, 345, 1001] | [1, 1, 48, 80, 82, 191, 345, 1001] | PASS
+V058 | S11 transitions inside block / crossing | (1741, 7) | (1741, 7) | PASS
+V059 | S11 single-record blocks (dates) | ['2020-04-25', '2025-06-21'] | ['2020-04-25', '2025-06-21'] | PASS
+V060 | beta_0 of S11 path cut at breaks = number of blocks | 8 | 8 | PASS
+V070 | M1: k <= x_k <= N_A-6+k, all records | 4558 | 4558 | PASS
+V071 | M3: 1 <= C <= K, all records | 4558 | 4558 | PASS
+TABLE-M2 | S1 | x1:1-24\[17, 18, 20, 21, 22, 23] ; x2:2-28\[23, 27] ; x3:5-31\[29] ; x4:7-37\[8, 10, 36] ; x5:11-38\[13, 14, 15] ; x6:17-39\[18, 19, 20, 23] ; C:1-39\[37]
+TABLE-M2 | S2 | x1:2-22\[3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] ; x2:16-23\[17, 19, 20, 21, 22] ; x3:21-28\[22, 24, 25, 26, 27] ; x4:24-32\[25, 26, 27, 28, 30, 31] ; x5:28-34\[29, 30, 31, 33] ; x6:34-36\[35] ; C:1-8\[2, 3, 4, 5, 7]
+TABLE-M2 | S3 | x1:1-22\[] ; x2:2-32\[27, 29, 31] ; x3:3-33\[] ; x4:6-37\[] ; x5:10-38\[13] ; x6:16-39\[17] ; C:1-39\[]
+TABLE-M2 | S4 | x1:1-25\[20, 22, 23] ; x2:2-33\[24, 28, 30, 31, 32] ; x3:5-36\[30, 35] ; x4:10-38\[] ; x5:12-39\[14] ; x6:21-40\[24] ; C:1-40\[]
+TABLE-M2 | S5 | x1:1-31\[24, 27, 28, 30] ; x2:3-33\[28, 32] ; x3:4-36\[34] ; x4:7-40\[9, 39] ; x5:13-41\[] ; x6:16-42\[17, 18, 22] ; C:1-42\[]
+TABLE-M2 | S6 | x1:1-22\[16, 18, 19] ; x2:3-29\[21, 28] ; x3:4-37\[6, 35] ; x4:9-43\[11, 12, 41] ; x5:12-44\[13, 14, 15, 17] ; x6:17-45\[18, 19, 20, 21, 22, 23, 24, 25] ; C:1-45\[9, 14, 43]
+TABLE-M2 | S7 | x1:1-29\[24, 26] ; x2:2-37\[32, 34] ; x3:4-44\[39, 40, 41] ; x4:7-46\[8, 9, 11] ; x5:15-48\[18] ; x6:20-49\[21] ; C:1-49\[]
+TABLE-M2 | S8 | x1:1-25\[23, 24] ; x2:2-37\[27, 29, 34, 36] ; x3:3-38\[37] ; x4:8-40\[10] ; x5:10-44\[11, 12, 13, 14] ; x6:16-45\[18, 21, 22, 23] ; C:1-45\[]
+TABLE-M2 | S9 | x1:1-20\[18] ; x2:2-28\[25, 27] ; x3:3-29\[] ; x4:5-32\[9] ; x5:7-33\[8, 9] ; x6:13-34\[14, 15] ; C:1-10\[]
+TABLE-M2 | S10 | x1:1-21\[17] ; x2:2-27\[25, 26] ; x3:4-31\[] ; x4:7-35\[] ; x5:10-36\[11, 13, 14] ; x6:14-37\[15, 16, 17, 18, 22] ; C:1-8\[]
+TABLE-M2 | S11 | x1:1-24\[] ; x2:2-32\[29, 30, 31] ; x3:3-34\[] ; x4:4-35\[] ; x5:7-36\[8] ; x6:11-37\[12, 14] ; C:1-7\[]
+V072 | S11 observed ranges and holes (x1..x6, C) | [(1, 24, []), (2, 32, [29, 30, 31]), (3, 34, []), (4, 35, []), (7, 36, [8]), (11, 37, [12, 14]), (1, 7, [])] | [(1, 24, []), (2, 32, [29, 30, 31]), (3, 34, []), (4, 35, []), (7, 36, [8]), (11, 37, [12, 14]), (1, 7, [])] | PASS
+V073 | S11 values unseen inside LAW range (titi2 p2 2C definition) | [[25, 26, 27, 28, 29, 30, 31, 32], [29, 30, 31, 33], [], [], [5, 6, 8], [6, 7, 8, 9, 10, 12, 14]] | [[25, 26, 27, 28, 29, 30, 31, 32], [29, 30, 31, 33], [], [], [5, 6, 8], [6, 7, 8, 9, 10, 12, 14]] | PASS
+V074 | distinct x per regime | {'S1': 170, 'S2': 3, 'S3': 520, 'S4': 230, 'S5': 230, 'S6': 147, 'S7': 354, 'S8': 384, 'S9': 548, 'S10': 220, 'S11': 1749} | {'S1': 170, 'S2': 3, 'S3': 520, 'S4': 230, 'S5': 230, 'S6': 147, 'S7': 354, 'S8': 384, 'S9': 548, 'S10': 220, 'S11': 1749} | PASS
+V075 | distinct x whole system; x shared between regimes | (4553, [((1, 11, 15, 16, 23, 32), ['S11', 'S3']), ((10, 21, 28, 30, 31, 35), ['S11', 'S8'])]) | (4553, [((1, 11, 15, 16, 23, 32), ['S11', 'S3']), ((10, 21, 28, 30, 31, 35), ['S11', 'S8'])]) | PASS
+V076 | smallest k with C <= x_k in every record (S2,S9,S10,S11) | {'S2': 2, 'S9': 5, 'S10': 4, 'S11': 4} | {'S2': 2, 'S9': 5, 'S10': 4, 'S11': 4} | PASS
+V077 | S9: records with C > x4 (id, date) | [(2006, '2009-02-05'), (2007, '2009-02-07')] | [(2006, '2009-02-05'), (2007, '2009-02-07')] | PASS
+V078 | type I regimes: records with C in x | 0 | 0 | PASS
+V079 | coincidences C in x (S2,S9,S10,S11) | {'S2': 1, 'S9': 95, 'S10': 54, 'S11': 294} | {'S2': 1, 'S9': 95, 'S10': 54, 'S11': 294} | PASS
+V080 | S11: j distribution; records with C == x4 | ({0: 1073, 1: 526, 2: 126, 3: 24}, 2) | ({0: 1073, 1: 526, 2: 126, 3: 24}, 2) | PASS
+V081 | |D_S11| = 7*binom(37,6) | 16273488 | 16273488 | PASS
+V082 | |D_S11 after M4| | 16263286 | 16263286 | PASS
+V083 | x-part of S11 after M1-M2 (with x6 holes) | 2317180 | 2317180 | PASS
+V084 | |Omega_S11| (M1-M4, x6 holes {12,14}) | 16211398 | 16211398 | PASS
+V085 | |Omega_S11| without x6 holes | 16222857 | 16222857 | PASS
+V086 | |D_dup| before M4 = 7*binom(36,5) | (2638944, 2638944) | (2638944, 2638944) | PASS
+V087 | |D_dup| after M4 (C in x1..x4) | 2638300 | 2638300 | PASS
+V088 | |ImPhi| = binom(37,7)-binom(30,7)+|D_dup| (before M4) | 10898616 | 10898616 | PASS
+V089 | |Phi(D_S11 after M4)| = binom(37,7)-binom(30,7)+|D_dup after M4| | 10897972 | 10897972 | PASS
+V090 | lattice points of 36*Delta_7 = binom(43,7); L(31)=binom(37,6) | (32224114, 2324784) | (32224114, 2324784) | PASS
+V091 | log2|Omega_S11|, 1741*log2|Omega_S11|, 1741*log2 7 | (23.9505, 41698, 4888) | (23.9505, 41698, 4888) | PASS
+V092 | f-vector Euler characteristic 79-465+1224-1775+1476-665+128 | 2 | 2 | PASS
+V093 | Fac1..Fac7 sizes sum 8+1+50+31+7+19+12 | 128 | 128 | PASS
+V100 | example 2011-03-05: x, C, g, y, m, j, rank, z | ('2011-03-05', (2, 17, 19, 21, 26, 31), 6, (1, 14, 1, 1, 4, 4, 6), [2, 6, 17, 19, 21, 26, 31], (1, 4, 11, 2, 2, 5, 5, 6), 1, 652687, 4568814) | ('2011-03-05', (2, 17, 19, 21, 26, 31), 6, (1, 14, 1, 1, 4, 4, 6), [2, 6, 17, 19, 21, 26, 31], (1, 4, 11, 2, 2, 5, 5, 6), 1, 652687, 4568814) | PASS
+V101 | S1: sum g = N_A-6, all records | 4558 | 4558 | PASS
+V102 | S2: sum m = N_A-1, all records | 4558 | 4558 | PASS
+V103 | S3: sum dg = 0 and sum dm = 0, transitions inside regimes | 4547 | 4547 | PASS
+V104 | S4: z mod K == C-1, all records | 4558 | 4558 | PASS
+V105 | S4: dC == dz (mod K), transitions inside regimes | 4547 | 4547 | PASS
+V106 | records.csv rank and z agree with recomputation | 4558 | 4558 | PASS
+V107 | Y2: first record of each new regime satisfies M1, M3, M4 of the new regime | 10 | 10 | PASS
+V110 | S11 all pairs: count, expansions (|dy|_1 > |dx|_1+|dC|) | (1528626, 0) | (1528626, 0) | PASS
+V111 | S11 all pairs with same j: count, isometric | (721354, 721354) | (721354, 721354) | PASS
+V112 | S11 consecutive pairs with same j: count, isometric | (829, 829) | (829, 829) | PASS
+V113 | S11 in-block steps: j preserved / j changed | (np.int64(828), np.int64(913)) | (828, 913) | PASS
+V114 | S11 graph edges on 1748 / on 1741 in-block (j, C, class, (j,class), wd) | {'j': (15, 15), 'C': (49, 49), 'class': (7, 7), '(j,class)': (57, 57), 'wd': (18, 16)} | {'j': (15, 15), 'C': (49, 49), 'class': (7, 7), '(j,class)': (57, 57), 'wd': (18, 16)} | PASS
+V115 | j-graph: edge 3->3 present | False | False | PASS
+V120 | S11: records violating (rank mod 7)+1 <= x4 ; violating (z mod 7)+1 <= x4 | ([('2014-05-10', 2580), ('2024-03-12', 3671)], 0) | ([('2014-05-10', 2580), ('2024-03-12', 3671)], 0) | PASS
+V121 | mu counterexample: (x,C) in Omega_S11, mu(x,C), mu(x,C) in Omega_S11 | (True, (1, 2, 3, 4, 36, 37), 7, False) | (True, (1, 2, 3, 4, 36, 37), 7, False) | PASS
+V122 | x6 hole example (1,2,3,4,7,12),C=1: in ranges of M2 except hole; M4 | (True, True, True) | (True, True, True) | PASS
+V123 | type I: z = K*rank+C-1 misses values (example S3, N_A=K=39): |D| vs K*binom | (107666559, 127242297) | (107666559, 127242297) | PASS
+V124 | vol(31*Delta_6) = 31^6/6! (exact rational) | 887503681/720 | 887503681/720 | PASS
+V125 | Ehrhart L(t)=binom(t+6,6): L(31) | 2324784 | 2324784 | PASS
+SUMMARY | failures | 0
