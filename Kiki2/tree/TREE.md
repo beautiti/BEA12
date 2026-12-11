@@ -174,7 +174,7 @@
         - [Mor:kim3/sat.py](https://github.com/beautiti/Mor/blob/da02014415dd3b9acdcf787dd14f2e66f76bf9d2/kim3/sat.py) — ✍️ לא · קיים בענף חי · בשתי הרשימות
         - 🔵 בקרה: הרצה מוקדמת של אותה חבילה: 34 עברו
           - [Mor:kim3/tests/RESULTS.txt](https://github.com/beautiti/Mor/blob/da02014415dd3b9acdcf787dd14f2e66f76bf9d2/kim3/tests/RESULTS.txt) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · רשימת הסוכן
-  - **ג. לפי קטע, S1..S11 (05_mealy: קלט לוח (day, h), כל קטע לחוד)**
+  - **ג. לפי קטע, S1..S11 (05_mealy: קלט לוח (day, h), כל קטע לחוד, עם איפוס ל-q₀ בתחילת כל בלוק: 05_mealy.py שורות 1 ו-36)**
     - 🟢 ממצא חיובי: S2: ‏k = 2 SAT. המינימום המדויק הוא 2 מצבים (2 פלטים)
       - [Mor:angel33/limit/computations/05_mealy_S2.out](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor99/_history/081abbd5b768_angel33_package.zip) · [Mor:angel33/limit/computations/05_mealy_S2.out](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor99/_history/1c3cab2a5b30_angel33_package.zip) (+23 מיקומים) — ✍️ לא · קיים בענף חי · בשתי הרשימות
       - [Mor:angel33/limit/computations/05_mealy.py](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor99/_history/081abbd5b768_angel33_package.zip) · [Mor:angel33/limit/computations/05_mealy.py](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor99/_history/1c3cab2a5b30_angel33_package.zip) (+23 מיקומים) — ✍️ לא · קיים בענף חי · בשתי הרשימות
