@@ -1,0 +1,109 @@
+
+=== ALL .py blobs, all history, both repos: 1353 distinct .py blobs
+  parse ok: 1338  syntax errors: 15
+  input-class combination (what data the code reads):
+      330  NONE
+      308  META
+      278  RAW+RAWDER
+      152  META+RAWDER
+      134  RAWDER
+       85  RAW
+       44  META+RAW
+       20  META+RAW+RAWDER
+        2  META+RAWDER+SOLVER
+  scripts that read raw or raw-derived records: 715
+  scripts that read ONLY repository meta (claims/ledgers/registries), never records: 308
+  scripts with no resolvable data literal: 330
+  scripts calling a SAT/PB/graph/CAS API: 25  ([('pysat', 12), ('Solver', 10), ('sympy', 10), ('IDPool', 9), ('Cadical153', 4), ('Minisat22', 1)])
+    of which read records (RAW/RAWDER): 19
+  K=machine_states     123 scripts; reading records 64; meta-only 32
+  K=fiber_radius       796 scripts; reading records 498; meta-only 129
+  K=automaton_base      56 scripts; reading records 19; meta-only 8
+  number of K-meanings co-occurring in one script: {0: 473, 1: 794, 2: 77, 3: 9}
+
+=== the 1,086 .py of scan_v2_objects (026b65c): 1088 distinct .py blobs
+  parse ok: 1088  syntax errors: 0
+  input-class combination (what data the code reads):
+      274  RAW+RAWDER
+      234  NONE
+      182  META
+      143  META+RAWDER
+      124  RAWDER
+       76  RAW
+       38  META+RAW
+       15  META+RAW+RAWDER
+        2  META+RAWDER+SOLVER
+  scripts that read raw or raw-derived records: 672
+  scripts that read ONLY repository meta (claims/ledgers/registries), never records: 182
+  scripts with no resolvable data literal: 234
+  scripts calling a SAT/PB/graph/CAS API: 23  ([('pysat', 11), ('sympy', 10), ('Solver', 9), ('IDPool', 9), ('Cadical153', 4)])
+    of which read records (RAW/RAWDER): 19
+  K=machine_states     104 scripts; reading records 61; meta-only 23
+  K=fiber_radius       718 scripts; reading records 481; meta-only 83
+  K=automaton_base      46 scripts; reading records 19; meta-only 4
+  number of K-meanings co-occurring in one script: {0: 303, 1: 710, 2: 67, 3: 8}
+
+=== scan_v2 .py touching Q1: 421 distinct .py blobs
+  parse ok: 421  syntax errors: 0
+  input-class combination (what data the code reads):
+       89  META
+       89  META+RAWDER
+       79  RAW+RAWDER
+       78  NONE
+       43  RAWDER
+       17  META+RAW
+       17  RAW
+        7  META+RAW+RAWDER
+        2  META+RAWDER+SOLVER
+  scripts that read raw or raw-derived records: 254
+  scripts that read ONLY repository meta (claims/ledgers/registries), never records: 89
+  scripts with no resolvable data literal: 78
+  scripts calling a SAT/PB/graph/CAS API: 14  ([('pysat', 11), ('IDPool', 9), ('Solver', 8), ('Cadical153', 4), ('sympy', 2)])
+    of which read records (RAW/RAWDER): 10
+  K=machine_states      70 scripts; reading records 37; meta-only 20
+  K=fiber_radius       275 scripts; reading records 165; meta-only 53
+  K=automaton_base      18 scripts; reading records 8; meta-only 0
+  number of K-meanings co-occurring in one script: {0: 107, 1: 271, 2: 37, 3: 6}
+
+=== scan_v2 .py touching Q2: 805 distinct .py blobs
+  parse ok: 805  syntax errors: 0
+  input-class combination (what data the code reads):
+      255  RAW+RAWDER
+      156  NONE
+      106  META
+       97  META+RAWDER
+       93  RAWDER
+       57  RAW
+       28  META+RAW
+       12  META+RAW+RAWDER
+        1  META+RAWDER+SOLVER
+  scripts that read raw or raw-derived records: 543
+  scripts that read ONLY repository meta (claims/ledgers/registries), never records: 106
+  scripts with no resolvable data literal: 156
+  scripts calling a SAT/PB/graph/CAS API: 18  ([('sympy', 10), ('pysat', 8), ('Solver', 6), ('IDPool', 6), ('Cadical153', 2)])
+    of which read records (RAW/RAWDER): 15
+  K=machine_states      90 scripts; reading records 51; meta-only 21
+  K=fiber_radius       604 scripts; reading records 423; meta-only 63
+  K=automaton_base      41 scripts; reading records 18; meta-only 1
+  number of K-meanings co-occurring in one script: {0: 147, 1: 589, 2: 61, 3: 8}
+
+=== scan_v2 .py touching Q3: 1016 distinct .py blobs
+  parse ok: 1016  syntax errors: 0
+  input-class combination (what data the code reads):
+      270  RAW+RAWDER
+      217  NONE
+      164  META
+      126  META+RAWDER
+      117  RAWDER
+       71  RAW
+       36  META+RAW
+       15  META+RAW+RAWDER
+  scripts that read raw or raw-derived records: 635
+  scripts that read ONLY repository meta (claims/ledgers/registries), never records: 164
+  scripts with no resolvable data literal: 217
+  scripts calling a SAT/PB/graph/CAS API: 18  ([('sympy', 10), ('Solver', 6), ('pysat', 6), ('IDPool', 4), ('Cadical153', 2)])
+    of which read records (RAW/RAWDER): 14
+  K=machine_states      86 scripts; reading records 47; meta-only 21
+  K=fiber_radius       694 scripts; reading records 473; meta-only 77
+  K=automaton_base      45 scripts; reading records 19; meta-only 4
+  number of K-meanings co-occurring in one script: {0: 270, 1: 675, 2: 63, 3: 8}

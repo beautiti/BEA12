@@ -1,0 +1,46 @@
+signature	distinct_runs	max_K_UNSAT	min_K_SAT	planted	any_live_blob	blobs
+- **כתבתי ששבירת הסימטריה היא מה שאיפשר להכריע את K=*. זה הופרך בריצה שלי:** בלי שבירת סימטריה, CaDiCaL מכריע	1	13	None	0	1	a049117914,fb391c85c3
+- ‏v2 full ב־K=* רשום	1	None	None	0	1	a22b36ee51
+05_mealy segment S1 reset=q0 input=(dow,h) [blocks 1, output steps 169, inputs 1, output alphabet 38]	14	14	None	0	1	7120c7b946,877a7b960c,cd02592fee
+05_mealy segment S10 reset=q0 input=(dow,h) [blocks 1, output steps 220, inputs 8, output alphabet 8]	13	13	None	0	1	3aa326355e,f8ad5c1524
+05_mealy segment S11 reset=q0 input=(dow,h) [blocks 6, output steps 1741, inputs 15, output alphabet 7]	20	20	None	0	1	44b4823458
+05_mealy segment S2 reset=q0 input=(dow,h) [blocks 1, output steps 2, inputs 1, output alphabet 2]	2	1	2	0	1	90268aebcf
+05_mealy segment S3 reset=q0 input=(dow,h) [blocks 3, output steps 518, inputs 1, output alphabet 39]	20	20	None	0	1	9641ce1b26
+05_mealy segment S4 reset=q0 input=(dow,h) [blocks 2, output steps 228, inputs 11, output alphabet 40]	20	20	None	0	1	d4f6673491
+05_mealy segment S5 reset=q0 input=(dow,h) [blocks 2, output steps 228, inputs 11, output alphabet 42]	20	20	None	0	1	89dee87d33
+05_mealy segment S6 reset=q0 input=(dow,h) [blocks 2, output steps 145, inputs 10, output alphabet 42]	20	20	None	0	1	d8ef1c33f7
+05_mealy segment S7 reset=q0 input=(dow,h) [blocks 3, output steps 351, inputs 10, output alphabet 49]	13	13	None	0	1	2083aa1532,b26b2f6462,e6a577b5a3
+05_mealy segment S8 reset=q0 input=(dow,h) [blocks 2, output steps 382, inputs 10, output alphabet 45]	11	11	None	0	1	a1e67f20bc,cd8b037519,e020b210c7
+05_mealy segment S9 reset=q0 input=(dow,h) [blocks 3, output steps 546, inputs 13, output alphabet 10]	12	12	None	0	1	499ff06415,a1c50e5921,e7fd303a94
+2	K02	אוטומטים	ביקורת שיטה: מכונה שתולה	c8_control_out.txt	angel/Tomi1/computations	פלט / לוג	c8_control.py	כמו בקוד	בכל 3 המצבים: K=*	1	2	None	0	1	91e515d42b
+>= 31  בקידוד reset=q0     (גם K=*	1	30	None	0	1	7b45a822a7
+S11 planted 3-state machine: K=*	2	2	3	0	1	380a06f88b
+S11_free planted (block-dependent start): K=*	2	2	3	0	1	380a06f88b
+S11_reset planted 3-state machine: K=*	2	2	3	0	1	380a06f88b
+freestart_v0 K=* sb=off constr=off: blocks=8 constrained_steps=1741 symbols=16	1	13	None	0	1	0766e41721
+freestart_v0 K=* sb=on constr=off: blocks=8 constrained_steps=1741 symbols=16	1	13	None	0	1	0766e41721
+freestart_v2 K=* sb=off constr=off: blocks=8 constrained_steps=1741 symbols=17	1	13	None	0	1	0766e41721
+freestart_v2 K=* sb=on constr=off: blocks=8 constrained_steps=1741 symbols=17	1	13	None	0	1	0766e41721
+label	1	None	None	0	1	086e72bb97
+reset_v0 K=* sb=on constr=off: blocks=8 block_starts=[0, 1001, 1002, 1050, 1395, 1586, 1587, 1669] constrained_steps=1741 symbols=16	1	13	None	0	1	0766e41721
+reset_v2 K=* sb=on constr=off: blocks=8 block_starts=[0, 1001, 1002, 1050, 1395, 1586, 1587, 1669] constrained_steps=1741 symbols=17	1	13	None	0	1	0766e41721
+v0 K=* reset=free gaps(h>7) sb=on planted=False: blocks=6 steps=1743 symbols=17	1	13	None	0	1	d56a9ef19e
+v0 K=* reset=free gaps(h>=7) sb=on planted=False: blocks=8 steps=1741 symbols=16	3	16	None	0	1	255852fecf,44aba2d6db,571a24e86c,b5a8bdd2de
+v0 K=* reset=free gaps(h>=7) sb=on planted=True: blocks=8 steps=1741 symbols=16	2	2	3	1	1	d56a9ef19e
+v0 K=* reset=free gaps(h>=7):	1	None	None	0	1	571a24e86c,b5a8bdd2de
+v0 K=* reset=q0 gaps(h>7) sb=on planted=False: blocks=6 steps=1743 symbols=17	1	13	None	0	1	d56a9ef19e
+v0 K=* reset=q0 gaps(h>=7) sb=on planted=False: blocks=8 steps=1741 symbols=16	1	30	None	0	1	d56a9ef19e
+v0 K=* reset=q0 gaps(h>=7) sb=on planted=True: blocks=8 steps=1741 symbols=16	2	2	3	1	1	d56a9ef19e
+v2 K=* reset=free gaps(h>7) sb=on planted=False: blocks=6 steps=1743 symbols=18	1	13	None	0	1	d56a9ef19e
+v2 K=* reset=free gaps(h>=7) sb=on planted=False: blocks=8 steps=1741 symbols=17	4	17	None	0	1	255852fecf,44aba2d6db,571a24e86c,b5a8bdd2de
+v2 K=* reset=free gaps(h>=7) sb=on planted=True: blocks=8 steps=1741 symbols=17	2	2	3	1	1	d56a9ef19e
+v2 K=* reset=q0 gaps(h>7) sb=on planted=False: blocks=6 steps=1743 symbols=18	1	13	None	0	1	d56a9ef19e
+v2 K=* reset=q0 gaps(h>=7) sb=on planted=False: blocks=8 steps=1741 symbols=17	1	30	None	0	1	d56a9ef19e
+v2 K=* reset=q0 gaps(h>=7) sb=on planted=True: blocks=8 steps=1741 symbols=17	2	2	3	1	1	d56a9ef19e
+variant=v0 K=* split=False symbols=22 steps_constrained=1748   result=	5	17	None	0	1	19acb98131,ccdcf63a5f,df696748e8
+variant=v0 K=* split=True symbols=22 steps_constrained=1400   result=	5	17	None	0	1	009268333d,839d70d211,a05100b6ce
+variant=v2 K=* flag=full result=	1	None	None	0	1	9989334e9a
+variant=v2 K=* split=False symbols=23 steps_constrained=1748   result=	16	16	None	0	1	65998488b4,9989334e9a,ae2ff26339
+variant=v2 K=* split=True symbols=23 steps_constrained=1400   result=	17	17	None	0	1	616948e067,89010413d9,8ad13e09e9
+| 2 | K02 | c8_control_out.txt | Tomi1/computations | פלט / לוג | c8_control.py | כמו בקוד | בכל 3 המצבים: K=*	1	2	None	0	1	4cb31cb70f
+| דוח המבקר (1.12) §א.1 | ‏v0	1	13	None	0	1	dd04dbcad8
