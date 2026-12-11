@@ -4,13 +4,27 @@
 
 **סוגי הצמתים:**
 
-🟢 ממצא חיובי · 🔴 הפרכה · 🟠 חסם · ⚪ לא הוכרע · ⚫ נקטע, אין תוצאה · 🔵 בקרה · ✅ אימות · 🧰 כלי
+📐 הגדרה · 🟢 ממצא חיובי · 🔴 הפרכה · 🟠 חסם · ⚪ לא הוכרע · ⚫ נקטע, אין תוצאה · 🔵 בקרה · ✅ אימות · 🧰 כלי
+
+**הענפים:** א. הגדרות המכונה · ב. Mealy על S11 (ב1 בלי איפוס, ב2 איפוס ל-q₀, ב3 התחלה חופשית, ב4 חסמי קליקה, ב5 בקרות) · ג. לפי קטע · ד. המערכת כולה · ה. מצבי סיכום · ו. אוטומט בבסיס k (כולל investigation6 ו-7) · ז. עומק זיכרון וטבלת δ מפורשת · ח. ענף פתוח (קלט עם x_n או H_n) · ט. מודלים מתחרים · י. כלים · ובסוף: טבלת חסמים
 
 **ליד כל ראיה:** לינק לחיץ, חתימה ✍️, מצב הקובץ (קיים בענף חי / נמחק ונשמר בהיסטוריה / שוחזר / נוצר מחדש), ומאיזו רשימה הוא הגיע.
 
 - **שורש: כמה מצבי מכונה (K) נדרשים כדי לייצר את רצף הרשומות?**
-  - **א. מכונת Mealy על S11: קלט לוח, פלט C_{n+1} (1,749 רשומות, 1,748 מעברים)**
-    - **א1. בלי איפוס: ריצה אחת על כל הקטע**
+  - **א. הגדרות המכונה (מה בדיוק נשאל)**
+    - 📐 הגדרה: SYSTEM_MAP_FORMAL.md (Mor99, ענף titi2): שורה 102: ‏q_{n+1} = δ_A(q_n, σ^A_n), ‏s_{n+1} = λ_A(q_n, σ^A_n). "יחד הם הפירוק של Θ"
+      - [Mor99:angel33/formal_map/SYSTEM_MAP_FORMAL.md](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/angel33/formal_map/SYSTEM_MAP_FORMAL.md) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
+    - 📐 הגדרה: שורה 331: חוק AP1, איפוס הוא פונקציה של הזמן בלבד. אירועים: חילוף משטר (10), ‏1 בינואר (31), שבוע (כל שבוע), הפסקה h ≥ 7 ב-S8–S11 או h ≥ 14 ב-S1–S7 (15)
+      - [Mor99:angel33/formal_map/SYSTEM_MAP_FORMAL.md](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/angel33/formal_map/SYSTEM_MAP_FORMAL.md) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
+    - 📐 הגדרה: שורה 344: הגדרה 9.1, ‏H_n = (ρ_beg(n), …, ρ_n). ‏שורה 346: חוק DN1, ‏s_{n+1} = Θ(H_n, t_{n+1}). שורה 350: "הצורה המפורשת של Θ לא נקבעה במסמך הזה"
+      - [Mor99:angel33/formal_map/SYSTEM_MAP_FORMAL.md](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/angel33/formal_map/SYSTEM_MAP_FORMAL.md) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
+    - 📐 הגדרה: 06_LAWS_DEFINITIONS_S.md שורה 899: בדיקה A1 נכשלת כאשר "האיפוס מתעלם מ-ρ_beg ∈ H_n". כלומר מצב ההתחלה של בלוק תלוי ברשומה הראשונה שלו, ולא רק ב-q₀
+      - [Mor:robot/06_LAWS_DEFINITIONS_S.md](https://github.com/beautiti/Mor/blob/60bcacd365e300cf4b02a374beec00700d587b51/robot/06_LAWS_DEFINITIONS_S.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+    - ⚪ לא הוכרע: הכרעה שמחכה לך (לפי הטקסט שהדבקת, 14:ה-1): האם להוסיף לעיקרון 8 "מצב ההתחלה של בלוק הוא פונקציה של ρ_beg". מסמכים 10, 13, 14 לא נמצאו במאגרים; ההגדרה עצמה נמצאה בשורה 899 שלמעלה
+    - 📐 הגדרה: DEFINITIONS_KIM2.md (ענף Kim2) שורות 191, 273, 334: ‏Π קיים כמפה רב-ערכית. מה שחסר הוא פונקציונל הבחירה Ψ_Θ (w_k, ‏λ), שאינו מכויל. בשורה 334: ב-S3 יש מצב עם שני עוקבים, ולכן אין f חד-ערכית על המצב לבדו
+      - [Mor:DEFINITIONS_KIM2.md](https://github.com/beautiti/Mor/blob/73d61739402a7719410377cf828ff70824dd9266/DEFINITIONS_KIM2.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+  - **ב. מכונת Mealy על S11: קלט לוח, פלט C_{n+1} (1,749 רשומות, 1,748 מעברים)**
+    - **ב1. בלי איפוס: ריצה אחת על כל הקטע**
       - ⚪ לא הוכרע: T4 המקורי (Z3, אימון על 1,400 צעדים): k = 1..12 UNSAT; ‏k = 13 "unknown" אחרי 1,218 שניות. המינימום לא נקבע
         - [Mor:step1749_rebuild/out_T4_mealy.txt](https://github.com/beautiti/Mor/blob/e3b589d015dc884800f0bcbaf3ff3f61d9aec1c9/step1749_rebuild/out_T4_mealy.txt) · [Mor99:three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__fix-dynamic-system-state-1749-lbkkhg/files/step1749_rebuild/out_T4_mealy.txt](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__fix-dynamic-system-state-1749-lbkkhg/files/step1749_rebuild/out_T4_mealy.txt) — ✍️ sha256 · קיים בענף חי · בשתי הרשימות
         - [Mor:step1749_rebuild/T4_mealy.py](https://github.com/beautiti/Mor/blob/1302f639a2fcabfe027a5cca685baf9aabae565d/step1749_rebuild/T4_mealy.py) · [Mor99:three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__fix-dynamic-system-state-1749-lbkkhg/files/step1749_rebuild/T4_mealy.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__fix-dynamic-system-state-1749-lbkkhg/files/step1749_rebuild/T4_mealy.py) — ✍️ sha256 · קיים בענף חי · בשתי הרשימות
@@ -54,7 +68,7 @@
         - ⚫ נקטע, אין תוצאה: שני קובצי gz קטועים (metonic cnf, ‏year_kind drat): צילום באמצע כתיבה. הגרסאות המלאות נמצאות בצומת שמעל
           - [Mor:k13_B_metonic_year_v2_full_constr-on_sb-on_cadical153.cnf](https://github.com/beautiti/Mor/blob/547b082c82ea49fc90a6edfe49ce89a9a1b9c4d1/unified_units/CAL_params/k13_B_metonic_year_v2_full_constr-on_sb-on_cadical153.cnf.gz) — ✍️ לא · קיים בענף חי · רשימת הסוכן
           - [Mor:k13_B_year_kind_v2_full_constr-on_sb-on_cadical153.drat](https://github.com/beautiti/Mor/blob/1a3a0339c60900980359a42f071e619bbdcd4aa1/unified_units/CAL_params/k13_B_year_kind_v2_full_constr-on_sb-on_cadical153.drat.gz) — ✍️ לא · קיים בענף חי · רשימת הסוכן
-    - **א2. איפוס ל-q₀ בתחילת כל בלוק (AP1: פער h ≥ 7, ‏8 בלוקים)**
+    - **ב2. איפוס ל-q₀ בתחילת כל בלוק (AP1: פער h ≥ 7, ‏8 בלוקים)**
       - 🔴 הפרכה: הפרכה מבנית, בלי פותר: 4 בלוקים מתחילים באותו קלט (Sat, 3) עם פלט ראשון שונה (3, 1, 6, 6). לכן אין מכונה עם איפוס ל-q₀ בשום גודל
         - [Mor99:angel/Tomi1/computations/c8_reset_first_steps_out.txt](https://github.com/beautiti/Mor99/blob/aefd34101ca609e5c1df0c1f674eafe47cf13c1d/angel/Tomi1/computations/c8_reset_first_steps_out.txt) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
         - [Mor:robot/automata/out/a3_checks_out.txt](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/out/a3_checks_out.txt) — ✍️ לא · נמחק עם ענף Titi; שוחזר ביט-בביט ב-Kiki2/restore/Titi_efff515 · רשימת הסוכן
@@ -68,7 +82,7 @@
         - [Mor:branch_docs/Mor99/Titi/angel/Tomi2/computations/t2_c1c_out.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/Titi/angel/Tomi2/computations/t2_c1c_out.txt) · [Mor99:angel/Tomi2/computations/t2_c1c_out.txt](https://github.com/beautiti/Mor99/blob/32415f740ac6d31ecc88268fe4c930583202bbbc/angel/Tomi2/computations/t2_c1c_out.txt) — ✍️ לא · קיים בענף חי · בשתי הרשימות
         - [Mor:archive/mor/Kim2/corpus/recovered/Mor99/origin__Titi/angel/Tomi2/computations/t2_c1_mealy_reset.py](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor99/origin__Titi/angel/Tomi2/computations/t2_c1_mealy_reset.py) · [Mor99:angel/Tomi2/computations/t2_c1_mealy_reset.py](https://github.com/beautiti/Mor99/blob/32415f740ac6d31ecc88268fe4c930583202bbbc/angel/Tomi2/computations/t2_c1_mealy_reset.py) — ✍️ לא · קיים בענף חי · בשתי הרשימות
         - [Mor:archive/mor/Kim2/corpus/recovered/Mor99/origin__Titi/angel/Tomi2/computations/t2_c1c_mealy_all.py](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor99/origin__Titi/angel/Tomi2/computations/t2_c1c_mealy_all.py) · [Mor99:angel/Tomi2/computations/t2_c1c_mealy_all.py](https://github.com/beautiti/Mor99/blob/32415f740ac6d31ecc88268fe4c930583202bbbc/angel/Tomi2/computations/t2_c1c_mealy_all.py) — ✍️ לא · קיים בענף חי · בשתי הרשימות
-    - **א3. התחלה חופשית בכל בלוק (מצב התחלה שרירותי)**
+    - **ב3. התחלה חופשית בכל בלוק (מצב התחלה שרירותי)**
       - 🔴 הפרכה: Tomi2 t2_c1b: ‏K = 13 UNSAT ב-v0 וב-v2, עם שבירת סימטריה ובלעדיה
         - [Mor:branch_docs/Mor99/Titi/angel/Tomi2/computations/t2_c1_c1b_out.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/Titi/angel/Tomi2/computations/t2_c1_c1b_out.txt) · [Mor99:angel/Tomi2/computations/t2_c1_c1b_out.txt](https://github.com/beautiti/Mor99/blob/55b1c36101191550692534f1694f026bf96379ad/angel/Tomi2/computations/t2_c1_c1b_out.txt) — ✍️ לא · קיים בענף חי · בשתי הרשימות
         - [Mor:archive/mor/Kim2/corpus/recovered/Mor99/origin__Titi/angel/Tomi2/computations/t2_c1b_mealy_freestart.py](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor99/origin__Titi/angel/Tomi2/computations/t2_c1b_mealy_freestart.py) · [Mor99:angel/Tomi2/computations/t2_c1b_mealy_freestart.py](https://github.com/beautiti/Mor99/blob/32415f740ac6d31ecc88268fe4c930583202bbbc/angel/Tomi2/computations/t2_c1b_mealy_freestart.py) — ✍️ לא · קיים בענף חי · בשתי הרשימות
@@ -90,7 +104,7 @@
             - [Kiki2/restore/k13_free_canon_REGENERATED/](https://github.com/beautiti/Mor/tree/Kim/Kiki2/restore/k13_free_canon_REGENERATED) · נוצר מחדש (REGENERATED), לא המקור · `round2/RESTORE.md`
         - ⚫ נקטע, אין תוצאה: K = 16, 17 ב-v2 ו-K = 17 ב-v0: נעצרו ביד אחרי שחסם הקליקה הוכיח k ≥ 408. אין תוצאה
           - [Mor:robot/automata/out/a2_v2_canon_free.txt](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/out/a2_v2_canon_free.txt) — ✍️ לא · נמחק עם ענף Titi; שוחזר ביט-בביט ב-Kiki2/restore/Titi_efff515 · רשימת הסוכן
-    - **א4. חסמים תחתונים בלי פותר (קליקה של צעדים שאינם יכולים לחלוק מצב)**
+    - **ב4. חסמים תחתונים בלי פותר (קליקה של צעדים שאינם יכולים לחלוק מצב)**
       - 🟠 חסם: a4_clique: ‏k ≥ 411 (v0), ‏k ≥ 408 (v2 קנוני), ‏k ≥ 411 (v2 comp1). בקרה שתולה: k ≥ 3
         - [Mor:robot/automata/out/a4_clique_out.txt](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/out/a4_clique_out.txt) — ✍️ לא · נמחק עם ענף Titi; שוחזר ביט-בביט ב-Kiki2/restore/Titi_efff515 · רשימת הסוכן
         - [Mor:robot/automata/code/a4_clique.py](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/code/a4_clique.py) — ✍️ לא · נמחק עם ענף Titi; שוחזר ביט-בביט ב-Kiki2/restore/Titi_efff515 · רשימת הסוכן
@@ -99,6 +113,10 @@
           - [Mor:robot/automata/code/a4_verify.py](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/code/a4_verify.py) — ✍️ לא · נמחק עם ענף Titi; שוחזר ביט-בביט ב-Kiki2/restore/Titi_efff515 · רשימת הסוכן
           - [Mor:robot/automata/out/clique_v0_411.json](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/out/clique_v0_411.json) — ✍️ לא · נמחק עם ענף Titi; שוחזר ביט-בביט ב-Kiki2/restore/Titi_efff515 · רשימת הסוכן
           - [Mor:robot/automata/out/clique_v2_408.json](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/out/clique_v2_408.json) — ✍️ לא · נמחק עם ענף Titi; שוחזר ביט-בביט ב-Kiki2/restore/Titi_efff515 · רשימת הסוכן
+        - 🟢 ממצא חיובי: מבנה הקליקה: כל 411 המיקומים (v0), וגם כל 408 (v2 קנוני) וכל 411 (v2 comp1), הם אותו מעבר: Sat → Tue, ‏φ_n = 6, ‏h_{n+1} = 3 (411 מתוך 712 מעברי Sat → Tue בתוך בלוקים; ‏out/clique_structure.txt). הקלט זהה בכולם, ולכן המכונה חייבת להבדיל ביניהם רק לפי המצב. נבדק כאן על קובצי הקליקה (code/clique_structure.py)
+          - [Mor:robot/automata/out/clique_v0_411.json](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/out/clique_v0_411.json) — ✍️ לא · נמחק עם ענף Titi; שוחזר ביט-בביט ב-Kiki2/restore/Titi_efff515 · רשימת הסוכן
+          - [Mor:robot/automata/out/clique_v2_408.json](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/out/clique_v2_408.json) — ✍️ לא · נמחק עם ענף Titi; שוחזר ביט-בביט ב-Kiki2/restore/Titi_efff515 · רשימת הסוכן
+        - 🔴 הפרכה: מסקנה (היסק): מכונה בלי איפוס היא מקרה פרטי של התחלה חופשית, ולכן עם אותו קלט החסם k ≥ 411 חל גם על ענף ב1
       - 🟠 חסם: CAL: עידון בפרמטר עברי אחד: k ≥ 258, ‏211, ‏190, ‏145, ‏48, ‏45, ‏31
         - [Mor:robot/automata/out/a5_open_out.txt](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/out/a5_open_out.txt) — ✍️ לא · נמחק עם ענף Titi; שוחזר ביט-בביט ב-Kiki2/restore/Titi_efff515 · רשימת הסוכן
         - [Mor:robot/automata/code/a5_open.py](https://github.com/beautiti/Mor/blob/efff515c2ba0142ea20ae5f5698d87ab294329bc/robot/automata/code/a5_open.py) — ✍️ לא · נמחק עם ענף Titi; שוחזר ביט-בביט ב-Kiki2/restore/Titi_efff515 · רשימת הסוכן
@@ -121,7 +139,7 @@
       - 🔴 הפרכה: מונים שמתאפסים בתחילת בלוק (sh-2): ‏201–377 הקשרים סותרים. אין חוק מונה
         - [Mor:robot/automata/out/a5_open_out.txt](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/out/a5_open_out.txt) — ✍️ לא · נמחק עם ענף Titi; שוחזר ביט-בביט ב-Kiki2/restore/Titi_efff515 · רשימת הסוכן
         - [Mor:robot/automata/out/a6_verify_cal_out.txt](https://github.com/beautiti/Mor/blob/efff515c2ba0142ea20ae5f5698d87ab294329bc/robot/automata/out/a6_verify_cal_out.txt) — ✍️ לא · נמחק עם ענף Titi; שוחזר ביט-בביט ב-Kiki2/restore/Titi_efff515 · רשימת הסוכן
-    - **א5. בקרות: מכונה שתולה ידועה חייבת להימצא**
+    - **ב5. בקרות: מכונה שתולה ידועה חייבת להימצא**
       - 🔵 בקרה: c8_control: מכונה שתולה בת 3 מצבים: k = 2 UNSAT, ‏k = 3 SAT, בשלושת משטרי האיפוס
         - [Mor:branch_docs/Mor99/Titi/angel/Tomi1/computations/c8_control_out.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/Titi/angel/Tomi1/computations/c8_control_out.txt) · [Mor99:angel/Tomi1/computations/c8_control_out.txt](https://github.com/beautiti/Mor99/blob/aefd34101ca609e5c1df0c1f674eafe47cf13c1d/angel/Tomi1/computations/c8_control_out.txt) — ✍️ לא · קיים בענף חי · בשתי הרשימות
         - [Mor:archive/mor/Kim2/corpus/recovered/Mor99/origin__Titi/angel/Tomi1/computations/c8_control.py](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor99/origin__Titi/angel/Tomi1/computations/c8_control.py) · [Mor99:angel/Tomi1/computations/c8_control.py](https://github.com/beautiti/Mor99/blob/aefd34101ca609e5c1df0c1f674eafe47cf13c1d/angel/Tomi1/computations/c8_control.py) — ✍️ לא · קיים בענף חי · בשתי הרשימות
@@ -132,7 +150,7 @@
         - [Mor:kim3/tests/RESULTS.txt](https://github.com/beautiti/Mor/blob/38d7b1f8af34ee2c68aade23722768324130b98e/kim3/tests/RESULTS.txt) — ✍️ לא · קיים בענף חי · רשימת הסוכן
         - [Mor:kim3/tests/test_sat.py](https://github.com/beautiti/Mor/blob/da02014415dd3b9acdcf787dd14f2e66f76bf9d2/kim3/tests/test_sat.py) — ✍️ לא · קיים בענף חי · רשימת הסוכן
         - [Mor:kim3/sat.py](https://github.com/beautiti/Mor/blob/da02014415dd3b9acdcf787dd14f2e66f76bf9d2/kim3/sat.py) — ✍️ לא · קיים בענף חי · בשתי הרשימות
-  - **ב. לפי קטע, S1..S11 (05_mealy: קלט לוח (day, h), כל קטע לחוד)**
+  - **ג. לפי קטע, S1..S11 (05_mealy: קלט לוח (day, h), כל קטע לחוד)**
     - 🟢 ממצא חיובי: S2: ‏k = 2 SAT. המינימום המדויק הוא 2 מצבים (2 פלטים)
       - [Mor:angel33/limit/computations/05_mealy_S2.out](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor99/_history/081abbd5b768_angel33_package.zip) · [Mor:angel33/limit/computations/05_mealy_S2.out](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor99/_history/1c3cab2a5b30_angel33_package.zip) (+23 מיקומים) — ✍️ לא · קיים בענף חי · בשתי הרשימות
       - [Mor:angel33/limit/computations/05_mealy.py](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor99/_history/081abbd5b768_angel33_package.zip) · [Mor:angel33/limit/computations/05_mealy.py](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor99/_history/1c3cab2a5b30_angel33_package.zip) (+23 מיקומים) — ✍️ לא · קיים בענף חי · בשתי הרשימות
@@ -164,18 +182,18 @@
       - [Mor:kim2_code/mealy_test.py](https://github.com/beautiti/Mor/blob/525fdeb9b63fd09c9f000e0eef36050940b035be/kim2_code/mealy_test.py) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · רשימת הסוכן
     - 🔴 הפרכה: mealy_test: עם אלפבית קטן (בלי קלט, h, ‏φ…), δ אינה פונקציה ב-S3: "REFUTED". הגדלת Q ל-(s, H_n) נותנת 520 מצבים ל-521 רשומות, כלומר שינון
       - [Mor:kim2_code/mealy_test.out](https://github.com/beautiti/Mor/blob/2560803413eb60d08824cd2ab149891322b2b033/kim2_code/mealy_test.out) — ✍️ לא · קיים בענף חי · בשתי הרשימות
-  - **ג. המערכת כולה (4,558 רשומות, 26 בלוקים): 06_hidden_state**
+  - **ד. המערכת כולה (4,558 רשומות, 26 בלוקים): 06_hidden_state**
     - 🟠 חסם: חסם קליקה על מספר המצבים: 519 (קלט (seg, φ), פלט C), ‏760 (פלט (x, C)), ‏504 / 712 (עם h, ‏cls). חסם עליון 4,557 (מונה)
       - [Mor:angel33/limit/run2/computations/06_hidden_state.out](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/titi2/angel33/exports/angel33_package.zip) · [Mor:branch_docs/Mor99/titi2/angel33/limit/run2/computations/06_hidden_state.out](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/titi2/angel33/limit/run2/computations/06_hidden_state.out) (+3 מיקומים) — ✍️ לא · קיים בענף חי · רשימת הסוכן
       - [Mor:angel33/limit/run2/computations/06_hidden_state.py](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/titi2/angel33/exports/angel33_package.zip) · [Mor:branch_docs/Mor99/titi2/angel33/exports/angel33_package/angel33/limit/run2/computations/06_hidden_state.py](https://github.com/beautiti/Mor/blob/b87f0e613f709e8fd87785bf6eaf73ac067fef22/branch_docs/Mor99/titi2/angel33/exports/angel33_package/angel33/limit/run2/computations/06_hidden_state.py) (+5 מיקומים) — ✍️ לא · קיים בענף חי · בשתי הרשימות
-  - **ד. מצבי סיכום סופיים (K = מצבים של קורא)**
+  - **ה. מצבי סיכום סופיים (K = מצבים של קורא)**
     - 🟢 ממצא חיובי: φ_{n+1} = φ_n + h_n (mod 7) מתקיים ב-4,547/4,547: מונה בן 7 מצבים. חלון כל החוקים ≤ 2, ולכן מספיק מספר סופי של מצבי סיכום (|Ω_S11|·7 = 113,479,786)
       - [Mor:kim2_code/regularity_test.out](https://github.com/beautiti/Mor/blob/e30db8e92bd92503a947bbac4b943b589ba6e228/kim2_code/regularity_test.out) — ✍️ לא · קיים בענף חי · רשימת הסוכן
       - [Mor:kim2_code/regularity_test.py](https://github.com/beautiti/Mor/blob/e30db8e92bd92503a947bbac4b943b589ba6e228/kim2_code/regularity_test.py) — ✍️ לא · קיים בענף חי · רשימת הסוכן
     - 🟢 ממצא חיובי: הקורא ביקר ב-4,556 מצבי סיכום ב-4,557 מעברים, 0 שגיאות; אין צורך במונה של מספר הרשומות
       - [Mor:kim2_code/yes_no_verify.out](https://github.com/beautiti/Mor/blob/4f713aef9d1eb9a65291dc83147cb237858b4760/kim2_code/yes_no_verify.out) — ✍️ לא · קיים בענף חי · רשימת הסוכן
       - [Mor:kim2_code/yes_no_verify.py](https://github.com/beautiti/Mor/blob/4f713aef9d1eb9a65291dc83147cb237858b4760/kim2_code/yes_no_verify.py) — ✍️ לא · קיים בענף חי · רשימת הסוכן
-  - **ה. משמעות אחרת של K: אוטומט בבסיס k שקורא את t (מסומן כ"מעורב")**
+  - **ו. משמעות אחרת של K: אוטומט בבסיס k שקורא את t (מסומן כ"מעורב")**
     - 🔴 הפרכה: כלל האיפוס A1a אינו ניתן לחישוב על ידי אוטומט שקורא את t, בשום בסיס: מודולו 2..1200 אותה שארית נותנת גם איפוס וגם לא איפוס; ראשוניות לא מכריעה (0 מתוך 15)
       - [Mor:kim2_code/regularity_test.out](https://github.com/beautiti/Mor/blob/e30db8e92bd92503a947bbac4b943b589ba6e228/kim2_code/regularity_test.out) — ✍️ לא · קיים בענף חי · רשימת הסוכן
       - [Mor:kim2_code/yes_no_verify.out](https://github.com/beautiti/Mor/blob/4f713aef9d1eb9a65291dc83147cb237858b4760/kim2_code/yes_no_verify.out) — ✍️ לא · קיים בענף חי · רשימת הסוכן
@@ -183,7 +201,52 @@
       - [Mor:kim2_code/regularity_test.out](https://github.com/beautiti/Mor/blob/e30db8e92bd92503a947bbac4b943b589ba6e228/kim2_code/regularity_test.out) — ✍️ לא · קיים בענף חי · רשימת הסוכן
     - 🔴 הפרכה: DFA בבסיס 2 שמקבל בדיוק את 15 זמני האיפוס: 173 מצבים ל-15 מספרים. הוא משנן, לא מחשב
       - [Mor:kim2_code/yes_no_verify.out](https://github.com/beautiti/Mor/blob/4f713aef9d1eb9a65291dc83147cb237858b4760/kim2_code/yes_no_verify.out) — ✍️ לא · קיים בענף חי · רשימת הסוכן
-  - **ו. מודלים מתחרים לאותו מעבר (עקיף: לא מודדים K)**
+    - **investigation6 (S11 מלא): ‏MDL על 55 היטלים**
+      - ⚪ לא הוכרע: 2.7_automatic_c1 (שעון ימים): ‏52 בדיקות "לא הוכרע". יש רק חסם עליון על הרווח (עד 9,352.882 ביט ב-rank), כי חושב רק חסם תחתון על מספר המצבים. "החסם הזה לא מוכיח שיש מידע"
+        - [Mor:investigation6/results/aggregate.json](https://github.com/beautiti/Mor/blob/4fb92e0b4e66cb3b093078361d1814ad79a253c2/investigation6/results/aggregate.json) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+        - [Mor:investigation6/results/report_marked.md](https://github.com/beautiti/Mor/blob/4fb92e0b4e66cb3b093078361d1814ad79a253c2/investigation6/results/report_marked.md) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🔴 הפרכה: 2.7_automatic_c2 (שעון אירועים): ‏52 בדיקות "נשלל" (רווח שלילי בכל ההיטלים)
+        - [Mor:investigation6/results/aggregate.json](https://github.com/beautiti/Mor/blob/4fb92e0b4e66cb3b093078361d1814ad79a253c2/investigation6/results/aggregate.json) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🔴 הפרכה: בכלל: אף כלל לא עבר את סף ההחלטה (S11_tests_with_information = [], ‏C9: "nothing to confirm"); ‏805 "no information", ‏52 לא הוכרעו, ‏52 נשללו
+        - [Mor:investigation6/results/aggregate.json](https://github.com/beautiti/Mor/blob/4fb92e0b4e66cb3b093078361d1814ad79a253c2/investigation6/results/aggregate.json) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+    - **investigation7: ספירה מלאה של האוטומטים בבסיס k, על S11_subset150 (150 רשומות)**
+      - 📐 הגדרה: הגדרת המכונה (s2.py שורות 149–214): קלט = ספרות t בבסיס b ∈ {2..10, Zeckendorf}, מהספרה הנמוכה; שעון C1 = ימים מהרשומה הראשונה, ‏C2 = האינדקס n (s_lib.py:62). מצב התחלה 0; ‏δ טבלה קנונית באורך s·k; ‏λ = ערך הרוב בכל מצב (מחושב, לא נשמר). ‏SMAX = {2:5, 3:4, 4–6:3, 7–10:2, zeck:5}
+        - [Mor:investigation7/s2.py](https://github.com/beautiti/Mor/blob/8c1d5b8879a7da74a237ad0b37a3e633f8555503/investigation7/s2.py) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+        - [Mor:investigation7/s_lib.py](https://github.com/beautiti/Mor/blob/72e354e9dd12547e81cea2b338989a7ace21626a/investigation7/s_lib.py) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 📐 הגדרה: 62 יחידות אוטומט (2 שעונים × 31 צירופי בסיס/גודל), ‏403,032,900 טבלאות קנוניות; ‏55 היטלים; לכל היטל נשמרה הטבלה הטובה ביותר ומספר החריגות (רשומות מתוך 150 שלא שוחזרו)
+        - [Mor:investigation7/outputs/S11_subset150/2_automata__C1_base2_s5.json](https://github.com/beautiti/Mor/blob/72e354e9dd12547e81cea2b338989a7ace21626a/investigation7/outputs/S11_subset150/2_automata__C1_base2_s5.json) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+        - [Mor:investigation7/outputs_subset150_log.txt](https://github.com/beautiti/Mor/blob/adf3d4e3bc43940e1d30badf2195ef4d698420d7/investigation7/outputs_subset150_log.txt) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 📐 הגדרה: Mealy: קלט משבצת (4 סמלים) או פער (5 סמלים), ‏s ≤ 3. נשמרו 5 יחידות: slot_s1..s3, ‏gap_s1, ‏gap_s2
+        - [Mor:investigation7/outputs/S11_subset150/2_mealy__slot_s3.json](https://github.com/beautiti/Mor/blob/adf3d4e3bc43940e1d30badf2195ef4d698420d7/investigation7/outputs/S11_subset150/2_mealy__slot_s3.json) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - ⚫ נקטע, אין תוצאה: gap_s3 לא נשמר: היומן נגמר אחרי gap_s2
+        - [Mor:investigation7/outputs_subset150_log.txt](https://github.com/beautiti/Mor/blob/adf3d4e3bc43940e1d30badf2195ef4d698420d7/investigation7/outputs_subset150_log.txt) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - ⚪ לא הוכרע: מול הקבוע (מכונה בת מצב אחד): בכל 55 ההיטלים יש מכונה עם פחות חריגות. הירידה הגדולה: S4 ‏124 → 101, ‏x1 126 → 104, ‏Abc 121 → 99. הטבלה המלאה בקובץ out/inv7_summary.tsv
+        - [Kiki2/tree/out/inv7_summary.tsv](https://github.com/beautiti/Mor/blob/Kim/Kiki2/tree/out/inv7_summary.tsv) · חושב כאן מה-JSON השמורים (code/inv7_summary.py)
+      - ⚫ נקטע, אין תוצאה: קובצי הסיכום 2.7.json ו-2.8.json, שבהם run.py (שורות 72–89) היה אמור לחשב את רווח ה-MDL של כל טבלה מול הקבוע, לא נוצרו. לכן הירידה בחריגות לא נבדקה מול מחיר הבחירה מבין 403 מיליון טבלאות, ולא הוכרע אם יש בה מידע
+        - [Mor:investigation7/run.py](https://github.com/beautiti/Mor/blob/8c1d5b8879a7da74a237ad0b37a3e633f8555503/investigation7/run.py) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+  - **ז. עומק זיכרון וטבלת δ מפורשת (קלט = היסטוריה של C או המצב המלא)**
+    - 📐 הגדרה: 04_maps.py שורות 40–51: ‏k* = ה-k הקטן ביותר שבו C_{n+1} = f(C_{n−k+1..n}) היא פונקציה בתוך בלוקים, עם הלוח (day, h) ובלעדיו
+      - [Mor99:angel33/limit/computations/04_maps.py](https://github.com/beautiti/Mor99/blob/29777433aef66546b78c164e37d5c59e8f6e0921/angel33/limit/computations/04_maps.py) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
+    - ⚪ לא הוכרע: 04_maps.out: ‏k* לפי קטע: S1 4, ‏S3 5, ‏S4–S7 3, ‏S8 4 (3 עם הלוח), ‏S9 6, ‏S10 5, ‏S11 8; ‏S2 קצר מדי
+      - [Mor99:angel33/limit/computations/04_maps.out](https://github.com/beautiti/Mor99/blob/29777433aef66546b78c164e37d5c59e8f6e0921/angel33/limit/computations/04_maps.out) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🔴 הפרכה: אבל בכל הקטעים "repeated contexts = 0": ב-k* אף הקשר לא חוזר (S11: ‏1,699 הקשרים שונים). הפונקציה מתקיימת כי אין שתי הופעות של אותו הקשר, כלומר שינון ולא חוק
+        - [Mor99:angel33/limit/computations/04_maps.out](https://github.com/beautiti/Mor99/blob/29777433aef66546b78c164e37d5c59e8f6e0921/angel33/limit/computations/04_maps.out) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
+    - ⚪ לא הוכרע: 04_maps §A: ‏(X_n, C_n) → המצב הבא הוא פונקציה, חוץ מסתירה אחת: ‏1981-12-22 / 1981-12-29 (ב-GMR3). ‏X_n לבדו: 3 סתירות
+      - [Mor99:angel33/limit/computations/04_maps.out](https://github.com/beautiti/Mor99/blob/29777433aef66546b78c164e37d5c59e8f6e0921/angel33/limit/computations/04_maps.out) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🔴 הפרכה: אותה הסתייגות: יש 4,546 מפתחות שונים ל-4,547 מעברים, כך שכמעט כל מצב מופיע פעם אחת
+        - [Mor99:angel33/limit/computations/04_maps.out](https://github.com/beautiti/Mor99/blob/29777433aef66546b78c164e37d5c59e8f6e0921/angel33/limit/computations/04_maps.out) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
+    - ⚪ לא הוכרע: 5_dynamics_checks.txt ‏D1: ברמת המצב המלא m, אף מצב לא מופיע פעמיים מתוך 1,749, ולכן F(m_n) = m_{n+1} מוגדרת היטב. בלשון הקובץ: "neither confirmed nor refuted"
+      - [Mor:geometric_study/5_dynamics_checks.txt](https://github.com/beautiti/Mor/blob/4df4eac2650c738d8c16f7215ca806692b637cb7/geometric_study/5_dynamics_checks.txt) — ✍️ sha256 · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
+    - 🔴 הפרכה: 5_dynamics_checks.txt ‏D2: במצבים גסים יותר (פאה, תא j, גודל סיב f וצירופם), עם קלט זמן ובלעדיו, יחס המעבר אינו פונקציה בכל 8 הצירופים
+      - [Mor:geometric_study/5_dynamics_checks.txt](https://github.com/beautiti/Mor/blob/4df4eac2650c738d8c16f7215ca806692b637cb7/geometric_study/5_dynamics_checks.txt) — ✍️ sha256 · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
+    - 📐 הגדרה: SPEC_DRAFT_S11.md שורה 137: ‏D2 "עומק זיכרון: סגור: נקבע מהנתונים, k* לכל היטל"
+      - [Mor:s11_work_spec/SPEC_DRAFT_S11.md](https://github.com/beautiti/Mor/blob/7fe565634d102c95e320b8628ce8b04543fe1664/s11_work_spec/SPEC_DRAFT_S11.md) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+    - 🔴 הפרכה: investigation6, הקשר memory1: רווח חיובי רק ב-Abc ‏(+2.365 ביט) וב-b7 ‏(+2.562 ביט), מתחת לעלות הבחירה (24.616 ביט). ההחלטה בכל ההיטלים: "no information"
+      - [Mor:investigation6/results/aggregate.json](https://github.com/beautiti/Mor/blob/4fb92e0b4e66cb3b093078361d1814ad79a253c2/investigation6/results/aggregate.json) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+  - **ח. ענף פתוח: מכונה שהקלט שלה כולל את x_n או סטטיסטיקה של H_n (Ψ_Θ, ‏A(H_n, t_{n+1}), כלל לקסיקוגרפי או LP)**
+    - ⚪ לא הוכרע: חסם הקליקה לא חל כאן, כי הקלט כבר מבדיל בין המיקומים. מה שנבדק: היסטוריה של C בלבד (ענף ז: שינון), ותועלת לינארית T1b (ענף ט: הופרכה). ‏Ψ_Θ עצמו לא כויל (DEFINITIONS_KIM2). המבחן שנקבע לפי הטקסט שהדבקת (13:§13.6): ‏L_max יחד עם כיול בהזזות מעגליות. לא מצאתי הרצה שלו
+      - [Mor:DEFINITIONS_KIM2.md](https://github.com/beautiti/Mor/blob/73d61739402a7719410377cf828ff70824dd9266/DEFINITIONS_KIM2.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+  - **ט. מודלים מתחרים לאותו מעבר (עקיף: לא מודדים K)**
     - 🔴 הפרכה: T1b שלב A (העדפה נגלית): בכל 5 מחלקות המעבר (51, 102, 173, 404, 501 צעדים) יש מעגל העדפות. לכן אף פונקציית תועלת, מכל צורה, לא מסבירה אותן
       - [Mor:archive/mor/Kim2/branch_docs/Mor/serene-meitner-ufbwlj/unified_units/T4_rerun/log_t1b_B.txt](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/branch_docs/Mor/serene-meitner-ufbwlj/unified_units/T4_rerun/log_t1b_B.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
       - [Mor:unified_units/T4_rerun/t1b_B.py](https://github.com/beautiti/Mor/blob/dd49ded65d804cb5fdb452850a9f372f4e1a0036/unified_units/T4_rerun/t1b_B.py) · [Mor99:three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__serene-meitner-ufbwlj/files/unified_units/T4_rerun/t1b_B.py](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__serene-meitner-ufbwlj/files/unified_units/T4_rerun/t1b_B.py) — ✍️ לא · קיים בענף חי · הרשימה שלי
@@ -196,7 +259,7 @@
       - [Mor:archive/mor/Kim2/corpus/recovered/Mor/origin__claude__dazzling-edison-5c0ijv/simplx/deg23/deg23_Q.py](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor/origin__claude__dazzling-edison-5c0ijv/simplx/deg23/deg23_Q.py) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
     - 🟢 ממצא חיובי: deg23: הפונקציה הטובה ביותר יום → יום משחזרת 1,503/1,748 (מכונה בת מצב אחד לרכיב יום השבוע); פולינום ממעלה 2: ‏1,472/1,748
       - [Mor:simplx/deg23/outputs/deg23_Q.txt](https://github.com/beautiti/Mor/blob/c42d15f0a58a9fb9e809ecea33cd439e176d2cbc/simplx/deg23/outputs/deg23_Q.txt) — ✍️ sha256 · קיים בענף חי · הרשימה שלי
-  - **ז. כלים (עקיף: המכשיר שמאמת את ההוכחות)**
+  - **י. כלים (עקיף: המכשיר שמאמת את ההוכחות)**
     - 🧰 כלי: בודקי RUP: ‏rupcheck.c ‏(T4), ‏c8_rupcheck.c v1 ו-v2 ‏(Tomi1). קובצי בדיקה t1/t2 (cnf, drat)
       - [Mor:unified_units/T4_rerun/checker/rupcheck.c](https://github.com/beautiti/Mor/blob/6ff98ac9ee0c1ad4c031d7107e9ccb93acfd8405/unified_units/T4_rerun/checker/rupcheck.c) · [Mor99:three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__serene-meitner-ufbwlj/files/unified_units/T4_rerun/checker/rupcheck.c](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__serene-meitner-ufbwlj/files/unified_units/T4_rerun/checker/rupcheck.c) — ✍️ לא · קיים בענף חי · רשימת הסוכן
       - [Mor:archive/mor/Kim2/corpus/recovered/Mor99/origin__Titi/angel/Tomi1/computations/c8_rupcheck.c](https://github.com/beautiti/Mor/blob/c8bf8af6736482710c3d9a9a56170be83b34af67/archive/mor/Kim2/corpus/recovered/Mor99/origin__Titi/angel/Tomi1/computations/c8_rupcheck.c) · [Mor99:angel/Tomi1/computations/c8_rupcheck.c](https://github.com/beautiti/Mor99/blob/84893db9bd6ab5ff6f44c569d3b19e1ca5cf245f/angel/Tomi1/computations/c8_rupcheck.c) — ✍️ לא · קיים בענף חי · רשימת הסוכן
@@ -208,22 +271,55 @@
     - 🧰 כלי: reproduce_fast.sh (step1749_rebuild), חתום ב-MANIFEST.sha256
       - [Mor:step1749_rebuild/reproduce_fast.sh](https://github.com/beautiti/Mor/blob/02e7b49e95f1a9648cf0cff39462ecc6a4b53e06/step1749_rebuild/reproduce_fast.sh) · [Mor99:three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__fix-dynamic-system-state-1749-lbkkhg/files/step1749_rebuild/reproduce_fast.sh](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__fix-dynamic-system-state-1749-lbkkhg/files/step1749_rebuild/reproduce_fast.sh) — ✍️ sha256 · קיים בענף חי · רשימת הסוכן
 
+## טבלת חסמים על מספר המצבים (תחתון / עליון)
+
+| מה | קלט | חסם תחתון | חסם עליון | מקור |
+|---|---|---|---|---|
+| S11, התחלה חופשית בכל בלוק (AP1) | v0 ‏(φ_n, h_{n+1}) | 411 (קליקה, מאומת) | 1,748 (מונה) | ב4, ‏ג (B13) |
+| S11, התחלה חופשית | v2 קנוני / comp1 | 408 / 411 | 1,748 | ב4 |
+| S11, בלי איפוס | v0 / v2 | 411 (היסק: מקרה פרטי של התחלה חופשית) ; ‏SAT: ‏K ≤ 17 / ‏K ≤ 16 UNSAT | 1,748 | ב1, ב4 |
+| S11, עם פרמטר לוח עברי (CAL) | v2 + פרמטר | 258 / 211 / 190 / 145 / 48 / 45 / 31 | — ; מול L_max מותר רק k ≤ 10..2 | ב4 |
+| S11, איפוס ל-q₀ | כל קלט לוח שנבדק | אין מכונה בשום גודל (הפרכה מבנית) | — | ב2 |
+| לפי קטע (B13) | (φ_{n+1}, h_n) | S1 38, S2 2, S3 39, S4 40, S5 42, S6 41, S7 49, S8 45, S9 10, S10 8, S11 7 | S1 169, S2 2, S3 520, S4 229, S5 229, S6 146, S7 353, S8 383, S9 548, S10 220, S11 1,748 | ג |
+| לפי קטע, SAT (05_mealy) | (day, h) | S1 > 14, S7 ו-S10 > 13, S8 > 11, S9 > 12, S3–S6 ו-S11 > 20 | S2 = 2 מדויק | ג |
+| מכונה אוטונומית לפי קטע (07) | בלי קלט | S1 = 168, S2 = 2, S10 = 218 (מדויק) | אותו ערך | ג |
+| המערכת כולה (06) | (seg, φ_{n+1}) / ועוד h / ועוד cls | 519 (פלט C) / 760 (פלט (x, C)) ; ‏504 / 712 | 4,557 (מונה) | ד |
+| מצבי סיכום (קורא) | — | — | 4,556 בשימוש ; ‏|Ω_S11|·7 = 113,479,786 | ה |
+
+החסם העליון 1,748 / 4,557 הוא מונה, כלומר מצב לכל רשומה. בכל השורות הפער בין התחתון לעליון פתוח, חוץ מ-S2 ומהמכונות האוטונומיות של S1, ‏S2, ‏S10.
+
 ## סיכום
 
 | סוג | צמתים |
 |---|---|
 | 🟠 חסם | 5 |
 | 🔵 בקרה | 4 |
-| ⚫ נקטע, אין תוצאה | 4 |
-| 🟢 ממצא חיובי | 6 |
-| 🔴 הפרכה | 19 |
+| 📐 הגדרה | 10 |
+| ⚫ נקטע, אין תוצאה | 6 |
+| 🟢 ממצא חיובי | 7 |
+| 🔴 הפרכה | 26 |
 | 🧰 כלי | 2 |
-| ⚪ לא הוכרע | 4 |
+| ⚪ לא הוכרע | 11 |
 | ✅ אימות | 9 |
 
-**קבצים שלא היו באף אחת משתי הרשימות ונמצאו בבניית העץ:** 5
+**קבצים שלא היו באף אחת משתי הרשימות ונמצאו בבניית העץ:** 20
+- `Mor:DEFINITIONS_KIM2.md`
 - `Mor:archive/mor/Kim2/branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_rebuild/out_T1b_lp.txt`
 - `Mor:archive/mor/Kim2/branch_docs/Mor/serene-meitner-ufbwlj/unified_units/T4_rerun/log_t1b_B.txt`
 - `Mor:archive/mor/Kim2/corpus/recovered/Mor/origin__claude__dazzling-edison-5c0ijv/simplx/deg23/deg23_Q.py`
+- `Mor:geometric_study/5_dynamics_checks.txt`
+- `Mor:investigation6/results/aggregate.json`
+- `Mor:investigation6/results/report_marked.md`
+- `Mor:investigation7/outputs/S11_subset150/2_automata__C1_base2_s5.json`
+- `Mor:investigation7/outputs/S11_subset150/2_mealy__slot_s3.json`
+- `Mor:investigation7/outputs_subset150_log.txt`
+- `Mor:investigation7/run.py`
+- `Mor:investigation7/s2.py`
+- `Mor:investigation7/s_lib.py`
+- `Mor:robot/06_LAWS_DEFINITIONS_S.md`
+- `Mor:s11_work_spec/SPEC_DRAFT_S11.md`
 - `Mor99:angel/Tomi1/computations/c8_reset_first_steps_out.txt`
 - `Mor99:angel/Tomi2/computations/t2_c1e_out_k17_v0_notimeout.txt`
+- `Mor99:angel33/formal_map/SYSTEM_MAP_FORMAL.md`
+- `Mor99:angel33/limit/computations/04_maps.out`
+- `Mor99:angel33/limit/computations/04_maps.py`
