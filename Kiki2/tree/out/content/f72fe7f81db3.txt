@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/mor
+plugins: anyio-4.15.1
+collecting ... collected 36 items
+
+kim3/tests/test_combinadics.py::test_bijection_exhaustive_small PASSED   [  2%]
+kim3/tests/test_combinadics.py::test_roundtrip_random_S11 PASSED         [  5%]
+kim3/tests/test_combinadics.py::test_delta_z_congruent_delta_C_by_construction PASSED [  8%]
+kim3/tests/test_combinadics.py::test_domain_checked PASSED               [ 11%]
+kim3/tests/test_combinadics.py::test_raw_data_columns_reproduced PASSED  [ 13%]
+kim3/tests/test_combinadics.py::test_no_combination_table_built PASSED   [ 16%]
+kim3/tests/test_combinadics.py::test_raw_order_anomaly_is_exactly_one_row PASSED [ 19%]
+kim3/tests/test_papers.py::test_observation_1_1_components_equal_cycles PASSED [ 22%]
+kim3/tests/test_papers.py::test_lemma_2_1_bruteforce PASSED              [ 25%]
+kim3/tests/test_papers.py::test_corollary_2_2_bruteforce PASSED          [ 27%]
+kim3/tests/test_papers.py::test_example_4_7_critical_regular PASSED      [ 30%]
+kim3/tests/test_papers.py::test_example_4_7_morse_decomposition PASSED   [ 33%]
+kim3/tests/test_papers.py::test_example_4_7_pre_morse_five_sets PASSED   [ 36%]
+kim3/tests/test_papers.py::test_alexandrov_locally_closed_iff_convex PASSED [ 38%]
+kim3/tests/test_papers.py::test_isolated_invariant_theorem_3_6_consistency PASSED [ 41%]
+kim3/tests/test_sat.py::test_planted_positive_control_and_replay PASSED  [ 44%]
+kim3/tests/test_sat.py::test_unsat_is_cross_checked PASSED               [ 47%]
+kim3/tests/test_sat.py::test_minimal_states_unsat_then_sat PASSED        [ 50%]
+kim3/tests/test_sat.py::test_forced_output PASSED                        [ 52%]
+kim3/tests/test_spaces.py::test_four_numbers PASSED                      [ 55%]
+kim3/tests/test_spaces.py::test_inclusions PASSED                        [ 58%]
+kim3/tests/test_spaces.py::test_E2_redundant_under_E3_for_R1 PASSED      [ 61%]
+kim3/tests/test_spaces.py::test_dp_matches_bruteforce_small PASSED       [ 63%]
+kim3/tests/test_spaces.py::test_S11_numbers_by_streaming_bruteforce PASSED [ 66%]
+kim3/tests/test_spaces.py::test_M4_holds_on_every_record_per_regime PASSED [ 69%]
+kim3/tests/test_spaces.py::test_envelopes_contain_all_GMR11_records_by_construction PASSED [ 72%]
+kim3/tests/test_spaces.py::test_regime_params_from_raw PASSED            [ 75%]
+kim3/tests/test_spaces.py::test_M2_envelope_variants_of_the_symbol_Omega PASSED [ 77%]
+kim3/tests/test_spaces.py::test_phi_domain_gap_and_C_in_x_records PASSED [ 80%]
+kim3/tests/test_tools.py::test_argmin_total_is_a_function PASSED         [ 83%]
+kim3/tests/test_tools.py::test_cube_dual_representation_and_strata PASSED [ 86%]
+kim3/tests/test_tools.py::test_crt_on_N_S11 PASSED                       [ 88%]
+kim3/tests/test_tools.py::test_charpoly_exact_vs_bareiss PASSED          [ 91%]
+kim3/tests/test_tools.py::test_rank_Fp_vs_Q PASSED                       [ 94%]
+kim3/tests/test_tools.py::test_skew_product_laws PASSED                  [ 97%]
+kim3/tests/test_tools.py::test_observed_successor_relation_per_regime PASSED [100%]
+
+============================== 36 passed in 2.24s ==============================

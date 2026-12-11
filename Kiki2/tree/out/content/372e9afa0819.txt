@@ -1,0 +1,22 @@
+R000 | PASS | input sha256 pinned | got fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e | want fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e
+--- Q1  block legality: bounded window, or unbounded memory?
+R100 | REPORT | longest block in the system | 1001
+R101 | PASS | block length has no a priori bound: it ends only when h >= threshold | got True | want True
+R110 | PASS | repeats of x inside one block (refutes the no-repeat clause) | got 2 | want 2
+R111 | REPORT | counterexample in S3, block 2 of length 159 | x=(4, 7, 19, 28, 31, 32) at [('1981-12-22', '8151', 18), ('1981-12-29', '8152', 18)]
+R112 | REPORT | counterexample in S10, block 0 of length 221 | x=(13, 14, 26, 32, 33, 36) at [('2010-09-21', '2187', 1), ('2010-10-16', '2194', 2)]
+R120 | PASS | Z1 phi_{n+1} = phi_n + h_n (mod 7): a 7-state counter | got (4547, 4547) | want (4547, 4547)
+R121 | REPORT | window of each law | M1-M4, S1-S5, Z2, Z3, Z4, Y1 are per record; Z1, L2, L3 and the 117 Theta constraints relate record n to n+1. Window <= 2, so a summary state of (previous record, phi) suffices
+R122 | REPORT | bound on the number of summary states for S11 | |Omega_S11| * 7 = 113,479,786 - large, and finite
+R130 | REPORT | ANSWER Q1 | YES. Finitely many summary states suffice. No unbounded counter is needed. The only clause that would have required unbounded memory is the no-repeat-inside-H_n clause of the candidate formula in section 10.6, and that clause is refuted by the data (R110): it is a candidate, marked "not tested", not a law.
+--- Q2  the reset rule: a base-k automaton on t?
+R200 | REPORT | points tested / A1a breaks (regime changes excluded) | 4547 / 15
+R210 | PASS | moduli m=2..1200 where the same t mod m gives both reset and no reset | got 1199 | want 1199
+R211 | REPORT | reading | no congruence class of t decides the reset, at any modulus up to 1200, so no eventually periodic rule in t works
+R220 | PASS | primality of t vs reset (prime&reset, prime&no, comp&reset, comp&no) | got (0, 380, 15, 4152) | want (0, 380, 15, 4152)
+R221 | PASS | does primality decide the reset | got False | want False
+R230 | REPORT | why no automaton on t can compute A1a | the predicate at n is h_n >= threshold, and h_n = t_{n+1} - t_n. It is a function of the PAIR, not of t. An automaton reading t alone is given the wrong argument, in every base k
+R231 | REPORT | the degenerate caveat | the OBSERVED reset set has 15 elements. Every finite set is eventually periodic and therefore k-automatic for every k >= 2. That is vacuous and proves nothing about the rule
+R240 | REPORT | A1b, the counter reset, is different | A1b fires on the Hebrew-week change. The week is the 7-day cycle anchored to a fixed weekday, so the predicate is t = const (mod 7): eventually periodic, hence k-automatic for every k >= 2. The anchor itself is disputed in the corpus (section 3.12, Tuesday against Saturday, differing in 1,561 of 1,748 pairs of S11), which changes the constant and not the periodicity
+R250 | REPORT | ANSWER Q2 | NO for A1a: not computable by any automaton reading t in any base, because the rule is not a function of t. And not primality either. YES for A1b: period 7, hence k-automatic for every k.
+SUMMARY | failures | 0
