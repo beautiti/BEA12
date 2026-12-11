@@ -33,7 +33,8 @@ for r in REPO:
         if ref.endswith('/HEAD'): continue
         for row in git(r, 'ls-tree', '-r', ref).splitlines():
             meta, path = row.split('\t', 1)
-            TIP.setdefault((r, meta.split()[2]), []).append((ref.split('/', 3)[3], path))
+            if path.startswith(('Kiki2/tree/', 'Kiki2/agent/tree/')): continue   # the two trees themselves are not evidence
+            TIP.setdefault(meta.split()[2], []).append((r + ':' + ref.split('/', 3)[3], r, path))
 
 def content(r, c, path):
     raw = subprocess.run(['git', '-C', REPO[r], 'show', f'{c}:{path}'], capture_output=True).stdout
@@ -227,6 +228,39 @@ N('deg_best', 'Mor', 'c42d15f', 'simplx/deg23/outputs/deg23_Q.txt', '[R8] best A
 N('deg_poly', 'Mor', 'c42d15f', 'simplx/deg23/outputs/deg23_Q.txt', '[R10] d=3: best univariate counts over shifts [1472, 1472, 1472, 1472, 1472, 1472, 1472]')
 N('deg_x', 'Mor', 'b2f7772', 'simplx/deg23/outputs/x_check.txt', "exact law: ['NO', 'NO', 'NO', 'NO', 'NO', 'NO', 'NO', 'NO']")
 
+# ---- DEF: machine definitions (Mor99 titi2 formal map)
+FM = 'angel33/formal_map/SYSTEM_MAP_FORMAL.md'
+N('def_theta', 'Mor99', '33479fe', FM, '**חוק המעבר הלא-ידוע** `s_{n+1} = Θ(H_n, t_{n+1})` (חוק DN1)', 'def')
+N('def_dl', 'Mor99', '33479fe', FM, 'כלל המעבר ופונקציית הפלט של האוטומט, ‏`q_{n+1} = δ_A(q_n, σ^A_n)` ו-`s_{n+1} = λ_A(q_n, σ^A_n)`. יחד הם הפירוק של Θ', 'def')
+N('def_ap1', 'Mor99', '33479fe', FM, '**חוק AP1 (רק הזמן מאפס את המערכת).**', 'def')
+N('def_91', 'Mor99', '33479fe', FM, '**הגדרה 9.1 (היסטוריה).** ‏`H_n = (ρ_{beg(n)}, …, ρ_n)`', 'def')
+N('def_dn1', 'Mor99', '33479fe', FM, '**חוק DN1 (תלות במסלול).**', 'def')
+# ---- memory depth k* and state-function checks
+N('maps_py', 'Mor99', '2216871', LIM + '04_maps.py', None, 'script')
+N('maps_k', 'Mor99', '2216871', LIM + '04_maps.out', 'S11 C only: k*=8, contexts=1699, repeated contexts=0|with calendar: k*=8, contexts=1699, repeated contexts=0')
+N('maps_x', 'Mor99', '2216871', LIM + '04_maps.out', "state (X_n,C_n,day_{n+1},h_{n+1})      in-block  : distinct keys 4529, contradictions 1")
+N('dyn_d0', 'Mor', '4df4eac', 'geometric_study/5_dynamics_checks.txt', '[D0] states 1749, distinct 1749 ; every state occurs exactly once: True')
+N('dyn_d1', 'Mor', '4df4eac', 'geometric_study/5_dynamics_checks.txt', '-> determinism at level m is neither confirmed nor refuted by one non-recurrent orbit')
+N('dyn_d2', 'Mor', '4df4eac', 'geometric_study/5_dynamics_checks.txt', '[D2] state (face, j, f)   input time class (phi_n, phi_n+1, floor(h/7))  : states occurring >= 2 times  173 ; with a unique successor    0 ; transition relation is a function: False')
+# ---- linear machine (LFSR length) and affine law mod K (K = C range, fiber meaning)
+N('lin_L', 'Mor99', '65761ee', 'angel33/limit/run2/computations/07_C_alone_and_reset.out', 'p=7: S1:85/170 S2:3/3 S3:261/521')
+N('lin_aff', 'Mor99', '65761ee', 'angel33/limit/run2/computations/07_C_alone_and_reset.out', '  S11 (K=7, transitions 1748): solutions over whole regime = 0')
+N('lin_py', 'Mor99', '65761ee', 'angel33/limit/run2/computations/07_C_alone_and_reset.py', None, 'script')
+# ---- K = automaton base: investigation6 (selection over rule classes) and investigation7 (62 base-k automata units)
+I6, I7 = 'investigation6/results/', 'investigation7/'
+N('i6_agg', 'Mor', 'a6756b0', I6 + 'aggregate_output.txt', "S11_undecided_test_names = ['2.7_automatic_c1']")
+N('i6_none', 'Mor', 'a6756b0', I6 + 'aggregate_output.txt', 'C9_note = no rule passed the decision threshold, so there is nothing to confirm')
+N('i6_val', 'Mor', 'a6756b0', I6 + 'aggregate_output.txt', 'V_jobs_never_detected = []')
+N('i6_s2', 'Mor', 'a6756b0', I6 + 'S11_stage2_output.txt', 'x1: best class 2.7_automatic_c1 rule base_4 raw gain 5191.491')
+N('i7_spec', 'Mor', 'a6756b0', I7 + 'spec_frozen.json', None, 'def', 'frozen spec; its sha256 is in investigation7/spec_frozen.sha256')
+N('i7_log', 'Mor', 'a6756b0', I7 + 'outputs_subset150_log.txt', '2_automata C1_base2_s5: 160,675 automata, 6 s')
+N('i7_logm', 'Mor', 'a6756b0', I7 + 'outputs_subset150_log.txt', '2_mealy slot_s3: 243,000 machines, 15 s')
+N('i7_run', 'Mor', 'a6756b0', I7 + 'run.py', None, 'script')
+I7U = [l.split('/')[-1][:-5] for l in git('Mor', 'ls-tree', '-r', '--name-only', 'a6756b0', I7 + 'outputs/S11_subset150').split('\n')
+       if re.search(r'/2_(automata|mealy)__', l)]
+for u in I7U:
+    N('i7_' + u, 'Mor', 'a6756b0', I7 + 'outputs/S11_subset150/' + u + '.json', '"rules_tried"', 'unit')
+
 # ---------- resolve every node ----------
 def reach(r, c):
     refs = git(r, 'for-each-ref', '--contains', c, '--format=%(refname)').split()
@@ -242,10 +276,10 @@ for id, n in NODES.items():
     if n['key'] is not None and n['key'].encode() not in data:
         raise SystemExit(f'{id}: key line not found verbatim in {r}:{c}:{path}')
     sha = hashlib.sha256(raw).hexdigest()
-    tips = TIP.get((r, blob), [])
-    at_orig = sorted({ref for ref, p in tips if p == path})
-    restored = sorted({f'{ref}:{p}' for ref, p in tips if p.startswith('Kiki2/restore/') and not n['regen']})
-    other = sorted({f'{ref}:{p}' for ref, p in tips if p != path})
+    tips = TIP.get(blob, [])
+    at_orig = sorted({ref for ref, rr, p in tips if p == path and rr == r})
+    restored = sorted({f'{ref}:{p}' for ref, rr, p in tips if p.startswith('Kiki2/restore/') and not n['regen']})
+    other = sorted({f'{ref}:{p}' for ref, rr, p in tips if not (p == path and rr == r)})
     if n['regen']: st = 'REGENERATED'
     elif at_orig: st = 'ORIGINAL'
     elif restored: st = 'DELETED-RESTORED'
