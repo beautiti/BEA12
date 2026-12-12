@@ -6,13 +6,16 @@
 
 📐 הגדרה · 🟢 ממצא חיובי · 🔴 הפרכה · 🟠 חסם · ⚪ לא הוכרע · ⚫ נקטע, אין תוצאה · 🔵 בקרה · ✅ אימות · 🧰 כלי
 
-**הענפים:** א. הגדרות המכונה · ב. Mealy על S11 (ב1 בלי איפוס, ב2 איפוס ל-q₀, ב3 התחלה חופשית, ב4 חסמי קליקה, ב5 בקרות) · ג. לפי קטע · ד. המערכת כולה · ה. מצבי סיכום · ו. אוטומט בבסיס k (כולל investigation6 ו-7) · ז. עומק זיכרון וטבלת δ מפורשת · ח. ענף פתוח (קלט עם x_n או H_n) · ט. מודלים מתחרים · י. כלים · ובסוף: טבלת חסמים
+**הענפים:** א. הגדרות המכונה · ב. Mealy על S11 (ב1 בלי איפוס, ב2 איפוס ל-q₀, ב3 התחלה חופשית, ב4 חסמי קליקה, ב5 בקרות) · ג. לפי קטע · ד. המערכת כולה · ה. מצבי סיכום · ו. אוטומט בבסיס k (כולל investigation6 ו-7) · ז. עומק זיכרון וטבלת δ מפורשת · ח. ענף פתוח (קלט עם x_n או H_n) · ט. מודלים מתחרים · י. כלים · יא. ראיות על המכונה (מצבים, גרף, זמן, AP1, פוליטופ, שימור, דרגות חופש, מילים, תעודות) · ובסוף: טבלת חסמים
 
 **ליד כל ראיה:** לינק לחיץ, חתימה ✍️, מצב הקובץ (קיים בענף חי / נמחק ונשמר בהיסטוריה / שוחזר / נוצר מחדש), ומאיזו רשימה הוא הגיע.
 
 - **שורש: כמה מצבי מכונה (K) נדרשים כדי לייצר את רצף הרשומות?**
   - 📐 הגדרה: Θ, חוק DN1: ‏s_{n+1} = Θ(H_n, t_{n+1}). בקורפוס הוא מסומן [נקבע] (SYSTEM_MAP_FORMAL.md שורה 346). שורה 350 אומרת רק שהנוסחה המפורשת של Θ לא כתובה במסמך הזה. זה מצב תיעוד, לא ראיה נגד Θ. כל ענפי העץ הם ניסיונות לממש את Θ בצורה מוגבלת; ההפרכות שבהם שוללות את הצורות המוגבלות, לא את Θ
     - [Mor99:angel33/formal_map/SYSTEM_MAP_FORMAL.md](https://github.com/beautiti/Mor99/blob/33479fe9ade53177f6d7ff272fe97531ba0ac9b2/angel33/formal_map/SYSTEM_MAP_FORMAL.md) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
+    - 🟢 ממצא חיובי: ראיה ישירה ל-Θ חד-ערכית: גרף המצבים המלאים של S11 הוא שביל מכוון פשוט: 1,749 מצבים שונים, ‏1,748 מעברים שונים, דרגת יציאה מקסימלית 1, דרגת כניסה מקסימלית 1, ‏β0 = 1, ‏β1 = 0 (X1_unified A1–A2). ‏T "חד-ערכית וטוטלית ... 0 סתירות לחד-ערכיות" (00_MAP). הרחבה בענף יא
+      - [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - [Mor:branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md](https://github.com/beautiti/Mor/blob/0b19be85fb00f198ef9a675f61c6b48441f3ec8c/branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
     - ⚪ לא הוכרע: מעמד אפיסטמי: אף חישוב בעץ לא סותר את Θ. אבל t_{n+1} גדל ממש, ולכן הזוג (H_n, t_{n+1}) לעולם לא חוזר. לכן הנתונים לא יכולים להפריך את DN1 בצורתו הכללית, וגם היעדר ההפרכה אינו ראיה בעדו. ראיה תתקבל מצורה מפורשת של Θ שקצרה מהנתונים (MDL) או שחוזה רשומות שלא שימשו לבנייתה
   - **א. הגדרות המכונה (מה בדיוק נשאל)**
     - 📐 הגדרה: SYSTEM_MAP_FORMAL.md (Mor99, ענף titi2): שורה 102: ‏q_{n+1} = δ_A(q_n, σ^A_n), ‏s_{n+1} = λ_A(q_n, σ^A_n). "יחד הם הפירוק של Θ"
@@ -26,6 +29,8 @@
     - ⚪ לא הוכרע: הכרעה שמחכה לך (לפי הטקסט שהדבקת, 14:ה-1): האם להוסיף לעיקרון 8 "מצב ההתחלה של בלוק הוא פונקציה של ρ_beg". מסמכים 10, 13, 14 לא נמצאו במאגרים; ההגדרה עצמה נמצאה בשורה 899 שלמעלה
     - 📐 הגדרה: DEFINITIONS_KIM2.md (ענף Kim2) שורות 191, 273, 334: ‏Π קיים כמפה רב-ערכית. מה שחסר הוא פונקציונל הבחירה Ψ_Θ (w_k, ‏λ), שאינו מכויל. בשורה 334: ב-S3 יש מצב עם שני עוקבים, ולכן אין f חד-ערכית על המצב לבדו
       - [Mor:DEFINITIONS_KIM2.md](https://github.com/beautiti/Mor/blob/73d61739402a7719410377cf828ff70824dd9266/DEFINITIONS_KIM2.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: תיקון, בבדיקה על הגולמי (fd6e00da): אין כאן פיצול. ‏S3 הוא בתקופה השנתית, והמונה הוא id = 100·yy + ord (verify V048). שלוש הרשומות הן 8151 ‏(ord 51), ‏8152 ‏(ord 52) ו-8201 ‏(yy 82, ‏ord 1). המעבר 8152→8201 הוא אירוע 1 בינואר, אחד מ-31 אירועי A1b (V050), שבו המונה מתאפס. כשהמונה (A1b) נכלל במצב, אין מצב חוזר באף אחת מ-4,558 הרשומות, ולכן אין פיצול
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
   - **ב. מכונת Mealy על S11: קלט לוח, פלט C_{n+1} (1,749 רשומות, 1,748 מעברים)**
     - **ב1. בלי איפוס: ריצה אחת על כל הקטע**
       - ⚪ לא הוכרע: T4 המקורי (Z3, אימון על 1,400 צעדים): k = 1..12 UNSAT; ‏k = 13 "unknown" אחרי 1,218 שניות. המינימום לא נקבע
@@ -257,6 +262,8 @@
         - [Mor99:angel33/limit/computations/04_maps.out](https://github.com/beautiti/Mor99/blob/29777433aef66546b78c164e37d5c59e8f6e0921/angel33/limit/computations/04_maps.out) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
     - ⚪ לא הוכרע: 04_maps §A: ‏(X_n, C_n) → המצב הבא הוא פונקציה, חוץ מסתירה אחת: ‏1981-12-22 / 1981-12-29 (ב-GMR3). ‏X_n לבדו: 3 סתירות
       - [Mor99:angel33/limit/computations/04_maps.out](https://github.com/beautiti/Mor99/blob/29777433aef66546b78c164e37d5c59e8f6e0921/angel33/limit/computations/04_maps.out) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: הסתירה היחידה, 1981-12-22 / 1981-12-29, היא הזוג id 8151/8152. כשמונה A1b נכלל במצב, היא נעלמת: ord 51 / 52, ו-8152→8201 הוא איפוס של 1 בינואר. ראו את התיקון בענף א
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
       - 🔴 הפרכה: אותה הסתייגות: יש 4,546 מפתחות שונים ל-4,547 מעברים, כך שכמעט כל מצב מופיע פעם אחת
         - [Mor99:angel33/limit/computations/04_maps.out](https://github.com/beautiti/Mor99/blob/29777433aef66546b78c164e37d5c59e8f6e0921/angel33/limit/computations/04_maps.out) — ✍️ לא · נמחק מכל הענפים; נשמר בהיסטוריה / בארכיון · לא היה באף רשימה (נמצא בבניית העץ)
     - ⚪ לא הוכרע: 5_dynamics_checks.txt ‏D0–D1: ברמת המצב המלא m יש 1,749 מצבים, וכולם שונים (D0). מצב שלא חוזר לא יכול לקבל שני עוקבים, ולכן F(m_n) = m_{n+1} מוגדרת היטב באופן ריק. בלשון הקובץ: "neither confirmed nor refuted"
@@ -299,6 +306,89 @@
       - [Mor:unified_units/T4_rerun/checker/t2.drat](https://github.com/beautiti/Mor/blob/6ff98ac9ee0c1ad4c031d7107e9ccb93acfd8405/unified_units/T4_rerun/checker/t2.drat) · [Mor99:three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__serene-meitner-ufbwlj/files/unified_units/T4_rerun/checker/t2.drat](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__serene-meitner-ufbwlj/files/unified_units/T4_rerun/checker/t2.drat) — ✍️ לא · קיים בענף חי · בשתי הרשימות
     - 🧰 כלי: reproduce_fast.sh (step1749_rebuild), חתום ב-MANIFEST.sha256
       - [Mor:step1749_rebuild/reproduce_fast.sh](https://github.com/beautiti/Mor/blob/02e7b49e95f1a9648cf0cff39462ecc6a4b53e06/step1749_rebuild/reproduce_fast.sh) · [Mor99:three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__fix-dynamic-system-state-1749-lbkkhg/files/step1749_rebuild/reproduce_fast.sh](https://github.com/beautiti/Mor99/blob/d4b43e2383516bd9e05b927831c55e539abee6e0/three_agents_analysis_2026-11-22_to_2026-12-01/working_materials/corpus/Mor/claude__fix-dynamic-system-state-1749-lbkkhg/files/step1749_rebuild/reproduce_fast.sh) — ✍️ sha256 · קיים בענף חי · רשימת הסוכן
+  - **יא. ראיות על המכונה עצמה: מצבים, גרף, שכבת זמן, איפוס, פוליטופ, שימור, דרגות חופש, מילים (מהפלטים השמורים; verify ו-a1 הורץ מחדש כאן (Kiki2/laws_review/main/recompute/), פלט זהה byte-for-byte)**
+    - **יא1. מצבי המכונה, דטרמיניזם וזיהוי הגרף**
+      - 🟢 ממצא חיובי: זיהוי הגרף: מצבים מלאים (s, C, h, p) ב-S11: ‏1,749 שונים מתוך 1,749; ‏1,748 מעברים מכוונים שונים, כל אחד פעם אחת; דרגת יציאה מקסימלית 1, דרגת כניסה מקסימלית 1. הגרף הוא שביל מכוון פשוט אחד: β0 = 1, ‏β1 = 0 ‏(dim Ω₂ = 0)
+        - [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: אין פיצולים: ב-S11 גם (x, C) לבדו, בלי שום רכיב זמן, נותן 1,749 מצבים שונים (V074: ‏x שונים 1,749). בכל 4,558 הרשומות, כשמונה A1b נכלל במצב, אין אף מצב חוזר (8151/8152: ‏ord 51/52)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: סיווג: "מערכת דינמית בדידה דטרמיניסטית, לא-אוטונומית, בעלת קלט, בצורת מכפלה מעוותת", ושקולה ל"מתמר Mealy דטרמיניסטי". הצורה: ‏Θ(b, x) = (θ(b), T_b(x)), ו-θ(φ, Δ) = φ + Δ mod 7 בצורה סגורה, ‏1,748/1,748. מה שטרם נוסח הוא רק הצורה הסגורה של רכיב ה-x של T: "קיומה וחד-ערכיותה אינם בספק"
+        - [Mor:branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md](https://github.com/beautiti/Mor/blob/0b19be85fb00f198ef9a675f61c6b48441f3ec8c/branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: המסלול: 1,749 נקודות נודדות, בלי נקודת שבת ובלי מחזור; צורת ρ עם μ ≥ 1,749. מצב התחלתי: x₀ = [2,17,19,21,26,31], ‏C₀ = 6, שבת, 2011-03-05, ‏id 2234
+        - [Mor:branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md](https://github.com/beautiti/Mor/blob/0b19be85fb00f198ef9a675f61c6b48441f3ec8c/branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: מבנה המכפלה המעוותת: ‏|B| = 7 × 10 = 70, מהן 22 נקודות בסיס תפוסות; ‏|F| = 16,273,488; ‏14/22 נקודות בסיס קובעות חד-ערכית את h הבא; ‏12/22 קובעות את תת-המשטר הבא
+        - [Mor:branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+    - **יא2. שכבת הזמן**
+      - 🟢 ממצא חיובי: Z1: ‏φ_{n+1} = φ_n + h_n mod 7 ב-4,557/4,557, ונשמר גם בקידוד מוזז (V014, ‏V015). ‏Z3: ‏0 רשומות על יום טוב מתוך 3,404 ב-S6–S11 (V027)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: מעברים נומינליים / מוזזים: 3,775 / 772 בכל המערכת, ‏1,283 / 465 ב-S11. השלשות הנומינליות: ‏(ג,ג,7) ב-S1–7; ‏(ג,ש,4) ו-(ש,ג,3) ב-S8–11. חמישי: 42 רשומות ב-S1–8, ‏209 ב-S9–11, ו-0 רשומות חמישי על מעבר נומינלי ב-S1–8 (V020–V024a)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: S11: אורכי צעד {2:346, 3:737, 4:594, 5:64, 7:7}; ‏hSet = {2,3,4,5,7,9,11,21,33,39}. השבוע העברי מתחיל בשבת: 806 שבועות בגדלים {1:7, 2:655, 3:144}. מחלקות לפי כלל הסמיכות: 1,517 / 82 / 150 (V025–V034)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: פירוקי שבוע כנקודות סריג: (4,3) ב-539 שבועות, (2,2,3) ב-134, (5,2) ב-33, (2,5) ב-9, (2,3,2) ב-3, (3,4) ב-1
+        - [Mor:branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md](https://github.com/beautiti/Mor/blob/0b19be85fb00f198ef9a675f61c6b48441f3ec8c/branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+    - **יא3. חוק האיפוס AP1 = A1a (זיכרון) + A1b (מונה)**
+      - 🟢 ממצא חיובי: אירועים: 10 חילופי משטר, ‏15 הפסקות, ‏31 אירועי 1 בינואר. הם נותנים 25 נקודות חיתוך A1a ו-26 מקטעים. ב-S11: ‏8 בלוקים בגדלים [1,1,48,80,82,191,345,1001], עם 1,741 מעברים בתוך בלוק ו-7 חוצים (V050–V058, ‏W010–W016)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+        - [Mor:robot/out/a1_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/out/a1_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: החיתוך של A1a משנה את הגרף: ‏G_ρ ב-ρ = 7 הוא רכיב אחד בלי החיתוך, ו-105 רכיבים תחת A1a; ‏21,468 קשתות נחתכות. בגרף הפאות יש 3 קשתות שקיימות רק דרך מעבר חוצה-בלוק: (78,108), (87,118), (118,0) (W103–W208)
+        - [Mor:robot/out/a1_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/out/a1_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: A1b, המונה: בתקופת המונה, id = n − 575 ב-2,948/2,948; בתקופה השנתית, id = 100·yy + ord; ‏id 9540 חסר (V047–V049)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: Y2: הרשומה הראשונה של כל משטר חדש עומדת ב-M1, ‏M3 וב-M4 של המשטר החדש, 10/10 (V107)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+    - **יא4. קודקודים, פאות, קונוסים, הפרדות והדרות (אילוצי Θ)**
+      - 🟢 ממצא חיובי: P128: ‏79 קודקודים, כולם שלמים וכולם מצבים; ‏128 פאות, כל אחת הדוקה ובלתי-יתירה; f = (79,465,1224,1775,1476,665,128); ‏χ = 2; ‏930 קרניים ב-79 החרוטים המשיקים, 0 כפילויות
+        - [Mor:branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md](https://github.com/beautiti/Mor/blob/0b19be85fb00f198ef9a675f61c6b48441f3ec8c/branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: כל 1,749 מצבי S11 עומדים ב-128 הפאות, עם הפרה מקסימלית 0. ‏77 פאות נפגעות; ‏1,681 חילות (מצב, פאה); ‏133 פאות מינימליות שונות. גרף הפאות: 133/424 ו-SCC = 1; תחת A1a: ‏133/421 (W017–W104)
+        - [Mor:robot/out/a1_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/out/a1_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: 223 אילוצים ממודדי-מחלקה על Θ: ‏217 הדרות, 4 קונוסים, 2 הפרדות (40 אילוצי סדר, 183 אילוצי סריג). כולם נישאים ב-10 מחלקות זמן עם w = 0. ‏"NOT CASE A": ‏Θ מצמצם את המועמדים מעבר ל-L1–L4
+        - [Mor:branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md](https://github.com/beautiti/Mor/blob/0b19be85fb00f198ef9a675f61c6b48441f3ec8c/branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: קונוסים: ‏Mon→Sat (M = 9, ‏20 אי-שוויונות), ‏Thu→Tue (M = 9, ‏28), ‏Sat→Mon (M = 9, ‏7), ‏Sat→Thu (M = 12, ‏7). הקונוס Mon→Sat מצמצם את המועמדים מ-10,898,616 ל-80, בגורם 1.4 × 10⁵
+        - [Mor:branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md](https://github.com/beautiti/Mor/blob/0b19be85fb00f198ef9a675f61c6b48441f3ec8c/branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+        - [Mor:branch_docs/Mor99/Titi/investigation8_v6/out/04_cones.json](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/Titi/investigation8_v6/out/04_cones.json) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: הפרדות: שני על-מישורים שלמים, בפתרון LP מדויק: Mon→Sat | Thu→Tue ו-Thu→Tue | Sat→Mon
+        - [Mor:branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md](https://github.com/beautiti/Mor/blob/0b19be85fb00f198ef9a675f61c6b48441f3ec8c/branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: הדרות: 217 (פאת מקור 76, פאת יעד 76, פאה נושאת 25, ועוד תאי j וסיבים). כולן כפויות מהעוצמות לפי עקרון שובך היונים: forced 217/217, ‏not_forced = []. דוגמה: הדרת פאה (127,) ב-Mon מצמצמת ל-10,028,732
+        - [Mor:branch_docs/Mor99/Titi/investigation8_v6/out/11_exclusion_audit.json](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/Titi/investigation8_v6/out/11_exclusion_audit.json) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+        - [Mor:branch_docs/Mor99/Titi/investigation8_v6/out/07_pigeonhole.json](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/Titi/investigation8_v6/out/07_pigeonhole.json) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+        - [Mor:branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md](https://github.com/beautiti/Mor/blob/0b19be85fb00f198ef9a675f61c6b48441f3ec8c/branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+    - **יא5. מונה, מנייה וחוקי שימור**
+      - 🟢 ממצא חיובי: SH1 ‏Σg = N_A − 6 ו-SH2 ‏Σm = N_A − 1: ‏4,558/4,558. ‏SH3 ‏ΣΔg = ΣΔm = 0: ‏4,547/4,547. ‏SH4: ‏z mod K = C − 1 ב-4,558/4,558, ו-ΔC ≡ Δz ב-4,547/4,547 (V101–V105)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: חוק השימור היחיד הוא Σv = 0: וקטורי הצעד פורשים את A6 באינדקס 1, בכל אחד מ-r1, ‏r2, ‏r3 (1137, 447 ו-164 צעדים, כולם שונים)
+        - [Mor:branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+        - [Mor:branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md](https://github.com/beautiti/Mor/blob/0b19be85fb00f198ef9a675f61c6b48441f3ec8c/branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: L2, אי-התרחבות: 0 הרחבות ב-1,528,626 זוגות. ‏L3, איזומטריה כש-j זהה: ‏721,354/721,354 זוגות, ובצעדים עוקבים 829/829 (V110–V112)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: מרחבי המצבים מחושבים: |D_S11| = 16,273,488; אחרי M4: ‏16,263,286; ‏|Ω_S11| = 16,211,398 עם חורי x6 ו-16,222,857 בלעדיהם. L_max: ‏log2|Ω| = 23.9505, ‏41,698 ביט ל-1,741 מעברים (V081–V091)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+    - **יא6. דרגות חופש**
+      - 🟢 ממצא חיובי: M4 נועל את j על {0,1,2,3} ב-S11, בהתפלגות {0:1073, 1:526, 2:126, 3:24}. בגרף j יש 15 קשתות, והקשת 3→3 אינה קיימת (V080, ‏V114, ‏V115)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: התלכדויות C ∈ x, שבהן הסיב מתכווץ: S11: ‏294, ‏S10: ‏54, ‏S9: ‏95, ‏S2: ‏1. במשטרים מסוג I: ‏0. הסף k הקטן ביותר עם C ≤ x_k: ‏S2: 2, ‏S9: 5, ‏S10: 4, ‏S11: 4 (V076–V079)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: גודל התאים D_j, ‏j = 0..6: ‏9,990,681 ; 4,836,714 ; 1,268,583 ; 167,308 ; 9,983 ; 218 ; 1
+        - [Mor:branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md](https://github.com/beautiti/Mor/blob/0b19be85fb00f198ef9a675f61c6b48441f3ec8c/branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: ממד אפיני 9 מתוך 11 עמודות; הגרעין Σs = 31 מתקיים בדיוק; הסיבים של C, של p ושל (C,p) הם בממד 6. חורים ב-S11: ‏x2 \ {29,30,31}, ‏x5 \ {8}, ‏x6 \ {12,14} (V072)
+        - [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+        - [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+    - **יא7. מילים, מילים אסורות ומילים ריקות**
+      - 🟢 ממצא חיובי: אלפבית תת-המשטרים r1–r3: אין מילים אסורות באורך 2; ‏6 מתוך 27 מילים אסורות באורך 3: (r1,r2,r1), (r1,r2,r3), (r1,r3,r1), (r2,r1,r2), (r3,r2,r1), (r3,r2,r3). אנטרופיית SFT מסדר 2: ‏1.237 ביט, לעומת 1.585
+        - [Mor:branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: מילים שבועיות ריקות: 13 תומכים נצפים. 9 תת-קבוצות שלהם לעולם אינן נצפות: (0,6), (1), (1,6), (2), (2,5), (3), (4,6), (5), (6). יש 819 שבועות, ‏251 וקטורים שבועיים שונים ו-780 מעברים שבועיים
+        - [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+      - 🟢 ממצא חיובי: אלפבית (C, h, p): ‏89 משולשים; ‏450 מילים באורך 2 מתוך 7,921 אפשריות. גרף הבסיס המכוון: 22 נקודות, ‏dim H1 = 15
+        - [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+        - [Mor:branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+    - **יא8. תעודות (מקושרות לענף ב)**
+      - ✅ אימות: קליקה v0: ‏411 עמדות, ‏84,255 זוגות, 0 כשלים. קליקות CAL: ‏258/211/190/145/45/48/31, ‏0 כשלים. ‏הורץ מחדש כאן (Kiki2/laws_review/main/recompute/), פלט זהה byte-for-byte
+        - [Mor:Kiki2/laws_review/main/recompute/a4_verify_411_rerun.txt](https://github.com/beautiti/Mor/blob/da3ea166e6d24cba1f46634d03fce2f4b729588b/Kiki2/laws_review/main/recompute/a4_verify_411_rerun.txt) — ✍️ לא · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
+        - [Mor:Kiki2/laws_review/main/recompute/a6_verify_cal_rerun.txt](https://github.com/beautiti/Mor/blob/da3ea166e6d24cba1f46634d03fce2f4b729588b/Kiki2/laws_review/main/recompute/a6_verify_cal_rerun.txt) — ✍️ לא · קיים בענף חי · רשימת הסוכן
+    - **יא9. מה עדיין לא נקבע: "200 אוטומטים"**
+      - ⚪ לא הוכרע: לא מצאתי במאגר את הספירה הזו כתובה. המועמדים, כל אחד עם הקובץ שלו: investigation7, ‏62 יחידות אוטומט ו-403,032,900 טבלאות (ענף ו); ‏223 אילוצים (יא4); ‏233 מונים; ‏AUDIT_77: ‏77 קבצי אוטומטים
+        - [Mor:investigation7/outputs_subset150_log.txt](https://github.com/beautiti/Mor/blob/adf3d4e3bc43940e1d30badf2195ef4d698420d7/investigation7/outputs_subset150_log.txt) — ✍️ sha256 · קיים בענף חי · לא היה באף רשימה (נמצא בבניית העץ)
 
 ## טבלת חסמים על מספר המצבים (תחתון / עליון)
 
@@ -325,17 +415,25 @@
 | 🔵 בקרה | 5 |
 | 📐 הגדרה | 11 |
 | ⚫ נקטע, אין תוצאה | 6 |
-| 🟢 ממצא חיובי | 7 |
+| 🟢 ממצא חיובי | 40 |
 | 🔴 הפרכה | 28 |
 | 🧰 כלי | 3 |
-| ⚪ לא הוכרע | 13 |
-| ✅ אימות | 10 |
+| ⚪ לא הוכרע | 14 |
+| ✅ אימות | 11 |
 
-**קבצים שלא היו באף אחת משתי הרשימות ונמצאו בבניית העץ:** 20
+**קבצים שלא היו באף אחת משתי הרשימות ונמצאו בבניית העץ:** 30
 - `Mor:DEFINITIONS_KIM2.md`
+- `Mor:Kiki2/laws_review/main/recompute/a4_verify_411_rerun.txt`
+- `Mor:Kiki2/laws_review/main/recompute/a6_verify_cal_rerun.txt`
 - `Mor:archive/mor/Kim2/branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_rebuild/out_T1b_lp.txt`
 - `Mor:archive/mor/Kim2/branch_docs/Mor/serene-meitner-ufbwlj/unified_units/T4_rerun/log_t1b_B.txt`
 - `Mor:archive/mor/Kim2/corpus/recovered/Mor/origin__claude__dazzling-edison-5c0ijv/simplx/deg23/deg23_Q.py`
+- `Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt`
+- `Mor:branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt`
+- `Mor:branch_docs/Mor/github-documentation-system-pm8w4q/deterministic_system_map/00_MAP.md`
+- `Mor:branch_docs/Mor99/Titi/investigation8_v6/out/04_cones.json`
+- `Mor:branch_docs/Mor99/Titi/investigation8_v6/out/07_pigeonhole.json`
+- `Mor:branch_docs/Mor99/Titi/investigation8_v6/out/11_exclusion_audit.json`
 - `Mor:geometric_study/5_dynamics_checks.txt`
 - `Mor:investigation6/results/aggregate.json`
 - `Mor:investigation6/results/report_marked.md`
@@ -346,6 +444,8 @@
 - `Mor:investigation7/s2.py`
 - `Mor:investigation7/s_lib.py`
 - `Mor:robot/06_LAWS_DEFINITIONS_S.md`
+- `Mor:robot/out/a1_out.txt`
+- `Mor:robot/verify_out.txt`
 - `Mor:s11_work_spec/SPEC_DRAFT_S11.md`
 - `Mor99:angel/Tomi1/computations/c8_reset_first_steps_out.txt`
 - `Mor99:angel/Tomi2/computations/t2_c1e_out_k17_v0_notimeout.txt`
