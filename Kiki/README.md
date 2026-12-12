@@ -11,6 +11,7 @@
 | `code/unsat_chain.py` → `out/unsat_chain.out`, `out/unsat_runs.tsv`, `out/unsat_frontier.tsv` | שרשרת ה-SAT/UNSAT: הסרת עותקים וחזית מונוטונית (מבחין ב') |
 | `code/mealy_decompose.py` → `out/mealy_decompose.out` | פירוק 164 ה-UNSAT של `05_mealy` לפי סיבה |
 | `code/currency.py` → `out/currency.out`, `out/currency.tsv` | הישגיות ב-DAG לכל מקור מצוטט (מבחין א') |
+| `SYNTHESIS_SELECTION.md` | קריאה מעמיקה של הסקריפטים והפלטים מ-R112. ציטוטים, ובהפרדה: ראיה וראיה תומכת לעומת ראיה שלילית והעדר ראיה (R115 ואילך) |
 | `code/selection_search.py` → `out/selection_search.out`, `out/selection_search_hits.tsv`, `out/selection_search_topics.tsv` | חיפוש סקריפטים ופלטים על פונקציית הבחירה, המשקלים, מבנה וקטור המשקלים, איזומטריה/כיווץ, זוגות תאים (j_n, j_{n+1}) ופונקציית המעבר; כל blob בכל ההיסטוריה של שני המאגרים, לא רגיש לאותיות (R112) |
 | `code/dag_blobs.py` → `out/dag_blobs.out`, `out/dag_history_only_blobs.tsv` | של הסוכן הקודם (נשמר) |
 
