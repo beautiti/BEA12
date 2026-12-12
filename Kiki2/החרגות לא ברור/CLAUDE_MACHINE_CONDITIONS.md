@@ -120,8 +120,8 @@
 | **הזזה מלאה ‏𝒜^ℕ** | ‏C: כל 49 הזוגות מופיעים, ‏det(I−zA) = 1−7z, כלומר full 7-shift. המשטרים: ‏`forbidden 2-words: []`. המרחב הגולמי: ‏Ω0 = 37^7 | [ח]; ‏[ת] W2 שורות 34–35; ‏[פ] A7 שורה 47 |
 | **העתקת ההזזה σ** | מפת הבסיס ‏b_t → b_{t+1}. ‏Z1 ב-4,557 מתוך 4,557 | [פ] A7 שורה 13; ‏[ח] V014 |
 | **תת-הזזה X** | ‏h עם 74 זוגות אסורים; המשטרים עם 6 שלשות אסורות; מילת הבסיס עם 123 מילים אסורות; תבניות השבוע, ‏48 מעברים פעילים מתוך 169 | [ח]; ‏[פ] |
-| **מילים אסורות 𝓕** | ‏`('r1','r2','r1'), ('r1','r2','r3'), ('r1','r3','r1'), ('r2','r1','r2'), ('r3','r2','r1'), ('r3','r2','r3')`; ‏`'121', '313', '1131', '1222', …` (123 מילים) | [פ] A7 שורה 49; ‏identity_log שורה 190 |
-| **קודי הזזה (Sliding Block Codes)** | 1-block מתאי הבסיס למשטרים: ‏`R1 = {(0,3),(4,4)} ; R2 = {(phi,2)} ; R3 = all other occupied cells`. ‏C כקוד של z: ‏`z mod K == C-1, all records 4558`. ‏rank ו-z: ‏`records.csv rank and z agree with recomputation 4558` | [פ] identity_log שורות 97–99; ‏[ח] V104 ו-V106 |
+| **מילים אסורות 𝓕** | ‏`('r1','r2','r1'), ('r1','r2','r3'), ('r1','r3','r1'), ('r2','r1','r2'), ('r3','r2','r1'), ('r3','r2','r3')`; ‏`'121', '313', '1131', '1222', …` (123 מילים). **רק '121' בלתי אפשרית לפי חוק הבסיס. 122 המילים האחרות "realisable by the base law and are absent from this realisation only"** (סעיף 6, צורה ג) | [פ] A7 שורה 49; ‏identity_log שורות 190 ו-245–247 |
+| **קודי הזזה (Sliding Block Codes)** | **שתי הגדרות משטר במאגר, והן לא מתלכדות (סעיף 6, צורה א).** לפי identity_log, 1-block מתאי הבסיס למשטרים: ‏`R1 = {(0,3),(4,4)} ; R2 = {(phi,2)} ; R3 = all other occupied cells`. ‏C כקוד של z: ‏`z mod K == C-1, all records 4558`. ‏rank ו-z: ‏`records.csv rank and z agree with recomputation 4558` | [פ] identity_log שורות 97–99; ‏[ח] V104 ו-V106 |
 | **אנטרופיה טופולוגית** | ‏ln 7 = 1.9459 (C); ‏1.584963 → 1.237141 ביט (משטרים); ‏0.940795 נאטס (גרף הבסיס); ‏1.5957 נאטס (שבוע); ‏0.4812 נאטס = ln φ (שלד) | [ח]; ‏[פ] |
 | **[ד]** | קצב הגידול של ציר הזמן לפי ניתוח התחדשות: ‏1.2207 ליום (0.1995 נאטס/יום) בשלד הנומינלי {3,4}, ו-1.5702 ליום (0.4512 נאטס/יום) ב-hSet המלא | ‏SMF:846. **לא אומת מול סקריפט או פלט** |
 
@@ -173,3 +173,66 @@
 **מאושר מתיעוד קיים בלי חיפוש חוזר [ת]:** ‏`joint_check.txt` (J2), ‏`r5_checks_out.txt`, ‏`W2_weighted.txt` (שורות 10, ‏34–35, ‏50, ‏76, ‏80 ו-106, כפי שתועדו ב-`AGENT_MACHINE_NAME.md`), ‏`05_mealy.py` שורה 24, ‏`a2_mealy.py`, ‏`kim3/sat.py`, ‏`WORK_PROTOCOL_TIME.md`.
 
 **החיפוש החדש בסבב הזה, לפי האובייקט** (ולא רק לפי המונח): מסכות ומצבים מותרים, נומינלי ומוזז, קודי בלוק, גלילים וספירות k-block, מפרט ושפה חוקית, מפקח, אירועים כפויים, שני עותקים או זיווג, והזזה מלאה. החיפוש נעשה על כל קובצי ה-py, ‏txt, ‏out, ‏log, ‏json, ‏tsv ו-csv בשני המאגרים, בכל הענפים ובהיסטוריה. התוצאות נשמרו ב-`obj_hits.txt` (scratchpad).
+
+---
+
+## 6. צורות לא סגורות: ממצאים שקראתי, ולא הצגתי בגרסה הראשונה של המסמך
+הממצאים כאן מופיעים בפלטים שקראתי. לא הכנסתי אותם לגרסה הראשונה של המסמך, ובחלק מהמקומות הצגתי את התמונה כאילו היא סגורה.
+
+**א. המשטר אינו פונקציה של נקודת הבסיס.**
+> `is the regime a function of the base point (phi, h)? base points carrying more than one regime: 7 of 22 -> {(4, 4): ['r1', 'r2', 'r3'], (0, 3): ['r1', 'r2'], (1, 4): ['r2', 'r3'], (4, 3): ['r2', 'r3'], (0, 2): ['r2', 'r3'], (2, 2): ['r2', 'r3'], (4, 2): ['r2', 'r3']}`
+> `-> the regime needs the week context (number of elements in the week, empty neighbour) in addition to (phi, h)`
+
+מקור: [פ] A7 שורות 20–21.
+- זה עומד מול identity_log שורה 98, שבה המשטר מוגדר כ-1-block על (φ,h): ‏"a rule on (phi_t,h_t) only".
+- במאגר יש שתי הגדרות משטר: לפי הקשר שבועי (A7), ולפי תא בסיס (identity_log). הקוד מ-1 בלוק קיים רק לפי ההגדרה השנייה.
+
+**ב. מפת הסיב אינה פונקציה של הפלט.**
+> `(b) delta s is a function of C_t: cells with a single delta s 0 of 7 ; of (C_t, C_{t+1}): 7 of 48 (cells with >= 2 steps: 41, all of them carry several delta s: True)`
+
+מקור: [פ] A7.
+> `(r,C_{t-1},C_t,phi_t,h_t): groups of size >= 2: 205, of which single-valued: 0 ; singletons: 116`
+
+מקור: [פ] identity_log שורה 244. בנוסף: ‏`all 1,748 step vectors are distinct` (שורה 241).
+
+**ג. רוב המילים האסורות אינן כפויות על ידי החוק.**
+> `minimal forbidden words (≤7) that are IMPOSSIBLE in the full base Z/7 x H under the base law: ['121']`
+> `the remaining 122 minimal forbidden words are realisable by the base law and are absent from this realisation only`
+> `base-cell pairs (a,b) on occupied cells allowed by the law: 104 ; used: 44 ; allowed but unused: 60 ; used but not allowed: 0`
+
+מקור: [פ] identity_log שורות 245–248. הפלט עצמו קובע את הסטטוס הזה לכל מילה, ואני מעביר אותו כפי שנכתב.
+
+**ד. הדטרמיניזם של δ: אילו אלפביתים סוגרים אותו ואילו לא.**
+- ‏`a = (phi_n, phi_n+1, h_n) | conflicts 1 | |Sigma| 38 | REFUTED {'S3': 1}`
+- ‏`a = (phi, h, month, day) | conflicts 0 | |Sigma| 1731 | delta IS a function`
+- ‏`a = t_n (not finite) | conflicts 0 | |Sigma| 4547`
+
+מקור: [פ] ‏`mealy_test.out`.
+- בגרסה הראשונה הבאתי רק את השורה עם 1,731.
+- מה שלא ציינתי: בגודל האלפבית הזה יש 1,731 אותיות על פני 1,747 מעברים. גם המסקנה ההפוכה מופיעה בפלט: ‏`Q = (s, H_n): conflicts 0` (M300).
+
+**ה. גם עם קלט לוח השנה, הסתירות לא נסגרות.**
+> `input = calendar (day,h)`: ‏`S3 … 3`, ‏`S4 … 1`, ‏`S5 … 1`, ‏`S6 … 1`, ‏`S11: blocks 8; … different output: 6 [(0, 2, 1), (0, 6, 1), (0, 7, 1), (2, 6, 1), (2, 7, 1), (6, 7, 2)]`
+
+מקור: [פ] ‏`07_reset_conflict.out`.
+- בגרסה הראשונה כתבתי רק "15→6". נשארות 12 סתירות עם קלט לוח השנה: ‏3 ב-S3, ‏1 ב-S4, ‏1 ב-S5, ‏1 ב-S6 ו-6 ב-S11.
+- ב-S1, ‏S2 ו-S10: ‏`exact minimal autonomous machine size = 168 / 2 / 218`.
+
+**ו. החסם על אורך התיאור.**
+> `counters -> C_{n+1} : contexts 209, repeated 205, contradictory 201`
+> `v2+B_leap: … clique lower bound on k = 258 (verified=True)` / `B_leap |Sigma|= 31 admissible k <= 10`
+
+מקור: [פ] ‏`a5_open_out.txt`.
+- גם קלט עברי מוסיף לא מקטין את חסם ה-clique מתחת ל-k = 258.
+- לפי L_max = 2000, ה-k המותר הוא לכל היותר 10.
+- גם עבור k ≥ 411: אורך התיאור הוא 75,561 ביט, מול L_max = 2,000 (‏`a4_clique_out.txt`).
+
+**ז. מסלולי זהות שאינם תואמים.**
+- ‏V037: ‏`comp1 vs canonical differ (33, 22)`.
+- ‏TABLE-M2: חורים לפי משטר.
+
+מקור: [ח] ‏`verify_rerun_Kim2.txt`.
+
+**ח. מבנה מעגלי בגרף הבסיס:** ‏`GLMY … base graph (1,15)`. מקור: [פ] A7 שורה 54.
+
+**ט. כיסוי חסר:** שורות 61–98 של `math_axioms.txt` (L2-WINDOWS והלאה) לא נקראו.
