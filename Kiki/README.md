@@ -11,6 +11,7 @@
 | `code/unsat_chain.py` → `out/unsat_chain.out`, `out/unsat_runs.tsv`, `out/unsat_frontier.tsv` | שרשרת ה-SAT/UNSAT: הסרת עותקים וחזית מונוטונית (מבחין ב') |
 | `code/mealy_decompose.py` → `out/mealy_decompose.out` | פירוק 164 ה-UNSAT של `05_mealy` לפי סיבה |
 | `code/currency.py` → `out/currency.out`, `out/currency.tsv` | הישגיות ב-DAG לכל מקור מצוטט (מבחין א') |
+| `code/selection_search.py` → `out/selection_search.out`, `out/selection_search_hits.tsv`, `out/selection_search_topics.tsv` | חיפוש סקריפטים ופלטים על פונקציית הבחירה, המשקלים, מבנה וקטור המשקלים, איזומטריה/כיווץ, זוגות תאים (j_n, j_{n+1}) ופונקציית המעבר; כל blob בכל ההיסטוריה של שני המאגרים, לא רגיש לאותיות (R112) |
 | `code/dag_blobs.py` → `out/dag_blobs.out`, `out/dag_history_only_blobs.tsv` | של הסוכן הקודם (נשמר) |
 
-**הרצה:** כל סקריפט רץ מכל תיקייה עם `python3 -I <path>`. הוא קורא את `/home/user/Mor` ואת `/home/user/mor99` דרך git, וכותב רק ל-`Kiki/out/`. אף סקריפט לא קורא את הרשומות הגולמיות, ולא מריץ קוד מהמאגר. `archives.py`, ‏`dot_graphs.py` ו-`unsat_chain.py` צריכים את `out/inventory_blobs.tsv`, ולכן מריצים קודם את `inventory.py`.
+**הרצה:** כל סקריפט רץ מכל תיקייה עם `python3 -I <path>`. הוא קורא את `/home/user/Mor` ואת `/home/user/mor99` (ב-`selection_search.py` הנתיבים הם ארגומנטים) דרך git, וכותב רק ל-`Kiki/out/`. אף סקריפט לא קורא את הרשומות הגולמיות, ולא מריץ קוד מהמאגר. `archives.py`, ‏`dot_graphs.py` ו-`unsat_chain.py` צריכים את `out/inventory_blobs.tsv`, ולכן מריצים קודם את `inventory.py`.
