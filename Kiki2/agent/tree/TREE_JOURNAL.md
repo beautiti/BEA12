@@ -41,3 +41,16 @@
 - step1749 T4 k=13 לא הוכרע. ב-T4_rerun, ‏v2 full K=17 לא הוכרע.
 - Tomi1 c8_mealy: הסקריפט קיים, אבל לא נשמר ממנו פלט.
 - `Kiki2/tree/` של המתאם לא נפתח. נתיביו הופיעו רק ברשימת `ls-tree`, וסוננו מאינדקס העותקים.
+
+## סבב 5 (2026-12-12): ענף 10, ראיות מהפלטים השמורים
+
+- נוספו 104 צמתי ראיות (`ev_*`) ב-`code/build_tree.py`, בעשרה נושאים: מצבי המכונה ודטרמיניזם, זיהוי הגרף, שכבת הזמן, AP1/A1a/A1b, המונה והמנייה, חוקי השימור, קודקודים/פאות/קונוסים/הפרדות/הדרות, תעודות, דרגות חופש, מילים/מילים אסורות/ריקות, ומועמדים ל"מעל 200 אוטומטים".
+- כל צומת מצטט שורה עם מספר מקובץ פלט שמור. הבנייה בודקת את השורה מילה במילה מול ה-blob (או מול הפלט המקומי) ונכשלת אם היא לא נמצאת.
+- הורץ כאן מחדש: `code/r5_checks.py` על `data/stage2.csv` (‏sha256 ‏fd6e00da…), פלט `out/r5_checks_out.txt`. התוצאה: הזוג 8151/8152 אינו פיצול (מונה שנתי 521/521; 8152→8201 הוא אירוע 1 בינואר; 0 הקשרים עם יותר מעוקב אחד כשהקלט כולל את דגל A1b).
+- ייצוא עצמאי: `export/TREE_EXPORT.md` (העץ ונספח של כל הצמתים והפלטים).
+
+הרצה:
+1. `python3 -I code/r5_checks.py data/stage2.csv > out/r5_checks_out.txt`
+2. `python3 -I code/build_tree.py /home/user/Mor /home/user/mor99 ../out/ag_checksums.tsv out`
+3. `python3 -I code/build_doc.py /home/user/Mor out/tree_nodes.json TREE.md`
+4. `python3 -I code/build_export.py out/tree_nodes.json TREE.md export/TREE_EXPORT.md`

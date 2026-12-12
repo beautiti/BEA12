@@ -261,6 +261,149 @@ I7U = [l.split('/')[-1][:-5] for l in git('Mor', 'ls-tree', '-r', '--name-only',
 for u in I7U:
     N('i7_' + u, 'Mor', 'a6756b0', I7 + 'outputs/S11_subset150/' + u + '.json', '"rules_tried"', 'unit')
 
+
+# ======================================================================================================
+# ---- EV (round 5): evidence nodes. Every node quotes the exact line (with its number) of a saved output.
+# ======================================================================================================
+def LAST(r, ref, path):
+    c = git(r, 'log', '-1', '--format=%h', ref, '--', path).strip()
+    if not c: raise SystemExit(f'no commit for {r}:{ref}:{path}')
+    return c
+def NK(id, r, path, key, note='', ref='origin/Kim', kind='ev'):
+    N(id, r, LAST(r, ref, path), path, key, kind, note)
+def LOCAL(id, path, key, note=''):
+    NODES[id] = dict(id=id, local=True, path=path, key=key, kind='ev', note=note)
+VO = 'robot/verify_out.txt'
+SA = 'branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/'
+JC = 'branch_docs/Mor/simplx/simplx/joint/outputs/joint_check.txt'
+HULL = 'branch_docs/Mor/determined-hamilton-qg6l05/research_mapping/verification/hull_convS_rerun_output.txt'
+SC = 'branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/outputs/space_closure_output.txt'
+TL6 = 'branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt'
+CONES = 'branch_docs/Mor/serene-meitner-ufbwlj/unified_units/T4_rerun/out_cones.txt'
+SPEC = 'branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt'
+ID10 = 'branch_docs/Mor/upbeat-brown-osjnq5/system_identity/package/outputs/10_identity.txt'
+A7 = 'branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt'
+X1 = 'branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt'
+BG = 'robot/out/blockgraphs_out.txt'
+TRU, RSW = 'kim2_code/the_rule.out', 'kim2_code/reset_switch_rule.out'
+R5 = 'out/r5_checks_out.txt'
+# EV-A machine states, determinism, no splits
+NK('ev_v001', 'Mor', VO, 'V001 | records in RAW | 4558 | 4558 | PASS')
+NK('ev_jc1', 'Mor', JC, 'J1. joint states x_t = (s0..s6, C, phi, Delta) for t = 2..1749: 1748 ; distinct: 1748')
+NK('ev_jc2', 'Mor', JC, 'J2. directed transition graph on joint states: vertices 1748 ; edges 1747 ; max out-degree 1 ; max in-degree 1 ; simple directed path: True ; b0 = 1 ; b1 = 0')
+NK('ev_spec8', 'Mor', SPEC, '[N8] distinct states (x,C,w): 1749; distinct x: 1749; distinct (x,C): 1749')
+NK('ev_t11', 'Mor', SA + 'out_11_transducer.txt', '(x_n, phi_n, Delta)                       1498              0             0             0',
+   'context (x_n, phi_n, Delta): 1498 contexts, 0 contradictory')
+NK('ev_tr200', 'Mor', TRU, 'PASS T200 functional-on-time : 1 | 67 מחלקות קלט-זמן, בכל אחת פלט יחיד')
+NK('ev_tr223', 'Mor', TRU, 'PASS T223 distinct-states : 4557 | זוגות (x,C) שונים מתוך 4558')
+NK('ev_id10', 'Mor', ID10, 'distinct (s,C) over 4,558: 4557', 'the one repeated (x,C) is ids 8151/8152 (S3), listed in the same file')
+LOCAL('ev_r5_ann', R5, 'S3 records 521 ; id == 100*yy + ord : 521 of 521', 'rerun here: code/r5_checks.py on stage2_colex_formal.csv (sha256 fd6e00da...)')
+LOCAL('ev_r5_a', R5, 'transition id 8151 -> id 8152 : h=7 weekday Tue->Tue Jan-1 event (A1b counter reset)=False ; ord 51 -> 52', 'rerun here')
+LOCAL('ev_r5_b', R5, 'transition id 8152 -> id 8201 : h=7 weekday Tue->Tue Jan-1 event (A1b counter reset)=True ; ord 52 -> 1', 'rerun here')
+LOCAL('ev_r5_full', R5, 'repeated full states (x, C, counter) in all records: 0', 'rerun here')
+LOCAL('ev_r5_det', R5, '(x,C)+input contexts 4547 ; contexts with more than one successor (splits): 0', 'rerun here: input = (weekday, h, Jan-1 flag)')
+NK('ev_a3free', 'Mor', 'robot/automata/out/a3_checks_out.txt', 'reading the full rho_beg (x_beg,C_beg): all 1,749 states are distinct, so any start state is realisable = free start', ref=RE)
+NK('ev_v110', 'Mor', VO, 'V110 | S11 all pairs: count, expansions (|dy|_1 > |dx|_1+|dC|) | (1528626, 0) | (1528626, 0) | PASS')
+NK('ev_v111', 'Mor', VO, 'V111 | S11 all pairs with same j: count, isometric | (721354, 721354) | (721354, 721354) | PASS')
+NK('ev_v112', 'Mor', VO, 'V112 | S11 consecutive pairs with same j: count, isometric | (829, 829) | (829, 829) | PASS')
+# EV-B graph identification
+NK('ev_bg_j', 'Mor', BG, 'j            vertices   4  edges all-1748  15  edges in-block-1741  15')
+NK('ev_bg_c', 'Mor', BG, 'C            vertices   7  edges all-1748  49  edges in-block-1741  49')
+NK('ev_v115', 'Mor', VO, 'V115 | j-graph: edge 3->3 present | False | False | PASS')
+NK('ev_v060', 'Mor', VO, 'V060 | beta_0 of S11 path cut at breaks = number of blocks | 8 | 8 | PASS')
+NK('ev_a7reg', 'Mor', A7, 'directed path homology (GLMY, over Q) of the regime digraph: (dim H0, dim H1) = (1, 0)')
+NK('ev_a7base', 'Mor', A7, 'directed path homology of the base digraph on the 22 occupied base points: (dim H0, dim H1) = (1, 15)')
+NK('ev_a7sft', 'Mor', A7, 'topological entropy log2(lambda_max) = 1.584963 (lambda_max = 3.000000)')
+# EV-C time layer
+NK('ev_v014', 'Mor', VO, 'V014 | Z1: phi_{n+1} == phi_n + h_n (mod 7), consecutive records | 4557 | 4557 | PASS')
+NK('ev_v020', 'Mor', VO, 'V020 | nominal / shifted transitions, all regimes | (3775, 772) | (3775, 772) | PASS')
+NK('ev_v021', 'Mor', VO, 'V021 | nominal / shifted transitions, S11 | (1283, 465) | (1283, 465) | PASS')
+NK('ev_v027', 'Mor', VO, 'V027 | Z3: records in S6-S11 / records on a festival (version B, pyluach 2.3.0) | (3404, 0) | (3404, 0) | PASS')
+NK('ev_v030', 'Mor', VO, 'V030 | S11 Hebrew weeks: total, sizes | (806, {1: 7, 2: 655, 3: 144}) | (806, {1: 7, 2: 655, 3: 144}) | PASS')
+NK('ev_v034', 'Mor', VO, 'V034 | canonical class regular/replaced/added, S11 | (1517, 82, 150) | (1517, 82, 150) | PASS')
+NK('ev_v025', 'Mor', VO, 'V025 | S11 step lengths {2,3,4,5,>=7} | {2: 346, 3: 737, 4: 594, 5: 64, 7: 7}')
+NK('ev_spec5', 'Mor', SPEC, '[N5] calendar identity w_(t+1) = w_t + (day gap) mod 7 holds on every S11 transition: True')
+NK('ev_rs120', 'Mor', RSW, "S120 | PASS | threshold = 2 * 7 / (slots per week), for all 11 | got {'S1': 14, 'S2': 14, 'S3': 14, 'S4': 14, 'S5': 14, 'S6': 14, 'S7': 14, 'S8': 7, 'S9': 7, 'S10': 7, 'S11': 7}")
+# EV-D AP1 / A1a / A1b
+NK('ev_tr100', 'Mor', TRU, 'PASS T100 theta : [14, 14, 14, 14, 14, 14, 14, 7, 7, 7, 7] | theta(r) = 2*7/|Slot(r)|')
+NK('ev_tr210', 'Mor', TRU, 'PASS T210 blocks-from-time-only : 26 | הכלל קורא רק (t_n,t_{n+1},r) ומייצר 26 בלוקים')
+NK('ev_tr211', 'Mor', TRU, 'PASS T211 S11-blocks : [1001, 1, 48, 345, 191, 1, 82, 80] | מול הקורפוס מילה במילה')
+NK('ev_tr300', 'Mor', TRU, 'PASS T300 A1b-mod7 : True')
+NK('ev_rs200', 'Mor', RSW, 'S200 | PASS | regime changes | got 10 | want 10')
+NK('ev_v052', 'Mor', VO, 'V052 | breaks (h>=14 S1-S7, h>=7 S8-S11, inside regime) | 15 | 15 | PASS')
+NK('ev_v054', 'Mor', VO, 'V054 | combined segments (regime change or break) = 10+15+1 | 26 | 26 | PASS')
+NK('ev_v056', 'Mor', VO, 'V056 | S11 break transitions (index inside S11) and h | [(1000, 39), (1001, 7), (1049, 33), (1394, 21), (1585, 9), (1586, 7), (1668, 11)]')
+NK('ev_v058', 'Mor', VO, 'V058 | S11 transitions inside block / crossing | (1741, 7) | (1741, 7) | PASS')
+NK('ev_v050', 'Mor', VO, 'V050 | Jan-1 events (year change between consecutive annual-period records) | 31 | 31 | PASS')
+LOCAL('ev_r5_jan1', R5, 'Jan-1 events between consecutive annual-period records: 31', 'rerun here; equals V050')
+# EV-E counter and counting
+NK('ev_v047', 'Mor', VO, 'V047 | counter period: id == n - 575 | 2948 | 2948 | PASS')
+NK('ev_v048', 'Mor', VO, "V048 | annual period: id == 100*(yy)+ord: matches of 1610; mismatching ids (first,last,count) | (1598, ((9541, '1995-10-12'), (9552, '1995-12-26'), 12))")
+NK('ev_v049', 'Mor', VO, 'V049 | annual period: within-year id gaps (id 9540 missing) | [(9539, 9541)] | [(9539, 9541)] | PASS')
+NK('ev_v081', 'Mor', VO, 'V081 | |D_S11| = 7*binom(37,6) | 16273488 | 16273488 | PASS')
+NK('ev_v082', 'Mor', VO, 'V082 | |D_S11 after M4| | 16263286 | 16263286 | PASS')
+NK('ev_v084', 'Mor', VO, 'V084 | |Omega_S11| (M1-M4, x6 holes {12,14}) | 16211398 | 16211398 | PASS')
+NK('ev_v088', 'Mor', VO, 'V088 | |ImPhi| = binom(37,7)-binom(30,7)+|D_dup| (before M4) | 10898616 | 10898616 | PASS')
+NK('ev_v125', 'Mor', VO, 'V125 | Ehrhart L(t)=binom(t+6,6): L(31) | 2324784 | 2324784 | PASS')
+NK('ev_sc19', 'Mor', SC, '[I19] Ehrhart: interior lattice points of P_128 = (-1)^7 L(-1) = h*_7: 4688720 = 4688720 : PASS')
+NK('ev_sc20', 'Mor', SC, '[I20] Ehrhart: sum h* = normalized volume: 33693524850 = 33693524850 : PASS')
+# EV-F conservation laws
+NK('ev_v101', 'Mor', VO, 'V101 | S1: sum g = N_A-6, all records | 4558 | 4558 | PASS')
+NK('ev_v102', 'Mor', VO, 'V102 | S2: sum m = N_A-1, all records | 4558 | 4558 | PASS')
+NK('ev_v103', 'Mor', VO, 'V103 | S3: sum dg = 0 and sum dm = 0, transitions inside regimes | 4547 | 4547 | PASS')
+NK('ev_v104', 'Mor', VO, 'V104 | S4: z mod K == C-1, all records | 4558 | 4558 | PASS')
+NK('ev_v105', 'Mor', VO, 'V105 | S4: dC == dz (mod K), transitions inside regimes | 4547 | 4547 | PASS')
+NK('ev_inv_dz', 'Mor', SA + 'out_01_invariants.txt', 'dz = dC (mod 7) on every step : True')
+NK('ev_inv_l3', 'Mor', SA + 'out_01_invariants.txt', 'L3: of them, exact equality      : 829 of 829')
+NK('ev_snf', 'Mor', SA + 'out_09_congruence.txt', 'Smith invariant factors of the difference lattice: [1, 1, 1, 1, 1, 1, 1]')
+# EV-G vertices, faces, cones, separations, exclusions
+NK('ev_hull_v', 'Mor', HULL, '[V1] vertices of conv(S): 79 (of 79 candidates)')
+NK('ev_hull_f', 'Mor', HULL, '[H1] PASS facets (distinct exact hyperplanes): 128')
+NK('ev_hull_s', 'Mor', HULL, '[H2] PASS every point of S (all 10898616) satisfies every facet inequality exactly')
+NK('ev_sc_fv', 'Mor', SC, '[I01] f-vector recomputed = certificate f-vector: [79, 465, 1224, 1775, 1476, 665, 128] = [79, 465, 1224, 1775, 1476, 665, 128] : PASS')
+NK('ev_v092', 'Mor', VO, 'V092 | f-vector Euler characteristic 79-465+1224-1775+1476-665+128 | 2 | 2 | PASS')
+NK('ev_v093', 'Mor', VO, 'V093 | Fac1..Fac7 sizes sum 8+1+50+31+7+19+12 | 128 | 128 | PASS')
+NK('ev_sc_car', 'Mor', SC, '[D4] carrier faces of S (faces of P_128 whose relative interior contains >= 1 point of S, incl. P_128 itself): 954')
+NK('ev_sc_dup', 'Mor', SC, '[I17] S_dup ∩ int(P_128) = ∅ (every m in S_dup lies on a facet): points of S_dup with no tight facet: 0 = 0 : PASS')
+NK('ev_p128_act', 'Mor', SA + 'out_02_p128_active.txt', 'facets ever active : 77 of 128')
+NK('ev_p128_int', 'Mor', SA + 'out_02_p128_active.txt', 'states strictly interior     : 820 of 1749')
+NK('ev_cone_ms', 'Mor', TL6, '[4.8] cone of steps Mon->Sat,w=0     M=   9 affdim 7 : proper (20 inequalities, 0 equations)')
+NK('ev_cone_tt', 'Mor', TL6, '[4.8] cone of steps Thu->Tue,w=0     M=   9 affdim 7 : proper (28 inequalities, 0 equations)')
+NK('ev_cone_sm', 'Mor', TL6, '[4.8] cone of steps Sat->Mon,w=0     M=   9 affdim 7 : proper (7 inequalities, 0 equations)')
+NK('ev_cone_st', 'Mor', TL6, '[4.8] cone of steps Sat->Thu,w=0     M=  12 affdim 7 : proper (7 inequalities, 0 equations)')
+NK('ev_cone_tab', 'Mor', CONES, '| מחלקה Sat→Thu | 12 | כן |')
+NK('ev_sep_fri', 'Mor', TL6, '[4.7] states: bipartitions     {Fri} | rest                                 n =    1 + 1748 (M = 1749): separable True')
+NK('ev_v078', 'Mor', VO, 'V078 | type I regimes: records with C in x | 0 | 0 | PASS')
+NK('ev_v076', 'Mor', VO, "V076 | smallest k with C <= x_k in every record (S2,S9,S10,S11) | {'S2': 2, 'S9': 5, 'S10': 4, 'S11': 4}")
+NK('ev_v080', 'Mor', VO, 'V080 | S11: j distribution; records with C == x4 | ({0: 1073, 1: 526, 2: 126, 3: 24}, 2)')
+NK('ev_v070', 'Mor', VO, 'V070 | M1: k <= x_k <= N_A-6+k, all records | 4558 | 4558 | PASS')
+NK('ev_v071', 'Mor', VO, 'V071 | M3: 1 <= C <= K, all records | 4558 | 4558 | PASS')
+NK('ev_v107', 'Mor', VO, 'V107 | Y2: first record of each new regime satisfies M1, M3, M4 of the new regime | 10 | 10 | PASS')
+# EV-H certificates (in addition to branch 2 certificates a2_k13*, a4v_out, cl_*, deg_cert)
+NK('ev_tl6_cert', 'Mor', TL6, 'certificate geometric_study/1_hull_certificate.json sha256 955447d6546d6f0d91fe473a7fd27b26e2d39708f5ce89bd14c3355d530c48d8')
+NK('ev_sc_tri', 'Mor', SC, '[I22] triangulation: sum of |det| over 2,915 simplices = normalized volume: 33693524850 = 33693524850 : PASS')
+NK('ev_a2_ver', 'Mor', 'robot/automata/out/a2_k13_proof.txt', 'VERIFIED: top-level conflict -> UNSATISFIABLE', ref=RE)
+# EV-I degrees of freedom
+NK('ev_spec11', 'Mor', SPEC, '[N11] skew product per C-fibre: affine map in 6 free gap coordinates per target = 7 unknowns')
+NK('ev_spec12', 'Mor', SPEC, '[N12] an affine map on an 8-dimensional affine space is fixed by 8+1 = 9 affinely independent points')
+NK('ev_spec15', 'Mor', SPEC, '[N15] degree 3: rank over F_37 of the degree-<=d design on the 1749 S11 states, dropping s0..s6 in turn: [165, 165, 165, 165, 165, 165, 165]; identical: True')
+NK('ev_spec17', 'Mor', SPEC, '[N17] affine (H2/H4): parameters m=9; windows W=1740; longest span S=10; guaranteed recovery of a law with at most 173 exceptions')
+NK('ev_inv_rank', 'Mor', SA + 'out_01_invariants.txt', 'affine rank in V_0 : 7 of 7')
+NK('ev_hull_dim', 'Mor', HULL, '[H3] PASS every facet contains 7 affinely independent points of S (is 6-dimensional)')
+NK('ev_spec13', 'Mor', SPEC, '[N13] S11 states with at least one gap s_i = 0 (on the boundary of the simplex): 1304 of 1749')
+# EV-J words, forbidden words, empty words
+NK('ev_a7forb', 'Mor', A7, "forbidden 2-words: [] ; forbidden 3-words: 6 of 27 [('r1', 'r2', 'r1'), ('r1', 'r2', 'r3'), ('r1', 'r3', 'r1'), ('r2', 'r1', 'r2'), ('r3', 'r2', 'r1'), ('r3', 'r2', 'r3')]")
+NK('ev_x1sup', 'Mor', X1, 'C3 supports observed: [(), (0,), (0, 2), (0, 2, 4), (0, 2, 5), (0, 3), (0, 4), (0, 4, 6), (0, 5), (1, 4), (1, 4, 6), (2, 4), (4,)]')
+NK('ev_x1empty', 'Mor', X1, 'proper non-empty subsets of observed supports that are NOT observed: [(0, 6), (1,), (1, 6), (2,), (2, 5), (3,), (4, 6), (5,), (6,)]')
+NK('ev_x1cells', 'Mor', X1, 'cells (C,h,p) observed: 89 for 1749 events')
+NK('ev_jc4', 'Mor', JC, 'J4. distinct weekly support sets (offsets from Tuesday) that occur: 12')
+NK('ev_v022', 'Mor', VO, "V022 | nominal (wd_n, wd_n+1, h) triples | [(1, 1, 7, 'S1-7'), (1, 5, 4, 'S8-11'), (5, 1, 3, 'S8-11')]")
+# EV-K "over 200 automata": candidates found in the outputs (not pinned to one)
+N('ev_200_s10', 'Mor99', '6dd4220', 'angel33/limit/computations/07_reset_conflict.out', 'S10: single block, 220 outputs; exact minimal autonomous machine size = 218', 'ev')
+N('ev_200_s1', 'Mor99', '6dd4220', 'angel33/limit/computations/07_reset_conflict.out', 'S1: single block, 169 outputs; exact minimal autonomous machine size = 168', 'ev')
+NK('ev_200_aud', 'Mor', 'robot/audit77/AUDIT_77.md', '**הקבצים:** ‏73 בקטגוריה B01 ו-4 בקטגוריה B02 (11_transducer).', 'audit of 77 automata files (doc, not a computation output)', kind='doc')
+NK('ev_200_reg', 'Mor', 'robot/automata/registry_automata.tsv', '#\tunit\tfile\tstatus\tcodes\tnote', 'registry of 77 automata files (78 lines incl. header)', ref=RE)
+
 # ---------- resolve every node ----------
 def reach(r, c):
     refs = git(r, 'for-each-ref', '--contains', c, '--format=%(refname)').split()
@@ -269,6 +412,14 @@ rows = []
 for id, n in NODES.items():
     if n.get('missing'):
         n.update(status='MISSING', signed='—'); continue
+    if n.get('local'):
+        lp = os.path.join(os.path.dirname(os.path.abspath(OUT)), n['path'])
+        raw = open(lp, 'rb').read()
+        if n['key'].encode() not in raw: raise SystemExit(f'{id}: key line not found verbatim in local {lp}')
+        sha = hashlib.sha256(raw).hexdigest()
+        n.update(repo='local', commit='—', blob='', sha=sha, size=len(raw), trunc=False, status='RERUN-HERE', at_orig=[], restored=[],
+                 other=[], via='', link=n['path'], signed=('✍️ ' + SIGNED[sha]) if sha in SIGNED else 'לא', lines=raw.count(b'\n'))
+        continue
     r, c, path = n['repo'], n['commit'], n['path']
     blob = git(r, 'rev-parse', f'{c}:{path}').strip()
     if not re.fullmatch(r'[0-9a-f]{40}', blob): raise SystemExit(f'{id}: no blob at {r}:{c}:{path}')

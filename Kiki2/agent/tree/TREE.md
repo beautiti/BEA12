@@ -1,5 +1,5 @@
 # עץ הממצאים: כמה מצבי מכונה K דרושים כדי לייצר את הנתונים? (הסוכן העוקב)
-**מקור:** הסוכן העוקב, סבב 3. העץ נבנה בנפרד מהעץ של המתאם (`Kiki2/tree/` לא נפתח).
+**מקור:** הסוכן העוקב, סבב 3; ענף 10 (ראיות מהפלטים) נוסף בסבב 5. העץ נבנה בנפרד מהעץ של המתאם (`Kiki2/tree/` לא נפתח).
 
 **איך נבנה:**
 - כל עלה הוא קובץ שנקרא מגיט, משני המאגרים, מכל ה-refs (כולל refs/pull, refs/agentsha, `Kiki2/restore` וההוכחות של k13 ששוחזרו).
@@ -466,6 +466,238 @@
     > `34 passed in 1.90s`
   - **[מכשיר]** [Mor:kim3/sat.py](https://github.com/beautiti/Mor/blob/da02014415dd3b9acdcf787dd14f2e66f76bf9d2/kim3/sat.py) @`da02014` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
   - **[מכשיר]** [Mor:kim3/tests/test_sat.py](https://github.com/beautiti/Mor/blob/da02014415dd3b9acdcf787dd14f2e66f76bf9d2/kim3/tests/test_sat.py) @`da02014` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+## 10. ראיות מהפלטים השמורים (סבב 5)
+- **מה נוסף בסבב הזה.** כל עלה כאן הוא שורה מתוך קובץ פלט שמור, עם המספר שבה. השורה נבדקה מילה במילה מול ה-blob בגיט (או מול הפלט שהורץ כאן מחדש), והבנייה נכשלת אם היא לא נמצאת. הענף הזה מציג ראיות בלבד.
+- **10.1 מצבי המכונה ודטרמיניזם: אין פיצולים**
+  - **[ראיה] כל מצב משותף מופיע פעם אחת:** [Mor:branch_docs/Mor/simplx/simplx/joint/outputs/joint_check.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/simplx/simplx/joint/outputs/joint_check.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/work_in_progress/round2/manifest_A3.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `J1. joint states x_t = (s0..s6, C, phi, Delta) for t = 2..1749: 1748 ; distinct: 1748`
+  - **[ראיה] כל מצב משותף מופיע פעם אחת:** [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A3.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[N8] distinct states (x,C,w): 1749; distinct x: 1749; distinct (x,C): 1749`
+  - **[ראיה] גרף המעברים על המצבים המשותפים הוא מסלול מכוון אחד; דרגת יציאה מרבית 1, כלומר כל מצב קובע עוקב יחיד:** [Mor:branch_docs/Mor/simplx/simplx/joint/outputs/joint_check.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/simplx/simplx/joint/outputs/joint_check.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/work_in_progress/round2/manifest_A3.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `J2. directed transition graph on joint states: vertices 1748 ; edges 1747 ; max out-degree 1 ; max in-degree 1 ; simple directed path: True ; b0 = 1 ; b1 = 0`
+  - **[ראיה] ההקשר (x_n, φ_n, Δ) קובע את דפוס המקור: 1,498 הקשרים, 0 סותרים:** [Mor:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_11_transducer.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_11_transducer.txt) @`2da89f4` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף) · context (x_n, phi_n, Delta): 1498 contexts, 0 contradictory
+      > `(x_n, phi_n, Delta)                       1498              0             0             0`
+  - **[ראיה] שכבת הזמן פונקציונלית: 67 מחלקות קלט-זמן, בכל אחת פלט יחיד:** [Mor:kim2_code/the_rule.out](https://github.com/beautiti/Mor/blob/50605d6e2506a23643a25afcfd38512a90dc0529/kim2_code/the_rule.out) @`50605d6` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `PASS T200 functional-on-time : 1 | 67 מחלקות קלט-זמן, בכל אחת פלט יחיד`
+  - **[ראיה] כל 1,749 המצבים של S11 שונים:** [Mor:robot/automata/out/a3_checks_out.txt](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/out/a3_checks_out.txt) @`030e52a` · ✍️: לא · נמחק מהענף; שוחזר ב-Kiki2/restore (`Mor:Kim:Kiki2/restore/Titi_efff515/robot/automata/out/a3_checks_out.txt`)
+      > `reading the full rho_beg (x_beg,C_beg): all 1,749 states are distinct, so any start state is realisable = free start`
+  - **[ראיה] חוק לא-התרחבות ואיזומטריה על כל הזוגות ב-S11:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V110 | S11 all pairs: count, expansions (|dy|_1 > |dx|_1+|dC|) | (1528626, 0) | (1528626, 0) | PASS`
+  - **[ראיה] חוק לא-התרחבות ואיזומטריה על כל הזוגות ב-S11:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V111 | S11 all pairs with same j: count, isometric | (721354, 721354) | (721354, 721354) | PASS`
+  - **[ראיה] חוק לא-התרחבות ואיזומטריה על כל הזוגות ב-S11:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V112 | S11 consecutive pairs with same j: count, isometric | (829, 829) | (829, 829) | PASS`
+  - **הזוג 8151/8152 (S3) אינו פיצול.** בדקתי מחדש על הגלם. בכל 4,558 הרשומות יש זוג (x,C) חוזר אחד בלבד (ids 8151, 8152). S3 נמצא בתקופת המונה השנתי: ‏id = 100·yy + ord מתקיים ב-521 מתוך 521 רשומות S3. לכן המונה הוא חלק מהמצב: ‏ord = 51 ב-8151 ו-52 ב-8152, והמצבים המלאים שונים. המעבר 8152→8201 הוא אירוע 1 בינואר (איפוס מונה A1b, ‏ord 52 → 1), והמעבר 8151→8152 אינו כזה. כשהקלט כולל את דגל A1b, מספר ההקשרים עם יותר מעוקב אחד הוא 0 מתוך 4,547. (זה מתקן את פ-4 במסמך `../laws_review/LAWS_REVIEW.md`.)
+    - **[ראיה] הזוג החוזר היחיד, בפלטים השמורים:** [Mor:kim2_code/the_rule.out](https://github.com/beautiti/Mor/blob/50605d6e2506a23643a25afcfd38512a90dc0529/kim2_code/the_rule.out) @`50605d6` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+        > `PASS T223 distinct-states : 4557 | זוגות (x,C) שונים מתוך 4558`
+    - **[ראיה] הזוג החוזר היחיד, בפלטים השמורים:** [Mor:branch_docs/Mor/upbeat-brown-osjnq5/system_identity/package/outputs/10_identity.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/upbeat-brown-osjnq5/system_identity/package/outputs/10_identity.txt) @`2da89f4` · ✍️: ✍️ Mor:system_identity/package/MANIFEST.sha256 · מקורי (קיים בנתיב המקורי בקצה ענף) · the one repeated (x,C) is ids 8151/8152 (S3), listed in the same file
+        > `distinct (s,C) over 4,558: 4557`
+    - **[ראיה, הורץ כאן]** [out/r5_checks_out.txt](out/r5_checks_out.txt) · sha256 `5d647500ee6c` · הורץ מחדש כאן (סבב 5), פלט בתיקייה הזו · rerun here: code/r5_checks.py on stage2_colex_formal.csv (sha256 fd6e00da...)
+        > `S3 records 521 ; id == 100*yy + ord : 521 of 521`
+    - **[ראיה, הורץ כאן]** [out/r5_checks_out.txt](out/r5_checks_out.txt) · sha256 `5d647500ee6c` · הורץ מחדש כאן (סבב 5), פלט בתיקייה הזו · rerun here
+        > `transition id 8151 -> id 8152 : h=7 weekday Tue->Tue Jan-1 event (A1b counter reset)=False ; ord 51 -> 52`
+    - **[ראיה, הורץ כאן]** [out/r5_checks_out.txt](out/r5_checks_out.txt) · sha256 `5d647500ee6c` · הורץ מחדש כאן (סבב 5), פלט בתיקייה הזו · rerun here
+        > `transition id 8152 -> id 8201 : h=7 weekday Tue->Tue Jan-1 event (A1b counter reset)=True ; ord 52 -> 1`
+    - **[ראיה, הורץ כאן]** [out/r5_checks_out.txt](out/r5_checks_out.txt) · sha256 `5d647500ee6c` · הורץ מחדש כאן (סבב 5), פלט בתיקייה הזו · rerun here
+        > `repeated full states (x, C, counter) in all records: 0`
+    - **[ראיה, הורץ כאן]** [out/r5_checks_out.txt](out/r5_checks_out.txt) · sha256 `5d647500ee6c` · הורץ מחדש כאן (סבב 5), פלט בתיקייה הזו · rerun here: input = (weekday, h, Jan-1 flag)
+        > `(x,C)+input contexts 4547 ; contexts with more than one successor (splits): 0`
+    - **[ראיה] המונה השנתי בכל התקופה:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+        > `V048 | annual period: id == 100*(yy)+ord: matches of 1610; mismatching ids (first,last,count) | (1598, ((9541, '1995-10-12'), (9552, '1995-12-26'), 12))`
+- **10.2 זיהוי הגרף**
+  - **[ראיה] גרף j: ‏4 קודקודים, 15 צלעות; גרף C: ‏7 קודקודים, 49 צלעות (הגרף השלם עם לולאות); כולן קיימות גם בתוך הבלוקים:** [Mor:robot/out/blockgraphs_out.txt](https://github.com/beautiti/Mor/blob/d55cf424041c06d7b03af920f64a8e1b1a63c287/robot/out/blockgraphs_out.txt) @`d55cf42` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `j            vertices   4  edges all-1748  15  edges in-block-1741  15`
+  - **[ראיה] גרף j: ‏4 קודקודים, 15 צלעות; גרף C: ‏7 קודקודים, 49 צלעות (הגרף השלם עם לולאות); כולן קיימות גם בתוך הבלוקים:** [Mor:robot/out/blockgraphs_out.txt](https://github.com/beautiti/Mor/blob/d55cf424041c06d7b03af920f64a8e1b1a63c287/robot/out/blockgraphs_out.txt) @`d55cf42` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `C            vertices   7  edges all-1748  49  edges in-block-1741  49`
+  - **[ראיה] הצלע 3→3 חסרה בגרף j:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V115 | j-graph: edge 3->3 present | False | False | PASS`
+  - **[ראיה] ‏β₀ של מסלול S11 אחרי חיתוך בהפסקות = 8 בלוקים:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V060 | beta_0 of S11 path cut at breaks = number of blocks | 8 | 8 | PASS`
+  - **[ראיה] הומולוגיית מסלולים: דיגרף המשטרים (1, 0); דיגרף הבסיס על 22 נקודות (1, 15):** [Mor:branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `directed path homology (GLMY, over Q) of the regime digraph: (dim H0, dim H1) = (1, 0)`
+  - **[ראיה] הומולוגיית מסלולים: דיגרף המשטרים (1, 0); דיגרף הבסיס על 22 נקודות (1, 15):** [Mor:branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `directed path homology of the base digraph on the 22 occupied base points: (dim H0, dim H1) = (1, 15)`
+  - **[ראיה] SFT מסדר 1 על אלפבית המשטרים, ‏λ_max = 3:** [Mor:branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `topological entropy log2(lambda_max) = 1.584963 (lambda_max = 3.000000)`
+- **10.3 שכבת הזמן**
+  - **[ראיה] Z1, ‏φ_{n+1} = φ_n + h_n (mod 7), בכל 4,557 המעברים:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V014 | Z1: phi_{n+1} == phi_n + h_n (mod 7), consecutive records | 4557 | 4557 | PASS`
+  - **[ראיה] Z1, ‏φ_{n+1} = φ_n + h_n (mod 7), בכל 4,557 המעברים:** [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A3.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[N5] calendar identity w_(t+1) = w_t + (day gap) mod 7 holds on every S11 transition: True`
+  - **[ראיה] נומינלי/מוזז: 3,775/772 בכל המערכת, 1,283/465 ב-S11:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V020 | nominal / shifted transitions, all regimes | (3775, 772) | (3775, 772) | PASS`
+  - **[ראיה] נומינלי/מוזז: 3,775/772 בכל המערכת, 1,283/465 ב-S11:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V021 | nominal / shifted transitions, S11 | (1283, 465) | (1283, 465) | PASS`
+  - **[ראיה] Z3: ‏0 רשומות בחג מתוך 3,404 ב-S6–S11:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V027 | Z3: records in S6-S11 / records on a festival (version B, pyluach 2.3.0) | (3404, 0) | (3404, 0) | PASS`
+  - **[ראיה] שבועות עבריים, מחלקה קנונית ואורכי צעד ב-S11:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V030 | S11 Hebrew weeks: total, sizes | (806, {1: 7, 2: 655, 3: 144}) | (806, {1: 7, 2: 655, 3: 144}) | PASS`
+  - **[ראיה] שבועות עבריים, מחלקה קנונית ואורכי צעד ב-S11:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V034 | canonical class regular/replaced/added, S11 | (1517, 82, 150) | (1517, 82, 150) | PASS`
+  - **[ראיה] שבועות עבריים, מחלקה קנונית ואורכי צעד ב-S11:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V025 | S11 step lengths {2,3,4,5,>=7} | {2: 346, 3: 737, 4: 594, 5: 64, 7: 7}`
+  - **[ראיה] הסף θ(r) = 2·7/|Slot(r)| בכל 11 המשטרים:** [Mor:kim2_code/reset_switch_rule.out](https://github.com/beautiti/Mor/blob/5fd3b198114573f1d72ad554ac9af651d310b231/kim2_code/reset_switch_rule.out) @`5fd3b19` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `S120 | PASS | threshold = 2 * 7 / (slots per week), for all 11 | got {'S1': 14, 'S2': 14, 'S3': 14, 'S4': 14, 'S5': 14, 'S6': 14, 'S7': 14, 'S8': 7, 'S9': 7, 'S10': 7, 'S11': 7}`
+  - **[ראיה] שלושת המעברים הנומינליים (wd_n, wd_{n+1}, h):** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V022 | nominal (wd_n, wd_n+1, h) triples | [(1, 1, 7, 'S1-7'), (1, 5, 4, 'S8-11'), (5, 1, 3, 'S8-11')]`
+- **10.4 ‏AP1 / ‏A1a / ‏A1b**
+  - **[ראיה] A1a: הכלל קורא רק את הזמן ומייצר 26 בלוקים; ב-S11 הגדלים [1001, 1, 48, 345, 191, 1, 82, 80]:** [Mor:kim2_code/the_rule.out](https://github.com/beautiti/Mor/blob/50605d6e2506a23643a25afcfd38512a90dc0529/kim2_code/the_rule.out) @`50605d6` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `PASS T100 theta : [14, 14, 14, 14, 14, 14, 14, 7, 7, 7, 7] | theta(r) = 2*7/|Slot(r)|`
+  - **[ראיה] A1a: הכלל קורא רק את הזמן ומייצר 26 בלוקים; ב-S11 הגדלים [1001, 1, 48, 345, 191, 1, 82, 80]:** [Mor:kim2_code/the_rule.out](https://github.com/beautiti/Mor/blob/50605d6e2506a23643a25afcfd38512a90dc0529/kim2_code/the_rule.out) @`50605d6` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `PASS T210 blocks-from-time-only : 26 | הכלל קורא רק (t_n,t_{n+1},r) ומייצר 26 בלוקים`
+  - **[ראיה] A1a: הכלל קורא רק את הזמן ומייצר 26 בלוקים; ב-S11 הגדלים [1001, 1, 48, 345, 191, 1, 82, 80]:** [Mor:kim2_code/the_rule.out](https://github.com/beautiti/Mor/blob/50605d6e2506a23643a25afcfd38512a90dc0529/kim2_code/the_rule.out) @`50605d6` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `PASS T211 S11-blocks : [1001, 1, 48, 345, 191, 1, 82, 80] | מול הקורפוס מילה במילה`
+  - **[ראיה] 10 חילופי משטר + 15 הפסקות = 26 מקטעים; ב-S11 ‏1,741 מעברים בתוך בלוק ו-7 חוצים:** [Mor:kim2_code/reset_switch_rule.out](https://github.com/beautiti/Mor/blob/5fd3b198114573f1d72ad554ac9af651d310b231/kim2_code/reset_switch_rule.out) @`5fd3b19` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `S200 | PASS | regime changes | got 10 | want 10`
+  - **[ראיה] 10 חילופי משטר + 15 הפסקות = 26 מקטעים; ב-S11 ‏1,741 מעברים בתוך בלוק ו-7 חוצים:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V052 | breaks (h>=14 S1-S7, h>=7 S8-S11, inside regime) | 15 | 15 | PASS`
+  - **[ראיה] 10 חילופי משטר + 15 הפסקות = 26 מקטעים; ב-S11 ‏1,741 מעברים בתוך בלוק ו-7 חוצים:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V054 | combined segments (regime change or break) = 10+15+1 | 26 | 26 | PASS`
+  - **[ראיה] 10 חילופי משטר + 15 הפסקות = 26 מקטעים; ב-S11 ‏1,741 מעברים בתוך בלוק ו-7 חוצים:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V056 | S11 break transitions (index inside S11) and h | [(1000, 39), (1001, 7), (1049, 33), (1394, 21), (1585, 9), (1586, 7), (1668, 11)]`
+  - **[ראיה] 10 חילופי משטר + 15 הפסקות = 26 מקטעים; ב-S11 ‏1,741 מעברים בתוך בלוק ו-7 חוצים:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V058 | S11 transitions inside block / crossing | (1741, 7) | (1741, 7) | PASS`
+  - **[ראיה] A1b: אירועי 1 בינואר = 31 (גם בהרצה כאן):** [Mor:kim2_code/the_rule.out](https://github.com/beautiti/Mor/blob/50605d6e2506a23643a25afcfd38512a90dc0529/kim2_code/the_rule.out) @`50605d6` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `PASS T300 A1b-mod7 : True`
+  - **[ראיה] A1b: אירועי 1 בינואר = 31 (גם בהרצה כאן):** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V050 | Jan-1 events (year change between consecutive annual-period records) | 31 | 31 | PASS`
+  - **[ראיה] A1b: אירועי 1 בינואר = 31 (גם בהרצה כאן):** [out/r5_checks_out.txt](out/r5_checks_out.txt) · sha256 `5d647500ee6c` · הורץ מחדש כאן (סבב 5), פלט בתיקייה הזו · rerun here; equals V050
+      > `Jan-1 events between consecutive annual-period records: 31`
+- **10.5 המונה והמנייה**
+  - **[ראיה] מונה id: ‏id = n − 575 ב-2,948 רשומות תקופת המונה; ‏id = 100·yy + ord ב-1,598 מתוך 1,610 בתקופה השנתית:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V047 | counter period: id == n - 575 | 2948 | 2948 | PASS`
+  - **[ראיה] מונה id: ‏id = n − 575 ב-2,948 רשומות תקופת המונה; ‏id = 100·yy + ord ב-1,598 מתוך 1,610 בתקופה השנתית:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V048 | annual period: id == 100*(yy)+ord: matches of 1610; mismatching ids (first,last,count) | (1598, ((9541, '1995-10-12'), (9552, '1995-12-26'), 12))`
+  - **[ראיה] מונה id: ‏id = n − 575 ב-2,948 רשומות תקופת המונה; ‏id = 100·yy + ord ב-1,598 מתוך 1,610 בתקופה השנתית:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V049 | annual period: within-year id gaps (id 9540 missing) | [(9539, 9541)] | [(9539, 9541)] | PASS`
+  - **[ראיה] ספירות המרחבים:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V001 | records in RAW | 4558 | 4558 | PASS`
+  - **[ראיה] ספירות המרחבים:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V081 | |D_S11| = 7*binom(37,6) | 16273488 | 16273488 | PASS`
+  - **[ראיה] ספירות המרחבים:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V082 | |D_S11 after M4| | 16263286 | 16263286 | PASS`
+  - **[ראיה] ספירות המרחבים:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V084 | |Omega_S11| (M1-M4, x6 holes {12,14}) | 16211398 | 16211398 | PASS`
+  - **[ראיה] ספירות המרחבים:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V088 | |ImPhi| = binom(37,7)-binom(30,7)+|D_dup| (before M4) | 10898616 | 10898616 | PASS`
+  - **[ראיה] ספירות המרחבים:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V125 | Ehrhart L(t)=binom(t+6,6): L(31) | 2324784 | 2324784 | PASS`
+  - **[ראיה] ארהארט: 4,688,720 נקודות פנים; נפח מנורמל 33,693,524,850:** [Mor:branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/outputs/space_closure_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/outputs/space_closure_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[I19] Ehrhart: interior lattice points of P_128 = (-1)^7 L(-1) = h*_7: 4688720 = 4688720 : PASS`
+  - **[ראיה] ארהארט: 4,688,720 נקודות פנים; נפח מנורמל 33,693,524,850:** [Mor:branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/outputs/space_closure_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/outputs/space_closure_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[I20] Ehrhart: sum h* = normalized volume: 33693524850 = 33693524850 : PASS`
+- **10.6 חוקי השימור**
+  - **[ראיה] SH1–SH5 בכל הרשומות (4,558) ובכל המעברים בתוך משטר (4,547):** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V101 | S1: sum g = N_A-6, all records | 4558 | 4558 | PASS`
+  - **[ראיה] SH1–SH5 בכל הרשומות (4,558) ובכל המעברים בתוך משטר (4,547):** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V102 | S2: sum m = N_A-1, all records | 4558 | 4558 | PASS`
+  - **[ראיה] SH1–SH5 בכל הרשומות (4,558) ובכל המעברים בתוך משטר (4,547):** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V103 | S3: sum dg = 0 and sum dm = 0, transitions inside regimes | 4547 | 4547 | PASS`
+  - **[ראיה] SH1–SH5 בכל הרשומות (4,558) ובכל המעברים בתוך משטר (4,547):** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V104 | S4: z mod K == C-1, all records | 4558 | 4558 | PASS`
+  - **[ראיה] SH1–SH5 בכל הרשומות (4,558) ובכל המעברים בתוך משטר (4,547):** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V105 | S4: dC == dz (mod K), transitions inside regimes | 4547 | 4547 | PASS`
+  - **[ראיה] ב-S11: ‏Δz ≡ ΔC (mod 7) בכל צעד; שוויון L3 ב-829 מתוך 829:** [Mor:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_01_invariants.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_01_invariants.txt) @`2da89f4` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `dz = dC (mod 7) on every step : True`
+  - **[ראיה] ב-S11: ‏Δz ≡ ΔC (mod 7) בכל צעד; שוויון L3 ב-829 מתוך 829:** [Mor:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_01_invariants.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_01_invariants.txt) @`2da89f4` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `L3: of them, exact equality      : 829 of 829`
+  - **[ראיה] גורמי סמית של סריג ההפרשים [1,1,1,1,1,1,1], אינדקס 1:** [Mor:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_09_congruence.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_09_congruence.txt) @`2da89f4` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `Smith invariant factors of the difference lattice: [1, 1, 1, 1, 1, 1, 1]`
+- **10.7 קודקודים, פאות, קונוסים, הפרדות והדרות**
+  - **[ראיה] P₁₂₈: ‏79 קודקודים, 128 פאות-על; כל 10,898,616 הנקודות מקיימות את כל האי-שוויונות:** [Mor:branch_docs/Mor/determined-hamilton-qg6l05/research_mapping/verification/hull_convS_rerun_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/determined-hamilton-qg6l05/research_mapping/verification/hull_convS_rerun_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[V1] vertices of conv(S): 79 (of 79 candidates)`
+  - **[ראיה] P₁₂₈: ‏79 קודקודים, 128 פאות-על; כל 10,898,616 הנקודות מקיימות את כל האי-שוויונות:** [Mor:branch_docs/Mor/determined-hamilton-qg6l05/research_mapping/verification/hull_convS_rerun_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/determined-hamilton-qg6l05/research_mapping/verification/hull_convS_rerun_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[H1] PASS facets (distinct exact hyperplanes): 128`
+  - **[ראיה] P₁₂₈: ‏79 קודקודים, 128 פאות-על; כל 10,898,616 הנקודות מקיימות את כל האי-שוויונות:** [Mor:branch_docs/Mor/determined-hamilton-qg6l05/research_mapping/verification/hull_convS_rerun_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/determined-hamilton-qg6l05/research_mapping/verification/hull_convS_rerun_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[H2] PASS every point of S (all 10898616) satisfies every facet inequality exactly`
+  - **[ראיה] f-vector ‏(79, 465, 1224, 1775, 1476, 665, 128), ‏χ = 2; ‏Fac1–Fac7 = 128:** [Mor:branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/outputs/space_closure_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/outputs/space_closure_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[I01] f-vector recomputed = certificate f-vector: [79, 465, 1224, 1775, 1476, 665, 128] = [79, 465, 1224, 1775, 1476, 665, 128] : PASS`
+  - **[ראיה] f-vector ‏(79, 465, 1224, 1775, 1476, 665, 128), ‏χ = 2; ‏Fac1–Fac7 = 128:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V092 | f-vector Euler characteristic 79-465+1224-1775+1476-665+128 | 2 | 2 | PASS`
+  - **[ראיה] f-vector ‏(79, 465, 1224, 1775, 1476, 665, 128), ‏χ = 2; ‏Fac1–Fac7 = 128:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V093 | Fac1..Fac7 sizes sum 8+1+50+31+7+19+12 | 128 | 128 | PASS`
+  - **[ראיה] 954 פאות נושאות; כל נקודת התלכדות יושבת על פאה:** [Mor:branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/outputs/space_closure_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/outputs/space_closure_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[D4] carrier faces of S (faces of P_128 whose relative interior contains >= 1 point of S, incl. P_128 itself): 954`
+  - **[ראיה] 954 פאות נושאות; כל נקודת התלכדות יושבת על פאה:** [Mor:branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/outputs/space_closure_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/outputs/space_closure_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[I17] S_dup ∩ int(P_128) = ∅ (every m in S_dup lies on a facet): points of S_dup with no tight facet: 0 = 0 : PASS`
+  - **[ראיה] הרשומות: 77 מתוך 128 פאות פעילות; 820 מתוך 1,749 מצבים בפנים:** [Mor:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_02_p128_active.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_02_p128_active.txt) @`2da89f4` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `facets ever active : 77 of 128`
+  - **[ראיה] הרשומות: 77 מתוך 128 פאות פעילות; 820 מתוך 1,749 מצבים בפנים:** [Mor:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_02_p128_active.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_02_p128_active.txt) @`2da89f4` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `states strictly interior     : 820 of 1749`
+  - **[ראיה] ארבעה קונוסים אמיתיים (M ≥ 8): Mon→Sat, ‏Thu→Tue, ‏Sat→Mon, ‏Sat→Thu:** [Mor:branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A6.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[4.8] cone of steps Mon->Sat,w=0     M=   9 affdim 7 : proper (20 inequalities, 0 equations)`
+  - **[ראיה] ארבעה קונוסים אמיתיים (M ≥ 8): Mon→Sat, ‏Thu→Tue, ‏Sat→Mon, ‏Sat→Thu:** [Mor:branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A6.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[4.8] cone of steps Thu->Tue,w=0     M=   9 affdim 7 : proper (28 inequalities, 0 equations)`
+  - **[ראיה] ארבעה קונוסים אמיתיים (M ≥ 8): Mon→Sat, ‏Thu→Tue, ‏Sat→Mon, ‏Sat→Thu:** [Mor:branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A6.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[4.8] cone of steps Sat->Mon,w=0     M=   9 affdim 7 : proper (7 inequalities, 0 equations)`
+  - **[ראיה] ארבעה קונוסים אמיתיים (M ≥ 8): Mon→Sat, ‏Thu→Tue, ‏Sat→Mon, ‏Sat→Thu:** [Mor:branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A6.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[4.8] cone of steps Sat->Thu,w=0     M=  12 affdim 7 : proper (7 inequalities, 0 equations)`
+  - **[ראיה] ארבעה קונוסים אמיתיים (M ≥ 8): Mon→Sat, ‏Thu→Tue, ‏Sat→Mon, ‏Sat→Thu:** [Mor:branch_docs/Mor/serene-meitner-ufbwlj/unified_units/T4_rerun/out_cones.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/serene-meitner-ufbwlj/unified_units/T4_rerun/out_cones.txt) @`2da89f4` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `| מחלקה Sat→Thu | 12 | כן |`
+  - **[ראיה] הפרדה לינארית ממש:** [Mor:branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A6.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[4.7] states: bipartitions     {Fri} | rest                                 n =    1 + 1748 (M = 1749): separable True`
+  - **[ראיה] הדרות: סוג I ‏C ∉ x ב-0 חריגים; סף M4 לכל משטר מסוג II; ‏j ≤ 3:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V078 | type I regimes: records with C in x | 0 | 0 | PASS`
+  - **[ראיה] הדרות: סוג I ‏C ∉ x ב-0 חריגים; סף M4 לכל משטר מסוג II; ‏j ≤ 3:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V076 | smallest k with C <= x_k in every record (S2,S9,S10,S11) | {'S2': 2, 'S9': 5, 'S10': 4, 'S11': 4}`
+  - **[ראיה] הדרות: סוג I ‏C ∉ x ב-0 חריגים; סף M4 לכל משטר מסוג II; ‏j ≤ 3:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V080 | S11: j distribution; records with C == x4 | ({0: 1073, 1: 526, 2: 126, 3: 24}, 2)`
+  - **[ראיה] M1, ‏M3 בכל 4,558 הרשומות; Y2 ב-10 מתוך 10:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V070 | M1: k <= x_k <= N_A-6+k, all records | 4558 | 4558 | PASS`
+  - **[ראיה] M1, ‏M3 בכל 4,558 הרשומות; Y2 ב-10 מתוך 10:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V071 | M3: 1 <= C <= K, all records | 4558 | 4558 | PASS`
+  - **[ראיה] M1, ‏M3 בכל 4,558 הרשומות; Y2 ב-10 מתוך 10:** [Mor:robot/verify_out.txt](https://github.com/beautiti/Mor/blob/a88efff56746487f6b884d4498f04fe832eb379b/robot/verify_out.txt) @`a88efff` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `V107 | Y2: first record of each new regime satisfies M1, M3, M4 of the new regime | 10 | 10 | PASS`
+- **10.8 תעודות**
+  - **[ראיה] DRAT ל-K = 13, התחלה חופשית בתוך AP1, אומתה ב-RUP:** [Mor:robot/automata/out/a2_k13_proof.txt](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/out/a2_k13_proof.txt) @`030e52a` · ✍️: לא · נמחק מהענף; שוחזר ב-Kiki2/restore (`Mor:Kim:Kiki2/restore/Titi_efff515/robot/automata/out/a2_k13_proof.txt`)
+      > `VERIFIED: top-level conflict -> UNSATISFIABLE`
+  - **[ראיה] DRAT ל-K = 13, התחלה חופשית בתוך AP1, אומתה ב-RUP:** [Mor:robot/automata/out/a2_k13_proof.txt](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/out/a2_k13_proof.txt) @`030e52a` · ✍️: לא · נמחק מהענף; שוחזר ב-Kiki2/restore (`Mor:Kim:Kiki2/restore/Titi_efff515/robot/automata/out/a2_k13_proof.txt`)
+      > `lemmas checked (RUP): 330518`
+  - **[ראיה] תעודת הקמור של P₁₂₈ וטריאנגולציה של 2,915 סימפלקסים:** [Mor:branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor99/Titi/comparison_v6/other/4_time_layer_v6.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A6.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `certificate geometric_study/1_hull_certificate.json sha256 955447d6546d6f0d91fe473a7fd27b26e2d39708f5ce89bd14c3355d530c48d8`
+  - **[ראיה] תעודת הקמור של P₁₂₈ וטריאנגולציה של 2,915 סימפלקסים:** [Mor:branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/outputs/space_closure_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/outputs/space_closure_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[I22] triangulation: sum of |det| over 2,915 simplices = normalized volume: 33693524850 = 33693524850 : PASS`
+  - תעודות נוספות כבר בעץ: הקליקה 411/408 (ענף 2, ‏`a4v_out`, ‏84,255 זוגות, 0 כשלים), ותעודות Bareiss (ענף 8, ‏`deg_cert`).
+- **10.9 דרגות חופש**
+  - **[ראיה] מכפלה מוטה לכל סיב C: ‏6 קואורדינטות פער חופשיות, 7 נעלמים; העתקה אפינית נקבעת ב-9 נקודות:** [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A3.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[N11] skew product per C-fibre: affine map in 6 free gap coordinates per target = 7 unknowns`
+  - **[ראיה] מכפלה מוטה לכל סיב C: ‏6 קואורדינטות פער חופשיות, 7 נעלמים; העתקה אפינית נקבעת ב-9 נקודות:** [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A3.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[N12] an affine map on an 8-dimensional affine space is fixed by 8+1 = 9 affinely independent points`
+  - **[ראיה] דרגות חופש של חוק פולינומי (165 בדרגה 3) ויכולת שחזור:** [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A3.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[N15] degree 3: rank over F_37 of the degree-<=d design on the 1749 S11 states, dropping s0..s6 in turn: [165, 165, 165, 165, 165, 165, 165]; identical: True`
+  - **[ראיה] דרגות חופש של חוק פולינומי (165 בדרגה 3) ויכולת שחזור:** [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A3.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[N17] affine (H2/H4): parameters m=9; windows W=1740; longest span S=10; guaranteed recovery of a law with at most 173 exceptions`
+  - **[ראיה] ממד: הצעדים פורשים את V₀ (7 מתוך 7); כל פאה 6-ממדית; 1,304 מצבים על שפת הסימפלקס:** [Mor:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_01_invariants.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_01_invariants.txt) @`2da89f4` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `affine rank in V_0 : 7 of 7`
+  - **[ראיה] ממד: הצעדים פורשים את V₀ (7 מתוך 7); כל פאה 6-ממדית; 1,304 מצבים על שפת הסימפלקס:** [Mor:branch_docs/Mor/determined-hamilton-qg6l05/research_mapping/verification/hull_convS_rerun_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/determined-hamilton-qg6l05/research_mapping/verification/hull_convS_rerun_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[H3] PASS every facet contains 7 affinely independent points of S (is 6-dimensional)`
+  - **[ראיה] ממד: הצעדים פורשים את V₀ (7 מתוך 7); כל פאה 6-ממדית; 1,304 מצבים על שפת הסימפלקס:** [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/spec/outputs/spec_numbers.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A3.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `[N13] S11 states with at least one gap s_i = 0 (on the boundary of the simplex): 1304 of 1749`
+- **10.10 מילים, מילים אסורות, מילים ריקות**
+  - **[ראיה] מילים אסורות על אלפבית המשטרים: אין 2-מילים אסורות; 6 מתוך 27 3-מילים אסורות:** [Mor:branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/festive-brown-05zgwx/s11_alphabet/A7_skew_product_output.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/inventory/manifest_A5.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `forbidden 2-words: [] ; forbidden 3-words: 6 of 27 [('r1', 'r2', 'r1'), ('r1', 'r2', 'r3'), ('r1', 'r3', 'r1'), ('r2', 'r1', 'r2'), ('r3', 'r2', 'r1'), ('r3', 'r2', 'r3')]`
+  - **[ראיה] מילות שבוע: 13 תמיכות נצפות, ו-9 תת-קבוצות שאינן מופיעות (מילים ריקות):** [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt) @`2da89f4` · ✍️: ✍️ Mor:simplx/unified/MANIFEST.sha256 · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `C3 supports observed: [(), (0,), (0, 2), (0, 2, 4), (0, 2, 5), (0, 3), (0, 4), (0, 4, 6), (0, 5), (1, 4), (1, 4, 6), (2, 4), (4,)]`
+  - **[ראיה] מילות שבוע: 13 תמיכות נצפות, ו-9 תת-קבוצות שאינן מופיעות (מילים ריקות):** [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt) @`2da89f4` · ✍️: ✍️ Mor:simplx/unified/MANIFEST.sha256 · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `proper non-empty subsets of observed supports that are NOT observed: [(0, 6), (1,), (1, 6), (2,), (2, 5), (3,), (4, 6), (5,), (6,)]`
+  - **[ראיה] 12 קבוצות תמיכה שבועיות; 89 תאים (C,h,p) נצפים:** [Mor:branch_docs/Mor/simplx/simplx/joint/outputs/joint_check.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/simplx/simplx/joint/outputs/joint_check.txt) @`2da89f4` · ✍️: ✍️ Mor:domain_documentation_K7/work_in_progress/round2/manifest_A3.tsv · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `J4. distinct weekly support sets (offsets from Tuesday) that occur: 12`
+  - **[ראיה] 12 קבוצות תמיכה שבועיות; 89 תאים (C,h,p) נצפים:** [Mor:branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt](https://github.com/beautiti/Mor/blob/2da89f438a733e1f36cd62e7cd19b77a398666d7/branch_docs/Mor/dazzling-edison-5c0ijv/simplx/unified/outputs/X1_unified.txt) @`2da89f4` · ✍️: ✍️ Mor:simplx/unified/MANIFEST.sha256 · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `cells (C,h,p) observed: 89 for 1749 events`
+- **10.11 "מעל 200 אוטומטים": המועמדים שנמצאו בפלטים**
+  - לא מצאתי פלט אחד שאומר במפורש "200 אוטומטים". אלה המועמדים, כל אחד עם הקובץ שלו:
+  - **[מועמד] מכונה אוטונומית מזערית מדויקת: 218 מצבים ב-S10 (מעל 200), 168 ב-S1:** [Mor99:angel33/limit/computations/07_reset_conflict.out](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/limit/computations/07_reset_conflict.out) @`6dd4220` · ✍️: לא · הנתיב המקורי נמחק; התוכן שרד כעותק בקצה ענף (למשל `Mor99:copies:titi2/angel33/limit/computations/07_reset_conflict.out`)
+      > `S10: single block, 220 outputs; exact minimal autonomous machine size = 218`
+  - **[מועמד] מכונה אוטונומית מזערית מדויקת: 218 מצבים ב-S10 (מעל 200), 168 ב-S1:** [Mor99:angel33/limit/computations/07_reset_conflict.out](https://github.com/beautiti/Mor99/blob/6dd42208479af08fb154633ad3910c49a68e15e3/angel33/limit/computations/07_reset_conflict.out) @`6dd4220` · ✍️: לא · הנתיב המקורי נמחק; התוכן שרד כעותק בקצה ענף (למשל `Mor99:copies:titi2/angel33/limit/computations/07_reset_conflict.out`)
+      > `S1: single block, 169 outputs; exact minimal autonomous machine size = 168`
+  - **[מועמד] חסמי קליקה לפי פרמטר לוח: 258 ו-211:** [Mor:robot/automata/out/clique_v2+B_leap_258.json](https://github.com/beautiti/Mor/blob/efff515c2ba0142ea20ae5f5698d87ab294329bc/robot/automata/out/clique_v2%2BB_leap_258.json) @`efff515` · ✍️: לא · נמחק מהענף; שוחזר ב-Kiki2/restore (`Mor:Kim:Kiki2/restore/Titi_efff515/robot/automata/out/clique_v2+B_leap_258.json`) · empty (0 bytes) in 030e52a; filled in efff515
+  - **[מועמד] חסמי קליקה לפי פרמטר לוח: 258 ו-211:** [Mor:robot/automata/out/clique_v2+B_year_kind_211.json](https://github.com/beautiti/Mor/blob/efff515c2ba0142ea20ae5f5698d87ab294329bc/robot/automata/out/clique_v2%2BB_year_kind_211.json) @`efff515` · ✍️: לא · נמחק מהענף; שוחזר ב-Kiki2/restore (`Mor:Kim:Kiki2/restore/Titi_efff515/robot/automata/out/clique_v2+B_year_kind_211.json`) · empty (0 bytes) in 030e52a; filled in efff515
+  - **[מועמד] 77 קובצי אוטומטים (73 + 4) ברישום ובביקורת:** [Mor:robot/automata/registry_automata.tsv](https://github.com/beautiti/Mor/blob/030e52a0c83e326f5be3b1bd6ea6e5444dfb3bfb/robot/automata/registry_automata.tsv) @`030e52a` · ✍️: לא · נמחק מהענף; שוחזר ב-Kiki2/restore (`Mor:Kim:Kiki2/restore/Titi_efff515/robot/automata/registry_automata.tsv`) · registry of 77 automata files (78 lines incl. header)
+      > `#	unit	file	status	codes	note`
+  - **[מועמד] 77 קובצי אוטומטים (73 + 4) ברישום ובביקורת:** [Mor:robot/audit77/AUDIT_77.md](https://github.com/beautiti/Mor/blob/8de8d248e635a1caef41cb156b2544a44943f9e5/robot/audit77/AUDIT_77.md) @`8de8d24` · ✍️: לא · מקורי (קיים בנתיב המקורי בקצה ענף) · audit of 77 automata files (doc, not a computation output)
+      > `**הקבצים:** ‏73 בקטגוריה B01 ו-4 בקטגוריה B02 (11_transducer).`
+  - **[מועמד] investigation7: יחידות אוטומטים בבסיס k (62 יחידות ו-5 Mealy, טבלה בענף 7):** [Mor:investigation7/outputs_subset150_log.txt](https://github.com/beautiti/Mor/blob/a6756b0df04133784f5183d3cc879599ad67e800/investigation7/outputs_subset150_log.txt) @`a6756b0` · ✍️: ✍️ Mor:prereg/MANIFEST.sha256 · מקורי (קיים בנתיב המקורי בקצה ענף)
+      > `2_automata C1_base2_s5: 160,675 automata, 6 s`
 ## טבלת חסמים על מספר המצבים (K = מצבים)
 | מודל / קלט | חסם תחתון | חסם עליון | מצב | עלה |
 |---|---|---|---|---|
@@ -481,6 +713,6 @@
 
 ## ספירות
 
-- צמתי קבצים: 267. לפי מצב: מקורי 122, הנתיב המקורי נמחק; התוכן שרד כעותק בקצה ענף 97, נמחק מהענף; שוחזר ב-Kiki2/restore 39, שוחזר מחדש 6, גרסה שהוחלפה/נמחקה; נגיש מקומיט 2, חסר: לא נכנס לגיט מעולם 1.
-- ✍️: 106.
+- צמתי קבצים: 371. לפי מצב: מקורי 215, הנתיב המקורי נמחק; התוכן שרד כעותק בקצה ענף 99, נמחק מהענף; שוחזר ב-Kiki2/restore 42, שוחזר מחדש 6, הורץ מחדש כאן 6, גרסה שהוחלפה/נמחקה; נגיש מקומיט 2, חסר: לא נכנס לגיט מעולם 1.
+- ✍️: 140.
 - צמתים שלא שובצו בעץ: אין.
