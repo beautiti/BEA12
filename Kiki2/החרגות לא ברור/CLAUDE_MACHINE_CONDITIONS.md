@@ -194,6 +194,16 @@
 | נקודת הבסיס קובעת את הצעד הבא ואת המשטר הבא | 14/22 ו-12/22 | [פ] A7 |
 | ‏**(x_n, φ_n, Δ) קובע את x_{n+1}** | ‏`(x_n, phi_n, Delta) 1498 0 0 0`, כלומר 0 סותרים | [פ] Mor ‏`step1749_analysis/out_11_transducer.txt` שורה 24 |
 
+
+**‏I_{j_n} (P10), חישוב בסקריפטים.** ההגדרה, מ-06_LAWS:724: הענף האיזומטרי בתוך Cell_{j_n}, ‏m = Amat_j·(x,C) + off_j, והשחזור דרך Ψ⁻¹(m_{n+1}, j_n).
+
+| סקריפט / פלט | מה מחושב | תוצאה |
+|---|---|---|
+| Mor ‏`corpus/recovered/Mor/origin__claude__mathematical-spaces-dynamics-22ca8g/investigation8_time_coupling/lib.py` ו-`tests.py` | ‏`def Psi_inv(m, j)` | ‏`assert np.array_equal(Xb, X) and np.array_equal(Cb, C)`: השחזור מדויק |
+| mor99 ‏`Titi/master_synthesis/code/01_verify_S11_claims.py` → ‏`out/01_verify_S11_claims.json` | ‏Ψ⁻¹ על כל רשומה | ‏`"Psi_inverse_recovers_record": 1749` |
+| Mor ‏`robot/code/iso.py`; ‏V111 | איזומטריה כש-j נשמר, כלומר התכונה שמגדירה את הענף | 721,354/721,354 |
+| Mor ‏`branch_docs/Mor/serene-meitner-ufbwlj/unified_units/EXT/p2fiber.py` → ‏`out_p2fiber.md` | הסיב החוקי Φ⁻¹(m_{n+1}), אחרי D_bounded, ‏j ≤ 3 ו-TOOL4 | מועמד חוקי יחיד ב-294 מתוך 294 נקודות השפה וב-452 בפנים, כלומר ב-746 מתוך 1,748 המעברים. ‏TOOL4 מתקיים כזהות לכל מועמד |
+
 ### 6.2 ‏δ ו-λ: המתמר
 | ראיה | פלט | מקור |
 |---|---|---|
@@ -219,6 +229,14 @@
 | ‏Θ מצמצם מעבר ל-L1–L4 | ‏`DECISION: NOT CASE A - Theta reduces the candidates for m_n+1 beyond L1-L4` | [ת] ‏`00_MAP.md:235`, מתוך ‏`4_time_layer_v6` |
 | המצב האמיתי תמיד בתוך קבוצת המועמדים | ‏`candidates for m_n+1 80 .. 628272 of 10898616 (actual m_n+1 always among them)` | [ת] ‏`4_time_layer_v6.txt` שורה 1660, כפי שהובא ב-AGENT2 |
 | התנאי ב-A(H_n, t_{n+1}) עם z | ‏C ≤ x₄ מתקיים ב-1,749/1,749 | 06_LAWS:1043; ‏[ח] V076 (M4) |
+
+**‏w_k ו-λ (P5), חישוב בסקריפטים:**
+
+| סקריפט / פלט | מה מחושב |
+|---|---|
+| ‏`step1749_rebuild/T1b` → ‏`out_T1b_lp.txt` | משקלים של מטרה ליניארית בשיטת LP, לפי מחלקות (φ_t, Δ) ועוד. הריצה הסתיימה ב-`exit=124` |
+| ‏`step1749_rebuild/T3_rules.py` → ‏`out_T3_rules.txt`; ‏`out_P1_selection_real.txt` | ‏30 כללי argmin/argmax של מרחק בודד (L1, ‏L2 ו-Linf ל-m_t, ‏m_{t-1} ו-m_{t-2}, חפיפה, z ו-rank). אלה מקרים פרטיים של Ψ_Θ עם משקל יחידה |
+| ‏`EXT/p2fiber.py` → ‏`out_p2fiber.md` | ‏182 כללים בתוך הסיב החוקי (תכונה בודדת, או זוג תכונות בסדר לקסיקוגרפי), לכל משטר. ביקורת מושתלת: 100% |
 
 **ראיה תומכת:** הצורה של Sel מוגדרת במפרט: ‏Ψ_Θ, צירוף מרחקים עם משקלים w_k ו-λ (P5). ערכי המשקלים הם החלק הפתוח, לא הצורה. מקור: DEF_KIM2 §14.4 [OWNER_SPEC].
 
