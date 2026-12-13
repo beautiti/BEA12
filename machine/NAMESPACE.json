@@ -1,0 +1,605 @@
+{
+  "note": "Task 0. One token, one type. Every entry carries the output in the pasted corpus that fixes it. Where a token carried several meanings, the meanings are split and the original spelling is listed under aliases_retired.",
+  "raw_source": {
+    "path": "R1/data/jspreadsheet.xlsx",
+    "sha256": "92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a"
+  },
+
+  "state_encodings": {
+    "state_sC": {
+      "type": "pair (s, C)",
+      "domain": "31*Delta_6 cap Z^7  x  {1..7}",
+      "range": "|31*Delta_6 cap Z^7| = C(37,6) = 2324784 ; x7 = 16273488",
+      "sum": 31,
+      "coords": 7,
+      "C_role": "separate label, no group, no sum constraint",
+      "step_lattice": "A6 = {v in Z^7 : sum v = 0}",
+      "source": "A7_skew_product_output.txt sec 0-1: 's in 31*Delta_6 (s >= 0, sum = 31): 1749 / 1749'"
+    },
+    "state_m": {
+      "type": "pair (m, j)",
+      "domain": "36*Delta_7 cap Z^8  x  {0..6}",
+      "range": "|S| = |Im Phi| = 10898616 ; |D| = 16273488",
+      "sum": 36,
+      "coords": 8,
+      "C_role": "merged into the chain; its place recorded as j",
+      "step_lattice": "A7 = {v in Z^8 : sum v = 0}",
+      "source": "sec 9.1 ; U05.20368 ; U05.10241 ; L1 U05.06050"
+    },
+    "relation": "Psi = (Phi, j) carries state_sC to state_m bijectively on all 16273488 states. The two are NOT the same object: L1-L4 are stated on m in A7; the step polytopes, the boundary layers and the lattice index of A7_skew_product are stated on s in A6.",
+    "DECISION_REQUIRED": false
+  },
+
+  "tokens": [
+    {
+      "token": "D",
+      "unicode": "𝒟",
+      "type": "finite set",
+      "domain": "-",
+      "range": "|D| = 16273488 = 7*C(37,6) = 2^4*3*7^2*11*17*37",
+      "definition": "pairs (x, C): x = (x1 < ... < x6) subset {1..37}, C in {1..7}",
+      "source": "sec 9.1 ; T01_cardinality ; inline run '16273488 2324784'"
+    },
+    {
+      "token": "j",
+      "type": "function",
+      "domain": "D",
+      "range": "{0..6}; under E3 the range is {0..3}",
+      "definition": "j = #{x_i < C}",
+      "source": "U05.20664 ; T05_filters_s11 'E3 R>=Abc form pass = 1749 fail = 0'"
+    },
+    {
+      "token": "D_j",
+      "type": "cell (subset of D)",
+      "domain": "-",
+      "range": "|D_j| = {0: 9990681, ..., 6: 1}",
+      "definition": "{(x,C) : j(x,C) = j}",
+      "source": "U05.10241"
+    },
+    {
+      "token": "Phi",
+      "unicode": "Φ",
+      "type": "map, not injective",
+      "domain": "D",
+      "range": "S subset 36*Delta_7 cap Z^8, |S| = 10898616",
+      "definition": "y = sort(x union {C}) ; m = (y1-1, y2-y1, ..., y7-y6, 37-y7) ; sum m = 36",
+      "source": "U05.20368 ; 3_space_identity [A5] [B2]"
+    },
+    {
+      "token": "Psi",
+      "unicode": "Ψ",
+      "type": "bijection",
+      "domain": "D",
+      "range": "Z^8 x {0..6}",
+      "definition": "Psi = (Phi, j) ; Psi^-1 o Psi = id ; pi o Psi = Phi",
+      "source": "U05.21882 ; U05.20666 ; G5-D15"
+    },
+    {
+      "token": "S",
+      "type": "set of integer points",
+      "domain": "-",
+      "range": "|S| = C(37,7) - C(30,7) + 7*C(36,5) = 10898616",
+      "definition": "S = Im Phi = {m in Q cap Z^8 : m0 <= 6 ; at most one of m1..m6 is 0 ; if m_t = 0 then m0 + ... + m_{t-1} <= 6}, Q = 36*Delta_7",
+      "source": "U05.10241 ; 3_space_identity [A5] '[A5] PASS |S| = 10898616'"
+    },
+    {
+      "token": "f",
+      "type": "function",
+      "domain": "S",
+      "range": "{1..7}",
+      "definition": "f(m) = |Phi^-1(m)| ; distribution {1: 6795369, ..., 7: 1}, sum of fibres = 16273488",
+      "source": "U05.21204 ; 3_space_identity [A6]"
+    },
+    {
+      "token": "S_dup",
+      "type": "subset of S",
+      "domain": "-",
+      "range": "|S_dup| = 2638944, every point has f = 1",
+      "definition": "points whose y has a repeated value, equivalently exists k in {1..6} with m_k = 0, equivalently C in x. S_dist = S minus S_dup. S_dup is contained in the boundary of P128",
+      "source": "U05.15092 ; 6_layer_checks [I4] ; L4 U05.06089 (294/294 on S11)"
+    },
+    {
+      "token": "S_bounded",
+      "type": "subset of S",
+      "domain": "-",
+      "range": "10841258 points",
+      "definition": "the points of S satisfying the bounds, the holes and Theta_filter",
+      "source": "Y13 ; sec 9.1"
+    },
+    {
+      "token": "Perm_j",
+      "type": "7x7 permutation matrix",
+      "domain": "Z^7",
+      "range": "Z^7",
+      "status": "STRUCTURAL",
+      "definition": "(x1..x6, C) -> (x1..xj, C, x_{j+1}..x6): puts C in place j+1",
+      "not": "Perm_j is part of the encoding Phi, NOT of the choice. Source: 'this is a description of the encoding Phi, not of Theta' (U05.18645).",
+      "source": "sec 9.1 ; 6_layer_checks [I5]"
+    },
+    {
+      "token": "Dif",
+      "type": "8x7 matrix",
+      "domain": "Z^7",
+      "range": "Z^8",
+      "definition": "y -> (y1, y2-y1, ..., y7-y6, -y7)",
+      "source": "sec 9.1"
+    },
+    {
+      "token": "off",
+      "type": "vector in Z^8",
+      "domain": "-",
+      "range": "-",
+      "definition": "(-1, 0, 0, 0, 0, 0, 0, 37). Independent of j: correct in all 7 cells.",
+      "aliases_retired": ["off_j"],
+      "source": "sec 9.1 correction 2 ; inline run 'mismatch 0'"
+    },
+    {
+      "token": "Amat_j",
+      "type": "8x7 matrix",
+      "domain": "Z^7",
+      "range": "Z^8",
+      "definition": "Amat_j = Dif * Perm_j ; Phi(x,C) = Amat_j*(x,C) + off on D_j. The singular values of all 7 matrices are identical; char.poly of Amat_j^T Amat_j = (1, -14, 78, -220, 330, -252, 84, -8).",
+      "source": "6_layer_checks [I5] ; A6-0194 CO-M4 ; inline run (7 x True)"
+    },
+    {
+      "token": "rank",
+      "type": "bijection",
+      "domain": "6-subsets of {1..37}",
+      "range": "[0, 2324783]",
+      "definition": "rank(x) = sum_k C(x_k - 1, k) (colex)",
+      "source": "A3 ; T12_bijection ; common.py load check"
+    },
+    {
+      "token": "z",
+      "type": "bijection",
+      "domain": "D",
+      "range": "[0, 16273487]",
+      "definition": "z = 7*rank(x) + (C - 1) ; z mod 7 = C - 1",
+      "source": "A4 ; T12_bijection '|D| = 16273488 ; decode->encode mismatches = 0' ; C2_algebraic"
+    },
+    {
+      "token": "dz",
+      "unicode": "Δz",
+      "type": "integer sequence",
+      "domain": "record index",
+      "range": "Z",
+      "definition": "z_t - z_{t-1}",
+      "source": "sec 9.6"
+    },
+    {
+      "token": "A7_lattice",
+      "unicode": "A₇",
+      "type": "lattice (subgroup of Z^8)",
+      "domain": "-",
+      "range": "-",
+      "definition": "{v in Z^8 : sum v = 0}. Step dm = m_{n+1} - m_n lies in it: 1748/1748 (L1).",
+      "disambiguation": "NOT the script A7_skew_product.py, and NOT A6.",
+      "source": "L1 U05.06050 ; T13_transitions 'steps with 1^T(G_{t+1}-G_t) != 0 = 0'"
+    },
+    {
+      "token": "A6_lattice",
+      "unicode": "A₆",
+      "type": "lattice (subgroup of Z^7)",
+      "domain": "-",
+      "range": "-",
+      "definition": "{v in Z^7 : sum v = 0}. Step ds = s_{t+1} - s_t lies in it; lattice index 1 in each of r1, r2, r3.",
+      "source": "A7_skew_product_output.txt sec 3"
+    },
+    {
+      "token": "dm",
+      "unicode": "Δm",
+      "type": "vector in A7_lattice",
+      "domain": "-",
+      "range": "-",
+      "definition": "m_{n+1} - m_n",
+      "aliases_retired": ["δm"],
+      "source": "sec 9.2 ; 'delta-m polytope of the steps dm in A_7 is the same object as Delta-m'"
+    },
+    {
+      "token": "C_cand",
+      "unicode": "𝒞_{n+1}",
+      "type": "subset of S",
+      "domain": "-",
+      "range": "size between 80 and 10853940 of 10898616 ; |C_1749| = 16244296 states = 10886487 distinct m",
+      "definition": "{m' in S : m' - m_n in A7_lattice} cap cones cap time",
+      "source": "4_time_layer_v6 sec 4.10 ; C1_build + C1_validate (two independent routes)"
+    },
+    {
+      "token": "Gamma",
+      "unicode": "Γ",
+      "type": "map (transition function)",
+      "domain": "(H_n, t_{n+1})",
+      "range": "s_{n+1} in Omega_{r(t_{n+1})}",
+      "definition": "Gamma = Psi^-1 o Sel o Theta_filter ; law D1: s_{n+1} = Gamma(H_n, t_{n+1})",
+      "aliases_retired": ["Θ meaning 1"],
+      "source": "D1 ; sec 14.4 ; 06_SYNTHESIS sec 9.3 row 'Theta meaning 1 (= Gamma)'"
+    },
+    {
+      "token": "Theta_filter",
+      "type": "filter: a subset of S per transition class",
+      "domain": "(b, m_n)",
+      "range": "subset of S",
+      "definition": "Theta_0 = S (L1-L4 reduce nothing: all 10898616 points remain). Per class it is S cap H_c cap C_c cap E_c. It narrows 39 of 1748 transitions. DECISION: NOT CASE A.",
+      "aliases_retired": ["Θ meaning 2"],
+      "source": "4_time_layer_v6:1655, 1656-1680 ; sec 14.4"
+    },
+    {
+      "token": "ThetaHat",
+      "unicode": "Θ̂",
+      "type": "map (skew product)",
+      "domain": "B x D",
+      "range": "B x D",
+      "definition": "ThetaHat(b, s) = (theta(b), T_b(s)) ; theta(phi, Delta) = phi + Delta mod 7. The base map is given from outside (the calendar) and does NOT read the fibre.",
+      "aliases_retired": ["Θ meaning 3"],
+      "source": "sec 9.3 ; D-L1.1 kim3/skew.py ; A7_skew_product sec 1"
+    },
+    {
+      "token": "Pi",
+      "unicode": "Π",
+      "type": "multivalued map",
+      "domain": "B x Omega",
+      "range": "subsets of Omega",
+      "definition": "Pi(b, s) = {s' in Omega_{r(t_{n+1})} : Phi(s') in H_c cap C_c cap E_c, M1-M4 hold, s' not in H_n}. Total, not partial. Contains the true successor in 1748/1748. Multivaluedness is by definition and is not a gap.",
+      "source": "sec 14.4 ; sec 14.5"
+    },
+    {
+      "token": "Sel",
+      "type": "selection functional",
+      "domain": "(C_cand, H_n, b)",
+      "range": "a single element of C_cand",
+      "definition": "the form is Psi_Theta: a linear combination of two distances over the active history k = b(n)..n, with weights w_k and lambda. The weights and the metric are NOT fixed in the corpus (P5).",
+      "open": "w_k, lambda (P5) ; I_j selection inside a cell (P10)",
+      "source": "sec 9.4 ; sec 14.4(4) ; PREREG_P P1"
+    },
+    {
+      "token": "I_j",
+      "unicode": "I_{j_n}",
+      "type": "selection function inside a cell",
+      "domain": "Cell_{j_n}",
+      "range": "a single state",
+      "definition": "no closed formula in the corpus (P10). Candidate: x_{n+1} = I_{j_n}(x_n) when j_{n+1} = j_n.",
+      "source": "P10 sec 10.6 ; Gamma-18 / Gamma.7"
+    },
+    {
+      "token": "match_mono",
+      "type": "pairing (a permutation sigma)",
+      "domain": "Z^7 x Z^7",
+      "range": "a permutation",
+      "definition": "i-th smallest to i-th smallest. sum |sort(a)_i - sort(b)_i| = min over sigma of sum |a_i - b_sigma(i)|.",
+      "aliases_retired": ["E7 (proof 2)"],
+      "source": "U05.16880"
+    },
+    {
+      "token": "E7_filter",
+      "type": "membership filter",
+      "domain": "a record",
+      "range": "{pass, fail}",
+      "definition": "a filter on the 1749 records: pass = 1746, fail = 3. A different object from match_mono.",
+      "aliases_retired": ["E7"],
+      "source": "T05_filters_s11 'E7 pass = 1746 fail = 3'"
+    },
+    {
+      "token": "T_succ",
+      "type": "permutation of D, a single cycle",
+      "domain": "D",
+      "range": "D",
+      "definition": "(z + 1) mod |D|",
+      "aliases_retired": ["T_can (meaning 1)"],
+      "source": "sec 9.7"
+    },
+    {
+      "token": "T_shift",
+      "type": "permutation of D",
+      "domain": "D",
+      "range": "D",
+      "definition": "the 'value shift' permutation. A different object from T_succ, carried under the same name in the corpus.",
+      "aliases_retired": ["T_can (meaning 2)"],
+      "source": "sec 9.7"
+    },
+    {
+      "token": "S7_group",
+      "unicode": "S₇",
+      "type": "group, 5040 elements",
+      "domain": "slack vectors s in Z_+^7, sum s = 31",
+      "range": "same",
+      "definition": "all 5040 permutations map every data row into Delta; ABC is preserved by 0 of 5039 non-identity sigma.",
+      "source": "math_axioms:80, :84"
+    },
+    {
+      "token": "t",
+      "type": "integer",
+      "domain": "date",
+      "range": "Z",
+      "definition": "date.toordinal()",
+      "source": "sec 9.5 ; C1 README"
+    },
+    {
+      "token": "phi_sun0",
+      "unicode": "φ",
+      "type": "function",
+      "domain": "Z",
+      "range": "Z/7",
+      "definition": "phi = t mod 7, Sunday = 0 ... Saturday = 6. Law: phi_{n+1} = phi_n + h_{n+1} (mod 7), 1748/1748.",
+      "source": "C1 README ; 4_time_layer_v6:4 ; A7_skew_product sec 0"
+    },
+    {
+      "token": "phi_tue0",
+      "type": "function",
+      "domain": "Z",
+      "range": "Z/7",
+      "definition": "the repository's old convention, Tuesday = 0. phi_tue0 = phi_sun0 - 2 (mod 7). The 'phi' field of s11.json is stored this way and common.py converts it before every use.",
+      "source": "C1 README"
+    },
+    {
+      "token": "week",
+      "type": "function",
+      "domain": "Z",
+      "range": "Z",
+      "definition": "week(t) = t - ((t mod 7 + 1) mod 7): the t of the last Saturday <= t. Both formulas in the corpus give the same function on every day.",
+      "source": "sec 9.5 ; week_check.py"
+    },
+    {
+      "token": "h",
+      "type": "integer (the observed step in days)",
+      "domain": "consecutive records",
+      "range": "T = [2, 3, 4, 5, 7, 9, 11, 21, 33, 39], |T| = 10",
+      "definition": "h_t = d_t - d_{t-1}",
+      "source": "A7_skew_product sec 0"
+    },
+    {
+      "token": "B",
+      "unicode": "𝐵",
+      "type": "finite set (the base)",
+      "domain": "-",
+      "range": "|B| = 7 x 10 = 70 ; occupied base points: 22",
+      "definition": "B = Z/7 x T. Base map b_t -> b_{t+1} = (phi_t + h_{t+1} mod 7, h_{t+1}). h_{t+1} is a function of b_t at 14 of 22 points.",
+      "source": "A7_skew_product sec 1"
+    },
+    {
+      "token": "theta_base",
+      "unicode": "θ(b)",
+      "type": "map",
+      "domain": "B",
+      "range": "B",
+      "definition": "theta(phi, Delta) = phi + Delta mod 7. Given from outside; does not read the fibre.",
+      "disambiguation": "distinct from theta_reset below.",
+      "source": "sec 9.3 ; D-L1.1"
+    },
+    {
+      "token": "theta_reset",
+      "unicode": "θ(r)",
+      "type": "integer threshold per regime",
+      "domain": "r in S1..S11",
+      "range": "[14, 14, 14, 14, 14, 14, 14, 7, 7, 7, 7]",
+      "definition": "theta(r) = 2*7/|Slot(r)|. AP1 block boundary: h_n >= theta(r).",
+      "source": "the_rule.out T100 ; reset_switch_rule.out S120"
+    },
+    {
+      "token": "r",
+      "type": "step function (the regime)",
+      "domain": "date",
+      "range": "S1..S11 (11 disjoint intervals), computed 4558/4558",
+      "definition": "(N_A, K) = reg(date). The switch dates are GIVEN AS A TABLE: no rule in the sources generates them. Intervals between the 10 switches: 28, 3668, 1610, 1610, 1036, 2489, 1343, 1814, 735 days; no modulus m <= 2000 explains them; the boundaries are not at Hebrew month starts.",
+      "source": "the_rule.out W300-W304 ; S220"
+    },
+    {
+      "token": "regime_rule",
+      "type": "PARAMETER (two partitions of the same 1749 records)",
+      "domain": "-",
+      "range": "{\"A7\", \"ID\"}",
+      "A7": {
+        "rule": "precedence r3 > r2 > r1 : r3 = h >= 5, or neighbouring empty week, or shifted phase ; r2 = week holding 3 elements ; r1 = (phi,h) in {(0,3),(4,4)}",
+        "counts": {"r1": 1138, "r2": 447, "r3": 164},
+        "function_of_base": "no: 7 of 22 base points carry more than one regime; the week context is needed",
+        "forbidden_3_words": 6,
+        "source": "A7_skew_product_output.txt sec 2, sec 6"
+      },
+      "ID": {
+        "rule": "R1 = {(0,3),(4,4)} ; R2 = {(phi,2)} ; R3 = all other occupied cells",
+        "counts": {"R1": 1284, "R2": 346, "R3": 119},
+        "function_of_base": "yes: a partition of the occupied cells",
+        "forbidden_3_words": 2,
+        "source": "10_identity.txt sec 3, sec 6"
+      },
+      "DECISION_REQUIRED": "owner. The build runs both.",
+      "note": "Both sum to 1749 and both are true outputs. This parameter propagates into the step polytopes, the regime word, the entropies and the forbidden words."
+    },
+    {
+      "token": "pause_cut",
+      "type": "PARAMETER",
+      "domain": "-",
+      "range": "{\"ge7\", \"gt7\"}",
+      "definition": "the spec says h_n >= theta ; t2_c1c cuts only at h > 7. Two pauses with h = 7 (2020-05-02, 2025-06-28) are not cut under gt7, giving 6 blocks instead of 8. 05_mealy counts 6, 07_reset_conflict counts 8; blocks 1 and 5 of S11 hold one record each, so the 6 contradicting pairs avoid them and the contradiction carries to 6 as well.",
+      "DECISION_REQUIRED": "owner. The build runs both.",
+      "source": "AUDIT_77 line 12 ; 06_regimes_clocks.out ; reset_switch_rule S230"
+    },
+    {
+      "token": "blocks",
+      "type": "function reading TIME ONLY",
+      "domain": "(t_n, t_{n+1}, r)",
+      "range": "26 blocks over 4558 records ; S11 sizes [1001, 1, 48, 345, 191, 1, 82, 80]",
+      "definition": "a block boundary where r(t_{n+1}) != r(t_n) (A1a switch) or h_n >= theta_reset(r(t_n)) (A1a pause). 67 time-input classes, each with a single output. 28 distinct start states.",
+      "source": "the_rule.out T200, T210, T211, T220 ; 06_regimes_clocks sec 4 'distinct X: 28 of 28'"
+    },
+    {
+      "token": "iota",
+      "unicode": "ι(ρ_beg)",
+      "type": "initial-state map",
+      "domain": "rho_beg in H_n",
+      "range": "a state in D",
+      "definition": "28 distinct start states at the 28 block starts. NOT a reset to one q0: incompatible pairs among the 25 block starts = 21, so no machine of any size resets to the same state at every block.",
+      "source": "definition 9.1 ; 06_regimes_clocks sec 4 ; 07_reset_conflict.out"
+    },
+    {
+      "token": "H_n",
+      "type": "active history",
+      "domain": "-",
+      "range": "the records from the last reset point b(n) to n",
+      "definition": "A1a memory reset; rho_beg in H_n. In S11 there are 8 blocks (under pause_cut = ge7).",
+      "source": "definition 9.1 ; P-001 item 4"
+    },
+    {
+      "token": "k_states",
+      "type": "integer (number of machine states)",
+      "domain": "-",
+      "range": "per encoding; see below",
+      "bounds": {
+        "free_start_v2_canon_K": ">= 18 (UNSAT to K = 17: K=13 565228/566541 clauses, K=14 39s, K=15 131s, K=16 535s, K=17 2185s)",
+        "clique_v0": ">= 411 (421488 incompatible pairs, verified=True, clique 411 pairs 84255 failed 0, all 411 positions are ('Sat','3') with phi=6 h=3)",
+        "clique_v2_canon": ">= 408 (419702 pairs)",
+        "clique_v2_comp1": ">= 411 (420480 pairs)",
+        "T4_mealy_phiDelta_to_C": "UNSAT k = 1..12 ; k = 13 unknown (1218s, minimum not established)",
+        "04_maps_GMR11": "k* = 8, 1699 contexts, 0 contradictions",
+        "autonomous_exact": {"S1": "168 for 169 outputs", "S2": "2 for 2", "S10": "218 for 220"},
+        "L_max": "2000 bits ; k=411 |Sigma|=16 needs 75561 bits ; k=408 |Sigma|=17 needs 79624 ; k=17 1758 ; k=18 1884 ; k >= 19 exceeds L_max ; S11 in-block data 41706"
+      },
+      "RULE": "a bound is never quoted without its encoding. The free-start frontier and the clique bound belong to two different encodings and do not combine.",
+      "source": "a2_k13_proof ; a2_v2_canon_free ; T4_rerun/log_v2_full, log_v2_split ; a4_clique_out ; T4_mealy ; 04_maps ; 07_reset_conflict",
+      "aliases_retired": ["K (machine states)"]
+    },
+    {
+      "token": "K_r",
+      "type": "integer (fibre radius per regime)",
+      "domain": "r in S1..S11",
+      "range": "[39, 8, 39, 40, 42, 45, 49, 45, 10, 8, 7]",
+      "definition": "the fibre radius of the regime. A DIFFERENT object from k_states.",
+      "note": "the corpus regex for this meaning fires on the word 'segment', so it is not a discriminator.",
+      "aliases_retired": ["K (fibre radius)"],
+      "source": "Kiki ANSWERS sec on the three meanings of K"
+    },
+    {
+      "token": "base_k",
+      "type": "integer (numeration base of an automaton)",
+      "domain": "-",
+      "range": "{2, 3, 5, 7, 10} plus Zeckendorf",
+      "definition": "the base of a k-automatic sequence / the k-kernel. A DIFFERENT object from k_states and K_r.",
+      "aliases_retired": ["K (automaton base)", "k (base)"],
+      "source": "kkernel.out ; spec_frozen item 17"
+    },
+    {
+      "token": "delta_A",
+      "unicode": "δ_A",
+      "type": "transition function",
+      "domain": "Q x Sigma",
+      "range": "Q",
+      "definition": "q_{n+1} = delta_A(q_n, sigma^A_n). Single-valued by construction.",
+      "source": "SYSTEM_MAP_FORMAL.md:102"
+    },
+    {
+      "token": "lambda_A",
+      "unicode": "λ_A",
+      "type": "output function ON THE TRANSITION",
+      "domain": "Q x Sigma",
+      "range": "Gamma (the output alphabet)",
+      "definition": "s_{n+1} = lambda_A(q_n, sigma^A_n). Together delta_A and lambda_A are the decomposition of Gamma. Output on the transition means MEALY, not Moore.",
+      "source": "SYSTEM_MAP_FORMAL.md:102 ; mealy_test.out:15-18 (single-valued in S3 for C_{n+1} and for (dx, dC))"
+    },
+    {
+      "token": "delta_phi",
+      "unicode": "δ_φ",
+      "type": "7-state counter",
+      "domain": "Z/7 x T",
+      "range": "Z/7",
+      "definition": "phi_{n+1} = phi_n + h_n (mod 7). Holds (4547, 4547).",
+      "source": "regularity_test.out R120"
+    },
+    {
+      "token": "sft_blocklen",
+      "type": "integer PARAMETER naming an SFT presentation",
+      "domain": "-",
+      "range": "1, 2, 3, ...",
+      "definition": "sft_blocklen = n means the vertices are the allowed n-blocks of the regime word.",
+      "collision_resolved": "'SFT of order 2' names two different graphs in the corpus. In 10_identity 'order 2' has vertices = allowed 1-blocks (3 vertices, lambda = 3.000000, entropy 1.584963 bits). In A7_skew_product 'order-2' has vertices = allowed 2-words (entropy 1.237141 bits), and its 'order-1' is 10_identity's 'order 2'. Always state sft_blocklen, never 'order'.",
+      "table_ID": {
+        "1": {"vertices": 3, "lambda": 3.0, "entropy_bits": 1.584963, "charpoly": "x**2*(x - 3)", "zeta": "-1/(3*z - 1)", "periodic_points_1_to_8": [3, 9, 27, 81, 243, 729, 2187, 6561]},
+        "2": {"vertices": 9, "lambda": 2.769292, "entropy_bits": 1.469517, "charpoly": "x**4*(x**2 + 1)*(x**3 - 3*x**2 + x - 1)"},
+        "3": {"vertices": 25, "lambda": 2.383673, "entropy_bits": 1.253187},
+        "4": {"vertices": 58, "lambda": 1.956432, "entropy_bits": 0.968225},
+        "5": {"vertices": 97, "lambda": 1.810190, "entropy_bits": 0.856141}
+      },
+      "note": "the table above is indexed by BLOCK LENGTH, so entry n corresponds to 10_identity's 'order n+1'.",
+      "source": "10_identity sec 6 ; A7_skew_product sec 6"
+    },
+    {
+      "token": "p_w",
+      "type": "complexity function",
+      "domain": "k = 1..12",
+      "range": "[3, 9, 25, 58, 97, 147, 211, 283, 359, 443, 521, 601]",
+      "definition": "the number of distinct k-blocks of the observed regime word (length 1749, alphabet {1,2,3})",
+      "source": "10_identity sec 6"
+    },
+    {
+      "token": "forbidden_minimal",
+      "type": "set of words",
+      "domain": "-",
+      "range": "123 words of length <= 7",
+      "definition": "minimal forbidden words of the regime word. Exactly ONE, '121', is impossible under the base law phi_t = phi_{t-1} + h_t (mod 7), both on the full Z/7 x H and on the 22 occupied cells. The remaining 122 are realisable by the law and absent from this realisation only.",
+      "source": "10_identity sec 6, sec 7"
+    },
+    {
+      "token": "base_digraph",
+      "type": "directed graph",
+      "domain": "-",
+      "range": "22 vertices, 44 directed edges used",
+      "definition": "the transition graph on the occupied (phi, h) cells. Edge-shift entropy lambda = 2.562017 (log 0.940795 nats). GLMY path homology (dim H0, dim H1) = (1, 15), dim Omega_k = {0: 22, 1: 44, 2: 14}; undirected cycle rank 23. Base-cell pairs allowed by the law: 104 ; used 44 ; allowed but unused 60 ; used but not allowed 0.",
+      "source": "10_identity sec 6, sec 7 ; A7_skew_product sec 6"
+    },
+    {
+      "token": "L1",
+      "type": "law",
+      "definition": "v_n = m_{n+1} - m_n in A7_lattice. 1748/1748.",
+      "source": "U05.06050 ; T13_transitions"
+    },
+    {
+      "token": "L3",
+      "type": "law (isometry)",
+      "definition": "||dy||_1 <= ||dx||_1 + |dC|, 0 violations over all 1528626 pairs (V110) and 0 L2 violations. Exact equality when j is preserved: 829/829 consecutive steps (V112), 721354/721354 over all same-j pairs (V111). rho_n <= 1 at all 1748 transitions; isometries 1236; strict contractions 512. Moving to m can stretch L2 by up to sqrt(94/25) = 1.9391.",
+      "DISCREPANCY": "V112 reports 829 same-j consecutive steps; V113 counts 828 steps preserving j and 913 changing it (829 + 913 = 1742, 828 + 913 = 1741, 1748 total). Both numbers are recorded; the build recounts against the raw records and reports both.",
+      "source": "06_LAWS:664 ; SMF.md:748 ; verify.py:290-302 ; verify_out.txt:106-109 ; time_layer_S11_output.txt:143"
+    },
+    {
+      "token": "P9",
+      "type": "candidate condition",
+      "definition": "BUILD THE z FORM: C <= x4 (M4), which holds 1749/1749. The rank form, (rank(x) mod K_r) + 1 <= x4, holds only 1747/1749 and rejects two observed records: 2014-05-10 (id 2580, x = (1,2,3,4,7,25), C = 2) and 2024-03-12 (id 3671, x = (1,2,4,6,7,21), C = 1). A candidate space that excludes observed states cannot be right, so the rank form does not enter the build.",
+      "source": "06_LAWS:1043"
+    },
+    {
+      "token": "Omega_r",
+      "unicode": "Ω_r",
+      "type": "admissible space per regime",
+      "domain": "-",
+      "range": "subset of D ; |Omega_S11| * 7 = 113479786 summary states",
+      "definition": "S_bounded for that regime: E1-E7, M1-M4, the holes and the facets of P128.",
+      "source": "P-001 item 3 ; regularity_test R122"
+    },
+    {
+      "token": "window",
+      "type": "integer (the dependency window of every law)",
+      "domain": "-",
+      "range": "<= 2",
+      "definition": "M1-M4, S1-S5, Z2, Z3, Z4, Y1 are per record; Z1, L2, L3 and the 117 Theta constraints relate record n to n+1. Window <= 2, so a summary state of (previous record, phi) suffices. Hence the block language is a 2-local SFT over Omega_r x Z/7 x alphabet(h).",
+      "source": "regularity_test R121, R122, R130"
+    }
+  ],
+
+  "machine_spec": {
+    "M": "( B, Sigma, Q, D, Gamma, Theta_filter, Sel, delta_A, lambda_A, iota )",
+    "transition": "Gamma = Psi^-1 o Sel o Theta_filter",
+    "skew": "ThetaHat(b, s) = (theta_base(b), T_b(s))",
+    "output": "on the transition => Mealy, not Moore",
+    "supervisor": "Theta_filter disables transitions; Sel is the actor; an error is an uncontrollable event",
+    "language": "SFT of block length 2 over Omega_r x Z/7 x alphabet(h)",
+    "output_target": "1749 records of S11, 4558 in the full file"
+  },
+
+  "excluded_from_validation": {
+    "reason": "explicit signature or seed; interrupted; superseded; not data",
+    "signed_or_seeded": ["plant_A_sealed.sha256.txt", "plant_A_revealed.json", "plant_B_sealed.sha256.txt", "plant_B_revealed.json (salt 91cdc419c0f102ef)", "out_P1_selection_plantA.txt", "out_P2_projection_plantB.txt", "out_P_plantA_ranks.txt", "out_P3_control.txt (A=7919)", "T4_mealy CONTROL planted 3-state", "a4_clique CONTROL planted 3-state", "LOCKED_RULE.json (787ee786, written before computation; kept as the decision contract)", "shift_results.json (1748 cyclic shifts, synthetic null)"],
+    "interrupted": ["out_T1b_lp control (exit=124)", "T4_mealy k=13 (unknown, 1218s)", "a2_v2_canon_free K=16,17 (stopped by hand, no result)", "05_mealy S7 k=5..13, S8 5..11, S9 1..12, S10 1..13 (no RESULT line)", "label INTERRUPTED 2026-12-01 20:40 UTC", "investigation6 (invalid)", "investigation7 (150-record pilot; 2_mealy__gap_s3 missing; 6.1 awaits --approve-6.1)"],
+    "superseded": ["T3_checkpoint_SUPERSEDED_mask_bug.jsonl", "out_T1b_lp_SUPERSEDED_mask_bug.txt", "out_T3_rules_SUPERSEDED_mask_bug.txt", "11_identity_stubbed_section7_test.py"],
+    "not_data": ["32 .dot and 32 .svg (30 dependency graphs, 2 FCA lattices; no node is a 6-tuple, no edge carries an input label => no transition relation)", "MOR_complete_export...zip (1077 members, 0 new)", "mapping/state.json, truth.json, tree.json, ledgers, sources.json, report_marked.md", "[command hook] lines", "two truncated .gz in _history: dc03d69, 0fbc780"],
+    "note": "the planted controls are kept for ONE purpose only: to show the tool finds structure when it is there. plantA gave 903 positive hypotheses where real gave 0; A=7919 was recovered; a planted 3-state machine was found at k=3 both by SAT and by the clique bound. That validates the encoding and carries no evidential weight about the records."
+  },
+
+  "forbidden": ["probabilistic models", "shuffling", "any hidden assumption tying the records to a lottery", "shortcuts in computation", "changing the spec without explicit approval", "calibrating on the test split"]
+}

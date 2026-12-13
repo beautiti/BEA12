@@ -1,0 +1,58 @@
+==============================================================================
+b-1  ALPHABET AND ENCODING -- full enumeration of D
+==============================================================================
+[    0.0s] generating all C(37,6) ascending chains ...
+[    0.2s] chains: 2324784   (|D| = 7 * that = 16273488)
+  PASS  |chains| = C(37,6)                                   got 2324784                want 2324784
+  PASS  |D| = 7*C(37,6)                                      got 16273488               want 16273488
+[    0.2s] rank (colex) over all chains ...
+  PASS  rank is a bijection onto [0, 2324783]                got True                   want True
+  PASS  rank range                                           got (0, 2324783)           want (0, 2324783)
+  PASS  z mod 7 = C - 1 on all of D                          got True                   want True
+  PASS  z range                                              got (0, 16273487)          want (0, 16273487)
+[    0.5s] Phi, j and the matrix identity, per C ...
+[    2.4s]   C=1 done
+[    3.9s]   C=2 done
+[    5.5s]   C=3 done
+[    7.2s]   C=4 done
+[    8.6s]   C=5 done
+[   10.4s]   C=6 done
+[   11.9s]   C=7 done
+  PASS  Phi = Dif*Perm_j*(x,C) + off on all of D (mismatches) got 0                      want 0
+  PASS  Psi^-1 o Psi = id on all of D (mismatches)           got 0                      want 0
+  PASS  |D_j| j=0  (corpus)                                  got 9990681                want 9990681
+  PASS  |D_j| j=6  (corpus)                                  got 1                      want 1
+       |D_j| full (j=1..5 computed here, not in the corpus): {0: 9990681, 1: 4836714, 2: 1268583, 3: 167308, 4: 9983, 5: 218, 6: 1}
+  PASS  sum |D_j|                                            got 16273488               want 16273488
+[   11.9s] distinct m and the fibre sizes ...
+  PASS  |S| = |Im Phi|                                       got 10898616               want 10898616
+  PASS  |S| closed form  C(37,7)-C(30,7)+7*C(36,5)           got 10898616               want 10898616
+  PASS  f range                                              got (1, 7)                 want (1, 7)
+  PASS  f distribution: f=1                                  got 6795369                want 6795369
+  PASS  f distribution: f=7                                  got 1                      want 1
+  PASS  sum of fibres = |D|                                  got 16273488               want 16273488
+       f distribution (full): {1: 6795369, 2: 2992626, 3: 959175, 4: 142100, 5: 9135, 6: 210, 7: 1}
+[   12.4s] S_dup ...
+  PASS  |S_dup| (exists k in 1..6 with m_k = 0)              got 2638944                want 2638944
+  PASS  every point of S_dup has f = 1                       got 0                      want 0
+  PASS  |S_dist| = |S| - |S_dup|                             got 8259672                want 8259672
+[   14.4s] singular values and char.poly of Amat_j^T Amat_j ...
+  PASS  singular values identical in all 7 cells             got True                   want True
+  PASS  char.poly of Amat_j^T Amat_j identical in all 7 cells got True                   want True
+  PASS  char.poly coefficients                               got [1, -14, 78, -220, 330 want [1, -14, 78, -220, 330, -252, 84, -8]
+[   14.4s] the order of D ...
+  PASS  |D| = 2^4*3*7^2*11*17*37                             got {2: 4, 3: 1, 7: 2, 11: want {2: 4, 3: 1, 7: 2, 11: 1, 17: 1, 37: 1}
+[   14.4s] the 1,749 records of S11 against the enumeration ...
+  PASS  ALL rows                                             got 4558                   want 4558
+  PASS  S11 rows                                             got 1749                   want 1749
+  PASS  S11 steps                                            got 1748                   want 1748
+  PASS  every observed m lies in S                           got 0                      want 0
+  PASS  E3: j <= 3 on all records  (pass, fail)              got (1749, 0)              want (1749, 0)
+  PASS  C in x  <=>  exists k: m_k = 0   (records)           got 294                    want 294
+  PASS  C in x => f = 1                                      got 0                      want 0
+  PASS  C not in x => f >= j+1                               got 0                      want 0
+       records with C in x: 294 ; with C not in x: 1455
+       |D_j| restricted to the records: {0: 1073, 1: 526, 2: 126, 3: 24, 4: 0, 5: 0, 6: 0}
+==============================================================================
+FAILED CHECKS: 0 
+==============================================================================
