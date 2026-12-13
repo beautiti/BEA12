@@ -1,0 +1,319 @@
+{
+ "regime": "S1",
+ "type": "I",
+ "N_A": 39,
+ "K": 39,
+ "transitions": 169,
+ "Omega": 15380937,
+ "B7": {
+  "time_coordinate": {
+   "tau_h(phi)=phi+h mod 7": "169/169",
+   "law tau_(a+b)=tau_a o tau_b": "proved: (phi+a)+b = phi+(a+b) mod 7"
+  },
+  "content (h_n, s_n) -> s_n+1": {
+   "transitions": 169,
+   "classes": 169,
+   "target_values": 169,
+   "D": 0,
+   "ctrl_zero_shifts": 165,
+   "ctrl_valid_shifts": 165,
+   "verdict": "undecidable: injective key"
+  },
+  "composition_law_testable_triples_on_content": 0,
+  "forward": {
+   "before": 15380937,
+   "after": "phi: 7 -> 1 ; content: 15380937 (no reduction)"
+  }
+ },
+ "B8": {
+  "L1": {
+   "pooled": {
+    "pairs": 14196,
+    "pairs_with_d_out>d_in": 6670,
+    "L_data": "23/3",
+    "attained(id_n,id_n',d_in,d_out)": [
+     6926,
+     7143,
+     6,
+     46
+    ]
+   },
+   "by_h": {
+    "pairs": 14196,
+    "pairs_with_d_out>d_in": 6670,
+    "L_data": "23/3",
+    "attained(id_n,id_n',d_in,d_out)": [
+     6926,
+     7143,
+     6,
+     46
+    ]
+   }
+  },
+  "Linf": {
+   "pooled": {
+    "pairs": 14196,
+    "pairs_with_d_out>d_in": 6457,
+    "L_data": "11",
+    "attained(id_n,id_n',d_in,d_out)": [
+     6910,
+     6931,
+     1,
+     11
+    ]
+   },
+   "by_h": {
+    "pairs": 14196,
+    "pairs_with_d_out>d_in": 6457,
+    "L_data": "11",
+    "attained(id_n,id_n',d_in,d_out)": [
+     6910,
+     6931,
+     1,
+     11
+    ]
+   }
+  },
+  "L2sq": {
+   "pooled": {
+    "pairs": 14196,
+    "pairs_with_d_out>d_in": 7019,
+    "L_data": "L^2=307/6",
+    "attained(id_n,id_n',d_in,d_out)": [
+     6926,
+     7143,
+     12,
+     614
+    ]
+   },
+   "by_h": {
+    "pairs": 14196,
+    "pairs_with_d_out>d_in": 7019,
+    "L_data": "L^2=307/6",
+    "attained(id_n,id_n',d_in,d_out)": [
+     6926,
+     7143,
+     12,
+     614
+    ]
+   }
+  },
+  "verdict": "refuted (contraction needs L<1; data L >= 23/3 in L1)"
+ },
+ "B9": {
+  "box_closure(online)": {
+   "tested": 168,
+   "true_inside": 144,
+   "first_outside": {
+    "id_n+1": 6803,
+    "state": [
+     7,
+     3,
+     13,
+     0,
+     6,
+     1,
+     1,
+     1
+    ],
+    "box_lo": [
+     1,
+     0,
+     2,
+     3,
+     2,
+     1,
+     0,
+     4
+    ],
+    "box_hi": [
+     12,
+     6,
+     10,
+     5,
+     3,
+     2,
+     7,
+     6
+    ]
+   },
+   "before": 15380937,
+   "after_min": 15230,
+   "after_max": 14523628,
+   "after_last": 14523628,
+   "ctrl_inside_min_max": [
+    142,
+    165
+   ]
+  },
+  "convex_hull_closure(online)": {
+   "tested": 168,
+   "true_inside": 17,
+   "first_outside_id": 6803
+  },
+  "axioms": "box(X) and conv(X) are extensive, monotone and idempotent [proved]"
+ },
+ "B10": {
+  "state_quotient": {
+   "transitions": 169,
+   "classes": 169,
+   "target_values": 169,
+   "D": 0,
+   "ctrl_zero_shifts": 165,
+   "ctrl_valid_shifts": 165,
+   "verdict": "undecidable: injective key"
+  },
+  "observation_quotients": "the data form a path of 170 records; two records are congruent only if the observation sequences from them are equal to the end; all suffix lengths differ, so the coarsest congruence compatible with any non-constant observation separates every record (blocks = 170) [proved]"
+ },
+ "B11": {
+  "C": {
+   "family": "Bell(39) is infeasible (Bell(39) > 7e33); sub-family: residues mod q (q=2..K-1), all 2- and 3-block interval partitions: 778 partitions",
+   "tested_nontrivial": 778,
+   "verdict_counts": {
+    "refuted": 778,
+    "with_time refuted": 778
+   },
+   "proven": []
+  },
+  "j": {
+   "family": "all set partitions of {0..6} (Bell(7)=877)",
+   "verdict_counts": {
+    "refuted": 875
+   },
+   "proven": []
+  },
+  "x_threshold_counts": {
+   "family": "#{x_i <= t}, t = 1..N_A-1",
+   "verdict_counts": {
+    "refuted": 38
+   },
+   "example_counterexample": {
+    "threshold": 1,
+    "pair1": [
+     6801,
+     6802
+    ],
+    "pair2": [
+     6803,
+     6804
+    ],
+    "key": "0",
+    "targets": [
+     "0",
+     "1"
+    ]
+   }
+  }
+ },
+ "B12": [
+  {
+   "order": "Gale (componentwise on sorted x)",
+   "comparable_pairs": 4884,
+   "violations": 4061,
+   "counterexample(n,n+1,n',n'+1)": [
+    6801,
+    6802,
+    6802,
+    6803
+   ]
+  },
+  {
+   "order": "lexicographic on x",
+   "comparable_pairs": 14196,
+   "violations": 7104,
+   "counterexample(n,n+1,n',n'+1)": [
+    6801,
+    6802,
+    6802,
+    6803
+   ]
+  },
+  {
+   "order": "majorization on m (m_a strictly majorized by m_b)",
+   "comparable_pairs": 9336,
+   "violations": 6170,
+   "counterexample(n,n+1,n',n'+1)": [
+    6801,
+    6802,
+    6805,
+    6806
+   ]
+  },
+  {
+   "order": "order on C",
+   "comparable_pairs": 13843,
+   "violations": 7343,
+   "counterexample(n,n+1,n',n'+1)": [
+    6801,
+    6802,
+    6803,
+    6804
+   ]
+  }
+ ],
+ "B13": {
+  "input_alphabet_used": 1,
+  "output": "C_{n+1}",
+  "lower_bound_states(max_sigma #outputs)": 38,
+  "upper_bound_states(path machine)": 169,
+  "ctrl_lower_bound_min_max": [
+   38,
+   38
+  ],
+  "autonomous_exact_minimum_states": {
+   "states": 168,
+   "preperiod": 149,
+   "period": 19,
+   "sequence_length": 169
+  }
+ },
+ "B14": {
+  "lambda(q,sigma)=C_{n+1} needs at least 38 states (same bound as B13)": true,
+  "forward": "with q states fitted to the past, the output for a new (state,input) is unconstrained: no reduction of C_{n+1} (39 values)"
+ },
+ "B15": {
+  "homomorphism_to_smaller_automaton": "a homomorphism onto a smaller automaton is a congruence of the data automaton; by B10 the only congruence on the record path separating outputs is the identity, and by B11 no non-trivial partition of C or j is a congruence (see verdict counts)"
+ },
+ "B17": {
+  "A = {states with j <= 6}": {
+   "size_A": 15380937,
+   "size_Omega": 15380937,
+   "excluded": 0,
+   "orbit_enters_at_record_1_and_stays": true,
+   "ctrl_shifts_also_inside": "165/165"
+  },
+  "note": "type I: j takes all values 0..6, so A = Omega (no proper subset); type II: the static bound j <= jmax (C <= x_(jmax+1)) is a proper subset, holds for every record, and equally for every shifted sequence (it is a property of each record, not of the transition)"
+ },
+ "B18": {
+  "join_preservation_testable_triples": 4884,
+  "violations": 4061,
+  "necessary_condition": "a lattice endomorphism is monotone in the Gale order; see B12 (violations there refute it)"
+ },
+ "B19": {
+  "year_reset_on_id(YYNN period)": "3 of 3 year-first records have id = YY01 (e(e(id)) = e(id): idempotent) [proved on id]",
+  "content_at_reset": {
+   "year_first_records": 3,
+   "distinct_x_among_them": 3,
+   "distinct_C_among_them": 3
+  },
+  "verdict": "reset acts on the index (id) only; it fixes no content value"
+ },
+ "B20": {
+  "f = j; f*f_* (closure) candidate = states whose j occurred before": {
+   "tested": 169,
+   "true_inside": 162,
+   "candidate_fraction": "the union of fibres of all j values seen: = Omega once all j values appeared"
+  },
+  "interior k(H) = {s : f^-1(f(s)) subset of H}, H = past states": {
+   "size": 0,
+   "reason": "every fibre f^-1(j) has more than 169 states while H has at most 169",
+   "true_inside": 0
+  }
+ },
+ "B21": {
+  "tensor t (x) phi = phi + t mod 7 on subsets of Z_7": "distributes over unions (image of a union = union of images) [proved]; phi_{n+1} = h_n (x) phi_n: 169/169",
+  "residual phi \\ Y = largest Z with t(x)Z <= Y = Y - t": "exists for every t (translation is invertible) [proved]",
+  "absorbing element": "empty set (bottom): t (x) {} = {} [proved]; it carries no record",
+  "content": "a quantale morphism on content must be monotone; refuted through B12"
+ }
+}
