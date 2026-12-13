@@ -1,0 +1,8 @@
+C pairs nonzero 49 /49 ; min count 23 ; lambda_max of 0/1 matrix 7.0 ; ln = 1.9459 ; 2nd eigenvalue of P 0.0602
+hSet [2, 3, 4, 5, 7, 9, 11, 21, 33, 39] ; pairs observed 26 of 100 ; forbidden 74 ; 5->5 0 ; successors of h>=7 [2, 3, 4, 7] ; h>=7 followed by h>=7: 2 {(39, 7): 1, (9, 7): 1}
+weekly patterns (Tue..Mon) 13 ; active transitions 48 of 169
+  week ending with Monday 0100101 -> {'0000100': 3}
+  week ending with Monday 1000101 -> {'0000100': 6}
+threshold 1 : states 13  ; lambda_max 4.931672 ; h_top (nats) 1.5957
+threshold 100 : states 2 ['1000100', '1010100'] ; lambda_max 1.618034 ; h_top (nats) 0.4812
+most frequent week transitions [(('1000100', '1000100'), 386), (('1010100', '1000100'), 123), (('1000100', '1010100'), 122), (('1000010', '1000100'), 21)]

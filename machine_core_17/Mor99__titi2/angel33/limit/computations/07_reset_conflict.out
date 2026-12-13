@@ -1,0 +1,30 @@
+== input = calendar (day,h) ==
+  S1: blocks 1; pairs of blocks with same input prefix but different output: 0 []
+  S2: blocks 1; pairs of blocks with same input prefix but different output: 0 []
+  S3: blocks 3; pairs of blocks with same input prefix but different output: 3 [(0, 1, 1), (0, 2, 1), (1, 2, 1)]
+  S4: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
+  S5: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
+  S6: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
+  S7: blocks 3; pairs of blocks with same input prefix but different output: 0 []
+  S8: blocks 2; pairs of blocks with same input prefix but different output: 0 []
+  S9: blocks 3; pairs of blocks with same input prefix but different output: 0 []
+  S10: blocks 1; pairs of blocks with same input prefix but different output: 0 []
+  S11: blocks 8; pairs of blocks with same input prefix but different output: 6 [(0, 2, 1), (0, 6, 1), (0, 7, 1), (2, 6, 1), (2, 7, 1), (6, 7, 2)]
+
+== input = no input (autonomous) ==
+  S1: blocks 1; pairs of blocks with same input prefix but different output: 0 []
+  S2: blocks 1; pairs of blocks with same input prefix but different output: 0 []
+  S3: blocks 3; pairs of blocks with same input prefix but different output: 3 [(0, 1, 1), (0, 2, 1), (1, 2, 1)]
+  S4: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
+  S5: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
+  S6: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
+  S7: blocks 3; pairs of blocks with same input prefix but different output: 3 [(0, 1, 1), (0, 2, 1), (1, 2, 1)]
+  S8: blocks 2; pairs of blocks with same input prefix but different output: 1 [(0, 1, 1)]
+  S9: blocks 3; pairs of blocks with same input prefix but different output: 3 [(0, 1, 1), (0, 2, 1), (1, 2, 1)]
+  S10: blocks 1; pairs of blocks with same input prefix but different output: 0 []
+  S11: blocks 8; pairs of blocks with same input prefix but different output: 15 [(0, 2, 1), (0, 3, 2), (0, 4, 1), (0, 6, 1), (0, 7, 1), (2, 3, 1)]
+
+  S1: single block, 169 outputs; exact minimal autonomous machine size = 168
+  S2: single block, 2 outputs; exact minimal autonomous machine size = 2
+  S10: single block, 220 outputs; exact minimal autonomous machine size = 218
+DONE exit=0

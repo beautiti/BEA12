@@ -1,0 +1,19 @@
+E0 rows 1749 ; first 2011-03-05 ; last 2026-11-07
+E1 base law phi_{t+1} = phi_t + h_{t+1} mod 7 on 1748 of 1748 steps
+E2 occupied base cells 22 ; used pairs 44 ; law-admissible pairs on occupied cells 104 ; used but not admissible 0 ; admissible but unused 60
+E3 occupied cells with >=1 observed successor 22 of 22 ; cell of last record (4, 4) has successors 4
+E4 base cells whose next h is unique 14 of 22
+E5 law-admissible successor-set sizes per occupied cell (min,max) 1 7 ; every observed successor inside the admissible set: True
+E6 regime word: 1-block code of base cell; counts {'1': 1284, '3': 119, '2': 346}
+E7 minimal forbidden words (<=7): 123 ['121', '313', '1131', '1222', '1311', '2222'] ; complexity p(k) k=1..7 [3, 9, 25, 58, 97, 147, 211]
+E8 SFT of order k+1 on regime word, spectral radius, k=1..5: [np.float64(3.0), np.float64(2.769292), np.float64(2.383673), np.float64(1.956432), np.float64(1.81019)]
+E9 edge-shift of base graph: lambda 2.562017 ; log 0.940795
+E10 M4 (C <= x4) holds on 1749 of 1749
+E11 |D| = 16273488 ; |D after M4| = 16263286 ; removed 10202
+E12 rows whose every prefix cylinder |[x1..xk]| >= 1: 1749 of 1749 ; rows whose chain ends in exactly 1: 1749 ; example row 0 (2, 17, 19, 21, 26, 31) [2324784, 324632, 4845, 816, 120, 11, 1]
+E13 every x_k inside its prefix window [x_(k-1)+1, 31+k]: 1749 of 1749
+E14 C 2-cylinders [ab] nonempty 49 of 49 ; min count 23
+E15 input letters (base cell of t+1) carrying >1 output C_{t+1}: 14 of 22
+E16 pairs of steps (two copies) reading the same input letter: 440140 ; of them with different output: 377246
+E17 distinct full states (b,x,C): 1749 of 1749 ; distinct steps (state,next state): 1748
+E18 steps with h>=7 (block boundaries): 7 [(1001, 39), (1002, 7), (1050, 33), (1395, 21), (1586, 9), (1587, 7), (1669, 11)]
