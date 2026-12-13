@@ -1,0 +1,26 @@
+T06 -- filters over all of D (full enumeration)
+|Delta| = 2324784  |D| = 16273488
+E2 (over D): pass=16256982 reject=16506 pass%=99.898571 reject%=0.101429  (over 16273488)
+E3 pos-before (over D): pass=16263286 reject=10202 pass%=99.937309 reject%=0.062691  (over 16273488)
+E3 pos-after (over D): pass=16247424 reject=26064 pass%=99.839838 reject%=0.160162  (over 16273488)
+E3 R>=Abc (over D): pass=16263286 reject=10202 pass%=99.937309 reject%=0.062691  (over 16273488)
+E4 (over Delta): pass=2321781 reject=3003 pass%=99.870827 reject%=0.129173  (over 2324784)
+E4 (over D, x7): pass=16252467 reject=21021 pass%=99.870827 reject%=0.129173  (over 16273488)
+E5 (over Delta): pass=2324574 reject=210 pass%=99.990967 reject%=0.009033  (over 2324784)
+E5 (over D, x7): pass=16272018 reject=1470 pass%=99.990967 reject%=0.009033  (over 16273488)
+E6 (over Delta): pass=2323760 reject=1024 pass%=99.955953 reject%=0.044047  (over 2324784)
+E6 (over D, x7): pass=16266320 reject=7168 pass%=99.955953 reject%=0.044047  (over 16273488)
+E7 (over Delta): pass=2320332 reject=4452 pass%=99.808498 reject%=0.191502  (over 2324784)
+E7 (over D, x7): pass=16242324 reject=31164 pass%=99.808498 reject%=0.191502  (over 16273488)
+|Delta_eff| (E4&E5&E6&E7) = 2318040
+|D_eff| (E2..E7, E3 as R>=Abc) = 16202683
+|D_eff| (E2..E7, E3 as pos-before) = 16202683
+|D_eff| (E2..E7, E3 as pos-after) = 16202683
+n_S11 = 1749
+n_S11/|D| = 0.0001074754 = 0.0107475423 %
+n_S11/|D_eff| (E3 as R>=Abc) = 0.0001079451 = 0.0107945085 %
+n_S11/|D_eff| (E3 as pos-before) = 0.0001079451 = 0.0107945085 %
+n_S11/|D_eff| (E3 as pos-after) = 0.0001079451 = 0.0107945085 %
+E3 pos-form vs R>=Abc disagreements over D: tie-before = 0  tie-after = 15862
+sum(G)==36 failures over Delta = 0
+sum(S)==31 failures over Delta = 0
