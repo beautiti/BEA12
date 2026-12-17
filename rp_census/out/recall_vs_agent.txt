@@ -1,0 +1,44 @@
+agent-verified (repo,key,blob) pairs: 80
+census hit, same key : 53 = 66.2%
+census hit, any key  : 80 = 100.0%
+  P1_welldef_totality                4/9
+  P2_sat_refutation                  7/11
+  P3_reparam_invariance              3/5
+  I1_zero_residual                   3/6
+  I2_forall_vs_counterexample        6/7
+  I3_scope_omega_vs_O                3/3
+  S1_trivial_vs_free_extremes        5/9
+  S2_minimality_irreducibility       2/4
+  S3_block_regime_boundaries         4/4
+  D1_inclusion_coverage              1/5
+  D2_exact_counts                    6/6
+  D3_observed_vs_axiomatic_bounds    4/4
+  D4_lossless_roundtrip              5/7
+missed under same key (repo | key | path | line | evidence):
+  mor | D1_inclusion_coverage | Kiki2/laws_review/main/recompute/a1_graphs_rerun_Kim2.txt | L20 | W018 | all 1,749 S11 states satisfy the 128 facets (max violation) | 0 | 0 | PASS
+  mor | D1_inclusion_coverage | analysis_scripts/blind_audit/agent_workspace/outputs/T04.txt | L13 | S1: n=170 N_A(given)=39 obs max(Q..y)=39 obs min(Q..y)=1 obs max Abc=39 obs min Abc=1 K(given)=39 rows with any value>N_A or Abc>K = 0 [valu
+  mor | D1_inclusion_coverage | verify_kim2.out | L47 | K314_S11 | S11: C <= x4 | got (1749, 1749) | want (1749, 1749) | PASS
+  mor | D1_inclusion_coverage | verify_kim2.out | L47 | K314_S11 | S11: C <= x4 | got (1749, 1749) | want (1749, 1749) | PASS
+  mor | D4_lossless_roundtrip | robot/audit77/out/extents_out.txt | L3 | E3 records whose cumulative counters carry state across >=1 break (hidden.py): 748 (records 1001 ..1748)
+  mor | D4_lossless_roundtrip | corpus/recovered/Mor/origin__claude__upbeat-archimedes-lhx59l/mapping/provenance/inputs_vs_raw_out.txt | L1 | 01_states.csv | mor99@4b6ac4e^:investigation8_v4/out/01_states.csv sha256 6cdd4f1179bb0552… | records 1749 | mismatching raw (date,id,x,C): 
+  mor | I1_zero_residual | machine/out/encode.out | L21 | PASS Phi = Dif*Perm_j*(x,C) + off on all of D (mismatches) got 0 want 0
+  mor | I1_zero_residual | Kiki2/laws_review/main/src/evidence_outputs/X1_unified.txt | L5 | A3 affine dim of observed (s0..s6, C, h, p): 9; kernel sum s - 31 = 0 holds exactly on all rows: True; columns 11 -> maximal possible dim 9
+  mor | I1_zero_residual | Kiki2/laws_review/main/recompute/a1_graphs_rerun_Kim2.txt | L10 | W008 | sum(m) == N_A - 1 for every record | True | True | PASS
+  mor | I2_forall_vs_counterexample | branch_docs/Mor/dazzling-edison-5c0ijv/simplx/decisions/outputs/d09_order_threshold.txt | L9 | threshold: refutation as a local perturbation from tau >= n/2 = 874.0 exceptions; the exact statement "f is isotone" is refuted by 1 violati
+  mor | P1_welldef_totality | machine/out/encode.out | L22 | PASS Psi^-1 o Psi = id on all of D (mismatches) got 0 want 0
+  mor | P1_welldef_totality | analysis_scripts/expected_logs/math_axioms.txt | L9 | [PASS] G-SHAPE | slack map Delta -> {g>=0, sum=31} is bijective (round trip on all points)
+  mor | P1_welldef_totality | verify_kim2.out | L21 | K033 | single-valued f: Omega->Omega exists | got False | want False | PASS
+  mor | P1_welldef_totality | branch_docs/Mor/dazzling-edison-5c0ijv/simplx/outputs/c05_criteria.txt | L26 | E3 f פונקציה של (s,C) | 1748 inputs, 0 repeats | unfalsifiable on these data | 0 (no repeated input) | log2 #consistent maps = 3.898e+08 | g
+  mor | P1_welldef_totality | verify_kim2.out | L21 | K033 | single-valued f: Omega->Omega exists | got False | want False | PASS
+  mor | P2_sat_refutation | robot/audit77/out/extents_out.txt | L10 | E10 x-part: D (any 6-subset of 1..37) = 2,324,784; after M1-M2 (ranges + holes incl. x6 {12,14}) = 2,317,180 (0.9967)
+  mor | P2_sat_refutation | verify_kim2.out | L25 | K102 | L0' M1 is vacuous on chains (|L1| == |L0|) | got 2324784 | want 2324784 | PASS
+  mor | P2_sat_refutation | branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/step1749_analysis/out_03_slack_invariant.txt | L29 | narrowing factor if 'min slack <= 3' is imposed : 1.0000
+  mor | P2_sat_refutation | verify_kim2.out | L25 | K102 | L0' M1 is vacuous on chains (|L1| == |L0|) | got 2324784 | want 2324784 | PASS
+  mor | P3_reparam_invariance | branch_docs/Mor/R1-blind/R1/outputs/02.4.txt | L13 | Equivalence verified over all of D: True
+  mor | S1_trivial_vs_free_extremes | branch_docs/Mor/R1-blind/R1/outputs/15.6.txt | L8 | orbits on Delta: 62832 ; orbit lengths: {37: 62832}
+  mor | S1_trivial_vs_free_extremes | branch_docs/Mor/simplex-merge-identity-iilny6/archive_superseded/simplex_identity/hull_convS_output.txt | L17 | [F3] PASS f-vector (f0..f6) = [79, 465, 1224, 1775, 1476, 665, 128] ; Euler-Poincare f0 - f1 + ... + f6 = 2 (= 2 for a 7-polytope)
+  mor | S1_trivial_vs_free_extremes | Kiki/out/mealy_decompose.out | L12 | S11 6 15 7 1 1..20 RESULT 6 20 0 0
+  mor | S1_trivial_vs_free_extremes | corpus/recovered/Mor/_history/3683c28999a5_hull_convS_output.txt | L17 | [F3] PASS f-vector (f0..f6) = [79, 465, 1224, 1775, 1476, 665, 128] ; Euler-Poincare f0 - f1 + ... + f6 = 2 (= 2 for a 7-polytope)
+  mor99 | P3_reparam_invariance | Titi/angel/Tomi2/computations/t2_c4_out.txt | L1 | R>=C <=> j<=3 on all of D: 16273488 of 16273488
+  mor99 | S2_minimality_irreducibility | titi2/angel33/claude_parallel_run3b/computations/q1_out.txt | L52 | k=7: transitions=4485 keys=4483 conflicting keys=2 keys seen once=4481
+  mor99 | S2_minimality_irreducibility | Titi/angel/Tomi2/computations/t2_c4_out.txt | L4 | III.1+III.2 pairs 16,262,001 image in S 10,897,047
