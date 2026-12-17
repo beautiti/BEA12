@@ -1,0 +1,43 @@
+check_id	layer	reference_point	scope	verdict	mark
+D1.1	1	Well-definedness: row-index -> date is injective & order-reversing (index vs timestamp unambiguous)	whole file	HOLDS	✅NRP
+D1.2	1	Well-definedness of ID field: injectivity and number of encodings (representation vs index)	whole file	HOLDS(two encodings, injective)	✅NRP
+D1.3	1	Encoding Phi of raw cells: type regimes; leading-zero normalisation int('0k')=k is a function and loses only the pad	whole file	HOLDS	✅NRP
+D1.4	1	SAT/Refutation: empty != Omega_def != U (strict cut) for each declared-domain option	all options	HOLDS	✅NRP
+D1.5	1	Well-definedness & invertibility of the combinatorial ranking Phi (colex) on Omega_def; lex(M) checked as alternative	Omega_def(M=37) full enumeration + O=S(37,7)	HOLDS	✅NRP
+D1.6	1	Reparametrization invariance: |Omega| in x-form equals |Omega| in slack form; Im(O) identical after x->s->x	Omega(M=37) + block S(37,7)	HOLDS	✅NRP
+D2.0	2	Lossless read of RAW: two independent parsers (stdlib XML vs openpyxl) agree cell-by-cell	whole file	HOLDS	✅NRP
+D2.1	2	Containment O ⊆ Omega_valid ⊆ U, counting |T|, |Im(O)|, multiplicity, coverage, observed vs axiomatic bounds	S(37,7)	HOLDS	✅NRP
+D2.2	2	Same counts for every regime option (all options, since no domain is declared)	all options	COMPUTED	✅NRP
+D2.3	2	Whole-file containment in 'strictly increasing six distinct integers'; whole-file |T|, |Im|	whole file	FAILS(1 row)	✅NRP
+D2.4	2	Observed extrema per calendar year (local vs global support)	whole file by year	COMPUTED	✅NRP
+D2.5	2	Index spacing: day-gap histogram between consecutive records	whole file + primary block	COMPUTED	✅NRP
+I3.1[S(36,3)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(36,3) (finite-observational)	HOLDS	✅NRP
+I3.1[S(36,6)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(36,6) (finite-observational)	HOLDS	✅NRP
+I3.1[S(37,7)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(37,7) (finite-observational)	HOLDS	✅NRP
+I3.1[S(37,8)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(37,8) (finite-observational)	HOLDS	✅NRP
+I3.1[S(37,9)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(37,9) (finite-observational)	HOLDS	✅NRP
+I3.1[S(37,10)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(37,10) (finite-observational)	HOLDS	✅NRP
+I3.1[S(40,10)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(40,10) (finite-observational)	HOLDS	✅NRP
+I3.1[S(44,40)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(44,40) (finite-observational)	HOLDS	✅NRP
+I3.1[S(45,40)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(45,40) (finite-observational)	HOLDS	✅NRP
+I3.1[S(45,43)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(45,43) (finite-observational)	HOLDS	✅NRP
+I3.1[S(45,45)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(45,45) (finite-observational)	HOLDS	✅NRP
+I3.1[S(48,45)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(48,45) (finite-observational)	HOLDS	✅NRP
+I3.1[S(49,45)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(49,45) (finite-observational)	HOLDS	✅NRP
+I3.1[S(49,48)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(49,48) (finite-observational)	HOLDS	✅NRP
+I3.1[S(49,49)]	3	Zero residual: slack conservation sum s_i = M-6 ; telescoping sum g_i = x6-x1 ; x_i = i+sum_{j<=i} s_j ; parity sum x ≡ #odd (mod 2)	O=S(49,49) (finite-observational)	HOLDS	✅NRP
+I3.2	3	Same identities on whole file with M = global observed max (cross-regime)	whole file	FAILS(non-negativity)	✅NRP
+I3.3	3	Vandermonde: sum_k C(a,k)C(M-a,6-k) - C(M,6) = 0 for every split a in 0..M (Omega-level, deductive/exact)	Omega(M=37)	HOLDS	✅NRP
+I3.4	3	Mobius inversion on B_6: mu*zeta = delta for all comparable pairs (A ⊆ B ⊆ [6])	B_6 (universal, finite)	HOLDS	✅NRP
+I3.5	3	Inclusion-exclusion (Mobius on Boolean lattice of values) on data: avoid(A) = sum_{B⊆A}(-1)^|B| contain(B), all |A|<=3	O=S(37,7)	HOLDS	✅NRP
+S4.1	4	Geometry: Omega ≅ lattice points of simplex Delta_6(L); Ehrhart C(L+6,6); cube [0,L]^6 vs simplex volume 1/6!; face of each observed point	Omega(M=37) + O=S(37,7)	HOLDS	✅NRP
+S4.2	4	Symmetry: stabilizer of Im(O) under Z2 reflection, AGL(1,M), S_7 on slacks; Lagrange & orbit-stabilizer	O=S(37,7), |Im|=1749	COMPUTED (trivial stabilizer)	✅NRP
+S4.3	4	Minimality/irreducibility: removing any single order constraint strictly enlarges Omega (bounds: removing gives infinite set in Z)	Omega(M=37)	HOLDS	✅NRP
+S4.4	4	Markov-m transition function: #history classes, #contradictory classes (same window -> >1 continuation), minimal m and irreducibility m*-1	O=S(37,7) vs whole file (cross-block)	COMPUTED	✅NRP
+S4.5	4	Transition digraph: #SCC (1 = strongly connected) and arc coverage vs complete digraph K_|V| with loops	O=S(37,7)	COMPUTED	✅NRP
+S4.6	4	Block boundary: transitions inside block = n-1; the transition crossing into the block is excluded from block statistics	S(37,7)	HOLDS	✅NRP
+S4.7	4	Order preservation under encodings: discordant pairs between lex(M) rank and colex rank on Im(O)	O=S(37,7)	COMPUTED	✅NRP
+S4.8	4	Sequential: overlap histogram |X_t ∩ X_{t+1}|; AllDifferent local (within record) and global (across records)	O=S(37,7)	COMPUTED	✅NRP
+S4.9	4	Allowed/absent words of length m+1 in I sequence (exact counts, no probability)	O=S(37,7)	COMPUTED	✅NRP
+S4.10	4	Lattice extremes: Im(O) under inclusion inside free Boolean lattice B_M - comparable pairs (chain needs all, antichain none); rank sizes	O=S(37,7)	ANTICHAIN	✅NRP
+R5.1	2	Global vs regime-local: identities/containment evaluated on each option	all options	COMPUTED	✅NRP
