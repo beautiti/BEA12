@@ -32,3 +32,15 @@ Each item: the contradiction, both readings and results, file and line, numbers.
 
 ## D6: φ = t mod 7, ראשון=0
 - Reading φ-1: C coded as d=C-1 (bijection, used in Φ). Reading φ-2: phase t mod 7 on the chronological index. The identity "C-1 = t mod 7" fails for 1510 of 1749 records (`s07_identities.txt`). Step 0 asks for one encoding. Φ uses φ-1; φ-2 is kept only as a column. Confirmation is needed.
+
+---
+
+# Round 2 status (2026-12-17). The items above are kept unchanged.
+
+- **D1: decided by the check** (user decision: the gaps themselves decide). Counter-merge with the a-priori identity T2 (h<7) on O: each 2020 gap (39 d 2020-03-17|04-25; 33 d 2020-09-17|10-20) is a justified split, with 0 violations on each side and 1 in the union. Five more junctions are justified the same way: 2020-04-25|05-02 (7 d), 2023-10-03|10-24, 2025-06-12|06-21, 2025-06-21|06-28 and 2026-02-24|03-07. The coarsest valid partition has 8 blocks (1001, 1, 48, 345, 191, 1, 82, 80). V1, V2 and V3 are not valid. See `analysis2/out/s08_decisions_by_check.txt`.
+- **D2: still open.** Section 1 fixes the definition (a witness that violates only c_i), not the ambient. In x within 𝒰, c6, c7, c8 and c9 have no witness. In slack, all constraints have one. `analysis2/out/s01_irreducibility.txt`.
+- **D3: closed** by F2 (derived file not used).
+- **D4: decided by the user.** The 3 minutes are a minimum time budget, not padding. Output completeness is checked.
+- **D5: decided by the check (finding).** Forced: 1971-12-14|12-21 and 1971-12-21|1972-01-04 (R1); 1985-07-30|08-02 (T1, first weekday change); T2 holds continuously from 2000-07-04; R1 fails again from 2004-03-23; 2011-03-01|03-05 (R2). The N/K changes inside 1972–1985, 1985–2004 and 2004–2011 are not forced by any a-priori identity: the domain family with free θ is satisfied by one block. The finding is the interval. θ for S1..S10 is not identified.
+- **D6: closed.** φ = d mod 7, d = Rata Die, Sunday = 0. Verified (`analysis2/out/s02_calendar_sunday.txt`).
+- **D7 (new, open): the agent chose the a-priori identity family {R1 C∉x, R2 r∈Ω_def, T1 same weekday, T2 h<7}.** The texts name no family, and the D1/D5 findings depend on it. Another family, e.g. a weekly gate h≥14 for weekly eras (as in certificate A1a), would give other cuts before 2000. Also, the Hebrew-layer slot set {Tue, Thu, Sat} was taken as the weekdays with more than 100 rows in O. That threshold of 100 is the agent's choice. Thursday (164 rows) is included by it. The 26 residual rows (`s02_calendar_sunday.txt`) depend on this choice.
