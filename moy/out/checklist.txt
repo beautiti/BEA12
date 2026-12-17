@@ -1,0 +1,48 @@
+# checklist. source text: document_2.txt sha256 07380333f7f810a1afd0a61b7640ee02156e5298a4e985ae084119573a55430e
+# results file sha256 83d426fb359b4a485df334a3c112b9c91ff3ae360c0d006b0857bc5d85954c0e
+# order: layer 1 definition -> 2 data -> 3 identity -> 4 structure (document_2 section 4)
+[V moy-R1] P1 | doc2 line 20 | output lines by kind [('ALL', 60), ('PROOF', 4)]
+    * הגדרה היטב ושלמות (Well-definedness & Totality): לכל קלט שווה מתקבל פלט שווה (u_1 = u_2 \implies f(u_1) = f(u_2)), וההעתקה הפיכה על תחום הייצוג (\Phi^{-1} \circ \Phi = \mathrm{id}).
+[V moy-R1] P2 | doc2 line 21 | output lines by kind [('DATA', 2), ('PROOF', 2)]
+    * מבחן אי-טאוטולוגיה ואי-סתירה (SAT / Refutation): השוואת מרחב המצבים המותר לפי ההגדרה \Omega_{\text{def}} מול \emptyset ומול \mathcal{U} — שלילת סתירה פנימית (\Omega_{\text{def}} = \emptyset) ושלילת טאוטולוגיה ריקה (\Omega_{\text{def}} = \mathcal{U}) כדי לוודא חתך ממשי \emptyset \subsetneq \Omega_{\text{def}} \subsetneq \mathcal{U}.
+[V moy-R1] P3 | doc2 line 22 | output lines by kind [('DATA', 1), ('PROOF', 1)]
+    * אינווריאנטיות לשינוי ייצוג (Reparametrization Invariance): השוואת קבוצת הפתרונות \Omega בין שני ייצוגים חלופיים (למשל x מול slack) לבדיקה שהתוצאה נובעת מהאובייקט ולא מהסימון.
+[V moy-R1] D1 | doc2 line 44 | output lines by kind [('DATA', 8)]
+    * יחסי הכלה מול סכימת המרחב (\emptyset \subseteq O \subseteq \Omega_{\text{valid}} \subseteq \mathcal{U}): בדיקת תקינות (O \setminus \Omega_{\text{valid}} = \emptyset) ובדיקת כיסוי מפורשת מול מכנה ידוע (\vert{}\mathrm{Im}(O)\vert{} / \vert{}\Omega_{\text{valid}}\vert{} והמשלים הלא-נצפה \Omega_{\text{valid}} \setminus \mathrm{Im}(O)).
+[V moy-R1] D2 | doc2 line 45 | output lines by kind [('ALL', 6), ('DATA', 5)]
+    * מניית אורך, ייחודיות ומעברים מדויקת: אורך רצף \vert{}T\vert{} מול קבוצה ייחודית \vert{}\mathrm{Im}(O)\vert{} (ריבוי/חזרות = \vert{}T\vert{} - \vert{}\mathrm{Im}(O)\vert{}), ומניית מעברים סמוכים = \vert{}T\vert{} - b עבור b בלוקים רציפים נפרדים (כך עבור b=1 ב-1,749 שורות מתקבלים 1,748 מעברים).
+[V moy-R1] D3 | doc2 line 46 | output lines by kind [('DATA', 38)]
+    * גבולות נצפים מול גבולות אקסיומטיים: השוואה מדויקת של \min O, \max O (ו-\mathrm{conv}(O)) מול \inf \Omega_{\text{valid}}, \sup \Omega_{\text{valid}} לזיהוי גבולות שהושגו בפועל לעומת גבולות שטרם נצפו.
+[V moy-R1] D4 | doc2 line 47 | output lines by kind [('DATA', 9)]
+    * שימור הלוך-חזור של הקלט הגולמי (Lossless Round-Trip): התאמה מוחלטת בספירת שורות, שדות והיפוך קידוד בין קובץ המקור (RAW) לבין הפלט המעובד, ללא השמטה או דליפת היסטוריה.
+[V moy-R1] I1 | doc2 line 27 | output lines by kind [('DATA', 2), ('PROOF', 2), ('STOP', 1)]
+    * אפס שארית / איבר יחידה (Zero Residual / Unit Element): הערך האריתמטי המדויק \Delta = \mathrm{LHS} - \mathrm{RHS} = 0 (או יחס = 1 בכפל, פונקציית \delta באלגברת אינצידנציה, או מרחק המינג \ell_0 = 0 על התמיכה המוגדרת \mathrm{supp}).
+[V moy-R1] I2 | doc2 line 28 | output lines by kind [('DATA', 1)]
+    * מבחן הכמת הכולל מול דוגמה נגדית בודדת: קיום \vert{}\{x : \mathrm{LHS}(x) \neq \mathrm{RHS}(x)\}\vert{} = 0 לעומת הפרכה מיידית בכל מצב שבו \ge 1.
+[V moy-R1] I3 | doc2 line 29 | output lines by kind [('DATA', 1), ('PROOF', 1)]
+    * היקף התחום המאומת: הפרדה מפורשת בין אימות על כל \Omega (זהות אוניברסלית/דדוקטיבית) לבין אימות על O בלבד (זהות תצפיתית-סופית).
+[V moy-R1] S1 | doc2 line 35 | output lines by kind [('ALL', 6), ('DATA', 12), ('PROOF', 16), ('STOP', 1)]
+    * חבורות: החבורה הטריוויאלית \{e\} (אפס סימטריה) מול \mathrm{Sym}(\Omega) או S_d, ותנאי חלוקה שלמים (משפט לגרנז' \vert{}H\vert{} \mid \vert{}G\vert{} ומשפט מסלול-מייצב).
+[V moy-R1] S1 | doc2 line 36 | output lines by kind [('ALL', 6), ('DATA', 12), ('PROOF', 16), ('STOP', 1)]
+    * מצבים וגרפים: מערכת חסרת-זיכרון (\vert{}Q\vert{} = 1) וגרף שלם (K_{\vert{}V\vert{}}, רכיב \mathrm{SCC} = 1) מול אוסף צמתים מבודדים (\vert{}Q\vert{} = \vert{}O\vert{}) ומול מספר מחלקות השקילות המינימלי לפי משפט Myhill-Nerode.
+[V moy-R1] S1 | doc2 line 37 | output lines by kind [('ALL', 6), ('DATA', 12), ('PROOF', 16), ('STOP', 1)]
+    * גיאומטריה וסריגים: קובייה אמביינטית [0, L]^d (חוסר אילוץ מצומד) מול סימפלקס \Delta_d(L) (שימור סכום, יחס נפח \frac{1}{d!} ומניית Ehrhart \binom{L+d}{d}) ומול תת-פאה מנוונת (ממד \lt d); סריג בוליאני חופשי B_n מול שרשרת ליניארית.
+[V moy-R1] S2 | doc2 line 38 | output lines by kind [('ALL', 101), ('PROOF', 43)]
+    * אי-יתירות ואי-פריקות (Minimality & Irreducibility): בדיקה שהסרת אילוץ מרחיבה ממש את קבוצת הפתרונות (\Omega(C \setminus \{c_i\}) \supsetneq \Omega(C)) ושצמצום סדר זיכרון מ-m ל-m-1 יוצר התנגשות חדשה או אובדן סגירות.
+[V moy-R1] S3 | doc2 line 39 | output lines by kind [('ALL', 12), ('STOP', 1)]
+    * שימור גבולות בלוק/משטר: חישוב אינווריאנטים וקשירות בתוך בלוקים מוגדרים בנפרד מול איחוד חוצה-בלוקים (למניעת קשירות מדומה החוצה איפוסים כדוגמת A_{1a}).
+# data-property classes (document_2 section 2)
+[V moy-R1] DP-domain | doc2 line 9 | output keys ['D1', 'D3'] | lines by kind [('DATA', 46)]
+    * תכונות תחום, טיפוס ותמיכה (Domain, Type & Support): שייכות כל רשומה ורכיב לתחום מוצהר (r_t \in \mathcal{U}), קבוצת הערכים הנצפית בפועל \mathrm{Im}(O) = \{r_t : t \in T\}, קיצונים נצפים (\min O, \max O), ערכים חורגים (O \setminus \Omega), ותאי תמיכה שאינם מנוצלים (\Omega \setminus \mathrm{Im}(O)).
+[V moy-R1] DP-card | doc2 line 10 | output keys ['D2'] | lines by kind [('ALL', 6), ('DATA', 5)]
+    * תכונות עוצמה וריבוי (Cardinality & Multiplicity): אורך רצף התצפיות n = \vert{}T\vert{}, מספר התכנים הייחודיים \vert{}\mathrm{Im}(O)\vert{}, פונקציית הריבוי m(u) = \vert{}\{t \in T : r_t = u\}\vert{}, קיום שכפולים (m(u) \ge 2) וספירתם המדויקת n - \vert{}\mathrm{Im}(O)\vert{}.
+[V moy-R1] DP-order | doc2 line 11 | output keys ['DP-order'] | lines by kind [('DATA', 4)]
+    * תכונות סדר ואינדוקס (Order & Indexing): יחסי סדר מלא או חלקי בתוך רשומה (כגון מיון עולה ממש x_1 \lt \dots \lt x_k) או על גבי ציר האינדקס T, בחינת שימור סדר תחת קידודים שונים (כגון colex לעומת lex), מרווחים מספריים (g_i = x_{i+1} - x_i), והיעדר-חזרה מקומי או גלובלי (AllDifferent).
+[V moy-R1] DP-intra | doc2 line 12 | output keys ['DP-intra', 'I1'] | lines by kind [('DATA', 4), ('PROOF', 2), ('STOP', 1)]
+    * תכונות יחס פנים-רשומתי ושימור (Intra-Record Relational & Conservation): שוויונות, אי-שוויונות ומשוואות שימור המתקיימות בין שדות של אותה רשומה r_t — כגון סכום רפיונים קבוע (\sum s_i = L), זוגיות (\bmod 2), והתאמה מדויקת של מיזוג/היטל בין תתי-שדות.
+[V moy-R1] DP-seq | doc2 line 13 | output keys ['DP-seq', 'S2'] | lines by kind [('ALL', 101), ('DATA', 4), ('PROOF', 43)]
+    * תכונות עוקבות ותלות-חלון (Sequential & Transition): יחסים בין רשומות סמוכות בחלון (r_t, \dots, r_{t+m}) בתוך בלוקים מוגדרים — הפרשים \Delta r_t, מילים אסורות/מותרות באורך m+1, חד-ערכיות של פונקציית מעבר מרקוב-m (זיהוי התנגשות: אותו חלון עבר שמוביל ליותר מהמשך אחד), והפרדה מדויקת של איפוסים/גבולות בלוק.
+[V moy-R1] DP-geom | doc2 line 14 | output keys ['S1', 'D3'] | lines by kind [('ALL', 6), ('DATA', 50), ('PROOF', 16), ('STOP', 1)]
+    * תכונות גאומטריות ואלגבריות נצפות (Observed Geometric & Algebraic): הכלת הנקודות ב-O בפנים או בשפה של פוליטופ/סימפלקס, מיקום ביחס לקמור \mathrm{conv}(O), אינווריאנטיות תחת פעולת חבורה (g \cdot \mathrm{Im}(O) = \mathrm{Im}(O)), ומניין התאמות מוכלל על גבי חלוקת תאים מוגדרת.
+[V moy-R1] DP-repr | doc2 line 15 | output keys ['D4'] | lines by kind [('DATA', 9)]
+    * תכונות שלמות ייצוג וקידוד (Representation & Integrity): הפיכות ללא אובדן מידע (\mathrm{decode}(\mathrm{encode}(r_t)) = r_t), אי-עמימות בין אינדקס שורה לחותמת זמן T, שלמות קריאת המקור הגולמי (RAW) ללא כפילות או דילוג, והבחנה מפורשת בין תכונה המתקיימת גלובלית לבין תכונה התלויה במשטר מקומי.
