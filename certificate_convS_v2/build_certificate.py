@@ -4,7 +4,8 @@
 # Reads: core.json, engines/run_metadata.json, engines/verify_*.json/.txt, triangulation_witnesses.json, integrality_report.json, extras/*.
 # Writes certificate.json and certificate.json.sha256. Every claimed value is re-checked by verify_independent.py from certificate.json alone
 # and by the engine reports; this script only assembles.
-import json, os, hashlib, datetime, glob, re, math
+import json, os, sys, hashlib, datetime, glob, re, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # python3 -I leaves the script folder off sys.path
 from fractions import Fraction as Fr
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
 J = lambda p: json.load(open(p))

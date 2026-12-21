@@ -59,7 +59,7 @@ CLAIMS = [
    {"triangulation": ["T3", "T4", "T6", "T9"], "independent": ["Q10", "Q11", "Q12"]}),
  C("24", "all the data describe conv(S): conv(S) = P_H = conv(V)", "כל הנתונים מתארים את conv(S): ‏conv(S) = P_H = conv(V)",
    {"chain": "13 (V ⊆ S) + 18 (S ⊆ P_H) + 14, 15, 19, 20 (conv(V) = P_H)"},
-   {"independent": ["Q19"], "integrality": ["I5"]}),
+   {"independent": ["Q04", "Q19"], "integrality": ["I5"]}),
  C("25", "conv(S) ∩ Z^8 = S", "conv(S) ∩ ℤ⁸ = S", {"half 1 violations": 0, "|P_H ∩ Z^8|": 10898616, "|S|": 10898616, "points of 36Δ7 tested": 32224114},
    {"integrality": ["I3", "I4", "I5"], "independent": ["Q16", "Q17"], "normaliz": ["P1"]}),
 ]

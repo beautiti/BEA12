@@ -4,6 +4,7 @@
 # Refuses (exit 1): a claim without checks, a linked check missing from its report, a check in a report that no claim links (orphan).
 # The fact table re-reads its evidence from git and from the reports at build time.
 import json, re, os, sys, hashlib, subprocess, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # python3 -I leaves the script folder off sys.path
 import claim_map as CM
 
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
