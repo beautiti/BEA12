@@ -1,0 +1,14 @@
+==== run_all.sh started 2026-12-21T18:02:09Z
+2026-12-21T18:02:09Z -> 2026-12-21T18:02:10Z  exit 0  python3 -I build_core.py
+2026-12-21T18:02:10Z -> 2026-12-21T19:23:45Z  exit 0  python3 -I engines/run_engines.py
+---- pass A
+2026-12-21T19:23:45Z -> 2026-12-21T19:23:46Z  exit 0  python3 -I engines/verify_lrs_cdd.py lrsgmp
+2026-12-21T19:23:46Z -> 2026-12-21T19:23:47Z  exit 0  python3 -I engines/verify_lrs_cdd.py cddgmp
+2026-12-21T19:23:47Z -> 2026-12-21T19:23:49Z  exit 1  python3 -I engines/verify_normaliz.py
+2026-12-21T19:23:49Z -> 2026-12-21T19:23:55Z  exit 0  python3 -I triangulation_witnesses.py
+2026-12-21T19:23:55Z -> 2026-12-21T19:24:36Z  exit 1  python3 -I integrality_report.py
+2026-12-21T19:24:36Z -> 2026-12-21T19:24:41Z  exit 0  python3 -I extras.py
+2026-12-21T19:24:41Z -> 2026-12-21T19:24:41Z  exit 1  python3 -I build_certificate.py
+2026-12-21T19:24:41Z -> 2026-12-21T19:24:41Z  exit 1  python3 -I verify_independent.py
+2026-12-21T19:24:41Z -> 2026-12-21T19:24:41Z  exit 1  python3 -I negative_controls.py
+2026-12-21T19:24:41Z -> 2026-12-21T19:24:41Z  exit 1  python3 -I build_report.py

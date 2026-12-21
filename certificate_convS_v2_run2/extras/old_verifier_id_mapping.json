@@ -1,0 +1,290 @@
+{
+ "source": {
+  "verifier": "archive/deleted_files/mor/archive_superseded/simplex_identity/verify_certificate.py @ 247bfde71ad9e0c6a02551d63d028cd565e06407",
+  "output": "branch_docs/Mor/simplex-merge-identity-iilny6/archive_superseded/simplex_identity/verify_certificate_output.txt @ a88efff56746487f6b884d4498f04fe832eb379b"
+ },
+ "n_identifiers_in_source": 25,
+ "n_identifiers_printed_as_PASS": 23,
+ "printed_ids": [
+  "Z0",
+  "Z1",
+  "Z2",
+  "Z3",
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "B1",
+  "B2",
+  "B3",
+  "C1",
+  "C2",
+  "C4",
+  "C5",
+  "T0",
+  "T1",
+  "T2",
+  "T3",
+  "T4",
+  "L1",
+  "N1",
+  "N2"
+ ],
+ "identifiers": [
+  {
+   "id": "Z0",
+   "source_lines": [
+    20
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "certificate.json.sha256 + SHA256SUMS"
+  },
+  {
+   "id": "Z1",
+   "source_lines": [
+    25
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "verify_independent (integer data)"
+  },
+  {
+   "id": "Z2",
+   "source_lines": [
+    27
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "verify_independent (counts, no duplicates)"
+  },
+  {
+   "id": "Z3",
+   "source_lines": [
+    29
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "verify_independent (vertices in 36*Delta_7)"
+  },
+  {
+   "id": "A1",
+   "source_lines": [
+    62
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "verify_independent (V subset of S)"
+  },
+  {
+   "id": "A2",
+   "source_lines": [
+    63
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "verify_independent (every vertex satisfies every inequality)"
+  },
+  {
+   "id": "A3",
+   "source_lines": [
+    64
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "R1 in verify_lrsgmp / verify_cddgmp / verify_normaliz"
+  },
+  {
+   "id": "A4",
+   "source_lines": [
+    66
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "verify_independent (rank 7 at every vertex) + V1/N2 in the three engines"
+  },
+  {
+   "id": "B1",
+   "source_lines": [
+    91
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "verify_lrsgmp V1 (+ L5 lrs 7.1)"
+  },
+  {
+   "id": "B2",
+   "source_lines": [
+    100
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "verify_cddgmp V1, C1"
+  },
+  {
+   "id": "B3",
+   "source_lines": [
+    103
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "verify_cddgmp E2 + E1 in all three engines"
+  },
+  {
+   "id": "C0",
+   "source_lines": [
+    116
+   ],
+   "printed_as_PASS_in_old_output": false,
+   "printed_only_on_failure": true,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "verify_cddgmp C4 (pointed tangent cones)"
+  },
+  {
+   "id": "C1",
+   "source_lines": [
+    141,
+    158
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "verify_cddgmp C4 + extras X1"
+  },
+  {
+   "id": "C2",
+   "source_lines": [
+    147,
+    159
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": true,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "extras X1 (rays = edge directions)"
+  },
+  {
+   "id": "C3",
+   "source_lines": [
+    151,
+    153
+   ],
+   "printed_as_PASS_in_old_output": false,
+   "printed_only_on_failure": true,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "E1 in all three engines (edge test on all 3,081 pairs)"
+  },
+  {
+   "id": "C4",
+   "source_lines": [
+    155,
+    161
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": true,
+   "covered_in_v2_by": "E1 in all three engines"
+  },
+  {
+   "id": "C5",
+   "source_lines": [
+    156,
+    162
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "E1 in all three engines + extras X1"
+  },
+  {
+   "id": "T0",
+   "source_lines": [
+    165
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "triangulation_witnesses T1"
+  },
+  {
+   "id": "T1",
+   "source_lines": [
+    167
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "triangulation_witnesses T2"
+  },
+  {
+   "id": "T2",
+   "source_lines": [
+    182
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "triangulation_witnesses T4"
+  },
+  {
+   "id": "T3",
+   "source_lines": [
+    197
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "triangulation_witnesses T6"
+  },
+  {
+   "id": "T4",
+   "source_lines": [
+    199
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "triangulation_witnesses T3 + lrsgmp L1 + normaliz V1"
+  },
+  {
+   "id": "L1",
+   "source_lines": [
+    209
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "integrality_report I2-I5"
+  },
+  {
+   "id": "N1",
+   "source_lines": [
+    227
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "verify_normaliz V1, P1"
+  },
+  {
+   "id": "N2",
+   "source_lines": [
+    234
+   ],
+   "printed_as_PASS_in_old_output": true,
+   "printed_only_on_failure": false,
+   "PASS_line_uses_constant_True": false,
+   "covered_in_v2_by": "verify_normaliz S1"
+  }
+ ]
+}

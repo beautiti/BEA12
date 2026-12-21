@@ -1,0 +1,20 @@
+verify_normaliz.py ; Normaliz outputs: normaliz_from_V.out (425120c7fac55b48), normaliz_from_H.out (57e87a0cb8621f75), normaliz_lattice_points_from_V.out (d63af2f47fe0370d), normaliz_lattice_points_from_H.out (a162c537001f5bb1), normaliz_combinatorial_automorphisms.out (3053874c781b2996), normaliz_integral_automorphisms.out (cf42dad39da68d30), normaliz_rational_automorphisms.out (c89949f753e55a30), normaliz_ehrhart_from_V.out (5a42db1c1457c834), normaliz_idp_hilbert_basis.out (MISSING)
+N1   PASS  input 79 vertices -> Normaliz: 79 vertices, 0 recession rays, 128 support hyperplanes; hyperplane set (row h read as h[:7].x + h[7] >= 0) = the 128 certificate inequalities
+N2   PASS  input 128 inhom_inequalities -> Normaliz: 79 vertices = the 79 certificate vertices, 128 support hyperplanes = the 128 inequalities, no recession rays
+N3   PASS  Normaliz incidence file (128 x 79 bits, 'primal'): every bit recomputed exactly from a.v = b; mismatches: 0
+R1   PASS  non-redundancy: each of the 128 Normaliz facets carries 7 affinely independent Normaliz vertices (listed in verify_normaliz.json)
+E1   PASS  all 3,081 pairs on the Normaliz incidence: 465 pairs with common tight rows of rank 6 and no third vertex = the 465 certificate edges
+     Normaliz log, both runs: 'embedding dimension = 8', 'affine dimension of the polyhedron = 7 (maximal)', 'rank of recession monoid = 0 (polyhedron is polytope)': True
+F1   PASS  Normaliz f-vector from V: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1], from H: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]. Alignment read from the output: 9 entries, first 1 = empty face, second = 79 = number of vertices Normaliz printed, eighth = 128 = number of support hyperplanes it printed, last 1 = the polytope; hence [f0..f6] = entries 2..8 = [79, 465, 1224, 1775, 1476, 665, 128]
+F2   PASS  Normaliz face lattice (.fac): 5814 rows; per row the vertex set is the intersection of its facets and its dimension (exact rank) = 7 - codim printed by Normaliz; counts by dimension -1..7: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]; the 5,812 nonempty proper faces = the closure of the 128 facet vertex sets
+     face lattice: 29089 covering relations (face of dim d inside face of dim d+1, 0 <= d <= 5) among the nonempty proper faces
+F3   PASS  ridges (faces of dimension 5): 665, each contained in exactly 2 facets
+V1   PASS  'volume (lattice normalized)' printed by Normaliz: from V 33693524850, from H 33693524850 (lattice Z^7 in m0..m6)
+P1   PASS  NumberLatticePoints: from V 10898616, from H 10898616
+PY1  PASS  PyNormaliz 2.24 Cone(polytope=V7): 79 extreme rays [x,1] = the 79 vertices; 128 support hyperplanes = the 128 inequalities; Volume 33693524850; NumberLatticePoints 10898616; FVector [1, 79, 465, 1224, 1775, 1476, 665, 128, 1] = normaliz CLI f-vector [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]
+S1   PASS  Ehrhart series: denominator {1: 8} (= (1-t)^8); h* = [1, 10898608, 991805948, 8681559833, 16064609220, 7275006200, 664956320, 4688720]; sum = 33693524850; h*_1 + 8 = 10898616; h*_7 = 4688720; Ehrhart polynomial printed by Normaliz = sum h*_i C(t+7-i,7) (checked at t = -8..8): True; L(0) = 1, L(1) = 10898616, L(-1) = -4688720; 7! * leading coefficient = 33693524850
+     L(t) * 5040 coefficients (t^0..t^7): ['5040', '654732', '2914576', '93332505', '1093840405', '5492574633', '14552177899', '33693524850']
+A1   PASS  Normaliz automorphism group orders: {'combinatorial': 1, 'Integral': 1, 'Rational': 1}
+A2   PASS  colour refinement on the vertex-facet incidence: 79 vertex classes of 79, 128 facet classes of 128 -> every combinatorial automorphism is the identity
+     I1 INFO IDP (integer decomposition property): pending: the IDP run (engines/run_idp.py, no time or memory limit) had not been run when this report was made; run_all.sh runs it next and then rebuilds every report. Not a claim of this certificate; not used by any check.
+TOTAL: 14 checks, 14 PASS, 0 FAIL

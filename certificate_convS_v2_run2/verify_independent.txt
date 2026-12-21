@@ -1,0 +1,24 @@
+verify_independent.py ; input certificate.json sha256 47bceddd6fffb4343ab0ea9a518f82b97e2af36dfd735cd47ca4290be49e961f
+Q01  PASS  structure: 79 distinct integer vertices in 36*Delta_7, 128 distinct integer rows (a7 = 0 in all), equality m0+...+m7 = 36, 465 edges, 2915 simplices of 8 distinct vertices; projection matrix maps the direction lattice basis e_i - e_7 to a 7x7 matrix of det 1 (unimodular)
+Q02  PASS  every row is rebuilt exactly from its family label (inequality_family_rules); family sizes {'F0': 1, 'FI': 63, 'FJ': 32, 'FK': 31, 'FSUM': 1}
+Q03  PASS  claim 13: every vertex satisfies Corollary 2.1 (m0 <= 6; at most one zero among m1..m6; prefix condition for k in 1..6): V ⊆ S
+Q04  PASS  every vertex satisfies all 128 rows: V ⊆ P_H, hence conv(V) ⊆ P_H
+Q05  PASS  claim 14: at every listed point the tight rows have rank 7, so each is a vertex of P_H (and of conv(V) ⊆ P_H)
+Q06  PASS  claim 19: every row is tight on vertices spanning an affine 6-space -> each row defines a facet of conv(V); the 128 facets are pairwise different, so no row is redundant
+Q07  PASS  the vertex_facet_incidence field equals the recomputed incidence (128 rows)
+Q08  PASS  claim 21: all 2915 simplices have a nonzero 7x7 determinant (7-dimensional)
+Q09  PASS  claim 12 (part): sum |det| = 33693524850 = claimed normalized volume
+Q10  PASS  claims 22-23 (part): 23320 ridge occurrences = 5240 boundary ridges (each inside a facet of P_H) + 2 x 9040 interior ridges (the two simplices on opposite sides)
+Q11  PASS  claims 22-23 (part): 3 generic points of the interior of P_H (on no ridge) each lie in exactly one simplex: covering degree [1, 1, 1]
+Q12  PASS  conv(V) = P_H: union of the simplices = P_H (Q10 + Q11) and conv(V) ⊆ P_H (Q04). Claim 15: vertices of P_H = vertices of conv(V) ⊆ V. Claim 20: every facet of P_H is induced by one of its 128 rows. Claim 23: the simplices cover P_H
+Q13  PASS  claims 16-17: all 3,081 pairs tested; the pairs whose common tight rows have rank 6 (smallest common face of dimension 1) are exactly the 465 listed edges
+Q14  PASS  claims 4-10: f-vector from the closure of the facet vertex sets (exact affine ranks), [f0..f6] = [79, 465, 1224, 1775, 1476, 665, 128]; 5812 nonempty proper faces
+Q15  PASS  not simple: every vertex lies on 11..64 facets (> 7); not simplicial: 121 facets have more than 7 vertices (max 57)
+Q16  PASS  claim 18: all 32224114 lattice points of 36*Delta_7 enumerated (|row|*36 <= 4932 < 2^62, no overflow); |S| = 10898616 = C(37,7)-C(30,7)+7C(36,5); every point of S satisfies all rows: S ⊆ P_H
+Q17  PASS  claims 11, 25: |P_H ∩ Z^8| = 10898616 = claimed, and P_H ∩ Z^8 = S point by point (P_H ∩ Z^8 lies in 36*Delta_7: the rows m_i >= 0 and FSUM are present, Q02)
+Q18  PASS  interior lattice points (all rows strict): 4688720 = claimed
+Q19  PASS  claim 24: V ⊆ S (Q03), S ⊆ P_H (Q16), P_H = conv(V) (Q12) give conv(V) ⊆ conv(S) ⊆ P_H = conv(V): conv(S) = P_H = conv(V); the vertices, rows, edges, f-vector, volume and triangulation all describe conv(S)
+Q20  PASS  claimed h* = [1, 10898608, 991805948, 8681559833, 16064609220, 7275006200, 664956320, 4688720]: h*_0 = 1, sum = normalized volume, h*_1 + 8 = lattice points, h*_7 = interior points; claimed L(t) = sum h*_i C(t+7-i,7); L(1) = 10898616, -L(-1) = 4688720
+Q21  PASS  claimed vol ratio 5615587475/13060694016 = normalized volume / 36^7 reduced; n_simplices = 2915
+Q22  PASS  strict interior point m*: sum = 36 and a . m* < b for all 128 rows
+TOTAL: 22 checks, 22 PASS, 0 FAIL
