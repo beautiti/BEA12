@@ -1,0 +1,1682 @@
+{
+ "certificate": "certificate.json",
+ "certificate_sha256": "d85488de247d35722667f702fce5c6fed3b3486120dbe48d8d486631264c3732",
+ "generated_utc": "2026-12-21T17:46:06Z",
+ "rule": "a claim is PASS only if every linked check is PASS in its own report; no PASS is inferred",
+ "reports": {
+  "lrsgmp": {
+   "file": "engines/verify_lrsgmp.txt",
+   "source": "lrsgmp 7.3a (GMP)",
+   "sha256": "2250501bc7c7b3fe83b4352e2cf1fedbd228f0cc1cce3e75e385a28e8b533996"
+  },
+  "cddgmp": {
+   "file": "engines/verify_cddgmp.txt",
+   "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+   "sha256": "21c821374832a730ae99712b606cbf217a2820266cfa901fdc77c583ea97033f"
+  },
+  "normaliz": {
+   "file": "engines/verify_normaliz.txt",
+   "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+   "sha256": "bf5fc440472f9974bee1db92a6643420ef1827758799376fa262d508fc731cfc"
+  },
+  "independent": {
+   "file": "verify_independent.txt",
+   "source": "exact Python (integers, Fraction), certificate.json only",
+   "sha256": "c932539989ee3b3c1806406af067a4aef8038e84b18b6ba10cacdc05c93197cc"
+  },
+  "triangulation": {
+   "file": "triangulation_witnesses.txt",
+   "source": "exact Python (integer determinants)",
+   "sha256": "5327557e4afc554874a65d7147c222539aac4d7e2898924d8830b9d2a6beef74"
+  },
+  "integrality": {
+   "file": "integrality_report.txt",
+   "source": "exact integer enumeration + Normaliz -B",
+   "sha256": "0b66d52380aa2acc01e5c84726beb31cddef351f5be0197db103129e263ba5dd"
+  },
+  "extras": {
+   "file": "extras/extras_report.txt",
+   "source": "exact Python on cdd.gmp / Normaliz outputs",
+   "sha256": "43eab3893af13c09337c68b18deda42bf8a518eb22519fc9032a2dec471d3b74"
+  },
+  "negative": {
+   "file": "negative_controls.txt",
+   "source": "corrupted inputs through verify_independent, lrsgmp, scdd_gmp, Normaliz -B",
+   "sha256": "f64c8708b513e1df303a00f0a409f7f76c2ea7515aa6ca9b08972b5df4f11dca"
+  }
+ },
+ "claims": [
+  {
+   "id": "0",
+   "statement": "definition of S embedded (Phi, Corollary 2.1 with k in {1..6}, sum = 36), |S| by closed formula and by an explicit sum over k = 1..6; projection to (m0..m6) unimodular; the 128 rows need the equality",
+   "status": "FAIL",
+   "control_values": {
+    "|S|": 10898616,
+    "C(37,7)-C(30,7)": 8259672,
+    "7*C(36,5)": 2638944,
+    "N_k (k=1..6)": [
+     1731009,
+     733467,
+     157962,
+     15862,
+     637,
+     7
+    ],
+    "m7=0 points": 1839292,
+    "k=7 variant (wrong)": 9059324,
+    "det of projection": 1
+   },
+   "evidence": [
+    {
+     "report": "integrality",
+     "source": "exact integer enumeration + Normaliz -B",
+     "check": "I1",
+     "status": "PASS",
+     "message": "S = Phi(D): 16273488 pairs -> 10898616 distinct points"
+    },
+    {
+     "report": "integrality",
+     "source": "exact integer enumeration + Normaliz -B",
+     "check": "I2",
+     "status": "PASS",
+     "message": "all 32224114 lattice points of 36*Delta_7 enumerated; the characterization (k = 1..6) selects 10898616 points, equal to Phi(D) point by point"
+    },
+    {
+     "report": "integrality",
+     "source": "exact integer enumeration + Normaliz -B",
+     "check": "I2b",
+     "status": "MISSING",
+     "message": ""
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q01",
+     "status": "PASS",
+     "message": "structure: 79 distinct integer vertices in 36*Delta_7, 128 distinct integer rows (a7 = 0 in all), equality m0+...+m7 = 36, 465 edges, 2915 simplices of 8 distinct vertices; projection matrix maps the direction lattice basis e_i - e_7 to a 7x7 matrix of det 1 (unimodular)"
+    },
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "L2",
+     "status": "PASS",
+     "message": "8-dimensional input with the equality m0+...+m7 = 36 as 'linearity': 79 vertices in R^8 = the certificate vertices, no rays"
+    },
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "L3",
+     "status": "PASS",
+     "message": "8-dimensional input WITHOUT the equality: lrs reports a linearity (a whole line) in direction ['0', '0', '0', '0', '0', '0', '0', '1']: the 128 rows alone do not bound m7"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "C5",
+     "status": "PASS",
+     "message": "scdd_gmp 8-dimensional input with the equality as linearity: 79 vertices = the certificate vertices"
+    }
+   ]
+  },
+  {
+   "id": "0b",
+   "statement": "input integrity: integer data, no duplicates in V, H, E, T; incidence and m* consistent; every row rebuilt from its family label; engine runs complete (no truncation); every Normaliz incidence bit recomputed",
+   "status": "PASS",
+   "control_values": {
+    "vertices": 79,
+    "rows": 128,
+    "edges": 465,
+    "simplices": 2915,
+    "families": {
+     "F0": 1,
+     "FI": 63,
+     "FJ": 32,
+     "FK": 31,
+     "FSUM": 1
+    }
+   },
+   "evidence": [
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q01",
+     "status": "PASS",
+     "message": "structure: 79 distinct integer vertices in 36*Delta_7, 128 distinct integer rows (a7 = 0 in all), equality m0+...+m7 = 36, 465 edges, 2915 simplices of 8 distinct vertices; projection matrix maps the direction lattice basis e_i - e_7 to a 7x7 matrix of det 1 (unimodular)"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q02",
+     "status": "PASS",
+     "message": "every row is rebuilt exactly from its family label (inequality_family_rules); family sizes {'F0': 1, 'FI': 63, 'FJ': 32, 'FK': 31, 'FSUM': 1}"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q07",
+     "status": "PASS",
+     "message": "the vertex_facet_incidence field equals the recomputed incidence (128 rows)"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q22",
+     "status": "PASS",
+     "message": "strict interior point m*: sum = 36 and a . m* < b for all 128 rows"
+    },
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "L6",
+     "status": "PASS",
+     "message": "no truncation: no lrs input carries a truncation/limit option (maxcobases, maxdepth, maxoutput, maxincidence, truncate, mindepth, startingcobasis, estimates, printcobasis, restart); every lrs output has 'end' and a '*Totals:' line (complete reverse search). lrsgmp_H7_to_V.out: options after 'end' none, Totals line present; lrsgmp_V7_to_H.out: options after 'end' none, Totals line present; lrsgmp_V7_volume.out: options after 'end' ['volume'], Totals line present; lrsgmp_H8_with_equality.out: options after 'end' none, Totals line present; lrsgmp_H8_without_equality.out: options after 'end' none, Totals line present; lrsgmp_P_theorem4.out: options after 'end' none, Totals line present; lrs71hybrid_H7_to_V.out: options after 'end' none, Totals line present"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "C7",
+     "status": "PASS",
+     "message": "complete runs: every scdd_gmp output (scddgmp_H7_to_V.ext, scddgmp_V7_to_H.ine, scddgmp_H8_with_equality.ext, scddgmp_P_theorem4.ext) has its begin..end block in 'rational' (GMP) format and the logs contain no error/overflow message"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "N3",
+     "status": "PASS",
+     "message": "Normaliz incidence file (128 x 79 bits, 'primal'): every bit recomputed exactly from a.v = b; mismatches: 0"
+    }
+   ]
+  },
+  {
+   "id": "1",
+   "statement": "79 vertices",
+   "status": "PASS",
+   "control_values": {
+    "n_vertices": 79
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "V1",
+     "status": "PASS",
+     "message": "H->V: engine found 79 vertices, 0 rays, 0 linearities; vertex set equal to the 79 certificate vertices"
+    },
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "L5",
+     "status": "PASS",
+     "message": "cross-version: lrs 7.1 (hybrid arithmetic) finds the same 79 vertices"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "V1",
+     "status": "PASS",
+     "message": "H->V: engine found 79 vertices, 0 rays, 0 linearities; vertex set equal to the 79 certificate vertices"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "C1",
+     "status": "PASS",
+     "message": "pycddlib cdd.gmp H->V: 79 generators = certificate vertices, no linearity"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "N2",
+     "status": "PASS",
+     "message": "input 128 inhom_inequalities -> Normaliz: 79 vertices = the 79 certificate vertices, 128 support hyperplanes = the 128 inequalities, no recession rays"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q05",
+     "status": "PASS",
+     "message": "claim 14: at every listed point the tight rows have rank 7, so each is a vertex of P_H (and of conv(V) ⊆ P_H)"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q12",
+     "status": "PASS",
+     "message": "conv(V) = P_H: union of the simplices = P_H (Q10 + Q11) and conv(V) ⊆ P_H (Q04). Claim 15: vertices of P_H = vertices of conv(V) ⊆ V. Claim 20: every facet of P_H is induced by one of its 128 rows. Claim 23: the simplices cover P_H"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "statement": "465 edges",
+   "status": "PASS",
+   "control_values": {
+    "n_edges": 465,
+    "pairs tested": 3081
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "E1",
+     "status": "PASS",
+     "message": "all 3,081 pairs tested on the engine incidence: 465 pairs have common tight rows of rank 6 and no third vertex; = the 465 certificate edges (pairs with rank 6 but a third vertex on all common rows: 0)"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "E1",
+     "status": "PASS",
+     "message": "all 3,081 pairs tested on the engine incidence: 465 pairs have common tight rows of rank 6 and no third vertex; = the 465 certificate edges (pairs with rank 6 but a third vertex on all common rows: 0)"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "E2",
+     "status": "PASS",
+     "message": "cddlib's own adjacency output (scddgmp_H7_to_V.ead): 465 adjacent vertex pairs = the 465 certificate edges"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "E1",
+     "status": "PASS",
+     "message": "all 3,081 pairs on the Normaliz incidence: 465 pairs with common tight rows of rank 6 and no third vertex = the 465 certificate edges"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q13",
+     "status": "PASS",
+     "message": "claims 16-17: all 3,081 pairs tested; the pairs whose common tight rows have rank 6 (smallest common face of dimension 1) are exactly the 465 listed edges"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "statement": "128 facets",
+   "status": "PASS",
+   "control_values": {
+    "n_facets": 128
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "H1",
+     "status": "PASS",
+     "message": "V->H: engine found 128 inequalities (128 distinct after normalization), 0 linearities; set equal to the 128 certificate inequalities"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "H1",
+     "status": "PASS",
+     "message": "V->H: engine found 128 inequalities (128 distinct after normalization), 0 linearities; set equal to the 128 certificate inequalities"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "N1",
+     "status": "PASS",
+     "message": "input 79 vertices -> Normaliz: 79 vertices, 0 recession rays, 128 support hyperplanes; hyperplane set (row h read as h[:7].x + h[7] >= 0) = the 128 certificate inequalities"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q06",
+     "status": "PASS",
+     "message": "claim 19: every row is tight on vertices spanning an affine 6-space -> each row defines a facet of conv(V); the 128 facets are pairwise different, so no row is redundant"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "statement": "f0 = 79",
+   "status": "PASS",
+   "control_values": {
+    "f0": 79,
+    "f_vector": [
+     79,
+     465,
+     1224,
+     1775,
+     1476,
+     665,
+     128
+    ]
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "Normaliz f-vector from V: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1], from H: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]. Alignment read from the output: 9 entries, first 1 = empty face, second = 79 = number of vertices Normaliz printed, eighth = 128 = number of support hyperplanes it printed, last 1 = the polytope; hence [f0..f6] = entries 2..8 = [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F2",
+     "status": "PASS",
+     "message": "Normaliz face lattice (.fac): 5814 rows; per row the vertex set is the intersection of its facets and its dimension (exact rank) = 7 - codim printed by Normaliz; counts by dimension -1..7: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]; the 5,812 nonempty proper faces = the closure of the 128 facet vertex sets"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q14",
+     "status": "PASS",
+     "message": "claims 4-10: f-vector from the closure of the facet vertex sets (exact affine ranks), [f0..f6] = [79, 465, 1224, 1775, 1476, 665, 128]; 5812 nonempty proper faces"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "statement": "f1 = 465",
+   "status": "PASS",
+   "control_values": {
+    "f1": 465,
+    "f_vector": [
+     79,
+     465,
+     1224,
+     1775,
+     1476,
+     665,
+     128
+    ]
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "Normaliz f-vector from V: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1], from H: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]. Alignment read from the output: 9 entries, first 1 = empty face, second = 79 = number of vertices Normaliz printed, eighth = 128 = number of support hyperplanes it printed, last 1 = the polytope; hence [f0..f6] = entries 2..8 = [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F2",
+     "status": "PASS",
+     "message": "Normaliz face lattice (.fac): 5814 rows; per row the vertex set is the intersection of its facets and its dimension (exact rank) = 7 - codim printed by Normaliz; counts by dimension -1..7: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]; the 5,812 nonempty proper faces = the closure of the 128 facet vertex sets"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q14",
+     "status": "PASS",
+     "message": "claims 4-10: f-vector from the closure of the facet vertex sets (exact affine ranks), [f0..f6] = [79, 465, 1224, 1775, 1476, 665, 128]; 5812 nonempty proper faces"
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "statement": "f2 = 1224",
+   "status": "PASS",
+   "control_values": {
+    "f2": 1224,
+    "f_vector": [
+     79,
+     465,
+     1224,
+     1775,
+     1476,
+     665,
+     128
+    ]
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "Normaliz f-vector from V: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1], from H: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]. Alignment read from the output: 9 entries, first 1 = empty face, second = 79 = number of vertices Normaliz printed, eighth = 128 = number of support hyperplanes it printed, last 1 = the polytope; hence [f0..f6] = entries 2..8 = [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F2",
+     "status": "PASS",
+     "message": "Normaliz face lattice (.fac): 5814 rows; per row the vertex set is the intersection of its facets and its dimension (exact rank) = 7 - codim printed by Normaliz; counts by dimension -1..7: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]; the 5,812 nonempty proper faces = the closure of the 128 facet vertex sets"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q14",
+     "status": "PASS",
+     "message": "claims 4-10: f-vector from the closure of the facet vertex sets (exact affine ranks), [f0..f6] = [79, 465, 1224, 1775, 1476, 665, 128]; 5812 nonempty proper faces"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "statement": "f3 = 1775",
+   "status": "PASS",
+   "control_values": {
+    "f3": 1775,
+    "f_vector": [
+     79,
+     465,
+     1224,
+     1775,
+     1476,
+     665,
+     128
+    ]
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "Normaliz f-vector from V: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1], from H: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]. Alignment read from the output: 9 entries, first 1 = empty face, second = 79 = number of vertices Normaliz printed, eighth = 128 = number of support hyperplanes it printed, last 1 = the polytope; hence [f0..f6] = entries 2..8 = [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F2",
+     "status": "PASS",
+     "message": "Normaliz face lattice (.fac): 5814 rows; per row the vertex set is the intersection of its facets and its dimension (exact rank) = 7 - codim printed by Normaliz; counts by dimension -1..7: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]; the 5,812 nonempty proper faces = the closure of the 128 facet vertex sets"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q14",
+     "status": "PASS",
+     "message": "claims 4-10: f-vector from the closure of the facet vertex sets (exact affine ranks), [f0..f6] = [79, 465, 1224, 1775, 1476, 665, 128]; 5812 nonempty proper faces"
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "statement": "f4 = 1476",
+   "status": "PASS",
+   "control_values": {
+    "f4": 1476,
+    "f_vector": [
+     79,
+     465,
+     1224,
+     1775,
+     1476,
+     665,
+     128
+    ]
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "Normaliz f-vector from V: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1], from H: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]. Alignment read from the output: 9 entries, first 1 = empty face, second = 79 = number of vertices Normaliz printed, eighth = 128 = number of support hyperplanes it printed, last 1 = the polytope; hence [f0..f6] = entries 2..8 = [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F2",
+     "status": "PASS",
+     "message": "Normaliz face lattice (.fac): 5814 rows; per row the vertex set is the intersection of its facets and its dimension (exact rank) = 7 - codim printed by Normaliz; counts by dimension -1..7: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]; the 5,812 nonempty proper faces = the closure of the 128 facet vertex sets"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q14",
+     "status": "PASS",
+     "message": "claims 4-10: f-vector from the closure of the facet vertex sets (exact affine ranks), [f0..f6] = [79, 465, 1224, 1775, 1476, 665, 128]; 5812 nonempty proper faces"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "statement": "f5 = 665",
+   "status": "PASS",
+   "control_values": {
+    "f5": 665,
+    "f_vector": [
+     79,
+     465,
+     1224,
+     1775,
+     1476,
+     665,
+     128
+    ]
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "Normaliz f-vector from V: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1], from H: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]. Alignment read from the output: 9 entries, first 1 = empty face, second = 79 = number of vertices Normaliz printed, eighth = 128 = number of support hyperplanes it printed, last 1 = the polytope; hence [f0..f6] = entries 2..8 = [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F2",
+     "status": "PASS",
+     "message": "Normaliz face lattice (.fac): 5814 rows; per row the vertex set is the intersection of its facets and its dimension (exact rank) = 7 - codim printed by Normaliz; counts by dimension -1..7: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]; the 5,812 nonempty proper faces = the closure of the 128 facet vertex sets"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F3",
+     "status": "PASS",
+     "message": "ridges (faces of dimension 5): 665, each contained in exactly 2 facets"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q14",
+     "status": "PASS",
+     "message": "claims 4-10: f-vector from the closure of the facet vertex sets (exact affine ranks), [f0..f6] = [79, 465, 1224, 1775, 1476, 665, 128]; 5812 nonempty proper faces"
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "statement": "f6 = 128",
+   "status": "PASS",
+   "control_values": {
+    "f6": 128,
+    "f_vector": [
+     79,
+     465,
+     1224,
+     1775,
+     1476,
+     665,
+     128
+    ]
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F1",
+     "status": "PASS",
+     "message": "Normaliz f-vector from V: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1], from H: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]. Alignment read from the output: 9 entries, first 1 = empty face, second = 79 = number of vertices Normaliz printed, eighth = 128 = number of support hyperplanes it printed, last 1 = the polytope; hence [f0..f6] = entries 2..8 = [79, 465, 1224, 1775, 1476, 665, 128]"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "F2",
+     "status": "PASS",
+     "message": "Normaliz face lattice (.fac): 5814 rows; per row the vertex set is the intersection of its facets and its dimension (exact rank) = 7 - codim printed by Normaliz; counts by dimension -1..7: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]; the 5,812 nonempty proper faces = the closure of the 128 facet vertex sets"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q14",
+     "status": "PASS",
+     "message": "claims 4-10: f-vector from the closure of the facet vertex sets (exact affine ranks), [f0..f6] = [79, 465, 1224, 1775, 1476, 665, 128]; 5812 nonempty proper faces"
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "statement": "10,898,616 lattice points",
+   "status": "FAIL",
+   "control_values": {
+    "lattice_points": 10898616
+   },
+   "evidence": [
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "P1",
+     "status": "PASS",
+     "message": "NumberLatticePoints: from V 10898616, from H 10898616"
+    },
+    {
+     "report": "integrality",
+     "source": "exact integer enumeration + Normaliz -B",
+     "check": "I4",
+     "status": "PASS",
+     "message": "half 2: |P_H ∩ Z^8| = 10898616 = |S| (P_H ∩ Z^8 ⊆ lattice points of 36*Delta_7 because P_H contains m_i >= 0 and m0+...+m6 <= 36)"
+    },
+    {
+     "report": "integrality",
+     "source": "exact integer enumeration + Normaliz -B",
+     "check": "I7a",
+     "status": "FAIL",
+     "message": "Normaliz -B NumberLatticePoints: from V None, from H None"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q17",
+     "status": "PASS",
+     "message": "claims 11, 25: |P_H ∩ Z^8| = 10898616 = claimed, and P_H ∩ Z^8 = S point by point (P_H ∩ Z^8 lies in 36*Delta_7: the rows m_i >= 0 and FSUM are present, Q02)"
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "statement": "normalized volume 33,693,524,850 (lattice Z^7 in m0..m6)",
+   "status": "PASS",
+   "control_values": {
+    "normalized_volume": 33693524850,
+    "lrs Volume": "1123117495/168",
+    "7! x 1123117495/168": 33693524850
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "L1",
+     "status": "PASS",
+     "message": "lrsgmp volume option: Volume = 1123117495/168 (Lebesgue, coordinates m0..m6); 7! * Volume = 33693524850"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "V1",
+     "status": "PASS",
+     "message": "'volume (lattice normalized)' printed by Normaliz: from V 33693524850, from H 33693524850 (lattice Z^7 in m0..m6)"
+    },
+    {
+     "report": "triangulation",
+     "source": "exact Python (integer determinants)",
+     "check": "T3",
+     "status": "PASS",
+     "message": "level 1: sum of |det| = 33693524850 = normalized volume (this alone does not exclude overlap or holes)"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q09",
+     "status": "PASS",
+     "message": "claim 12 (part): sum |det| = 33693524850 = claimed normalized volume"
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "statement": "V ⊆ S",
+   "status": "PASS",
+   "control_values": {
+    "vertices checked": 79,
+    "violations": 0
+   },
+   "evidence": [
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q03",
+     "status": "PASS",
+     "message": "claim 13: every vertex satisfies Corollary 2.1 (m0 <= 6; at most one zero among m1..m6; prefix condition for k in 1..6): V ⊆ S"
+    },
+    {
+     "report": "integrality",
+     "source": "exact integer enumeration + Normaliz -B",
+     "check": "I2",
+     "status": "PASS",
+     "message": "all 32224114 lattice points of 36*Delta_7 enumerated; the characterization (k = 1..6) selects 10898616 points, equal to Phi(D) point by point"
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "statement": "each point of V is a vertex",
+   "status": "PASS",
+   "control_values": {
+    "rank of tight rows at each point": 7,
+    "redundant points (cdd canonicalize)": 0
+   },
+   "evidence": [
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q05",
+     "status": "PASS",
+     "message": "claim 14: at every listed point the tight rows have rank 7, so each is a vertex of P_H (and of conv(V) ⊆ P_H)"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "C3",
+     "status": "PASS",
+     "message": "cdd.gmp matrix_canonicalize on the 79 points: 0 redundant points (every point is a vertex)"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "N1",
+     "status": "PASS",
+     "message": "input 79 vertices -> Normaliz: 79 vertices, 0 recession rays, 128 support hyperplanes; hyperplane set (row h read as h[:7].x + h[7] >= 0) = the 128 certificate inequalities"
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "statement": "no vertex is missing",
+   "status": "PASS",
+   "control_values": {
+    "engine H->V vertex count": 79
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "V1",
+     "status": "PASS",
+     "message": "H->V: engine found 79 vertices, 0 rays, 0 linearities; vertex set equal to the 79 certificate vertices"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "V1",
+     "status": "PASS",
+     "message": "H->V: engine found 79 vertices, 0 rays, 0 linearities; vertex set equal to the 79 certificate vertices"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "N2",
+     "status": "PASS",
+     "message": "input 128 inhom_inequalities -> Normaliz: 79 vertices = the 79 certificate vertices, 128 support hyperplanes = the 128 inequalities, no recession rays"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q12",
+     "status": "PASS",
+     "message": "conv(V) = P_H: union of the simplices = P_H (Q10 + Q11) and conv(V) ⊆ P_H (Q04). Claim 15: vertices of P_H = vertices of conv(V) ⊆ V. Claim 20: every facet of P_H is induced by one of its 128 rows. Claim 23: the simplices cover P_H"
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "statement": "each pair in the edge list is an edge",
+   "status": "PASS",
+   "control_values": {
+    "pairs with rank 6 and no third vertex": 465
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "E1",
+     "status": "PASS",
+     "message": "all 3,081 pairs tested on the engine incidence: 465 pairs have common tight rows of rank 6 and no third vertex; = the 465 certificate edges (pairs with rank 6 but a third vertex on all common rows: 0)"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "E1",
+     "status": "PASS",
+     "message": "all 3,081 pairs tested on the engine incidence: 465 pairs have common tight rows of rank 6 and no third vertex; = the 465 certificate edges (pairs with rank 6 but a third vertex on all common rows: 0)"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "E2",
+     "status": "PASS",
+     "message": "cddlib's own adjacency output (scddgmp_H7_to_V.ead): 465 adjacent vertex pairs = the 465 certificate edges"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "E1",
+     "status": "PASS",
+     "message": "all 3,081 pairs on the Normaliz incidence: 465 pairs with common tight rows of rank 6 and no third vertex = the 465 certificate edges"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q13",
+     "status": "PASS",
+     "message": "claims 16-17: all 3,081 pairs tested; the pairs whose common tight rows have rank 6 (smallest common face of dimension 1) are exactly the 465 listed edges"
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "statement": "no edge is missing",
+   "status": "PASS",
+   "control_values": {
+    "pairs tested": 3081,
+    "edges found": 465
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "E1",
+     "status": "PASS",
+     "message": "all 3,081 pairs tested on the engine incidence: 465 pairs have common tight rows of rank 6 and no third vertex; = the 465 certificate edges (pairs with rank 6 but a third vertex on all common rows: 0)"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "E1",
+     "status": "PASS",
+     "message": "all 3,081 pairs tested on the engine incidence: 465 pairs have common tight rows of rank 6 and no third vertex; = the 465 certificate edges (pairs with rank 6 but a third vertex on all common rows: 0)"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "E2",
+     "status": "PASS",
+     "message": "cddlib's own adjacency output (scddgmp_H7_to_V.ead): 465 adjacent vertex pairs = the 465 certificate edges"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "E1",
+     "status": "PASS",
+     "message": "all 3,081 pairs on the Normaliz incidence: 465 pairs with common tight rows of rank 6 and no third vertex = the 465 certificate edges"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q13",
+     "status": "PASS",
+     "message": "claims 16-17: all 3,081 pairs tested; the pairs whose common tight rows have rank 6 (smallest common face of dimension 1) are exactly the 465 listed edges"
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "statement": "S ⊆ P_H",
+   "status": "PASS",
+   "control_values": {
+    "points of S": 10898616,
+    "violations": 0
+   },
+   "evidence": [
+    {
+     "report": "integrality",
+     "source": "exact integer enumeration + Normaliz -B",
+     "check": "I3",
+     "status": "PASS",
+     "message": "half 1: S ⊆ P_H ∩ Z^8: points of S violating some inequality: 0 (of 10898616)"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q16",
+     "status": "PASS",
+     "message": "claim 18: all 32224114 lattice points of 36*Delta_7 enumerated (|row|*36 <= 4932 < 2^62, no overflow); |S| = 10898616 = C(37,7)-C(30,7)+7C(36,5); every point of S satisfies all rows: S ⊆ P_H"
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "statement": "no inequality is redundant",
+   "status": "PASS",
+   "control_values": {
+    "facets with 7 affinely independent vertices": 128,
+    "redundant rows (cdd canonicalize)": 0
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "R1",
+     "status": "PASS",
+     "message": "non-redundancy: each of the 128 engine facets carries 7 affinely independent engine vertices (listed in verify_lrsgmp.json); facet vertex sets pairwise distinct"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "R1",
+     "status": "PASS",
+     "message": "non-redundancy: each of the 128 engine facets carries 7 affinely independent engine vertices (listed in verify_cddgmp.json); facet vertex sets pairwise distinct"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "C2",
+     "status": "PASS",
+     "message": "cdd.gmp matrix_canonicalize on the 128 rows: 0 redundant rows, 0 implicit linearities, 128 rows remain"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "R1",
+     "status": "PASS",
+     "message": "non-redundancy: each of the 128 Normaliz facets carries 7 affinely independent Normaliz vertices (listed in verify_normaliz.json)"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q06",
+     "status": "PASS",
+     "message": "claim 19: every row is tight on vertices spanning an affine 6-space -> each row defines a facet of conv(V); the 128 facets are pairwise different, so no row is redundant"
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "statement": "no facet is missing",
+   "status": "PASS",
+   "control_values": {
+    "engine V->H facet count": 128
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "source": "lrsgmp 7.3a (GMP)",
+     "check": "H1",
+     "status": "PASS",
+     "message": "V->H: engine found 128 inequalities (128 distinct after normalization), 0 linearities; set equal to the 128 certificate inequalities"
+    },
+    {
+     "report": "cddgmp",
+     "source": "cddlib 0.94m GMP (scdd_gmp, cdd.gmp)",
+     "check": "H1",
+     "status": "PASS",
+     "message": "V->H: engine found 128 inequalities (128 distinct after normalization), 0 linearities; set equal to the 128 certificate inequalities"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "N1",
+     "status": "PASS",
+     "message": "input 79 vertices -> Normaliz: 79 vertices, 0 recession rays, 128 support hyperplanes; hyperplane set (row h read as h[:7].x + h[7] >= 0) = the 128 certificate inequalities"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q12",
+     "status": "PASS",
+     "message": "conv(V) = P_H: union of the simplices = P_H (Q10 + Q11) and conv(V) ⊆ P_H (Q04). Claim 15: vertices of P_H = vertices of conv(V) ⊆ V. Claim 20: every facet of P_H is induced by one of its 128 rows. Claim 23: the simplices cover P_H"
+    }
+   ]
+  },
+  {
+   "id": "21",
+   "statement": "every simplex is 7-dimensional",
+   "status": "PASS",
+   "control_values": {
+    "simplices": 2915,
+    "min |det|": 1,
+    "max |det|": 5325022086
+   },
+   "evidence": [
+    {
+     "report": "triangulation",
+     "source": "exact Python (integer determinants)",
+     "check": "T1",
+     "status": "PASS",
+     "message": "2915 distinct simplices, 8 distinct vertex indices each, all among the 79 vertices (containment in conv(V))"
+    },
+    {
+     "report": "triangulation",
+     "source": "exact Python (integer determinants)",
+     "check": "T2",
+     "status": "PASS",
+     "message": "level 1: all 2915 integer determinants are nonzero (no degenerate simplex); min |det| 1, max |det| 5325022086"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q08",
+     "status": "PASS",
+     "message": "claim 21: all 2915 simplices have a nonzero 7x7 determinant (7-dimensional)"
+    }
+   ]
+  },
+  {
+   "id": "22",
+   "statement": "no overlap between simplices",
+   "status": "PASS",
+   "control_values": {
+    "boundary ridges": 5240,
+    "interior ridges": 9040,
+    "covering degree": [
+     1,
+     1,
+     1
+    ]
+   },
+   "evidence": [
+    {
+     "report": "triangulation",
+     "source": "exact Python (integer determinants)",
+     "check": "T4",
+     "status": "PASS",
+     "message": "level 2 ridge pairing: 23,320 occurrences = 5240 boundary ridges (1 simplex, each inside a facet) + 2 x 9040 interior ridges (2 simplices, opposite sides, not inside a facet)"
+    },
+    {
+     "report": "triangulation",
+     "source": "exact Python (integer determinants)",
+     "check": "T5",
+     "status": "PASS",
+     "message": "level 2: dual graph connected (2915 of 2915 simplices reached through interior ridges)"
+    },
+    {
+     "report": "triangulation",
+     "source": "exact Python (integer determinants)",
+     "check": "T6",
+     "status": "PASS",
+     "message": "level 2: covering degree at 3 generic interior points = [1, 1, 1] (each inside exactly one simplex, on no ridge)"
+    },
+    {
+     "report": "triangulation",
+     "source": "exact Python (integer determinants)",
+     "check": "T8",
+     "status": "PASS",
+     "message": "regularity certificate: integer lifting weights w_i = -N^(78-i) with N = 100; for every simplex the lifted affine function equals w on its 8 vertices and is strictly below w on the other 71"
+    },
+    {
+     "report": "triangulation",
+     "source": "exact Python (integer determinants)",
+     "check": "T9",
+     "status": "PASS",
+     "message": "conclusion: the 2915 simplices are distinct lower facets of the lifted point set (no overlap) whose volumes add up to the normalized volume of conv(V) (no hole): a triangulation of conv(V)"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q10",
+     "status": "PASS",
+     "message": "claims 22-23 (part): 23320 ridge occurrences = 5240 boundary ridges (each inside a facet of P_H) + 2 x 9040 interior ridges (the two simplices on opposite sides)"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q11",
+     "status": "PASS",
+     "message": "claims 22-23 (part): 3 generic points of the interior of P_H (on no ridge) each lie in exactly one simplex: covering degree [1, 1, 1]"
+    }
+   ]
+  },
+  {
+   "id": "23",
+   "statement": "the simplices cover the polytope",
+   "status": "PASS",
+   "control_values": {
+    "sum |det|": 33693524850,
+    "covering degree": [
+     1,
+     1,
+     1
+    ]
+   },
+   "evidence": [
+    {
+     "report": "triangulation",
+     "source": "exact Python (integer determinants)",
+     "check": "T3",
+     "status": "PASS",
+     "message": "level 1: sum of |det| = 33693524850 = normalized volume (this alone does not exclude overlap or holes)"
+    },
+    {
+     "report": "triangulation",
+     "source": "exact Python (integer determinants)",
+     "check": "T4",
+     "status": "PASS",
+     "message": "level 2 ridge pairing: 23,320 occurrences = 5240 boundary ridges (1 simplex, each inside a facet) + 2 x 9040 interior ridges (2 simplices, opposite sides, not inside a facet)"
+    },
+    {
+     "report": "triangulation",
+     "source": "exact Python (integer determinants)",
+     "check": "T6",
+     "status": "PASS",
+     "message": "level 2: covering degree at 3 generic interior points = [1, 1, 1] (each inside exactly one simplex, on no ridge)"
+    },
+    {
+     "report": "triangulation",
+     "source": "exact Python (integer determinants)",
+     "check": "T9",
+     "status": "PASS",
+     "message": "conclusion: the 2915 simplices are distinct lower facets of the lifted point set (no overlap) whose volumes add up to the normalized volume of conv(V) (no hole): a triangulation of conv(V)"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q10",
+     "status": "PASS",
+     "message": "claims 22-23 (part): 23320 ridge occurrences = 5240 boundary ridges (each inside a facet of P_H) + 2 x 9040 interior ridges (the two simplices on opposite sides)"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q11",
+     "status": "PASS",
+     "message": "claims 22-23 (part): 3 generic points of the interior of P_H (on no ridge) each lie in exactly one simplex: covering degree [1, 1, 1]"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q12",
+     "status": "PASS",
+     "message": "conv(V) = P_H: union of the simplices = P_H (Q10 + Q11) and conv(V) ⊆ P_H (Q04). Claim 15: vertices of P_H = vertices of conv(V) ⊆ V. Claim 20: every facet of P_H is induced by one of its 128 rows. Claim 23: the simplices cover P_H"
+    }
+   ]
+  },
+  {
+   "id": "24",
+   "statement": "all the data describe conv(S): conv(S) = P_H = conv(V)",
+   "status": "PASS",
+   "control_values": {
+    "chain": "13 (V ⊆ S) + 18 (S ⊆ P_H) + 14, 15, 19, 20 (conv(V) = P_H)"
+   },
+   "evidence": [
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q04",
+     "status": "PASS",
+     "message": "every vertex satisfies all 128 rows: V ⊆ P_H, hence conv(V) ⊆ P_H"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q19",
+     "status": "PASS",
+     "message": "claim 24: V ⊆ S (Q03), S ⊆ P_H (Q16), P_H = conv(V) (Q12) give conv(V) ⊆ conv(S) ⊆ P_H = conv(V): conv(S) = P_H = conv(V); the vertices, rows, edges, f-vector, volume and triangulation all describe conv(S)"
+    },
+    {
+     "report": "integrality",
+     "source": "exact integer enumeration + Normaliz -B",
+     "check": "I5",
+     "status": "PASS",
+     "message": "I3 + I4 (finite sets, S ⊆ X and |X| = |S|) give P_H ∩ Z^8 = S; also checked point by point: identical membership on all 32224114 points"
+    }
+   ]
+  },
+  {
+   "id": "25",
+   "statement": "conv(S) ∩ Z^8 = S",
+   "status": "PASS",
+   "control_values": {
+    "half 1 violations": 0,
+    "|P_H ∩ Z^8|": 10898616,
+    "|S|": 10898616,
+    "points of 36Δ7 tested": 32224114
+   },
+   "evidence": [
+    {
+     "report": "integrality",
+     "source": "exact integer enumeration + Normaliz -B",
+     "check": "I3",
+     "status": "PASS",
+     "message": "half 1: S ⊆ P_H ∩ Z^8: points of S violating some inequality: 0 (of 10898616)"
+    },
+    {
+     "report": "integrality",
+     "source": "exact integer enumeration + Normaliz -B",
+     "check": "I4",
+     "status": "PASS",
+     "message": "half 2: |P_H ∩ Z^8| = 10898616 = |S| (P_H ∩ Z^8 ⊆ lattice points of 36*Delta_7 because P_H contains m_i >= 0 and m0+...+m6 <= 36)"
+    },
+    {
+     "report": "integrality",
+     "source": "exact integer enumeration + Normaliz -B",
+     "check": "I5",
+     "status": "PASS",
+     "message": "I3 + I4 (finite sets, S ⊆ X and |X| = |S|) give P_H ∩ Z^8 = S; also checked point by point: identical membership on all 32224114 points"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q16",
+     "status": "PASS",
+     "message": "claim 18: all 32224114 lattice points of 36*Delta_7 enumerated (|row|*36 <= 4932 < 2^62, no overflow); |S| = 10898616 = C(37,7)-C(30,7)+7C(36,5); every point of S satisfies all rows: S ⊆ P_H"
+    },
+    {
+     "report": "independent",
+     "source": "exact Python (integers, Fraction), certificate.json only",
+     "check": "Q17",
+     "status": "PASS",
+     "message": "claims 11, 25: |P_H ∩ Z^8| = 10898616 = claimed, and P_H ∩ Z^8 = S point by point (P_H ∩ Z^8 lies in 36*Delta_7: the rows m_i >= 0 and FSUM are present, Q02)"
+    },
+    {
+     "report": "normaliz",
+     "source": "Normaliz 3.10.2 -B (BigInt/GMP)",
+     "check": "P1",
+     "status": "PASS",
+     "message": "NumberLatticePoints: from V 10898616, from H 10898616"
+    }
+   ]
+  }
+ ],
+ "additional_statements": [
+  {
+   "id": "X1",
+   "statement": "Ehrhart data: interior points 4,688,720 = h*_7; h* (Normaliz) with h*_0 = 1, sum = volume, h*_1 + 8 = |S|; L(t); vol ratio; n_simplices",
+   "status": "FAIL",
+   "control_values": {
+    "interior": 4688720,
+    "vol_ratio": "5615587475/13060694016",
+    "n_simplices": 2915
+   },
+   "evidence": [
+    {
+     "report": "normaliz",
+     "check": "S1",
+     "status": "FAIL",
+     "message": "Ehrhart series: not found in normaliz_ehrhart_from_V.out (run missing, timed out, or format differs)"
+    },
+    {
+     "report": "integrality",
+     "check": "I6",
+     "status": "PASS",
+     "message": "interior lattice points (all 128 inequalities strict): 4688720"
+    },
+    {
+     "report": "integrality",
+     "check": "I7b",
+     "status": "FAIL",
+     "message": "Normaliz Ehrhart h* = []: integers >= 0; h*_0 = 1; sum = None; 8 + h*_1 = None; h*_7 = None = interior count"
+    },
+    {
+     "report": "integrality",
+     "check": "I9",
+     "status": "PASS",
+     "message": "volume ratio to 36*Delta_7 (normalized volume 36^7 = 78364164096): 5615587475/13060694016"
+    },
+    {
+     "report": "independent",
+     "check": "Q18",
+     "status": "PASS",
+     "message": "interior lattice points (all rows strict): 4688720 = claimed"
+    },
+    {
+     "report": "independent",
+     "check": "Q20",
+     "status": "PASS",
+     "message": "claimed h* = [1, 10898608, 991805948, 8681559833, 16064609220, 7275006200, 664956320, 4688720]: h*_0 = 1, sum = normalized volume, h*_1 + 8 = lattice points, h*_7 = interior points; claimed L(t) = sum h*_i C(t+7-i,7); L(1) = 10898616, -L(-1) = 4688720"
+    },
+    {
+     "report": "independent",
+     "check": "Q21",
+     "status": "PASS",
+     "message": "claimed vol ratio 5615587475/13060694016 = normalized volume / 36^7 reduced; n_simplices = 2915"
+    }
+   ]
+  },
+  {
+   "id": "X2",
+   "statement": "symmetry: the automorphism group is trivial (combinatorial, integral, rational); only the identity preserves S",
+   "status": "PASS",
+   "control_values": {
+    "group order": 1,
+    "coordinate permutations preserving V": 1
+   },
+   "evidence": [
+    {
+     "report": "normaliz",
+     "check": "A1",
+     "status": "PASS",
+     "message": "Normaliz automorphism group orders: {'combinatorial': 1, 'Integral': 1, 'Rational': 1}"
+    },
+    {
+     "report": "normaliz",
+     "check": "A2",
+     "status": "PASS",
+     "message": "colour refinement on the vertex-facet incidence: 79 vertex classes of 79, 128 facet classes of 128 -> every combinatorial automorphism is the identity"
+    },
+    {
+     "report": "extras",
+     "check": "X4",
+     "status": "PASS",
+     "message": "symmetry: Normaliz orders {'combinatorial': 1, 'Integral': 1, 'Rational': 1}; of the 40,320 coordinate permutations of (m0..m7) only the identity preserves the vertex set"
+    }
+   ]
+  },
+  {
+   "id": "X3",
+   "statement": "face data: 930 tangent-cone rays, 665 ridges each in 2 facets, full face lattice of 5,812 faces",
+   "status": "PASS",
+   "control_values": {
+    "rays": 930,
+    "ridges": 665,
+    "faces": 5812,
+    "covering relations": 29089
+   },
+   "evidence": [
+    {
+     "report": "cddgmp",
+     "check": "C4",
+     "status": "PASS",
+     "message": "cdd.gmp tangent cones {d : a.d <= 0 for the tight rows} at the 79 vertices: pointed, 930 extreme rays in total (= 2 x 465)"
+    },
+    {
+     "report": "normaliz",
+     "check": "F3",
+     "status": "PASS",
+     "message": "ridges (faces of dimension 5): 665, each contained in exactly 2 facets"
+    },
+    {
+     "report": "extras",
+     "check": "X1",
+     "status": "PASS",
+     "message": "tangent cones: 930 extreme rays in total; at every vertex they match the edges at that vertex one-to-one (ray = positive multiple of w - v)"
+    },
+    {
+     "report": "extras",
+     "check": "X2",
+     "status": "PASS",
+     "message": "ridges: 665, each in exactly 2 facets (labels listed)"
+    },
+    {
+     "report": "extras",
+     "check": "X3",
+     "status": "PASS",
+     "message": "face lattice: 5812 faces, f = [79, 465, 1224, 1775, 1476, 665, 128], each with its exact vertex set and facet set; = closure of the certificate facets; 29089 covering relations"
+    }
+   ]
+  },
+  {
+   "id": "X4",
+   "statement": "triangulation type: lexicographic pulling, regular (explicit lifting weights)",
+   "status": "PASS",
+   "control_values": {
+    "weights": "w_i = -100^(78-i)",
+    "unimodular simplices": 16
+   },
+   "evidence": [
+    {
+     "report": "triangulation",
+     "check": "T7",
+     "status": "PASS",
+     "message": "the list equals the lexicographic pulling triangulation (pull vertex 0 first, then recursively the lowest index of each face): 2915 simplices computed, identical set: True"
+    },
+    {
+     "report": "triangulation",
+     "check": "T8",
+     "status": "PASS",
+     "message": "regularity certificate: integer lifting weights w_i = -N^(78-i) with N = 100; for every simplex the lifted affine function equals w on its 8 vertices and is strictly below w on the other 71"
+    }
+   ]
+  },
+  {
+   "id": "X5",
+   "statement": "P of Theorem 4 is not conv(S): 276 vertices, 199 non-integral",
+   "status": "PASS",
+   "control_values": {
+    "vertices": 276,
+    "non-integral": 199
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "check": "L4",
+     "status": "PASS",
+     "message": "Theorem 4 system P (IDENTITY_36D7_FORMAL.md line 134): 276 vertices, 199 non-integral -> P is not integral, P != conv(S)"
+    },
+    {
+     "report": "cddgmp",
+     "check": "C6",
+     "status": "PASS",
+     "message": "Theorem 4 system P: 276 vertices, 199 non-integral (same as lrsgmp)"
+    }
+   ]
+  },
+  {
+   "id": "X6",
+   "statement": "not simple and not simplicial",
+   "status": "PASS",
+   "control_values": {
+    "facets per vertex": "11..64",
+    "facets with > 7 vertices": 121,
+    "max vertices on a facet": 57
+   },
+   "evidence": [
+    {
+     "report": "independent",
+     "check": "Q15",
+     "status": "PASS",
+     "message": "not simple: every vertex lies on 11..64 facets (> 7); not simplicial: 121 facets have more than 7 vertices (max 57)"
+    }
+   ]
+  },
+  {
+   "id": "X7",
+   "statement": "Euler-Poincare relation (sanity check only, not a proof of any claim)",
+   "status": "PASS",
+   "control_values": {
+    "sum (-1)^k f_k": 2
+   },
+   "evidence": [
+    {
+     "report": "lrsgmp",
+     "check": "F2",
+     "status": "PASS",
+     "message": "Euler-Poincare sanity check (necessary, not a proof): sum (-1)^k f_k = 2"
+    },
+    {
+     "report": "cddgmp",
+     "check": "F2",
+     "status": "PASS",
+     "message": "Euler-Poincare sanity check (necessary, not a proof): sum (-1)^k f_k = 2"
+    }
+   ]
+  },
+  {
+   "id": "X8",
+   "statement": "old verifier identifiers: 25 in the source, 23 printed; C0 and C3 printed only on failure; C4 PASS line uses constant True",
+   "status": "PASS",
+   "control_values": {
+    "in source": 25,
+    "printed": 23
+   },
+   "evidence": [
+    {
+     "report": "extras",
+     "check": "X5",
+     "status": "PASS",
+     "message": "old verifier: 25 identifiers in the source, 23 printed as PASS; not printed: ['C0', 'C3'] (printed only on failure); PASS line with constant True: ['C4']"
+    }
+   ]
+  },
+  {
+   "id": "X9",
+   "statement": "negative controls: every corrupted certificate and corrupted engine input is rejected",
+   "status": "PASS",
+   "control_values": {
+    "corruptions": 15
+   },
+   "evidence": [
+    {
+     "report": "negative",
+     "check": "NC01",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "NC02",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "NC03",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "NC04",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "NC05",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "NC06",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "NC07",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "NC08",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "NC09",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "NC10",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "NC11",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "NC12",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "EN1",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "EN2",
+     "status": "PASS",
+     "message": "test"
+    },
+    {
+     "report": "negative",
+     "check": "EN3",
+     "status": "PASS",
+     "message": "test"
+    }
+   ]
+  }
+ ],
+ "IDP": "not determined (Normaliz run did not finish or gave no answer)",
+ "orphan_checks": [],
+ "problems": [
+  "claim 0: check integrality/I2b not found"
+ ],
+ "summary": {
+  "claims_PASS": 25,
+  "claims_total": 27,
+  "additional_PASS": 8,
+  "additional_total": 9
+ }
+}
