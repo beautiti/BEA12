@@ -68,6 +68,13 @@ for r in md["runs"]:
                 "binary_sha256": info.get("sha256"), "arithmetic": info.get("arithmetic") or info.get("module"),
                 "exact_GMP": e != "lrs_7.1_hybrid", "command": r["command"], "start_utc": r["start_utc"], "end_utc": r["end_utc"], "exit_code": r["exit_code"],
                 "inputs_sha256": r["inputs_sha256"], "outputs_sha256": r["outputs_sha256"]})
+ip = "engines/run_idp_metadata.json"
+if os.path.exists(ip):
+    r = J(ip); info = md["engines"]["normaliz"]
+    att.append({"run": r["tag"], "engine": "normaliz", "version": info.get("version"), "binary_sha256": info.get("sha256"), "arithmetic": info.get("arithmetic"),
+                "exact_GMP": True, "command": r["command"], "start_utc": r["start_utc"], "end_utc": r["end_utc"], "exit_code": r["exit_code"],
+                "limits": r["limits"], "wall_seconds": r["wall_seconds"], "peak_resident_memory_kB_measured": r["peak_resident_memory_kB_measured"],
+                "inputs_sha256": r["inputs_sha256"], "outputs_sha256": r["outputs_sha256"]})
 cert["engine_attestations"] = att
 import claim_map
 cert["claim_to_check_map"] = {"reports": {k: {"file": v[0], "source": v[1]} for k, v in claim_map.REPORTS.items()},
@@ -75,7 +82,7 @@ cert["claim_to_check_map"] = {"reports": {k: {"file": v[0], "source": v[1]} for 
   "rule": "every claim has at least one check and every check identifier in every report belongs to a claim (enforced by build_report.py)"}
 
 files = sorted(set(glob.glob("*.py") + glob.glob("engines/*.py") + glob.glob("engines/verify_*") + glob.glob("*.txt") + glob.glob("*.json")
-                   + glob.glob("extras/*") + glob.glob("*.md") + ["engines/run_metadata.json"])
+                   + glob.glob("extras/*") + glob.glob("*.md") + ["engines/run_metadata.json"] + glob.glob("engines/run_idp_metadata.json"))
                - {"certificate.json", "verification_report.json", "verification_report.md", "verify_independent.txt", "negative_controls.txt"})
 # not listed (they are produced from certificate.json, after it): verify_independent.txt, negative_controls.txt, verification_report.*, SHA256SUMS
 reports = {}

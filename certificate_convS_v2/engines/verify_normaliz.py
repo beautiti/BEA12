@@ -177,9 +177,9 @@ if "Hilbert basis elements are of degree 1" in ti:
 elif "Hilbert basis elements are not of degree 1" in ti:
     idp = "IDP fails: Normaliz printed 'Hilbert basis elements are not of degree 1' for the cone over P x {1}"
 else:
-    md = json.load(open(os.path.join(HERE, "run_metadata.json"))) if os.path.exists(os.path.join(HERE, "run_metadata.json")) else {"runs": []}
-    st = [r["exit_code"] for r in md["runs"] if r["tag"] == "normaliz_idp_hilbert_basis"]
-    idp = "not determined: the Normaliz HilbertBasis run gave no answer (exit status: %s)" % (st[0] if st else "no run recorded")
+    mp = os.path.join(HERE, "run_idp_metadata.json")
+    st = json.load(open(mp))["exit_code"] if os.path.exists(mp) else "no run recorded"
+    idp = "not determined: the Normaliz HilbertBasis run (engines/run_idp.py, no limits) gave no answer (exit status: %s)" % st
 W["IDP"] = idp
 info("I1 INFO IDP (integer decomposition property): %s. Not a claim of this certificate; not used by any check." % idp)
 

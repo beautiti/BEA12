@@ -5,6 +5,7 @@
 set -e
 python3 -I build_core.py                    # core.json from the old certificate at a88efff (sha256 checked) + labels, incidence, m*
 python3 -I engines/run_engines.py           # lrsgmp, lrs 7.1, scdd_gmp, cdd.gmp, Normaliz -B; raw outputs + engines/run_metadata.json
+python3 -I engines/run_idp.py               # Normaliz -B HilbertBasis (IDP), no time or memory limit; engines/run_idp_metadata.json
 python3 -I engines/verify_lrs_cdd.py lrsgmp # engines/verify_lrsgmp.txt
 python3 -I engines/verify_lrs_cdd.py cddgmp # engines/verify_cddgmp.txt
 python3 -I engines/verify_normaliz.py       # engines/verify_normaliz.txt
