@@ -1,0 +1,56 @@
+verify.py  certificate: certificate.json
+certificate sha256: dc806f3f43c6f56d0d6865ef5594fdc1ea9a7e38cb7ac22231d24a2466cd20c4
+python 3.13.18  numpy 2.5.3  x86_64
+
+== C: structure of certificate.json
+C1   PASS  vertices: 79 distinct points, 8 integer coordinates each (claimed n_vertices 79)
+C2   PASS  inequalities: 128 rows a.m <= b, 8 integer coefficients each (claimed n_facets 128)
+C3   PASS  equations: exactly one, m0 + ... + m7 = 36
+C4   PASS  coefficient of m7 is 0 in all 128 inequalities; inequality #128 is m0+...+m6 <= 36, which with the equation is m7 >= 0
+C5   PASS  edges: 465 distinct pairs of vertex indices (claimed n_edges 465)
+C6   PASS  triangulation: 2915 distinct sets of 8 vertex indices (claimed n_simplices 2915)
+
+== S: the set S = Phi(D), built from the definition of Phi
+S1   PASS  |D| = (number of x) * 7 = 2324784 * 7 = 16273488 = C(37,6)*7
+S2   PASS  every Phi(x,C) has 8 coordinates >= 0 with sum 36, so Phi(D) lies in the lattice points of 36*Delta_7
+S3   PASS  |S| = |Phi(D)| = 10898616 distinct values (claimed size_S 10898616)
+S4   PASS  lattice points of 36*Delta_7 enumerated one by one: 32224114 = C(43,7)
+S5   PASS  characterization (k = 1..6) selects 10898616 lattice points, and they are exactly the values of Phi (equal sorted key lists)
+S6   PASS  formula C(37,7) - C(30,7) + 7*C(36,5) = 10295472 - 2035800 + 2638944 = 10898616
+S7   PASS  points of S with m7 = 0 (y7 = 37): counted 1839292; formula (C(36,6)-C(29,6)) + 7*C(35,4) = 1472772 + 366520 = 1839292
+S8   PASS  if (ii),(iii) also covered k = 7, the set would have 9059324 points = |S| - 1839292: the k = 7 condition removes every point with m7 = 0, because then m0+...+m6 = 36 > 6
+S9   PASS  Phi is not one-to-one: Phi((1,2,3,4,5,6),7) = Phi((1,2,3,4,5,7),6) = (0, 1, 1, 1, 1, 1, 1, 30); also |D| = 16273488 > |S| = 10898616
+
+== G: the polytope P_H and conv(S)
+G1   PASS  all 79 vertices are points of S (lattice points of 36*Delta_7, satisfy the characterization, and are values of Phi)
+G2   PASS  all 79 vertices satisfy all 128 inequalities
+G3   PASS  at every vertex the tight inequalities have rank 7, so each of the 79 points is a vertex of P_H
+G4   PASS  the 79 vertices span a 7-dimensional affine space (conv(V) is full-dimensional inside m0+...+m7 = 36)
+G5   PASS  each inequality is tight on a vertex set of affine dimension 6, and the 128 sets are distinct: 128 distinct facets of conv(V), none redundant
+G6   PASS  the system contains m0>=0, ..., m6>=0 and m0+...+m6<=36 (= m7>=0): P_H lies in 36*Delta_7, so P_H is bounded
+G7   PASS  double description at each vertex: 930 extreme rays in total; each is checked (inside the cone, 6 independent tight rows)
+G8   PASS  the step along every extreme ray stops (bounded) at a point that is one of the 79 vertices
+G9   PASS  the walk finds 465 edges, each from both ends; this set equals the certificate's 'edges'
+G10  PASS  starting from vertex 0, the walk reaches all 79 vertices and no other point; every vertex has >= 7 neighbours (min 9, max 22)
+     (G3+G8+G10 with the connectivity of the graph of a polytope: the vertices of P_H are exactly the 79 points)
+G11  PASS  on all 32224114 lattice points of 36*Delta_7: in P_H <=> in S. So S is in P_H and P_H has exactly 10898616 lattice points = |S|
+G12  PASS  conv(S) = conv(V) = P_H: V in S (G1) gives conv(V) in conv(S); S in P_H (G11) gives conv(S) in P_H; P_H bounded (G6) with vertex set V (G3, G8, G10) gives P_H = conv(V) (Minkowski-Weyl)
+
+== F: all faces of conv(V) (intersections of facets)
+F1   PASS  5812 nonempty proper faces found (claimed 5812)
+F2   PASS  f_vector computed [79, 465, 1224, 1775, 1476, 665, 128], claimed [79, 465, 1224, 1775, 1476, 665, 128]
+F3   PASS  the 0-dimensional faces are the 79 single vertices; the 1-dimensional faces are exactly the 465 certificate edges
+F4   PASS  Euler-Poincare: f0 - f1 + f2 - f3 + f4 - f5 + f6 = 2 = 1 - (-1)^7
+
+== T: triangulation and normalized volume
+T1   PASS  all 2915 simplices are 7-dimensional (determinant != 0)
+T2   PASS  sum of |det| over the simplices = 33693524850 (claimed normalized_volume 33693524850)
+T3   PASS  ridges: 5240 in one simplex (each lies in a facet of P), 9040 in two simplices (inside P; the two opposite vertices on opposite sides)
+T4   PASS  3 generic points inside P: each lies in the interior of exactly one simplex (counts [1, 1, 1])
+T5   PASS  T1+T3+T4: the simplices form a triangulation of conv(V), so its normalized volume (lattice Z^7 of m0..m6) is 33693524850
+T6   PASS  second proof of P_H = conv(V), without the edge walk: the union U of the simplices lies in conv(V) (in P_H by G2); its boundary is made of the one-simplex ridges, which lie on hyperplanes a.m = b of P_H (T3), so U has no boundary inside P_H; U is closed with nonempty interior (T1) and P_H is convex, so U = P_H, hence conv(V) = P_H
+
+K1   PASS  all 14 values in 'claimed' were compared: size_D(S1), size_S(S3), lattice_points_of_36_Delta_7(S4), size_S_with_m7_equal_0(S7), size_if_condition_iii_also_applied_to_k_equal_7(S8), n_vertices(C1), n_facets(C2), n_edges(C5), f_vector(F2), n_faces_dim_0_to_6(F1), n_tangent_cone_rays(G7), n_simplices(C6), lattice_points(G11), normalized_volume(T2)
+
+TOTAL: 38 checks, 38 PASS, 0 FAIL, 0 SKIPPED   (43 s)
+RESULT: ALL PASS

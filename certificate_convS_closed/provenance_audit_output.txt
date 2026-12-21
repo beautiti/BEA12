@@ -1,0 +1,50 @@
+== P: the earlier verifier and what it checks
+P1   PASS  the folder at a88efff has 23 entries (9 folders, 14 files) and no .py file; its SHA256SUMS lists 13 files, among them verify_certificate.py, verify_36D7.py, hull_convS.py
+P2   PASS  verify_certificate.py found at origin/Kim3:archive/deleted_files/mor/archive_superseded/simplex_identity/verify_certificate.py, sha256 2ff943575f2de5c6 = the SHA256SUMS entry
+P3   PASS  verify_36D7.py found at origin/Kim3:archive/deleted_files/mor/archive_superseded/simplex_identity/verify_36D7.py, sha256 cd897205c27577d5 = the SHA256SUMS entry
+P4   PASS  hull_convS.py found at origin/Kim3:archive/deleted_files/mor/archive_superseded/simplex_identity/hull_convS.py, sha256 6c84154f2b52f295 = the SHA256SUMS entry
+P5   PASS  verify_certificate.py never contains the word f_vector: the claimed f_vector (entries f2..f5 especially) was not checked by it
+P6   PASS  verify_certificate.py writes S and the sum 36 into its own code (it does not read them from the certificate):
+       line 29: ok("Z3", all(len(v) == 8 and sum(v) == 36 and min(v) >= 0 for v in V), "every vertex is a lattice point of 36*Delta_7")
+       line 56: z = [k for k in range(1, 7) if m[k] == 0]
+       line 58: P7 = [v[:7] for v in V]                                # lattice isomorphism (m0..m6), m7 = 36 - sum (Prop. 8)
+       line 59: H7 = [(tuple(a[k] - a[7] for k in range(7)), b - 36 * a[7]) for a, b in H]
+       line 199: ok("T4", vol == CL["normalized_volume"], "exact normalized volume (7! vol, lattice Z^7) = sum |det| = %d = claimed ; ratio to 36*Delta_7 = %s" % (vol, Fr(vol, 36 ** 7)))
+       line 210: "exhaustive count over all 32,224,114 lattice points of 36*Delta_7: %d satisfy all inequalities, and that set is S exactly" % int(inside.sum()))
+P7   PASS  the later verifier 2_verify_certificate.py (48 copies, 1 distinct contents) also never contains f_vector
+P8   PASS  the only earlier check that used f_vector: [Z08] Euler-Poincare: f0 - f1 + f2 - ... + f6 = 2                                2 = 2 : HOLDS
+
+== Q: where S itself was checked in the earlier pipeline
+Q1   PASS  Makefile 'all: tests verify hull certificate independent record': verify (verify_36D7.py) runs before certificate (verify_certificate.py); make stops at the first failure
+Q2   PASS  verify_36D7_output.txt: [A4] PASS D1 (multiset) = D2 (gap inequalities) = D3 (linear system P) on all 32224114 points
+Q3   PASS  verify_36D7_output.txt: [B2] PASS image of (x,C) -> y (equivalently -> m) equals S exactly (set equality, 10898616 points)
+Q4   PASS  verify_36D7_output.txt: [A5] PASS |S| = 10898616 = C(37,7) - C(30,7) + 7*C(36,5)
+Q5   PASS  verify_36D7.py also uses k = 1..6 (range(1, 7)) for condition (iii)
+
+== K: the range of k in Corollary 2.1
+K1   PASS  Corollary 2.1 has the same 4 lines in 8 versions (432a2ba, 00a0873, 352a5fc, bce8f52, a88efff and 3 history copies):
+       | **מסקנה 2.1 (S בקואורדינטות m).** m ∈ Q ∩ Λ שייך ל־S אם ורק אם מתקיימים שלושה תנאים:
+       | - m₀ ≤ 6;
+       | - לכל היותר אחד מ־m₁, …, m₆ שווה 0;
+       | - אם m_k = 0, אז m₀ + … + m_{k−1} ≤ 6.
+K2   PASS  the third condition 'אם m_k = 0' does not state the range of k
+K3   PASS  Theorem 4 of the same document states it: | m | m₀ = y₁−1 ; m_k = y_{k+1}−y_k (k = 1..6) ; m₇ = 37−y₇ |
+
+== D: the document and the checksums
+D1   PASS  SHA256SUMS of the earlier folder lists no .md file
+D2   PASS  RUN_RECORD.txt records IDENTITY_36D7_FORMAL.md as 039387ef6430f7ca...; the file at a88efff has bb53ba720a1fa943...: it changed after the run
+
+== H: commits of the earlier certificate and of the independent checks
+     432a2ba 2026-11-21 08:47 session_01BnjUbJWhzeS8pcmda1DrPi | simplex_identity: formal identity of 36*Delta_7 and the state set S (definitions, theorems
+     00a0873 2026-11-21 09:08 session_01BnjUbJWhzeS8pcmda1DrPi | simplex_identity: vertices (79), facets (128, exact H-representation), f-vector and exact 
+     352a5fc 2026-11-21 09:22 session_01BnjUbJWhzeS8pcmda1DrPi | simplex_identity: rewrite hull_convS.py - self-contained, exact cdd (GMP) H/V conversion, 
+     bce8f52 2026-11-21 10:41 session_01BnjUbJWhzeS8pcmda1DrPi | simplex_identity: certificate pipeline - JSON certificate export, standalone exact verifie
+     2422149 2026-11-21 11:01 session_01BnjUbJWhzeS8pcmda1DrPi | simplex_identity: outputs of the full Makefile pipeline run (exit 0) and SHA256SUMS
+     343f484 2026-11-21 17:48 session_01BnjUbNfQEZRzyfVA38fZ7T | geometric_study: 4 codes, 4 outputs (final decisions only); old simplex_identity archived
+     7eeea12 2026-11-21 18:09 session_01BnjUbNfQEZRzyfVA38fZ7T | 1_hull_certificate: restore Qhull (method B, checks H4 and W1) exactly as in the original;
+     b72814d 2026-11-21 09:21 session_01BnjUbJF8NgfMF2xEPwD6Zp | Review of simplex_identity/hull_convS.py: rerun reproduces committed output; independent e
+     371953d 2026-11-21 15:00 session_01BnjUbLcgyAEbKevwSCafZ3 | Investigation 8 v2: pre-registration (SPEC.md, frozen config), certified P_128 = conv(Phi(
+H1   PASS  independent review (origin/Kim3:archive/mor/Kim2/branch_docs/Mor/determined-hamilton-qg6l05/research_mapping/verification/HULL_CONVS_REVIEW.md) reports: facet list complete (1,330 = 665 ridges x 2) and lattice points = S
+H2   PASS  investigation8 p128/certificate.json: f_vector [79, 465, 1224, 1775, 1476, 665, 128], N_D 16273488, N_S 10898616, S_equals_P_cap_Lambda True, volume 33693524850
+
+TOTAL: 20 checks, 20 PASS, 0 FAIL
