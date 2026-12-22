@@ -9,7 +9,7 @@ step() {
   s=$(date -u +%Y-%m-%dT%H:%M:%SZ); "$@"; c=$?; e=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   echo "$s -> $e  exit $c  $*" >> $LOG
 }
-echo "==== container restart at ~20:24 UTC ended run_all.sh during the IDP step (no exit code recorded); continued by continue_after_container_restart.sh $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> $LOG
+echo "==== continue_after_container_restart.sh started $(date -u +%Y-%m-%dT%H:%M:%SZ) (IDP step again, then pass B, then SHA256SUMS)" >> $LOG
 step python3 -I engines/run_idp.py
 echo "---- pass B" >> $LOG
 for s in "engines/verify_lrs_cdd.py lrsgmp" "engines/verify_lrs_cdd.py cddgmp" engines/verify_normaliz.py triangulation_witnesses.py \
