@@ -1,0 +1,21 @@
+
+================ spaces: D, Phi, S, fibres, Omega ================
+[D1] PASS |D_S11| = 7 * C(37,6) = 16273488  (D = {(x, C) : 1 <= x1 < ... < x6 <= 37, 1 <= C <= 7})
+[D2] PASS index z = 7 rank_colex(x) + C - 1 is a bijection D -> {0..|D|-1} (unrank then rank, all z)
+[D3] PASS M1 (k <= x_k <= N_A - 6 + k) holds on all of D: it is implied by the definition of D
+[PHI1] PASS Phi(x, C) in 36*Delta_7 ∩ Z^8 for all of D: m >= 0 and sum m = 36
+[PSI1] PASS j = #{k : x_k < C} in 0..6 is the position of the first occurrence of C in y (Psi), on all of D
+[S1] PASS |S| = |Phi(D)| = 10898616 ; sum of fibre sizes = |D|
+[S2] PASS every point of Phi(D) satisfies Corollary 2.1 (vectorised on all points, and the scalar predicate on every 99,991st point)
+[FIB1] PASS fibre sizes f = |pi^-1(m)| on S range over 1..7 ; histogram {f: #points} = {1: 6795369, 2: 2992626, 3: 959175, 4: 142100, 5: 9135, 6: 210, 7: 1} ; sum f * count = |D| ; v6 fibre() recomputes f exactly on 1093 sampled points (every 9,973rd). Note: config expected_range [1, 5] concerns the 1749 observations only
+[DUP1] PASS D_dup = {C in x}: 2638944 = 7 C(36,5) points, every one has fibre size f = 1
+[DUP2] PASS Phi is injective on D_dup ; its image = the points of S with exactly one zero among m1..m6 (2638944 points)
+[FIB2] PASS L4 on all of D: if C not in x then f >= j + 1 (and f = 1 when C in x, DUP1)
+[OM1] PASS Omega_Kim2 = D ∩ M4 (C <= x4): 16263286 (Kim2 §6 L2: 16,263,286)
+[OM2] PASS Omega_canon = D ∩ M2 ∩ M4: 16211398 (robot/06 and kernel_checks.out: 16,211,398)
+[OM3] PASS D ∩ M2 (without the x6 holes 12, 14) ∩ M4: 16222857 (robot/06: 16,222,857 ; robot/06 P15)
+[OM4] INFO D ∩ M2 without M4: 16220260 ; D ∩ M2 without M4 and without x6 holes: 16231929
+[OM5] PASS Phi(Omega_Kim2) = 10897972 points ; 644 points of S have no preimage in Omega_Kim2
+[OM6] OPEN which Omega is the state space of Theta (Kim2: D ∩ M4, or canonical: D ∩ M2 ∩ M4) is a definition, not a theorem: owner's decision
+[SP] INFO section time 26s
+space_check: all checks passed
