@@ -1,13 +1,13 @@
 date -u:
-Tue Dec 22 09:08:57 UTC 2026
+Tue Dec 22 09:18:43 UTC 2026
 
 uptime:
- 09:08:57 up 30 min,  0 user,  load average: 1.02, 1.11, 1.44
+ 09:18:43 up 40 min,  0 user,  load average: 1.08, 1.03, 1.23
 
 ps -o pid,etime,time,rss,args (normaliz / run_idp.py / continue script):
- 1047       29:44 00:00:00  2048 sh continue_after_container_restart.sh
- 1051       29:44 00:00:00 15548 python3 -I engines/run_idp.py
- 1052       29:44 01:07:59 5588144 normaliz -B -c -f -x=4 normaliz_idp_hilbert_basis
+ 1047       39:30 00:00:00  2048 sh continue_after_container_restart.sh
+ 1051       39:30 00:00:00 15548 python3 -I engines/run_idp.py
+ 1052       39:30 01:17:43 6923652 normaliz -B -c -f -x=4 normaliz_idp_hilbert_basis
 
 Normaliz output file engines/outputs/normaliz_idp_hilbert_basis.stdout.txt:
 -rw-r--r-- 1 root root 7116 2026-12-22 08:41:36.243497239 +0000 engines/outputs/normaliz_idp_hilbert_basis.stdout.txt
