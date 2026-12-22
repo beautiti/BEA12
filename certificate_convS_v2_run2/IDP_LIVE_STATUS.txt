@@ -1,20 +1,20 @@
 date -u:
-Tue Dec 22 11:55:30 UTC 2026
+Tue Dec 22 12:05:20 UTC 2026
 
 uptime:
- 11:55:30 up  3:17,  0 user,  load average: 4.00, 4.00, 4.00
+ 12:05:20 up  3:26,  0 user,  load average: 4.12, 4.06, 4.01
 
 ps -o pid,etime,time,rss,args (normaliz / run_idp.py / continue script):
- 1047    03:16:17 00:00:00  2048 sh continue_after_container_restart.sh
- 1051    03:16:17 00:00:00 15548 python3 -I engines/run_idp.py
- 1052    03:16:17 11:10:26 6837176 normaliz -B -c -f -x=4 normaliz_idp_hilbert_basis
+ 1047    03:26:07 00:00:00  2048 sh continue_after_container_restart.sh
+ 1051    03:26:07 00:00:00 15548 python3 -I engines/run_idp.py
+ 1052    03:26:07 11:49:37 6837176 normaliz -B -c -f -x=4 normaliz_idp_hilbert_basis
 
 Normaliz output file engines/outputs/normaliz_idp_hilbert_basis.stdout.txt:
--rw-r--r-- 1 root root 7322 2026-12-22 11:46:43.495894465 +0000 engines/outputs/normaliz_idp_hilbert_basis.stdout.txt
-0c0a927c453e500c3b7116f9a544cb67298769966fd3a4802a9b1242dcc0e753  engines/outputs/normaliz_idp_hilbert_basis.stdout.txt
+-rw-r--r-- 1 root root 7323 2026-12-22 12:03:47.935931102 +0000 engines/outputs/normaliz_idp_hilbert_basis.stdout.txt
+570c0c68671cef183cdb7766b19480c61abea364dba67d0d6213a2138c32fee0  engines/outputs/normaliz_idp_hilbert_basis.stdout.txt
 
 number of '|' on the last line of the file:
-15
+16
 
 last 8 lines of the file:
 evaluating 4114 simplices
@@ -24,7 +24,7 @@ reducing 79 candidates by 158045 reducers
 |||||||||
 auto-reduce 779300 candidates, degrees <= 1 
 reducing 158124 candidates by 294489 reducers
-|||||||||||||||
+||||||||||||||||
 last 3 lines of pipeline_log.txt:
 ==== container restart at ~20:24 UTC ended run_all.sh during the IDP step (no exit code recorded); continued by continue_after_container_restart.sh 2026-12-21T20:25:39Z
 ==== attempt 2 of the IDP run (started 2026-12-21T20:25:39Z) ended with a container restart: last Normaliz output 2026-12-22T03:16:20Z, machine found up 0 min at 2026-12-22T03:46:06Z (and again at 2026-12-22T08:38:39Z); no exit code recorded; nobody stopped it. Partial output copied unchanged to engines/outputs/idp_attempt2_stopped_by_container_restart/
