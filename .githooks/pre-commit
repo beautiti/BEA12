@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+set -eu
+
+for pattern in \
+  'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY' \
+  'AKIA[0-9A-Z]{16}' \
+  'gh[pousr]_[A-Za-z0-9_]{36,255}'
+do
+  if git grep --cached --line-number --extended-regexp "$pattern" -- ':!*.md'; then
+    echo "Commit blocked: possible credential or private key detected."
+    exit 1
+  fi
+done
