@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -eu
+
+if test -f .github/workflows/ci.yml; then
+  echo "Pre-push check passed. GitHub Actions CI will run after push."
+else
+  echo "Pre-push check failed: CI workflow is missing."
+  exit 1
+fi
