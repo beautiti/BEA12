@@ -1,0 +1,44 @@
+name: Build and attest outputs
+
+on:
+  push:
+    branches:
+      - titi3
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  attestations: write
+  id-token: write
+
+jobs:
+  build:
+    name: Create and attest output bundle
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build output bundle
+        run: sh scripts/create-output-bundle.sh dist
+
+      - name: Verify output checksum
+        run: |
+          cd dist
+          sha256sum --check SHA256SUMS.txt
+
+      - name: Upload verified outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: BEA12-verified-outputs
+          path: |
+            dist/BEA12-outputs.tar.gz
+            dist/SHA256SUMS.txt
+
+      - name: Create GitHub artifact attestation
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/BEA12-outputs.tar.gz
+            dist/SHA256SUMS.txt
