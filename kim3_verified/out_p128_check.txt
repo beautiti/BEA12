@@ -1,0 +1,65 @@
+
+================ P_128 = conv(S) ================
+[IN] INFO certificate_convS_v2_run2.json sha256 47bceddd6fffb4343ab0ea9a518f82b97e2af36dfd735cd47ca4290be49e961f
+[IN] INFO 1_hull_certificate.json sha256 955447d6546d6f0d91fe473a7fd27b26e2d39708f5ce89bd14c3355d530c48d8
+[IN] INFO p128_inequalities.json sha256 abaf477b01b81cfff798db2532454ddd5e437a9d2bdb8e316d564067ef510e58
+[X0] PASS certificate_convS_v2_run2 = 1_hull_certificate (sha 955447d6, used by 4_time_layer_v6) = kim3 p128_inequalities.json: same 79 vertices, same 128 rows, same order, same 465 edges, same 2915 simplices
+[Z1] PASS all certificate entries are integers (no floats in the input)
+[Z2] PASS parsed 79 vertices, 128 inequalities, 465 edges, 2915 simplices = claimed counts, no duplicates
+[Z3] PASS every vertex v is a lattice point of 36*Delta_7: len(v) = 8, sum(v) = 36, min(v) >= 0
+[Z4] PASS the only equality is sum m = 36 ; every row has a7 = 0
+[Z5] PASS H7: a'_k = a_k - a_7, b' = b - 36 a_7 (canonical projection) ; a7 = 0 so H7 = first 7 coordinates ; P7 injective
+[A1] PASS every vertex is a point of S (Corollary 2.1)
+[A2] PASS every vertex satisfies every inequality
+[A3] PASS every inequality is tight on vertices spanning an affine 6-space: each row is a facet of conv(V)
+[A4] PASS at every vertex the tight normals have rank 7: each listed point is a vertex
+[A5] PASS vertex_facet_incidence of the certificate = incidence recomputed exactly from V and H
+[A6] PASS neither simple nor simplicial: facets per vertex 11..64 ; 121 facets have > 7 vertices ; max vertices on a facet 57 ; incidences 2245
+[B1] PASS lrs (reverse search, exact) from the 128 inequalities alone: 79 vertices, no rays, = certificate vertex set (0s)
+[B2] PASS cddlib (double description, GMP) from the inequalities alone: 79 vertices = certificate vertex set (1s)
+[B3] PASS cddlib vertex adjacency of P_H: 465 edges = certificate edge list
+[B4] PASS cddlib vertex-facet incidence = own exact incidence at all 79 vertices
+[E1] PASS all 3081 vertex pairs decided exactly: a pair is an edge iff its common tight rows have rank 6 and no third vertex is tight on them ; 465 edges = the certificate list (none missing: 0 ; none extra: 0)
+[C1] PASS own DD: 930 rays at 79 tangent cones (claimed 930), 0 duplicates, each feasible and extreme
+[C2] PASS ray sets identical to cddlib-GMP at all 79 vertices, ray by ray (0 differences)
+[C3] PASS every edge direction is bounded and the step t > 0
+[C4] PASS every edge walk endpoint satisfies all 128 inequalities explicitly
+[C5] PASS edges found by walking = certificate edges (465) ; 930 = 2 x 465 ; every walk ends at a certificate vertex -> by Balinski's theorem V is the full vertex set
+[F0] PASS f0 = 79 vertices (faces of dimension 0 = single vertices)
+[F1] PASS f1 = 465 edges = the certificate edge list
+[F2] PASS f2 = 1224 faces of dimension 2 (claimed 1224)
+[F3] PASS f3 = 1775 faces of dimension 3 (claimed 1775)
+[F4] PASS f4 = 1476 faces of dimension 4 (claimed 1476)
+[F5] PASS f5 = 665 faces of dimension 5 (claimed 665)
+[F6] PASS f6 = 128 facets
+[F7] PASS own face lattice (closure of facet vertex sets under intersection, exact affine ranks): f = [79, 465, 1224, 1775, 1476, 665, 128] ; 5812 nonempty proper faces
+[F8] PASS Euler-Poincare: f0 - f1 + f2 - f3 + f4 - f5 + f6 = 2
+[F9] PASS dim(face) = 7 - rank(normals of its tight rows) for all 5812 faces
+[F10] PASS each of the 665 ridges lies in exactly two facets
+[F11] PASS diamond property: every interval of length 2 in the face lattice (with empty face and polytope) has exactly 2 middle elements (62240 intervals)
+[F] INFO own face lattice built in 1s
+[F12] PASS Normaliz 3.10.2 FVector (empty face, f0..f6, polytope) from V: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1] ; from H: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1] ; = [1] + own f-vector + [1]
+[T0] PASS 2915 simplices, each with 8 distinct vertex indices
+[T1] PASS every simplex is full-dimensional (exact determinant != 0)
+[T2] PASS pseudomanifold check: 14280 triangulation ridges ; none in >2 simplices ; every interior ridge separates its two simplices ; every free ridge lies in a facet
+[T3] PASS covering degree at an interior point of simplex 0: 1 (pseudomanifold + degree 1 -> the simplices triangulate conv(V))
+[T4] PASS exact normalized volume (7! vol, lattice Z^7) = sum |det| = 33693524850 ; ratio to 36*Delta_7 = 33693524850/36^7 = 5615587475/13060694016
+[T5] PASS unimodular simplices: 16 ; max |det| = 5325022086
+[M1] PASS m* = (97, 176, 150, 216, 320, 462, 642, 781)/79 = centroid of the 79 vertices (exact)
+[M2] PASS m* is a strict interior point: sum m* = 36 and b - a.m* > 0 for all 128 rows (min slack 97/79, max slack 41071/79) -> P_128 is full-dimensional in {sum = 36}
+[FAM1] PASS every one of the 128 rows equals the row rebuilt from its family label (a, b exact)
+[FAM2] PASS families: F0 1 ; FI 63 (I nonempty subset of 1..6) ; FJ 32 (J subset of 2..6) ; FK 31 (k in 2..6, J subset of k+1..6) ; FSUM 1 ; every admissible index set occurs exactly once
+[G1] PASS colour refinement on the vertex-facet incidence graph (79 + 128 nodes, 2245 incidences) is discrete after 4 rounds: 207 singleton classes -> the combinatorial automorphism group is trivial, hence Aut(P_128) = {id}
+[I1] PASS S = Phi(D) built from all 16273488 pairs (x, C) of D: 10898616 distinct points
+[I2] PASS every one of the 16,273,488 images Phi(x, C) satisfies all 128 inequalities: 0 violations -> S is in the body
+[L1] PASS exhaustive count over all 32,224,114 lattice points of 36*Delta_7 (y = multisets of 7 values in 1..37, m = gaps, sum m = 36): 10898616 satisfy all inequalities ; that set = the Corollary 2.1 set = Phi(D) (point by point) -> conv(S) ∩ Z^8 = S
+[I3] PASS |S| = (no zero among m1..m6) 8259672 = C(37,7) - C(30,7) + (one zero) 2638944 = 7 C(36,5) ; per k = 1..6: [1731009, 733467, 157962, 15862, 637, 7] ; total 10898616
+[I4] PASS interior lattice points (all 128 inequalities strict), counted exhaustively: 4688720
+[I5] PASS lattice ratio |S| / |36*Delta_7 ∩ Z^8| = 10898616/32224114 = 5449308/16112057
+[I] INFO exhaustive enumerations in 117s
+[N1] PASS Normaliz from V: 10898616 lattice points, volume 33693524850, 128 facets ; from H: 10898616 lattice points, volume 33693524850, 79 vertices (359s)
+[N2] PASS Ehrhart: h* = [1, 10898608, 991805948, 8681559833, 16064609220, 7275006200, 664956320, 4688720] = claimed ; sum h* = vol ; h*_1 = L(1) - 8 ; L(1) = 10898616 ; leading coeff = vol/7! ; interior = -L(-1) = h*_7 = 4688720 ; L(2) = 1078994848
+[N2] INFO Ehrhart polynomial L(t) = (5040 t^0 + 654732 t^1 + 2914576 t^2 + 93332505 t^3 + 1093840405 t^4 + 5492574633 t^5 + 14552177899 t^6 + 33693524850 t^7) / 5040
+[IDP] OPEN integer decomposition property of P_128: the certificate marks it 'pending'; no check here
+[P128] INFO section time 482s
+p128_check: all checks passed
