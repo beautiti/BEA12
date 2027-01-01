@@ -1,0 +1,26 @@
+== sh-2: counters reset at AP1 block starts (canonical cls), in-block steps only
+  counters                 -> C_{n+1} : contexts 209, repeated 205, contradictory 201
+  counters                 -> dC      : contexts 209, repeated 205, contradictory 204
+  counters                 -> j_{n+1} : contexts 209, repeated 205, contradictory 183
+  counters+C_n             -> C_{n+1} : contexts 894, repeated 400, contradictory 377
+  counters+C_n             -> dC      : contexts 894, repeated 400, contradictory 377
+  counters+C_n             -> j_{n+1} : contexts 894, repeated 400, contradictory 265
+  counters+C_n+class+cls   -> C_{n+1} : contexts 1307, repeated 245, contradictory 223
+  counters+C_n+class+cls   -> dC      : contexts 1307, repeated 245, contradictory 223
+  counters+C_n+class+cls   -> j_{n+1} : contexts 1307, repeated 245, contradictory 159
+== sh-3: AP1 clique with v2 (canonical cls) refined by one Hebrew parameter of date n+1
+v2+B_leap: positions 1741, incompatible pairs 221079, clique lower bound on k = 258 (verified=True)
+v2+B_year_kind: positions 1741, incompatible pairs 148469, clique lower bound on k = 211 (verified=True)
+v2+B_rosh_hashana_weekday: positions 1741, incompatible pairs 131961, clique lower bound on k = 190 (verified=True)
+v2+B_year_length: positions 1741, incompatible pairs 86717, clique lower bound on k = 145 (verified=True)
+v2+B_heb_month_no(Nisan=1): positions 1741, incompatible pairs 32953, clique lower bound on k = 45 (verified=True)
+v2+B_metonic_year: positions 1741, incompatible pairs 26495, clique lower bound on k = 48 (verified=True)
+v2+B_heb_day: positions 1741, incompatible pairs 14221, clique lower bound on k = 31 (verified=True)
+== sh-3 / L_max: in-block alphabet and largest admissible k (k*|S|*(log2 k+log2 7) + 7 log2 k <= 2000)
+  B_leap                     |Sigma|=  31  admissible k <= 10
+  B_year_kind                |Sigma|=  42  admissible k <= 8
+  B_rosh_hashana_weekday     |Sigma|=  54  admissible k <= 6
+  B_year_length              |Sigma|=  74  admissible k <= 5
+  B_heb_month_no(Nisan=1)    |Sigma|=  97  admissible k <= 4
+  B_metonic_year             |Sigma|= 140  admissible k <= 3
+  B_heb_day                  |Sigma|= 192  admissible k <= 2

@@ -1,0 +1,31 @@
+records 4558 transitions 4557
+Z1 phi_{n+1}=phi_n+h_n mod 7: 4557/4557
+regime segments 11 distinct 11
+   GMR1 1968-09-03 1971-11-30 170 39 39
+   GMR2 1971-12-07 1971-12-21 3 36 8
+   GMR3 1972-01-04 1982-01-12 521 39 39
+   GMR4 1982-01-19 1986-06-10 230 40 40
+   GMR5 1986-06-17 1990-11-06 230 42 42
+   GMR6 1990-11-13 1993-09-07 147 45 45
+   GMR7 1993-09-14 2000-07-04 354 49 49
+   GMR8 2000-07-08 2004-03-09 384 45 45
+   GMR9 2004-03-12 2009-02-24 549 34 10
+   GMR10 2009-02-28 2011-03-01 221 37 8
+   GMR11 2011-03-05 2026-11-07 1749 37 7
+boundary transitions 10
+M1: 4557/4558
+M3 1<=C<=K: 4558/4558
+S1 sum g = N_A-6: 4558/4558
+S2 sum m = N_A-1: 4558/4558
+S4 z mod K = C-1: 4558/4558
+GMR9: n=549 max j=4 C<=x4: 547 C<=x5: 549
+GMR10: n=221 max j=3 C<=x4: 221 C<=x5: 221
+GMR11: n=1749 max j=3 C<=x4: 1749 C<=x5: 1749
+Type I (K=N_A) C not in x: 2036/2036
+GMR11 records 1749 transitions 1748 distinct states 1749
+GMR11 C in x (collision): 294
+GMR11 j_{n+1}=j_n: 829/1748  j changes: 919
+GMR11 non-expansion ||dy||<=||dx||+|dC| violations: 0 / 1748  equality: 1236  equality & same j: 829 /829
+GMR11 block lengths: [1001, 1, 48, 345, 191, 1, 82, 80]
+GMR11 within-block transitions: 1741  j kept within blocks: 828
+all-regime blocks: 26  gaps (h>=thr, no regime change): 15

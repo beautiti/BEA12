@@ -1,0 +1,14 @@
+PASS code_lengths = direct implementation (20 random cases)
+PASS 1.1 periodic word (3,4)^m has p(k) = min(2, L-k+1)
+PASS 1.1 Fibonacci word has p(k) = k + 1
+PASS 1.1 = set of all factors (brute force)
+PASS 1.2 longest factor with period p = brute force
+PASS 1.2 Fine-Wilf pairs = brute force
+PASS 1.3 Fibonacci gap word is balanced
+PASS 1.3 word 3344... unbalanced
+PASS 1.3 maximal imbalance = brute force over all factor pairs
+PASS 1.4 days 0,7,14,... occupy one class mod 7
+PASS 1.5 difference counts = double loop
+FAIL 1.6 two clean blocks -> boundary at week 6
+unit test failed: 1.6 two clean blocks -> boundary at week 6
+[This command modified 1 file you've previously read: tests.py. Call Read before editing.]

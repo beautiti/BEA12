@@ -1,0 +1,99 @@
+input sha256 fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e
+records 4558
+  note: raw columns stored unsorted at 1983-04-19 S4 (6, 12, 13, 31, 34, 33) -> sorted (6, 12, 13, 31, 33, 34)
+
+=== R1-R3,R22,R23  time coordinates: t_n = ordinal, phi = t mod W, w = floor(t/W), theta
+  Sun-start (phi=t mod 7, Sat=6): strictly monotone t_n: True;  theta(w,phi) == coords(t+1) on all 4558: True
+    phi histogram {0: 47, 1: 16, 2: 2881, 3: 62, 4: 251, 5: 19, 6: 1282}
+  Sat-start (phi=(t+1) mod 7, Sat=0): strictly monotone t_n: True;  theta(w,phi) == coords(t+1) on all 4558: True
+    phi histogram {0: 1282, 1: 47, 2: 16, 3: 2881, 4: 62, 5: 251, 6: 19}
+
+=== S11: n = 1749, 2011-03-05 .. 2026-11-07, N_A=37, K=7
+R2 blocks B_k (new block iff h>=7): [1001, 1, 48, 345, 191, 1, 82, 80]  disjoint & covering: True
+
+=== R11-R13,R18  non-repetition / AllDifferent / rank injectivity
+  |{x_0..x_t}| == t+1 for every t: True
+  first t with a repeat: None
+  x distinct <=> z distinct: True
+  6-chain x alone distinct: 1749 of 1749  rank distinct: 1749 of 1749
+  Z3 Distinct(z_0..z_T) on data: sat
+  support without replacement (x_{t+1} not in {x_0..x_t}) holds at 1748 of 1748
+
+=== R11-R13 consistency + maximal path length (Z3, pigeonhole, exact)
+  |S|=5, path length 5: sat
+  |S|=5, path length 6: unsat
+  |S|=6, path length 6: sat
+  |S|=6, path length 7: unsat
+  |S|=7, path length 7: sat
+  |S|=7, path length 8: unsat
+  => AllDifferent + finite support is consistent iff T+1 <= |S|; max length = |S| (pigeonhole).
+  For S11, |S| = |Omega_S11| = 16,211,398 (system definition) -> used 1749 positions = 1749/16211398 ~ 0.00010788705576163142
+
+=== R14-R16,R19  colex vs lex rank
+  colex(x) == file rank on all S11: True
+  colex(x) == file rank on all 4558: True
+  unrank(rank(x)) == x on all 4558: True
+  order preserving (colex order of sets == rank order): checked by construction of colex
+  exhaustive r=4,N=8: lex is a bijection onto 0..C(N,4)-1: True; lex order preserved: True; colex bijection: True
+  exhaustive r=4,N=9: lex is a bijection onto 0..C(N,4)-1: True; lex order preserved: True; colex bijection: True
+  exhaustive r=4,N=10: lex is a bijection onto 0..C(N,4)-1: True; lex order preserved: True; colex bijection: True
+  N in [max(x), max(x)+1, 49, 60, 100]: colex invariant (and == file rank) for all 4558: True;  lex invariant for 0 of 4558 records
+  lex(x;N_A) vs colex on S11 (N_A=37): equal for 0 of 1749
+
+=== R17,R20  within-block rank statistic, Inv(B_k), Kendall tau (exact rationals)
+  B_0: |B|= 1001  Inv= 251765  E[Inv|random]=250250  tau=-303/50050  p=0.774  rank_Bk is a permutation of 0..|B|-1: True
+  B_1: |B|=    1  Inv=      0  E[Inv|random]=0  tau=None  p=nan  rank_Bk is a permutation of 0..|B|-1: True
+  B_2: |B|=   48  Inv=    568  E[Inv|random]=564  tau=-1/141  p=0.943  rank_Bk is a permutation of 0..|B|-1: True
+  B_3: |B|=  345  Inv=  30217  E[Inv|random]=29670  tau=-547/29670  p=0.609  rank_Bk is a permutation of 0..|B|-1: True
+  B_4: |B|=  191  Inv=   9389  E[Inv|random]=18145/2  tau=-633/18145  p=0.474  rank_Bk is a permutation of 0..|B|-1: True
+  B_5: |B|=    1  Inv=      0  E[Inv|random]=0  tau=None  p=nan  rank_Bk is a permutation of 0..|B|-1: True
+  B_6: |B|=   82  Inv=   1510  E[Inv|random]=3321/2  tau=301/3321  p=0.228  rank_Bk is a permutation of 0..|B|-1: True
+  B_7: |B|=   80  Inv=   1507  E[Inv|random]=1580  tau=73/1580  p=0.544  rank_Bk is a permutation of 0..|B|-1: True
+
+=== R21  weekly seam effect on delta r (KS, Mann-Whitney)
+  Sun-start: seam steps 801, non-seam 940; KS D=0.0446 p=0.344; MWU U=367779 p=0.406; |dr| median seam 611581 vs 666782
+    literal phi_t = W-1: n=754 vs 987; KS p=0.154; MWU p=0.162
+  Sat-start: seam steps 798, non-seam 943; KS D=0.0691 p=0.0303; MWU U=397159 p=0.0455; |dr| median seam 665775 vs 618444
+    literal phi_t = W-1: n=1 vs 1740; KS p=0.0586; MWU p=0.0586
+
+=== R6-R10,R24-R28  order-m kernel on rank invariants: G^2 / CMI, d(t) truncation
+  series C_t (7 symbols)
+    m=1: I(X_t+1 ; X_t-1 | window_1, b, phi)  N=1735 G2=2020.8 df=1830 p_chi2=0.0011 p_perm=0.664 CMI_plugin=0.5824   | inside-week windows only: N=938 G2=1178.6 df=1042 p=0.00196
+    m=2: I(X_t+1 ; X_t-2 | window_2, b, phi)  N=1729 G2=2583.0 df=2194 p_chi2=1.3e-08 p_perm=0.365 CMI_plugin=0.7470   | inside-week windows only: N=142 G2=83.7 df=42 p=0.000138
+    m=3: I(X_t+1 ; X_t-3 | window_3, b, phi)  N=1723 G2=999.8 df=510 p_chi2=3.97e-34 p_perm=0.243 CMI_plugin=0.2901   | inside-week windows only: N=0 G2=0.0 df=0 p=nan
+    m=4: I(X_t+1 ; X_t-4 | window_4, b, phi)  N=1717 G2=195.5 df=75 p_chi2=1.08e-12 p_perm=1 CMI_plugin=0.0569   | inside-week windows only: N=0 G2=0.0 df=0 p=nan
+    determinism |R|=1, m=1: contexts 155, occurring >=2 times 121, with >1 successor 121  -> testable contexts 121, consistent with |R|=1: 0
+    determinism |R|=1, m=2: contexts 567, occurring >=2 times 307, with >1 successor 295  -> testable contexts 307, consistent with |R|=1: 12
+    determinism |R|=1, m=4: contexts 1626, occurring >=2 times 93, with >1 successor 79  -> testable contexts 93, consistent with |R|=1: 14
+    determinism |R|=1, m=8: contexts 1699, occurring >=2 times 0, with >1 successor 0  -> testable contexts 0, consistent with |R|=1: 0
+  series tercile(dr_t)
+    m=1: I(X_t+1 ; X_t-1 | window_1, b, phi)  N=1734 G2=262.5 df=188 p_chi2=0.00027 p_perm=0.133 CMI_plugin=0.0757   | inside-week windows only: N=937 G2=153.0 df=111 p=0.00508
+    m=2: I(X_t+1 ; X_t-2 | window_2, b, phi)  N=1728 G2=501.6 df=316 p_chi2=1.34e-10 p_perm=0.00997 CMI_plugin=0.1451   | inside-week windows only: N=142 G2=84.9 df=52 p=0.00268
+    m=3: I(X_t+1 ; X_t-3 | window_3, b, phi)  N=1722 G2=631.0 df=397 p_chi2=6.33e-13 p_perm=0.0166 CMI_plugin=0.1832   | inside-week windows only: N=0 G2=0.0 df=0 p=nan
+    m=4: I(X_t+1 ; X_t-4 | window_4, b, phi)  N=1716 G2=675.3 df=403 p_chi2=4.55e-16 p_perm=0.166 CMI_plugin=0.1968   | inside-week windows only: N=0 G2=0.0 df=0 p=nan
+    determinism |R|=1, m=1: contexts 78, occurring >=2 times 65, with >1 successor 62  -> testable contexts 65, consistent with |R|=1: 3
+    determinism |R|=1, m=2: contexts 182, occurring >=2 times 141, with >1 successor 127  -> testable contexts 141, consistent with |R|=1: 14
+    determinism |R|=1, m=4: contexts 662, occurring >=2 times 301, with >1 successor 233  -> testable contexts 301, consistent with |R|=1: 68
+    determinism |R|=1, m=8: contexts 1566, occurring >=2 times 114, with >1 successor 57  -> testable contexts 114, consistent with |R|=1: 57
+  series sign(dr_t)
+    m=1: I(X_t+1 ; X_t-1 | window_1, b, phi)  N=1734 G2=66.7 df=41 p_chi2=0.00683 p_perm=0.0664 CMI_plugin=0.0192   | inside-week windows only: N=937 G2=36.3 df=27 p=0.109
+    m=2: I(X_t+1 ; X_t-2 | window_2, b, phi)  N=1728 G2=100.1 df=67 p_chi2=0.0055 p_perm=0.289 CMI_plugin=0.0289   | inside-week windows only: N=142 G2=25.4 df=14 p=0.0311
+    m=3: I(X_t+1 ; X_t-3 | window_3, b, phi)  N=1722 G2=130.4 df=86 p_chi2=0.00143 p_perm=0.236 CMI_plugin=0.0379   | inside-week windows only: N=0 G2=0.0 df=0 p=nan
+    m=4: I(X_t+1 ; X_t-4 | window_4, b, phi)  N=1716 G2=204.5 df=112 p_chi2=2.23e-07 p_perm=0.00997 CMI_plugin=0.0596   | inside-week windows only: N=0 G2=0.0 df=0 p=nan
+    determinism |R|=1, m=1: contexts 56, occurring >=2 times 46, with >1 successor 44  -> testable contexts 46, consistent with |R|=1: 2
+    determinism |R|=1, m=2: contexts 99, occurring >=2 times 80, with >1 successor 72  -> testable contexts 80, consistent with |R|=1: 8
+    determinism |R|=1, m=4: contexts 271, occurring >=2 times 182, with >1 successor 139  -> testable contexts 182, consistent with |R|=1: 43
+    determinism |R|=1, m=8: contexts 971, occurring >=2 times 343, with >1 successor 203  -> testable contexts 343, consistent with |R|=1: 140
+
+=== R10 structural note: raw-value windows
+  m=1: windows 1749, distinct 1749, max multiplicity 1
+  m=2: windows 1748, distinct 1748, max multiplicity 1
+  m=3: windows 1747, distinct 1747, max multiplicity 1
+
+=== R29-R32  partial-chain / regime-active CMI: Z_t = h_t (gap), A = seam steps
+  m=1 t in A (seam): N=798 G2=19.2 df=18 p_chi2=0.381 p_perm=0.415 CMI_plugin=0.0120
+  m=1 t not in A: N=942 G2=28.2 df=18 p_chi2=0.0597 p_perm=0.123 CMI_plugin=0.0149
+  m=2 t in A (seam): N=796 G2=49.8 df=54 p_chi2=0.636 p_perm=0.821 CMI_plugin=0.0313
+  m=2 t not in A: N=938 G2=61.2 df=44 p_chi2=0.044 p_perm=0.0631 CMI_plugin=0.0326
+
+done

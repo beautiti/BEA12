@@ -1,0 +1,1094 @@
+{
+ "formulas": [
+  {
+   "id": "F01",
+   "verbatim": "\\(x_{t+1} = F(x_t, u_t)\\) או \\(s' = \\delta(s, \\sigma)\\)",
+   "key_sha256": "97609f92d874a469ed3e315ebcf10181036eb2d2b7015fc1c97363e4df4f9142",
+   "atoms": [
+    "F01.a1",
+    "F01.a2"
+   ]
+  },
+  {
+   "id": "F02",
+   "verbatim": "\\(\\frac{dx}{dt} = f(x(t)), \\quad x(t_0) = x_0\\)",
+   "key_sha256": "3d0934e2a544720ad622b7ef7c6408a7d78fc98c3af22c4749e61e73525f833d",
+   "atoms": [
+    "F02.a1",
+    "F02.a2"
+   ]
+  },
+  {
+   "id": "F03",
+   "verbatim": "\\(x_{t+1} = \\arg\\min_{c \\in M_t} \\Phi(c, x_t, t)\\)",
+   "key_sha256": "17cd911ed41a1d544627e47e003e25c176e4119781f2b11e576dbe108872d80c",
+   "atoms": [
+    "F03.a1"
+   ]
+  },
+  {
+   "id": "F04",
+   "verbatim": "\\(s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K\\)",
+   "key_sha256": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+   "atoms": [
+    "F04.a1"
+   ]
+  },
+  {
+   "id": "F05",
+   "verbatim": "\\(s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K\\)",
+   "key_sha256": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+   "atoms": [
+    "F05.a1"
+   ]
+  },
+  {
+   "id": "F06",
+   "verbatim": "\\(s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K\\)",
+   "key_sha256": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+   "atoms": [
+    "F06.a1"
+   ]
+  },
+  {
+   "id": "F07",
+   "verbatim": "\\(g(s, c) = \\begin{cases} g_1(s) & \\text{if } P(s, c) \\\\ g_2(s) & \\text{if } \\neg P(s, c) \\end{cases}\\)",
+   "key_sha256": "d2ee6e55ef70ebe8712f644ab441bca365b085285557dc647c73abddbf27c056",
+   "atoms": [
+    "F07.a1"
+   ]
+  },
+  {
+   "id": "F08",
+   "verbatim": "\\(\\forall x \\in X, \\forall y_1, y_2 \\in Y : \\big(y_1 = f(x) \\land y_2 = f(x)\\big) \\implies y_1 = y_2\\)",
+   "key_sha256": "e4c759e0775e9435f28b53f636e362b9eaad8595eabe68da9b26798f7a6dbf56",
+   "atoms": [
+    "F08.a1"
+   ]
+  },
+  {
+   "id": "F09",
+   "verbatim": "\\(\\delta : S \\times \\Sigma \\to S, \\quad s' = \\delta(s, \\sigma)\\)",
+   "key_sha256": "55145b4bffd08dd2806b3156d2d53f3bbfacde6bc4318e9c7053b89ead62e2e4",
+   "atoms": [
+    "F09.a1",
+    "F09.a2"
+   ]
+  },
+  {
+   "id": "F10",
+   "verbatim": "\\(\\delta : S \\times \\Sigma \\to \\mathcal{P}(S)\\) / \\(P(s' \\mid s) = \\mathbb{P}(S_{t+1} = s' \\mid S_t = s)\\)",
+   "key_sha256": "cea26b1687229f348a577f6bba7fdfed63a6eb383e00c689ab656e0a261cbb53",
+   "atoms": [
+    "F10.a1",
+    "F10.a2"
+   ]
+  },
+  {
+   "id": "F11",
+   "verbatim": "\\(y = f(x)\\)",
+   "key_sha256": "95179649da7609d60c338fc9f599da963470a0581ede7dd26647eb6e126cf3d3",
+   "atoms": [
+    "F11.a1"
+   ]
+  },
+  {
+   "id": "F12",
+   "verbatim": "\\(x_{t+1} = F(x_t, u_t)\\)",
+   "key_sha256": "0c7c23aae23a2e0e008729ad80e77b55f0e88ad7a1b8adcdb7c694a5deeb9c59",
+   "atoms": [
+    "F12.a1"
+   ]
+  },
+  {
+   "id": "F13",
+   "verbatim": "\\(\\frac{dx}{dt} = f(x(t)), \\quad x(t_0) = x_0\\)",
+   "key_sha256": "3d0934e2a544720ad622b7ef7c6408a7d78fc98c3af22c4749e61e73525f833d",
+   "atoms": [
+    "F13.a1",
+    "F13.a2"
+   ]
+  },
+  {
+   "id": "F14",
+   "verbatim": "\\(x_{t+1} = \\arg\\min_{c \\in M_t} \\Phi(c, x_t, t)\\)",
+   "key_sha256": "17cd911ed41a1d544627e47e003e25c176e4119781f2b11e576dbe108872d80c",
+   "atoms": [
+    "F14.a1"
+   ]
+  }
+ ],
+ "atoms": [
+  {
+   "id": "F01.a1",
+   "formula": "F01",
+   "latex": "x_{t+1} = F(x_t, u_t)",
+   "key_sha256": "8758011ac0188a79ee176db1a2c1136731263f92258bb34f67bd4341079b9255",
+   "tokenized": "x_{t+1} = F(x_t, u_t)"
+  },
+  {
+   "id": "F01.a2",
+   "formula": "F01",
+   "latex": "s' = \\delta(s, \\sigma)",
+   "key_sha256": "b696ae7d128209d211e7f9ba15c216f6fb70efc505aab5bc49ea88e8c37feae2",
+   "tokenized": "s' = δ(s, σ)"
+  },
+  {
+   "id": "F02.a1",
+   "formula": "F02",
+   "latex": "\\frac{dx}{dt} = f(x(t))",
+   "key_sha256": "e7cbe8fb77bd6af4e4a9b852d53db9bc715571c44dc5ad29f28437998f7cfc7e",
+   "tokenized": "ⅆ/ⅆt x  = f(x(t))"
+  },
+  {
+   "id": "F02.a2",
+   "formula": "F02",
+   "latex": "x(t_0) = x_0",
+   "key_sha256": "0fb985180fbeb8ed0c45b64e72748ffddd9c6ba8a7a6d9ddc7eeac4a1ecbfe7c",
+   "tokenized": "x(t_0) = x_0"
+  },
+  {
+   "id": "F03.a1",
+   "formula": "F03",
+   "latex": "x_{t+1} = \\arg\\min_{c \\in M_t} \\Phi(c, x_t, t)",
+   "key_sha256": "251ab58797470065b5809435a3931e70afa773211b03b8d8023c97572fbc1518",
+   "tokenized": "x_{t+1} =  argmin[ c ∈ M_t ]  Φ(c, x_t, t)"
+  },
+  {
+   "id": "F04.a1",
+   "formula": "F04",
+   "latex": "s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K",
+   "key_sha256": "6eb71538a66417087d29d971500afabde74dcca0971e7bcf1749b9e69de2e4a6",
+   "tokenized": "s_{t+1} =  (s_t + Δ(s_t) )  mod  K"
+  },
+  {
+   "id": "F05.a1",
+   "formula": "F05",
+   "latex": "s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K",
+   "key_sha256": "6eb71538a66417087d29d971500afabde74dcca0971e7bcf1749b9e69de2e4a6",
+   "tokenized": "s_{t+1} =  (s_t + Δ(s_t) )  mod  K"
+  },
+  {
+   "id": "F06.a1",
+   "formula": "F06",
+   "latex": "s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K",
+   "key_sha256": "6eb71538a66417087d29d971500afabde74dcca0971e7bcf1749b9e69de2e4a6",
+   "tokenized": "s_{t+1} =  (s_t + Δ(s_t) )  mod  K"
+  },
+  {
+   "id": "F07.a1",
+   "formula": "F07",
+   "latex": "g(s, c) = \\begin{cases} g_1(s) & \\text{if } P(s, c) \\\\ g_2(s) & \\text{if } \\neg P(s, c) \\end{cases}",
+   "key_sha256": "52c01b6ed66104c416f7a6d52d512e53e3fd26ccdaa4c7c7dfbf151e45bf6ca1",
+   "tokenized": "g(s, c) =  {  g_1(s)    if  P(s, c)  ;  g_2(s)    if   ¬  P(s, c)  }"
+  },
+  {
+   "id": "F08.a1",
+   "formula": "F08",
+   "latex": "\\forall x \\in X, \\forall y_1, y_2 \\in Y : \\big(y_1 = f(x) \\land y_2 = f(x)\\big) \\implies y_1 = y_2",
+   "key_sha256": "7264694f923477a0bbc9c21deac926589c60bf9acce3e7f47d8f7f0814216269",
+   "tokenized": "∀  x  ∈  X,  ∀  y_1, y_2  ∈  Y :  (y_1 = f(x)  ∧  y_2 = f(x) )  ⇒  y_1 = y_2"
+  },
+  {
+   "id": "F09.a1",
+   "formula": "F09",
+   "latex": "\\delta : S \\times \\Sigma \\to S",
+   "key_sha256": "1aae52a5bafd7bc81c3173bf1b76dcf47268f6ad0bb27eacb0accc0aab90cd3d",
+   "tokenized": "δ : S  ×  Σ  →  S"
+  },
+  {
+   "id": "F09.a2",
+   "formula": "F09",
+   "latex": "s' = \\delta(s, \\sigma)",
+   "key_sha256": "b696ae7d128209d211e7f9ba15c216f6fb70efc505aab5bc49ea88e8c37feae2",
+   "tokenized": "s' = δ(s, σ)"
+  },
+  {
+   "id": "F10.a1",
+   "formula": "F10",
+   "latex": "\\delta : S \\times \\Sigma \\to \\mathcal{P}(S)",
+   "key_sha256": "ee73d494e24666030bf1baafe8308bc2d830c397446d3a890167b55007cfa26f",
+   "tokenized": "δ : S  ×  Σ  →  𝒫(S)"
+  },
+  {
+   "id": "F10.a2",
+   "formula": "F10",
+   "latex": "P(s' \\mid s) = \\mathbb{P}(S_{t+1} = s' \\mid S_t = s)",
+   "key_sha256": "816b7cd9c98bbf6266d6c0e01677bf499321add0b358225085b17ae9ff3e0633",
+   "tokenized": "P(s'  |  s) = ℙ(S_{t+1} = s'  |  S_t = s)"
+  },
+  {
+   "id": "F11.a1",
+   "formula": "F11",
+   "latex": "y = f(x)",
+   "key_sha256": "2230f48d01c0ee517d15687d6a3842a7d33afe62cf54ced542421b6faf8ef754",
+   "tokenized": "y = f(x)"
+  },
+  {
+   "id": "F12.a1",
+   "formula": "F12",
+   "latex": "x_{t+1} = F(x_t, u_t)",
+   "key_sha256": "8758011ac0188a79ee176db1a2c1136731263f92258bb34f67bd4341079b9255",
+   "tokenized": "x_{t+1} = F(x_t, u_t)"
+  },
+  {
+   "id": "F13.a1",
+   "formula": "F13",
+   "latex": "\\frac{dx}{dt} = f(x(t))",
+   "key_sha256": "e7cbe8fb77bd6af4e4a9b852d53db9bc715571c44dc5ad29f28437998f7cfc7e",
+   "tokenized": "ⅆ/ⅆt x  = f(x(t))"
+  },
+  {
+   "id": "F13.a2",
+   "formula": "F13",
+   "latex": "x(t_0) = x_0",
+   "key_sha256": "0fb985180fbeb8ed0c45b64e72748ffddd9c6ba8a7a6d9ddc7eeac4a1ecbfe7c",
+   "tokenized": "x(t_0) = x_0"
+  },
+  {
+   "id": "F14.a1",
+   "formula": "F14",
+   "latex": "x_{t+1} = \\arg\\min_{c \\in M_t} \\Phi(c, x_t, t)",
+   "key_sha256": "251ab58797470065b5809435a3931e70afa773211b03b8d8023c97572fbc1518",
+   "tokenized": "x_{t+1} =  argmin[ c ∈ M_t ]  Φ(c, x_t, t)"
+  }
+ ],
+ "tokens": [
+  {
+   "id": "F01.a1.t1",
+   "atom": "F01.a1",
+   "formula": "F01",
+   "token": "x_{t+1}",
+   "base": "x"
+  },
+  {
+   "id": "F01.a1.t2",
+   "atom": "F01.a1",
+   "formula": "F01",
+   "token": "F",
+   "base": "F"
+  },
+  {
+   "id": "F01.a1.t3",
+   "atom": "F01.a1",
+   "formula": "F01",
+   "token": "x_t",
+   "base": "x"
+  },
+  {
+   "id": "F01.a1.t4",
+   "atom": "F01.a1",
+   "formula": "F01",
+   "token": "u_t",
+   "base": "u"
+  },
+  {
+   "id": "F01.a2.t1",
+   "atom": "F01.a2",
+   "formula": "F01",
+   "token": "s'",
+   "base": "s"
+  },
+  {
+   "id": "F01.a2.t2",
+   "atom": "F01.a2",
+   "formula": "F01",
+   "token": "δ",
+   "base": "δ"
+  },
+  {
+   "id": "F01.a2.t3",
+   "atom": "F01.a2",
+   "formula": "F01",
+   "token": "s",
+   "base": "s"
+  },
+  {
+   "id": "F01.a2.t4",
+   "atom": "F01.a2",
+   "formula": "F01",
+   "token": "σ",
+   "base": "σ"
+  },
+  {
+   "id": "F02.a1.t1",
+   "atom": "F02.a1",
+   "formula": "F02",
+   "token": "t",
+   "base": "t"
+  },
+  {
+   "id": "F02.a1.t2",
+   "atom": "F02.a1",
+   "formula": "F02",
+   "token": "x",
+   "base": "x"
+  },
+  {
+   "id": "F02.a1.t3",
+   "atom": "F02.a1",
+   "formula": "F02",
+   "token": "f",
+   "base": "f"
+  },
+  {
+   "id": "F02.a1.t4",
+   "atom": "F02.a1",
+   "formula": "F02",
+   "token": "x",
+   "base": "x"
+  },
+  {
+   "id": "F02.a1.t5",
+   "atom": "F02.a1",
+   "formula": "F02",
+   "token": "t",
+   "base": "t"
+  },
+  {
+   "id": "F02.a2.t1",
+   "atom": "F02.a2",
+   "formula": "F02",
+   "token": "x",
+   "base": "x"
+  },
+  {
+   "id": "F02.a2.t2",
+   "atom": "F02.a2",
+   "formula": "F02",
+   "token": "t_0",
+   "base": "t"
+  },
+  {
+   "id": "F02.a2.t3",
+   "atom": "F02.a2",
+   "formula": "F02",
+   "token": "x_0",
+   "base": "x"
+  },
+  {
+   "id": "F03.a1.t1",
+   "atom": "F03.a1",
+   "formula": "F03",
+   "token": "x_{t+1}",
+   "base": "x"
+  },
+  {
+   "id": "F03.a1.t2",
+   "atom": "F03.a1",
+   "formula": "F03",
+   "token": "c",
+   "base": "c"
+  },
+  {
+   "id": "F03.a1.t3",
+   "atom": "F03.a1",
+   "formula": "F03",
+   "token": "M_t",
+   "base": "M"
+  },
+  {
+   "id": "F03.a1.t4",
+   "atom": "F03.a1",
+   "formula": "F03",
+   "token": "Φ",
+   "base": "Φ"
+  },
+  {
+   "id": "F03.a1.t5",
+   "atom": "F03.a1",
+   "formula": "F03",
+   "token": "c",
+   "base": "c"
+  },
+  {
+   "id": "F03.a1.t6",
+   "atom": "F03.a1",
+   "formula": "F03",
+   "token": "x_t",
+   "base": "x"
+  },
+  {
+   "id": "F03.a1.t7",
+   "atom": "F03.a1",
+   "formula": "F03",
+   "token": "t",
+   "base": "t"
+  },
+  {
+   "id": "F04.a1.t1",
+   "atom": "F04.a1",
+   "formula": "F04",
+   "token": "s_{t+1}",
+   "base": "s"
+  },
+  {
+   "id": "F04.a1.t2",
+   "atom": "F04.a1",
+   "formula": "F04",
+   "token": "s_t",
+   "base": "s"
+  },
+  {
+   "id": "F04.a1.t3",
+   "atom": "F04.a1",
+   "formula": "F04",
+   "token": "Δ",
+   "base": "Δ"
+  },
+  {
+   "id": "F04.a1.t4",
+   "atom": "F04.a1",
+   "formula": "F04",
+   "token": "s_t",
+   "base": "s"
+  },
+  {
+   "id": "F04.a1.t5",
+   "atom": "F04.a1",
+   "formula": "F04",
+   "token": "K",
+   "base": "K"
+  },
+  {
+   "id": "F05.a1.t1",
+   "atom": "F05.a1",
+   "formula": "F05",
+   "token": "s_{t+1}",
+   "base": "s"
+  },
+  {
+   "id": "F05.a1.t2",
+   "atom": "F05.a1",
+   "formula": "F05",
+   "token": "s_t",
+   "base": "s"
+  },
+  {
+   "id": "F05.a1.t3",
+   "atom": "F05.a1",
+   "formula": "F05",
+   "token": "Δ",
+   "base": "Δ"
+  },
+  {
+   "id": "F05.a1.t4",
+   "atom": "F05.a1",
+   "formula": "F05",
+   "token": "s_t",
+   "base": "s"
+  },
+  {
+   "id": "F05.a1.t5",
+   "atom": "F05.a1",
+   "formula": "F05",
+   "token": "K",
+   "base": "K"
+  },
+  {
+   "id": "F06.a1.t1",
+   "atom": "F06.a1",
+   "formula": "F06",
+   "token": "s_{t+1}",
+   "base": "s"
+  },
+  {
+   "id": "F06.a1.t2",
+   "atom": "F06.a1",
+   "formula": "F06",
+   "token": "s_t",
+   "base": "s"
+  },
+  {
+   "id": "F06.a1.t3",
+   "atom": "F06.a1",
+   "formula": "F06",
+   "token": "Δ",
+   "base": "Δ"
+  },
+  {
+   "id": "F06.a1.t4",
+   "atom": "F06.a1",
+   "formula": "F06",
+   "token": "s_t",
+   "base": "s"
+  },
+  {
+   "id": "F06.a1.t5",
+   "atom": "F06.a1",
+   "formula": "F06",
+   "token": "K",
+   "base": "K"
+  },
+  {
+   "id": "F07.a1.t1",
+   "atom": "F07.a1",
+   "formula": "F07",
+   "token": "g",
+   "base": "g"
+  },
+  {
+   "id": "F07.a1.t2",
+   "atom": "F07.a1",
+   "formula": "F07",
+   "token": "s",
+   "base": "s"
+  },
+  {
+   "id": "F07.a1.t3",
+   "atom": "F07.a1",
+   "formula": "F07",
+   "token": "c",
+   "base": "c"
+  },
+  {
+   "id": "F07.a1.t4",
+   "atom": "F07.a1",
+   "formula": "F07",
+   "token": "g_1",
+   "base": "g"
+  },
+  {
+   "id": "F07.a1.t5",
+   "atom": "F07.a1",
+   "formula": "F07",
+   "token": "s",
+   "base": "s"
+  },
+  {
+   "id": "F07.a1.t6",
+   "atom": "F07.a1",
+   "formula": "F07",
+   "token": "P",
+   "base": "P"
+  },
+  {
+   "id": "F07.a1.t7",
+   "atom": "F07.a1",
+   "formula": "F07",
+   "token": "s",
+   "base": "s"
+  },
+  {
+   "id": "F07.a1.t8",
+   "atom": "F07.a1",
+   "formula": "F07",
+   "token": "c",
+   "base": "c"
+  },
+  {
+   "id": "F07.a1.t9",
+   "atom": "F07.a1",
+   "formula": "F07",
+   "token": "g_2",
+   "base": "g"
+  },
+  {
+   "id": "F07.a1.t10",
+   "atom": "F07.a1",
+   "formula": "F07",
+   "token": "s",
+   "base": "s"
+  },
+  {
+   "id": "F07.a1.t11",
+   "atom": "F07.a1",
+   "formula": "F07",
+   "token": "P",
+   "base": "P"
+  },
+  {
+   "id": "F07.a1.t12",
+   "atom": "F07.a1",
+   "formula": "F07",
+   "token": "s",
+   "base": "s"
+  },
+  {
+   "id": "F07.a1.t13",
+   "atom": "F07.a1",
+   "formula": "F07",
+   "token": "c",
+   "base": "c"
+  },
+  {
+   "id": "F08.a1.t1",
+   "atom": "F08.a1",
+   "formula": "F08",
+   "token": "x",
+   "base": "x"
+  },
+  {
+   "id": "F08.a1.t2",
+   "atom": "F08.a1",
+   "formula": "F08",
+   "token": "X",
+   "base": "X"
+  },
+  {
+   "id": "F08.a1.t3",
+   "atom": "F08.a1",
+   "formula": "F08",
+   "token": "y_1",
+   "base": "y"
+  },
+  {
+   "id": "F08.a1.t4",
+   "atom": "F08.a1",
+   "formula": "F08",
+   "token": "y_2",
+   "base": "y"
+  },
+  {
+   "id": "F08.a1.t5",
+   "atom": "F08.a1",
+   "formula": "F08",
+   "token": "Y",
+   "base": "Y"
+  },
+  {
+   "id": "F08.a1.t6",
+   "atom": "F08.a1",
+   "formula": "F08",
+   "token": "y_1",
+   "base": "y"
+  },
+  {
+   "id": "F08.a1.t7",
+   "atom": "F08.a1",
+   "formula": "F08",
+   "token": "f",
+   "base": "f"
+  },
+  {
+   "id": "F08.a1.t8",
+   "atom": "F08.a1",
+   "formula": "F08",
+   "token": "x",
+   "base": "x"
+  },
+  {
+   "id": "F08.a1.t9",
+   "atom": "F08.a1",
+   "formula": "F08",
+   "token": "y_2",
+   "base": "y"
+  },
+  {
+   "id": "F08.a1.t10",
+   "atom": "F08.a1",
+   "formula": "F08",
+   "token": "f",
+   "base": "f"
+  },
+  {
+   "id": "F08.a1.t11",
+   "atom": "F08.a1",
+   "formula": "F08",
+   "token": "x",
+   "base": "x"
+  },
+  {
+   "id": "F08.a1.t12",
+   "atom": "F08.a1",
+   "formula": "F08",
+   "token": "y_1",
+   "base": "y"
+  },
+  {
+   "id": "F08.a1.t13",
+   "atom": "F08.a1",
+   "formula": "F08",
+   "token": "y_2",
+   "base": "y"
+  },
+  {
+   "id": "F09.a1.t1",
+   "atom": "F09.a1",
+   "formula": "F09",
+   "token": "δ",
+   "base": "δ"
+  },
+  {
+   "id": "F09.a1.t2",
+   "atom": "F09.a1",
+   "formula": "F09",
+   "token": "S",
+   "base": "S"
+  },
+  {
+   "id": "F09.a1.t3",
+   "atom": "F09.a1",
+   "formula": "F09",
+   "token": "Σ",
+   "base": "Σ"
+  },
+  {
+   "id": "F09.a1.t4",
+   "atom": "F09.a1",
+   "formula": "F09",
+   "token": "S",
+   "base": "S"
+  },
+  {
+   "id": "F09.a2.t1",
+   "atom": "F09.a2",
+   "formula": "F09",
+   "token": "s'",
+   "base": "s"
+  },
+  {
+   "id": "F09.a2.t2",
+   "atom": "F09.a2",
+   "formula": "F09",
+   "token": "δ",
+   "base": "δ"
+  },
+  {
+   "id": "F09.a2.t3",
+   "atom": "F09.a2",
+   "formula": "F09",
+   "token": "s",
+   "base": "s"
+  },
+  {
+   "id": "F09.a2.t4",
+   "atom": "F09.a2",
+   "formula": "F09",
+   "token": "σ",
+   "base": "σ"
+  },
+  {
+   "id": "F10.a1.t1",
+   "atom": "F10.a1",
+   "formula": "F10",
+   "token": "δ",
+   "base": "δ"
+  },
+  {
+   "id": "F10.a1.t2",
+   "atom": "F10.a1",
+   "formula": "F10",
+   "token": "S",
+   "base": "S"
+  },
+  {
+   "id": "F10.a1.t3",
+   "atom": "F10.a1",
+   "formula": "F10",
+   "token": "Σ",
+   "base": "Σ"
+  },
+  {
+   "id": "F10.a1.t4",
+   "atom": "F10.a1",
+   "formula": "F10",
+   "token": "𝒫",
+   "base": "𝒫"
+  },
+  {
+   "id": "F10.a1.t5",
+   "atom": "F10.a1",
+   "formula": "F10",
+   "token": "S",
+   "base": "S"
+  },
+  {
+   "id": "F10.a2.t1",
+   "atom": "F10.a2",
+   "formula": "F10",
+   "token": "P",
+   "base": "P"
+  },
+  {
+   "id": "F10.a2.t2",
+   "atom": "F10.a2",
+   "formula": "F10",
+   "token": "s'",
+   "base": "s"
+  },
+  {
+   "id": "F10.a2.t3",
+   "atom": "F10.a2",
+   "formula": "F10",
+   "token": "s",
+   "base": "s"
+  },
+  {
+   "id": "F10.a2.t4",
+   "atom": "F10.a2",
+   "formula": "F10",
+   "token": "ℙ",
+   "base": "ℙ"
+  },
+  {
+   "id": "F10.a2.t5",
+   "atom": "F10.a2",
+   "formula": "F10",
+   "token": "S_{t+1}",
+   "base": "S"
+  },
+  {
+   "id": "F10.a2.t6",
+   "atom": "F10.a2",
+   "formula": "F10",
+   "token": "s'",
+   "base": "s"
+  },
+  {
+   "id": "F10.a2.t7",
+   "atom": "F10.a2",
+   "formula": "F10",
+   "token": "S_t",
+   "base": "S"
+  },
+  {
+   "id": "F10.a2.t8",
+   "atom": "F10.a2",
+   "formula": "F10",
+   "token": "s",
+   "base": "s"
+  },
+  {
+   "id": "F11.a1.t1",
+   "atom": "F11.a1",
+   "formula": "F11",
+   "token": "y",
+   "base": "y"
+  },
+  {
+   "id": "F11.a1.t2",
+   "atom": "F11.a1",
+   "formula": "F11",
+   "token": "f",
+   "base": "f"
+  },
+  {
+   "id": "F11.a1.t3",
+   "atom": "F11.a1",
+   "formula": "F11",
+   "token": "x",
+   "base": "x"
+  },
+  {
+   "id": "F12.a1.t1",
+   "atom": "F12.a1",
+   "formula": "F12",
+   "token": "x_{t+1}",
+   "base": "x"
+  },
+  {
+   "id": "F12.a1.t2",
+   "atom": "F12.a1",
+   "formula": "F12",
+   "token": "F",
+   "base": "F"
+  },
+  {
+   "id": "F12.a1.t3",
+   "atom": "F12.a1",
+   "formula": "F12",
+   "token": "x_t",
+   "base": "x"
+  },
+  {
+   "id": "F12.a1.t4",
+   "atom": "F12.a1",
+   "formula": "F12",
+   "token": "u_t",
+   "base": "u"
+  },
+  {
+   "id": "F13.a1.t1",
+   "atom": "F13.a1",
+   "formula": "F13",
+   "token": "t",
+   "base": "t"
+  },
+  {
+   "id": "F13.a1.t2",
+   "atom": "F13.a1",
+   "formula": "F13",
+   "token": "x",
+   "base": "x"
+  },
+  {
+   "id": "F13.a1.t3",
+   "atom": "F13.a1",
+   "formula": "F13",
+   "token": "f",
+   "base": "f"
+  },
+  {
+   "id": "F13.a1.t4",
+   "atom": "F13.a1",
+   "formula": "F13",
+   "token": "x",
+   "base": "x"
+  },
+  {
+   "id": "F13.a1.t5",
+   "atom": "F13.a1",
+   "formula": "F13",
+   "token": "t",
+   "base": "t"
+  },
+  {
+   "id": "F13.a2.t1",
+   "atom": "F13.a2",
+   "formula": "F13",
+   "token": "x",
+   "base": "x"
+  },
+  {
+   "id": "F13.a2.t2",
+   "atom": "F13.a2",
+   "formula": "F13",
+   "token": "t_0",
+   "base": "t"
+  },
+  {
+   "id": "F13.a2.t3",
+   "atom": "F13.a2",
+   "formula": "F13",
+   "token": "x_0",
+   "base": "x"
+  },
+  {
+   "id": "F14.a1.t1",
+   "atom": "F14.a1",
+   "formula": "F14",
+   "token": "x_{t+1}",
+   "base": "x"
+  },
+  {
+   "id": "F14.a1.t2",
+   "atom": "F14.a1",
+   "formula": "F14",
+   "token": "c",
+   "base": "c"
+  },
+  {
+   "id": "F14.a1.t3",
+   "atom": "F14.a1",
+   "formula": "F14",
+   "token": "M_t",
+   "base": "M"
+  },
+  {
+   "id": "F14.a1.t4",
+   "atom": "F14.a1",
+   "formula": "F14",
+   "token": "Φ",
+   "base": "Φ"
+  },
+  {
+   "id": "F14.a1.t5",
+   "atom": "F14.a1",
+   "formula": "F14",
+   "token": "c",
+   "base": "c"
+  },
+  {
+   "id": "F14.a1.t6",
+   "atom": "F14.a1",
+   "formula": "F14",
+   "token": "x_t",
+   "base": "x"
+  },
+  {
+   "id": "F14.a1.t7",
+   "atom": "F14.a1",
+   "formula": "F14",
+   "token": "t",
+   "base": "t"
+  }
+ ],
+ "groups": {
+  "formulas": [
+   [
+    "F02",
+    "F13"
+   ],
+   [
+    "F03",
+    "F14"
+   ],
+   [
+    "F04",
+    "F05",
+    "F06"
+   ]
+  ],
+  "atoms": [
+   [
+    "F01.a1",
+    "F12.a1"
+   ],
+   [
+    "F01.a2",
+    "F09.a2"
+   ],
+   [
+    "F02.a1",
+    "F13.a1"
+   ],
+   [
+    "F02.a2",
+    "F13.a2"
+   ],
+   [
+    "F03.a1",
+    "F14.a1"
+   ],
+   [
+    "F04.a1",
+    "F05.a1",
+    "F06.a1"
+   ]
+  ]
+ },
+ "distinct_tokens": [
+  "F",
+  "K",
+  "M_t",
+  "P",
+  "S",
+  "S_t",
+  "S_{t+1}",
+  "X",
+  "Y",
+  "c",
+  "f",
+  "g",
+  "g_1",
+  "g_2",
+  "s",
+  "s'",
+  "s_t",
+  "s_{t+1}",
+  "t",
+  "t_0",
+  "u_t",
+  "x",
+  "x_0",
+  "x_t",
+  "x_{t+1}",
+  "y",
+  "y_1",
+  "y_2",
+  "Δ",
+  "Σ",
+  "Φ",
+  "δ",
+  "σ",
+  "ℙ",
+  "𝒫"
+ ],
+ "n": {
+  "formulas": 14,
+  "atoms": 19,
+  "token_occurrences": 107,
+  "distinct_tokens": 35
+ }
+}

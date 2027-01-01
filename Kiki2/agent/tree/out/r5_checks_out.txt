@@ -1,0 +1,11 @@
+input sha256 fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e
+S3 records 521 ; id == 100*yy + ord : 521 of 521
+Jan-1 events between consecutive annual-period records: 31
+repeated (x,C) states in all 4558 records: 1
+  id 8151 date 1981-12-22 seg S3 yy 81 ord 51 x (4, 7, 19, 28, 31, 32) C 18
+  id 8152 date 1981-12-29 seg S3 yy 81 ord 52 x (4, 7, 19, 28, 31, 32) C 18
+  transition id 8151 -> id 8152 : h=7 weekday Tue->Tue Jan-1 event (A1b counter reset)=False ; ord 51 -> 52
+  transition id 8152 -> id 8201 : h=7 weekday Tue->Tue Jan-1 event (A1b counter reset)=True ; ord 52 -> 1
+repeated full states (x, C, counter) in all records: 0
+(x,C)+input contexts 4547 ; contexts with more than one successor (splits): 0
+same, input without the Jan-1 flag: contexts with more than one successor: 1

@@ -1,0 +1,560 @@
+{
+ "host": {
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "system": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+ },
+ "runs": [
+  {
+   "tag": "lrsgmp_H7_to_V",
+   "command": [
+    "lrsgmp",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/inputs/H7.ine",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/outputs/lrsgmp_H7_to_V.out"
+   ],
+   "cwd": ".",
+   "start_utc": "2026-12-21T18:02:10.146143Z",
+   "end_utc": "2026-12-21T18:02:10.695732Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/inputs/H7.ine": "bf116a7e39e472be9e674c4289f177c87de1f5f1adca60e62c8fcfa586fc7f7f"
+   },
+   "outputs_sha256": {
+    "engines/outputs/lrsgmp_H7_to_V.out": "9357c674fd0da64fb3d769a6e698c50c10a25c474bc4252116aa2f904ff6a87d",
+    "engines/outputs/lrsgmp_H7_to_V.stdout.txt": "0869317db48ec71e2cd40e29a7db80fcc8ff86b770544152d24636bd15e54433",
+    "engines/outputs/lrsgmp_H7_to_V.stderr.txt": "2fe0b48fdf448a6c9c5138daaad4446e8686f50eb34dd1f89815e4ca3d0987df"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "lrsgmp_V7_to_H",
+   "command": [
+    "lrsgmp",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/inputs/V7.ext",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/outputs/lrsgmp_V7_to_H.out"
+   ],
+   "cwd": ".",
+   "start_utc": "2026-12-21T18:02:10.696154Z",
+   "end_utc": "2026-12-21T18:02:10.874324Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/inputs/V7.ext": "711701ae3fbbe2208c1fc475bb3f25234e612a6b7c10795a8af05f92729f319d"
+   },
+   "outputs_sha256": {
+    "engines/outputs/lrsgmp_V7_to_H.out": "b934f3b9c3958cbb981307cfa1146f6e578fcf17f3ddb1d5c8cbb20db396d558",
+    "engines/outputs/lrsgmp_V7_to_H.stdout.txt": "ea3b5f0cb1159ad5b74f552ae44e72eb0238e23394ea8c5bae543250c84d375a",
+    "engines/outputs/lrsgmp_V7_to_H.stderr.txt": "21e622b311c0630924dda73363008f57cdc35b1f026328c0150a150b87760457"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "lrsgmp_V7_volume",
+   "command": [
+    "lrsgmp",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/inputs/V7_volume.ext",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/outputs/lrsgmp_V7_volume.out"
+   ],
+   "cwd": ".",
+   "start_utc": "2026-12-21T18:02:10.874654Z",
+   "end_utc": "2026-12-21T18:02:11.054454Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/inputs/V7_volume.ext": "7e0ffe036048d606c426067874ef81a9858eab8e90c2f6937ea0bf5dbed4bbed"
+   },
+   "outputs_sha256": {
+    "engines/outputs/lrsgmp_V7_volume.out": "d05e7480216a7c7b84f292611cadb295c2ec4f7c453922fc8ddd80a89a490f70",
+    "engines/outputs/lrsgmp_V7_volume.stdout.txt": "7548c7f9c2a78d8e94f2f7c09f077d2b4ea33efc99b9fbef3712beafb46b2407",
+    "engines/outputs/lrsgmp_V7_volume.stderr.txt": "fe4a0ac628a2514de4c3eeed727aa8b04e6fd92fac5c997666e01d837d23ca9e"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "lrsgmp_H8_with_equality",
+   "command": [
+    "lrsgmp",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/inputs/H8_with_equality.ine",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/outputs/lrsgmp_H8_with_equality.out"
+   ],
+   "cwd": ".",
+   "start_utc": "2026-12-21T18:02:11.054769Z",
+   "end_utc": "2026-12-21T18:02:11.519211Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/inputs/H8_with_equality.ine": "d2288e7b1d50aa29572380f2b36b51dc9b23ec7eb543c14a9cc7e4abdf0a2380"
+   },
+   "outputs_sha256": {
+    "engines/outputs/lrsgmp_H8_with_equality.out": "853bbd408f35f6e457ed4164a28b99588e7e1fae25b5a022197413d34e2ab212",
+    "engines/outputs/lrsgmp_H8_with_equality.stdout.txt": "2d47bffc522ac94d6528ecffdbe04088bd39d2d15815d91fa4dd69eeb8c7e026",
+    "engines/outputs/lrsgmp_H8_with_equality.stderr.txt": "43de769aaf591c52aff34c90c9c12e1723eb54e0f1caf2c5c61a8db8bbfd686e"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "lrsgmp_H8_without_equality",
+   "command": [
+    "lrsgmp",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/inputs/H8_without_equality.ine",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/outputs/lrsgmp_H8_without_equality.out"
+   ],
+   "cwd": ".",
+   "start_utc": "2026-12-21T18:02:11.519566Z",
+   "end_utc": "2026-12-21T18:02:12.044267Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/inputs/H8_without_equality.ine": "bdcf7fc8d8829bb4c5c9b5d200992714272fea83e85164b0d0b7235225e34205"
+   },
+   "outputs_sha256": {
+    "engines/outputs/lrsgmp_H8_without_equality.out": "9897484ac15b1688986acc0e14adbbb6f61238ca4f3b5d1ce9c8bf551a4c11b0",
+    "engines/outputs/lrsgmp_H8_without_equality.stdout.txt": "dd55aed8e363b98dbdb1ad819ce6f4542519ba9bf0d4e95cd67879c4085d61a9",
+    "engines/outputs/lrsgmp_H8_without_equality.stderr.txt": "d9f56d4246b88c783deab3dc4612b2fb080eecc0afbd1451fd43ab710b8a17a8"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "lrsgmp_P_theorem4",
+   "command": [
+    "lrsgmp",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/inputs/P_theorem4.ine",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/outputs/lrsgmp_P_theorem4.out"
+   ],
+   "cwd": ".",
+   "start_utc": "2026-12-21T18:02:12.044603Z",
+   "end_utc": "2026-12-21T18:02:12.056797Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/inputs/P_theorem4.ine": "d67e65b4e42772f46bb9f4d3f9d37d4359f02874e31c20ff238ab72bf3cb604d"
+   },
+   "outputs_sha256": {
+    "engines/outputs/lrsgmp_P_theorem4.out": "0970c0f7f0133ff5f5cdec6c109979e17777e3a60d82166ad70b256fe20d2a95",
+    "engines/outputs/lrsgmp_P_theorem4.stdout.txt": "026b3d936e8beb5d45d97aa50d400e62a519feae2b33563dfd68cf8b009845a0",
+    "engines/outputs/lrsgmp_P_theorem4.stderr.txt": "34793e89c5d2a6dc90a04c046a5ecbefe437fe5f7b48a5628b21efd809f26f31"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "lrs71hybrid_H7_to_V",
+   "command": [
+    "lrs",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/inputs/H7.ine",
+    "/home/user/Mor/certificate_convS_v2_run2/engines/outputs/lrs71hybrid_H7_to_V.out"
+   ],
+   "cwd": ".",
+   "start_utc": "2026-12-21T18:02:12.057099Z",
+   "end_utc": "2026-12-21T18:02:12.147553Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/inputs/H7.ine": "bf116a7e39e472be9e674c4289f177c87de1f5f1adca60e62c8fcfa586fc7f7f"
+   },
+   "outputs_sha256": {
+    "engines/outputs/lrs71hybrid_H7_to_V.out": "20d21b821b36fbf9dc39a2831966fe3c0aa9dde6856b3712590aeb0b6a0a5b72",
+    "engines/outputs/lrs71hybrid_H7_to_V.stdout.txt": "0253af7dba9781f4b07475c3747ac2ed493deba1902d5181b78564ff26405282",
+    "engines/outputs/lrs71hybrid_H7_to_V.stderr.txt": "47df6f8ce7554b25c977ce0c48398615c30961f1e23afa86b4b7aa2a31d41368"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "scddgmp_H7_to_V",
+   "command": [
+    "scdd_gmp",
+    "scddgmp_H7_to_V.ine"
+   ],
+   "cwd": "engines/outputs",
+   "start_utc": "2026-12-21T18:02:12.148179Z",
+   "end_utc": "2026-12-21T18:02:12.634165Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/outputs/scddgmp_H7_to_V.ine": "bf116a7e39e472be9e674c4289f177c87de1f5f1adca60e62c8fcfa586fc7f7f"
+   },
+   "outputs_sha256": {
+    "engines/outputs/scddgmp_H7_to_V.ead": "1c2cad74abe2898446610a3c5656823f0882c7bf0a291b383932e400bc154350",
+    "engines/outputs/scddgmp_H7_to_V.ecd": "8578ac8de7838663a4b7242becce681a1b0348b5d22ab1351104c81546f2ad2e",
+    "engines/outputs/scddgmp_H7_to_V.ext": "a41755bd22791732773d1d84a704a5e1b1889a59997410c26811f18fa4729d2a",
+    "engines/outputs/scddgmp_H7_to_V.iad": "410c0ff7d262fb7525f3b2c99249148191edbd81b947902b6ccfdb173b3b5d96",
+    "engines/outputs/scddgmp_H7_to_V.icd": "debd2eac3ab01603c4b9909708a8a87eb2b75f3d87e4fae77b69617c3029433e",
+    "engines/outputs/scddgmp_H7_to_V.stdout.txt": "9aa5536212427a06cb70855dc6fcdb91492b72847a3acfaccc795c4b4c4b093d",
+    "engines/outputs/scddgmp_H7_to_V.stderr.txt": "ac8a0af8a6e6eccd8e0ed221fc031ec4b1c5590c04359d8ff69066e1f99e9b5a"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "scddgmp_V7_to_H",
+   "command": [
+    "scdd_gmp",
+    "scddgmp_V7_to_H.ext"
+   ],
+   "cwd": "engines/outputs",
+   "start_utc": "2026-12-21T18:02:12.634988Z",
+   "end_utc": "2026-12-21T18:02:12.709902Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/outputs/scddgmp_V7_to_H.ext": "711701ae3fbbe2208c1fc475bb3f25234e612a6b7c10795a8af05f92729f319d"
+   },
+   "outputs_sha256": {
+    "engines/outputs/scddgmp_V7_to_H.ead": "871ee09c4192edd3947ccabe4dac16bf5fac0d6629b0ed84b954f38fb5926c1f",
+    "engines/outputs/scddgmp_V7_to_H.ecd": "c47fce7bf181e0829e3159de151c58556aba7bc0934a3e283cce11864dbdbd5b",
+    "engines/outputs/scddgmp_V7_to_H.iad": "609346d2c980fbcad562cf4bd60666b7f30d461006aaf8ebc4327789834cce79",
+    "engines/outputs/scddgmp_V7_to_H.icd": "aaa8d264c5f1df9ff56ab3f9ba1b01930ca672b8e2ff1016d67b271af2dfe6b5",
+    "engines/outputs/scddgmp_V7_to_H.ine": "9a57d505bd471dc8de43c8795e0d200c6ae26aa7c4725e5ab9414246188cebb9",
+    "engines/outputs/scddgmp_V7_to_H.stdout.txt": "08eb97ca282674d7601462e06f4c4ff343166f53d8e1a97d2d8a79c0824517ff",
+    "engines/outputs/scddgmp_V7_to_H.stderr.txt": "3c61bffc3ee2d0e9b54fb36e864b58ef89e5f3b1ad9a95f43068c453a1d29316"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "scddgmp_H8_with_equality",
+   "command": [
+    "scdd_gmp",
+    "scddgmp_H8_with_equality.ine"
+   ],
+   "cwd": "engines/outputs",
+   "start_utc": "2026-12-21T18:02:12.710560Z",
+   "end_utc": "2026-12-21T18:02:13.224180Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/outputs/scddgmp_H8_with_equality.ine": "d2288e7b1d50aa29572380f2b36b51dc9b23ec7eb543c14a9cc7e4abdf0a2380"
+   },
+   "outputs_sha256": {
+    "engines/outputs/scddgmp_H8_with_equality.ead": "1c2cad74abe2898446610a3c5656823f0882c7bf0a291b383932e400bc154350",
+    "engines/outputs/scddgmp_H8_with_equality.ecd": "d7db42acc153f2185ff95df7e6591b73dcc1669d4ab0e2c4368bcf174a216d0b",
+    "engines/outputs/scddgmp_H8_with_equality.ext": "4ef18205d07311ae3ba1c80e7bf2d36dcbc4c35a8b18e28d9781984f9114903d",
+    "engines/outputs/scddgmp_H8_with_equality.iad": "0e6c181672177b5f52e0bf2512c7cd09ee82ac7af4526b8a7dce67fe532a8457",
+    "engines/outputs/scddgmp_H8_with_equality.icd": "d3293e9fae4312ea58ff5d548452b7ef8da4cc5fe872537916eb85d47af539c4",
+    "engines/outputs/scddgmp_H8_with_equality.stdout.txt": "49ab052e83681ad23d466aa3e8f79417f51f13394b9d49b581edac56348525d1",
+    "engines/outputs/scddgmp_H8_with_equality.stderr.txt": "2a29dd30d9cad5c95a51ef67924b2329b3e42729461c576d64743f485cbfea91"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "scddgmp_P_theorem4",
+   "command": [
+    "scdd_gmp",
+    "scddgmp_P_theorem4.ine"
+   ],
+   "cwd": "engines/outputs",
+   "start_utc": "2026-12-21T18:02:13.224760Z",
+   "end_utc": "2026-12-21T18:02:13.248630Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/outputs/scddgmp_P_theorem4.ine": "d67e65b4e42772f46bb9f4d3f9d37d4359f02874e31c20ff238ab72bf3cb604d"
+   },
+   "outputs_sha256": {
+    "engines/outputs/scddgmp_P_theorem4.ead": "0bafcf2e4c0195233795ef43ba14a15c0b897608eefbf344205a468f418bb454",
+    "engines/outputs/scddgmp_P_theorem4.ecd": "c4e645854b231b231218b1336efb1eb9b1a233106bd7544f3c8794378443bddb",
+    "engines/outputs/scddgmp_P_theorem4.ext": "61606d847c15bbb8d3416933e55e7f9643981895fb3489600bfc7c037d0c0974",
+    "engines/outputs/scddgmp_P_theorem4.iad": "fb0af75fd9261ed6f16db0208809b5c666f40d78250fc0dcf8fb769ba699aa7d",
+    "engines/outputs/scddgmp_P_theorem4.icd": "6918131ac80308174e523bcd2cdae9718e81e46b8fd63352df5092e6c4306f04",
+    "engines/outputs/scddgmp_P_theorem4.stdout.txt": "6c9d00bc08993c738d7557b6e97812afea46ff51f06a567b4e2c67592be7dfe4",
+    "engines/outputs/scddgmp_P_theorem4.stderr.txt": "1cfd3de28e4526999c3de3f8eafb9101dba5e64daee7c8792a110d71898612bd"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "pycddlib_gmp",
+   "command": [
+    "python3",
+    "-I",
+    "engines/run_engines.py",
+    "(cdd.gmp calls: polyhedron_from_matrix, copy_generators, copy_inequalities, copy_adjacency, copy_incidence, matrix_canonicalize)"
+   ],
+   "cwd": ".",
+   "start_utc": "2026-12-21T18:02:13.249103Z",
+   "end_utc": "2026-12-21T18:02:15.536993Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "core.json": "ca758218f0d3999d6ee7769e0df8bef41b17046dbdca5a0690db810a6b8efbaf"
+   },
+   "outputs_sha256": {
+    "engines/outputs/pycddlib_gmp.json": "4c25658e3283a8a0e03661b61b4e97f14cc7104c08f22258995763fe8c7de5e0"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "pynormaliz",
+   "command": [
+    "python3",
+    "-I",
+    "engines/run_engines.py",
+    "(PyNormaliz.Cone(polytope=V7): SupportHyperplanes, ExtremeRays, Volume, FVector, NumberLatticePoints)"
+   ],
+   "cwd": ".",
+   "start_utc": "2026-12-21T18:02:15.537527Z",
+   "end_utc": "2026-12-21T18:02:17.580617Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "core.json": "ca758218f0d3999d6ee7769e0df8bef41b17046dbdca5a0690db810a6b8efbaf"
+   },
+   "outputs_sha256": {
+    "engines/outputs/pynormaliz.json": "c585b2a906ff1452b7359d87e692d497a563935fcdec723057da7bef00d95b0b"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "normaliz_from_V",
+   "command": [
+    "normaliz",
+    "-B",
+    "-c",
+    "-f",
+    "-x=4",
+    "normaliz_from_V"
+   ],
+   "cwd": "engines/outputs",
+   "start_utc": "2026-12-21T18:02:17.581493Z",
+   "end_utc": "2026-12-21T18:02:17.777818Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/outputs/normaliz_from_V.in": "7d48f41d0b12c654bbb8da7c15d8f9bdd1d7e94906284e77526a1eef51bfdd84"
+   },
+   "outputs_sha256": {
+    "engines/outputs/normaliz_from_V.cst": "93a9823e5800ec10f927d6651cc84e2bb84dd08e44ccf947d3f29cfbff1b7426",
+    "engines/outputs/normaliz_from_V.fac": "bc9e43790b391338aa9fead5dcdfcd238eb5468924b17e50c817a4345cf33518",
+    "engines/outputs/normaliz_from_V.inc": "8c96b520b828bf5e07ca1fa11d3b16f9617b7b01cf181fcc34f8c61671c77400",
+    "engines/outputs/normaliz_from_V.inv": "f465e1a31aa4c3d157791295d11ab9889e71024cf56d01d3ff8c435b74d4fd3d",
+    "engines/outputs/normaliz_from_V.out": "425120c7fac55b4881de0307ae1196c554d78cb72c518418a8e9018a15bd6d21",
+    "engines/outputs/normaliz_from_V.stdout.txt": "931415bde555feb6502cd6e3ef00e32f95be6cbc0abaeee3fc554ee1f52964e7",
+    "engines/outputs/normaliz_from_V.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "normaliz_from_H",
+   "command": [
+    "normaliz",
+    "-B",
+    "-c",
+    "-f",
+    "-x=4",
+    "normaliz_from_H"
+   ],
+   "cwd": "engines/outputs",
+   "start_utc": "2026-12-21T18:02:17.779209Z",
+   "end_utc": "2026-12-21T18:02:17.860146Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/outputs/normaliz_from_H.in": "9117772a13d53a76ac7749f17f8fca954274557516be8b3f199ed72f67731c4e"
+   },
+   "outputs_sha256": {
+    "engines/outputs/normaliz_from_H.cst": "93a9823e5800ec10f927d6651cc84e2bb84dd08e44ccf947d3f29cfbff1b7426",
+    "engines/outputs/normaliz_from_H.inc": "8c96b520b828bf5e07ca1fa11d3b16f9617b7b01cf181fcc34f8c61671c77400",
+    "engines/outputs/normaliz_from_H.inv": "3b0ca278f24b7c1a1d5a2f5652d7665f0e305d42624af2717db85d3336b58c1a",
+    "engines/outputs/normaliz_from_H.out": "57e87a0cb8621f75e65defcacde654a276a53d729a8a5ad15b23338ba84a9d3f",
+    "engines/outputs/normaliz_from_H.stdout.txt": "4645488d1d122c72068aa4520913abd8d11ef7ba541d408809eb75d7f2d57cff",
+    "engines/outputs/normaliz_from_H.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "normaliz_lattice_points_from_V",
+   "command": [
+    "normaliz",
+    "-B",
+    "-c",
+    "-f",
+    "-x=4",
+    "normaliz_lattice_points_from_V"
+   ],
+   "cwd": "engines/outputs",
+   "start_utc": "2026-12-21T18:02:17.860739Z",
+   "end_utc": "2026-12-21T18:02:47.867447Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/outputs/normaliz_lattice_points_from_V.in": "4ded71e6b331ac87d68f2e1d122b79005ef4fc95e400a2781fb39e15a27bcb65"
+   },
+   "outputs_sha256": {
+    "engines/outputs/normaliz_lattice_points_from_V.cst": "93a9823e5800ec10f927d6651cc84e2bb84dd08e44ccf947d3f29cfbff1b7426",
+    "engines/outputs/normaliz_lattice_points_from_V.inv": "4e4f03834d214dab960e8c9d388c6a0a99f4cc8fd492a8165bba97da04e8a7e2",
+    "engines/outputs/normaliz_lattice_points_from_V.out": "d63af2f47fe0370d7c9f3b338d239bb123f01da2e915c764881494782929f616",
+    "engines/outputs/normaliz_lattice_points_from_V.stdout.txt": "d2468730ca9323f8079c75854e0ca8e24d328ccf5eb596b28cdc59fd866b90a5",
+    "engines/outputs/normaliz_lattice_points_from_V.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "normaliz_lattice_points_from_H",
+   "command": [
+    "normaliz",
+    "-B",
+    "-c",
+    "-f",
+    "-x=4",
+    "normaliz_lattice_points_from_H"
+   ],
+   "cwd": "engines/outputs",
+   "start_utc": "2026-12-21T18:02:47.868205Z",
+   "end_utc": "2026-12-21T18:03:34.950372Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/outputs/normaliz_lattice_points_from_H.in": "6b154bd61fb99bde3c42047e183075e18d170365097aae6d0c5bf1c16043142c"
+   },
+   "outputs_sha256": {
+    "engines/outputs/normaliz_lattice_points_from_H.inv": "52dcbbd4f6ec2f2114f5b9490cca83fff87b3040607fffd4e027166c31d1e4f5",
+    "engines/outputs/normaliz_lattice_points_from_H.out": "a162c537001f5bb131020b88e1f9fdf38c17c8cabed378bcb9720e1b1604d9cb",
+    "engines/outputs/normaliz_lattice_points_from_H.stdout.txt": "c48b4a75ea64219695466c368df606ce9c29e48e908c81a548402ea497ccac9f",
+    "engines/outputs/normaliz_lattice_points_from_H.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "normaliz_combinatorial_automorphisms",
+   "command": [
+    "normaliz",
+    "-B",
+    "-c",
+    "-f",
+    "-x=4",
+    "normaliz_combinatorial_automorphisms"
+   ],
+   "cwd": "engines/outputs",
+   "start_utc": "2026-12-21T18:03:34.951865Z",
+   "end_utc": "2026-12-21T18:03:34.982362Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/outputs/normaliz_combinatorial_automorphisms.in": "3800c92cf988c8063d9e34c8e8e130b583cf2bed0ce14206c17e1f2348b1c50a"
+   },
+   "outputs_sha256": {
+    "engines/outputs/normaliz_combinatorial_automorphisms.aut": "652e64653ee1ef22cc90b5e90d6c992f93031438515e98e371c60e0d9475c32a",
+    "engines/outputs/normaliz_combinatorial_automorphisms.cst": "93a9823e5800ec10f927d6651cc84e2bb84dd08e44ccf947d3f29cfbff1b7426",
+    "engines/outputs/normaliz_combinatorial_automorphisms.inv": "4db3fd30a38241f96e25b8c6a520fc45b81c130f8c3e782b4354278de8010725",
+    "engines/outputs/normaliz_combinatorial_automorphisms.out": "3053874c781b29966965684a75e3c8dc73e9b63adf63fd9faf1c251e5273a675",
+    "engines/outputs/normaliz_combinatorial_automorphisms.stdout.txt": "388499b4e636449bec2324118c13eb54185712a2c3a84ae2296e45f51834b679",
+    "engines/outputs/normaliz_combinatorial_automorphisms.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "normaliz_integral_automorphisms",
+   "command": [
+    "normaliz",
+    "-B",
+    "-c",
+    "-f",
+    "-x=4",
+    "normaliz_integral_automorphisms"
+   ],
+   "cwd": "engines/outputs",
+   "start_utc": "2026-12-21T18:03:34.983135Z",
+   "end_utc": "2026-12-21T18:03:35.014647Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/outputs/normaliz_integral_automorphisms.in": "989f9b2fc15518f1a3071b5938031132e562501ff0805479ba33590a8e9bc7be"
+   },
+   "outputs_sha256": {
+    "engines/outputs/normaliz_integral_automorphisms.aut": "95f702653aa8f269d365fef95569434105951844ac0b740b5e614d62ac9a1942",
+    "engines/outputs/normaliz_integral_automorphisms.cst": "93a9823e5800ec10f927d6651cc84e2bb84dd08e44ccf947d3f29cfbff1b7426",
+    "engines/outputs/normaliz_integral_automorphisms.inv": "4db3fd30a38241f96e25b8c6a520fc45b81c130f8c3e782b4354278de8010725",
+    "engines/outputs/normaliz_integral_automorphisms.out": "cf42dad39da68d301314bd726e44d096686902c672506668fd0c5249c1fb9e27",
+    "engines/outputs/normaliz_integral_automorphisms.stdout.txt": "656c863539d69bc4953b963ff9ebb52e9d7d6aa9fad8f5f3dc9c94a8b54a24d2",
+    "engines/outputs/normaliz_integral_automorphisms.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "normaliz_rational_automorphisms",
+   "command": [
+    "normaliz",
+    "-B",
+    "-c",
+    "-f",
+    "-x=4",
+    "normaliz_rational_automorphisms"
+   ],
+   "cwd": "engines/outputs",
+   "start_utc": "2026-12-21T18:03:35.015322Z",
+   "end_utc": "2026-12-21T18:03:35.043579Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/outputs/normaliz_rational_automorphisms.in": "5faa60daa14bed9f0bc3dad844779841151cdde0ee798ea1b641fde0d2e0cc6a"
+   },
+   "outputs_sha256": {
+    "engines/outputs/normaliz_rational_automorphisms.aut": "a27c620d2a406ed5d951fc8278e6c45444360a0a3911d3d5eca181e6cafaf005",
+    "engines/outputs/normaliz_rational_automorphisms.cst": "93a9823e5800ec10f927d6651cc84e2bb84dd08e44ccf947d3f29cfbff1b7426",
+    "engines/outputs/normaliz_rational_automorphisms.inv": "4db3fd30a38241f96e25b8c6a520fc45b81c130f8c3e782b4354278de8010725",
+    "engines/outputs/normaliz_rational_automorphisms.out": "c89949f753e55a30c6f05fe85e289b35db1ee9bdb5cb46c7e1c14d9a3c78ae52",
+    "engines/outputs/normaliz_rational_automorphisms.stdout.txt": "9428b8fb7714f00364191ba0d80a6f88151450c2133cb8123ea56f4a38e5145a",
+    "engines/outputs/normaliz_rational_automorphisms.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "missing_outputs": []
+  },
+  {
+   "tag": "normaliz_ehrhart_from_V",
+   "command": [
+    "normaliz",
+    "-B",
+    "-c",
+    "-f",
+    "-x=4",
+    "normaliz_ehrhart_from_V"
+   ],
+   "cwd": "engines/outputs",
+   "start_utc": "2026-12-21T18:03:35.044278Z",
+   "end_utc": "2026-12-21T19:23:44.903987Z",
+   "exit_code": 0,
+   "inputs_sha256": {
+    "engines/outputs/normaliz_ehrhart_from_V.in": "d1cd08805a8a1cb7247ed6a6ea7efd5916b435f14653d0dc3551031522fe353b"
+   },
+   "outputs_sha256": {
+    "engines/outputs/normaliz_ehrhart_from_V.cst": "93a9823e5800ec10f927d6651cc84e2bb84dd08e44ccf947d3f29cfbff1b7426",
+    "engines/outputs/normaliz_ehrhart_from_V.inv": "5fe238321bf84e8f946cf03d51e1815b217a9b0ad433ae22b31816f20da40490",
+    "engines/outputs/normaliz_ehrhart_from_V.out": "5a42db1c1457c8344b6928ff5f414970de96d39fe27043744f303d02fbc984fd",
+    "engines/outputs/normaliz_ehrhart_from_V.stdout.txt": "4d93b7fa514c4e6a502c2dff70c21d57c06474624ee16451a0bc8dceeb60a67e",
+    "engines/outputs/normaliz_ehrhart_from_V.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "missing_outputs": []
+  }
+ ],
+ "sign_checks": [
+  {
+   "engine": "cddlib/lrs",
+   "row_form": "[b, -a0..-a6]",
+   "vertex0_all_ge_0_and_mstar_all_gt_0": true
+  },
+  {
+   "engine": "normaliz",
+   "row_form": "[-a0..-a6, b]",
+   "vertex0_all_ge_0_and_mstar_all_gt_0": true
+  }
+ ],
+ "engines": {
+  "lrsgmp": {
+   "path": "/usr/local/bin/lrsgmp",
+   "sha256": "8194d42129a496b8a65475e22c71c5f8339930c8e6b6c315363e4de7b9303ae3",
+   "version_line": "*lrsgmp:lrslib_v.7.3_2024.5.30(64bit,lrsgmp.h,_gmp_v.6.3)",
+   "arithmetic": "GMP only (lrsgmp.h, gmp 6.3); built from lrslib-073a.tar.gz sha256 7fb16ad5c2b7380ef8deaecbfaf53599eef074fd225012aa431b76ee0bded6a6 with the official makefile target 'make lrsgmp'",
+   "source_url": "https://cgm.cs.mcgill.ca/~avis/C/lrslib/archive/lrslib-073a.tar.gz"
+  },
+  "lrs_7.1_hybrid": {
+   "path": "/usr/bin/lrs",
+   "sha256": "66cb5ad86ac37b59e714f5783e2dd84aba8d5e96ce6881f1ba30fd434c352c02",
+   "dpkg": "lrslib\t0.71b-2.1build2",
+   "arithmetic": "hybrid 64-bit with overflow checking, then GMP; used only for a cross-version comparison",
+   "version_line": "*lrs:lrslib v.7.1 2021.6.2(64bit,lrslong.h,hybrid arithmetic)"
+  },
+  "scdd_gmp": {
+   "path": "/usr/bin/scdd_gmp",
+   "sha256": "f3021edce75ebde6f5054ee97085eb1e3557488a57375c1945a7033396bd78b3",
+   "dpkg": "libcdd-tools\t094m-1.1build1",
+   "arithmetic": "GMP rational ('compiled for GMP rational arithmetic')"
+  },
+  "pycddlib": {
+   "version": "3.0.2",
+   "module": "cdd.gmp (Fraction arithmetic)"
+  },
+  "normaliz": {
+   "path": "/usr/bin/normaliz",
+   "sha256": "57d44467bd74ebf8e4bd5a66e536aff3515ce9df91d793ffa28eb18acbdd7eb4",
+   "dpkg": "normaliz\t3.10.2+ds-1build1",
+   "version": "Normaliz 3.10.2",
+   "arithmetic": "run with -B (--BigInt: 'directly use indefinite precision arithmetic'); linked to libgmp and libgmpxx"
+  },
+  "pynormaliz": {
+   "version": "2.24",
+   "module": "PyNormaliz.Cone -> PyNormaliz_cpp.NmzCone, Cone<mpz_class> (GMP); CreateAsLongLong not passed"
+  },
+  "gmp": "libgmp-dev:amd64\t2:6.3.0+dfsg-2ubuntu6.1"
+ },
+ "help_files": {
+  "engines/outputs/normaliz_help.txt": "cb0cc232b7db255d549a20c8a8c56ca28f401fc8e1b57f0f1c812a7277dc1424",
+  "engines/outputs/lrsgmp_help_attempt.txt": "def31e6748a00e734627c7b185a6cff862f4487b3317459c1bfde1abee2e4d9c",
+  "engines/outputs/scdd_gmp_help_attempt.txt": "bdbe5a2838bf393fcc8eacd79faa585bafd6e53f85dd68f9d0d6230599ed8bd1"
+ }
+}

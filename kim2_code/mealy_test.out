@@ -1,0 +1,43 @@
+M000 | PASS | input sha256 pinned | got fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e | want fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e
+--- delta: Q x Sigma -> Q, with Q = Omega_r. No regime is mixed.
+M1no input, a =  | REPORT | Sigma: no input, a = () | conflicts 1 | |Sigma| 1 | REFUTED {'S3': 1}
+M1a = h_n | REPORT | Sigma: a = h_n | conflicts 1 | |Sigma| 15 | REFUTED {'S3': 1}
+M1a = phi_n+1 | REPORT | Sigma: a = phi_n+1 | conflicts 1 | |Sigma| 7 | REFUTED {'S3': 1}
+M1a = (phi_n, ph | REPORT | Sigma: a = (phi_n, phi_n+1) | conflicts 1 | |Sigma| 28 | REFUTED {'S3': 1}
+M1a = c (corpus  | REPORT | Sigma: a = c (corpus time class) | conflicts 1 | |Sigma| 38 | REFUTED {'S3': 1}
+M1a = (phi_n, ph | REPORT | Sigma: a = (phi_n, phi_n+1, h_n) | conflicts 1 | |Sigma| 38 | REFUTED {'S3': 1}
+M1a = (phi, h, m | REPORT | Sigma: a = (phi, h, month, day) | conflicts 0 | |Sigma| 1731 | delta IS a function
+M1a = t_n (not f | REPORT | Sigma: a = t_n (not finite) | conflicts 0 | |Sigma| 4547 | delta IS a function
+M200 | PASS | S3 i=517,518 same state | got True | want True
+M201 | PASS | S3 i=517,518 same input letter c | got True | want True
+M202 | PASS | S3 i=517,518 different successor | got False | want False
+M203 | REPORT | the letter | (2, 2, 1) = (phi_n, phi_n+1, h//7), h = 7 for both steps
+--- lambda: Q x Sigma -> Gamma, same Q and Sigma = c
+M21n+1 | PASS | lambda = C_n+1 is single-valued on S3 | got 1 | want 1
+M21a x | PASS | lambda = Delta x is single-valued on S3 | got 1 | want 1
+M21a C | PASS | lambda = Delta C is single-valued on S3 | got 1 | want 1
+--- does enlarging Q fix it, and at what price?
+M300 | PASS | Q = (s, H_n): conflicts | got 0 | want 0
+M301 | REPORT | but |Q| for S3 | 520 distinct states for 521 records - memorization, not a finite-state machine
+--- the owner's finite case: every orbit eventually periodic?
+M400 | PASS | loops over all regimes | got 1 | want 1
+M401 | REPORT | cycles of length >= 2 | 0 in all 11 regimes (see decide_external.py D020)
+M402 | REPORT | reading | the observed data is a tail that has reached no cycle: a path in the sense of [A] 3.5, not a full solution
+--- the corpus B13 bounds, reproduced here from the raw file
+M500 | REPORT | corpus B13 present in the working tree | True
+M51S1 | REPORT | S1 lower bound / upper bound | here 38/169 | corpus 38/169
+M51S2 | REPORT | S2 lower bound / upper bound | here 2/2 | corpus 2/2
+M51S3 | REPORT | S3 lower bound / upper bound | here 39/520 | corpus 39/520
+M51S4 | REPORT | S4 lower bound / upper bound | here 40/229 | corpus 40/229
+M51S5 | REPORT | S5 lower bound / upper bound | here 42/229 | corpus 42/229
+M51S6 | REPORT | S6 lower bound / upper bound | here 41/146 | corpus 41/146
+M51S7 | REPORT | S7 lower bound / upper bound | here 49/353 | corpus 49/353
+M51S8 | REPORT | S8 lower bound / upper bound | here 45/383 | corpus 45/383
+M51S9 | REPORT | S9 lower bound / upper bound | here 10/548 | corpus 10/548
+M51S10 | REPORT | S10 lower bound / upper bound | here 8/220 | corpus 8/220
+M51S11 | REPORT | S11 lower bound / upper bound | here 7/1748 | corpus 7/1748
+M520 | PASS | B13 upper bound N-1 reproduced for all 11 regimes | got 11 | want 11
+M521 | REPORT | B13 lower bound max_sigma #outputs reproduced | 11/11 exactly, with Sigma = (phi_n+1, h_n) alone, so the third component class_{n+1} of the corpus title does not change the bound
+M530 | REPORT | corpus verdict for 9 of 11 regimes | [undecidable] between the bounds; no compression beyond the control. Exact only for S1 (168 states for 169 outputs) and S2 (2 for 2)
+M531 | REPORT | CORRECTION to my claim | B13 bounds the minimal Mealy state count for S11 between 7 and 1748, both finite. So "Q is not finite" was WRONG. What the corpus proves is B10: the Myhill-Nerode quotient on the observed data is the identity, i.e. no state merging - not infiniteness
+SUMMARY | failures | 0

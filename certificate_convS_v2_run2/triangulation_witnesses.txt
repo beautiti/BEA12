@@ -1,0 +1,10 @@
+T1   PASS  2915 distinct simplices, 8 distinct vertex indices each, all among the 79 vertices (containment in conv(V))
+T2   PASS  level 1: all 2915 integer determinants are nonzero (no degenerate simplex); min |det| 1, max |det| 5325022086
+T3   PASS  level 1: sum of |det| = 33693524850 = normalized volume (this alone does not exclude overlap or holes)
+T4   PASS  level 2 ridge pairing: 23,320 occurrences = 5240 boundary ridges (1 simplex, each inside a facet) + 2 x 9040 interior ridges (2 simplices, opposite sides, not inside a facet)
+T5   PASS  level 2: dual graph connected (2915 of 2915 simplices reached through interior ridges)
+T6   PASS  level 2: covering degree at 3 generic interior points = [1, 1, 1] (each inside exactly one simplex, on no ridge)
+T7   PASS  the list equals the lexicographic pulling triangulation (pull vertex 0 first, then recursively the lowest index of each face): 2915 simplices computed, identical set: True
+T8   PASS  regularity certificate: integer lifting weights w_i = -N^(78-i) with N = 100; for every simplex the lifted affine function equals w on its 8 vertices and is strictly below w on the other 71
+T9   PASS  conclusion: the 2915 simplices are distinct lower facets of the lifted point set (no overlap) whose volumes add up to the normalized volume of conv(V) (no hole): a triangulation of conv(V)
+TOTAL: 9 checks, 9 PASS, 0 FAIL

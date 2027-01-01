@@ -1,0 +1,39 @@
+INPUT | ../../analysis_scripts/stage2_formal/stage2_colex_formal.csv | sha256 fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e | OK
+INPUT | ../../branch_docs/Mor99/Titi/investigation8_v4/out/03_P128.json | sha256 f55c0a86d737f2557c4620bf8200781cbf58f5af38e9452cfde38d9486bef554 | OK
+W001 | records in RAW | 4558 | 4558 | PASS
+W002 | Z1: phi_{n+1} == phi_n + h_n (mod 7) | 4557 | 4557 | PASS
+W003 | records on a nominal slot weekday | 4163 | 4163 | PASS
+W004 | weekday histogram (phi: 0=Mon..5=Sat,6=Sun) | {0: 16, 1: 2881, 2: 62, 3: 251, 4: 19, 5: 1282, 6: 47} | - | REPORT
+W005 | Thursday (phi=3) records per regime | {'S4': 4, 'S5': 9, 'S6': 5, 'S7': 23, 'S8': 1, 'S9': 34, 'S10': 11, 'S11': 164} | {'S4': 4, 'S5': 9, 'S6': 5, 'S7': 23, 'S8': 1, 'S9': 34, 'S10': 11, 'S11': 164} | PASS
+W006 | Z3: records in S6-S11 / of them on a yom tov (version B) | (3404, 0) | (3404, 0) | PASS
+W007 | Z4: id_{n+1} = id_n + 1 from 1999-08-31 onwards | True | True | PASS
+W008 | sum(m) == N_A - 1 for every record | True | True | PASS
+W009 | m has 8 components, all >= 0 | True | True | PASS
+W010 | A1a cut points (regime change or break) | 25 | 25 | PASS
+W011 | combined segments whole system | 26 | 26 | PASS
+W012 | breaks inside a regime | 15 | 15 | PASS
+W013 | S11 records | 1749 | 1749 | PASS
+W014 | S11 A1a memory blocks | 8 | 8 | PASS
+W015 | S11 block sizes (sorted) | [1, 1, 48, 80, 82, 191, 345, 1001] | [1, 1, 48, 80, 82, 191, 345, 1001] | PASS
+W016 | S11 transitions in-block / crossing | (1741, 7) | (1741, 7) | PASS
+W017 | H-rep form a.m[0:7] <= b : max slack over the 79 vertices | 0 | 0 | PASS
+W018 | all 1,749 S11 states satisfy the 128 facets (max violation) | 0 | 0 | PASS
+W019 | facets hit by S11 | 77 | 77 | PASS
+W020 | state-facet incidences | 1681 | 1681 | PASS
+W021 | distinct minimal faces over S11 | 133 | 133 | PASS
+W022 | minimal-face dimension distribution | {np.int64(2): 6, np.int64(3): 40, np.int64(4): 117, np.int64(5): 212, np.int64(6): 554, 7: 820} | {2: 6, 3: 40, 4: 117, 5: 212, 6: 554, 7: 820} | PASS
+W101 | face graph on all 1,748 transitions: nodes / distinct edges | (133, 424) | (133, 424) | PASS
+W102 | face graph under A1a on 1,741 in-block transitions: nodes / distinct edges | (133, 421) | - | REPORT
+W103 | face-graph edges that exist ONLY via the 7 cross-block transitions | [(78, 108), (87, 118), (118, 0)] | - | REPORT
+W104 | SCC count: all-1748 / in-block-1741 | (1, 1) | - | REPORT
+W105 | per A1a block: (records, face nodes, face edges, SCC) | {18: (1001, 93, 276, 1), 19: (1, 1, 0, 1), 20: (48, 14, 30, 1), 21: (345, 49, 130, 2), 22: (191, 34, 80, 2), 23: (1, 1, 0, 1), 24: (82, 16, 36, 2), 25: (80, 20, 42, 1)} | - | REPORT
+W201 | metric d = (1/2)*L1 is integral and symmetric | (True, 0) | (True, 0) | PASS
+W202 | diameter / min positive pairwise distance | (32, 1) | (32, 1) | PASS
+W203 | G_rho WITHOUT block cut (reproduces 04_data.json) | {1: (1739, 10, 0), 2: (1645, 106, 2), 3: (1175, 619, 45), 4: (277, 2434, 962), 5: (21, 7268, 5540), 6: (2, 17109, 15362), 7: (1, 35573, 33825)} | {1: (1739, 10, 0), 2: (1645, 106, 2), 3: (1175, 619, 45), 4: (277, 2434, 962), 5: (21, 7268, 5540), 6: (2, 17109, 15362), 7: (1, 35573, 33825)} | PASS
+W204 | G_rho UNDER A1a (edges only between states in the same memory block) | {1: (1745, 4, 0), 2: (1711, 38, 0), 3: (1517, 236, 4), 4: (981, 951, 183), 5: (477, 2850, 1578), 6: (225, 6831, 5307), 7: (105, 14105, 12461)} | - | REPORT
+W205 | edges removed by the A1a cut, per rho | {1: 6, 2: 68, 3: 383, 4: 1483, 5: 4418, 6: 10278, 7: 21468} | - | REPORT
+W206 | G_rho under A1a: is it connected at any rho <= 7 | False | - | REPORT
+W207 | lower bound on components under A1a = number of blocks | 8 | - | REPORT
+W208 | components under A1a at rho=7 vs blocks (8) | (105, 8) | - | REPORT
+W209 | per block: (records, within-block diameter, components at rho=7) | {18: (1001, 32, 1), 19: (1, 0, 1), 20: (48, 30, 25), 21: (345, 31, 8), 22: (191, 31, 10), 23: (1, 0, 1), 24: (82, 30, 29), 25: (80, 31, 30)} | - | REPORT
+SUMMARY | failures | 0

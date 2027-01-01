@@ -1,0 +1,21 @@
+commit 27199f9 = 27199f9e687fade2296aeb8b89798e6152652357
+files from mapping/duplicates at 27199f9 : 29 | blob-id mismatches: 0
+06 blob a565641e9f243993410c86739a95c613b1b1967d | regime rows parsed from lines 422-432: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11']
+raw xlsx analysis_scripts/raw/jspreadsheet.xlsx sha256 92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a
+sheet Sheet1 | header ['מספר מזהה', 'תאריך', 'Q', 'W', 'E', 'R', 'T', 'y', 'Abc', '', ''] | data rows 4558
+records parsed 4558 | skipped empty 0
+rows outside regime table 0 | rows with x outside [1,N_A] 0 | rows with C outside [1,K] 0
+regime S1 n_raw 170 n_stated_in_06 170 MATCH
+regime S2 n_raw 3 n_stated_in_06 3 MATCH
+regime S3 n_raw 521 n_stated_in_06 521 MATCH
+regime S4 n_raw 230 n_stated_in_06 230 MATCH
+regime S5 n_raw 230 n_stated_in_06 230 MATCH
+regime S6 n_raw 147 n_stated_in_06 147 MATCH
+regime S7 n_raw 354 n_stated_in_06 354 MATCH
+regime S8 n_raw 384 n_stated_in_06 384 MATCH
+regime S9 n_raw 549 n_stated_in_06 549 MATCH
+regime S10 n_raw 221 n_stated_in_06 221 MATCH
+regime S11 n_raw 1749 n_stated_in_06 1749 MATCH
+total 4558
+records.tsv sha256 39a7d917fcf925e8bcc6446bed804b9bf40dd510013d76e4805addaf5c904e65
+cross-check vs mapping/decisions/input_from_raw_S.csv (read only, not an input): 4558 / 4558 rows identical

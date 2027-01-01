@@ -1,0 +1,22 @@
+sha256 /tmp/claude-0/s/773924516103/scratchpad/raw/jspreadsheet.xlsx 92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a
+sha256 /tmp/claude-0/s/773924516103/scratchpad/raw/stage2_colex_formal.csv fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e
+sha256 /tmp/claude-0/s/773924516103/scratchpad/chain/analysis_scripts/structural_breaks/structural_breaks_results.json f33749fffbf1d983d34879ff75a01ef67557e8b6d00ded0e83177f57b84a677b
+xlsx header: ('מספר מזהה ', 'תאריך ', 'Q', 'W', 'E', 'R', 'T', 'y', 'Abc') | data rows: 4558
+date cell types in xlsx: {'datetime': 19, 'DD/MM/YYYY string': 4539}
+csv rows: 4558
+field mismatches raw -> csv (same row order by date): {'date': 0, 'id': 0, 'x_as_columns': 0, 'x_as_sorted_set': 0, 'Abc': 0}
+raw rows whose Q..y are not ascending: [(8316, '1983-04-19', [6, 12, 13, 31, 34, 33])]
+dates strictly increasing in raw: True
+csv segment == base_segments of structural_breaks_results.json: 4558 / 4558
+  S1: 1968-09-03..1971-11-30 rows 170 | json N_A 39 = max(Q..y) 39 | json K 39 = max(Abc) 39 | separation(Abc not in x) holds 170/170
+  S2: 1971-12-07..1971-12-21 rows 3 | json N_A 36 = max(Q..y) 36 | json K 8 = max(Abc) 8 | separation(Abc not in x) holds 2/3
+  S3: 1972-01-04..1982-01-12 rows 521 | json N_A 39 = max(Q..y) 39 | json K 39 = max(Abc) 39 | separation(Abc not in x) holds 521/521
+  S4: 1982-01-19..1986-06-10 rows 230 | json N_A 40 = max(Q..y) 40 | json K 40 = max(Abc) 40 | separation(Abc not in x) holds 230/230
+  S5: 1986-06-17..1990-11-06 rows 230 | json N_A 42 = max(Q..y) 42 | json K 42 = max(Abc) 42 | separation(Abc not in x) holds 230/230
+  S6: 1990-11-13..1993-09-07 rows 147 | json N_A 45 = max(Q..y) 45 | json K 45 = max(Abc) 45 | separation(Abc not in x) holds 147/147
+  S7: 1993-09-14..2000-07-04 rows 354 | json N_A 49 = max(Q..y) 49 | json K 49 = max(Abc) 49 | separation(Abc not in x) holds 354/354
+  S8: 2000-07-08..2004-03-09 rows 384 | json N_A 45 = max(Q..y) 45 | json K 45 = max(Abc) 45 | separation(Abc not in x) holds 384/384
+  S9: 2004-03-12..2009-02-24 rows 549 | json N_A 34 = max(Q..y) 34 | json K 10 = max(Abc) 10 | separation(Abc not in x) holds 454/549
+  S10: 2009-02-28..2011-03-01 rows 221 | json N_A 37 = max(Q..y) 37 | json K 8 = max(Abc) 8 | separation(Abc not in x) holds 167/221
+  S11: 2011-03-05..2026-11-07 rows 1749 | json N_A 37 = max(Q..y) 37 | json K 7 = max(Abc) 7 | separation(Abc not in x) holds 1455/1749
+rank and z recomputed independently: mismatches 0

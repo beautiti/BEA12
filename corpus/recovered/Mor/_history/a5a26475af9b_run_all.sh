@@ -1,0 +1,11 @@
+python3 -I code/01_explore_raw.py > outputs/01_explore_raw.txt 2>&1; echo "exit=$?" >> outputs/01_explore_raw.txt
+python3 -I code/02_explore_segments.py > outputs/02_explore_segments.txt 2>&1; echo "exit=$?" >> outputs/02_explore_segments.txt
+python3 -I code/03_loader_attempt1_dateparse.py > outputs/03_loader_attempt1_dateparse.txt 2>&1; echo "exit=$?" >> outputs/03_loader_attempt1_dateparse.txt
+python3 -I code/04_xlsx_types_check.py > outputs/04_xlsx_types_check.txt 2>&1; echo "exit=$?" >> outputs/04_xlsx_types_check.txt
+python3 -I code/05_loader_attempt2.py > outputs/05_loader_attempt2.txt 2>&1; echo "exit=$?" >> outputs/05_loader_attempt2.txt
+python3 -I code/06_xlsx_column_types.py > outputs/06_xlsx_column_types.txt 2>&1; echo "exit=$?" >> outputs/06_xlsx_column_types.txt
+python3 -I code/07_loader_final.py > outputs/07_loader_final.txt 2>&1; echo "exit=$?" >> outputs/07_loader_final.txt
+python3 -I code/08_census_quick.py > outputs/08_census_quick.txt 2>&1; echo "exit=$?" >> outputs/08_census_quick.txt
+python3 -I code/09_week_regime_explore.py > outputs/09_week_regime_explore.txt 2>&1; echo "exit=$?" >> outputs/09_week_regime_explore.txt
+python3 -I code/10_identity.py > outputs/10_identity.txt 2>&1; echo "exit=$?" >> outputs/10_identity.txt
+python3 -I code/11_identity_stubbed_section7_test.py > outputs/11_identity_stubbed_section7_test.txt 2>&1; echo "exit=$?" >> outputs/11_identity_stubbed_section7_test.txt

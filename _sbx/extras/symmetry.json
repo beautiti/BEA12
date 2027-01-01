@@ -1,0 +1,22 @@
+{
+ "normaliz_group_orders": {
+  "combinatorial": 1,
+  "Integral": 1,
+  "Rational": 1
+ },
+ "normaliz_note": "Normaliz prints '(possibly approximation if very large)' after every order; the order here is 1",
+ "colour_refinement": "see engines/verify_normaliz.txt check A2: 79 vertex classes and 128 facet classes -> trivial combinatorial group",
+ "coordinate_permutations_of_m0_to_m7_preserving_the_vertex_set": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ ],
+ "conclusion": "every affine bijection of aff(S) mapping S onto S maps conv(S) onto itself and induces a combinatorial automorphism; that group is trivial, so the map fixes all 79 vertices, which affinely span aff(S): it is the identity. So the only symmetry (affine, hence also lattice or coordinate permutation) preserving S is the identity."
+}

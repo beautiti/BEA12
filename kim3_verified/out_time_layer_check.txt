@@ -1,0 +1,132 @@
+
+================ time layer (replaces 4_time_layer_v6) ================
+[IN] INFO config_v6_batch9.json sha256 ab04b649f06fe4cbc599125a44b91a9b80898447d1803e9f4ce76b6fb97aaf4e
+[IN] INFO config_v6_comparison.json sha256 c844ff994614668328b5b520a367cb954b743610e1c54f2c192f0d02300b080c
+[IN] INFO theta_final_v6.txt sha256 8577b53b6bf1261e3fb34229c7b149455e4b85b7e988fe4d3e493cdedf052e58
+[IN] INFO ref_4_time_layer_v6.txt sha256 a6d17199e92f3b53d65ee219c63838515a754a4178b64e7db16355cf54875482
+[IN] INFO ref_4_time_layer_v6_comparison.txt sha256 372bcfd54a1fdfa5d5cfb3d7f578d8f8f8d7d6c9e6d54d0b1f95eda0781917eb
+[IN] INFO stage2_colex_formal.csv sha256 fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e
+[T0] PASS inputs: config ab04b649 (v6 run used by kim3, output a6d17199) and config c844ff99 (comparison run, output 372bcfd5, used by Kim2 §14)
+[IN] INFO R1/data/jspreadsheet.xlsx sha256 92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a
+[T1] PASS data: jspreadsheet.xlsx (sha 92ef2eb4), contiguous block from 2011-03-05 to the end of the file: N = 1749 records
+[T2] PASS xlsx (v6 input) = stage2_colex_formal.csv segment S11 (kim3 input): 1749 records, same (date, x, C) in the same order, 0 differences ; no S11 row stored unsorted ; (N_A, K) = (37, 7)
+[T3] PASS t_n strictly increasing ; every observation (x_n, C_n) lies in D
+[T4] PASS time identity h_n+1 = (phi_n+1 - phi_n) mod 7 + 7 floor(h_n+1 / 7) for all 1748 transitions
+[T5] PASS transitions with h >= 7 (the only ones where h is not a function of (phi_n, phi_n+1)): n = [1000, 1001, 1049, 1394, 1585, 1586, 1668], h = [39, 7, 33, 21, 9, 7, 11]
+[T6] PASS A1a memory blocks (new block iff h >= 7; kernel_checks R2): sizes [1001, 1, 48, 345, 191, 1, 82, 80] ; 1741 within-block transitions + 7 reset transitions = 1748
+[T7] PASS day labels: Sun0 (phi = t mod 7, Sun = 0 .. Sat = 6: v6, theta, robot/06) and Sun1 (Sun = 1 .. Sat = 7: isoweekday % 7 + 1, CHECKLISTS 0.4) ; Sun1 = Sun0 + 1 on all 1749 records ; weekday names agree
+[T8] PASS the partition of the 1749 states into day classes is identical under both labels (labels only rename classes)
+[T9] INFO the label (Sun0 / Sun1) enters no formula in v6 or theta: all objects are keyed by class identity ; a formula using the numeric day value (mod 37, C = day) would have to be run under all 7 shifts - none exists in these scripts
+[T10] PASS states per day: {'Sun': 37, 'Mon': 9, 'Tue': 760, 'Wed': 21, 'Thu': 164, 'Fri': 1, 'Sat': 757} - all 7 days occur on the whole series ; Fri has 1 state
+[O1] PASS every observation: m_n = Phi(x_n, C_n) in P_128 ; (x_n, C_n) in pi^-1(m_n) ; all 1749 m_n distinct
+[O2] PASS Psi: j_n = #{x_k < C_n} = first position of C_n in y_n ; observed fibre sizes in 1..5 (config expected_range [1, 5])
+[O3] PASS L1: every step v_n = m_n+1 - m_n lies in A_7 (sum of coordinates 0), all 1748 steps
+[O4] PASS L2 (non-expansion) on all C(1749, 2) = 1528626 pairs of observations: ||y - y'||_1 <= ||x - x'||_1 + |C - C'| , 0 violations
+[O5] PASS L3 on all pairs with j = j': ||y - y'||_1 = ||x - x'||_1 + |C - C'| exactly (721354 pairs, 0 violations)
+[O6] PASS consecutive steps: L1-isometry at all 829 steps with j_n = j_n+1 (829/829) ; non-expansion at all 1748
+[O7] PASS L4 on the observations: f_n = 1 when C_n in x_n, f_n >= j_n + 1 otherwise
+[O8] PASS non-repetition: the 1749 6-sets x_n are pairwise distinct
+[LO-v^2] PASS g(v) = v^2         strictly increasing ; order-only quantities j, f, [C in x] unchanged on all 1749 states ; lattice: sum m = 1368 (not 36), m changed at 1749/1749, m in P_128 at 0/1749
+[LO-2^v] PASS g(v) = 2^v         strictly increasing ; order-only quantities j, f, [C in x] unchanged on all 1749 states ; lattice: sum m = 137438953470 (not 36), m changed at 1749/1749, m in P_128 at 0/1749
+[LO-v+50[v>18]] PASS g(v) = v+50[v>18]  strictly increasing ; order-only quantities j, f, [C in x] unchanged on all 1749 states ; lattice: sum m = 86 (not 36), m changed at 1749/1749, m in P_128 at 17/1749
+[LO-v+100[v>7]] PASS g(v) = v+100[v>7]  strictly increasing ; order-only quantities j, f, [C in x] unchanged on all 1749 states ; lattice: sum m = 136 (not 36), m changed at 1749/1749, m in P_128 at 0/1749
+[CL1] PASS time classes (phi_n, phi_n+1, w) with all 1748 transitions: 22 classes ; counts {'Sun->Tue,w=0': 36, 'Sun->Thu,w=0': 1, 'Mon->Sat,w=0': 9, 'Tue->Sun,w=0': 34, 'Tue->Tue,w=3': 1, 'Tue->Thu,w=0': 151, 'Tue->Fri,w=0': 1, 'Tue->Sat,w=0': 571, 'Tue->Sat,w=1': 1, 'Tue->Sat,w=5': 1, 'Wed->Sat,w=0': 21, 'Thu->Sun,w=0': 3, 'Thu->Tue,w=0': 9, 'Thu->Tue,w=4': 1, 'Thu->Sat,w=0': 150, 'Thu->Sat,w=1': 1, 'Fri->Tue,w=0': 1, 'Sat->Mon,w=0': 9, 'Sat->Tue,w=0': 712, 'Sat->Wed,w=0': 21, 'Sat->Thu,w=0': 12, 'Sat->Sat,w=1': 2}
+[CL2] PASS without the 7 reset transitions (A1a, robot/06: to be excluded from H/C/E): 16 classes, 1741 transitions ; classes that disappear: ['Tue->Tue,w=3', 'Tue->Sat,w=1', 'Tue->Sat,w=5', 'Thu->Tue,w=4', 'Thu->Sat,w=1', 'Sat->Sat,w=1'] ; changed counts: {}
+[K1-all] PASS all transitions: cones of all 22 classes computed by cddlib-GMP (V -> H) and certified without trusting the engine: every generator satisfies every row and every equation ; #equations = 7 - dim ; every row is tight on generators spanning a hyperplane of the cone (facet) ; H -> V gives back only positive multiples of generators (pointed, no lineality)
+[K2-all] INFO proper cones: {'Sun->Thu,w=0': 'n=1 dim 1, 1 ineq, 6 eq, 1 extreme rays, other steps outside 1747', 'Mon->Sat,w=0': 'n=9 dim 7, 20 ineq, 0 eq, 9 extreme rays, other steps outside 1723', 'Tue->Tue,w=3': 'n=1 dim 1, 1 ineq, 6 eq, 1 extreme rays, other steps outside 1747', 'Tue->Fri,w=0': 'n=1 dim 1, 1 ineq, 6 eq, 1 extreme rays, other steps outside 1747', 'Tue->Sat,w=1': 'n=1 dim 1, 1 ineq, 6 eq, 1 extreme rays, other steps outside 1747', 'Tue->Sat,w=5': 'n=1 dim 1, 1 ineq, 6 eq, 1 extreme rays, other steps outside 1747', 'Thu->Sun,w=0': 'n=3 dim 3, 3 ineq, 4 eq, 3 extreme rays, other steps outside 1745', 'Thu->Tue,w=0': 'n=9 dim 7, 28 ineq, 0 eq, 9 extreme rays, other steps outside 1734', 'Thu->Tue,w=4': 'n=1 dim 1, 1 ineq, 6 eq, 1 extreme rays, other steps outside 1747', 'Thu->Sat,w=1': 'n=1 dim 1, 1 ineq, 6 eq, 1 extreme rays, other steps outside 1747', 'Fri->Tue,w=0': 'n=1 dim 1, 1 ineq, 6 eq, 1 extreme rays, other steps outside 1747', 'Sat->Mon,w=0': 'n=9 dim 7, 7 ineq, 0 eq, 7 extreme rays, other steps outside 987', 'Sat->Thu,w=0': 'n=12 dim 7, 7 ineq, 0 eq, 7 extreme rays, other steps outside 857', 'Sat->Sat,w=1': 'n=2 dim 2, 2 ineq, 5 eq, 2 extreme rays, other steps outside 1746'} ; whole space V_0 (no constraint): ['Sun->Tue,w=0', 'Tue->Sun,w=0', 'Tue->Thu,w=0', 'Tue->Sat,w=0', 'Wed->Sat,w=0', 'Thu->Sat,w=0', 'Sat->Tue,w=0', 'Sat->Wed,w=0']
+[K1-without] PASS without resets: cones of all 16 classes computed by cddlib-GMP (V -> H) and certified without trusting the engine: every generator satisfies every row and every equation ; #equations = 7 - dim ; every row is tight on generators spanning a hyperplane of the cone (facet) ; H -> V gives back only positive multiples of generators (pointed, no lineality)
+[K2-without] INFO proper cones: {'Sun->Thu,w=0': 'n=1 dim 1, 1 ineq, 6 eq, 1 extreme rays, other steps outside 1747', 'Mon->Sat,w=0': 'n=9 dim 7, 20 ineq, 0 eq, 9 extreme rays, other steps outside 1723', 'Tue->Fri,w=0': 'n=1 dim 1, 1 ineq, 6 eq, 1 extreme rays, other steps outside 1747', 'Thu->Sun,w=0': 'n=3 dim 3, 3 ineq, 4 eq, 3 extreme rays, other steps outside 1745', 'Thu->Tue,w=0': 'n=9 dim 7, 28 ineq, 0 eq, 9 extreme rays, other steps outside 1734', 'Fri->Tue,w=0': 'n=1 dim 1, 1 ineq, 6 eq, 1 extreme rays, other steps outside 1747', 'Sat->Mon,w=0': 'n=9 dim 7, 7 ineq, 0 eq, 7 extreme rays, other steps outside 987', 'Sat->Thu,w=0': 'n=12 dim 7, 7 ineq, 0 eq, 7 extreme rays, other steps outside 857'} ; whole space V_0 (no constraint): ['Sun->Tue,w=0', 'Tue->Sun,w=0', 'Tue->Thu,w=0', 'Tue->Sat,w=0', 'Wed->Sat,w=0', 'Thu->Sat,w=0', 'Sat->Tue,w=0', 'Sat->Wed,w=0']
+[K3] R matrix of the cone of Mon->Sat,w=0 (rows r: r.v >= 0 ; 20 rows ; equations []):
+       [7544, 5874, 906, -138, -1635, 1009, 27]
+       [-55076, -9416, 1840, -15966, -71319, -36141, 36035]
+       [-40352, -13682, -4380, -15342, -36323, -23717, 5125]
+       [-18454, 11549, 9029, 23301, -67165, 2654, 676]
+       [-14916, -156, 2520, 4144, -32119, -3581, 2905]
+       [-48348, -52858, -770, -20258, -88197, -43333, 17765]
+       [169859, -152716, 6995, 22089, 33641, -53341, -25055]
+       [53549, -48034, 2219, 7021, 10603, -16749, -7915]
+       [-86371, -72821, 48865, -9951, -43669, -53476, 8695]
+       [-30717, -21042, 18630, -302, -15913, -15977, 2140]
+       [-67468, -43018, 27420, -11358, -32077, -38683, 5135]
+       [-14249, -9344, 7610, -1549, -6901, -8349, 2625]
+       [-1109, -1059, 9435, -879, -5376, -5329, 630]
+       [12931, 23095, 60907, 82103, -21835, 25374, -27635]
+       [-42362, 49963, -4571, 40315, -48177, -29230, -53748]
+       [-153312, -40902, -33160, -70602, -68133, -112887, -12745]
+       [115182, 146799, 41469, 121202, 17188, 43349, 36206]
+       [23546, 170261, 42335, 27486, 524, -120889, 254290]
+       [210242, 144743, 21125, 18383, 30663, 48298, -16134]
+       [43468, 29742, 4200, 2802, 6327, 9437, -2991]
+[K3] R matrix of the cone of Thu->Tue,w=0 (rows r: r.v >= 0 ; 28 rows ; equations []):
+       [-10301, 10602, -76474, -47253, -70597, -20895, -5782]
+       [21855, 11195, 5599, 11695, 7047, 13295, 7812]
+       [79717, 22253, 11359, 40685, -473, 81947, 29500]
+       [869843, 445923, 161881, 295183, 323161, 447297, 261724]
+       [89375, 4527, -23987, -31109, -10835, 93093, 12652]
+       [68333, -5625, -45005, 6309, 20011, 2199, 3726]
+       [341851, -43797, 417905, 191255, 419249, 156825, 250556]
+       [63811, 8085, 61100, 56579, 49852, 43416, 43420]
+       [131911, -43109, 180445, 77007, 185541, 52717, 106040]
+       [15047, -3045, 17785, 15079, 15569, 9225, 12128]
+       [90829, -20439, 106907, 39445, 106007, 34527, 75524]
+       [4177, 93, 3203, 3137, 2071, 2511, 3604]
+       [-226413, -45097, -531323, -394653, -528007, -240319, -54484]
+       [-147047, -371675, -21149, -66279, 112299, -213965, -13960]
+       [1042, 426, 1091, 1268, 871, 1215, 1072]
+       [139565, -6583, 184299, 90461, 187795, 89811, 126964]
+       [-138307, -110323, -90234, -39046, -8828, -50280, 5437]
+       [5149, 5089, 4347, 3421, 6371, 16395, 11204]
+       [349861, 575137, 534195, 547141, 702395, 1075227, 959156]
+       [51529, 40921, 43443, 75145, 31019, 95919, 67820]
+       [214985, 203045, 213273, 349265, 170689, 405705, 316444]
+       [-268489, 6995, -574695, -388927, -559577, -195009, -44192]
+       [-206003, -258507, -232317, -190235, -146261, -126393, -121628]
+       [-88811, -129987, -119493, -106899, -80477, -38241, -59004]
+       [-20741, -33709, -30027, -21725, -21811, -6511, -13380]
+       [-78023, -31887, -208801, -165551, -208081, -43701, -38980]
+       [-16533, -5357, -54131, -35885, -57443, -6863, -6860]
+       [-185539, -36171, -419781, -306475, -417493, -150249, -75604]
+[K3] R matrix of the cone of Sat->Mon,w=0 (rows r: r.v >= 0 ; 7 rows ; equations []):
+       [-52286, -49255, -4246, 42653, 24552, 10307, 21900]
+       [-23696, -21490, 1175, 32803, 24598, 14723, 21232]
+       [-49074, -46270, -5392, 34771, 23220, 10436, 20837]
+       [-36433, -30524, -1746, 25297, 16065, 6228, 17145]
+       [-36248, -39903, -32, 31352, 21408, 7152, 17469]
+       [-57280, -34316, -8309, 23346, 12011, 1047, 9233]
+       [-51348, -36614, -1552, 27227, 14280, 5536, 15240]
+[K3] R matrix of the cone of Sat->Thu,w=0 (rows r: r.v >= 0 ; 7 rows ; equations []):
+       [114889, -84407, -98286, -85438, 8521, -54845, 33545]
+       [88406, -64475, -76229, -65971, 6139, -42495, 26187]
+       [971157, -711295, -839082, -725750, 68341, -467481, 286553]
+       [127043, -93057, -109290, -94134, 10031, -60379, 38271]
+       [93409, -68582, -80739, -70006, 6567, -44999, 27563]
+       [61929, -45031, -53742, -46826, 4489, -30313, 17925]
+       [183075, -134645, -158388, -137100, 12795, -88379, 54229]
+[K] INFO cones in 284s
+[K4] PASS kim3/theta.py cone_facets() (copy, unmodified) gives exactly the cddlib-GMP R matrix for the 4 threshold cones ['Mon->Sat,w=0', 'Thu->Tue,w=0', 'Sat->Mon,w=0', 'Sat->Thu,w=0']
+[SEP1] PASS bipartitions over the non-empty day classes only: k = 7 non-empty classes -> 2^(k-1) - 1 = 63 distinct bipartitions (deduplicated by point sets) ; no family has an empty side
+[SEP2] PASS exact LP (cddlib-GMP) over all time-induced partitions, every separator verified a.p < b < a.q in integers: {'states: pairs of E_phi': '6 of 21 separable', 'states: bipartitions': '1 of 63 separable', 'steps: pairs of classes': '149 of 231 separable', 'steps: class vs rest': '2 of 22 separable', 'steps: w>=1 vs w=0': '0 of 1 separable'} = v6 [4.11]
+[SEP3] PASS threshold sources: config ab04b649 'applied to EACH SIDE separately (owner's decision: M >= 9 points on each side...)' ; config c844ff99 'M >= 9 points for a separation' (total) ; both modes are reported, none chosen silently
+[SEP4] INFO separable partitions meeting the threshold: per_side (min(nA, nB) >= 9) 2 ; total (nA + nB >= 9) 113
+[SEP5] per_side steps: pairs of classes  Mon->Sat,w=0 | Thu->Tue,w=0                  nA =    9, nB =    9 : a = [3034860, -1876334, 1225614, -241562, 1964346, 1518558, 2965628], b = 5891557
+[SEP5] per_side steps: pairs of classes  Thu->Tue,w=0 | Sat->Mon,w=0                  nA =    9, nB =    9 : a = [-3289962, -665020, -656030, -1415528, -1114854, -2392702, -2327100], b = -7871187
+[SEP] INFO separations in 1s
+[SEP6] INFO without the 7 reset transitions, partitions with an empty side are dropped (not separable, not constraints): [('steps: w>=1 vs w=0', 'w>=1 | w=0')]
+[HUL1] PASS conv(E_phi) for all 21 pairs of day classes: relative-interior meeting and both containments, exact LP, = v6 [4.6] on every pair
+[HUL2-0] PASS conv(E_6 Sat) ⊄ conv(E_0 Sun): witness m = [1, 4, 11, 2, 2, 5, 5] of E_6 with a.m > b >= a.q for all q in E_0, a = [-279842, -65218, -98744, 244328, 109482, -25728, 37322], b = -760673 (exact)
+[HUL2-1] PASS conv(E_6 Sat) ⊄ conv(E_1 Mon): witness m = [1, 4, 11, 2, 2, 5, 5] of E_6 with a.m > b >= a.q for all q in E_1, a = [26132, -17300, 38, 230, 10570, 9212, 8066], b = 117263 (exact)
+[HUL2-2] PASS conv(E_6 Sat) ⊄ conv(E_2 Tue): witness m = [0, 2, 4, 7, 3, 1, 2] of E_6 with a.m > b >= a.q for all q in E_2, a = [35116, 9144, 3028, 1362, 4706, 20160, 6734], b = 98917 (exact)
+[HUL2-3] PASS conv(E_6 Sat) ⊄ conv(E_3 Wed): witness m = [1, 4, 11, 2, 2, 5, 5] of E_6 with a.m > b >= a.q for all q in E_3, a = [1258, -2122, 1296, 14342, 3148, 1624, 926], b = 58409 (exact)
+[HUL2-4] PASS conv(E_6 Sat) ⊄ conv(E_4 Thu): witness m = [1, 4, 11, 2, 2, 5, 5] of E_6 with a.m > b >= a.q for all q in E_4, a = [55333, -2547, -9591, 11361, 38966, 7078, -3532], b = 58244 (exact)
+[HUL3] PASS conv(E_0 Sun) ∩ conv(E_1 Mon) is full-dimensional: both hulls have affine dimension 7 and the rational point p = ['417551/400601', '31354121/10816227', '55467613/10816227', '33514150/10816227', '77120738/10816227', '80058907/10816227', '67853788/10816227'] lies in the relative interior of both (strictly positive convex weights on all 37 + 9 points, min weight 154379/10816227, exact)
+[HUL] INFO affine dimensions of conv(E_phi): {'phi=0(Sun)': 7, 'phi=1(Mon)': 7, 'phi=2(Tue)': 7, 'phi=3(Wed)': 7, 'phi=4(Thu)': 7, 'phi=5(Fri)': 0, 'phi=6(Sat)': 7} ; hull relations in 0s
+[FIN0] PASS theta_final_v6.txt: 223 items parsed (= v6 [4.11] lines 1779-2001 verbatim) ; no exclusion item reaches the str(it)[:34] cut of v6 (no truncation)
+[FIN1] PASS the FINAL list rebuilt from the data (config ab04b649: per-side threshold 9 / 8, exclusions on) = theta_final_v6.txt item by item, in order: {'separation': 2, 'cone': 4, 'exclusion': 217}
+[FIN2] INFO rule items that produce no FINAL entry on S11 (as in v6): common faces, hull containments, exclusive occupation - v6 [4.9] logs them below threshold or not consistent ; not re-derived here beyond the separations, cones and exclusions above
+[FIN3] PASS the comparison run (config c844ff99, output 372bcfd5, used by Kim2 §14) is reproduced in threshold mode 'total' without exclusions: 117 items {'separation': 113, 'cone': 4}
+[FIN4] INFO FINAL without the 7 reset transitions (per_side): 223 items {'separation': 2, 'cone': 4, 'exclusion': 217} ; only with resets: 0 [] ; only without resets: 0 []
+[EXC1] PASS all 217 exclusions hold on the data: the class never touches the item over the whole series (100%%) ; class size >= 9 and item >= 9 points of other classes
+[EXC2] INFO exclusions by kind: {'carrier face': 25, 'cell j': 4, 'fibre size f': 3, 'source face m_n': 76, 'target face m_n+1': 76, 'source cell j_n': 12, 'target cell j_n+1': 8, 'source fibre f_n': 7, 'target fibre f_n+1': 6} ; v6 [4.10] applies only 4 kinds (target face, target fibre, carrier face, fibre size) = 110 items ; kim3/theta.py applies all 9 kinds = 217 items
+[EXC3] PASS no observed step violates its own class's cone or the per-side separations of its class: 88 (step, constraint-set) checks, 0 violations
+[TL] INFO derived objects written to kim3_verified/derived_theta.json ; section time 288s
+time_layer_check: all checks passed

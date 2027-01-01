@@ -1,0 +1,48 @@
+sha256 fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e
+records 4558
+
+[1] M4 evidential weight
+  S9 C<=x5: records 549, binding-possible 1, expected violations under independent uniform C 0.30, observed 0
+  S9 C<=x4: binding-possible 7, expected violations 2.50, observed 2
+  S10 C<=x4: records 221, binding-possible 1, expected violations under independent uniform C 0.12, observed 0
+  S11 C<=x4: records 1749, binding-possible 6, expected violations under independent uniform C 1.43, observed 0
+  S2 C<=x2: records 3, binding-possible 0, expected violations under independent uniform C 0.00, observed 0
+  type I C notin x: records 2036, expected collisions if C uniform on 1..N_A 287.8, observed 0
+
+[2] overlap distribution vs independent random 6-sets (hypergeometric)
+  overlap 0: observed 1488, expected 1542.36
+  overlap 1: observed 2020, expected 1973.39
+  overlap 2: observed 836, expected 861.66
+  overlap 3: observed 190, expected 157.40
+  overlap 4: observed 12, expected 11.87
+  overlap 5: observed 0, expected 0.31
+  overlap 6: observed 1, expected 0.00
+
+[3] C repeats
+  S9: C_n+1==C_n 51 of 548, expected 54.8
+  S10: C_n+1==C_n 30 of 220, expected 27.5
+  S11: C_n+1==C_n 232 of 1748, expected 249.7
+
+[4] P9 rank vs z
+  with z: 1749/1749; with rank fails 2 [('2014-05-10', 2580, (1, 2, 3, 4, 7, 25), 2), ('2024-03-12', 3671, (1, 2, 4, 6, 7, 21), 1)]
+
+[5] S3 repeated state
+  1981-12-22 id8151 (4, 7, 19, 28, 31, 32),18 -> 1981-12-29 id8152 (4, 7, 19, 28, 31, 32),18  phi(Sun=0) 2->2 h=7 floor(h/7)=1 year_change=False
+  1981-12-29 id8152 (4, 7, 19, 28, 31, 32),18 -> 1982-01-05 id8201 (4, 7, 12, 15, 27, 29),21  phi(Sun=0) 2->2 h=7 floor(h/7)=1 year_change=True
+  states occurring twice anywhere (all regimes): [(((4, 7, 19, 28, 31, 32), 18), 2)]
+  x-sets occurring more than once: 5
+
+[6] description length
+  k=17 |S|=15: 1758 bits; free start 1787
+  k=18 |S|=15: 1884 bits; free start 1913
+  k=19 |S|=15: 2011 bits; free start 2040
+  k=17 |S|=16: 1875 bits; free start 1904
+  k=18 |S|=16: 2009 bits; free start 2039
+  k=17 |S|=17: 1993 bits; free start 2021
+  k=16 |S|=17: 1852 bits; free start 1880
+  k=411 |S|=16: 75561 bits; free start 75621
+  k=411 |S|=17: 80283 bits; free start 80344
+  1741*log2(16,211,398) = 41698 ; 1741*log2(16,263,286) = 41706 ; 1741*log2 7 = 4888
+
+[7] S11 blocks
+  starts [0, 1001, 1002, 1050, 1395, 1586, 1587, 1669] sizes [1001, 1, 48, 345, 191, 1, 82, 80] in-block transitions 1741

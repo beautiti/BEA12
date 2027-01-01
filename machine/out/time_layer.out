@@ -1,0 +1,38 @@
+==============================================================================
+b-3  TIME AND BASE
+==============================================================================
+  PASS  S11 records                                            got 1749                 want 1749
+  PASS  s in 31*Delta_6 (sum 31, s >= 0)                       got 1749                 want 1749
+  PASS  C in {1..7}                                            got 1749                 want 1749
+  PASS  phi in Z/7                                             got 1749                 want 1749
+  PASS  distinct X_t = (s, C, phi, h)                          got 1749                 want 1749
+  PASS  phi = t mod 7 with Sunday = 0  (2026-11-07 -> 6)       got 6                    want 6
+  PASS  phi(2026-11-10) = 2                                    got 2                    want 2
+  PASS  phi_{n+1} = phi_n + h (mod 7)                          got (1748, 1748)         want (1748, 1748)
+  PASS  the same law on all 4,558                              got (4557, 4557)         want (4557, 4557)
+  PASS  the two Saturday formulas agree on every day of the span got 0                    want 0
+  PASS  week_sat and week_tue are DIFFERENT functions (days where they differ) got True                 want True
+       week_sat != week_tue on 22049 of 22049 days of the span (6 in every 7)
+  PASS  week(t) is a fixed point exactly on t mod 7 = 6 (Saturday) got [6]                  want [6]
+  PASS  mixing the conventions moves the week start off Saturday got True                 want True
+       mixed-convention week starts on t mod 7 = [1] (Saturday = 6, Sunday = 0)
+  PASS  phi_tue0 = phi_sun0 - 2 (mod 7)                        got 1749                 want 1749
+  PASS  T (observed steps)                                     got [2, 3, 4, 5, 7, 9, 1 want [2, 3, 4, 5, 7, 9, 11, 21, 33, 39]
+  PASS  |T|                                                    got 10                   want 10
+  PASS  |B| = |Z/7| x |T|                                      got 70                   want 70
+  PASS  occupied base points                                   got 22                   want 22
+  PASS  |F| = |31*Delta_6| x 7                                 got 16273488             want 16273488
+  PASS  |X| = |B| x |F|                                        got 1139144160           want 1139144160
+  PASS  base points with one next step h_{t+1}                 got 14                   want 14
+  PASS  theta_base(phi, h') = phi + h' mod 7 reproduces every arriving phase got 1748                 want 1748
+  PASS  base digraph: vertices                                 got 22                   want 22
+  PASS  base digraph: directed edges used                      got 44                   want 44
+  FAIL  every base edge weight matches 10_identity sec 6       got {((4, 4), (0, 3)): ( want {}
+  PASS  edge weights readable from the pasted listing          got 43                   want 43
+  FAIL  all 43 readable weights match                          got 1                    want 0
+       the edge cut off in the paste, computed here: ((0, 3), (5, 5)) weight 28
+Traceback (most recent call last):
+  File "/home/user/Mor/machine/code/time_layer.py", line 117, in <module>
+    A[idx[u], idx[v]] = 1
+              ~~~^^^
+KeyError: (1, 4)

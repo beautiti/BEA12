@@ -1,0 +1,16 @@
+verify_lrs_cdd.py cddgmp ; engine outputs: scddgmp_H7_to_V.ext (sha256 a41755bd22791732773d1d84a704a5e1b1889a59997410c26811f18fa4729d2a), scddgmp_V7_to_H.ine (sha256 9a57d505bd471dc8de43c8795e0d200c6ae26aa7c4725e5ab9414246188cebb9)
+V1   PASS  H->V: engine found 79 vertices, 0 rays, 0 linearities; vertex set equal to the 79 certificate vertices
+H1   PASS  V->H: engine found 128 inequalities (128 distinct after normalization), 0 linearities; set equal to the 128 certificate inequalities
+R1   PASS  non-redundancy: each of the 128 engine facets carries 7 affinely independent engine vertices (listed in verify_cddgmp.json); facet vertex sets pairwise distinct
+E1   PASS  all 3,081 pairs tested on the engine incidence: 465 pairs have common tight rows of rank 6 and no third vertex; = the 465 certificate edges (pairs with rank 6 but a third vertex on all common rows: 0)
+E2   PASS  cddlib's own adjacency output (scddgmp_H7_to_V.ead): 465 adjacent vertex pairs = the 465 certificate edges
+F1   PASS  f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]
+F2   PASS  Euler-Poincare sanity check (necessary, not a proof): sum (-1)^k f_k = 2
+C1   PASS  pycddlib cdd.gmp H->V: 79 generators = certificate vertices, no linearity
+C2   PASS  cdd.gmp matrix_canonicalize on the 128 rows: 0 redundant rows, 0 implicit linearities, 128 rows remain
+C3   PASS  cdd.gmp matrix_canonicalize on the 79 points: 0 redundant points (every point is a vertex)
+C4   PASS  cdd.gmp tangent cones {d : a.d <= 0 for the tight rows} at the 79 vertices: pointed, 930 extreme rays in total (= 2 x 465)
+C5   PASS  scdd_gmp 8-dimensional input with the equality as linearity: 79 vertices = the certificate vertices
+C6   PASS  Theorem 4 system P: 276 vertices, 199 non-integral (same as lrsgmp)
+C7   PASS  complete runs: every scdd_gmp output (scddgmp_H7_to_V.ext, scddgmp_V7_to_H.ine, scddgmp_H8_with_equality.ext, scddgmp_P_theorem4.ext) has its begin..end block in 'rational' (GMP) format and the logs contain no error/overflow message
+TOTAL: 14 checks, 14 PASS, 0 FAIL

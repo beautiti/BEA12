@@ -1,0 +1,22 @@
+oid	source	quote_verbatim	population_as_written	note
+O01	user_messages/0002.txt (Mor:modest-cray-17n6ig:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/)	לא מדובר בהגרלות וכול ניסיון לקשר את הנתונים שלי להגרלות יחייב אותך באימות מלא של הטענה/ההשערה הזאת עי הוכחות מהקורפוס המדעים	—	
+O02	user_messages/0004.txt	אבל המערכת אכן דטרמיניסטית ..	—	
+O03	user_messages/0006.txt	המטרה שהיא היא לזהות את הצעד הבא , הקומבינציה הבאה , הצירוף הבא - ומאחר והמערכת מתקיימת במרחב	—	
+O04	user_messages/0019.txt	המערכת שלנו מתמטית בדידה , קומבינטורית , וסריגים.. אם אנחנו רוצים לדעת עם הזמן נושא מידע אנחנו צריכים בדיקות שיתאימו לסוג המערכת ולמיקום שהיא פועלת	—	
+O05	user_messages/0029.txt	נקודות הייחוס אמורות להיות ... האיוורואנטים, נורמת השארית, מבנה שמתקיים (רמזי,ארדש-בראש ...) ... מנייה מדוייקת , מקדם מולטינומי	—	
+O06	user_messages/0032.txt	ההפרש בין יום שבת ליום שלישי וההפך זה 3+4=7	—	
+O07	user_messages/0033.txt	עלייך לבדוק את התאריך עצמו בפועל על סה״כ כול הנתונים לא שבוע אחורה ולא רק חודש אחורה , אלה סה״כ כול עמודת הזמן בפועל , הימים עצמם בפועל	כל הנתונים	
+O08	user_messages/0015.txt	אני לא ביקשתי רק צעד אחד קדימה .. ביקשתי לדעת אם הזמן נושא מידע לא הצבתי מגבלות חקירה	—	
+O09	analysis_scripts/full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md (marked by owner "המידע הכי חשוב והכי רלוונטי מעל כל הקבצים", pasted 2026-11-10)	המשטר ההיסטורי הרחב (1968 – מרץ 2004) ... 2,045 תצפיות ... K = 49 / תקופת מעבר 2004–2011 ... 851 שורות ... מ־48 ועד 8 / המשטר המודרני המצומצם (2012–2026) ... 1,662 שורות ... K = 7	4,558 (three periods)	raw check: 2,045 / 851 / 1,662 exact (boundaries 2004-03-31, 2012-01-01); max (x, Abc) = (49, 49) and (37, 7); first value 49 on 1993-10-26
+O10	same file	ארגז הכלים של מחולל המערכת: 1 Rank/Unrank colex; 2 אקסיומות הסימפלקס P1–P3; 3 פרמטר בסיס מותנה בזמן (Piecewise Modulo Base K); 4 אופרטור מעבר מצב z_t → z_{t+1} באמצעות דילוגים מוגדרים בתוך הסימפלקס	4,558	
+O11	same file	z = K·rank + (Abc − 1) ... K מותאם באופן דינמי לאורך ציר הזמן	4,558	
+O12	contract_2026/spec_frozen.json (2026.1-LOCKED)	gap_segmentation_K3: max_allowed_delta_days 6; forbid_memory_across_gaps true; forbid_state_carry_across_gaps true; known_gap_transition_indices [1001,1002,1050,1395,1586,1587,1669]	S11, 1,749 / 1,748	
+O13	same	encoding_invariance_ENC: forbidden_as_feature_or_target [z, rank]; canonical_state_tuple (m0..m7, j)	S11	
+O14	same	calendar_contract: hebrew_day_convention variant_B_sunset_ordinal_plus_1; diaspora false	S11	
+O15	same	state_space: ambient_D_size 16,273,488; combinations_37_6 2,324,784; C_alphabet_size 7; S_lattice_size 10,898,616; j_valid_values [0,1,2,3]; min_legal_candidates_M_t 51,965	S11	
+O16	same	empirical_step_envelope: l1 6..60; linf 2..26; nnz 4..8	S11	
+O17	FRAMEWORK.md (Mor:modest-cray-17n6ig:discrete_combinatorial_system/FRAMEWORK.md; header: "מקור ההגדרה: המשתמשת (2026-11-12). המסגרת הזו מחייבת")	המערכת היא מערכת דיסקרטית־קומבינטורית, סופית ודטרמיניסטית ... אין מודל הסתברותי, מודל אפס או "רעש"	D = Δ × [7] (S11 window, 328 rows at the time)	
+O18	same	המסלול γ ... כישות דטרמיניסטית עצמאית. המגבלות משמשות כתחום תוחם (Bounding Constraints) בלבד, ולא כגורם מנווט	—	the document says: "ההבחנה שלך בין תחימה לניווט היא משפט במערכת"
+O19	pasted_4558_regimes_k1_generator.md (pasted 2026-11-10)	אני בחרתי להגביל לכן יצרתי חלון של 328	328 rows	owner's own sentence inside the pasted text
+O20	pasted_formulas_7_components.md / pasted_gap_completion_final.md (pasted 2026-11-10)	ABC_(t+1) = 0.5027 * ABC_t + 6.11 ; y_(t+1) = 0.3649 * y_t + 21.86 ; ... Q_(t+1) = -0.0053 * Q_t + 5.09	4,558	raw check (input built from xlsx): Abc lag-1 slope 0.5069, intercept 6.0585; y 0.3685/21.7363; T 0.2061; R 0.1221; E 0.0663; W 0.0355; Q 0.0000 — close, not identical
+O21	pasted_full_stats_markov_mod7.md (pasted 2026-11-10)	ΔABC mod 7: 0:654, 1:648, 2:651, 3:659, 4:650, 5:647, 6:649 (χ² = 0.21)	4,558	raw check: 0:623, 1:707, 2:614, 3:645, 4:620, 5:661, 6:687 (4,557 differences) — does not match

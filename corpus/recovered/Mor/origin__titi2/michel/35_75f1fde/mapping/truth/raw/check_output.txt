@@ -1,0 +1,10 @@
+LABELS.json: PASS
+INVENTORY.tsv: PASS
+REGISTRY.tsv: PASS
+TRUTH.json: PENDING — not built (phase 2 waits for the owner's approval of the inventory)
+INVENTORY: 2481 required ids in schema, 2481 present → N in = N out
+--- selftest: each mutation must be rejected ---
+new label "משפט": REJECTED (ok)
+one required id dropped: REJECTED (ok)
+unknown id added: REJECTED (ok)
+law without computational_source: REJECTED (ok)

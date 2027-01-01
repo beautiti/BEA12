@@ -1,0 +1,11 @@
+== sh-3: CAL cliques
+  B_leap                     clique 258 (distinct 258)  pairs  33153  failed 0
+  B_year_kind                clique 211 (distinct 211)  pairs  22155  failed 0
+  B_rosh_hashana_weekday     clique 190 (distinct 190)  pairs  17955  failed 0
+  B_year_length              clique 145 (distinct 145)  pairs  10440  failed 0
+  B_heb_month_no(Nisan=1)    clique  45 (distinct 45)  pairs    990  failed 0
+  B_metonic_year             clique  48 (distinct 48)  pairs   1128  failed 0
+  B_heb_day                  clique  31 (distinct 31)  pairs    465  failed 0
+== sh-2: counters reset at AP1 starts, recomputed
+  key (counters, C_n, class, cls) -> C_(n+1): contexts 1307, repeated 245, contradictory 223
+  example contradictory context: ((0, 0), '6', 'Sat→Tue', 'regular') -> C_(n+1) values ['3', '6'] at transitions [0, 1587]

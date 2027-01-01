@@ -1,0 +1,43 @@
+S11 1749 records (2011-03-05 .. 2026-11-07) ; transitions 1748 ; with source time state (phi,h) defined 1747
+
+1. EXACT UPDATE RULE OF THE CLOCK
+   d+ = d + h+ : 1748/1748 ; phi+ = phi + h+ (mod 7) : 1748/1748 ; h+ = (phi+ - phi) mod 7 when h+ < 7 : 1741/1741
+
+2. TIME STATES OCCUPIED: weekday of the record
+   {'Tue': 760, 'Wed': 21, 'Thu': 164, 'Fri': 1, 'Sat': 756, 'Sun': 37, 'Mon': 9}
+
+3. WEEKDAY TRANSITION phi -> phi+ (count)
+   Sat -> Tue : 712
+   Tue -> Sat : 573
+   Tue -> Thu : 151
+   Thu -> Sat : 151
+   Sun -> Tue : 36
+   Tue -> Sun : 34
+   Sat -> Wed : 21
+   Wed -> Sat : 21
+   Sat -> Thu : 12
+   Thu -> Tue : 10
+   Sat -> Mon : 9
+   Mon -> Sat : 9
+   Thu -> Sun : 3
+   Sat -> Sat : 2
+   Tue -> Fri : 1
+   Fri -> Tue : 1
+   Tue -> Tue : 1
+   Sun -> Thu : 1
+
+4. IS THE NEXT TIME STEP h+ DETERMINED BY THE CURRENT TIME STATE?
+   by phi      states 7 ; states with a single h+ 3 (carrying 31 of 1747 transitions)
+      Tue : h+ counts {2: 151, 3: 1, 4: 571, 5: 34, 11: 1, 21: 1, 39: 1}
+      Wed : h+ counts {3: 21}
+      Thu : h+ counts {2: 150, 3: 3, 5: 9, 9: 1, 33: 1}
+      Fri : h+ counts {4: 1}
+      Sat : h+ counts {2: 9, 3: 711, 4: 21, 5: 12, 7: 2}
+      Sun : h+ counts {2: 36, 4: 1}
+      Mon : h+ counts {5: 9}
+   by (phi, h) states 22 ; states with a single h+ 14 (carrying 64 of 1747 transitions)
+
+5. THE TWO-STATE CYCLE Tue -> Sat -> Tue (h+ = 4 then 3, period 7 days)
+   transitions Tue->Sat with h+=4 or Sat->Tue with h+=3: 1283 of 1748 ; other transitions 465
+
+6. ROTATION: exact mean time step over the real transitions = 2863/874 days (= 874/409 per 7 days)

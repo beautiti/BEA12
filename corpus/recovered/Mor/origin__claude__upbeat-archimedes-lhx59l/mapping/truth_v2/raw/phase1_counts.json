@@ -1,0 +1,582 @@
+{
+ "run": "2026-12-06T22:55:52Z",
+ "source_commit": "27199f9",
+ "files_read": 29,
+ "files_identical_to_worktree": 29,
+ "inventory_rows_N_in": 2396,
+ "by_section": {
+  "MEA": 389,
+  "LAB": 899,
+  "TOK": 136,
+  "CID": 817,
+  "TAG": 28,
+  "A7": 15,
+  "BR": 8,
+  "NUM": 85,
+  "POP": 14,
+  "LBL": 5
+ },
+ "by_label": {
+  "לא מסווג": 2078,
+  "חוק": 22,
+  "אילוץ": 2,
+  "אסימון": 294
+ },
+ "by_included": {
+  "נכלל": 1429,
+  "לא נכלל": 967
+ },
+ "found_in_29": {
+  "כן": 2371,
+  "לא": 25
+ },
+ "absent_from_29_but_found_in_repos": 11,
+ "absent_everywhere": 5,
+ "MEA_by_group": {
+  "G6": 148,
+  "G5": 97,
+  "G4": 117,
+  "G1": 70,
+  "UNC": 50,
+  "G3": 35,
+  "G2": 77
+ },
+ "MEA_by_label": {
+  "לא מסווג": 207,
+  "חוק": 22,
+  "אילוץ": 2,
+  "אסימון": 158
+ },
+ "MEA_with_population": 156,
+ "MEA_without_population": 233,
+ "meaning_population_pairs": 775,
+ "pairs_by_population": {
+  "POP-ALL": {
+   "file": "by_population/POP-ALL.tsv",
+   "pairs": 33,
+   "laws": 5,
+   "constraints": 0,
+   "tokens": 8,
+   "determinism": 0,
+   "unclassified": 20
+  },
+  "POP-S1": {
+   "file": "by_population/POP-S1.tsv",
+   "pairs": 41,
+   "laws": 9,
+   "constraints": 0,
+   "tokens": 10,
+   "determinism": 0,
+   "unclassified": 22
+  },
+  "POP-S2": {
+   "file": "by_population/POP-S2.tsv",
+   "pairs": 31,
+   "laws": 7,
+   "constraints": 0,
+   "tokens": 4,
+   "determinism": 0,
+   "unclassified": 20
+  },
+  "POP-S3": {
+   "file": "by_population/POP-S3.tsv",
+   "pairs": 36,
+   "laws": 8,
+   "constraints": 0,
+   "tokens": 8,
+   "determinism": 0,
+   "unclassified": 20
+  },
+  "POP-S4": {
+   "file": "by_population/POP-S4.tsv",
+   "pairs": 33,
+   "laws": 8,
+   "constraints": 0,
+   "tokens": 6,
+   "determinism": 0,
+   "unclassified": 19
+  },
+  "POP-S5": {
+   "file": "by_population/POP-S5.tsv",
+   "pairs": 34,
+   "laws": 8,
+   "constraints": 0,
+   "tokens": 6,
+   "determinism": 0,
+   "unclassified": 20
+  },
+  "POP-S6": {
+   "file": "by_population/POP-S6.tsv",
+   "pairs": 29,
+   "laws": 6,
+   "constraints": 0,
+   "tokens": 4,
+   "determinism": 0,
+   "unclassified": 19
+  },
+  "POP-S7": {
+   "file": "by_population/POP-S7.tsv",
+   "pairs": 35,
+   "laws": 6,
+   "constraints": 0,
+   "tokens": 8,
+   "determinism": 0,
+   "unclassified": 21
+  },
+  "POP-S8": {
+   "file": "by_population/POP-S8.tsv",
+   "pairs": 24,
+   "laws": 6,
+   "constraints": 0,
+   "tokens": 3,
+   "determinism": 0,
+   "unclassified": 15
+  },
+  "POP-S9": {
+   "file": "by_population/POP-S9.tsv",
+   "pairs": 23,
+   "laws": 7,
+   "constraints": 0,
+   "tokens": 2,
+   "determinism": 0,
+   "unclassified": 14
+  },
+  "POP-S10": {
+   "file": "by_population/POP-S10.tsv",
+   "pairs": 24,
+   "laws": 7,
+   "constraints": 0,
+   "tokens": 3,
+   "determinism": 0,
+   "unclassified": 14
+  },
+  "POP-S11": {
+   "file": "by_population/POP-S11.tsv",
+   "pairs": 127,
+   "laws": 8,
+   "constraints": 0,
+   "tokens": 44,
+   "determinism": 0,
+   "unclassified": 75
+  },
+  "POP-Z1966": {
+   "file": "by_population/POP-Z1966.tsv",
+   "pairs": 0,
+   "laws": 0,
+   "constraints": 0,
+   "tokens": 0,
+   "determinism": 0,
+   "unclassified": 0
+  },
+  "GRP-S9-S7-S2": {
+   "file": "by_population/GRP-S9-S7-S2.tsv",
+   "pairs": 0,
+   "laws": 0,
+   "constraints": 0,
+   "tokens": 0,
+   "determinism": 0,
+   "unclassified": 0
+  },
+  "OTHER:1748-מעברים-ב-S11": {
+   "file": "by_population/OTHER_1748-מעברים-ב-S11.tsv",
+   "pairs": 31,
+   "laws": 4,
+   "constraints": 1,
+   "tokens": 13,
+   "determinism": 0,
+   "unclassified": 13
+  },
+  "OTHER:327": {
+   "file": "by_population/OTHER_327.tsv",
+   "pairs": 5,
+   "laws": 1,
+   "constraints": 0,
+   "tokens": 1,
+   "determinism": 0,
+   "unclassified": 3
+  },
+  "OTHER:4547-מעברים-בתוך-משטרים": {
+   "file": "by_population/OTHER_4547-מעברים-בתוך-משטרים.tsv",
+   "pairs": 1,
+   "laws": 0,
+   "constraints": 0,
+   "tokens": 0,
+   "determinism": 0,
+   "unclassified": 1
+  },
+  "OTHER:4557-מעברים": {
+   "file": "by_population/OTHER_4557-מעברים.tsv",
+   "pairs": 6,
+   "laws": 5,
+   "constraints": 0,
+   "tokens": 0,
+   "determinism": 0,
+   "unclassified": 1
+  },
+  "OTHER:R1..R9": {
+   "file": "by_population/OTHER_R1__R9.tsv",
+   "pairs": 42,
+   "laws": 1,
+   "constraints": 0,
+   "tokens": 8,
+   "determinism": 0,
+   "unclassified": 33
+  },
+  "OTHER:SYS/2505": {
+   "file": "by_population/OTHER_SYS_2505.tsv",
+   "pairs": 12,
+   "laws": 1,
+   "constraints": 0,
+   "tokens": 3,
+   "determinism": 0,
+   "unclassified": 8
+  },
+  "OTHER:W328/328": {
+   "file": "by_population/OTHER_W328_328.tsv",
+   "pairs": 28,
+   "laws": 2,
+   "constraints": 0,
+   "tokens": 9,
+   "determinism": 0,
+   "unclassified": 17
+  },
+  "UNSCOPED": {
+   "file": "by_population/UNSCOPED.tsv",
+   "pairs": 180,
+   "laws": 4,
+   "constraints": 1,
+   "tokens": 82,
+   "determinism": 0,
+   "unclassified": 93
+  }
+ },
+ "laws": [
+  {
+   "id": "MEA-9f9850ad",
+   "item": "A1 :: A1.reset :: חוק האיפוס A1 (≡AP1), כולל A1a/A1b",
+   "population": "לא נמצא",
+   "law_basis_candidate": "[נקבע]×1; [הגדרה]×1"
+  },
+  {
+   "id": "MEA-f901c924",
+   "item": "A1 :: A1.cdfchain :: חוק A1: שרשרת ההתפלגויות המצטברות / שליטה סטוכסטית (רשימת חוקים H1–H7, A1–A3)",
+   "population": "לא נמצא",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-41c01ba6",
+   "item": "A2 :: A2.meanchain :: חוק A2: שרשרת הממוצעים Q̄ < W̄ < … < Ȳ",
+   "population": "לא נמצא",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-465c8e58",
+   "item": "D1 :: D1.dyn :: חוק הדינמיקה D1 (≡DN1): s_{n+1} = Γ(H_n, t_{n+1}) ∈ Ω",
+   "population": "לא נמצא",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-382899b3",
+   "item": "D1 :: D1.time_law :: חוק D1 בטבלת חוקי הבעלים: \"התקדמות הזמן\" [הגדרה]",
+   "population": "POP-ALL;POP-S1;POP-S2;POP-S3;POP-S4;POP-S5;POP-S6;POP-S7;POP-S8;POP-S9;POP-S10;POP-S11",
+   "law_basis_candidate": "[הגדרה]×9"
+  },
+  {
+   "id": "MEA-cc968b07",
+   "item": "D2 :: D2.weekday_law :: חוק D2 בטבלת חוקי הבעלים: משוואת המעבר של היום בשבוע",
+   "population": "POP-ALL;POP-S1;POP-S2;POP-S3;POP-S4;POP-S5;POP-S6;POP-S7;POP-S8;POP-S9;POP-S10;POP-S11",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-ffa057ed",
+   "item": "D4 :: D4.order :: חוק D4 בטבלת חוקי הבעלים: סדר קפדני h_n ≥ 2",
+   "population": "POP-ALL;POP-S1;POP-S2;POP-S3;POP-S4;POP-S5;POP-S6;POP-S7;POP-S8;POP-S9;POP-S10;POP-S11",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-0da3de79",
+   "item": "G1 :: G1.owner_law2 :: חוק G1 בטבלת חוקי הבעלים: שרשרת וטווח (חוק מספר 2)",
+   "population": "POP-ALL;POP-S1;POP-S2;POP-S3;POP-S4;POP-S5;POP-S6;POP-S7;POP-S8;POP-S9;POP-S10;POP-S11",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-9acdc55a",
+   "item": "L1 :: L1.law :: חוק צעד L1: v_n = m_{n+1} − m_n ∈ A_7 (Σv=0)",
+   "population": "לא נמצא",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-af9d7776",
+   "item": "M1 :: M1.law :: חוק M1: שרשרת וטווח החוק k ≤ x_k ≤ N_A−6+k",
+   "population": "POP-S1;POP-S2;POP-S3;POP-S4;POP-S5",
+   "law_basis_candidate": "[נקבע]×1"
+  },
+  {
+   "id": "MEA-9b5721f4",
+   "item": "M3 :: M3.law :: חוק M3: רכיב C, 1 ≤ C ≤ K",
+   "population": "POP-S9;POP-S10;POP-S11",
+   "law_basis_candidate": "[נקבע]×1"
+  },
+  {
+   "id": "MEA-8486b941",
+   "item": "M3 :: M3.theta_frame :: חוק M3 ברשימה \"מזהה\": המסגרת L1–L4 חלה, הסינון Θ",
+   "population": "לא נמצא",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-c6f47a01",
+   "item": "M4 :: M4.law :: חוק M4: C קובע את x בתוך הרשומה (C∉x / C ≤ x_4)",
+   "population": "לא נמצא",
+   "law_basis_candidate": "[נקבע]×1"
+  },
+  {
+   "id": "MEA-439575cb",
+   "item": "M4 :: M4.mod7 :: חוק M4 ברשימה \"מזהה\": z mod 7 = C−1, ΔC ≡ Δz",
+   "population": "POP-S3",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-83ee7063",
+   "item": "S1 :: S1.cons :: חוק שימור S1 (≡SH1) בתוך {S1–S5} של 𝓢",
+   "population": "POP-ALL;POP-S1;POP-S2;POP-S3;POP-S4;POP-S5;POP-S6;POP-S7;POP-S8;POP-S9;POP-S10;POP-S11",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-8a870152",
+   "item": "S1 :: S1.psi :: חוק S1 = הביג׳קציה Ψ(x,C)=(Φ,j) (רשימת חוקים \"מזהה\")",
+   "population": "POP-S1",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-f3279d1b",
+   "item": "S5 :: S5.cons :: חוק שימור S5 (≡SH5): r, N_A, K, Ω_r נשמרים בתוך משטר",
+   "population": "POP-S1;POP-S2;POP-S3;POP-S4;POP-S5",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-576a59fe",
+   "item": "Z1 :: Z1.law :: חוק זמן Z1 (≡ZT1): משוואת היום בשבוע φ_{n+1} ≡ φ_n + h_n",
+   "population": "לא נמצא",
+   "law_basis_candidate": "[מחושב]×1"
+  },
+  {
+   "id": "MEA-ca9787a0",
+   "item": "Z1 :: Z1.cal :: חוק Z1 ברשימה \"מזהה\": d_{n+1} = θ_cal(d_n), שלישי/שבת",
+   "population": "לא נמצא",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-6846675d",
+   "item": "Z2 :: Z2.slots :: חוק זמן Z2 (≡ZT2): משבצות נומינליות",
+   "population": "POP-S1;POP-S4;POP-S5;POP-S6;POP-S7;POP-S8;POP-S9;POP-S10;POP-S11",
+   "law_basis_candidate": "[נקבע]×1"
+  },
+  {
+   "id": "MEA-54c6216b",
+   "item": "Z2 :: Z2.phi :: חוק Z2 ברשימה \"מזהה\": φ_{n+1} = (φ_n + h_{n+1}) mod 7",
+   "population": "POP-S11",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  },
+  {
+   "id": "MEA-0d27d610",
+   "item": "z :: z.mod7 :: z mod 7 = C − 1 (חוק M4 ברשימה \"מזהה\")",
+   "population": "לא נמצא",
+   "law_basis_candidate": "לא נמצא תג בסיס בציטוטים"
+  }
+ ],
+ "determinism_rows": [],
+ "label_definition_candidates": {
+  "חוק": 3,
+  "אילוץ": 2,
+  "אסימון": 0,
+  "דטרמיניסטיות": 1
+ },
+ "families": [
+  {
+   "spec": "P-001 .. P-200+",
+   "n_ids": 200,
+   "extras": 6,
+   "found": 206
+  },
+  {
+   "spec": "P001..P189",
+   "n_ids": 189,
+   "extras": 0,
+   "found": 183
+  },
+  {
+   "spec": "RX01 .. RX44",
+   "n_ids": 44,
+   "extras": 0,
+   "found": 44
+  },
+  {
+   "spec": "COP-1 .. COP-9",
+   "n_ids": 9,
+   "extras": 0,
+   "found": 9
+  },
+  {
+   "spec": "CO-M1..M4",
+   "n_ids": 4,
+   "extras": 0,
+   "found": 4
+  },
+  {
+   "spec": "CO-C3",
+   "n_ids": 1,
+   "extras": 0,
+   "found": 1
+  },
+  {
+   "spec": "M-B001..M-B146",
+   "n_ids": 146,
+   "extras": 0,
+   "found": 146
+  },
+  {
+   "spec": "M-O001..M-O047",
+   "n_ids": 47,
+   "extras": 0,
+   "found": 47
+  },
+  {
+   "spec": "G1.1..G8.3",
+   "n_ids": 29,
+   "extras": 0,
+   "found": 26
+  },
+  {
+   "spec": "G003",
+   "n_ids": 1,
+   "extras": 0,
+   "found": 1
+  },
+  {
+   "spec": "G5-D17",
+   "n_ids": 1,
+   "extras": 0,
+   "found": 1
+  },
+  {
+   "spec": "N01..N29",
+   "n_ids": 29,
+   "extras": 0,
+   "found": 29
+  },
+  {
+   "spec": "Z01..Z19",
+   "n_ids": 19,
+   "extras": 0,
+   "found": 19
+  },
+  {
+   "spec": "Γ-01..Γ-23",
+   "n_ids": 23,
+   "extras": 0,
+   "found": 23
+  },
+  {
+   "spec": "S001..S016",
+   "n_ids": 16,
+   "extras": 0,
+   "found": 16
+  },
+  {
+   "spec": "U004",
+   "n_ids": 1,
+   "extras": 0,
+   "found": 1
+  },
+  {
+   "spec": "K001..K013",
+   "n_ids": 13,
+   "extras": 0,
+   "found": 13
+  },
+  {
+   "spec": "C001..C006",
+   "n_ids": 6,
+   "extras": 0,
+   "found": 6
+  },
+  {
+   "spec": "B009..B017",
+   "n_ids": 9,
+   "extras": 0,
+   "found": 9
+  },
+  {
+   "spec": "F001..F015",
+   "n_ids": 15,
+   "extras": 0,
+   "found": 15
+  },
+  {
+   "spec": "T2-18",
+   "n_ids": 1,
+   "extras": 0,
+   "found": 0
+  },
+  {
+   "spec": "T2-41",
+   "n_ids": 1,
+   "extras": 0,
+   "found": 0
+  },
+  {
+   "spec": "NG3, NG4, NG7",
+   "n_ids": 3,
+   "extras": 0,
+   "found": 3
+  },
+  {
+   "spec": "NP8..NP11",
+   "n_ids": 4,
+   "extras": 0,
+   "found": 4
+  }
+ ],
+ "G_found_in_29": [
+  "G1.1",
+  "G1.2",
+  "G1.3",
+  "G1.4",
+  "G1.5",
+  "G1.6",
+  "G1.7",
+  "G2.1",
+  "G2.2",
+  "G2.3",
+  "G2.4",
+  "G2.5",
+  "G3.1",
+  "G3.2",
+  "G3.3",
+  "G3.4",
+  "G3.5",
+  "G4.1",
+  "G4.2",
+  "G4.3",
+  "G5.1",
+  "G5.3",
+  "G7.1",
+  "G7.2",
+  "G8.1",
+  "G8.2"
+ ],
+ "dedup_removed": 105,
+ "token_occurrence_rows": 31930,
+ "registry_diff_self": {
+  "חדש": 2396
+ },
+ "registry_diff_vs_mapping_truth": {
+  "הוחזר מול mapping/truth": 1,
+  "חדש מול mapping/truth": 23
+ },
+ "check_MEA-0d27d610": {
+  "item": "z :: z.mod7 :: z mod 7 = C − 1 (חוק M4 ברשימה \"מזהה\")",
+  "label": "חוק",
+  "population": "לא נמצא"
+ }
+}

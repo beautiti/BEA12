@@ -1,0 +1,33 @@
+num_id	meaning_id	population	definition	computed_value	claimed_value	claim_location	match	kind	script	output_file	locator
+N01	Del.simplex6	S11	C(37,6): מספר השישיות הממוינות מתוך [37] (N_A = 37 ב-S11, ראו N26)	2,324,784	2,324,784	mapping/duplicates/raw/curated_meanings.tsv:395	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N01
+N02	cD.domain	S11	7·C(37,6): הזוגות (x,C) עם C ∈ [7] (K = 7 ו-N_A = 37 ב-S11, ראו N27)	16,273,488	16,273,488	mapping/duplicates/raw/curated_meanings.tsv:479	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N02
+N03	S11.regime	S11	מספר הרשומות עם תאריך ≥ 2011-03-03	1,749	1,749	mapping/duplicates/raw/curated_meanings.tsv:203	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N03
+N04	D4.population	S11	תאריך הרשומה הראשונה והאחרונה ב-S11	2011-03-05..2026-11-07	2011-03-05..2026-11-07	mapping/duplicates/raw/curated_quotes.tsv:643	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N04
+N05	Gam.pairs	S11	מספר זוגות עוקבים (n, n+1) בתוך S11	1,748	1,748	mapping/duplicates/raw/curated_meanings.tsv:390	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N05
+N06	W328.window	W328	מספר שורות, מזהה מינימלי ומקסימלי, טווח תאריכים	328 rows; ids 3649–3976; 2024-01-02..2026-10-17	328 rows; ids 3649–3976; 2024-01-02..2026-10-17	mapping/duplicates/raw/curated_meanings.tsv:238	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N06
+N07	W328.window	W328	כל השורות ב-W328 בתוך S11 (תאריך ≥ 2011-03-03)	True	True	mapping/duplicates/raw/curated_meanings.tsv:238	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N07
+N08	D1.population	SYS	מספר הרשומות עם max(x) ≤ 37 ו-C ≤ 7	2,505	2,505	mapping/duplicates/raw/curated_quotes.tsv:453	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N08
+N09	D1.population	ALL_4558	רשומות עם max(x) > 37 (מחוץ ל-31Δ_6)	1,079	1,079	mapping/duplicates/raw/curated_quotes.tsv:453	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N09
+N10	D1.population	ALL_4558	רשומות עם max(x) ≤ 37 ו-C > 7	974	974	mapping/duplicates/raw/curated_quotes.tsv:453	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N10
+N11	E1.count	ALL_4558	מספר השורות בקובץ	4,558	4,558	mapping/duplicates/raw/curated_quotes.tsv:749	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N11
+N12	E1.count	SYS	"""2,505 עוברות את הסינון"": משוחזר רק כהגדרת SYS של D1 (max(x) ≤ 37, C ≤ 7); ראו N13–N14"	2,505	2,505	mapping/duplicates/raw/curated_quotes.tsv:749	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N12
+N13	E1.count	ALL_4558	קריאה שלי של E1,E2,E4,E5,E7 בנוסח הבעלים (ייחודיות (x,C); C∉{R,T,y}; Q≤23; y≥11; 41≤Σx≤182)	4,458	2,505	mapping/duplicates/raw/curated_quotes.tsv:749	False	computed_interpretation	scripts/04_compute.py	out/04_numbers.json	num_id=N13
+N14	E1.count	ALL_4558	קריאה שלי בנוסח הסוכן (C∉{T,y}; Q≤24; y≥11; 39≤Σx≤187)	4,489	2,505	mapping/duplicates/raw/curated_quotes.tsv:749	False	computed_interpretation	scripts/04_compute.py	out/04_numbers.json	num_id=N14
+N15	OmS11.without	S11	F_0 = D ∩ {C ≤ x_4} ∩ {x_1 ≤ 24, x_6 ≥ 11, x_2 ∉ {29,30,31,33}, x_5 ∉ {5,6,8}}, מנייה מלאה	16,222,857	16,222,857	mapping/duplicates/raw/curated_quotes.tsv:2809	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N15
+N16	OmS11.with_holes	S11	F_0 ∩ {x_6 ∉ {12,14}} (החורים של x_6 ב-S11), מנייה מלאה	16,211,398	16,211,398	mapping/duplicates/raw/curated_quotes.tsv:2804	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N16
+N17	OmS11.with_holes	S11	מספר ה-x בלבד אחרי תנאי ה-x של F_0 והחורים של x_6	2,317,180	2,317,180	mapping/duplicates/raw/curated_quotes.tsv:2803	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N17
+N18	Z1.law	ALL_4558	φ_n+1 ≡ φ_n + h_n (mod 7), h_n = t_n+1 − t_n (D1.time_law), φ = מספר הימים mod 7, על כל המעברים העוקבים בקובץ ממוין לפי תאריך	4,557/4,557	4,557/4,557	mapping/duplicates/raw/curated_quotes.tsv:2613	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N18
+N19	D2.weekday_law	ALL_4558	φ_n+1 ≡ φ_n + h_n (mod 7), h_n = t_n+1 − t_n, על כל המעברים העוקבים בקובץ ממוין לפי תאריך	4,557/4,557	4,557/4,557	mapping/duplicates/raw/curated_quotes.tsv:554	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N19
+N20	Z2.phi	S11	φ_n+1 = (φ_n + h_n+1) mod 7, h_n+1 = t_n+1 − t_n, בתוך S11	1,748/1,748	1,748/1,748	mapping/duplicates/raw/curated_quotes.tsv:2707	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N20
+N21	Z2.phi	ALL_4558	φ_n+1 = (φ_n + h_n+1) mod 7, h_n+1 = t_n+1 − t_n, על כל המעברים העוקבים בקובץ	4,557/4,557	4,557/4,557	mapping/duplicates/raw/curated_quotes.tsv:2707	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N21
+N22	D4.order	ALL_4558	h_n ≥ 2 על כל המעברים העוקבים	4,557/4,557	4,557/4,557	mapping/duplicates/raw/curated_quotes.tsv:649	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N22
+N23	G1.owner_law2	ALL_4558	x_1 < … < x_6 (חלק השרשרת בלבד)	4,557/4,558	4,557/4,558	mapping/duplicates/raw/curated_quotes.tsv:1434	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N23
+N24	G1.owner_law2	ALL_4558	הרשומה החריגה: תאריך, T, y	1983-04-19 T=34 y=33	1983-04-19 T=34 y=33	mapping/duplicates/raw/curated_quotes.tsv:1434	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N24
+N25	P1.axiom	W328	1 ≤ Q..Y ≤ 37 בכל שורה	328/328	328/328	mapping/duplicates/raw/curated_quotes.tsv:1954	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N25
+N26	NA.max	S11	max x ב-S11	37	37	mapping/duplicates/raw/curated_meanings.tsv:294	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N26
+N27	R9.regime	S11	K = max C ו-N_A = max x בשורות מ-2011-03-03	K=7, N_A=37	K=7, N_A=37	mapping/duplicates/raw/curated_meanings.tsv:191	True	computed	scripts/04_compute.py	out/04_numbers.json	num_id=N27
+N28	M1.law	S11	מספר הרשומות ב-S11 שמקיימות k ≤ x_k ≤ 37 − 6 + k לכל k	1749/1749			None	data_check_of_formal_law	scripts/04_compute.py	out/04_numbers.json	num_id=N28
+N29	M3.law	S11	מספר הרשומות ב-S11 עם 1 ≤ C ≤ 7	1749/1749			None	data_check_of_formal_law	scripts/04_compute.py	out/04_numbers.json	num_id=N29
+N30	M4.law	S11	מספר הרשומות ב-S11 עם C ≤ x_4	1749/1749			None	data_check_of_formal_law	scripts/04_compute.py	out/04_numbers.json	num_id=N30
+N31	M4.law	S11	מספר הרשומות ב-S11 עם C ∉ x	1455/1749			None	data_check_of_formal_law	scripts/04_compute.py	out/04_numbers.json	num_id=N31
+N32	M1.law	SYS	מספר הרשומות ב-SYS שמקיימות k ≤ x_k ≤ 31 + k	2505/2505			None	data_check_of_formal_law	scripts/04_compute.py	out/04_numbers.json	num_id=N32

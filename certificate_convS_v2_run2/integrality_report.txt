@@ -1,0 +1,13 @@
+arithmetic: exact integers (numpy int8/int16/int32/int64, not GMP, no float); bound on every |a.m| computed here: 8352 < 2^31 = True
+I1   PASS  S = Phi(D): 16273488 pairs -> 10898616 distinct points
+I2   PASS  all 32224114 lattice points of 36*Delta_7 enumerated; the characterization (k = 1..6) selects 10898616 points, equal to Phi(D) point by point
+I2b  PASS  explicit sum: |S| = (no zero among m1..m6: C(37,7) - C(30,7) = 8259672, counted 8259672) + sum_{k=1..6} N_k, N_k = sum_{v=1..7} C(v-1,k-1) C(37-v,6-k) = [1731009, 733467, 157962, 15862, 637, 7] (counted in the enumeration: [1731009, 733467, 157962, 15862, 637, 7]); sum N_k = 2638944 = 7*C(36,5); total 10898616
+I3   PASS  half 1: S ⊆ P_H ∩ Z^8: points of S violating some inequality: 0 (of 10898616)
+I4   PASS  half 2: |P_H ∩ Z^8| = 10898616 = |S|; P_H ∩ Z^8 ⊆ lattice points of 36*Delta_7 because the 8 rows -m_i <= 0 (i = 0..6) and m0+...+m6 <= 36 are in the list: True
+I5   PASS  I3 + I4 (finite sets, S ⊆ X and |X| = |S|) give P_H ∩ Z^8 = S; also checked point by point: identical membership on all 32224114 points
+I6   PASS  interior lattice points (all 128 inequalities strict): 4688720
+I7a  PASS  Normaliz -B NumberLatticePoints: from V 10898616, from H 10898616 (= |S| = 10898616)
+I7b  PASS  Normaliz EhrhartSeries: denominator {1: 8}; h* = [1, 10898608, 991805948, 8681559833, 16064609220, 7275006200, 664956320, 4688720]: integers >= 0; h*_0 = 1; sum = 33693524850 (normalized volume); 8 + h*_1 = 10898616 (= |S|); h*_7 = 4688720 = interior count of I6 (exact enumeration)
+I8   INFO  IDP: pending (the IDP run, engines/run_idp.py, without time or memory limit, had not been run when this report was made; run_all.sh runs it next and then rebuilds every report). Not a claim of this certificate; not used by I1-I7.
+I9   PASS  volume ratio to 36*Delta_7 (normalized volume 36^7 = 78364164096): 5615587475/13060694016
+TOTAL: 10 checks, 10 PASS, 0 FAIL

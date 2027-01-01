@@ -1,0 +1,18 @@
+(1) reset q0, machine reads rho_beg projected to (weekday_beg, C_beg) before the first in-block step
+    ('2011-03-05', 'Sat', 6, ('Sat', 3), 3)
+    ('2020-05-02', 'Sat', 2, ('Sat', 3), 1)
+    ('2020-10-20', 'Tue', 3, ('Tue', 4), 3)
+    ('2023-10-24', 'Tue', 4, ('Tue', 2), 1)
+    ('2025-06-28', 'Sat', 6, ('Sat', 3), 6)
+    ('2026-03-07', 'Sat', 7, ('Sat', 3), 6)
+    conflicting pairs with identical (weekday_beg, C_beg, first input): [('2011-03-05', '2025-06-28')] -> NO reset machine of any size
+    reading the full rho_beg (x_beg,C_beg): all 1,749 states are distinct, so any start state is realisable = free start
+(2) description length of a Mealy machine (bits) vs L_max = 2000
+    |Sigma|=15 (titi2 05_mealy S11 (day class,h)): k=13: 1269 / free 1295 | k=14: 1389 / free 1416 | k=15: 1511 / free 1538 | k=16: 1634 / free 1662 | k=17: 1758 / free 1787 | k=18: 1884 / free 1913 | k=19: 2011* / free 2040*
+    |Sigma|=16 (Tomi2 v0 AP1): k=13: 1354 / free 1380 | k=14: 1482 / free 1508 | k=15: 1611 / free 1639 | k=16: 1743 / free 1771 | k=17: 1875 / free 1904 | k=18: 2009* / free 2039* | k=19: 2145* / free 2175*
+    |Sigma|=17 (Tomi2 v2 AP1): k=13: 1438 / free 1464 | k=14: 1574 / free 1601 | k=15: 1712 / free 1739 | k=16: 1852 / free 1880 | k=17: 1993 / free 2021* | k=18: 2135* / free 2164* | k=19: 2279* / free 2309*
+    |Sigma|=22 (T4 v0 no reset): k=13: 1861 / free 1887 | k=14: 2037* / free 2064* | k=15: 2216* / free 2243* | k=16: 2396* / free 2424* | k=17: 2579* / free 2607* | k=18: 2763* / free 2792* | k=19: 2949* / free 2979*
+    |Sigma|=23 (T4 v2 no reset): k=13: 1946 / free 1972 | k=14: 2130* / free 2157* | k=15: 2316* / free 2344* | k=16: 2505* / free 2533* | k=17: 2696* / free 2724* | k=18: 2889* / free 2918* | k=19: 3083* / free 3113*
+    (* = exceeds L_max)
+(3) 11_transducer windows (n-2,n-1,n,n+1), n = 2..1747, crossing an AP1 break
+    crossing windows: 17 of 1746; train(n<1500): 10 test: 7

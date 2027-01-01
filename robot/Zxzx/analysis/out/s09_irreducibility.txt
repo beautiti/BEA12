@@ -1,0 +1,13 @@
+[Ω] reading R1 (x-representation, ambient 𝒰; exact transfer-matrix count): |Ω(C)| = 16273488 (= enumeration 16273488: True) | sha256=c5a3db18077fed3f8c8ffa68a5b2519394e97a881fba0e37aacd959b969fba6d
+[Ω]   remove c1 (x1<x2): |Ω| = 112897323 strictly larger: True (+96623835) | sha256=713714b28aa00bb71389da8188120f2b014bf02f16e2fd7ad51765c92cc38c2f
+[Ω]   remove c2 (x2<x3): |Ω| = 307901790 strictly larger: True (+291628302) | sha256=57e993055c76f6e7a7c30ae7ffe4e92b52f73fafea587bd0cc05f0ac5c56bc33
+[Ω]   remove c3 (x3<x4): |Ω| = 422610300 strictly larger: True (+406336812) | sha256=add365041987b2ef6bc462b45dd5b2f8cf64277c5ef28acbd191c5bd6cdf28f1
+[Ω]   remove c4 (x4<x5): |Ω| = 307901790 strictly larger: True (+291628302) | sha256=f9760a8ac502fae4f7ea462e5c0e8b159c5b0d4c8f0c8937dc59ad36a27348c5
+[Ω]   remove c5 (x5<x6): |Ω| = 112897323 strictly larger: True (+96623835) | sha256=44a8c7ad5925a83d374fbd3066901c06c45eeb97aaeac7360256d8f4b169a752
+[Ω]   remove c6 (x1>=1): |Ω| = 16273488 strictly larger: False (already implied by 𝒰) -> redundant w.r.t. 𝒰 | sha256=bac60b3529839488a38f559b9f528342b52abb45a1a3ec8d70a017752f54d3b9
+[Ω]   remove c7 (x6<=37): |Ω| = 16273488 strictly larger: False (already implied by 𝒰) -> redundant w.r.t. 𝒰 | sha256=10afe570a28a96ce9e488ed51a247f40700194bbd9914240f897a5dc68ee7c61
+[Ω]   remove c8 (Σs=31): |Ω| = 16273488 strictly larger: False (s defined from x telescopes to 31 on every x of 𝒰) -> redundant in x | sha256=feebdcef60b4e2cb3b66219e8835057f5be487a9a125618cf625ab91df7bb919
+[Ω]   remove c9 (C∈[1,7]): |Ω| = 16273488 strictly larger: False (already implied by 𝒰) -> redundant w.r.t. 𝒰 | sha256=24ab4f8a3406d7eb9dff896e101f5b26b5c6568d7c176402a112fce46acaa041
+[Ω] reading R2 (slack representation s∈Z^7, constraints s_i>=0 (7) and Σs=31): remove Σs=31 -> Z_>=0^7 (infinite) ⊋ Ω: True; remove any s_i>=0 -> infinite ⊋ Ω: True (each of 7). All 8 irreducible. | sha256=3169d4425f87f75172c343a6d516fedce7b20ed50a7aa9becabbf4518778e58e
+[Ω] R1 vs R2 give opposite irreducibility verdicts for Σs=31 (and range axioms): DECISIONS_NEEDED.md D2. | sha256=9fa99454bd9f1d210030945653faacfbdb2176c8a1c44290012ebb041882491f
+[O] m -> m-1 (Markov order) with singleton-history counts: see the 'Markov' lines in s08_s10_s11_blocks.txt. | sha256=6aec5470d2944f1b13a38f302be58d301687c845718676819903bd5ec113b4f0

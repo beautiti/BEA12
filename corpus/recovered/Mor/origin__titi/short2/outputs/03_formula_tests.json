@@ -1,0 +1,1656 @@
+{
+ "requested": {
+  "Q_s_state": {
+   "atoms": [
+    "F01.a2",
+    "F09.a2"
+   ],
+   "bind": {
+    "s": "s.state",
+    "s'": "s.state",
+    "σ": "sig.input",
+    "δ": "del.automaton"
+   },
+   "object": "s_n = (x_n, C_n); σ_n = (φ_n+1, h_n): קלט הזמן שבציטוט של sig.input (t_n+1, ודרכו φ, h)"
+  },
+  "Q_s_slack": {
+   "atoms": [
+    "F01.a2",
+    "F09.a2"
+   ],
+   "bind": {
+    "s": "s.slack",
+    "s'": "s.slack",
+    "σ": "sig.input",
+    "δ": "del.automaton"
+   },
+   "object": "s_n = וקטור ה-slack של x_n (s_0 = x_1 − 1, …, s_6 = N_A − x_6); σ_n = (φ_n+1, h_n)"
+  },
+  "Q_y_x6": {
+   "atoms": [
+    "F11.a1"
+   ],
+   "bind": {
+    "y": "y.x6",
+    "x": "x.chain"
+   },
+   "object": "y = x_6 (עמודת y); x = (Q..y)"
+  },
+  "Q_y_sorted": {
+   "atoms": [
+    "F11.a1"
+   ],
+   "bind": {
+    "y": "y.sorted",
+    "x": "x.chain"
+   },
+   "object": "y = sort(x ∪ {C}); x = (Q..y)"
+  }
+ },
+ "adjacent": {
+  "A_x": {
+   "near": [
+    "F01.a1",
+    "F12.a1"
+   ],
+   "object": "x_n → x_n+1 בלי u (כמו ב-T4.noF: x_n+1 = F(x_n))"
+  },
+  "A_xCu": {
+   "near": [
+    "F01.a1",
+    "F12.a1"
+   ],
+   "object": "X_n = (x_n, C_n), u_n = (φ_n, Δ_n+1), כמו בציטוט של T.operator: X_n+1 = T(X_n, u_n)"
+  },
+  "A_phi_h": {
+   "near": [
+    "F04.a1"
+   ],
+   "object": "Z1.law: φ_n+1 ≡ φ_n + h_n (mod 7). האם h_n mod 7 פונקציה של φ_n (φ לפי phi.sun0, ראשון = 0)"
+  },
+  "A_C_diff": {
+   "near": [
+    "F04.a1"
+   ],
+   "object": "C (עמודת Abc), K_r (K.cmax): האם (C_n+1 − C_n) mod K_r פונקציה של C_n"
+  },
+  "A_C_dfa": {
+   "near": [
+    "F09.a2"
+   ],
+   "object": "(C_n, φ_n+1) → C_n+1"
+  },
+  "A_C_dfa2": {
+   "near": [
+    "F09.a2"
+   ],
+   "object": "(C_n, φ_n+1, h_n) → C_n+1"
+  },
+  "A_C_markov": {
+   "near": [
+    "F10.a2"
+   ],
+   "object": "P(C_n+1 | C_n) אמפירי; הספירות ב-outputs/03_markov_<R>.tsv"
+  }
+ },
+ "per_regime": {
+  "R1": {
+   "A_x": {
+    "n_pairs": 693,
+    "n_distinct_sources": 692,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 1,
+    "is_function": false,
+    "conflict_examples": [
+     "(4, 7, 19, 28, 31, 32)"
+    ]
+   },
+   "A_xC": {
+    "n_pairs": 693,
+    "n_distinct_sources": 692,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 1,
+    "is_function": false,
+    "conflict_examples": [
+     "((4, 7, 19, 28, 31, 32), 18)"
+    ]
+   },
+   "A_xCu": {
+    "n_pairs": 693,
+    "n_distinct_sources": 692,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 1,
+    "is_function": false,
+    "conflict_examples": [
+     "((4, 7, 19, 28, 31, 32), 18, 2, 7)"
+    ]
+   },
+   "A_phi_h": {
+    "n_pairs": 693,
+    "n_distinct_sources": 1,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": [],
+    "values": {
+     "2": [
+      0
+     ]
+    },
+    "identity_holds": true
+   },
+   "A_C_diff": {
+    "n_pairs": 693,
+    "n_distinct_sources": 39,
+    "n_repeated_sources": 39,
+    "n_conflicting_sources": 39,
+    "is_function": false,
+    "conflict_examples": [
+     "1",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "K_r": 39
+   },
+   "A_C_dfa": {
+    "n_pairs": 693,
+    "n_distinct_sources": 39,
+    "n_repeated_sources": 39,
+    "n_conflicting_sources": 39,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2)",
+     "(10, 2)",
+     "(11, 2)",
+     "(12, 2)",
+     "(13, 2)"
+    ]
+   },
+   "A_C_dfa2": {
+    "n_pairs": 693,
+    "n_distinct_sources": 42,
+    "n_repeated_sources": 39,
+    "n_conflicting_sources": 39,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2, 7)",
+     "(10, 2, 7)",
+     "(11, 2, 7)",
+     "(12, 2, 7)",
+     "(13, 2, 7)"
+    ]
+   },
+   "Q_s_state": {
+    "n_pairs": 693,
+    "n_distinct_sources": 692,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 1,
+    "is_function": false,
+    "conflict_examples": [
+     "(((4, 7, 19, 28, 31, 32), 18), (2, 7))"
+    ]
+   },
+   "Q_s_slack": {
+    "n_pairs": 693,
+    "n_distinct_sources": 692,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 1,
+    "is_function": false,
+    "conflict_examples": [
+     "((3, 2, 11, 8, 2, 0, 7), (2, 7))"
+    ]
+   },
+   "Q_y_x6": {
+    "n_pairs": 694,
+    "n_distinct_sources": 693,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_sorted": {
+    "n_pairs": 694,
+    "n_distinct_sources": 693,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_C_markov": {
+    "n_pairs": 693,
+    "states": 39,
+    "min_successors": 8,
+    "max_successors": 21,
+    "deterministic": false,
+    "matrix_file": "outputs/03_markov_R1.tsv"
+   },
+   "M1": {
+    "N_A": 39,
+    "violations": []
+   },
+   "M3": {
+    "K_r": 39,
+    "violations": []
+   },
+   "M4_typeI": {
+    "rows": 694,
+    "rows_C_not_in_x": 693,
+    "violations": [
+     7151
+    ]
+   },
+   "n_rows": 694,
+   "n_transitions_within": 693
+  },
+  "R2": {
+   "A_x": {
+    "n_pairs": 229,
+    "n_distinct_sources": 229,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xC": {
+    "n_pairs": 229,
+    "n_distinct_sources": 229,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xCu": {
+    "n_pairs": 229,
+    "n_distinct_sources": 229,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_phi_h": {
+    "n_pairs": 229,
+    "n_distinct_sources": 5,
+    "n_repeated_sources": 3,
+    "n_conflicting_sources": 3,
+    "is_function": false,
+    "conflict_examples": [
+     "1",
+     "2",
+     "4"
+    ],
+    "values": {
+     "1": [
+      0,
+      1
+     ],
+     "2": [
+      0,
+      1,
+      2,
+      3,
+      6
+     ],
+     "3": [
+      6
+     ],
+     "4": [
+      0,
+      5
+     ],
+     "5": [
+      4
+     ]
+    },
+    "identity_holds": true
+   },
+   "A_C_diff": {
+    "n_pairs": 229,
+    "n_distinct_sources": 40,
+    "n_repeated_sources": 39,
+    "n_conflicting_sources": 39,
+    "is_function": false,
+    "conflict_examples": [
+     "1",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "K_r": 40
+   },
+   "A_C_dfa": {
+    "n_pairs": 229,
+    "n_distinct_sources": 48,
+    "n_repeated_sources": 39,
+    "n_conflicting_sources": 39,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2)",
+     "(10, 2)",
+     "(11, 2)",
+     "(12, 2)",
+     "(13, 2)"
+    ]
+   },
+   "A_C_dfa2": {
+    "n_pairs": 229,
+    "n_distinct_sources": 53,
+    "n_repeated_sources": 39,
+    "n_conflicting_sources": 39,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2, 7)",
+     "(10, 2, 7)",
+     "(11, 2, 7)",
+     "(12, 2, 7)",
+     "(13, 2, 7)"
+    ]
+   },
+   "Q_s_state": {
+    "n_pairs": 229,
+    "n_distinct_sources": 229,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_s_slack": {
+    "n_pairs": 229,
+    "n_distinct_sources": 229,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_x6": {
+    "n_pairs": 230,
+    "n_distinct_sources": 230,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_sorted": {
+    "n_pairs": 230,
+    "n_distinct_sources": 230,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_C_markov": {
+    "n_pairs": 229,
+    "states": 40,
+    "min_successors": 1,
+    "max_successors": 10,
+    "deterministic": false,
+    "matrix_file": "outputs/03_markov_R2.tsv"
+   },
+   "M1": {
+    "N_A": 40,
+    "violations": [
+     8316
+    ]
+   },
+   "M3": {
+    "K_r": 40,
+    "violations": []
+   },
+   "M4_typeI": {
+    "rows": 230,
+    "rows_C_not_in_x": 230,
+    "violations": []
+   },
+   "n_rows": 230,
+   "n_transitions_within": 229
+  },
+  "R3": {
+   "A_x": {
+    "n_pairs": 229,
+    "n_distinct_sources": 229,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xC": {
+    "n_pairs": 229,
+    "n_distinct_sources": 229,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xCu": {
+    "n_pairs": 229,
+    "n_distinct_sources": 229,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_phi_h": {
+    "n_pairs": 229,
+    "n_distinct_sources": 4,
+    "n_repeated_sources": 4,
+    "n_conflicting_sources": 3,
+    "is_function": false,
+    "conflict_examples": [
+     "2",
+     "3",
+     "4"
+    ],
+    "values": {
+     "1": [
+      1
+     ],
+     "2": [
+      0,
+      1,
+      2,
+      6
+     ],
+     "3": [
+      0,
+      1,
+      6
+     ],
+     "4": [
+      0,
+      5
+     ]
+    },
+    "identity_holds": true
+   },
+   "A_C_diff": {
+    "n_pairs": 229,
+    "n_distinct_sources": 42,
+    "n_repeated_sources": 41,
+    "n_conflicting_sources": 41,
+    "is_function": false,
+    "conflict_examples": [
+     "1",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "K_r": 42
+   },
+   "A_C_dfa": {
+    "n_pairs": 229,
+    "n_distinct_sources": 57,
+    "n_repeated_sources": 42,
+    "n_conflicting_sources": 42,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2)",
+     "(10, 2)",
+     "(11, 2)",
+     "(12, 2)",
+     "(13, 2)"
+    ]
+   },
+   "A_C_dfa2": {
+    "n_pairs": 229,
+    "n_distinct_sources": 70,
+    "n_repeated_sources": 41,
+    "n_conflicting_sources": 41,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2, 7)",
+     "(10, 2, 7)",
+     "(11, 2, 7)",
+     "(12, 2, 7)",
+     "(13, 2, 7)"
+    ]
+   },
+   "Q_s_state": {
+    "n_pairs": 229,
+    "n_distinct_sources": 229,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_s_slack": {
+    "n_pairs": 229,
+    "n_distinct_sources": 229,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_x6": {
+    "n_pairs": 230,
+    "n_distinct_sources": 230,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_sorted": {
+    "n_pairs": 230,
+    "n_distinct_sources": 230,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_C_markov": {
+    "n_pairs": 229,
+    "states": 42,
+    "min_successors": 1,
+    "max_successors": 11,
+    "deterministic": false,
+    "matrix_file": "outputs/03_markov_R3.tsv"
+   },
+   "M1": {
+    "N_A": 42,
+    "violations": []
+   },
+   "M3": {
+    "K_r": 42,
+    "violations": []
+   },
+   "M4_typeI": {
+    "rows": 230,
+    "rows_C_not_in_x": 230,
+    "violations": []
+   },
+   "n_rows": 230,
+   "n_transitions_within": 229
+  },
+  "R4": {
+   "A_x": {
+    "n_pairs": 146,
+    "n_distinct_sources": 146,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xC": {
+    "n_pairs": 146,
+    "n_distinct_sources": 146,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xCu": {
+    "n_pairs": 146,
+    "n_distinct_sources": 146,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_phi_h": {
+    "n_pairs": 146,
+    "n_distinct_sources": 4,
+    "n_repeated_sources": 3,
+    "n_conflicting_sources": 3,
+    "is_function": false,
+    "conflict_examples": [
+     "2",
+     "3",
+     "4"
+    ],
+    "values": {
+     "1": [
+      1
+     ],
+     "2": [
+      0,
+      1,
+      2
+     ],
+     "3": [
+      0,
+      5,
+      6
+     ],
+     "4": [
+      0,
+      5,
+      6
+     ]
+    },
+    "identity_holds": true
+   },
+   "A_C_diff": {
+    "n_pairs": 146,
+    "n_distinct_sources": 42,
+    "n_repeated_sources": 39,
+    "n_conflicting_sources": 38,
+    "is_function": false,
+    "conflict_examples": [
+     "1",
+     "11",
+     "12",
+     "13",
+     "15"
+    ],
+    "K_r": 45
+   },
+   "A_C_dfa": {
+    "n_pairs": 146,
+    "n_distinct_sources": 53,
+    "n_repeated_sources": 35,
+    "n_conflicting_sources": 35,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2)",
+     "(11, 2)",
+     "(12, 2)",
+     "(13, 2)",
+     "(15, 2)"
+    ]
+   },
+   "A_C_dfa2": {
+    "n_pairs": 146,
+    "n_distinct_sources": 58,
+    "n_repeated_sources": 34,
+    "n_conflicting_sources": 34,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2, 7)",
+     "(11, 2, 5)",
+     "(11, 2, 7)",
+     "(12, 2, 7)",
+     "(13, 2, 7)"
+    ]
+   },
+   "Q_s_state": {
+    "n_pairs": 146,
+    "n_distinct_sources": 146,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_s_slack": {
+    "n_pairs": 146,
+    "n_distinct_sources": 146,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_x6": {
+    "n_pairs": 147,
+    "n_distinct_sources": 147,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_sorted": {
+    "n_pairs": 147,
+    "n_distinct_sources": 147,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_C_markov": {
+    "n_pairs": 146,
+    "states": 45,
+    "min_successors": 1,
+    "max_successors": 9,
+    "deterministic": false,
+    "matrix_file": "outputs/03_markov_R4.tsv"
+   },
+   "M1": {
+    "N_A": 45,
+    "violations": []
+   },
+   "M3": {
+    "K_r": 45,
+    "violations": []
+   },
+   "M4_typeI": {
+    "rows": 147,
+    "rows_C_not_in_x": 147,
+    "violations": []
+   },
+   "n_rows": 147,
+   "n_transitions_within": 146
+  },
+  "R5": {
+   "A_x": {
+    "n_pairs": 353,
+    "n_distinct_sources": 353,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xC": {
+    "n_pairs": 353,
+    "n_distinct_sources": 353,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xCu": {
+    "n_pairs": 353,
+    "n_distinct_sources": 353,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_phi_h": {
+    "n_pairs": 353,
+    "n_distinct_sources": 4,
+    "n_repeated_sources": 3,
+    "n_conflicting_sources": 3,
+    "is_function": false,
+    "conflict_examples": [
+     "2",
+     "3",
+     "4"
+    ],
+    "values": {
+     "1": [
+      1
+     ],
+     "2": [
+      0,
+      1,
+      2,
+      6
+     ],
+     "3": [
+      0,
+      1,
+      6
+     ],
+     "4": [
+      0,
+      5,
+      6
+     ]
+    },
+    "identity_holds": true
+   },
+   "A_C_diff": {
+    "n_pairs": 353,
+    "n_distinct_sources": 49,
+    "n_repeated_sources": 49,
+    "n_conflicting_sources": 49,
+    "is_function": false,
+    "conflict_examples": [
+     "1",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "K_r": 49
+   },
+   "A_C_dfa": {
+    "n_pairs": 353,
+    "n_distinct_sources": 74,
+    "n_repeated_sources": 53,
+    "n_conflicting_sources": 53,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2)",
+     "(10, 2)",
+     "(10, 4)",
+     "(11, 2)",
+     "(12, 2)"
+    ]
+   },
+   "A_C_dfa2": {
+    "n_pairs": 353,
+    "n_distinct_sources": 96,
+    "n_repeated_sources": 53,
+    "n_conflicting_sources": 53,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2, 7)",
+     "(10, 2, 7)",
+     "(11, 2, 7)",
+     "(12, 2, 7)",
+     "(13, 2, 7)"
+    ]
+   },
+   "Q_s_state": {
+    "n_pairs": 353,
+    "n_distinct_sources": 353,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_s_slack": {
+    "n_pairs": 353,
+    "n_distinct_sources": 353,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_x6": {
+    "n_pairs": 354,
+    "n_distinct_sources": 354,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_sorted": {
+    "n_pairs": 354,
+    "n_distinct_sources": 354,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_C_markov": {
+    "n_pairs": 353,
+    "states": 49,
+    "min_successors": 2,
+    "max_successors": 10,
+    "deterministic": false,
+    "matrix_file": "outputs/03_markov_R5.tsv"
+   },
+   "M1": {
+    "N_A": 49,
+    "violations": []
+   },
+   "M3": {
+    "K_r": 49,
+    "violations": []
+   },
+   "M4_typeI": {
+    "rows": 354,
+    "rows_C_not_in_x": 354,
+    "violations": []
+   },
+   "n_rows": 354,
+   "n_transitions_within": 353
+  },
+  "R6": {
+   "A_x": {
+    "n_pairs": 383,
+    "n_distinct_sources": 383,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xC": {
+    "n_pairs": 383,
+    "n_distinct_sources": 383,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xCu": {
+    "n_pairs": 383,
+    "n_distinct_sources": 383,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_phi_h": {
+    "n_pairs": 383,
+    "n_distinct_sources": 6,
+    "n_repeated_sources": 5,
+    "n_conflicting_sources": 2,
+    "is_function": false,
+    "conflict_examples": [
+     "2",
+     "6"
+    ],
+    "values": {
+     "0": [
+      2
+     ],
+     "2": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ],
+     "3": [
+      3
+     ],
+     "4": [
+      2
+     ],
+     "5": [
+      4
+     ],
+     "6": [
+      3,
+      4
+     ]
+    },
+    "identity_holds": true
+   },
+   "A_C_diff": {
+    "n_pairs": 383,
+    "n_distinct_sources": 45,
+    "n_repeated_sources": 45,
+    "n_conflicting_sources": 45,
+    "is_function": false,
+    "conflict_examples": [
+     "1",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "K_r": 45
+   },
+   "A_C_dfa": {
+    "n_pairs": 383,
+    "n_distinct_sources": 110,
+    "n_repeated_sources": 84,
+    "n_conflicting_sources": 84,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2)",
+     "(1, 6)",
+     "(10, 2)",
+     "(10, 6)",
+     "(11, 2)"
+    ]
+   },
+   "A_C_dfa2": {
+    "n_pairs": 383,
+    "n_distinct_sources": 129,
+    "n_repeated_sources": 86,
+    "n_conflicting_sources": 86,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2, 3)",
+     "(1, 6, 4)",
+     "(10, 2, 3)",
+     "(10, 6, 4)",
+     "(11, 2, 3)"
+    ]
+   },
+   "Q_s_state": {
+    "n_pairs": 383,
+    "n_distinct_sources": 383,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_s_slack": {
+    "n_pairs": 383,
+    "n_distinct_sources": 383,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_x6": {
+    "n_pairs": 384,
+    "n_distinct_sources": 384,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_sorted": {
+    "n_pairs": 384,
+    "n_distinct_sources": 384,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_C_markov": {
+    "n_pairs": 383,
+    "states": 45,
+    "min_successors": 3,
+    "max_successors": 12,
+    "deterministic": false,
+    "matrix_file": "outputs/03_markov_R6.tsv"
+   },
+   "M1": {
+    "N_A": 45,
+    "violations": []
+   },
+   "M3": {
+    "K_r": 45,
+    "violations": []
+   },
+   "M4_typeI": {
+    "rows": 384,
+    "rows_C_not_in_x": 384,
+    "violations": []
+   },
+   "n_rows": 384,
+   "n_transitions_within": 383
+  },
+  "R7": {
+   "A_x": {
+    "n_pairs": 542,
+    "n_distinct_sources": 541,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 1,
+    "is_function": false,
+    "conflict_examples": [
+     "(5, 14, 15, 23, 25, 34)"
+    ]
+   },
+   "A_xC": {
+    "n_pairs": 542,
+    "n_distinct_sources": 542,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xCu": {
+    "n_pairs": 542,
+    "n_distinct_sources": 542,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_phi_h": {
+    "n_pairs": 542,
+    "n_distinct_sources": 7,
+    "n_repeated_sources": 6,
+    "n_conflicting_sources": 3,
+    "is_function": false,
+    "conflict_examples": [
+     "2",
+     "4",
+     "6"
+    ],
+    "values": {
+     "0": [
+      2
+     ],
+     "1": [
+      5
+     ],
+     "2": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ],
+     "3": [
+      3
+     ],
+     "4": [
+      2,
+      5
+     ],
+     "5": [
+      4
+     ],
+     "6": [
+      2,
+      3,
+      4
+     ]
+    },
+    "identity_holds": true
+   },
+   "A_C_diff": {
+    "n_pairs": 542,
+    "n_distinct_sources": 10,
+    "n_repeated_sources": 10,
+    "n_conflicting_sources": 10,
+    "is_function": false,
+    "conflict_examples": [
+     "1",
+     "10",
+     "2",
+     "3",
+     "4"
+    ],
+    "K_r": 10
+   },
+   "A_C_dfa": {
+    "n_pairs": 542,
+    "n_distinct_sources": 47,
+    "n_repeated_sources": 33,
+    "n_conflicting_sources": 32,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2)",
+     "(1, 4)",
+     "(1, 6)",
+     "(10, 0)",
+     "(10, 2)"
+    ]
+   },
+   "A_C_dfa2": {
+    "n_pairs": 542,
+    "n_distinct_sources": 76,
+    "n_repeated_sources": 48,
+    "n_conflicting_sources": 47,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2, 3)",
+     "(1, 4, 2)",
+     "(1, 6, 2)",
+     "(1, 6, 4)",
+     "(10, 0, 5)"
+    ]
+   },
+   "Q_s_state": {
+    "n_pairs": 542,
+    "n_distinct_sources": 542,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_s_slack": {
+    "n_pairs": 542,
+    "n_distinct_sources": 542,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_x6": {
+    "n_pairs": 543,
+    "n_distinct_sources": 542,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_sorted": {
+    "n_pairs": 543,
+    "n_distinct_sources": 542,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 1,
+    "is_function": false,
+    "conflict_examples": [
+     "(5, 14, 15, 23, 25, 34)"
+    ]
+   },
+   "A_C_markov": {
+    "n_pairs": 542,
+    "states": 10,
+    "min_successors": 10,
+    "max_successors": 10,
+    "deterministic": false,
+    "matrix_file": "outputs/03_markov_R7.tsv"
+   },
+   "M1": {
+    "N_A": 34,
+    "violations": []
+   },
+   "M3": {
+    "K_r": 10,
+    "violations": []
+   },
+   "M4_typeI": {
+    "rows": 543,
+    "rows_C_not_in_x": 448,
+    "violations": [
+     1467,
+     1469,
+     1470,
+     1482,
+     1483,
+     1490,
+     1495,
+     1501,
+     1509,
+     1517,
+     1520,
+     1521,
+     1522,
+     1529,
+     1531,
+     1533,
+     1535,
+     1551,
+     1583,
+     1587
+    ]
+   },
+   "n_rows": 543,
+   "n_transitions_within": 542
+  },
+  "R8": {
+   "A_x": {
+    "n_pairs": 226,
+    "n_distinct_sources": 225,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 1,
+    "is_function": false,
+    "conflict_examples": [
+     "(13, 14, 26, 32, 33, 36)"
+    ]
+   },
+   "A_xC": {
+    "n_pairs": 226,
+    "n_distinct_sources": 226,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xCu": {
+    "n_pairs": 226,
+    "n_distinct_sources": 226,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_phi_h": {
+    "n_pairs": 226,
+    "n_distinct_sources": 5,
+    "n_repeated_sources": 5,
+    "n_conflicting_sources": 2,
+    "is_function": false,
+    "conflict_examples": [
+     "2",
+     "6"
+    ],
+    "values": {
+     "0": [
+      2
+     ],
+     "2": [
+      2,
+      4,
+      5
+     ],
+     "3": [
+      3
+     ],
+     "4": [
+      2
+     ],
+     "6": [
+      3,
+      4
+     ]
+    },
+    "identity_holds": true
+   },
+   "A_C_diff": {
+    "n_pairs": 226,
+    "n_distinct_sources": 8,
+    "n_repeated_sources": 8,
+    "n_conflicting_sources": 8,
+    "is_function": false,
+    "conflict_examples": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "K_r": 8
+   },
+   "A_C_dfa": {
+    "n_pairs": 226,
+    "n_distinct_sources": 28,
+    "n_repeated_sources": 21,
+    "n_conflicting_sources": 21,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2)",
+     "(1, 4)",
+     "(1, 6)",
+     "(2, 0)",
+     "(2, 2)"
+    ]
+   },
+   "A_C_dfa2": {
+    "n_pairs": 226,
+    "n_distinct_sources": 40,
+    "n_repeated_sources": 24,
+    "n_conflicting_sources": 24,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 2, 3)",
+     "(1, 4, 2)",
+     "(1, 6, 2)",
+     "(1, 6, 4)",
+     "(2, 0, 5)"
+    ]
+   },
+   "Q_s_state": {
+    "n_pairs": 226,
+    "n_distinct_sources": 226,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_s_slack": {
+    "n_pairs": 226,
+    "n_distinct_sources": 226,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_x6": {
+    "n_pairs": 227,
+    "n_distinct_sources": 226,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_sorted": {
+    "n_pairs": 227,
+    "n_distinct_sources": 226,
+    "n_repeated_sources": 1,
+    "n_conflicting_sources": 1,
+    "is_function": false,
+    "conflict_examples": [
+     "(13, 14, 26, 32, 33, 36)"
+    ]
+   },
+   "A_C_markov": {
+    "n_pairs": 226,
+    "states": 8,
+    "min_successors": 7,
+    "max_successors": 8,
+    "deterministic": false,
+    "matrix_file": "outputs/03_markov_R8.tsv"
+   },
+   "M1": {
+    "N_A": 37,
+    "violations": []
+   },
+   "M3": {
+    "K_r": 8,
+    "violations": []
+   },
+   "M4_typeI": {
+    "rows": 227,
+    "rows_C_not_in_x": 173,
+    "violations": [
+     2013,
+     2015,
+     2016,
+     2027,
+     2033,
+     2037,
+     2039,
+     2047,
+     2054,
+     2056,
+     2061,
+     2062,
+     2066,
+     2074,
+     2079,
+     2080,
+     2081,
+     2084,
+     2086,
+     2088
+    ]
+   },
+   "n_rows": 227,
+   "n_transitions_within": 226
+  },
+  "R9": {
+   "A_x": {
+    "n_pairs": 1748,
+    "n_distinct_sources": 1748,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xC": {
+    "n_pairs": 1748,
+    "n_distinct_sources": 1748,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_xCu": {
+    "n_pairs": 1748,
+    "n_distinct_sources": 1748,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_phi_h": {
+    "n_pairs": 1748,
+    "n_distinct_sources": 7,
+    "n_repeated_sources": 6,
+    "n_conflicting_sources": 4,
+    "is_function": false,
+    "conflict_examples": [
+     "0",
+     "2",
+     "4",
+     "6"
+    ],
+    "values": {
+     "0": [
+      2,
+      4
+     ],
+     "1": [
+      5
+     ],
+     "2": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ],
+     "3": [
+      3
+     ],
+     "4": [
+      2,
+      3,
+      5
+     ],
+     "5": [
+      4
+     ],
+     "6": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "identity_holds": true
+   },
+   "A_C_diff": {
+    "n_pairs": 1748,
+    "n_distinct_sources": 7,
+    "n_repeated_sources": 7,
+    "n_conflicting_sources": 7,
+    "is_function": false,
+    "conflict_examples": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "K_r": 7
+   },
+   "A_C_dfa": {
+    "n_pairs": 1748,
+    "n_distinct_sources": 42,
+    "n_repeated_sources": 37,
+    "n_conflicting_sources": 36,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 1)",
+     "(1, 2)",
+     "(1, 3)",
+     "(1, 4)",
+     "(1, 6)"
+    ]
+   },
+   "A_C_dfa2": {
+    "n_pairs": 1748,
+    "n_distinct_sources": 92,
+    "n_repeated_sources": 64,
+    "n_conflicting_sources": 62,
+    "is_function": false,
+    "conflict_examples": [
+     "(1, 1, 2)",
+     "(1, 2, 2)",
+     "(1, 2, 3)",
+     "(1, 2, 5)",
+     "(1, 3, 4)"
+    ]
+   },
+   "Q_s_state": {
+    "n_pairs": 1748,
+    "n_distinct_sources": 1748,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_s_slack": {
+    "n_pairs": 1748,
+    "n_distinct_sources": 1748,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_x6": {
+    "n_pairs": 1749,
+    "n_distinct_sources": 1749,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "Q_y_sorted": {
+    "n_pairs": 1749,
+    "n_distinct_sources": 1749,
+    "n_repeated_sources": 0,
+    "n_conflicting_sources": 0,
+    "is_function": true,
+    "conflict_examples": []
+   },
+   "A_C_markov": {
+    "n_pairs": 1748,
+    "states": 7,
+    "min_successors": 7,
+    "max_successors": 7,
+    "deterministic": false,
+    "matrix_file": "outputs/03_markov_R9.tsv"
+   },
+   "M1": {
+    "N_A": 37,
+    "violations": []
+   },
+   "M3": {
+    "K_r": 7,
+    "violations": []
+   },
+   "M4_typeI": {
+    "rows": 1749,
+    "rows_C_not_in_x": 1455,
+    "violations": [
+     2239,
+     2253,
+     2259,
+     2263,
+     2285,
+     2297,
+     2299,
+     2303,
+     2305,
+     2310,
+     2316,
+     2319,
+     2321,
+     2323,
+     2336,
+     2342,
+     2347,
+     2357,
+     2360,
+     2364
+    ]
+   },
+   "n_rows": 1749,
+   "n_transitions_within": 1748
+  }
+ },
+ "full": {
+  "A_x": {
+   "n_pairs": 4557,
+   "n_distinct_sources": 4552,
+   "n_repeated_sources": 5,
+   "n_conflicting_sources": 5,
+   "is_function": false,
+   "conflict_examples": [
+    "(1, 11, 15, 16, 23, 32)",
+    "(10, 21, 28, 30, 31, 35)",
+    "(13, 14, 26, 32, 33, 36)",
+    "(4, 7, 19, 28, 31, 32)",
+    "(5, 14, 15, 23, 25, 34)"
+   ]
+  },
+  "A_xC": {
+   "n_pairs": 4557,
+   "n_distinct_sources": 4556,
+   "n_repeated_sources": 1,
+   "n_conflicting_sources": 1,
+   "is_function": false,
+   "conflict_examples": [
+    "((4, 7, 19, 28, 31, 32), 18)"
+   ]
+  },
+  "Q_y_sorted": {
+   "n_pairs": 4558,
+   "n_distinct_sources": 4553,
+   "n_repeated_sources": 5,
+   "n_conflicting_sources": 4,
+   "is_function": false,
+   "conflict_examples": [
+    "(1, 11, 15, 16, 23, 32)",
+    "(10, 21, 28, 30, 31, 35)",
+    "(13, 14, 26, 32, 33, 36)",
+    "(5, 14, 15, 23, 25, 34)"
+   ]
+  },
+  "repeated_x": {
+   "(1, 11, 15, 16, 23, 32)": 2,
+   "(4, 7, 19, 28, 31, 32)": 2,
+   "(10, 21, 28, 30, 31, 35)": 2,
+   "(5, 14, 15, 23, 25, 34)": 2,
+   "(13, 14, 26, 32, 33, 36)": 2
+  },
+  "n_cross_regime_transitions": 8
+ }
+}

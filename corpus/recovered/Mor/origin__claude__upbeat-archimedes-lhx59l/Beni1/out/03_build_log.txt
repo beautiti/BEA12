@@ -1,0 +1,24 @@
+statements 1039 hits 2425 verification rows 361
+pairs (statement x population): 1088 {'UNSCOPED': 669, 'FOUND_NOT_VERIFIED': 338, 'POP_NOT_IN_RAW': 3, 'VERIFIED': 76, 'NOT_REPRODUCED': 2}
+truth records: 437 Counter({'computed': 325, 'verified_statement': 76, 'not_computable': 36}) | formal laws 0
+record ids 437 | real contradictions (same id, different value): 0
+apparent contradictions resolved by population (same test, different verdict per population): 11
+item 1 | נכלל | נמצא: 739 שורות, 312 היגדים שונים. אומת (היגד x אוכלוסייה): 0. חישוב על הגולמי: T04_FULLSTATE_FN, T05_FULLSTATE_INPUT_FN, T06_C_INPUT_FN, T07_PHI_INPUT_FN, T12_
+item 2 | לא נכלל | לא נמצא: אף שורה ב-29 הקבצים לא תאמה לחתימות ODE; אין גם חישוב אפשרי על הגולמי.
+item 3 | לא נכלל | נמצא: 15 שורות, 12 היגדים שונים. אומת (היגד x אוכלוסייה): 0. אין חישוב אפשרי על הגולמי: Φ ו-M_t לא מוגדרים (T14_ARGMIN ב-out/verification.tsv)
+item 4 | נכלל | נמצא: 275 שורות, 93 היגדים שונים. אומת (היגד x אוכלוסייה): 76. חישוב על הגולמי: T01_PHI_REC, T02_DELTA_PHI_FN, T03_DELTA_C_FN, T10_Z_MOD7, T11_DC_DZ_MOD7
+item 5 | נכלל (מפתח זהה בית בבית לפריט 4) | הטקסט של פריט 5 זהה בית בבית לפריט 4 (מפתח f0885f179ae5). איחוד מותר רק על מפתח זהה, ולכן כל הרשומות של פריט 4 הן גם של פריט 5. המזהה 5 לא הושמט.
+item 6 | נכלל (מפתח זהה בית בבית לפריט 4) | הטקסט של פריט 6 זהה בית בבית לפריט 4 (מפתח f0885f179ae5). איחוד מותר רק על מפתח זהה, ולכן כל הרשומות של פריט 4 הן גם של פריט 6. המזהה 6 לא הושמט.
+item 7 | לא נכלל | נמצא: 7 שורות, 6 היגדים שונים. אומת (היגד x אוכלוסייה): 0. אין בדיקה על הגולמי שמבטאת את הפריט: בהיגדים שנמצאו אין g₁, g₂, P או שבר לבדוק (TRUTH.md §4)
+item 8 | נכלל | נמצא: 1501 שורות, 625 היגדים שונים. אומת (היגד x אוכלוסייה): 0. חישוב על הגולמי: T02_DELTA_PHI_FN, T03_DELTA_C_FN, T04_FULLSTATE_FN, T05_FULLSTATE_INPUT_FN, T06
+item 9 | נכלל | נמצא: 29 שורות, 13 היגדים שונים. אומת (היגד x אוכלוסייה): 0. חישוב על הגולמי: T04_FULLSTATE_FN, T05_FULLSTATE_INPUT_FN, T06_C_INPUT_FN, T07_PHI_INPUT_FN
+item 10 | נכלל | נמצא: 9 שורות, 2 היגדים שונים. אומת (היגד x אוכלוסייה): 0. חישוב על הגולמי: T08_PHI_SUCC_SETS, T09_C_SUCC_SETS
+item 11 | נכלל (חישוב בלבד) | לא נמצא ב-29 הקבצים (0 שורות לחתימות Y_EQ_FX). החילוץ הדטרמיניסטי חושב על הגולמי: T04_FULLSTATE_FN
+item 12 | נכלל | נמצא: 739 שורות, 312 היגדים שונים. אומת (היגד x אוכלוסייה): 0. חישוב על הגולמי: T04_FULLSTATE_FN, T05_FULLSTATE_INPUT_FN, T06_C_INPUT_FN, T07_PHI_INPUT_FN, T12_
+item 13 | לא נכלל (מפתח זהה בית בבית לפריט 2) | הטקסט של פריט 13 זהה בית בבית לפריט 2 (מפתח 3d0934e2a544). איחוד מותר רק על מפתח זהה, ולכן כל הרשומות של פריט 2 הן גם של פריט 13. המזהה 13 לא הושמט.
+item 14 | לא נכלל (מפתח זהה בית בבית לפריט 3) | הטקסט של פריט 14 זהה בית בבית לפריט 3 (מפתח 17cd911ed41a). איחוד מותר רק על מפתח זהה, ולכן כל הרשומות של פריט 3 הן גם של פריט 14. המזהה 14 לא הושמט.
+accounting: hit lines in 2425 | rows out 2425
+label חוק verbatim definitions: 3
+label אילוץ verbatim definitions: 2
+label אסימון verbatim definitions: 1
+label דטרמיניסטיות verbatim definitions: 2

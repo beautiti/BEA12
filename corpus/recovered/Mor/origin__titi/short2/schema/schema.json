@@ -1,0 +1,146 @@
+{
+ "schema_version": "short2-1",
+ "description": "Closed schema for outputs/truth.json. Anything outside it is rejected by scripts/06_check.py.",
+ "closed_dictionaries": {
+  "presence": [
+   "נמצא מילולית",
+   "לא נמצא"
+  ],
+  "verification": [
+   "אומת",
+   "נפסל",
+   "לא חושב",
+   "לא מסווג"
+  ],
+  "token_status": [
+   "נמצא בשכבה המאומתת",
+   "נמצא בשכבה האוטומטית בלבד",
+   "לא מסווג"
+  ],
+  "inclusion": [
+   "נכלל",
+   "לא נכלל"
+  ],
+  "law_kind": [
+   "[מחושב]",
+   "[נקבע]",
+   "[הגדרה]"
+  ],
+  "population_code": [
+   "FULL_4558",
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9",
+   "R1..R6",
+   "R1..R9 (each separately)",
+   "PRE_2004_04",
+   "FROM_2012",
+   "ARITH",
+   "UNSTATED"
+  ],
+  "section": [
+   "requested",
+   "not_requested"
+  ]
+ },
+ "required_ids": {
+  "formulas": [
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "F05",
+   "F06",
+   "F07",
+   "F08",
+   "F09",
+   "F10",
+   "F11",
+   "F12",
+   "F13",
+   "F14"
+  ],
+  "atoms": "all atom ids of outputs/01_inventory.json",
+  "tokens": "all token occurrence ids of outputs/01_inventory.json",
+  "laws_formal": [
+   "D1.time_law",
+   "D1.dyn",
+   "M1.law",
+   "M3.law",
+   "M4.law",
+   "A1.reset"
+  ]
+ },
+ "required_fields": {
+  "formula": [
+   "id",
+   "verbatim",
+   "key_sha256",
+   "presence",
+   "inclusion",
+   "reason",
+   "atoms"
+  ],
+  "atom": [
+   "id",
+   "formula",
+   "latex",
+   "presence",
+   "exact_hits",
+   "tests",
+   "inclusion",
+   "reason"
+  ],
+  "token": [
+   "id",
+   "atom",
+   "token",
+   "token_status",
+   "inclusion",
+   "reason"
+  ],
+  "law": [
+   "id",
+   "law_kind",
+   "statement",
+   "population_code",
+   "verification",
+   "inclusion",
+   "section"
+  ],
+  "computed_law_extra": [
+   "computational_source"
+  ],
+  "computational_source": [
+   "script",
+   "output_file",
+   "locator"
+  ],
+  "formal_law_extra": [
+   "formal_source"
+  ],
+  "formal_source": [
+   "file",
+   "line",
+   "quote"
+  ]
+ },
+ "rules": [
+  "R1 every value of a dictionary field must belong to its closed dictionary (no new label).",
+  "R2 the id sets of formulas, atoms and tokens must equal the inventory exactly (no missing, no extra id).",
+  "R3 law_kind [מחושב] requires computational_source {script, output_file, locator}; the script and the output file must exist, the locator must resolve in the output file, and the resolved value must equal the law's 'value'.",
+  "R4 law_kind [נקבע] or [הגדרה] requires formal_source {file, line, quote}; the quote must be an exact substring of that line of that input file. No computational source is demanded for them.",
+  "R5 every meaning_id cited must exist in inputs/mapping/duplicates/raw/curated_meanings.tsv with counted = yes.",
+  "R6 an item with law_kind [מחושב] and verification other than אומת, or any item with population_code UNSTATED, must have inclusion לא נכלל.",
+  "R7 a token with token_status לא מסווג must have inclusion לא נכלל and no meaning_ids.",
+  "R8 a formula/atom with presence לא נמצא must have inclusion לא נכלל.",
+  "R9 every law in section not_requested must have inclusion לא נכלל."
+ ],
+ "locator_syntax": "slash-separated path into the JSON output; a segment '@id=X' selects the list element whose field id equals X; a segment '#key' selects a dict key verbatim."
+}

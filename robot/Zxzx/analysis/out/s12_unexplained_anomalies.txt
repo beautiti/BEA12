@@ -1,0 +1,11 @@
+[O] Unexplained anomalies (each occurs at most twice). Listed, not modelled; no feature is built on any of them (instr.7, 8). | sha256=d711c848982befed51b0fa1870f65b5c8f65c1f01c9fd9857ef99250318ecf78
+[O] excel row 16 id 3968 date 2026-09-23: UNEXPLAINED:cell-type-switch(rows above typed int/datetime) | sha256=f0ebd944694c919c2b9416d0f010bc1c8c9476981b809ac6dba4d3f2eaf4e0c9
+[O] excel row 355 id 3629 date 2023-10-24: UNEXPLAINED:gap 21d 2023-10-03->2023-10-24 | sha256=2605bedf1016703117d4cfb9f34019cbc8665aad0538c7945efddac9a518f290
+[O] excel row 2950 id 9934 date 1999-08-24: UNEXPLAINED:id-jump 1035->9934 | sha256=262ddbe08e7ccffb66b9222b1900fa00fa94d590c138eac87810903fc5879184
+[O] excel row 3152 id 9539 date 1995-09-28: UNEXPLAINED:id-jump 9541->9539 | sha256=f7609eb1e8d697da16a4e627f9e7ec3dd2193c79add0a8643cdba4e5b7adb648
+[O] excel row 3800 id 8316 date 1983-04-19: UNEXPLAINED:unsorted-row(fixed,instr5) | sha256=1dc7d491f428c5b72881e8d12d51125b61127907d9495821d0a27af09a87e15b
+[O] excel row 3868 id 8152 date 1981-12-29: UNEXPLAINED:duplicate-content(instr3) | sha256=017f0ab31b8ea440f9af16ed557106744aad388e3868a22a349d1d5414220029
+[O] excel row 3869 id 8151 date 1981-12-22: UNEXPLAINED:duplicate-content(instr3) | sha256=22e54709a3d69a9f0779f263dd07f90898674841a0a5de845fbcfe3ad0a44974
+[O] not an anomaly by the ≤2 rule (systematic, 31 occurrences, 1968..1999): id drops from YY01 to (YY-1)NN at each year rollover (ids encode year+draw number until 1999-08-31). Reported, not ignored. | sha256=204b4b356164a88ef51c19bf184732a369012f43bbe8d84072b3711fed244473
+[O] 2020 breaks handled under instr.4, not counted as unexplained: [(39, 1000, '2020-03-17', '2020-04-25'), (33, 1049, '2020-09-17', '2020-10-20')] | sha256=0e9aad99d5c5d042a3b84046fe85b8b170abba66e5e983a87a6f212693a0a7e7
+[O] derived CSV flags order_ok=1/equals_sorted_input=1 on the unsorted RAW row id 8316: contradiction between checks, DECISIONS_NEEDED.md D3. | sha256=a499311a496a068753459b6e3ba6ba99701c14ec1d1da4b08f642bbb7e3046dd

@@ -1,0 +1,47 @@
+S1 breaks (h>=14): 0 
+S2 breaks (h>=14): 0 
+S3 breaks (h>=14): 2 
+S4 breaks (h>=14): 1 
+S5 breaks (h>=14): 0 
+S6 breaks (h>=14): 1 
+S7 breaks (h>=14): 1 
+S8 breaks (h>=7): 1 
+S9 breaks (h>=7): 2 
+S10 breaks (h>=7): 0 
+S11 breaks (h>=7): 7 [('2020-04-25', 39), ('2020-05-02', 7), ('2020-10-20', 33), ('2023-10-24', 21), ('2025-06-21', 9), ('2025-06-28', 7), ('2026-03-07', 11)]
+total breaks S1-S11: 15 (doc E8: 15)
+S11 blocks: 8 (doc 8); break-crossing transitions: 7 (doc E1: 7); h==7 breaks: ['2020-05-02', '2025-06-28']
+block starts (weekday, h to next, C, date): [('Sat', 3, 6, '2011-03-05'), ('Sat', 7, 4, '2020-04-25'), ('Sat', 3, 2, '2020-05-02'), ('Tue', 4, 3, '2020-10-20'), ('Tue', 2, 4, '2023-10-24'), ('Sat', 7, 7, '2025-06-21'), ('Sat', 3, 6, '2025-06-28'), ('Sat', 3, 7, '2026-03-07')]
+S11 x1 range 1-24 holes []
+S11 x2 range 2-32 holes [29, 30, 31]
+S11 x3 range 3-34 holes []
+S11 x4 range 4-35 holes []
+S11 x5 range 7-36 holes [8]
+S11 x6 range 11-37 holes [12, 14]
+sanity 5785 7 1 2024-10-03 expected 2024-10-03 True
+sanity 5784 1 15 2024-04-23 expected 2024-04-23 True
+sanity 5786 3 6 2026-05-22 expected 2026-05-22 True
+sanity 5729 7 10 1968-10-02 expected 1968-10-02 True
+Israel S1-S5 records 1154 on Yom Tov: 18 ['1968-09-24', '1970-04-21', '1971-09-21', '1973-04-17', '1974-09-17', '1974-10-01', '1974-10-08', '1977-09-13'] | on eve (not itself YT): 16 ['1968-10-01', '1969-04-08', '1970-06-09', '1971-09-28', '1972-04-04', '1973-06-05', '1975-04-01', '1976-04-20']
+Israel S6-S11 records 3404 on Yom Tov: 60 ['1999-04-07', '2000-10-01', '2000-10-14', '2000-10-21', '2001-04-14', '2001-09-19', '2001-10-02', '2001-10-09'] | on eve (not itself YT): 0 []
+Israel Tue/Sat slots S6..end falling on Yom Tov: 94 | on eve: 62
+diaspora S1-S5 records 1154 on Yom Tov: 31 ['1968-09-24', '1968-10-15', '1970-04-21', '1970-04-28', '1971-09-21', '1971-10-12', '1973-04-17', '1973-04-24'] | on eve (not itself YT): 16 ['1968-10-01', '1969-04-08', '1970-06-09', '1971-09-28', '1972-04-04', '1973-06-05', '1975-04-01', '1976-04-20']
+diaspora S6-S11 records 3404 on Yom Tov: 101 ['1991-10-01', '1993-05-27', '1994-05-17', '1996-04-11', '1997-06-12', '1999-04-07', '2000-04-27', '2000-10-01'] | on eve (not itself YT): 0 []
+diaspora Tue/Sat slots S6..end falling on Yom Tov: 140 | on eve: 104
+-- evening-draw reading (mine, stated): an evening record on civil date D belongs to Hebrew day D+1; count records with D+1 in Yom Tov (incl. D itself YT)
+Israel S1-S5 records with Hebrew day (evening) = Yom Tov: 19 / 1154 ['1968-10-01', '1969-04-08', '1970-06-09', '1971-09-28', '1972-04-04', '1973-06-05', '1974-09-17', '1975-04-01', '1976-04-20', '1977-09-13', '1978-10-10', '1979-04-17', '1980-05-20', '1981-09-29', '1982-04-13', '1983-05-17', '1984-06-05', '1989-04-25', '1990-05-29']
+Israel S6-S11 records with Hebrew day (evening) = Yom Tov: 0 / 3404 []
+Israel last such record in the whole file: 1990-05-29
+diaspora S1-S5 records with Hebrew day (evening) = Yom Tov: 28 / 1154 ['1968-10-01', '1969-04-08', '1970-04-21', '1970-06-09', '1971-09-28', '1972-04-04', '1973-04-17', '1973-06-05', '1974-09-17', '1974-10-08', '1975-04-01', '1976-04-20', '1977-09-13', '1977-10-04', '1978-10-10', '1979-04-17', '1980-04-01', '1980-05-20', '1981-09-29', '1981-10-20']
+diaspora S6-S11 records with Hebrew day (evening) = Yom Tov: 39 / 3404 ['1999-04-07', '2000-10-21', '2001-04-14', '2001-10-09', '2002-04-03', '2002-09-28', '2003-04-23', '2003-10-18', '2004-05-26', '2005-04-30', '2005-10-25', '2006-04-19', '2006-10-14', '2007-05-23', '2008-04-26', '2009-04-15', '2009-10-10', '2010-03-30', '2010-05-19', '2011-06-08']
+diaspora last such record in the whole file: 2026-10-03
+-- 5 conflicting start pairs: blocks whose first transition has input (Sat, h=3); output C of the 2nd record
+outputs [3, 1, 6, 6] conflicting pairs 5 (doc: C = 3/1/6/6, 5 pairs)
+-- |Omega_S11| variants (doc N1: 16,211,398 with x6 holes, 16,222,857 without; maps3: 16,273,488)
+('all', 'holes x2,x5') 16242408
+('all', 'holes x2,x5,x6') 16230655
+('all', 'noholes') 16273488
+('range&j<=3', 'holes x2,x5') 16222857
+('range&j<=3', 'holes x2,x5,x6') 16211398
+('range&j<=3', 'noholes') 16249065
+S6 first date 1990-11-13
