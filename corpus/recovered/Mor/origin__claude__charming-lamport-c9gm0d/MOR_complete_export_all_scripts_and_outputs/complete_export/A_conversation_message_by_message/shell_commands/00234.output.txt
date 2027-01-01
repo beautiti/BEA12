@@ -1,0 +1,41 @@
+PASS 1.3 maximal imbalance = brute force over all factor pairs
+PASS 1.4 days 0,7,14,... occupy one class mod 7
+PASS 1.5 difference counts = double loop
+PASS 1.6 two clean blocks of 30 weeks -> boundary at week 30
+PASS 1.6 dynamic programme = brute force over all 512 segmentations
+PASS 2.2 period-5 sequence: p = 5 gains, more than p = 2,3,4,6,7
+PASS 2.3 y = 3t+5 mod 7 found exactly
+PASS 2.3 exhaustive search = naive loops (q = 5, degree 2)
+PASS 2.4 function of (t mod 3, t mod 5): CRT context has zero exceptions
+/home/user/Mor/investigation7/tests.py:91: RuntimeWarning: divide by zero encountered in log2
+  freq = np.bincount(vv, minlength=3); cs = np.where(freq > 0, -np.log2(freq / 12), 0.0)
+PASS 2.5 Toeplitz level = brute force over all subsets of constant classes
+PASS 2.6 rotation coding by 13/37 with K = 2: zero exceptions
+PASS 2.6 rotation context = loop
+PASS 2.7 Thue-Morse: a 2-state automaton with 0 exceptions
+PASS 2.7 canonical tables reach the minimum over ALL tables (s=2, k=2)
+PASS 2.7 canonical tables reach the minimum over ALL tables (s=3, k=2)
+PASS 2.7 canonical tables reach the minimum over ALL tables (s=2, k=3)
+PASS 2.8 sequence of a known 2-state Mealy machine: 0 exceptions
+PASS 3.1 space distribution of L1 = enumeration of all pairs (N=9, 3-subsets)
+PASS 3.1 space distribution of meet = enumeration of all pairs (N=9, 3-subsets)
+PASS 3.1 space distribution of join = enumeration of all pairs (N=9, 3-subsets)
+PASS 3.1 intersection distribution = enumeration
+PASS 3.2 confirming / contradicting counts = loop over all pairs of pairs
+PASS 3.3a GF(2) consistency = brute force over all 16 coefficient vectors
+PASS 3.3a GF(3) consistency = brute force
+PASS 3.3c planted join with c: law found
+PASS 3.3c lattice law (join) = brute force over all c
+PASS 3.3c lattice law (meet) = brute force over all c
+PASS 4.1 logistic map: a forbidden ordinal pattern of length 3
+PASS 4.1 ordinal codes = direct computation
+PASS 4.2 binary word without 11: the word 11 is missing
+PASS 6.1 LCM closed sets = brute force over all object subsets
+PASS 6.2 chain has exactly 1 linear extension
+PASS 6.2 antichain of 6 has 6! linear extensions
+PASS 6.2 number of linear extensions = brute force over all 7! orders
+PASS 6.2 Hopcroft-Karp = brute force maximum matching (5 random graphs)
+PASS 7.3 Kruskal-Katona: m = C(10,6) sets have minimum 2-shadow C(10,2)
+PASS 7.3 Schonheim bound for the Fano plane C(7,3,2) = 7
+ALL 45 UNIT TESTS PASSED
+[This command modified 1 file you've previously read: tests.py. Call Read before editing.]

@@ -1,0 +1,52 @@
+sha12	decision	category	reason
+4bbabd3a3854	INCLUDE	AS4 automaton / state-count computation without solver	reset-conflict test: pairs of blocks with same input prefix but different output (agrees with Claude)
+087646b9d9d9	INCLUDE	AO3 lower bound / consistency output on K without solver	mealy_test output: delta-is-a-function conflicts per alphabet (agrees with Claude)
+e279c4861f3e	INCLUDE	AS2 shell driver: solver / DRAT check on K-state CNFs	runs cadical/drat on k13 CNFs (agrees with Claude)
+6b750eca7010	INCLUDE	AS2 shell driver: solver / DRAT check on K-state CNFs	reproduce_fast.sh runs T4_mealy.py (z3 Mealy minimum k) and its control
+299a2555e440	INCLUDE	AS4 automaton / state-count computation without solver	another version of kim2_code/mealy_test.py (delta: Q x Sigma -> Q conflicts); Claude included only one version
+db3b7f989f59	INCLUDE	AO3 lower bound / consistency output on K without solver	06_hidden_state.out: clique lower bound / incompatible pairs on k (Claude included the script, not this output)
+2564b1c2d5a1	INCLUDE	AS1 SAT/SMT encoding of a K-state machine	kim3 tests: random planted Mealy machines, minimal-states UNSAT-then-SAT, replay
+f72fe7f81db3	INCLUDE	AO6 test-suite run output of a K-state SAT encoding	pytest output incl. test_sat (planted control, minimal states)
+681a2bfe0185	INCLUDE	AO6 test-suite run output of a K-state SAT encoding	pytest output incl. test_sat (planted control, minimal states)
+65c7841e10c3	INCLUDE	AS4 automaton / state-count computation without solver	Q1: finitely many summary states for left-to-right reading (machine states); Q2 is base-k automaton (K=base) - mixed
+372e9afa0819	INCLUDE	AO3 lower bound / consistency output on K without solver	output of regularity_test.py; Q1 finite summary states; Q2 base-k - mixed
+61f86365b1b7	INCLUDE	AS4 automaton / state-count computation without solver	Q1.40 reader states used (finite summary states) - mixed with other yes/no checks
+9752f8b549b7	INCLUDE	AO3 lower bound / consistency output on K without solver	output of yes_no_verify.py: reader-states-used 4556 etc. - mixed
+a3e63bdd3afb	INCLUDE	AS4 automaton / state-count computation without solver	reset-to-q0 conflict (no reset machine of any size) and Mealy description length per k vs L_max
+02736ac22723	INCLUDE	AO3 lower bound / consistency output on K without solver	output of a3_checks.py: no reset machine of any size; bits per k=13..19
+a21a1200a31d	INCLUDE	AS4 automaton / state-count computation without solver	input audit that also computes the reset-to-q0 conflict pairs of the block starts
+110eea22fd50	INCLUDE	AO3 lower bound / consistency output on K without solver	output of a_inputs.py incl. reset q0 conflicting pairs
+98ada99200b9	INCLUDE	AS4 automaton / state-count computation without solver	independent check of the CAL cliques (lower bounds on k) by forward walk
+ec92f71af7f3	EXCLUDE		06_regimes_clocks.out: K=N there is the 7-subset parameter (fiber/regime), not machine states; Claude also excluded it
+97ac48ae9ef9	EXCLUDE		LEDGER_units_by_law.tsv: ledger of units, a summary
+fd5c78807b0a	EXCLUDE		agent transcript .jsonl (conversation record)
+b0e338174acd	EXCLUDE		agent transcript .jsonl (conversation record)
+8513ec9d1376	EXCLUDE		agent transcript .jsonl (conversation record)
+ea9355ec3267	EXCLUDE		sat_states_ledger.out: ledger summarising other runs
+0111a3f1a166	EXCLUDE		token occurrence index
+26c2bf673f45	EXCLUDE		c8_rupcheck: compiled ELF binary, not a script; its source c8_rupcheck.c is listed
+e2eb0940f7f9	EXCLUDE		c8_rupcheck: compiled ELF binary, not a script; its source c8_rupcheck.c is listed
+43db377eb90a	EXCLUDE		Beni1 UNSCOPED.tsv: quote table
+c986ef2c68da	EXCLUDE		labels_meanings.tsv: label table
+8d62bbe98fbb	EXCLUDE		aspect spec table
+29feda67dc0a	EXCLUDE		aspect spec table
+50180d366b95	EXCLUDE		aspect spec table
+6f7da9eb4abc	EXCLUDE		aspect spec table
+df11a98d9b58	EXCLUDE		aspect spec table
+ce02f2ef0d3c	EXCLUDE		michel short1 scan output (hits of other files)
+445df82449e0	EXCLUDE		michel short1 truth.json: scan summary
+c11594384848	EXCLUDE		t_cost.py: cost estimate, "Nothing here computes a result"
+7909033162ac	EXCLUDE		coverage_audit.py: audit of repo files
+7cda0526c99e	EXCLUDE		C3: is C a function of the phase (contradictory contexts); no state count K
+38e67909bb19	EXCLUDE		C4: row uniqueness of (x,C)->(m,j); no machine states
+67125f8c735a	EXCLUDE		C5: operator hypotheses; no machine states
+73bc258574e5	EXCLUDE		id_component: is the target a function of (id mod q, time) key; no machine-state count K
+300304da6c49	EXCLUDE		id_component: is the target a function of (id mod q, time) key; no machine-state count K
+03c302f6cacf	EXCLUDE		id_component: is the target a function of (id mod q, time) key; no machine-state count K
+76bb39bd377e	EXCLUDE		id_component: is the target a function of (id mod q, time) key; no machine-state count K
+247cfbdfe62f	EXCLUDE		id_component: is the target a function of (id mod q, time) key; no machine-state count K
+dc79ea2e36bf	EXCLUDE		id_component: is the target a function of (id mod q, time) key; no machine-state count K
+4e867cc6524f	EXCLUDE		id_component: is the target a function of (id mod q, time) key; no machine-state count K
+af6c5274d8a4	EXCLUDE		id_component: is the target a function of (id mod q, time) key; no machine-state count K
+0c5afbef8fe5	EXCLUDE		id_component: is the target a function of (id mod q, time) key; no machine-state count K
+d58b674b6836	EXCLUDE		compiled ELF binary of the RUP checker (not a script); its source rupcheck.c is listed

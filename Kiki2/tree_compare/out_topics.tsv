@@ -1,0 +1,85 @@
+הגדרות	Θ / DN1	True	True	שניהם
+הגדרות	δ_A, λ_A	True	True	שניהם
+הגדרות	AP1	True	True	שניהם
+הגדרות	הגדרה 9.1 / H_n	True	True	שניהם
+הגדרות	ρ_beg ∈ H_n (06_LAWS:899)	True	False	רק שלי
+הגדרות	Ψ_Θ (DEFINITIONS_KIM2)	True	False	רק שלי
+הגדרות	מעמד אפיסטמי של DN1 (לא ניתן להפרכה)	True	False	רק שלי
+הגדרות	ששת הקלטים (records/06/transitions)	False	True	רק הסוכן
+איפוס q0	התנגשות צעד ראשון (c8_reset_first_steps)	True	True	שניהם
+איפוס q0	a3: התנגשות 2011-03-05/2025-06-28	True	True	שניהם
+איפוס q0	a_inputs: 5 זוגות סותרים	True	True	שניהם
+איפוס q0	SAT K=13 / K=30	True	True	שניהם
+איפוס q0	06_hidden_state: אין איפוס בכל בלוק (26 בלוקים)	True	True	שניהם
+איפוס q0	05_mealy לפי קטע (k≤20 / S2=2)	True	True	שניהם
+איפוס q0	05b נקטע	True	True	שניהם
+איפוס q0	07_reset_conflict	True	True	שניהם
+איפוס q0	07_C_alone_and_reset	False	True	רק הסוכן
+איפוס q0	t2_c3c	False	True	רק הסוכן
+התחלה חופשית	K=13 UNSAT (t2_c1b)	True	True	שניהם
+התחלה חופשית	K=14–17 (t2_c1d)	True	True	שניהם
+התחלה חופשית	K=17 v0 TIMEOUT	True	True	שניהם
+התחלה חופשית	t2_c1e בלי תוצאה	True	True	שניהם
+התחלה חופשית	a2 K=13 DRAT/RUP	True	True	שניהם
+התחלה חופשית	k13 free_canon שוחזר	True	True	שניהם
+התחלה חופשית	a2_v0_k17_free נעצר	False	True	רק הסוכן
+התחלה חופשית	variant h>7	True	True	שניהם
+חסמי קליקה	411/408/411	True	True	שניהם
+חסמי קליקה	a4_verify 0 כשלים	True	True	שניהם
+חסמי קליקה	CAL 258…31	True	True	שניהם
+חסמי קליקה	L_max: 75,561 ביט ל-411 מצבים	False	True	רק הסוכן
+חסמי קליקה	a3 אורך תיאור / L_max	True	True	שניהם
+חסמי קליקה	מבנה הקליקה Sat→Tue	True	False	רק שלי
+חסמי קליקה	sh-2 מונים סותרים	True	True	שניהם
+בלי איפוס (T4)	Z3 k≤12, k=13 unknown	True	True	שניהם
+בלי איפוס (T4)	T4_rerun v0 K13–17	True	True	שניהם
+בלי איפוס (T4)	v2 full K=17 UNKNOWN	True	True	שניהם
+בלי איפוס (T4)	v2 split K=16,17 UNSAT	True	True	שניהם
+בלי איפוס (T4)	היסק split⇒full	True	False	רק שלי
+בלי איפוס (T4)	k13 exact 4×VERIFIED	True	True	שניהם
+בלי איפוס (T4)	CAL 7×VERIFIED	True	True	שניהם
+בלי איפוס (T4)	TA9: לא שאלת AP1	False	True	רק הסוכן
+בלי איפוס (T4)	בקרת T4 0/348	True	False	רק שלי
+לפי קטע	B13 חסמים (mealy_test)	True	True	שניהם
+לפי קטע	B13.json (maps3, [מוכח] 168)	False	True	רק הסוכן
+לפי קטע	אוטונומי S1=168 S2=2 S10=218	True	True	שניהם
+לפי קטע	תיקון "Q אינסופי"	False	True	רק הסוכן
+מערכת כולה	06_hidden_state 519/760/504/712	True	True	שניהם
+מצבי סיכום	Z1 מונה 7 / 113,479,786	True	True	שניהם
+מצבי סיכום	קורא 4,556	True	True	שניהם
+משתני מצב	x כמצב (3 סתירות)	True	True	שניהם
+משתני מצב	(X_n,C_n) סתירה אחת 1981-12-22	True	True	שניהם
+משתני מצב	M202	False	True	רק הסוכן
+משתני מצב	D0–D2	True	True	שניהם
+משתני מצב	hidden.py / out_hidden	False	True	רק הסוכן
+זיכרון	k* לפי קטע	True	True	שניהם
+זיכרון	k* = שינון (repeated contexts = 0)	True	True	שניהם
+זיכרון	SPEC_DRAFT D2	True	False	רק שלי
+זיכרון	memory1 ‏+2.365/+2.562	True	False	רק שלי
+K בסיס	A1a לא k-אוטומטי	True	True	שניהם
+K בסיס	DFA 173 מצבים	True	True	שניהם
+K בסיס	inv6: 52 לא הוכרעו	True	True	שניהם
+K בסיס	inv6: c2 נשלל	True	False	רק שלי
+K בסיס	inv6 V_summary: דפוסים שתולים זוהו	False	True	רק הסוכן
+K בסיס	inv7: 62 אוטומטים	True	True	שניהם
+K בסיס	inv7: טבלת חריגות מול הקבוע	True	True	שניהם
+K בסיס	inv7: 2.7/2.8.json לא נוצרו (MDL לא חושב)	True	False	רק שלי
+K בסיס	inv7: gap_s3 חסר	True	False	רק שלי
+K טווח C	אפיני mod K אפס פתרונות	False	True	רק הסוכן
+K טווח C	סיבוכיות לינארית ≈ n/2	False	True	רק הסוכן
+השערות אחרות	T1 GARP	False	True	רק הסוכן
+השערות אחרות	T1b שלב A	True	True	שניהם
+השערות אחרות	T1b LP 0/1, בקרה exit=124	True	True	שניהם
+השערות אחרות	cones	False	True	רק הסוכן
+השערות אחרות	deg23 126 תעודות	True	True	שניהם
+השערות אחרות	deg23 1503/1748	True	True	שניהם
+השערות אחרות	deg23 x_check	False	True	רק הסוכן
+כלים	rupcheck.c / c8_rupcheck v1,v2	True	True	שניהם
+כלים	t1/t2 cnf/drat	True	True	שניהם
+כלים	kim3 pytest 36/34	True	True	שניהם
+כלים	reproduce_fast.sh	True	True	שניהם
+כלים	a_registry	False	True	רק הסוכן
+כלים	c8_mealy בלי פלט	True	True	שניהם
+סיכום	טבלת חסמים	True	True	שניהם
+סיכום	כיסוי מול הרשימות (186)	True	False	רק שלי
+{'שניהם': 55, 'רק שלי': 12, 'רק הסוכן': 17, 'אף אחד': 0} 84

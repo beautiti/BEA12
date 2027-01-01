@@ -1,0 +1,217 @@
+{
+ "items": [
+  {
+   "id": 1,
+   "text_verbatim": "\\(x_{t+1} = F(x_t, u_t)\\) או \\(s' = \\delta(s, \\sigma)\\)",
+   "key": "97609f92d874a469ed3e315ebcf10181036eb2d2b7015fc1c97363e4df4f9142",
+   "identical_ids": [
+    1
+   ],
+   "families": [
+    "NEXT_FN",
+    "DELTA_APP"
+   ],
+   "family_regex": {
+    "NEXT_FN": "\\b[a-zA-Zα-ωΑ-Ω](?:_\\{?|_)(?:n|t|k)\\s*\\+\\s*1\\}?\\s*=\\s*[A-Za-zΓΘΦΨδ𝒯ℱ][A-Za-z]{0,2}\\s*\\(",
+    "DELTA_APP": "\\b[sqx]\\s*['′]\\s*=\\s*[δΓ]\\s*\\("
+   }
+  },
+  {
+   "id": 2,
+   "text_verbatim": "\\(\\frac{dx}{dt} = f(x(t)), \\quad x(t_0) = x_0\\)",
+   "key": "3d0934e2a544720ad622b7ef7c6408a7d78fc98c3af22c4749e61e73525f833d",
+   "identical_ids": [
+    2,
+    13
+   ],
+   "families": [
+    "ODE"
+   ],
+   "family_regex": {
+    "ODE": "\\bd[a-z]\\s*/\\s*dt\\b|\\\\frac\\{d[a-z]\\}\\{dt\\}|ẋ|\\bODE\\b|differential equation|משוואה דיפרנציאלית|משוואות דיפרנציאליות"
+   }
+  },
+  {
+   "id": 3,
+   "text_verbatim": "\\(x_{t+1} = \\arg\\min_{c \\in M_t} \\Phi(c, x_t, t)\\)",
+   "key": "17cd911ed41a1d544627e47e003e25c176e4119781f2b11e576dbe108872d80c",
+   "identical_ids": [
+    3,
+    14
+   ],
+   "families": [
+    "ARGMIN"
+   ],
+   "family_regex": {
+    "ARGMIN": "arg\\s*min|argmin|\\\\arg\\\\min"
+   }
+  },
+  {
+   "id": 4,
+   "text_verbatim": "\\(s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K\\)",
+   "key": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+   "identical_ids": [
+    4,
+    5,
+    6
+   ],
+   "families": [
+    "MOD_REC"
+   ],
+   "family_regex": {
+    "MOD_REC": "\\b[a-zA-Zφ](?:_\\{?|_)(?:n|t|k)\\s*\\+\\s*1\\}?\\s*(?:=|≡)\\s*\\(?\\s*[a-zA-Zφ](?:_\\{?|_)(?:n|t)\\}?\\s*\\+[^|]{0,60}?\\bmod\\b"
+   }
+  },
+  {
+   "id": 5,
+   "text_verbatim": "\\(s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K\\)",
+   "key": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+   "identical_ids": [
+    4,
+    5,
+    6
+   ],
+   "families": [
+    "MOD_REC"
+   ],
+   "family_regex": {
+    "MOD_REC": "\\b[a-zA-Zφ](?:_\\{?|_)(?:n|t|k)\\s*\\+\\s*1\\}?\\s*(?:=|≡)\\s*\\(?\\s*[a-zA-Zφ](?:_\\{?|_)(?:n|t)\\}?\\s*\\+[^|]{0,60}?\\bmod\\b"
+   }
+  },
+  {
+   "id": 6,
+   "text_verbatim": "\\(s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K\\)",
+   "key": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+   "identical_ids": [
+    4,
+    5,
+    6
+   ],
+   "families": [
+    "MOD_REC"
+   ],
+   "family_regex": {
+    "MOD_REC": "\\b[a-zA-Zφ](?:_\\{?|_)(?:n|t|k)\\s*\\+\\s*1\\}?\\s*(?:=|≡)\\s*\\(?\\s*[a-zA-Zφ](?:_\\{?|_)(?:n|t)\\}?\\s*\\+[^|]{0,60}?\\bmod\\b"
+   }
+  },
+  {
+   "id": 7,
+   "text_verbatim": "\\(g(s, c) = \\begin{cases} g_1(s) & \\text{if } P(s, c) \\\\ g_2(s) & \\text{if } \\neg P(s, c) \\end{cases}\\)",
+   "key": "d2ee6e55ef70ebe8712f644ab441bca365b085285557dc647c73abddbf27c056",
+   "identical_ids": [
+    7
+   ],
+   "families": [
+    "CASES"
+   ],
+   "family_regex": {
+    "CASES": "\\\\begin\\{cases\\}|\\bpiecewise\\b|פונקציה מפוצלת|מוגדרת למקוטעין|\\bg\\s*\\(\\s*s\\s*,\\s*c\\s*\\)"
+   }
+  },
+  {
+   "id": 8,
+   "text_verbatim": "\\(\\forall x \\in X, \\forall y_1, y_2 \\in Y : \\big(y_1 = f(x) \\land y_2 = f(x)\\big) \\implies y_1 = y_2\\)",
+   "key": "e4c759e0775e9435f28b53f636e362b9eaad8595eabe68da9b26798f7a6dbf56",
+   "identical_ids": [
+    8
+   ],
+   "families": [
+    "DETERM"
+   ],
+   "family_regex": {
+    "DETERM": "דטרמיניסט|\\bdeterministic|\\bdeterminism|\\bsingle-valued\\b|y_1\\s*=\\s*y_2|functional dependenc"
+   }
+  },
+  {
+   "id": 9,
+   "text_verbatim": "\\(\\delta : S \\times \\Sigma \\to S, \\quad s' = \\delta(s, \\sigma)\\)",
+   "key": "55145b4bffd08dd2806b3156d2d53f3bbfacde6bc4318e9c7053b89ead62e2e4",
+   "identical_ids": [
+    9
+   ],
+   "families": [
+    "DELTA_SIG",
+    "DELTA_APP"
+   ],
+   "family_regex": {
+    "DELTA_SIG": "[δΓF]\\s*:\\s*[A-Z𝒮𝒬𝒳𝒟]\\s*[×x]\\s*[ΣΓ𝒰A-Z𝒯]\\s*(?:→|->)\\s*[A-Z𝒮𝒬𝒳𝒟]",
+    "DELTA_APP": "\\b[sqx]\\s*['′]\\s*=\\s*[δΓ]\\s*\\("
+   }
+  },
+  {
+   "id": 10,
+   "text_verbatim": "\\(\\delta : S \\times \\Sigma \\to \\mathcal{P}(S)\\) / \\(P(s' \\mid s) = \\mathbb{P}(S_{t+1} = s' \\mid S_t = s)\\)",
+   "key": "cea26b1687229f348a577f6bba7fdfed63a6eb383e00c689ab656e0a261cbb53",
+   "identical_ids": [
+    10
+   ],
+   "families": [
+    "POWERSET",
+    "COND_PROB"
+   ],
+   "family_regex": {
+    "POWERSET": "(?:→|->)\\s*(?:𝒫|\\\\mathcal\\{P\\}|P\\(|2\\^)\\s*\\(?[A-Z𝒮𝒬]",
+    "COND_PROB": "P\\(\\s*[sx]\\s*['′]\\s*[|∣]\\s*[sx]|ℙ\\s*\\(\\s*S_|transition probabilit|הסתברות מעבר"
+   }
+  },
+  {
+   "id": 11,
+   "text_verbatim": "\\(y = f(x)\\)",
+   "key": "95179649da7609d60c338fc9f599da963470a0581ede7dd26647eb6e126cf3d3",
+   "identical_ids": [
+    11
+   ],
+   "families": [
+    "Y_EQ_FX"
+   ],
+   "family_regex": {
+    "Y_EQ_FX": "\\b[a-zA-Z]\\s*=\\s*f\\s*\\(\\s*[a-zA-Z]\\s*\\)"
+   }
+  },
+  {
+   "id": 12,
+   "text_verbatim": "\\(x_{t+1} = F(x_t, u_t)\\)",
+   "key": "0c7c23aae23a2e0e008729ad80e77b55f0e88ad7a1b8adcdb7c694a5deeb9c59",
+   "identical_ids": [
+    12
+   ],
+   "families": [
+    "NEXT_FN"
+   ],
+   "family_regex": {
+    "NEXT_FN": "\\b[a-zA-Zα-ωΑ-Ω](?:_\\{?|_)(?:n|t|k)\\s*\\+\\s*1\\}?\\s*=\\s*[A-Za-zΓΘΦΨδ𝒯ℱ][A-Za-z]{0,2}\\s*\\("
+   }
+  },
+  {
+   "id": 13,
+   "text_verbatim": "\\(\\frac{dx}{dt} = f(x(t)), \\quad x(t_0) = x_0\\)",
+   "key": "3d0934e2a544720ad622b7ef7c6408a7d78fc98c3af22c4749e61e73525f833d",
+   "identical_ids": [
+    2,
+    13
+   ],
+   "families": [
+    "ODE"
+   ],
+   "family_regex": {
+    "ODE": "\\bd[a-z]\\s*/\\s*dt\\b|\\\\frac\\{d[a-z]\\}\\{dt\\}|ẋ|\\bODE\\b|differential equation|משוואה דיפרנציאלית|משוואות דיפרנציאליות"
+   }
+  },
+  {
+   "id": 14,
+   "text_verbatim": "\\(x_{t+1} = \\arg\\min_{c \\in M_t} \\Phi(c, x_t, t)\\)",
+   "key": "17cd911ed41a1d544627e47e003e25c176e4119781f2b11e576dbe108872d80c",
+   "identical_ids": [
+    3,
+    14
+   ],
+   "families": [
+    "ARGMIN"
+   ],
+   "family_regex": {
+    "ARGMIN": "arg\\s*min|argmin|\\\\arg\\\\min"
+   }
+  }
+ ],
+ "rule": "merge only on identical key (sha256 of the exact text)"
+}

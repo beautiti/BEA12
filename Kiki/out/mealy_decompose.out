@@ -1,0 +1,18 @@
+seg  blocks  |U|  |O| cnt.bound   UNSAT k status       reset-conflict implied:reset implied:count informative
+S1        1    1   38        38     1..14 INTERRUPTED               0             0            14           0
+S2        1    1    2         2      1..1 RESULT                    0             0             1           0
+S3        3    1   39        39     1..20 RESULT                    3            20             0           0
+S4        2   11   40         4     1..20 RESULT                    1            20             0           0
+S5        2   11   42         4     1..20 RESULT                    1            20             0           0
+S6        2   10   42         5     1..20 RESULT                    1            20             0           0
+S7        3   10   49         5     1..13 INTERRUPTED               0             0             4           9
+S8        2   10   45         5     1..11 INTERRUPTED               0             0             4           7
+S9        3   13   10         1     1..12 INTERRUPTED               0             0             0          12
+S10       1    8    8         1     1..13 INTERRUPTED               0             0             0          13
+S11       6   15    7         1     1..20 RESULT                    6            20             0           0
+
+UNSAT lines: 164 = k-independent reset conflict 100 + counting bound 23 + informative 41
+note: 07 counts S11 as 8 blocks, 05_mealy as 6: 05_mealy drops blocks with no step. S11 block starts in the same
+      directory's 06_regimes_clocks.out: 2011-03-05, 2020-04-25, 2020-05-02, 2020-10-20, 2023-10-24, 2025-06-21,
+      2025-06-28, 2026-03-07 -> blocks 1 and 5 hold one record each (also kim2_code/the_rule.out T211 = [1001,1,48,345,191,1,82,80]);
+      and every conflicting pair listed by 07 for S11 avoids them, so the conflict survives in 05_mealy's 6 blocks).

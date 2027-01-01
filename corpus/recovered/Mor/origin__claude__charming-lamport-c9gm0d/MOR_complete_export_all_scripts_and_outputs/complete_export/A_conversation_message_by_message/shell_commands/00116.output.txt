@@ -1,0 +1,10 @@
+Exit code 1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import matplotlib; print(matplotlib.__version__)
+    ^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'matplotlib'
+  File "<string>", line 13
+    if rr: seg.append((y,len(rr),max(max(r['x']) for r in rr),max(r['abc']) for r in [0]) if False else (y,len(rr),max(max(r['x']) for r in rr),max(r['abc'] for r in rr),min(r['abc'] for r in rr)))
+                                                                            ^^^
+SyntaxError: invalid syntax

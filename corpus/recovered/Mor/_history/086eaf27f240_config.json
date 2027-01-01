@@ -1,0 +1,23 @@
+{
+  "_doc": "Frozen configuration for investigation 8 (time coupling). Every definition the code uses is here. null = not defined by the user; the dependent module reports NOT_CONFIGURED and computes nothing.",
+  "data": {"csv": "../R1/data/stage2_colex_formal.csv", "segment": "S11", "x_columns": ["Q","W","E","R","T","y"], "C_column": "Abc"},
+  "space": {"N_A": 37, "K": 7, "lattice_sum": 36,
+    "Phi": "y = sorted multiset x ∪ {C}; m_0 = y_0 - 1; m_i = y_i - y_{i-1} (i=1..6); m_7 = N_A - y_6. Sum = N_A - 1 = 36.",
+    "Psi_tie_rule": "before",
+    "Psi_tie_rule_doc": "j = #{k : x_k < C} (C placed before an equal x value). Psi(x,C) = (Phi(x,C), j).",
+    "pi": "projection S x {0..6} -> S, (m,j) -> m, restricted to Psi(D); f(m) = |pi^{-1}(m)| = #{j : Psi^{-1}(m,j) in D}"},
+  "time": {"t_definition": "t_n = days since 1970-01-01 (proleptic Gregorian)", "phi_modulus": 7,
+    "h_classes": [[2],[3],[4],[5],[6],[7,100000]], "h_classes_doc": "[a] = exactly a; [a,b] = a..b inclusive"},
+  "P128": {
+    "H_csv": null, "H_csv_doc": "128 rows a_0..a_7,b meaning a.m <= b. Needed for facet incidence / face dimension / conv(E_phi) relative to P128.",
+    "vertices_csv": null, "vertices_doc": "79 rows m_0..m_7",
+    "edges_csv": null, "edges_doc": "465 rows u,v (0-based vertex indices)",
+    "simplices_csv": null, "simplices_doc": "2915 rows of vertex indices (one top simplex per row)",
+    "state_to_vertex_rule": null, "state_to_vertex_rule_doc": "one of: nearest_vertex_L1 (ties -> lowest index); explicit mapping file path"},
+  "contraction_ratio": null,
+  "contraction_ratio_doc": "Name of a formula in lib.CONTRACTION_REGISTRY, or null. The user must specify the formula; nothing is computed while null.",
+  "lags": {"k_max": 30, "dt_max_days": 105, "min_pairs_per_bin": 30},
+  "controls": {"Sigma_N_permutations": 999, "seed": 20261121,
+    "rotations": "all", "rotations_doc": "supplementary control (not in the user's spec): cyclic shift of the state sequence against the fixed time axis, r = 1..N-1; keeps the state order and changes only the time pairing. Fully enumerated, no seed."},
+  "decision": {"alpha": 0.01, "multiplicity": "holm", "p_definition": "(1 + #{null >= obs}) / (1 + B) for upper-tail statistics"}
+}

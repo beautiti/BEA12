@@ -1,0 +1,100 @@
+records 4558 sha ok
+t strictly increasing: 4558/4558 -> t injective (no two records same day)
+segment runs in time order: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11'] -> each segment one contiguous t-interval: True
+  S1: n=170 t∈[718678,719861] 1968-09-03..1971-11-30 N_A=39 K=39 type=I
+  S2: n=3 t∈[719868,719882] 1971-12-07..1971-12-21 N_A=36 K=8 type=II
+  S3: n=521 t∈[719896,723557] 1972-01-04..1982-01-12 N_A=39 K=39 type=I
+  S4: n=230 t∈[723564,725167] 1982-01-19..1986-06-10 N_A=40 K=40 type=I
+  S5: n=230 t∈[725174,726777] 1986-06-17..1990-11-06 N_A=42 K=42 type=I
+  S6: n=147 t∈[726784,727813] 1990-11-13..1993-09-07 N_A=45 K=45 type=I
+  S7: n=354 t∈[727820,730305] 1993-09-14..2000-07-04 N_A=49 K=49 type=I
+  S8: n=384 t∈[730309,731649] 2000-07-08..2004-03-09 N_A=45 K=45 type=I
+  S9: n=549 t∈[731652,733462] 2004-03-12..2009-02-24 N_A=34 K=10 type=II
+  S10: n=221 t∈[733466,734197] 2009-02-28..2011-03-01 N_A=37 K=8 type=II
+  S11: n=1749 t∈[734201,739927] 2011-03-05..2026-11-07 N_A=37 K=7 type=II
+rank recomputed == csv: 4558 /4558; z == csv: 4558 /4558; z mod K == C-1: 4558 /4558
+law range k<=x_k<=N_A-6+k: 4558 /4558; strictly increasing x: 4558
+1<=C<=K: 4558 /4558
+type I (K=N_A) segments: ['S1', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'] records 2036
+
+== bounds on C ==
+  S1 n=170 C∉x=170 C<=x4=94 C<=x5=121 j-dist={0: 20, 1: 26, 2: 27, 3: 21, 4: 27, 5: 32, 6: 17} records with x4<K (C<=x4 binding possible)=170 with x5<K=170
+  S2 n=3 C∉x=2 C<=x4=3 C<=x5=3 j-dist={0: 2, 1: 1} records with x4<K (C<=x4 binding possible)=0 with x5<K=0
+  S3 n=521 C∉x=521 C<=x4=302 C<=x5=364 j-dist={0: 85, 1: 73, 2: 80, 3: 64, 4: 62, 5: 85, 6: 72} records with x4<K (C<=x4 binding possible)=521 with x5<K=521
+  S4 n=230 C∉x=230 C<=x4=121 C<=x5=163 j-dist={0: 28, 1: 30, 2: 30, 3: 33, 4: 42, 5: 35, 6: 32} records with x4<K (C<=x4 binding possible)=230 with x5<K=230
+  S5 n=230 C∉x=230 C<=x4=128 C<=x5=162 j-dist={0: 40, 1: 28, 2: 25, 3: 35, 4: 34, 5: 39, 6: 29} records with x4<K (C<=x4 binding possible)=230 with x5<K=230
+  S6 n=147 C∉x=147 C<=x4=81 C<=x5=97 j-dist={0: 22, 1: 16, 2: 17, 3: 26, 4: 16, 5: 25, 6: 25} records with x4<K (C<=x4 binding possible)=147 with x5<K=147
+  S7 n=354 C∉x=354 C<=x4=203 C<=x5=253 j-dist={0: 42, 1: 55, 2: 58, 3: 48, 4: 50, 5: 43, 6: 58} records with x4<K (C<=x4 binding possible)=354 with x5<K=354
+  S8 n=384 C∉x=384 C<=x4=214 C<=x5=272 j-dist={0: 51, 1: 42, 2: 53, 3: 68, 4: 58, 5: 54, 6: 58} records with x4<K (C<=x4 binding possible)=384 with x5<K=384
+  S9 n=549 C∉x=454 C<=x4=547 C<=x5=549 j-dist={0: 232, 1: 179, 2: 108, 3: 28, 4: 2} records with x4<K (C<=x4 binding possible)=7 with x5<K=1
+  S10 n=221 C∉x=167 C<=x4=221 C<=x5=221 j-dist={0: 134, 1: 69, 2: 17, 3: 1} records with x4<K (C<=x4 binding possible)=1 with x5<K=0
+  S11 n=1749 C∉x=1455 C<=x4=1749 C<=x5=1749 j-dist={0: 1073, 1: 526, 2: 126, 3: 24} records with x4<K (C<=x4 binding possible)=6 with x5<K=0
+type I total 2036 C∉x 2036
+type II total 2522 edge (C∈x) 444
+R column == x4 (sorted): 4558 /4558 (R raw column vs sorted x4)
+  S9 R_raw>=C: 547 / 549
+  S10 R_raw>=C: 221 / 221
+  S11 R_raw>=C: 1749 / 1749
+
+== slots ==
+  S1: weekday counts {1: 170}
+  S2: weekday counts {1: 3}
+  S3: weekday counts {1: 521}
+  S4: weekday counts {0: 2, 1: 222, 2: 1, 3: 4, 4: 1}
+  S5: weekday counts {0: 2, 1: 213, 2: 6, 3: 9}
+  S6: weekday counts {0: 1, 1: 135, 2: 6, 3: 5}
+  S7: weekday counts {0: 1, 1: 323, 2: 7, 3: 23}
+  S8: weekday counts {1: 187, 2: 5, 3: 1, 4: 11, 5: 177, 6: 3}
+  S9: weekday counts {0: 1, 1: 246, 2: 12, 3: 34, 4: 6, 5: 246, 6: 4}
+  S10: weekday counts {1: 101, 2: 4, 3: 11, 5: 102, 6: 3}
+  S11: weekday counts {0: 9, 1: 760, 2: 21, 3: 164, 4: 1, 5: 757, 6: 37}
+within-regime transitions: 4547 ; regime boundaries: 10
+nominal 3775 shifted 772
+  S1: transitions 169 nominal 169 shifted 0
+  S2: transitions 2 nominal 2 shifted 0
+  S3: transitions 520 nominal 518 shifted 2
+  S4: transitions 229 nominal 216 shifted 13
+  S5: transitions 229 nominal 200 shifted 29
+  S6: transitions 146 nominal 126 shifted 20
+  S7: transitions 353 nominal 302 shifted 51
+  S8: transitions 383 nominal 342 shifted 41
+  S9: transitions 548 nominal 433 shifted 115
+  S10: transitions 220 nominal 184 shifted 36
+  S11: transitions 1748 nominal 1283 shifted 465
+classes Counter({'regular': 4163, 'added': 198, 'replaced': 197})
+  S1 {'regular': 170}
+  S2 {'regular': 3}
+  S3 {'regular': 521}
+  S4 {'regular': 222, 'added': 1, 'replaced': 7}
+  S5 {'regular': 213, 'added': 1, 'replaced': 16}
+  S6 {'regular': 135, 'replaced': 12}
+  S7 {'regular': 323, 'replaced': 31}
+  S8 {'regular': 364, 'replaced': 16, 'added': 4}
+  S9 {'replaced': 20, 'regular': 492, 'added': 37}
+  S10 {'regular': 203, 'added': 11, 'replaced': 7}
+  S11 {'regular': 1517, 'replaced': 88, 'added': 144}
+
+== id ==
+id formula (annual 100*(yy)+r / counter n-575): 4546 /4558; mismatches 12 [(1408, '1995-10-12', 9541, 9540), (1409, '1995-10-19', 9542, 9541), (1410, '1995-10-24', 9543, 9542), (1411, '1995-10-31', 9544, 9543), (1412, '1995-11-07', 9545, 9544), (1413, '1995-11-14', 9546, 9545), (1414, '1995-11-21', 9547, 9546), (1415, '1995-11-28', 9548, 9547), (1416, '1995-12-05', 9549, 9548), (1417, '1995-12-12', 9550, 9549)]
+id steps != +1 (excluding new-year resets in annual period): [('1995-09-28', 9539, '1995-10-12', 9541), ('1999-08-24', 9934, '1999-08-31', 1035)]
+9540 present? False ; 9539,9541 present? True True
+blocks: 26
+breaks (within regime): 15
+   ('1973-12-11', '1974-01-01', 21, 7350, 7401)
+   ('1978-12-19', '1979-01-02', 14, 7851, 7901)
+   ('1985-12-24', '1986-01-07', 14, 8553, 8601)
+   ('1991-01-08', '1991-01-22', 14, 9102, 9103)
+   ('1995-09-28', '1995-10-12', 14, 9539, 9541)
+   ('2003-12-09', '2003-12-16', 7, 1437, 1438)
+   ('2005-09-20', '2005-09-27', 7, 1623, 1624)
+   ('2006-12-05', '2006-12-12', 7, 1762, 1763)
+   ('2020-03-17', '2020-04-25', 39, 3234, 3235)
+   ('2020-04-25', '2020-05-02', 7, 3235, 3236)
+   ('2020-09-17', '2020-10-20', 33, 3283, 3284)
+   ('2023-10-03', '2023-10-24', 21, 3628, 3629)
+   ('2025-06-12', '2025-06-21', 9, 3819, 3820)
+   ('2025-06-21', '2025-06-28', 7, 3820, 3821)
+   ('2026-02-24', '2026-03-07', 11, 3902, 3903)
+id is injective on records: True
+DONE
+DONE exit=0

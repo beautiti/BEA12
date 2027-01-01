@@ -1,0 +1,134 @@
+{
+ "schema_version": "formulas14-v1",
+ "source_commit": "27199f9",
+ "source_files_count": 29,
+ "label_enum": [
+  "חוק",
+  "אילוץ",
+  "אסימון",
+  "דטרמיניסטיות",
+  "לא מסווג"
+ ],
+ "label_fallback": "לא מסווג",
+ "required_item_ids": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14
+ ],
+ "item_keys": {
+  "1": "97609f92d874a469ed3e315ebcf10181036eb2d2b7015fc1c97363e4df4f9142",
+  "2": "3d0934e2a544720ad622b7ef7c6408a7d78fc98c3af22c4749e61e73525f833d",
+  "3": "17cd911ed41a1d544627e47e003e25c176e4119781f2b11e576dbe108872d80c",
+  "4": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+  "5": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+  "6": "f0885f179ae57db8ac55ffd29665ac5432be48b9f7eefc5a272c00c882a77ef4",
+  "7": "d2ee6e55ef70ebe8712f644ab441bca365b085285557dc647c73abddbf27c056",
+  "8": "e4c759e0775e9435f28b53f636e362b9eaad8595eabe68da9b26798f7a6dbf56",
+  "9": "55145b4bffd08dd2806b3156d2d53f3bbfacde6bc4318e9c7053b89ead62e2e4",
+  "10": "cea26b1687229f348a577f6bba7fdfed63a6eb383e00c689ab656e0a261cbb53",
+  "11": "95179649da7609d60c338fc9f599da963470a0581ede7dd26647eb6e126cf3d3",
+  "12": "0c7c23aae23a2e0e008729ad80e77b55f0e88ad7a1b8adcdb7c694a5deeb9c59",
+  "13": "3d0934e2a544720ad622b7ef7c6408a7d78fc98c3af22c4749e61e73525f833d",
+  "14": "17cd911ed41a1d544627e47e003e25c176e4119781f2b11e576dbe108872d80c"
+ },
+ "population_enum": [
+  "POP-ALL",
+  "POP-S1",
+  "POP-S2",
+  "POP-S3",
+  "POP-S4",
+  "POP-S5",
+  "POP-S6",
+  "POP-S7",
+  "POP-S8",
+  "POP-S9",
+  "POP-S10",
+  "POP-S11",
+  "POP-Z1966",
+  "GRP-S9-S7-S2"
+ ],
+ "population_n": {
+  "POP-ALL": 4558,
+  "POP-S1": 170,
+  "POP-S2": 3,
+  "POP-S3": 521,
+  "POP-S4": 230,
+  "POP-S5": 230,
+  "POP-S6": 147,
+  "POP-S7": 354,
+  "POP-S8": 384,
+  "POP-S9": 549,
+  "POP-S10": 221,
+  "POP-S11": 1749,
+  "POP-Z1966": 1966,
+  "GRP-S9-S7-S2": 906
+ },
+ "main_document_populations": [
+  "POP-ALL",
+  "POP-S1",
+  "POP-S3",
+  "POP-S4",
+  "POP-S5",
+  "POP-S6",
+  "POP-S8",
+  "POP-S10",
+  "POP-S11"
+ ],
+ "separate_report_populations": [
+  "POP-Z1966",
+  "GRP-S9-S7-S2",
+  "POP-S9",
+  "POP-S7",
+  "POP-S2"
+ ],
+ "bucket_enum": [
+  "MAIN",
+  "SEPARATE",
+  "OTHER_POPULATION",
+  "UNSCOPED",
+  "CHECKED_NOT_REPRODUCED"
+ ],
+ "basis_enum": [
+  "computed",
+  "formal"
+ ],
+ "formal_tags_accepted": [
+  "[הגדרה]",
+  "[נקבע]"
+ ],
+ "entry_required_fields": [
+  "entry_id",
+  "merge_key",
+  "claim_type",
+  "label",
+  "label_rule",
+  "population",
+  "population_n",
+  "items",
+  "basis",
+  "basis_tag",
+  "computed_value",
+  "verdict",
+  "bucket"
+ ],
+ "rules": {
+  "computed": "basis = computed ⇒ computational_source = {script, output_file, locator} is required; the checker opens output_file, goes to the locator line and requires its (check, variant, population, value, verdict) to equal the entry",
+  "formal": "basis = formal ⇒ formal_source = {file_in_29, line, tag_verbatim} is required, tag ∈ formal_tags_accepted, and the quote must be byte-identical to the text at that line of that file at commit 27199f9 (or contained in its quote column); no script is required (D1.time_law, D1.dyn, M1.law, M3.law, M4.law, A1.reset are of this kind when their quote carries the tag)",
+  "label": "label ∈ label_enum; anything else is rejected",
+  "population": "population ∈ population_enum and population_n equals POPULATIONS.json; MAIN entries only in main_document_populations",
+  "items": "every required item id has exactly one inventory row with status and why",
+  "merge": "two entries share a merge_key only if bit-identical; same merge_key with a different value = contradiction = reject",
+  "accounting": "n_in (stage-1 pairs + layer-B statements) = n_out (rows of ACCOUNTING.tsv), each in exactly one bucket"
+ }
+}

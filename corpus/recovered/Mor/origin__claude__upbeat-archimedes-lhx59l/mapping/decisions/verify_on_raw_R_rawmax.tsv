@@ -1,0 +1,141 @@
+V	result	computed	expected
+V001	PASS	4558	4558
+V002	PASS	[(8316, '1983-04-19', [6, 12, 13, 31, 34, 33])]	[(8316, '1983-04-19', [6, 12, 13, 31, 34, 33])]
+V003	FAIL	{'R1': ('1968-09-03', '1982-01-12', 694, 39, 39), 'R2': ('1982-01-19', '1986-06-10', 230, 40, 40), 'R3': ('1986-06-17', '1990-11-06', 230, 42, 42), 'R4': ('1990-11-13', '1993-09-07', 147, 45, 45), 'R5': ('1993-09-14', '2000-07-04', 354, 49, 49), 'R6': ('2000-07-08', '2004-03-09', 384, 45, 45), 'R7': ('2004-03-12', '2009-02-05', 543, 34, 10), 'R8': ('2009-02-07', '2011-03-01', 227, 37, 8), 'R9': ('2011-03-05', '2026-11-07', 1749, 37, 7)}	{'S1': ('1968-09-03', '1971-11-30', 170, 39, 39), 'S2': ('1971-12-07', '1971-12-21', 3, 36, 8), 'S3': ('1972-01-04', '1982-01-12', 521, 39, 39), 'S4': ('1982-01-19', '1986-06-10', 230, 40, 40), 'S5': ('1986-06-17', '1990-11-06', 230, 42, 42), 'S6': ('1990-11-13', '1993-09-07', 147, 45, 45), 'S7': ('1993-09-14', '2000-07-04', 354, 49, 49), 'S8': ('2000-07-08', '2004-03-09', 384, 45, 45), 'S9': ('2004-03-12', '2009-02-24', 549, 34, 10), 'S10': ('2009-02-28', '2011-03-01', 221, 37, 8), 'S11': ('2011-03-05', '2026-11-07', 1749, 37, 7)}
+V004	PASS	True	True
+V005	PASS	True	True
+V006	FAIL	4549	4547
+V007	FAIL	['R7', 'R8', 'R9']	['S2', 'S9', 'S10', 'S11']
+V010	PASS	734201	734201
+V011	PASS	4558	4558
+V012	PASS	4558	4558
+V013	PASS	0	0
+V014	PASS	4557	4557
+V015	PASS	4557	4557
+V016	PASS	4558	4558
+V017	PASS	4558	4558
+V018	PASS	4558	4558
+V019	PASS	(40607, 4558)	(40607, 4558)
+V020	FAIL	(3010, 1539)	(3775, 772)
+V021	FAIL	(0, 0)	(1283, 465)
+V022	PASS	[(1, 1, 7, 'S1-7'), (1, 5, 4, 'S8-11'), (5, 1, 3, 'S8-11')]	[(1, 1, 7, 'S1-7'), (1, 5, 4, 'S8-11'), (5, 1, 3, 'S8-11')]
+V023	FAIL	{'R2': 4, 'R3': 9, 'R4': 5, 'R5': 23, 'R6': 1, 'R7': 34, 'R8': 11, 'R9': 164}	{'S4': 4, 'S5': 9, 'S6': 5, 'S7': 23, 'S8': 1, 'S9': 34, 'S10': 11, 'S11': 164}
+V024	FAIL	(87, 164)	(42, 209)
+V024a	PASS	0	0
+V025	FAIL	{}	{2: 346, 3: 737, 4: 594, 5: 64, 7: 7}
+V026	FAIL	[]	[2, 3, 4, 5, 7, 9, 11, 21, 33, 39]
+V027	FAIL	(2903, 0)	(3404, 0)
+V028	PASS	True	True
+V029	PASS	True	True
+V030	NOT_RUN		
+V031	FAIL	0	1561
+V032	FAIL	4113	4558
+V033	FAIL	(3743, 191, 624)	(4163, 198, 197)
+V034	NOT_RUN		
+V035	FAIL	(3743, 180, 635)	(4163, 197, 198)
+V036	NOT_RUN		
+V037	NOT_RUN		
+V038	NOT_RUN		
+V039	NOT_RUN		
+V040	FAIL	3010	3775
+V041	FAIL	(1529, 10)	(760, 12)
+V042	FAIL	(5, 5)	(4, 8)
+V043	FAIL	(0, 0)	(460, 5)
+V044	FAIL	(0, 0, 0)	(233, 144, 88)
+V045	FAIL	{'R1': 694, 'R2': 230, 'R3': 230, 'R4': 147, 'R5': 309}	{'S1': 170, 'S2': 3, 'S3': 521, 'S4': 230, 'S5': 230, 'S6': 147, 'S7': 309}
+V046	FAIL	(0, 2948)	(45, 2948)
+V047	PASS	2948	2948
+V048	PASS	(1598, ((9541, '1995-10-12'), (9552, '1995-12-26'), 12))	(1598, ((9541, '1995-10-12'), (9552, '1995-12-26'), 12))
+V049	PASS	[(9539, 9541)]	[(9539, 9541)]
+V050	PASS	31	31
+V051	FAIL	8	10
+V052	FAIL	13	15
+V053	FAIL	14	16
+V054	FAIL	22	26
+V055	FAIL	{'R1': 4, 'R2': 2, 'R3': 1, 'R4': 2, 'R5': 2, 'R6': 1, 'R7': 1, 'R8': 1, 'R9': 8}	{'S1': 1, 'S2': 1, 'S3': 3, 'S4': 2, 'S5': 1, 'S6': 2, 'S7': 2, 'S8': 2, 'S9': 3, 'S10': 1, 'S11': 8}
+V056	FAIL	[]	[(1000, 39), (1001, 7), (1049, 33), (1394, 21), (1585, 9), (1586, 7), (1668, 11)]
+V057	FAIL	[1]	[1, 1, 48, 80, 82, 191, 345, 1001]
+V058	FAIL	(0, 0)	(1741, 7)
+V059	NOT_RUN		
+V060	FAIL	1	8
+V070	PASS	4558	4558
+V071	PASS	4558	4558
+V072	NOT_RUN		
+V073	NOT_RUN		
+V074	FAIL	{'R1': 693, 'R2': 230, 'R3': 230, 'R4': 147, 'R5': 354, 'R6': 384, 'R7': 542, 'R8': 226, 'R9': 1749}	{'S1': 170, 'S2': 3, 'S3': 520, 'S4': 230, 'S5': 230, 'S6': 147, 'S7': 354, 'S8': 384, 'S9': 548, 'S10': 220, 'S11': 1749}
+V075	FAIL	(4553, [((1, 11, 15, 16, 23, 32), ['R1', 'R9']), ((10, 21, 28, 30, 31, 35), ['R6', 'R9'])])	(4553, [((1, 11, 15, 16, 23, 32), ['S11', 'S3']), ((10, 21, 28, 30, 31, 35), ['S11', 'S8'])])
+V076	NOT_RUN		
+V077	NOT_RUN		
+V078	FAIL	1	0
+V079	NOT_RUN		
+V080	NOT_RUN		
+V081	PASS	16273488	16273488
+V082	PASS	16263286	16263286
+V083	PASS	2317180	2317180
+V084	PASS	16211398	16211398
+V085	PASS	16222857	16222857
+V086	PASS	(2638944, 2638944)	(2638944, 2638944)
+V087	PASS	2638300	2638300
+V088	PASS	10898616	10898616
+V089	PASS	10897972	10897972
+V090	PASS	(32224114, 2324784)	(32224114, 2324784)
+V091	PASS	(23.9505, 41698, 4888)	(23.9505, 41698, 4888)
+V092	PASS	2	2
+V093	PASS	128	128
+V100	NOT_RUN		
+V101	PASS	4558	4558
+V102	PASS	4558	4558
+V103	PASS	4549	4549
+V104	PASS	4558	4558
+V105	PASS	4549	4549
+V106	FAIL	4549	4558
+V107	NOT_RUN		
+V110	NOT_RUN		
+V111	NOT_RUN		
+V112	NOT_RUN		
+V113	FAIL	(0, 0)	(828, 913)
+V114	NOT_RUN		
+V115	PASS	False	False
+V120	NOT_RUN		
+V121	PASS	(True, (1, 2, 3, 4, 36, 37), 7, False)	(True, (1, 2, 3, 4, 36, 37), 7, False)
+V122	PASS	(True, True, True)	(True, True, True)
+V123	PASS	(107666559, 127242297)	(107666559, 127242297)
+V124	PASS	887503681/720	887503681/720
+V125	PASS	2324784	2324784
+#ERROR	line 121	KeyError: 'S11'	
+#ERROR	line 122	NameError: name 'I11' is not defined	
+#ERROR	line 123	NameError: name 'wk11' is not defined	
+#ERROR	line 139	NameError: name 'I11' is not defined	
+#ERROR	line 151	NameError: name 'I11' is not defined	
+#ERROR	line 152	NameError: name 'I11' is not defined	
+#ERROR	line 154	NameError: name 'I11' is not defined	
+#ERROR	line 155	NameError: name 'I11' is not defined	
+#ERROR	line 205	NameError: name 'I11' is not defined	
+#ERROR	line 219	KeyError: 'S11'	
+#ERROR	line 222	KeyError: 'S11'	
+#ERROR	line 234	KeyError: 'S2'	
+#ERROR	line 235	KeyError: 'S9'	
+#ERROR	line 237	KeyError: 'S2'	
+#ERROR	line 239	NameError: name 'I11' is not defined	
+#ERROR	line 272	NameError: name 'I11' is not defined	
+#ERROR	line 273	NameError: name 'n0' is not defined	
+#ERROR	line 289	TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'	
+#ERROR	line 292	NameError: name 'I11' is not defined	
+#ERROR	line 292	NameError: name 'I11' is not defined	
+#ERROR	line 292	NameError: name 'I11' is not defined	
+#ERROR	line 292	NameError: name 'I11' is not defined	
+#ERROR	line 293	NameError: name 'I11' is not defined	
+#ERROR	line 294	NameError: name 'Y11' is not defined	
+#ERROR	line 294	NameError: name 'X11' is not defined	
+#ERROR	line 295	NameError: name 'J11' is not defined	
+#ERROR	line 296	NameError: name 'ii' is not defined	
+#ERROR	line 297	NameError: name 'same' is not defined	
+#ERROR	line 298	NameError: name 'I11' is not defined	
+#ERROR	line 299	NameError: name 'Y11' is not defined	
+#ERROR	line 299	NameError: name 'X11' is not defined	
+#ERROR	line 299	NameError: name 'J11' is not defined	
+#ERROR	line 300	NameError: name 'sc' is not defined	
+#ERROR	line 307	NameError: name 'I11' is not defined	
+#ERROR	line 309	NameError: name 'labs' is not defined	
+#ERROR	line 315	NameError: name 'I11' is not defined	
+#ERROR	line 316	NameError: name 'viol' is not defined	

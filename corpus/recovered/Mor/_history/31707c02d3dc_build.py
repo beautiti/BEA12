@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Dependency graph with computed status for the Γ chapter of 06 — Lean Blueprint rule.
+
+Status rule = leanblueprint/Packages/blueprint.py (make_lean_data, colorizer, fillcolorizer):
+  stated        : the node's statement exists in 06 (anchor verified) and the node is not an open decision
+  notready      : the node is an open decision (§15, P#)
+  can_state     = all(statement-dependency stated) and not notready
+  proved        : result -> all its V-checks PASS in a fresh verify.py run (mechanical; no checks -> not proved)
+  can_prove     = all(statement- and proof-dependency stated)
+  fully_proved  = all(n proved or n is a definition, for n in ancestors ∪ {node})
+Two additions approved in the method table:
+  refuted       : the node's refuted_by V-checks PASS (they reproduce a counterexample)
+  conditional   : an open decision P# is an ancestor
+Owner rule (2026-12-05): a decision ([הכרעת בעלים] / [הכרעה] / decision) requires proof —
+  type 'decision' is NOT counted as proved by default (unlike a definition); proved only by its V-checks.
+Optional extension, OFF by default (owner decision pending): --population-scope
+  conditional only if the population of P# intersects the node's population.
+
+usage: build.py <repo_root_with_robot/> [--population-scope]
+"""
+import csv, re, subprocess, sys, os
+
+ROOT = sys.argv[1]
+SCOPE = '--population-scope' in sys.argv[2:]
+HERE = os.path.dirname(os.path.abspath(__file__))
+FILES = {'06': 'robot/06_LAWS_DEFINITIONS_S.md', '04': 'robot/04_DECISIONS.md'}
+sp = lambda s: [u for u in s.split(',') if u]
+
+nodes = list(csv.DictReader(open(os.path.join(HERE, 'nodes.tsv'), encoding='utf-8'), delimiter='\t'))
+N = {n['id']: n for n in nodes}
+assert len(N) == len(nodes), 'duplicate ids'
+for n in nodes:
+    assert n['type'] in ('definition', 'decision', 'result', 'open'), n['id']
+    for k in ('uses_statement', 'uses_proof', 'checks', 'refuted_by'): n[k] = sp(n[k])
+    n['deps'] = n['uses_statement'] + n['uses_proof']
+    for u in n['deps']: assert u in N, f'{n["id"]}: unknown dependency {u}'
+
+# anchors
+src = {k: open(os.path.join(ROOT, v), encoding='utf-8').read().split('\n') for k, v in FILES.items()}
+bad = [n['id'] for n in nodes if n['anchor'] not in src[n['file']][int(n['line']) - 1]]
+assert not bad, f'anchor not found on cited line: {bad}'
+
+# acyclic, topological order (parents first)
+order, st = [], {}
+def visit(i, path=()):
+    if st.get(i) == 2: return
+    assert st.get(i) != 1, 'cycle: ' + ' -> '.join(path + (i,))
+    st[i] = 1
+    for u in N[i]['deps']: visit(u, path + (i,))
+    st[i] = 2; order.append(i)
+for i in N: visit(i)
+
+# fresh verify.py run
+out = subprocess.run([sys.executable, 'verify.py'], cwd=os.path.join(ROOT, 'robot'),
+                     capture_output=True, text=True, timeout=900).stdout
+V = {m.group(1): m.group(2) for m in (re.match(r'^(V\d+[a-z]?) \|.*\| (PASS|FAIL)\s*$', l) for l in out.splitlines()) if m}
+missing = sorted({c for n in nodes for c in n['checks'] + n['refuted_by'] if c not in V})
+assert not missing, f'V-ids not produced by verify.py: {missing}'
+
+# Blueprint flags
+for n in nodes:
+    n['notready'] = n['type'] == 'open'
+    n['stated'] = not n['notready']
+    n['proved'] = n['type'] in ('result', 'decision') and bool(n['checks']) and all(V[c] == 'PASS' for c in n['checks'])
+    n['refuted'] = bool(n['refuted_by']) and all(V[c] == 'PASS' for c in n['refuted_by'])
+for n in nodes:
+    n['can_state'] = all(N[u]['stated'] for u in n['uses_statement']) and not n['notready']
+    n['can_prove'] = all(N[u]['stated'] for u in n['deps'])
+anc = {}
+for i in order:
+    s = set()
+    for u in N[i]['deps']: s |= {u} | anc[u]
+    anc[i] = s
+def popset(s):
+    if s == 'ALL': return set(range(1, 12))
+    a, _, b = s.partition('-'); a = int(a[1:]); return set(range(a, (int(b[1:]) if b else a) + 1))
+for n in nodes:
+    i = n['id']
+    n['fully_proved'] = all(N[a]['proved'] or N[a]['type'] == 'definition' for a in anc[i] | {i})
+    opens = sorted(a for a in anc[i] if N[a]['notready'])
+    if SCOPE:
+        n['cond'] = [a for a in opens if popset(N[a]['pop']) & popset(n['pop'])]
+        n['cond_out'] = [a for a in opens if a not in n['cond']]
+    else:
+        n['cond'], n['cond_out'] = opens, []
+
+# outputs
+tag = '_scoped' if SCOPE else ''
+with open(os.path.join(HERE, f'status{tag}.tsv'), 'w', encoding='utf-8') as f:
+    w = csv.writer(f, delimiter='\t', lineterminator='\n')
+    w.writerow(['id', 'type', 'pop', 'stated', 'can_state', 'notready', 'proved', 'can_prove', 'fully_proved',
+                'refuted', 'conditional_on', 'open_outside_population', 'checks', 'source', 'title'])
+    yn = lambda b: 'yes' if b else 'no'
+    for i in order:
+        n = N[i]
+        w.writerow([i, n['type'], n['pop'], yn(n['stated']), yn(n['can_state']), yn(n['notready']), yn(n['proved']),
+                    yn(n['can_prove']), yn(n['fully_proved']), yn(n['refuted']), ','.join(n['cond']),
+                    ','.join(n['cond_out']), ','.join(n['checks']), f"{FILES[n['file']]}:{n['line']}", n['title']])
+
+def border(n):                                    # blueprint colorizer (no mathlib here)
+    if n['stated']: return 'green'
+    if n['can_state']: return 'blue'
+    if n['notready']: return '#FFAA33'
+    return 'black'
+def fill(n):                                      # blueprint fillcolorizer
+    c = ''
+    if n['proved']: c = '#9CEC8B'
+    elif n['can_prove'] and (n['can_state'] or n['stated']): c = '#A3D6FF'
+    if n['type'] == 'definition':
+        if n['stated']: c = '#B0ECA3'
+        elif n['can_state']: c = '#A3D6FF'
+    elif n['fully_proved']: c = '#1CAC78'
+    if n['refuted']: c = '#FF6060'               # addition: refuted
+    return c or 'white'
+dot = ['digraph G {', 'rankdir=BT; node [style="filled,setlinewidth(3)", fontname="DejaVu Sans", fontsize=10];']
+for i in order:
+    n = N[i]
+    lab = f"{i} [{n['pop']}]\\n{n['title'].replace('"', '\\"')}" + ('\\nמותנה ב: ' + ','.join(n['cond']) if n['cond'] else '')
+    style = 'filled,dashed,setlinewidth(3)' if n['cond'] else 'filled,setlinewidth(3)'   # addition: conditional
+    dot.append(f'"{i}" [label="{lab}", color="{border(n)}", fillcolor="{fill(n)}", style="{style}", '
+               f'shape={"box" if n["type"] == "definition" else ("hexagon" if n["type"] == "decision" else "ellipse")}];')
+    for u in n['uses_statement']: dot.append(f'"{u}" -> "{i}" [style=dashed];')   # statement edge
+    for u in n['uses_proof']: dot.append(f'"{u}" -> "{i}" [style=solid];')        # proof edge
+dot.append('}')
+open(os.path.join(HERE, f'graph{tag}.dot'), 'w', encoding='utf-8').write('\n'.join(dot))
+subprocess.run(['dot', '-Tsvg', f'graph{tag}.dot', '-o', f'graph{tag}.svg'], cwd=HERE, check=True)
+
+print(f'population-scope={SCOPE}  nodes {len(nodes)}  V-checks used {len({c for n in nodes for c in n["checks"]})}'
+      f'  verify failures {sum(v == "FAIL" for v in V.values())}')
+for k in ('proved', 'fully_proved', 'refuted'):
+    print(f'{k}:', [i for i in order if N[i][k]])
+print('results not proved (no mechanical check):', [i for i in order if N[i]['type'] == 'result' and not N[i]['proved']])
+print('conditional:', {i: N[i]['cond'] for i in order if N[i]['cond']})
+if SCOPE: print('excluded by population:', {i: N[i]['cond_out'] for i in order if N[i]['cond_out']})

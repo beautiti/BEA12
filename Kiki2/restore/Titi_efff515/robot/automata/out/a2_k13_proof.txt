@@ -1,0 +1,20 @@
+v0 cls=canon K=13 reset=free AP1(h>=7): blocks=8 steps=1741 symbols=16 clauses=565228 -> UNSAT (12s)
+  wrote /tmp/claude-0/-home-user/e40220be-2ce4-58c2-9d5e-a4445ab45b32/scratchpad/auto/proof/k13_v0_free_canon.cnf /tmp/claude-0/-home-user/e40220be-2ce4-58c2-9d5e-a4445ab45b32/scratchpad/auto/proof/k13_v0_free_canon.drat
+v2 cls=canon K=13 reset=free AP1(h>=7): blocks=8 steps=1741 symbols=17 clauses=566541 -> UNSAT (18s)
+  wrote /tmp/claude-0/-home-user/e40220be-2ce4-58c2-9d5e-a4445ab45b32/scratchpad/auto/proof/k13_v2_free_canon.cnf /tmp/claude-0/-home-user/e40220be-2ce4-58c2-9d5e-a4445ab45b32/scratchpad/auto/proof/k13_v2_free_canon.drat
+== v0
+lemmas checked (RUP): 330518
+VERIFIED: top-level conflict -> UNSATISFIABLE
+
+real	0m48.594s
+user	0m48.306s
+sys	0m0.088s
+exit=0
+== v2
+lemmas checked (RUP): 412002
+VERIFIED: top-level conflict -> UNSATISFIABLE
+
+real	1m15.130s
+user	1m14.502s
+sys	0m0.127s
+exit=0

@@ -1,0 +1,45 @@
+S000 | PASS | input sha256 pinned | got fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e | want fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e
+--- Z2: the nominal slots, and the threshold they imply
+S10S1 | REPORT | S1 nominal slots (weekday, canonical Sunday=0) | [2] | shifted records 0 of 170
+S10S2 | REPORT | S2 nominal slots (weekday, canonical Sunday=0) | [2] | shifted records 0 of 3
+S10S3 | REPORT | S3 nominal slots (weekday, canonical Sunday=0) | [2] | shifted records 0 of 521
+S10S4 | REPORT | S4 nominal slots (weekday, canonical Sunday=0) | [2] | shifted records 8 of 230
+S10S5 | REPORT | S5 nominal slots (weekday, canonical Sunday=0) | [2] | shifted records 17 of 230
+S10S6 | REPORT | S6 nominal slots (weekday, canonical Sunday=0) | [2] | shifted records 12 of 147
+S10S7 | REPORT | S7 nominal slots (weekday, canonical Sunday=0) | [2] | shifted records 31 of 354
+S10S8 | REPORT | S8 nominal slots (weekday, canonical Sunday=0) | [2, 6] | shifted records 20 of 384
+S10S9 | REPORT | S9 nominal slots (weekday, canonical Sunday=0) | [2, 6] | shifted records 57 of 549
+S10S10 | REPORT | S10 nominal slots (weekday, canonical Sunday=0) | [2, 6] | shifted records 18 of 221
+S10S11 | REPORT | S11 nominal slots (weekday, canonical Sunday=0) | [2, 6] | shifted records 232 of 1749
+S110 | PASS | S1-S7 carry one slot, S8-S11 two | got {'S1': 1, 'S2': 1, 'S3': 1, 'S4': 1, 'S5': 1, 'S6': 1, 'S7': 1, 'S8': 2, 'S9': 2, 'S10': 2, 'S11': 2} | want {'S1': 1, 'S2': 1, 'S3': 1, 'S4': 1, 'S5': 1, 'S6': 1, 'S7': 1, 'S8': 2, 'S9': 2, 'S10': 2, 'S11': 2}
+S120 | PASS | threshold = 2 * 7 / (slots per week), for all 11 | got {'S1': 14, 'S2': 14, 'S3': 14, 'S4': 14, 'S5': 14, 'S6': 14, 'S7': 14, 'S8': 7, 'S9': 7, 'S10': 7, 'S11': 7} | want {'S1': 14, 'S2': 14, 'S3': 14, 'S4': 14, 'S5': 14, 'S6': 14, 'S7': 14, 'S8': 7, 'S9': 7, 'S10': 7, 'S11': 7}
+--- A1a: regime change OR break
+S200 | PASS | regime changes | got 10 | want 10
+S211 | REPORT | switch 1 | 1971-11-30 -> 1971-12-07 h=7 S1->S2 (N_A,K) (39, 39)->(36, 8)
+S212 | REPORT | switch 2 | 1971-12-21 -> 1972-01-04 h=14 S2->S3 (N_A,K) (36, 8)->(39, 39)
+S213 | REPORT | switch 3 | 1982-01-12 -> 1982-01-19 h=7 S3->S4 (N_A,K) (39, 39)->(40, 40)
+S214 | REPORT | switch 4 | 1986-06-10 -> 1986-06-17 h=7 S4->S5 (N_A,K) (40, 40)->(42, 42)
+S215 | REPORT | switch 5 | 1990-11-06 -> 1990-11-13 h=7 S5->S6 (N_A,K) (42, 42)->(45, 45)
+S216 | REPORT | switch 6 | 1993-09-07 -> 1993-09-14 h=7 S6->S7 (N_A,K) (45, 45)->(49, 49)
+S217 | REPORT | switch 7 | 2000-07-04 -> 2000-07-08 h=4 S7->S8 (N_A,K) (49, 49)->(45, 45)
+S218 | REPORT | switch 8 | 2004-03-09 -> 2004-03-12 h=3 S8->S9 (N_A,K) (45, 45)->(34, 10)
+S219 | REPORT | switch 9 | 2009-02-24 -> 2009-02-28 h=4 S9->S10 (N_A,K) (34, 10)->(37, 8)
+S2110 | REPORT | switch 10 | 2011-03-01 -> 2011-03-05 h=4 S10->S11 (N_A,K) (37, 8)->(37, 7)
+S220 | PASS | every switch changes (N_A, K) | got True | want True
+S230 | PASS | breaks h >= threshold inside regimes | got 15 | want 15
+S240 | PASS | A1a events = 10 switches + 15 breaks, giving 26 memory blocks | got 26 | want 26
+--- the switching rule itself
+S300 | REPORT | r is a step function over 11 disjoint date intervals | Definition 3.1 and the table of Definition 3.2. The corpus gives the boundaries as data, from 1968-09-03 to 2026-11-07
+S310 | REPORT | years between consecutive switches | [0.06, 10.06, 4.41, 4.41, 2.84, 6.82, 3.68, 4.96, 2.01]
+S311 | REPORT | no law predicts them | the gaps run from 0.06 to 10.0 years with no repetition; the corpus states no generating rule, only the table. The switch is an exogenous parameter change, observed and not derived
+S320 | PASS | distinct (N_A, K) pairs over the eleven regimes | got 9 | want 9
+S321 | REPORT | so (N_A,K) does NOT identify the regime | 9 pairs for 11 regimes: S1 and S3 both (39,39), S6 and S8 both (45,45). The regime is fixed by the date interval of Definition 3.2, not by (N_A,K); the pair is what the switch CHANGES, not what names it
+--- A1b: the counter reset
+S400 | REPORT | A1b trigger | Hebrew-week change. The week is the 7-day cycle, so the predicate is t congruent to a constant mod 7: periodic, k-automatic for every k
+S401 | REPORT | what it resets | the slot and class counter only. It does NOT erase H_n (robot/06 line 619, and D-1 at line 954)
+S402 | REPORT | the open point | the week anchor is disputed: section 3.12, Tuesday against Saturday, differing in 1,561 of the 1,748 pairs of S11. That changes the constant, not the periodicity
+--- the rule, stated
+S500 | REPORT | A1a (memory reset) | beg(n) is reset exactly when r(t_{n+1}) != r(t_n), or h_n >= 2*7/|Slot(r)|, i.e. two nominal slot intervals - one scheduled occasion missed. 14 days where there is one slot a week, 7 where there are two.
+S501 | REPORT | A1b (counter reset) | the slot and class counter is reset on the Hebrew-week change, t = const (mod 7), and H_n survives it
+S502 | REPORT | switching | r is a step function on 11 disjoint date intervals, each carrying its own (N_A, K, Omega_r, M4). The boundaries are given, not derived: no rule in the corpus predicts when a switch occurs, and the intervals between switches show no pattern. Y2 holds at all ten: the first record after a boundary already satisfies the new regime laws, 10/10.
+SUMMARY | failures | 0

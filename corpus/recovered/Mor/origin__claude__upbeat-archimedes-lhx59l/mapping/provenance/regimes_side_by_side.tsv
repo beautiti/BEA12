@@ -1,0 +1,21 @@
+source	name	from	to	K_stated	N_A_stated	label_in_source	raw_rows	raw_max_Q..y	raw_max_Abc	N_A_stated==raw_max	K_stated==raw_max
+stage1 PARAMS	R1	1968-09-03	1982-01-12	49	49	הגדרת המשתמש	694	39	39	False	False
+stage1 PARAMS	R2	1982-01-19	1986-06-10	49	49	הגדרת המשתמש	230	40	40	False	False
+stage1 PARAMS	R3	1986-06-17	1990-11-06	49	49	הגדרת המשתמש	230	42	42	False	False
+stage1 PARAMS	R4	1990-11-13	1993-09-07	49	49	הגדרת המשתמש	147	45	45	False	False
+stage1 PARAMS	R5	1993-09-14	2000-07-04	49	49	הגדרת המשתמש	354	49	49	True	True
+stage1 PARAMS	R6	2000-07-08	2004-03-09	49	49	הגדרת המשתמש	384	45	45	False	False
+stage1 PARAMS	R7	2004-03-12	2009-02-05	10	34	לא הוגדר בבקשה	543	34	10	True	True
+stage1 PARAMS	R8	2009-02-07	2011-03-01	8	37	לא הוגדר בבקשה	227	37	8	True	True
+stage1 PARAMS	R9	2011-03-03	2026-12-31	7	37	הגדרת המשתמש	1749	37	7	True	True
+structural_breaks	S1	1968-09-03	1971-11-30	39	39	BIC partition (structural_breaks.py)	170	39	39	True	True
+structural_breaks	S2	1971-12-07	1971-12-21	8	36	BIC partition (structural_breaks.py)	3	36	8	True	True
+structural_breaks	S3	1972-01-04	1982-01-12	39	39	BIC partition (structural_breaks.py)	521	39	39	True	True
+structural_breaks	S4	1982-01-19	1986-06-10	40	40	BIC partition (structural_breaks.py)	230	40	40	True	True
+structural_breaks	S5	1986-06-17	1990-11-06	42	42	BIC partition (structural_breaks.py)	230	42	42	True	True
+structural_breaks	S6	1990-11-13	1993-09-07	45	45	BIC partition (structural_breaks.py)	147	45	45	True	True
+structural_breaks	S7	1993-09-14	2000-07-04	49	49	BIC partition (structural_breaks.py)	354	49	49	True	True
+structural_breaks	S8	2000-07-08	2004-03-09	45	45	BIC partition (structural_breaks.py)	384	45	45	True	True
+structural_breaks	S9	2004-03-12	2009-02-24	10	34	BIC partition (structural_breaks.py)	549	34	10	True	True
+structural_breaks	S10	2009-02-28	2011-03-01	8	37	BIC partition (structural_breaks.py)	221	37	8	True	True
+structural_breaks	S11	2011-03-05	2026-11-07	7	37	BIC partition (structural_breaks.py)	1749	37	7	True	True

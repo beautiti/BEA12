@@ -1,0 +1,40 @@
+0. SYS points 2505 ; real transitions (consecutive in time, both in SYS) 2204 ; SYS points with no real successor 301
+0a time gap h+ = d+ - d on the transitions: {2: 397, 3: 937, 4: 780, 5: 68, 7: 17, 9: 1, 11: 1, 21: 1, 33: 1, 39: 1}
+
+=== 1. ORBIT: does the system revisit a lattice point? ===
+1a distinct m 2505 of 2505 ; distinct (m,j) 2505 of 2505 ; points visited more than once: m 0, (m,j) 0
+1b fixed transitions m+ = m: 0 ; transitions with m+ = m and j+ = j: 0
+1c each observed m has exactly one successor: True (follows from 1a: every m occurs once, so this is not evidence of a deterministic map)
+
+=== 2. THE STEP dm = m+ - m (lattice A_7 = {v in Z^8 : sum v = 0}) ===
+2a sum of dm = 0 on all transitions: 2204/2204 (analytic: both points have sum 36)
+2b step length (minimal number of unit moves e_k - e_i; max possible in 36*Delta_7 is 36): min 3, max 30
+   counts: {3: 1, 4: 4, 5: 8, 6: 19, 7: 26, 8: 38, 9: 62, 10: 110, 11: 130, 12: 144, 13: 163, 14: 147, 15: 208, 16: 179, 17: 178, 18: 149, 19: 135, 20: 142, 21: 108, 22: 79, 23: 76, 24: 41, 25: 31, 26: 12, 27: 7, 28: 3, 29: 2, 30: 2}
+2c number of coordinates changed per step: {3: 1, 4: 16, 5: 76, 6: 415, 7: 885, 8: 811}
+2d linear rank of the steps 7 of 7 ; index of the lattice they generate in A_7 (Smith normal form) 1
+2e convex hull of the steps: 604 vertices ; origin strictly inside: True (max facet offset at origin -6.0000, <0 means inside)
+
+=== 3. FACES OF 36*Delta_7 VISITED ALONG TIME (zero pattern of m) ===
+3a transitions that stay on the same face (same zero pattern) 706 ; change face 1498
+3b transitions interior -> interior (no zero part in m and m+) 572 of 2204
+3c number of zero parts, m -> m+ (pairs : count): {(0, 0): 572, (0, 1): 429, (0, 2): 103, (0, 3): 7, (1, 0): 421, (1, 1): 358, (1, 2): 84, (1, 3): 5, (2, 0): 120, (2, 1): 69, (2, 2): 20, (2, 3): 2, (3, 0): 7, (3, 1): 5, (3, 2): 2}
+
+=== 4. POSITION OF C (j) ALONG TIME ===
+4  j values on SYS: {0: 1526, 1: 760, 2: 186, 3: 32, 4: 1}
+4a occupied (j, j+) pairs 15 of 49 ; j+ = j on 1051 transitions ; pairs: {(0, 0): 820, (0, 1): 407, (0, 2): 99, (0, 3): 19, (1, 0): 398, (1, 1): 212, (1, 2): 46, (1, 3): 7, (2, 0): 102, (2, 1): 44, (2, 2): 19, (2, 3): 3, (3, 0): 17, (3, 1): 8, (3, 2): 3}
+
+=== 5. IS THE NEXT POINT AN AFFINE FUNCTION OF THE CURRENT ONE (and of the time gap)? ===
+5  (m0..m6, m0+..m6+)               affine rank 14 of 14 (full rank = no affine relation between the coordinates)
+5  (m0..m6, j, m0+..m6+, j+, h+)    affine rank 17 of 17 (full rank = no affine relation between the coordinates)
+
+=== 6. STEP LENGTH BY TIME GAP h+ (exact counts; no model) ===
+   h+=2  transitions 397   step length min 5  median 16   max 28 ; exact mean 6293/397
+   h+=3  transitions 937   step length min 3  median 16   max 30 ; exact mean 14878/937
+   h+=4  transitions 780   step length min 4  median 16   max 29 ; exact mean 2049/130
+   h+=5  transitions 68    step length min 9  median 35/2 max 27 ; exact mean 286/17
+   h+=7  transitions 17    step length min 10 median 16   max 25 ; exact mean 283/17
+   h+=9  transitions 1     step length min 16 median 16   max 16 ; exact mean 16
+   h+=11 transitions 1     step length min 10 median 10   max 10 ; exact mean 10
+   h+=21 transitions 1     step length min 13 median 13   max 13 ; exact mean 13
+   h+=33 transitions 1     step length min 17 median 17   max 17 ; exact mean 17
+   h+=39 transitions 1     step length min 17 median 17   max 17 ; exact mean 17
