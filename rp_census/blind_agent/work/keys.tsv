@@ -1,0 +1,13 @@
+P1	well[-_ ]?defined|totality|\btotal (function|map)|functional(ity)?[_ ]check|conflict(ing|s)?[_ ]?(output|label|C\b|value)|same (x|input|key|state).{0,40}(different|conflict)|equal inputs|u_?1\s*=\s*u_?2|round[-_ ]?trip|decode\(encode|unrank|bijecti|injectiv|Φ\^?-1|phi_inv|הגדרה היטב
+P2	\bUNSAT\b|\bSAT\b|satisfiab|refut|tautolog|non[-_ ]?empty|Ω_def|Omega_def|feasible[_ ]?(count|set|size)|infeasible|proper subset|⊊|טאוטולוג|הפרכ
+P3	reparametri|\bslack\b|gap[_ ]?(representation|coordinates|vector)|representation[_ -]?invarian|alternative representation|change of variables|two representations|ייצוג חלופי
+I1	residual|\bLHS\b|\bRHS\b|Vandermonde|telescop|m[oö]bius|μ ?\* ?ζ|mu ?\* ?zeta|Hamming|identity (holds|verified|check)|sum\(s\)\s*==|Σ ?s_?i ?= ?L|שארית
+I2	counter[-_ ]?example|n_?viol\w*\s*[:=]\s*\d|violations?\s*[:=]\s*\d|mismatch(es)?\s*[:=]\s*\d|n_?fail\w*\s*[:=]\s*\d|דוגמה נגדית|דוגמאות נגדיות
+I3	universal(ly)?\b|all of Ω|exhaustive(ly)?|\b2,?324,?784\b|observed[- ]only|observational|finite[- ]observ|deductive|אוניברסלי|תצפיתי
+S1	Lagrange|orbit[-_ ]?stabili|stabili[sz]er|\bS_?6\b|\bS_d\b|Sym\(|\bAGL|trivial group|automorphism|\bSCC\b|strongly connected|Myhill|Nerode|Ehrhart|1/d!|1/720|volume ratio|Boolean lattice|face lattice|f[-_ ]?vector|degenerate face|complete graph|memoryless
+S2	irreducib|minimality|redundan(t|cy)|remov(e|ing|al of) (a |the |one )?constraint|drop(ping)? (a |one )?constraint|ablation|leave[-_ ]one[-_ ]out|memory order|markov[-_ ]?m\b|order[-_ ]m\b|\bm ?- ?1\b
+S3	per[-_ ]?(regime|block)|within[-_ ]?(regime|block)|cross[-_ ]?(regime|block)|across[-_ ]?(regime|block)|regime boundar|block boundar|\bA_?1a\b|spurious connectiv
+D1	coverage|out[-_ ]of[-_ ]range|unobserved|never (observed|seen|appeared)|not observed|\bn_?invalid\b|invalid (rows|records)|valid(ity)?[_ ]check|כיסוי|תקינות
+D2	\b1,?749\b|\b1,?748\b|\b4,?558\b|\bduplicates?\b|multiplicit|n_?unique|unique (x|rows|records|sets|states)|\btransitions?\b
+D3	\bmin\b.{0,40}\bmax\b|\bmin_?x|\bmax_?x|\binf\b|\bsup\b|conv\(|convex hull|observed (range|bounds?)|bounds? (attained|reached)
+D4	round[-_ ]?trip|lossless|byte[-_ ]?identical|sha256|checksum|row[_ ]counts?|\bRAW\b|leak(age)?|look[-_ ]?ahead|הלוך[- ]חזור

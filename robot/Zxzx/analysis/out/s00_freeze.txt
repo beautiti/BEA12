@@ -1,0 +1,11 @@
+[O] RAW file: data_raw/jspreadsheet.xlsx sha256=92ef2eb42de4452b2d7c820d5cfc43b9dfbfdc67d068a8ec71a5e854cfba4c3a | sha256=fd5d6a3a190d5da2446713dffa64b7c197f74ab86fbf2a1935e9ed4aed9956b2
+[O] derived file (cross-check only, never a source of definitions): data_raw/stage2_colex_formal.csv sha256=fd6e00da249cae3b6180d43fc2f699ec4bda6b2554977912154485831871eb7e | sha256=2d3c6ce4f4701e20daa7ef8e293cd35c40f1d211627c7cc6328e7ccd4bb98d0d
+[O] instructions file sha256=c13ae522dee97fe8b3fb8bd758eb546d12484cb331e6f69cdbc450b9113f9f6e | sha256=221abcd75cd1acd6cc20a245418af61ed980a9e1c57115b80cec1bbc5757bf6b
+[O] sheet='Sheet1' rows(incl header)=4559 cols=9 header=('מספר מזהה ', 'תאריך ', 'Q', 'W', 'E', 'R', 'T', 'y', 'Abc') | sha256=87bb290e6cbd9573ecad5a8d19c5acddead51fd2c54a93455a71017527f5f74d
+[O] header cells 0 and 1 carry a trailing space: 'מספר מזהה ', 'תאריך ' | sha256=11cec47ed57a4743f298b28c4b863cc79328332c8ca84c5b8d3974e2a3e02c50
+[O] cell type signatures: {'int|datetime|int|int|int|int|int|int|int': 14, 'int|datetime|int|int|str|str|str|str|str': 5, 'str|str|str|str|str|str|str|str|str': 4539} | sha256=b40affca2c5063aeab578bc85165b9a3c21bc2f6f1c85441856c69f6ce4693e2
+[O] type-signature switch: excel rows 2..15 typed int/datetime/int, rows 16..4559 typed str; number of switches=2 | sha256=a9243cee79f752f0bd855c980044f4febaef2670833a7300f53de83b93f31fd5
+[O] RAW row order: newest first (descending date). t (below) is the chronological position inside O, first record t=0. | sha256=d1e6006c0f99bf326c8251a139fefede2ba8781878715ed9ef3f6805699a5b93
+[Ω] ENCODING Φ (frozen, the only one): Φ(x,C) = 7*rank_colex(x) + d, rank_colex(x)=Σ_{i=1..6} binom(x_i-1,i), d=C-1 ∈{0..6}. | sha256=4529a485cb1d2cfd6106115a983f23b20cc96cc0743a005df9c6d44e272da0a6
+[Ω] reading φ-1 of 'φ = t mod 7, ראשון=0': C is coded d=C-1 (first value C=1 -> 0), d = Φ mod 7. | sha256=d055024c9bc29be8c530b46e6a867302b3df19e0befe0671f95c1a495f78c06f
+[O] reading φ-2 of 'φ = t mod 7, ראשון=0': phase column φ_t = t mod 7 on the chronological index t of O, first record -> 0. Both columns are frozen in rows_raw_annotated.csv. | sha256=cc2e36d3faa84da15f86048e7937fe91ac2d308e0a3f90f550e4a7b0b002d5c5

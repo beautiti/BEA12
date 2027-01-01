@@ -1,0 +1,6 @@
+[Ω] 𝒰 = [1,37]^6 × [1,7] (fixed before reading any record). |𝒰| = 37^6*7 = 17960084863 | sha256=b97b1370c552de23efee4a1c733ce63695f5d55b63ab12d729cf07f490b547bb
+[Ω] Ω_def axioms: (c1..c5) x1<x2<...<x6; (c6) x1>=1; (c7) x6<=37; (c8) Σs=31, s0=x1-1, s_i=x_{i+1}-x_i-1, s6=37-x6; (c9) C∈[1,7]. | sha256=341480b420e972132aff5b344edcc914c386ac96e6da04db50489070e89307f4
+[Ω] Constraints learned from data are NOT in Ω_def; they are in s11_O_constraints.txt, tag [O]. | sha256=7b4b0210c428c5af3f6dc154106d55fc8ad2d36425b8276dde80bd83125ba4a4
+[O] O (raw-only reading): maximal final run of RAW rows lying in Ω_def = 1749 rows, 2011-03-05..2026-11-07, ids 2234..3982; run stops at excel row 1751 id 2233 2011-03-01 x=(13, 20, 25, 28, 33, 35) C=8 (C∉[1,7]). | sha256=16dda49c3de746120362940427f830482acbc0bddb3016ce753d41842c0672c7
+[O] cross-check with derived label segment=S11: |S11|=1749, equal id sets: True | sha256=1bc764d40ba044e763c033d6629d2114e24200c6f4104cad242e63d59b50985a
+[O] ids inside O contiguous 2234..3982: True; dates strictly increasing in t: True | sha256=95355ef2a67e8eb4514a213105ac01cb2bc8eb37b681af06203d445d7f3195c8
