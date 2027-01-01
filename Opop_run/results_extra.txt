@@ -1,0 +1,14 @@
+[O] duplicate full record (4, 7, 19, 28, 31, 32, 18): rows [(3869, 8151, '1981-12-22'), (3868, 8152, '1981-12-29')]
+[O] duplicate x (rows∈Ω) (5, 14, 15, 23, 25, 34): [(2345, 1639, '2005-11-15', 7), (2000, 1984, '2008-12-02', 1)]
+[O] duplicate x (rows∈Ω) (13, 14, 26, 32, 33, 36): [(1797, 2187, '2010-09-21', 1), (1790, 2194, '2010-10-16', 2)]
+[O] order failure row: file_row=3800 id=8316 date=1983-04-19 x=(6, 12, 13, 31, 34, 33) C=14
+[O] scope 'B_Ω-suffix' = rows t>2808 (all in Ω): n=1749, ids 2234..3982, dates 2011-03-05..2026-11-07; id-contiguous=True; transitions=1748
+[O] B_Ω-suffix: |T|=1749; |Im O|=1749; n−|Im|=0; max m(u)=1; #u with m≥2=0
+[O] B_Ω-suffix: rows∈Ω=1749; |Im∩Ω|=1749; |Im|/|Ω|=1.074754e-04; |Ω∖Im|=16271739; x-only |Im_x|=1749/2324784 (7.523280e-04); x-only duplicates=0
+[O] B_Ω-suffix: min x_i=[1, 2, 3, 4, 7, 11] (Ω inf [1, 2, 3, 4, 5, 6]); max x_i=[24, 32, 34, 35, 36, 37] (Ω sup [32, 33, 34, 35, 36, 37]); C min/max=1/7 (Ω 1/7)
+[O] B_Ω-suffix: slack min=[0, 0, 0, 0, 0, 0, 0] max=[23, 26, 29, 24, 26, 21, 26] (Ω inf 0, sup 31 each)
+[O] B_Ω-suffix: x-values never observed=[]; C never observed=[]
+[O] Markov-0 [B_Ω-suffix]: transitions=1749; keys=1; contradicting=1; once-seen keys=0 (0.0000)
+[O] Markov-1 [B_Ω-suffix]: transitions=1748; keys=1748; contradicting=0; once-seen keys=1748 (1.0000)
+[O] Markov-2 [B_Ω-suffix]: transitions=1747; keys=1747; contradicting=0; once-seen keys=1747 (1.0000)
+[O] S1 [B_Ω-suffix]: minimal factor-DFA |Q|=1750 (+sink); extremes 1 and |O|=1749

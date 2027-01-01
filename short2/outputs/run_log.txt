@@ -1,0 +1,142 @@
+run started: 2026-12-07T10:11:59Z  python: Python 3.13.18
+== scripts/00_verify_inputs.py
+inputs: 30/30 identical; mapping/duplicates files = 29; extra = []
+== scripts/01_inventory.py
+{"formulas": 14, "atoms": 19, "token_occurrences": 107, "distinct_tokens": 35} groups: {'formulas': [['F02', 'F13'], ['F03', 'F14'], ['F04', 'F05', 'F06']], 'atoms': [['F01.a1', 'F12.a1'], ['F01.a2', 'F09.a2'], ['F02.a1', 'F13.a1'], ['F02.a2', 'F13.a2'], ['F03.a1', 'F14.a1'], ['F04.a1', 'F05.a1', 'F06.a1']]}
+distinct tokens: F K M_t P S S_t S_{t+1} X Y c f g g_1 g_2 s s' s_t s_{t+1} t t_0 u_t x x_0 x_t x_{t+1} y y_1 y_2 Δ Σ Φ δ σ ℙ 𝒫
+== scripts/02_raw_regimes.py
+R1 03.09.1968 12.01.1982 694 39 39 ∉ -> {'n': 694, 'N_A': 39, 'K': 39, 'rows_C_in_x': 1, 'sep': 'בלתי תלוי'} False
+R2 19.01.1982 10.06.1986 230 40 40 ∉ -> {'n': 230, 'N_A': 40, 'K': 40, 'rows_C_in_x': 0, 'sep': '∉'} True
+R3 17.06.1986 06.11.1990 230 42 42 ∉ -> {'n': 230, 'N_A': 42, 'K': 42, 'rows_C_in_x': 0, 'sep': '∉'} True
+R4 13.11.1990 07.09.1993 147 45 45 ∉ -> {'n': 147, 'N_A': 45, 'K': 45, 'rows_C_in_x': 0, 'sep': '∉'} True
+R5 14.09.1993 04.07.2000 354 49 49 ∉ -> {'n': 354, 'N_A': 49, 'K': 49, 'rows_C_in_x': 0, 'sep': '∉'} True
+R6 08.07.2000 09.03.2004 384 45 45 ∉ -> {'n': 384, 'N_A': 45, 'K': 45, 'rows_C_in_x': 0, 'sep': '∉'} True
+R7 12.03.2004 05.02.2009 543 34 10 בלתי תלוי -> {'n': 543, 'N_A': 34, 'K': 10, 'rows_C_in_x': 95, 'sep': 'בלתי תלוי'} True
+R8 07.02.2009 01.03.2011 227 37 8 בלתי תלוי -> {'n': 227, 'N_A': 37, 'K': 8, 'rows_C_in_x': 54, 'sep': 'בלתי תלוי'} True
+R9 03.03.2011 07.11.2026 1749 37 7 בלתי תלוי -> {'n': 1749, 'N_A': 37, 'K': 7, 'rows_C_in_x': 294, 'sep': 'בלתי תלוי'} False
+partition {'n_raw': 4558, 'n_assigned': 4558, 'overlaps': 0, 'unassigned': 0}
+אומת REG.R1.marker | exp 1982-01-19 | got 1982-01-19 | mapping/duplicates/raw/auto_quotes.tsv
+אומת REG.R2.marker | exp 1986-06-17 | got 1986-06-17 | mapping/duplicates/raw/auto_quotes.tsv
+אומת REG.R3.marker | exp ['1990-11-13', '1990-11-13'] | got ['1990-11-13', '1990-11-13'] | mapping/duplicates/raw/auto_quotes.tsv
+נפסל REG.R4.marker | exp 1993-09-14 | got 1993-09-21 | mapping/duplicates/raw/auto_quotes.tsv
+אומת REG.R5.marker | exp 2000-07-04 | got 2000-07-04 | mapping/duplicates/raw/auto_quotes.tsv
+אומת REG.R6.marker | exp 2004-03-09 | got 2004-03-09 | mapping/duplicates/raw/auto_quotes.tsv
+אומת REG.R7.marker.a | exp 2008-12-06 | got 2008-12-06 | mapping/duplicates/raw/auto_quotes.tsv
+אומת REG.R7.marker.b | exp 2009-02-05 | got 2009-02-05 | mapping/duplicates/raw/auto_quotes.tsv
+לא מסווג REG.R7.marker.c | exp 2009-02-28 | got {'FULL_4558': '1968-09-24', 'from R7 start 2004-03-12': '2009-02-28'} | mapping/duplicates/raw/auto_quotes.tsv
+אומת REG.R8.marker | exp 2011-03-01 | got 2011-03-01 | mapping/duplicates/raw/auto_quotes.tsv
+אומת REG.R9.window328 | exp 328 | got 328 | mapping/duplicates/raw/auto_quotes.tsv
+אומת SPACE.R1 | exp 107666559 | got 107666559 | mapping/duplicates/raw/auto_quotes.tsv
+אומת SPACE.R2 | exp 130504920 | got 130504920 | mapping/duplicates/raw/auto_quotes.tsv
+אומת SPACE.R3 | exp 188848296 | got 188848296 | mapping/duplicates/raw/auto_quotes.tsv
+אומת SPACE.R4 | exp 317657340 | got 317657340 | mapping/duplicates/raw/auto_quotes.tsv
+אומת SPACE.R5 | exp 601304088 | got 601304088 | mapping/duplicates/raw/auto_quotes.tsv
+אומת SPACE.R7 | exp 13449040 | got 13449040 | mapping/duplicates/raw/auto_quotes.tsv
+אומת SPACE.R8 | exp 18598272 | got 18598272 | mapping/duplicates/raw/auto_quotes.tsv
+אומת SPACE.R9 | exp 16273488 | got 16273488 | mapping/duplicates/raw/auto_quotes.tsv
+נפסל CONFLICT.stage2.R1 | exp [49, 49] | got [39, 39] | mapping/duplicates/labels_meanings.tsv
+נפסל CONFLICT.stage1.R1_R6 | exp {'R1': [49, 49, '∉'], 'R2': [49, 49, '∉'], 'R3': [49, 49, '∉'], 'R4': [49, 49, '∉'], 'R5': [49, 49, '∉'], 'R6': [49, 49, '∉']} | got {'R1': [39, 39, 'בלתי תלוי'], 'R2': [40, 40, '∉'], 'R3': [42, 42, '∉'], 'R4': [45, 45, '∉'], 'R5': [49, 49, '∉'], 'R6': [45, 45, '∉']} | mapping/duplicates/labels_meanings.tsv
+אומת REGTUPLE.R1 | exp [39, 39] | got [39, 39] | mapping/duplicates/DUPLICATES.md
+אומת REGTUPLE.R2 | exp [40, 40] | got [40, 40] | mapping/duplicates/DUPLICATES.md
+אומת REGTUPLE.R5 | exp [49, 49] | got [49, 49] | mapping/duplicates/DUPLICATES.md
+אומת REGTUPLE.R6 | exp [45, 45] | got [45, 45] | mapping/duplicates/DUPLICATES.md
+אומת REGTUPLE.R9 | exp [37, 7] | got [37, 7] | mapping/duplicates/DUPLICATES.md
+אומת TWOREG.K49 | exp [2045, 49] | got [2045, 49] | mapping/duplicates/DUPLICATES.md
+אומת TWOREG.K7 | exp [1662, 7] | got [1662, 7] | mapping/duplicates/labels_meanings.tsv
+אומת GAPS.R3 | exp {'2': 1, '5': 5, '6': 6, '7': 204, '8': 8, '9': 4, '12': 1} | got {'2': 1, '5': 5, '6': 6, '7': 204, '8': 8, '9': 4, '12': 1} | mapping/duplicates/raw/auto_quotes.tsv
+אומת GAPS.R4 | exp {'5': 3, '6': 6, '7': 128, '8': 4, '9': 4, '14': 1} | got {'5': 3, '6': 6, '7': 128, '8': 4, '9': 4, '14': 1} | mapping/duplicates/raw/auto_quotes.tsv
+אומת GAPS.R7 | exp {'2': 71, '3': 247, '4': 216, '5': 6, '7': 2} | got {'2': 71, '3': 247, '4': 216, '5': 6, '7': 2} | mapping/duplicates/raw/auto_quotes.tsv
+לא מסווג GAPS.K16 | exp {'2': 346, '3': 737, '4': 594, '5': 64, '7': 2, '9': 1, '11': 1, '21': 1, '33': 1, '39': 1} | got {'2': 346, '3': 737, '4': 594, '5': 64, '7': 2, '9': 1, '11': 1, '21': 1, '33': 1, '39': 1} | mapping/duplicates/raw/auto_quotes.tsv
+אומת Z1.count | exp [4557, 4557] | got [4557, 4557] | mapping/duplicates/DUPLICATES.md
+אומת TIME.h_positive | exp h_n >= 1 for all 4557 pairs | got h_n >= 1 for all 4557 pairs | mapping/duplicates/labels_meanings.tsv
+לא מסווג E2.S11 | exp [1747, 1749, ['2011-08-30 [1, 2, 3, 5, 22, 28] ABC=5', '2021-04-12 [2, 5, 6, 7, 15, 30] ABC=7']] | got [1747, 1749, ['2011-08-30 [1, 2, 3, 5, 22, 28] ABC=5', '2021-04-12 [2, 5, 6, 7, 15, 30] ABC=7']] | mapping/duplicates/raw/curated_quotes.tsv
+לא מסווג W.rows | exp [1517, 232] | got [1517, 232] | mapping/duplicates/raw/curated_quotes.tsv
+לא מסווג W.trans | exp [1748, 1285, 3, 460] | got [1748, 1285, 3, 460] | mapping/duplicates/DUPLICATES.md
+אומת ROWS.nonasc | exp [8316] | got [8316] | mapping/duplicates/raw/auto_quotes.tsv
+לא מסווג ROWS.nonasc.S11 | exp 0 | got 0 | mapping/duplicates/raw/auto_quotes.tsv
+לא מסווג T4.noF | exp 5 | got 5 | mapping/duplicates/labels_meanings.tsv
+אומת DELTA.size | exp 2324784 | got 2324784 | mapping/duplicates/labels_meanings.tsv
+== scripts/03_formula_tests.py
+R1 {'A_x': (False, 1, 1), 'A_xC': (False, 1, 1), 'A_xCu': (False, 1, 1), 'A_phi_h': (True, 0, 1), 'A_C_diff': (False, 39, 39), 'A_C_dfa': (False, 39, 39), 'A_C_dfa2': (False, 39, 39), 'Q_s_state': (False, 1, 1), 'Q_s_slack': (False, 1, 1), 'Q_y_x6': (True, 0, 1), 'Q_y_sorted': (True, 0, 1), 'A_C_markov': (False, None, None)} M1: 0 M3: 0 M4 C∉x: 693 / 694
+   phi->h%7: {'2': [0]}
+R2 {'A_x': (True, 0, 0), 'A_xC': (True, 0, 0), 'A_xCu': (True, 0, 0), 'A_phi_h': (False, 3, 3), 'A_C_diff': (False, 39, 39), 'A_C_dfa': (False, 39, 39), 'A_C_dfa2': (False, 39, 39), 'Q_s_state': (True, 0, 0), 'Q_s_slack': (True, 0, 0), 'Q_y_x6': (True, 0, 0), 'Q_y_sorted': (True, 0, 0), 'A_C_markov': (False, None, None)} M1: 1 M3: 0 M4 C∉x: 230 / 230
+   phi->h%7: {'1': [0, 1], '2': [0, 1, 2, 3, 6], '3': [6], '4': [0, 5], '5': [4]}
+R3 {'A_x': (True, 0, 0), 'A_xC': (True, 0, 0), 'A_xCu': (True, 0, 0), 'A_phi_h': (False, 3, 4), 'A_C_diff': (False, 41, 41), 'A_C_dfa': (False, 42, 42), 'A_C_dfa2': (False, 41, 41), 'Q_s_state': (True, 0, 0), 'Q_s_slack': (True, 0, 0), 'Q_y_x6': (True, 0, 0), 'Q_y_sorted': (True, 0, 0), 'A_C_markov': (False, None, None)} M1: 0 M3: 0 M4 C∉x: 230 / 230
+   phi->h%7: {'1': [1], '2': [0, 1, 2, 6], '3': [0, 1, 6], '4': [0, 5]}
+R4 {'A_x': (True, 0, 0), 'A_xC': (True, 0, 0), 'A_xCu': (True, 0, 0), 'A_phi_h': (False, 3, 3), 'A_C_diff': (False, 38, 39), 'A_C_dfa': (False, 35, 35), 'A_C_dfa2': (False, 34, 34), 'Q_s_state': (True, 0, 0), 'Q_s_slack': (True, 0, 0), 'Q_y_x6': (True, 0, 0), 'Q_y_sorted': (True, 0, 0), 'A_C_markov': (False, None, None)} M1: 0 M3: 0 M4 C∉x: 147 / 147
+   phi->h%7: {'1': [1], '2': [0, 1, 2], '3': [0, 5, 6], '4': [0, 5, 6]}
+R5 {'A_x': (True, 0, 0), 'A_xC': (True, 0, 0), 'A_xCu': (True, 0, 0), 'A_phi_h': (False, 3, 3), 'A_C_diff': (False, 49, 49), 'A_C_dfa': (False, 53, 53), 'A_C_dfa2': (False, 53, 53), 'Q_s_state': (True, 0, 0), 'Q_s_slack': (True, 0, 0), 'Q_y_x6': (True, 0, 0), 'Q_y_sorted': (True, 0, 0), 'A_C_markov': (False, None, None)} M1: 0 M3: 0 M4 C∉x: 354 / 354
+   phi->h%7: {'1': [1], '2': [0, 1, 2, 6], '3': [0, 1, 6], '4': [0, 5, 6]}
+R6 {'A_x': (True, 0, 0), 'A_xC': (True, 0, 0), 'A_xCu': (True, 0, 0), 'A_phi_h': (False, 2, 5), 'A_C_diff': (False, 45, 45), 'A_C_dfa': (False, 84, 84), 'A_C_dfa2': (False, 86, 86), 'Q_s_state': (True, 0, 0), 'Q_s_slack': (True, 0, 0), 'Q_y_x6': (True, 0, 0), 'Q_y_sorted': (True, 0, 0), 'A_C_markov': (False, None, None)} M1: 0 M3: 0 M4 C∉x: 384 / 384
+   phi->h%7: {'0': [2], '2': [0, 2, 3, 4, 5], '3': [3], '4': [2], '5': [4], '6': [3, 4]}
+R7 {'A_x': (False, 1, 1), 'A_xC': (True, 0, 0), 'A_xCu': (True, 0, 0), 'A_phi_h': (False, 3, 6), 'A_C_diff': (False, 10, 10), 'A_C_dfa': (False, 32, 33), 'A_C_dfa2': (False, 47, 48), 'Q_s_state': (True, 0, 0), 'Q_s_slack': (True, 0, 0), 'Q_y_x6': (True, 0, 1), 'Q_y_sorted': (False, 1, 1), 'A_C_markov': (False, None, None)} M1: 0 M3: 0 M4 C∉x: 448 / 543
+   phi->h%7: {'0': [2], '1': [5], '2': [0, 2, 3, 4, 5], '3': [3], '4': [2, 5], '5': [4], '6': [2, 3, 4]}
+R8 {'A_x': (False, 1, 1), 'A_xC': (True, 0, 0), 'A_xCu': (True, 0, 0), 'A_phi_h': (False, 2, 5), 'A_C_diff': (False, 8, 8), 'A_C_dfa': (False, 21, 21), 'A_C_dfa2': (False, 24, 24), 'Q_s_state': (True, 0, 0), 'Q_s_slack': (True, 0, 0), 'Q_y_x6': (True, 0, 1), 'Q_y_sorted': (False, 1, 1), 'A_C_markov': (False, None, None)} M1: 0 M3: 0 M4 C∉x: 173 / 227
+   phi->h%7: {'0': [2], '2': [2, 4, 5], '3': [3], '4': [2], '6': [3, 4]}
+R9 {'A_x': (True, 0, 0), 'A_xC': (True, 0, 0), 'A_xCu': (True, 0, 0), 'A_phi_h': (False, 4, 6), 'A_C_diff': (False, 7, 7), 'A_C_dfa': (False, 36, 37), 'A_C_dfa2': (False, 62, 64), 'Q_s_state': (True, 0, 0), 'Q_s_slack': (True, 0, 0), 'Q_y_x6': (True, 0, 0), 'Q_y_sorted': (True, 0, 0), 'A_C_markov': (False, None, None)} M1: 0 M3: 0 M4 C∉x: 1455 / 1749
+   phi->h%7: {'0': [2, 4], '1': [5], '2': [0, 2, 3, 4, 5], '3': [3], '4': [2, 3, 5], '5': [4], '6': [0, 2, 3, 4, 5]}
+full {'A_x': {'n_pairs': 4557, 'n_distinct_sources': 4552, 'n_repeated_sources': 5, 'n_conflicting_sources': 5, 'is_function': False, 'conflict_examples': ['(1, 11, 15, 16, 23, 32)', '(10, 21, 28, 30, 31, 35)', '(13, 14, 26, 32, 33, 36)', '(4, 7, 19, 28, 31, 32)', '(5, 14, 15, 23, 25, 34)']}, 'A_xC': {'n_pairs': 4557, 'n_distinct_sources': 4556, 'n_repeated_sources': 1, 'n_conflicting_sources': 1, 'is_function': False, 'conflict_examples': ['((4, 7, 19, 28, 31, 32), 18)']}, 'Q_y_sorted': {'n_pairs': 4558, 'n_distinct_sources': 4553, 'n_repeated_sources': 5, 'n_conflicting_sources': 4, 'is_function': False, 'conflict_examples': ['(1, 11, 15, 16, 23, 32)', '(10, 21, 28, 30, 31, 35)', '(13, 14, 26, 32, 33, 36)', '(5, 14, 15, 23, 25, 34)']}, 'n_cross_regime_transitions': 8} repeated_x: {'(1, 11, 15, 16, 23, 32)': 2, '(4, 7, 19, 28, 31, 32)': 2, '(10, 21, 28, 30, 31, 35)': 2, '(5, 14, 15, 23, 25, 34)': 2, '(13, 14, 26, 32, 33, 36)': 2}
+== scripts/04_source_search.py
+F01.a1 לא נמצא exact 0 raw 0 | renamed 341 [('T.operator', 109), ('Th.trans', 45), ('Gam.trans', 38), ('D1.dyn', 25), ('Hn.other', 15), ('rho.record', 8)]
+F01.a2 לא נמצא exact 0 raw 0 | renamed 37 [('sig.input', 20), ('q.state', 12), ('s.state', 2), ('__unmatched', 2)]
+F02.a1 לא נמצא exact 0 raw 0 | renamed 0 []
+F02.a2 לא נמצא exact 0 raw 0 | renamed 0 []
+F03.a1 לא נמצא exact 0 raw 0 | renamed 15 [('__unmatched', 1)]
+F04.a1 לא נמצא exact 0 raw 0 | renamed 3253 [('Z2.phi', 118), ('Tcan.succ', 112), ('__unmatched', 27), ('M4.mod7', 23), ('D2.weekday_law', 16), ('h.mod', 14)]
+F05.a1 לא נמצא exact 0 raw 0 | renamed 3253 [('Z2.phi', 118), ('Tcan.succ', 112), ('__unmatched', 27), ('M4.mod7', 23), ('D2.weekday_law', 16), ('h.mod', 14)]
+F06.a1 לא נמצא exact 0 raw 0 | renamed 3253 [('Z2.phi', 118), ('Tcan.succ', 112), ('__unmatched', 27), ('M4.mod7', 23), ('D2.weekday_law', 16), ('h.mod', 14)]
+F07.a1 לא נמצא exact 0 raw 0 | renamed 892 [('gap.vector', 2), ('__unmatched', 1)]
+F08.a1 לא נמצא exact 0 raw 0 | renamed 0 []
+F09.a1 לא נמצא exact 0 raw 0 | renamed 29 [('del.automaton', 19), ('Q.states', 13), ('Sig.alphabet', 11), ('D.output', 2), ('Gam.out', 2), ('__unmatched', 1)]
+F09.a2 לא נמצא exact 0 raw 0 | renamed 37 [('sig.input', 20), ('q.state', 12), ('s.state', 2), ('__unmatched', 2)]
+F10.a1 לא נמצא exact 0 raw 0 | renamed 9 [('Q.states', 9), ('del.automaton', 9), ('Sig.alphabet', 9)]
+F10.a2 לא נמצא exact 0 raw 0 | renamed 0 []
+F11.a1 לא נמצא exact 0 raw 0 | renamed 0 []
+F12.a1 לא נמצא exact 0 raw 0 | renamed 341 [('T.operator', 109), ('Th.trans', 45), ('Gam.trans', 38), ('D1.dyn', 25), ('Hn.other', 15), ('rho.record', 8)]
+F13.a1 לא נמצא exact 0 raw 0 | renamed 0 []
+F13.a2 לא נמצא exact 0 raw 0 | renamed 0 []
+F14.a1 לא נמצא exact 0 raw 0 | renamed 15 [('__unmatched', 1)]
+  F נמצא בשכבה האוטומטית בלבד F exact []
+  K נמצא בשכבה המאומתת K exact ['K.cmax', 'K.set']
+  M_t נמצא בשכבה האוטומטית בלבד M base symbol []
+  P נמצא בשכבה המאומתת P exact ['P.polytope', 'P.prob']
+  S נמצא בשכבה המאומתת S exact ['S.image', 'S.composition', 'S.sym', 'S.sort']
+  S_t נמצא בשכבה המאומתת S base symbol ['S.image', 'S.composition', 'S.sym', 'S.sort']
+  S_{t+1} נמצא בשכבה המאומתת S base symbol ['S.image', 'S.composition', 'S.sym', 'S.sort']
+  X נמצא בשכבה האוטומטית בלבד X exact []
+  Y נמצא בשכבה האוטומטית בלבד Y exact []
+  c נמצא בשכבה המאומתת c exact ['c.abc', 'c.class']
+  f נמצא בשכבה המאומתת f exact ['f.fibre', 'f.freq', 'f.map', 'f.Fvec']
+  g נמצא בשכבה המאומתת g exact ['g.gapvec', 'g.group', 'g.affine', 'g.weekmap']
+  g_1 נמצא בשכבה המאומתת g base symbol ['g.gapvec', 'g.group', 'g.affine', 'g.weekmap']
+  g_2 נמצא בשכבה המאומתת g base symbol ['g.gapvec', 'g.group', 'g.affine', 'g.weekmap']
+  s נמצא בשכבה המאומתת s exact ['s.slack', 's.state']
+  s' נמצא בשכבה המאומתת s base symbol ['s.slack', 's.state']
+  s_t נמצא בשכבה המאומתת s base symbol ['s.slack', 's.state']
+  s_{t+1} נמצא בשכבה המאומתת s base symbol ['s.slack', 's.state']
+  t נמצא בשכבה האוטומטית בלבד t exact []
+  t_0 נמצא בשכבה האוטומטית בלבד t base symbol []
+  u_t נמצא בשכבה האוטומטית בלבד u base symbol []
+  x נמצא בשכבה המאומתת x exact ['x.chain', 'x.poly']
+  x_0 נמצא בשכבה המאומתת x base symbol ['x.chain', 'x.poly']
+  x_t נמצא בשכבה המאומתת x base symbol ['x.chain', 'x.poly']
+  x_{t+1} נמצא בשכבה המאומתת x base symbol ['x.chain', 'x.poly']
+  y נמצא בשכבה המאומתת y exact ['y.x6', 'y.sorted']
+  y_1 נמצא בשכבה המאומתת y base symbol ['y.x6', 'y.sorted']
+  y_2 נמצא בשכבה המאומתת y base symbol ['y.x6', 'y.sorted']
+  Δ נמצא בשכבה המאומתת Δ exact ['Del.simplex6', 'Del.diff', 'Del.gap', 'Del.mod']
+  Σ נמצא בשכבה המאומתת Σ exact ['Sig.sum', 'Sig.alphabet']
+  Φ נמצא בשכבה המאומתת Φ exact ['Phi.merge_m', 'Phi.potential', 'Phi.merge_y', 'Phi.filters', 'Phi.contract']
+  δ נמצא בשכבה המאומתת δ exact ['del.automaton', 'del.conserv', 'del.diff', 'del.arc', 'del.base']
+  σ נמצא בשכבה המאומתת σ exact ['sig.std', 'sig.perm', 'sig.singular', 'sig.input', 'sig.reflect', 'sig.scoring', 'sig.commute']
+  ℙ לא מסווג ['ℙ']  []
+  𝒫 לא מסווג ['𝒫']  []
+== scripts/05_build_truth.py
+laws: 218 included: 110 | formulas 14 atoms 19 tokens 107
+== scripts/06_check.py --selftest
+truth.json: ACCEPTED (0 errors)
+counts: formulas 14, atoms 19, tokens 107, laws 218 (included 110)
+selftest new label                    -> REJECTED (R1 REGTAB.R1.start: verification='כמעט אומת' not in closed dictionary verification)
+selftest missing token                -> REJECTED (R2 tokens: missing ['F14.a1.t7'] extra [] duplicates 0)
+selftest computed law without source  -> REJECTED (R3 REGTAB.R1.start: computed law without computational_source)
+run finished: 2026-12-07T10:12:35Z

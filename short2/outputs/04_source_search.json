@@ -1,0 +1,1738 @@
+{
+ "atoms": {
+  "F01.a1": {
+   "latex": "x_{t+1} = F(x_t, u_t)",
+   "normalised": "x_t+1=F(x_t,u_t)",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "[a-zA-Z𝒳]_?[a-z]\\+1=[A-ZΓΘ][A-Za-z_^]*\\([a-zA-Z]_[a-z],[a-z]_[a-z]",
+    "family": "F01.a1",
+    "n_lines": 341,
+    "by_file": {
+     "mapping/duplicates/DUPLICATES.md": 12,
+     "mapping/duplicates/aliases.tsv": 2,
+     "mapping/duplicates/labels_meanings.tsv": 6,
+     "mapping/duplicates/tokens_meanings.tsv": 14,
+     "mapping/duplicates/scripts/spec.py": 2,
+     "mapping/duplicates/raw/auto_quotes.tsv": 23,
+     "mapping/duplicates/raw/curated_meanings.tsv": 2,
+     "mapping/duplicates/raw/curated_quotes.tsv": 23,
+     "mapping/duplicates/raw/dump2.txt": 5,
+     "mapping/duplicates/raw/strong_defs.tsv.gz": 246,
+     "mapping/duplicates/raw/weak_usage.tsv": 6
+    },
+    "meaning_ids": {
+     "T.operator": 109,
+     "Th.trans": 45,
+     "Gam.trans": 38,
+     "D1.dyn": 25,
+     "Hn.other": 15,
+     "rho.record": 8,
+     "Hn.active": 8,
+     "th.base": 6,
+     "Th.skew": 6,
+     "__unmatched": 5
+    },
+    "examples": [
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 34,
+      "text": "| 8 | [`D1`](#d1) | תווית | **8** | אילוץ נגזר D1 (D1.1–D1.6: תחום לפי מקום k ≤ x; חוק הדינמיקה D1 (≡DN1): s_{n+1} = Γ(H_n, t_{n; החלטה D1: האוכלוסייה היא SYS (2,505 רשומות); סעיף D1 בטבלת \"resolved by approval\" (3.6 mem; D1 = הכרעת v4 \"לא A\" (פסולה); החלטה D1: רזולוציית מחלקות זמן = 22; חוק D1 בטבל"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 41,
+      "text": "| 15 | [`T`](#t) | אסימון | **7** | T = הרכיב החמישי x₅ (עמודת T ב-QWERTY); T = מחזור (FFT T=); T = תחום הזמן / השרשרת שעליה π: T → {S1<…<S11; T = אופרטור מעבר x_{n+1} = T(x_n, u_n); T = שכבת הזמן (≡𝒯): (t_n, φ_n, h_n, hd_n, wee; T = טבלת 1,748 הזוגות; T = קבוצת נקודות (Prop 4 on all of T) | כן (6 ש"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 656,
+      "text": "- **D1.dyn: חוק הדינמיקה D1 (≡DN1): s_{n+1} = Γ(H_n, t_{n+1}) ∈ Ω**. ‏163 קבצים, 361 שורות, 2026-11-22 עד 2026-12-06, ‏7 שיחות, קול: claude."
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 659,
+      "text": "  - \"Γ   : s_n+1 = Γ(H_n, t_n+1) ∈ Ω_{r(t_n+1)}                 (D1)\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 906,
+      "text": "  - \"∣ **Θ** ∣ **חוק המעבר הלא-ידוע** `s_n+1 = Θ(H_n, t_n+1)` (חוק DN1). בכל מקום במסמך הזה שהיה כתוב Γ או Γ, הכוונה הייתה לזה ∣ §9, §10, §12–§16 ∣\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 910,
+      "text": "  - \"`s_n+1 = Θ(H_n, t_n+1)`, כאשר `s_n+1 ∈ Ω_{r(t_n+1)}`.\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1079,
+      "text": "- **T.operator: T = אופרטור מעבר x_{n+1} = T(x_n, u_n)**. ‏70 קבצים, 284 שורות, 2026-11-21 עד 2026-12-06, ‏8 שיחות, קול: claude."
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1458,
+      "text": "  - \"`s_n+1 = Γ(H_n, t_n+1)`, כאשר `s_n+1 ∈ Ω_{r(t_n+1)}`.\"  "
+     }
+    ]
+   }
+  },
+  "F01.a2": {
+   "latex": "s' = \\delta(s, \\sigma)",
+   "normalised": "s'=δ(s,σ)",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "[a-zA-Z]'?(_[a-z]\\+1)?=δ(_A)?\\([a-zA-Z](_[a-z])?,σ",
+    "family": "F01.a2",
+    "n_lines": 37,
+    "by_file": {
+     "mapping/duplicates/DUPLICATES.md": 3,
+     "mapping/duplicates/tokens_meanings.tsv": 10,
+     "mapping/duplicates/scripts/spec.py": 1,
+     "mapping/duplicates/raw/auto_quotes.tsv": 1,
+     "mapping/duplicates/raw/curated_meanings.tsv": 1,
+     "mapping/duplicates/raw/curated_quotes.tsv": 10,
+     "mapping/duplicates/raw/strong_defs.tsv.gz": 11
+    },
+    "meaning_ids": {
+     "sig.input": 20,
+     "q.state": 12,
+     "s.state": 2,
+     "__unmatched": 2
+    },
+    "examples": [
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 87,
+      "text": "| 61 | [`q`](#q) | אסימון | **3** | q = מודולוס (mod q, q > 1); q = מצב אוטומט (q_{n+1} = δ_A(q_n, σ)); q = מספר השבועות השלמים במרווח (⌊h/7⌋) | כן (3 שורות) |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1136,
+      "text": "  - \"∣ **δ_A, λ_A** ∣ כלל המעבר ופונקציית הפלט של האוטומט, `q_n+1 = δ_A(q_n, σ^A_n)` ו-`s_n+1 = λ_A(q_n, σ^A_n)`. יחד הם הפירוק של Θ ∣ δ, λ ∣ δ: הפרש (δg, δs). λ: משתנה הפולינום האופייני, λ_k = x_k − k ∣\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 2773,
+      "text": "- **q.state: q = מצב אוטומט (q_{n+1} = δ_A(q_n, σ))**. ‏123 קבצים, 478 שורות, 2026-11-18 עד 2026-12-06, ‏8 שיחות, קול: claude."
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 84,
+      "text": "σ\t7\tsig.input\tσ^A_n = קלט הזמן של אוטומט\t| **δ_A, λ_A** | כלל המעבר ופונקציית הפלט של האוטומט, `q_n+1 = δ_A(q_n, σ^A_n)` ו-`s_n+1 = λ_A(q_n, σ^A_n)`. יחד הם הפירוק של Θ | δ, λ | δ: הפרש (δg, δs). λ: משתנה הפולינום האופייני, λ_k = x_k − k |\tmor99:commit 7d6bb1a240:angel33/formal_map/SYSTEM_MAP_FORMAL"
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 86,
+      "text": "σ\t7\tsig.input\tσ^A_n = קלט הזמן של אוטומט\t| **δ_A, λ_A, σ^A_n** | כלל המעבר, פונקציית הפלט וקלט הזמן של אוטומט. q_n+1 = δ_A(q_n, σ^A_n), s_n+1 = λ_A(q_n, σ^A_n). יחד הם פירוק של Γ |\tMor:commit 183396ce0c:robot/06_LAWS_DEFINITIONS_S.md\t170\t2026-12-03..2026-12-03\tsession_01BnjUbLj1j7AaBSRTxw5DYf\tclaude"
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 87,
+      "text": "σ\t7\tsig.input\tσ^A_n = קלט הזמן של אוטומט\t| פירוק אפשרי לאוטומט | q_n+1 = δ_A(q_n, σ^A_n), s_n+1 = λ_A(q_n, σ^A_n), עם q מתאפס ב-A1a |\tMor:commit 183396ce0c:robot/06_LAWS_DEFINITIONS_S.md\t647\t2026-12-03..2026-12-03\tsession_01BnjUbLj1j7AaBSRTxw5DYf\tclaude\t59\t2026-12-02\t2026-12-06\t3\tcurated\tmine (audit"
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 88,
+      "text": "σ\t7\tsig.input\tσ^A_n = קלט הזמן של אוטומט\t…ט הוא s_n+1 = (x_n+1, C_n+1) יחד. הקלט: H_n (1 עד 1,001 רשומות ב-S11) ו-t_n+1, ודרכו φ, h, משבצת, מחלקה, hd_n+1, week, r. פירוק אפשרי לאוטומט: q_n+1 = δ_A(q_n, σ^A_n), s_n+1 = λ_A(q_n, σ^A_n), עם q מתאפס ב-A1a. robot/06_LAWS_DEFINITIONS_S.md:655 | robot/06_L"
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 708,
+      "text": "q\t3\tq.state\tq = מצב אוטומט (q_{n+1} = δ_A(q_n, σ))\t| **M8** | מצב נסתר וזיכרון, בימים | האם F צריכה יותר מהמצב הנוכחי | s(d+h) כפונקציה של s(d) ושל s(d−h′), עבור ההפרשים השכיחים h′. מכונה סופית עם q מצבים, שהקלט שלה הוא מחלקת הפער או היום בשבוע, בחיפוש ממצה עד הגבול החישובי (ק6, Gold 1978). מעבר לגב"
+     }
+    ]
+   }
+  },
+  "F02.a1": {
+   "latex": "\\frac{dx}{dt} = f(x(t))",
+   "normalised": "dx/dt=f(x(t))",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "dx/dt|ẋ|d[a-z]/dt",
+    "family": "F02.a1",
+    "n_lines": 0,
+    "by_file": {},
+    "meaning_ids": {},
+    "examples": []
+   }
+  },
+  "F02.a2": {
+   "latex": "x(t_0) = x_0",
+   "normalised": "x(t_0)=x_0",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "x\\(t_0\\)=x_0",
+    "family": "F02.a2",
+    "n_lines": 0,
+    "by_file": {},
+    "meaning_ids": {},
+    "examples": []
+   }
+  },
+  "F03.a1": {
+   "latex": "x_{t+1} = \\arg\\min_{c \\in M_t} \\Phi(c, x_t, t)",
+   "normalised": "x_t+1=argmin_c∈M_tΦ(c,x_t,t)",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "argmin",
+    "family": "F03.a1",
+    "n_lines": 15,
+    "by_file": {
+     "mapping/duplicates/tokens_meanings.tsv": 1,
+     "mapping/duplicates/raw/auto_meanings.tsv": 2,
+     "mapping/duplicates/raw/auto_multiplicity.tsv": 1,
+     "mapping/duplicates/raw/auto_quotes.tsv": 3,
+     "mapping/duplicates/raw/curated_quotes.tsv": 1,
+     "mapping/duplicates/raw/strings_scanned.tsv": 1,
+     "mapping/duplicates/raw/strong_defs.tsv.gz": 3,
+     "mapping/duplicates/raw/weak_usage.tsv": 3
+    },
+    "meaning_ids": {
+     "__unmatched": 1
+    },
+    "examples": [
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 1227,
+      "text": "i\t5\tauto.5\tאוטומטי: int np dz argmin argmax\tint(np.argmin(dz))\tMor:Titi:branch_docs/Mor/github-documentation-system-pm8w4q/domain_documentation_K7/work_in_progress/agent_scratch/work/tails.txt:1373\t\t\t\t\t1\t\t\t\tauto (unverified)\tmine (auditor): average-linkage Jaccard>=0.2 over content words of the glos"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_meanings.tsv",
+      "line": 8476,
+      "text": "label\ttie_breaking_rule\t1\t1\t1\tstrong\tindex argmin canonical\targmin_canonical_index_r\tMor:Titi:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/contract_2026/spec_frozen.json:25"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_meanings.tsv",
+      "line": 10912,
+      "text": "token\ti\t5\t1\t4\tstrong\tint np dz argmin argmax\tint(np.argmin(dz))\tMor:Titi:branch_docs/Mor/github-documentation-system-pm8w4q/domain_documentation_K7/work_in_progress/agent_scratch/work/tails.txt:1373"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_multiplicity.tsv",
+      "line": 6613,
+      "text": "label\targmin_canonical_index_r\t0\t0\t0\t0"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_quotes.tsv",
+      "line": 13021,
+      "text": "label\ttie_breaking_rule\t1\t\"argmin_canonical_index_r\"\thead::\t\"tie_breaking_rule\": \"argmin_canonical_index_r\"\tMor:Titi:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/contract_2026/spec_frozen.json\t25\t2026-11-30..2026-12-04\tsession_01BnjUbLbajrXExtiBTi6Wbd;session_01BnjUbMsu3h1kBTY93tgKkc;session"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_quotes.tsv",
+      "line": 16260,
+      "text": "token\ti\t5\tint(np.argmin(dz))\thead:=\ti = int(np.argmin(dz)); P('Min(dz) =', int(dz.min()), 'at step t=%d (ids %d->%d)' % (i, c['s'].id[i], c['s'].id[i + 1]))\tMor:Titi:branch_docs/Mor/github-documentation-system-pm8w4q/domain_documentation_K7/work_in_progress/agent_scratch/work/tails.txt\t1373\t2026-11-"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_quotes.tsv",
+      "line": 16262,
+      "text": "token\ti\t5\tint(np.argmin(c['r']))\thead:=\ti = int(np.argmin(c['r'])); P('row with minimal colex rank: id', int(c['s'].id[i]), 'x', X[i].tolist(), 'Abc', int(c['A'][i]), 'rank', int(c['r'][i]), 'z', int(c['z'][i]))\tMor:Titi:branch_docs/Mor/github-documentation-system-pm8w4q/domain_documentation_K7/work"
+     },
+     {
+      "file": "mapping/duplicates/raw/curated_quotes.tsv",
+      "line": 1477,
+      "text": "label\tL1\t__unmatched\t\td = L1[o[-1]].astype(float); d[used] = np.inf; j = int(np.argmin(d))\tMor:Titi:MOR_complete_export_all_scripts_and_outputs.zip :: complete_export/A_conversation_message_by_message/shell_commands/00052.sh\t50\t2026-11-14..2026-12-04\tsession_01BnjUbKvkPqQYfmpJ9svrXZ;session_01BnjUbL"
+     }
+    ]
+   }
+  },
+  "F04.a1": {
+   "latex": "s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K",
+   "normalised": "s_t+1=(s_t+Δ(s_t))modK",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "\\+.{0,25}\\)?mod[0-9K]|≡[^=]{0,20}\\+[^=]{0,20}\\(mod7\\)",
+    "family": "F04.a1",
+    "n_lines": 3253,
+    "by_file": {
+     "mapping/duplicates/DUPLICATES.md": 31,
+     "mapping/duplicates/aliases.tsv": 4,
+     "mapping/duplicates/labels_meanings.tsv": 26,
+     "mapping/duplicates/tokens_meanings.tsv": 32,
+     "mapping/duplicates/scripts/06_report.py": 1,
+     "mapping/duplicates/scripts/spec.py": 5,
+     "mapping/duplicates/raw/auto_quotes.tsv": 238,
+     "mapping/duplicates/raw/curated_meanings.tsv": 5,
+     "mapping/duplicates/raw/curated_quotes.tsv": 69,
+     "mapping/duplicates/raw/dump1.txt": 4,
+     "mapping/duplicates/raw/dump2.txt": 17,
+     "mapping/duplicates/raw/strings_scanned.tsv": 1,
+     "mapping/duplicates/raw/strong_defs.tsv.gz": 2742,
+     "mapping/duplicates/raw/weak_usage.tsv": 78
+    },
+    "meaning_ids": {
+     "Z2.phi": 118,
+     "Tcan.succ": 112,
+     "__unmatched": 27,
+     "M4.mod7": 23,
+     "D2.weekday_law": 16,
+     "h.mod": 14,
+     "phi.sun0": 13,
+     "rho.rotation": 12,
+     "del.base": 11,
+     "th.base": 10,
+     "Th.skew": 10,
+     "phi.mon0": 7,
+     "Z1.law": 6,
+     "D2.agl": 5,
+     "phi.weekday": 5
+    },
+    "examples": [
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 50,
+      "text": "| 24 | [`ρ`](#ρ) | אסימון | **6** | ρ_n ≤ 1 יחס התכווצות (L1); ρ_n = הרשומה (t_n, id_n, r_n, x_n, C_n); ρ = מקדם מתאם; ρ = פרמטר סף בגרפי G_ρ; ρ (מבנה rho: זנב μ ומחזור λ); ρ: x ↦ x+1 (mod 37) סיבוב / ρ = F^k | כן (1 שורות) |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 54,
+      "text": "| 28 | [`r`](#r) | אסימון | **5** | r = הפונקטור של הזמן r: t ↦ r(t) ∈ {S1..S11}; r = מקדם מתאם (r = 0.xx); r = דרגה בסריג Σ(x_k − k) / rank; r: S → A רטרקציה; r_n = (φ_{n+1} − φ_n) mod 7 (שארית בפירוק h = | כן (11 שורות) |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 56,
+      "text": "| 30 | [`δ`](#δ) | אסימון | **5** | δ = כלל המעבר של אוטומט δ: Q×Σ→Q (δ_A); δ = 0 \"שימור במובן הצר\"; δ = הפרש בין רשומות (δg, δs ≡ Δg); δ = מרווח − nominal(פאזת ההתחלה) לקשתות; δ: רכיב הבסיס זוהה (φ⁺ = φ + h mod 7) | לא נמצא |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 74,
+      "text": "| 48 | [`h`](#h) | אסימון | **4** | h_n = t_{n+1} − t_n (מרווח הימים); h* / h-וקטור של Ehrhart (h_k = Σ(−1)^i C(d+1,; h ≡ φ_{n+1} − φ_n (mod 7) (רק השארית); h(abc) = אנטרופיה | כן (10 שורות) |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 913,
+      "text": "  - \"- Θ(b, x) = (θ(b), T_b(x)), כאשר θ(φ, Δ) = φ + Δ mod 7.\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1035,
+      "text": "  - \"∣ M4 ∣ L/G ∣ חוק ∣ z mod 7 = C − 1, m_t = A_j_t·u_t + b_j_t, ΔC ≡ Δz (mod 7). ב־232 ההקפאות: Δz ≡ 0 (mod 7) ∣ S3, C5 ∣ P142 ∣\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1169,
+      "text": "  - \"∣ φ_t ∣ d_t mod 7, כאשר שלישי = 0 ∣ φ_t = φ_t−1 + h_t (mod 7) מתקיים על 1,748 / 1,748 ∣\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1171,
+      "text": "  - \"מספר היום, h = t_n+1 − t_n, ו-φ = t mod 7 (יום בשבוע). התפלגות φ:\"  "
+     }
+    ]
+   }
+  },
+  "F05.a1": {
+   "latex": "s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K",
+   "normalised": "s_t+1=(s_t+Δ(s_t))modK",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "\\+.{0,25}\\)?mod[0-9K]|≡[^=]{0,20}\\+[^=]{0,20}\\(mod7\\)",
+    "family": "F04.a1",
+    "n_lines": 3253,
+    "by_file": {
+     "mapping/duplicates/DUPLICATES.md": 31,
+     "mapping/duplicates/aliases.tsv": 4,
+     "mapping/duplicates/labels_meanings.tsv": 26,
+     "mapping/duplicates/tokens_meanings.tsv": 32,
+     "mapping/duplicates/scripts/06_report.py": 1,
+     "mapping/duplicates/scripts/spec.py": 5,
+     "mapping/duplicates/raw/auto_quotes.tsv": 238,
+     "mapping/duplicates/raw/curated_meanings.tsv": 5,
+     "mapping/duplicates/raw/curated_quotes.tsv": 69,
+     "mapping/duplicates/raw/dump1.txt": 4,
+     "mapping/duplicates/raw/dump2.txt": 17,
+     "mapping/duplicates/raw/strings_scanned.tsv": 1,
+     "mapping/duplicates/raw/strong_defs.tsv.gz": 2742,
+     "mapping/duplicates/raw/weak_usage.tsv": 78
+    },
+    "meaning_ids": {
+     "Z2.phi": 118,
+     "Tcan.succ": 112,
+     "__unmatched": 27,
+     "M4.mod7": 23,
+     "D2.weekday_law": 16,
+     "h.mod": 14,
+     "phi.sun0": 13,
+     "rho.rotation": 12,
+     "del.base": 11,
+     "th.base": 10,
+     "Th.skew": 10,
+     "phi.mon0": 7,
+     "Z1.law": 6,
+     "D2.agl": 5,
+     "phi.weekday": 5
+    },
+    "examples": [
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 50,
+      "text": "| 24 | [`ρ`](#ρ) | אסימון | **6** | ρ_n ≤ 1 יחס התכווצות (L1); ρ_n = הרשומה (t_n, id_n, r_n, x_n, C_n); ρ = מקדם מתאם; ρ = פרמטר סף בגרפי G_ρ; ρ (מבנה rho: זנב μ ומחזור λ); ρ: x ↦ x+1 (mod 37) סיבוב / ρ = F^k | כן (1 שורות) |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 54,
+      "text": "| 28 | [`r`](#r) | אסימון | **5** | r = הפונקטור של הזמן r: t ↦ r(t) ∈ {S1..S11}; r = מקדם מתאם (r = 0.xx); r = דרגה בסריג Σ(x_k − k) / rank; r: S → A רטרקציה; r_n = (φ_{n+1} − φ_n) mod 7 (שארית בפירוק h = | כן (11 שורות) |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 56,
+      "text": "| 30 | [`δ`](#δ) | אסימון | **5** | δ = כלל המעבר של אוטומט δ: Q×Σ→Q (δ_A); δ = 0 \"שימור במובן הצר\"; δ = הפרש בין רשומות (δg, δs ≡ Δg); δ = מרווח − nominal(פאזת ההתחלה) לקשתות; δ: רכיב הבסיס זוהה (φ⁺ = φ + h mod 7) | לא נמצא |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 74,
+      "text": "| 48 | [`h`](#h) | אסימון | **4** | h_n = t_{n+1} − t_n (מרווח הימים); h* / h-וקטור של Ehrhart (h_k = Σ(−1)^i C(d+1,; h ≡ φ_{n+1} − φ_n (mod 7) (רק השארית); h(abc) = אנטרופיה | כן (10 שורות) |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 913,
+      "text": "  - \"- Θ(b, x) = (θ(b), T_b(x)), כאשר θ(φ, Δ) = φ + Δ mod 7.\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1035,
+      "text": "  - \"∣ M4 ∣ L/G ∣ חוק ∣ z mod 7 = C − 1, m_t = A_j_t·u_t + b_j_t, ΔC ≡ Δz (mod 7). ב־232 ההקפאות: Δz ≡ 0 (mod 7) ∣ S3, C5 ∣ P142 ∣\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1169,
+      "text": "  - \"∣ φ_t ∣ d_t mod 7, כאשר שלישי = 0 ∣ φ_t = φ_t−1 + h_t (mod 7) מתקיים על 1,748 / 1,748 ∣\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1171,
+      "text": "  - \"מספר היום, h = t_n+1 − t_n, ו-φ = t mod 7 (יום בשבוע). התפלגות φ:\"  "
+     }
+    ]
+   }
+  },
+  "F06.a1": {
+   "latex": "s_{t+1} = \\big(s_t + \\Delta(s_t)\\big) \\bmod K",
+   "normalised": "s_t+1=(s_t+Δ(s_t))modK",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "\\+.{0,25}\\)?mod[0-9K]|≡[^=]{0,20}\\+[^=]{0,20}\\(mod7\\)",
+    "family": "F04.a1",
+    "n_lines": 3253,
+    "by_file": {
+     "mapping/duplicates/DUPLICATES.md": 31,
+     "mapping/duplicates/aliases.tsv": 4,
+     "mapping/duplicates/labels_meanings.tsv": 26,
+     "mapping/duplicates/tokens_meanings.tsv": 32,
+     "mapping/duplicates/scripts/06_report.py": 1,
+     "mapping/duplicates/scripts/spec.py": 5,
+     "mapping/duplicates/raw/auto_quotes.tsv": 238,
+     "mapping/duplicates/raw/curated_meanings.tsv": 5,
+     "mapping/duplicates/raw/curated_quotes.tsv": 69,
+     "mapping/duplicates/raw/dump1.txt": 4,
+     "mapping/duplicates/raw/dump2.txt": 17,
+     "mapping/duplicates/raw/strings_scanned.tsv": 1,
+     "mapping/duplicates/raw/strong_defs.tsv.gz": 2742,
+     "mapping/duplicates/raw/weak_usage.tsv": 78
+    },
+    "meaning_ids": {
+     "Z2.phi": 118,
+     "Tcan.succ": 112,
+     "__unmatched": 27,
+     "M4.mod7": 23,
+     "D2.weekday_law": 16,
+     "h.mod": 14,
+     "phi.sun0": 13,
+     "rho.rotation": 12,
+     "del.base": 11,
+     "th.base": 10,
+     "Th.skew": 10,
+     "phi.mon0": 7,
+     "Z1.law": 6,
+     "D2.agl": 5,
+     "phi.weekday": 5
+    },
+    "examples": [
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 50,
+      "text": "| 24 | [`ρ`](#ρ) | אסימון | **6** | ρ_n ≤ 1 יחס התכווצות (L1); ρ_n = הרשומה (t_n, id_n, r_n, x_n, C_n); ρ = מקדם מתאם; ρ = פרמטר סף בגרפי G_ρ; ρ (מבנה rho: זנב μ ומחזור λ); ρ: x ↦ x+1 (mod 37) סיבוב / ρ = F^k | כן (1 שורות) |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 54,
+      "text": "| 28 | [`r`](#r) | אסימון | **5** | r = הפונקטור של הזמן r: t ↦ r(t) ∈ {S1..S11}; r = מקדם מתאם (r = 0.xx); r = דרגה בסריג Σ(x_k − k) / rank; r: S → A רטרקציה; r_n = (φ_{n+1} − φ_n) mod 7 (שארית בפירוק h = | כן (11 שורות) |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 56,
+      "text": "| 30 | [`δ`](#δ) | אסימון | **5** | δ = כלל המעבר של אוטומט δ: Q×Σ→Q (δ_A); δ = 0 \"שימור במובן הצר\"; δ = הפרש בין רשומות (δg, δs ≡ Δg); δ = מרווח − nominal(פאזת ההתחלה) לקשתות; δ: רכיב הבסיס זוהה (φ⁺ = φ + h mod 7) | לא נמצא |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 74,
+      "text": "| 48 | [`h`](#h) | אסימון | **4** | h_n = t_{n+1} − t_n (מרווח הימים); h* / h-וקטור של Ehrhart (h_k = Σ(−1)^i C(d+1,; h ≡ φ_{n+1} − φ_n (mod 7) (רק השארית); h(abc) = אנטרופיה | כן (10 שורות) |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 913,
+      "text": "  - \"- Θ(b, x) = (θ(b), T_b(x)), כאשר θ(φ, Δ) = φ + Δ mod 7.\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1035,
+      "text": "  - \"∣ M4 ∣ L/G ∣ חוק ∣ z mod 7 = C − 1, m_t = A_j_t·u_t + b_j_t, ΔC ≡ Δz (mod 7). ב־232 ההקפאות: Δz ≡ 0 (mod 7) ∣ S3, C5 ∣ P142 ∣\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1169,
+      "text": "  - \"∣ φ_t ∣ d_t mod 7, כאשר שלישי = 0 ∣ φ_t = φ_t−1 + h_t (mod 7) מתקיים על 1,748 / 1,748 ∣\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1171,
+      "text": "  - \"מספר היום, h = t_n+1 − t_n, ו-φ = t mod 7 (יום בשבוע). התפלגות φ:\"  "
+     }
+    ]
+   }
+  },
+  "F07.a1": {
+   "latex": "g(s, c) = \\begin{cases} g_1(s) & \\text{if } P(s, c) \\\\ g_2(s) & \\text{if } \\neg P(s, c) \\end{cases}",
+   "normalised": "g(s,c)=g_1(s)&ifP(s,c)g_2(s)&if¬P(s,c)",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "g_1\\(|g_2\\(|g₁|g₂",
+    "family": "F07.a1",
+    "n_lines": 892,
+    "by_file": {
+     "mapping/duplicates/DUPLICATES.md": 1,
+     "mapping/duplicates/labels_meanings.tsv": 1,
+     "mapping/duplicates/raw/auto_quotes.tsv": 80,
+     "mapping/duplicates/raw/curated_quotes.tsv": 2,
+     "mapping/duplicates/raw/strong_defs.tsv.gz": 778,
+     "mapping/duplicates/raw/weak_usage.tsv": 30
+    },
+    "meaning_ids": {
+     "gap.vector": 2,
+     "__unmatched": 1
+    },
+    "examples": [
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 2671,
+      "text": "  - \"∣ סעיף 3.5 (שלב 3): מכפלה מוטה π(next) = F(π(prev), c), כאשר c = משבצת, פער או d mod m; ובנוסף חוקים אפיניים לפי סוג צעד; פרמטרים מוצעים: m = 2..⌊span/2⌋; ייחוס: עקביות, ו-MDL מול 3.3 (הקודם בלבד); הכרעה: רווח גולמי > log_2(R); מקרה בוחן: F(prev, slot) שתול. ∣\"  "
+     },
+     {
+      "file": "mapping/duplicates/labels_meanings.tsv",
+      "line": 1158,
+      "text": "פער\t3\tgap.vector\tפער = רכיב בווקטור הפערים g/m של x\t| סעיף 3.5 (שלב 3): מכפלה מוטה π(next) = F(π(prev), c), כאשר c = משבצת, פער או d mod m; ובנוסף חוקים אפיניים לפי סוג צעד; פרמטרים מוצעים: m = 2..⌊span/2⌋; ייחוס: עקביות, ו-MDL מול 3.3 (הקודם בלבד); הכרעה: רווח גולמי > log_2(R); מקרה בוחן: F(prev, s"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_quotes.tsv",
+      "line": 599,
+      "text": "label\tBT2\t1\t[col=מזהה] רכיב מקודד: QWERTY (Δ) | לפני: log_2 2,324,784 = 21.15 (22 ביטים) | אחרי: log_2 2,317,180 = 21.14 | המשמעות: התיבה: 30 ביטים (32^6) → 28.9 ביטים. קוד colex קטן ב־7,604 אינדקסים | חושב: **או\ttable:c0\t| BT2 | ‏QWERTY (Δ) | log₂ 2,324,784 = 21.15 (22 ביטים) | log₂ 2,317,180 = 21."
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_quotes.tsv",
+      "line": 600,
+      "text": "label\tBT3\t1\t[col=מזהה] רכיב מקודד: הזוג (x, C) | לפני: log_2 16,273,488 = 23.96 | אחרי: log_2 16,220,260 = 23.95 (אחרי E3, כ־23.93) | המשמעות: חיסכון באורך התיאור | חושב: **23.9560 → 23.9513.** אחרי E3: 23.9505. \ttable:c0\t| BT3 | הזוג (x, C) | log₂ 16,273,488 = 23.96 | log₂ 16,220,260 = 23.95 (אחרי "
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_quotes.tsv",
+      "line": 601,
+      "text": "label\tBT4\t1\t[col=מזהה] רכיב מקודד: תא ההכנסה j | לפני: log_2 7 = 2.81 | אחרי: log_2 4 = 2.00 ב־1,455 נקודות פנים, ו־0 ב־294 נקודות שפה | המשמעות: חיסכון של 0.81 ביט בכל פתיחת סיב. העמימות: 7 → 4 | חושב: 2.8074 → \ttable:c0\t| BT4 | תא ההכנסה j | log₂ 7 = 2.81 | log₂ 4 = 2.00 ב־1,455 נקודות פנים, ו־0 ב"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_quotes.tsv",
+      "line": 602,
+      "text": "label\tBT5\t1\t[col=מזהה] רכיב מקודד: המרחב המאוחד m ∈ S | לפני: log_2 10,898,616 = 23.38 | אחרי: קטן יותר, בגלל הקירות והחורים | המשמעות: תחום הקואורדינטות קטן | חושב: **S_bounded: 23.3700**\ttable:c0\t| BT5 | המרחב המאוחד m ∈ S | log₂ 10,898,616 = 23.38 | קטן יותר, בגלל הקירות והחורים | תחום הקואורדינט"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_quotes.tsv",
+      "line": 603,
+      "text": "label\tBT6\t1\t[col=מזהה] רכיב מקודד: מעבר בין תאים (j_n → j_n+1) | לפני: log_2 49 = 5.61 | אחרי: log_2 16 = 4.00 | המשמעות: חיסכון של 1.61 ביט בכל מעבר | חושב: אומת\ttable:c0\t| BT6 | מעבר בין תאים (j_n → j_{n+1}) | log₂ 49 = 5.61 | log₂ 16 = 4.00 | חיסכון של 1.61 ביט בכל מעבר | אומת |\tMor:@b41c551cda:u"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_quotes.tsv",
+      "line": 604,
+      "text": "label\tBT7\t1\t[col=מזהה] רכיב מקודד: קפיצה ב־z בהקפאה (232) | אחרי: חיסכון של log_2 7 = 2.81 ביט בכל אחד מ־232 המעברים (Δz = 7k) | המשמעות: תת־הסריג Δz ≡ 0 (mod 7)\ttable:c0\t| BT7 | קפיצה ב־z בהקפאה (232) | ≈ 23.96 | חיסכון של log₂ 7 = 2.81 ביט בכל אחד מ־232 המעברים (Δz = 7k) | תת־הסריג Δz ≡ 0 (mod 7) "
+     }
+    ]
+   }
+  },
+  "F08.a1": {
+   "latex": "\\forall x \\in X, \\forall y_1, y_2 \\in Y : \\big(y_1 = f(x) \\land y_2 = f(x)\\big) \\implies y_1 = y_2",
+   "normalised": "∀x∈X,∀y_1,y_2∈Y:(y_1=f(x)∧y_2=f(x))⇒y_1=y_2",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "y_1=f\\(x\\)|y₁=f\\(x\\)",
+    "family": "F08.a1",
+    "n_lines": 0,
+    "by_file": {},
+    "meaning_ids": {},
+    "examples": []
+   }
+  },
+  "F09.a1": {
+   "latex": "\\delta : S \\times \\Sigma \\to S",
+   "normalised": "δ:S×Σ→S",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "δ(_A)?:[QS]×Σ→[QS]",
+    "family": "F09.a1",
+    "n_lines": 29,
+    "by_file": {
+     "mapping/duplicates/DUPLICATES.md": 5,
+     "mapping/duplicates/tokens_meanings.tsv": 8,
+     "mapping/duplicates/scripts/spec.py": 1,
+     "mapping/duplicates/raw/auto_quotes.tsv": 1,
+     "mapping/duplicates/raw/curated_meanings.tsv": 1,
+     "mapping/duplicates/raw/curated_quotes.tsv": 9,
+     "mapping/duplicates/raw/strong_defs.tsv.gz": 4
+    },
+    "meaning_ids": {
+     "del.automaton": 19,
+     "Q.states": 13,
+     "Sig.alphabet": 11,
+     "D.output": 2,
+     "Gam.out": 2,
+     "__unmatched": 1
+    },
+    "examples": [
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 56,
+      "text": "| 30 | [`δ`](#δ) | אסימון | **5** | δ = כלל המעבר של אוטומט δ: Q×Σ→Q (δ_A); δ = 0 \"שימור במובן הצר\"; δ = הפרש בין רשומות (δg, δs ≡ Δg); δ = מרווח − nominal(פאזת ההתחלה) לקשתות; δ: רכיב הבסיס זוהה (φ⁺ = φ + h mod 7) | לא נמצא |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1753,
+      "text": "- **del.automaton: δ = כלל המעבר של אוטומט δ: Q×Σ→Q (δ_A)**. ‏140 קבצים, 767 שורות, 2026-11-13 עד 2026-12-06, ‏12 שיחות, קול: claude+owner."
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1754,
+      "text": "  - \"***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q).\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 2699,
+      "text": "  - \"***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q).\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 3063,
+      "text": "  - \"***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q).\"  "
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 316,
+      "text": "δ\t5\tdel.automaton\tδ = כלל המעבר של אוטומט δ: Q×Σ→Q (δ_A)\t***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q).\tMor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0006.txt\t20\t2026-12-03"
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 317,
+      "text": "δ\t5\tdel.automaton\tδ = כלל המעבר של אוטומט δ: Q×Σ→Q (δ_A)\t| U11 | **כלל המעבר f או δ:** נוסחה קומפקטית על המצב Q | 2 | U9 |\tMor:Titi:examiner_review/KNOWLEDGE_MAP.md\t77\t2026-11-13..2026-12-04\tsession_01BnjUbKvkPqQYfmpJ9svrXZ;session_01BnjUbLbajrXExtiBTi6Wbd\tclaude\t140\t2026-11-13\t2026-12-06\t12\tcurated"
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 318,
+      "text": "δ\t5\tdel.automaton\tδ = כלל המעבר של אוטומט δ: Q×Σ→Q (δ_A)\t**רכיבי האוטומט (Q, Σ, δ, q_0, F):** הטבלה המלאה, לפי ענף, נמצאת ב־`04_BRANCH_BY_BRANCH.md` §20.4.\tMor:Titi:branch_docs/Mor/admiring-babbage-6frgmj/master_synthesis/MASTER_SYNTHESIS.md\t329\t2026-11-22..2026-12-04\tsession_01BnjUbLbajrXExtiBTi6Wb"
+     }
+    ]
+   }
+  },
+  "F09.a2": {
+   "latex": "s' = \\delta(s, \\sigma)",
+   "normalised": "s'=δ(s,σ)",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "[a-zA-Z]'?(_[a-z]\\+1)?=δ(_A)?\\([a-zA-Z](_[a-z])?,σ",
+    "family": "F01.a2",
+    "n_lines": 37,
+    "by_file": {
+     "mapping/duplicates/DUPLICATES.md": 3,
+     "mapping/duplicates/tokens_meanings.tsv": 10,
+     "mapping/duplicates/scripts/spec.py": 1,
+     "mapping/duplicates/raw/auto_quotes.tsv": 1,
+     "mapping/duplicates/raw/curated_meanings.tsv": 1,
+     "mapping/duplicates/raw/curated_quotes.tsv": 10,
+     "mapping/duplicates/raw/strong_defs.tsv.gz": 11
+    },
+    "meaning_ids": {
+     "sig.input": 20,
+     "q.state": 12,
+     "s.state": 2,
+     "__unmatched": 2
+    },
+    "examples": [
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 87,
+      "text": "| 61 | [`q`](#q) | אסימון | **3** | q = מודולוס (mod q, q > 1); q = מצב אוטומט (q_{n+1} = δ_A(q_n, σ)); q = מספר השבועות השלמים במרווח (⌊h/7⌋) | כן (3 שורות) |"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1136,
+      "text": "  - \"∣ **δ_A, λ_A** ∣ כלל המעבר ופונקציית הפלט של האוטומט, `q_n+1 = δ_A(q_n, σ^A_n)` ו-`s_n+1 = λ_A(q_n, σ^A_n)`. יחד הם הפירוק של Θ ∣ δ, λ ∣ δ: הפרש (δg, δs). λ: משתנה הפולינום האופייני, λ_k = x_k − k ∣\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 2773,
+      "text": "- **q.state: q = מצב אוטומט (q_{n+1} = δ_A(q_n, σ))**. ‏123 קבצים, 478 שורות, 2026-11-18 עד 2026-12-06, ‏8 שיחות, קול: claude."
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 84,
+      "text": "σ\t7\tsig.input\tσ^A_n = קלט הזמן של אוטומט\t| **δ_A, λ_A** | כלל המעבר ופונקציית הפלט של האוטומט, `q_n+1 = δ_A(q_n, σ^A_n)` ו-`s_n+1 = λ_A(q_n, σ^A_n)`. יחד הם הפירוק של Θ | δ, λ | δ: הפרש (δg, δs). λ: משתנה הפולינום האופייני, λ_k = x_k − k |\tmor99:commit 7d6bb1a240:angel33/formal_map/SYSTEM_MAP_FORMAL"
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 86,
+      "text": "σ\t7\tsig.input\tσ^A_n = קלט הזמן של אוטומט\t| **δ_A, λ_A, σ^A_n** | כלל המעבר, פונקציית הפלט וקלט הזמן של אוטומט. q_n+1 = δ_A(q_n, σ^A_n), s_n+1 = λ_A(q_n, σ^A_n). יחד הם פירוק של Γ |\tMor:commit 183396ce0c:robot/06_LAWS_DEFINITIONS_S.md\t170\t2026-12-03..2026-12-03\tsession_01BnjUbLj1j7AaBSRTxw5DYf\tclaude"
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 87,
+      "text": "σ\t7\tsig.input\tσ^A_n = קלט הזמן של אוטומט\t| פירוק אפשרי לאוטומט | q_n+1 = δ_A(q_n, σ^A_n), s_n+1 = λ_A(q_n, σ^A_n), עם q מתאפס ב-A1a |\tMor:commit 183396ce0c:robot/06_LAWS_DEFINITIONS_S.md\t647\t2026-12-03..2026-12-03\tsession_01BnjUbLj1j7AaBSRTxw5DYf\tclaude\t59\t2026-12-02\t2026-12-06\t3\tcurated\tmine (audit"
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 88,
+      "text": "σ\t7\tsig.input\tσ^A_n = קלט הזמן של אוטומט\t…ט הוא s_n+1 = (x_n+1, C_n+1) יחד. הקלט: H_n (1 עד 1,001 רשומות ב-S11) ו-t_n+1, ודרכו φ, h, משבצת, מחלקה, hd_n+1, week, r. פירוק אפשרי לאוטומט: q_n+1 = δ_A(q_n, σ^A_n), s_n+1 = λ_A(q_n, σ^A_n), עם q מתאפס ב-A1a. robot/06_LAWS_DEFINITIONS_S.md:655 | robot/06_L"
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 708,
+      "text": "q\t3\tq.state\tq = מצב אוטומט (q_{n+1} = δ_A(q_n, σ))\t| **M8** | מצב נסתר וזיכרון, בימים | האם F צריכה יותר מהמצב הנוכחי | s(d+h) כפונקציה של s(d) ושל s(d−h′), עבור ההפרשים השכיחים h′. מכונה סופית עם q מצבים, שהקלט שלה הוא מחלקת הפער או היום בשבוע, בחיפוש ממצה עד הגבול החישובי (ק6, Gold 1978). מעבר לגב"
+     }
+    ]
+   }
+  },
+  "F10.a1": {
+   "latex": "\\delta : S \\times \\Sigma \\to \\mathcal{P}(S)",
+   "normalised": "δ:S×Σ→𝒫(S)",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "δ:[QS]×Σ→(P|𝒫)\\([QS]\\)",
+    "family": "F10.a1",
+    "n_lines": 9,
+    "by_file": {
+     "mapping/duplicates/DUPLICATES.md": 3,
+     "mapping/duplicates/tokens_meanings.tsv": 3,
+     "mapping/duplicates/raw/curated_quotes.tsv": 3
+    },
+    "meaning_ids": {
+     "Q.states": 9,
+     "del.automaton": 9,
+     "Sig.alphabet": 9
+    },
+    "examples": [
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1754,
+      "text": "  - \"***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q).\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 2699,
+      "text": "  - \"***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q).\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 3063,
+      "text": "  - \"***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q).\"  "
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 316,
+      "text": "δ\t5\tdel.automaton\tδ = כלל המעבר של אוטומט δ: Q×Σ→Q (δ_A)\t***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q).\tMor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0006.txt\t20\t2026-12-03"
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 654,
+      "text": "Q\t3\tQ.states\tQ = קבוצת מצבי האוטומט (Q × Σ → Q)\t***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q).\tMor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0006.txt\t20\t2026-12-03..2026-12"
+     },
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 836,
+      "text": "Σ\t2\tSig.alphabet\tΣ = אלפבית הקלט של אוטומט (Σ = (φ, h, ...))\t***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q).\tMor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0006.txt\t20\t2026-1"
+     },
+     {
+      "file": "mapping/duplicates/raw/curated_quotes.tsv",
+      "line": 2978,
+      "text": "token\tQ\tQ.states\tQ = קבוצת מצבי האוטומט (Q × Σ → Q)\t***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q).\tMor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0006.txt\t20\t2026-12-03..202"
+     },
+     {
+      "file": "mapping/duplicates/raw/curated_quotes.tsv",
+      "line": 3875,
+      "text": "token\tΣ\tSig.alphabet\tΣ = אלפבית הקלט של אוטומט (Σ = (φ, h, ...))\t***אוטומט דטרמיניסטי הוא δ: Q×Σ → Q. אוטומט לא דטרמיניסטי הוא δ: Q×Σ → P(Q).\tMor:claude/upbeat-archimedes-lhx59l:MOR_complete_export_all_scripts_and_outputs/complete_export/A_conversation_message_by_message/user_messages/0006.txt\t20\t20"
+     }
+    ]
+   }
+  },
+  "F10.a2": {
+   "latex": "P(s' \\mid s) = \\mathbb{P}(S_{t+1} = s' \\mid S_t = s)",
+   "normalised": "P(s'|s)=ℙ(S_t+1=s'|S_t=s)",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "P\\([a-z]'?\\|[a-z]\\)|ℙ\\(",
+    "family": "F10.a2",
+    "n_lines": 0,
+    "by_file": {},
+    "meaning_ids": {},
+    "examples": []
+   }
+  },
+  "F11.a1": {
+   "latex": "y = f(x)",
+   "normalised": "y=f(x)",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "(?<![A-Za-z_])y=f\\(x\\)",
+    "family": "F11.a1",
+    "n_lines": 0,
+    "by_file": {},
+    "meaning_ids": {},
+    "examples": []
+   }
+  },
+  "F12.a1": {
+   "latex": "x_{t+1} = F(x_t, u_t)",
+   "normalised": "x_t+1=F(x_t,u_t)",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "[a-zA-Z𝒳]_?[a-z]\\+1=[A-ZΓΘ][A-Za-z_^]*\\([a-zA-Z]_[a-z],[a-z]_[a-z]",
+    "family": "F01.a1",
+    "n_lines": 341,
+    "by_file": {
+     "mapping/duplicates/DUPLICATES.md": 12,
+     "mapping/duplicates/aliases.tsv": 2,
+     "mapping/duplicates/labels_meanings.tsv": 6,
+     "mapping/duplicates/tokens_meanings.tsv": 14,
+     "mapping/duplicates/scripts/spec.py": 2,
+     "mapping/duplicates/raw/auto_quotes.tsv": 23,
+     "mapping/duplicates/raw/curated_meanings.tsv": 2,
+     "mapping/duplicates/raw/curated_quotes.tsv": 23,
+     "mapping/duplicates/raw/dump2.txt": 5,
+     "mapping/duplicates/raw/strong_defs.tsv.gz": 246,
+     "mapping/duplicates/raw/weak_usage.tsv": 6
+    },
+    "meaning_ids": {
+     "T.operator": 109,
+     "Th.trans": 45,
+     "Gam.trans": 38,
+     "D1.dyn": 25,
+     "Hn.other": 15,
+     "rho.record": 8,
+     "Hn.active": 8,
+     "th.base": 6,
+     "Th.skew": 6,
+     "__unmatched": 5
+    },
+    "examples": [
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 34,
+      "text": "| 8 | [`D1`](#d1) | תווית | **8** | אילוץ נגזר D1 (D1.1–D1.6: תחום לפי מקום k ≤ x; חוק הדינמיקה D1 (≡DN1): s_{n+1} = Γ(H_n, t_{n; החלטה D1: האוכלוסייה היא SYS (2,505 רשומות); סעיף D1 בטבלת \"resolved by approval\" (3.6 mem; D1 = הכרעת v4 \"לא A\" (פסולה); החלטה D1: רזולוציית מחלקות זמן = 22; חוק D1 בטבל"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 41,
+      "text": "| 15 | [`T`](#t) | אסימון | **7** | T = הרכיב החמישי x₅ (עמודת T ב-QWERTY); T = מחזור (FFT T=); T = תחום הזמן / השרשרת שעליה π: T → {S1<…<S11; T = אופרטור מעבר x_{n+1} = T(x_n, u_n); T = שכבת הזמן (≡𝒯): (t_n, φ_n, h_n, hd_n, wee; T = טבלת 1,748 הזוגות; T = קבוצת נקודות (Prop 4 on all of T) | כן (6 ש"
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 656,
+      "text": "- **D1.dyn: חוק הדינמיקה D1 (≡DN1): s_{n+1} = Γ(H_n, t_{n+1}) ∈ Ω**. ‏163 קבצים, 361 שורות, 2026-11-22 עד 2026-12-06, ‏7 שיחות, קול: claude."
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 659,
+      "text": "  - \"Γ   : s_n+1 = Γ(H_n, t_n+1) ∈ Ω_{r(t_n+1)}                 (D1)\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 906,
+      "text": "  - \"∣ **Θ** ∣ **חוק המעבר הלא-ידוע** `s_n+1 = Θ(H_n, t_n+1)` (חוק DN1). בכל מקום במסמך הזה שהיה כתוב Γ או Γ, הכוונה הייתה לזה ∣ §9, §10, §12–§16 ∣\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 910,
+      "text": "  - \"`s_n+1 = Θ(H_n, t_n+1)`, כאשר `s_n+1 ∈ Ω_{r(t_n+1)}`.\"  "
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1079,
+      "text": "- **T.operator: T = אופרטור מעבר x_{n+1} = T(x_n, u_n)**. ‏70 קבצים, 284 שורות, 2026-11-21 עד 2026-12-06, ‏8 שיחות, קול: claude."
+     },
+     {
+      "file": "mapping/duplicates/DUPLICATES.md",
+      "line": 1458,
+      "text": "  - \"`s_n+1 = Γ(H_n, t_n+1)`, כאשר `s_n+1 ∈ Ω_{r(t_n+1)}`.\"  "
+     }
+    ]
+   }
+  },
+  "F13.a1": {
+   "latex": "\\frac{dx}{dt} = f(x(t))",
+   "normalised": "dx/dt=f(x(t))",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "dx/dt|ẋ|d[a-z]/dt",
+    "family": "F02.a1",
+    "n_lines": 0,
+    "by_file": {},
+    "meaning_ids": {},
+    "examples": []
+   }
+  },
+  "F13.a2": {
+   "latex": "x(t_0) = x_0",
+   "normalised": "x(t_0)=x_0",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "x\\(t_0\\)=x_0",
+    "family": "F02.a2",
+    "n_lines": 0,
+    "by_file": {},
+    "meaning_ids": {},
+    "examples": []
+   }
+  },
+  "F14.a1": {
+   "latex": "x_{t+1} = \\arg\\min_{c \\in M_t} \\Phi(c, x_t, t)",
+   "normalised": "x_t+1=argmin_c∈M_tΦ(c,x_t,t)",
+   "exact_hits": 0,
+   "exact_locations": [],
+   "raw_byte_hits": 0,
+   "presence": "לא נמצא",
+   "renamed": {
+    "regex": "argmin",
+    "family": "F03.a1",
+    "n_lines": 15,
+    "by_file": {
+     "mapping/duplicates/tokens_meanings.tsv": 1,
+     "mapping/duplicates/raw/auto_meanings.tsv": 2,
+     "mapping/duplicates/raw/auto_multiplicity.tsv": 1,
+     "mapping/duplicates/raw/auto_quotes.tsv": 3,
+     "mapping/duplicates/raw/curated_quotes.tsv": 1,
+     "mapping/duplicates/raw/strings_scanned.tsv": 1,
+     "mapping/duplicates/raw/strong_defs.tsv.gz": 3,
+     "mapping/duplicates/raw/weak_usage.tsv": 3
+    },
+    "meaning_ids": {
+     "__unmatched": 1
+    },
+    "examples": [
+     {
+      "file": "mapping/duplicates/tokens_meanings.tsv",
+      "line": 1227,
+      "text": "i\t5\tauto.5\tאוטומטי: int np dz argmin argmax\tint(np.argmin(dz))\tMor:Titi:branch_docs/Mor/github-documentation-system-pm8w4q/domain_documentation_K7/work_in_progress/agent_scratch/work/tails.txt:1373\t\t\t\t\t1\t\t\t\tauto (unverified)\tmine (auditor): average-linkage Jaccard>=0.2 over content words of the glos"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_meanings.tsv",
+      "line": 8476,
+      "text": "label\ttie_breaking_rule\t1\t1\t1\tstrong\tindex argmin canonical\targmin_canonical_index_r\tMor:Titi:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/contract_2026/spec_frozen.json:25"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_meanings.tsv",
+      "line": 10912,
+      "text": "token\ti\t5\t1\t4\tstrong\tint np dz argmin argmax\tint(np.argmin(dz))\tMor:Titi:branch_docs/Mor/github-documentation-system-pm8w4q/domain_documentation_K7/work_in_progress/agent_scratch/work/tails.txt:1373"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_multiplicity.tsv",
+      "line": 6613,
+      "text": "label\targmin_canonical_index_r\t0\t0\t0\t0"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_quotes.tsv",
+      "line": 13021,
+      "text": "label\ttie_breaking_rule\t1\t\"argmin_canonical_index_r\"\thead::\t\"tie_breaking_rule\": \"argmin_canonical_index_r\"\tMor:Titi:branch_docs/Mor/fix-dynamic-system-state-1749-lbkkhg/contract_2026/spec_frozen.json\t25\t2026-11-30..2026-12-04\tsession_01BnjUbLbajrXExtiBTi6Wbd;session_01BnjUbMsu3h1kBTY93tgKkc;session"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_quotes.tsv",
+      "line": 16260,
+      "text": "token\ti\t5\tint(np.argmin(dz))\thead:=\ti = int(np.argmin(dz)); P('Min(dz) =', int(dz.min()), 'at step t=%d (ids %d->%d)' % (i, c['s'].id[i], c['s'].id[i + 1]))\tMor:Titi:branch_docs/Mor/github-documentation-system-pm8w4q/domain_documentation_K7/work_in_progress/agent_scratch/work/tails.txt\t1373\t2026-11-"
+     },
+     {
+      "file": "mapping/duplicates/raw/auto_quotes.tsv",
+      "line": 16262,
+      "text": "token\ti\t5\tint(np.argmin(c['r']))\thead:=\ti = int(np.argmin(c['r'])); P('row with minimal colex rank: id', int(c['s'].id[i]), 'x', X[i].tolist(), 'Abc', int(c['A'][i]), 'rank', int(c['r'][i]), 'z', int(c['z'][i]))\tMor:Titi:branch_docs/Mor/github-documentation-system-pm8w4q/domain_documentation_K7/work"
+     },
+     {
+      "file": "mapping/duplicates/raw/curated_quotes.tsv",
+      "line": 1477,
+      "text": "label\tL1\t__unmatched\t\td = L1[o[-1]].astype(float); d[used] = np.inf; j = int(np.argmin(d))\tMor:Titi:MOR_complete_export_all_scripts_and_outputs.zip :: complete_export/A_conversation_message_by_message/shell_commands/00052.sh\t50\t2026-11-14..2026-12-04\tsession_01BnjUbKvkPqQYfmpJ9svrXZ;session_01BnjUbL"
+     }
+    ]
+   }
+  }
+ },
+ "tokens": {
+  "F": {
+   "status": "נמצא בשכבה האוטומטית בלבד",
+   "lookup": "F",
+   "match": "exact",
+   "n_auto_clusters": 5
+  },
+  "K": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "K",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "K.cmax",
+     "meaning": "K = הערך המקסימלי של C במשטר (K_r)",
+     "n_lines": 40640,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "K.set",
+     "meaning": "K = [7] (קבוצת ערכי C)",
+     "n_lines": 253,
+     "kind": "token"
+    }
+   ]
+  },
+  "M_t": {
+   "status": "נמצא בשכבה האוטומטית בלבד",
+   "lookup": "M",
+   "match": "base symbol",
+   "n_auto_clusters": 14
+  },
+  "P": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "P",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "P.polytope",
+     "meaning": "P = {x∈ℝ^6: x1≥1, x(k+1)−x(k)≥1, x6≤37} (פוליטופ, P∩ℤ^6 = Δ)",
+     "n_lines": 3766,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "P.prob",
+     "meaning": "P = הסתברות P(·)",
+     "n_lines": 68,
+     "kind": "token"
+    }
+   ]
+  },
+  "S": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "S",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "S.image",
+     "meaning": "S = Φ(D) = P_128 ∩ Λ: מרחב המצבים בתוך Q (10,898,616 נקודות)",
+     "n_lines": 7299,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "S.composition",
+     "meaning": "S = ההרכב (composition) של 31 ל-7 חלקים (G − S = (0,1,1,1,1,1,0))",
+     "n_lines": 5273,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "S.sym",
+     "meaning": "S = חבורת תמורות S_7/S_8",
+     "n_lines": 285,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "S.sort",
+     "meaning": "S = sort(A ∪ {c}) (הגדרה ב-FINDINGS)",
+     "n_lines": 238,
+     "kind": "token"
+    }
+   ]
+  },
+  "S_t": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "S",
+   "match": "base symbol",
+   "meanings": [
+    {
+     "meaning_id": "S.image",
+     "meaning": "S = Φ(D) = P_128 ∩ Λ: מרחב המצבים בתוך Q (10,898,616 נקודות)",
+     "n_lines": 7299,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "S.composition",
+     "meaning": "S = ההרכב (composition) של 31 ל-7 חלקים (G − S = (0,1,1,1,1,1,0))",
+     "n_lines": 5273,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "S.sym",
+     "meaning": "S = חבורת תמורות S_7/S_8",
+     "n_lines": 285,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "S.sort",
+     "meaning": "S = sort(A ∪ {c}) (הגדרה ב-FINDINGS)",
+     "n_lines": 238,
+     "kind": "token"
+    }
+   ]
+  },
+  "S_{t+1}": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "S",
+   "match": "base symbol",
+   "meanings": [
+    {
+     "meaning_id": "S.image",
+     "meaning": "S = Φ(D) = P_128 ∩ Λ: מרחב המצבים בתוך Q (10,898,616 נקודות)",
+     "n_lines": 7299,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "S.composition",
+     "meaning": "S = ההרכב (composition) של 31 ל-7 חלקים (G − S = (0,1,1,1,1,1,0))",
+     "n_lines": 5273,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "S.sym",
+     "meaning": "S = חבורת תמורות S_7/S_8",
+     "n_lines": 285,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "S.sort",
+     "meaning": "S = sort(A ∪ {c}) (הגדרה ב-FINDINGS)",
+     "n_lines": 238,
+     "kind": "token"
+    }
+   ]
+  },
+  "X": {
+   "status": "נמצא בשכבה האוטומטית בלבד",
+   "lookup": "X",
+   "match": "exact",
+   "n_auto_clusters": 12
+  },
+  "Y": {
+   "status": "נמצא בשכבה האוטומטית בלבד",
+   "lookup": "Y",
+   "match": "exact",
+   "n_auto_clusters": 5
+  },
+  "c": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "c",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "c.abc",
+     "meaning": "c = C באות קטנה (Abc)",
+     "n_lines": 4043,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "c.class",
+     "meaning": "c_n = מחלקה / הקשר",
+     "n_lines": 717,
+     "kind": "token"
+    }
+   ]
+  },
+  "f": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "f",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "f.fibre",
+     "meaning": "f = גודל הסיב (fibre size) של Φ, 1..7",
+     "n_lines": 3277,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "f.freq",
+     "meaning": "f = תדר (FFT f=)",
+     "n_lines": 1851,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "f.map",
+     "meaning": "f = העתקה/פונקציית מעבר על z או x (f(z), f חח\"ע)",
+     "n_lines": 1835,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "f.Fvec",
+     "meaning": "f-וקטור של פוליטופ",
+     "n_lines": 731,
+     "kind": "token"
+    }
+   ]
+  },
+  "g": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "g",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "g.gapvec",
+     "meaning": "g = וקטור הפערים של x בלבד, g ∈ ℤ^7",
+     "n_lines": 1484,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "g.group",
+     "meaning": "g = איבר חבורה (g ∈ S_7 ∪ {R^k} ∪ D_37, g·x_t)",
+     "n_lines": 982,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "g.affine",
+     "meaning": "g = העתקה אפינית (g(S) = S)",
+     "n_lines": 46,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "g.weekmap",
+     "meaning": "g = מפת השבוע (week map g)",
+     "n_lines": 6,
+     "kind": "token"
+    }
+   ]
+  },
+  "g_1": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "g",
+   "match": "base symbol",
+   "meanings": [
+    {
+     "meaning_id": "g.gapvec",
+     "meaning": "g = וקטור הפערים של x בלבד, g ∈ ℤ^7",
+     "n_lines": 1484,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "g.group",
+     "meaning": "g = איבר חבורה (g ∈ S_7 ∪ {R^k} ∪ D_37, g·x_t)",
+     "n_lines": 982,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "g.affine",
+     "meaning": "g = העתקה אפינית (g(S) = S)",
+     "n_lines": 46,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "g.weekmap",
+     "meaning": "g = מפת השבוע (week map g)",
+     "n_lines": 6,
+     "kind": "token"
+    }
+   ]
+  },
+  "g_2": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "g",
+   "match": "base symbol",
+   "meanings": [
+    {
+     "meaning_id": "g.gapvec",
+     "meaning": "g = וקטור הפערים של x בלבד, g ∈ ℤ^7",
+     "n_lines": 1484,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "g.group",
+     "meaning": "g = איבר חבורה (g ∈ S_7 ∪ {R^k} ∪ D_37, g·x_t)",
+     "n_lines": 982,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "g.affine",
+     "meaning": "g = העתקה אפינית (g(S) = S)",
+     "n_lines": 46,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "g.weekmap",
+     "meaning": "g = מפת השבוע (week map g)",
+     "n_lines": 6,
+     "kind": "token"
+    }
+   ]
+  },
+  "s": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "s",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "s.slack",
+     "meaning": "s = וקטור ה-slack/מרווחים של x: s_0 = x_1−1 ..., Σs = 31",
+     "n_lines": 3045,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "s.state",
+     "meaning": "s = המצב s_n = (x_n, C_n) (הגדרה 1.2)",
+     "n_lines": 1026,
+     "kind": "token"
+    }
+   ]
+  },
+  "s'": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "s",
+   "match": "base symbol",
+   "meanings": [
+    {
+     "meaning_id": "s.slack",
+     "meaning": "s = וקטור ה-slack/מרווחים של x: s_0 = x_1−1 ..., Σs = 31",
+     "n_lines": 3045,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "s.state",
+     "meaning": "s = המצב s_n = (x_n, C_n) (הגדרה 1.2)",
+     "n_lines": 1026,
+     "kind": "token"
+    }
+   ]
+  },
+  "s_t": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "s",
+   "match": "base symbol",
+   "meanings": [
+    {
+     "meaning_id": "s.slack",
+     "meaning": "s = וקטור ה-slack/מרווחים של x: s_0 = x_1−1 ..., Σs = 31",
+     "n_lines": 3045,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "s.state",
+     "meaning": "s = המצב s_n = (x_n, C_n) (הגדרה 1.2)",
+     "n_lines": 1026,
+     "kind": "token"
+    }
+   ]
+  },
+  "s_{t+1}": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "s",
+   "match": "base symbol",
+   "meanings": [
+    {
+     "meaning_id": "s.slack",
+     "meaning": "s = וקטור ה-slack/מרווחים של x: s_0 = x_1−1 ..., Σs = 31",
+     "n_lines": 3045,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "s.state",
+     "meaning": "s = המצב s_n = (x_n, C_n) (הגדרה 1.2)",
+     "n_lines": 1026,
+     "kind": "token"
+    }
+   ]
+  },
+  "t": {
+   "status": "נמצא בשכבה האוטומטית בלבד",
+   "lookup": "t",
+   "match": "exact",
+   "n_auto_clusters": 15
+  },
+  "t_0": {
+   "status": "נמצא בשכבה האוטומטית בלבד",
+   "lookup": "t",
+   "match": "base symbol",
+   "n_auto_clusters": 15
+  },
+  "u_t": {
+   "status": "נמצא בשכבה האוטומטית בלבד",
+   "lookup": "u",
+   "match": "base symbol",
+   "n_auto_clusters": 7
+  },
+  "x": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "x",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "x.chain",
+     "meaning": "x = השישייה הממוינת מ-Q,W,E,R,T,Y (x_1<…<x_6)",
+     "n_lines": 10623,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "x.poly",
+     "meaning": "x = משתנה פולינום (x⁴(x²+..), char.poly x)",
+     "n_lines": 1102,
+     "kind": "token"
+    }
+   ]
+  },
+  "x_0": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "x",
+   "match": "base symbol",
+   "meanings": [
+    {
+     "meaning_id": "x.chain",
+     "meaning": "x = השישייה הממוינת מ-Q,W,E,R,T,Y (x_1<…<x_6)",
+     "n_lines": 10623,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "x.poly",
+     "meaning": "x = משתנה פולינום (x⁴(x²+..), char.poly x)",
+     "n_lines": 1102,
+     "kind": "token"
+    }
+   ]
+  },
+  "x_t": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "x",
+   "match": "base symbol",
+   "meanings": [
+    {
+     "meaning_id": "x.chain",
+     "meaning": "x = השישייה הממוינת מ-Q,W,E,R,T,Y (x_1<…<x_6)",
+     "n_lines": 10623,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "x.poly",
+     "meaning": "x = משתנה פולינום (x⁴(x²+..), char.poly x)",
+     "n_lines": 1102,
+     "kind": "token"
+    }
+   ]
+  },
+  "x_{t+1}": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "x",
+   "match": "base symbol",
+   "meanings": [
+    {
+     "meaning_id": "x.chain",
+     "meaning": "x = השישייה הממוינת מ-Q,W,E,R,T,Y (x_1<…<x_6)",
+     "n_lines": 10623,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "x.poly",
+     "meaning": "x = משתנה פולינום (x⁴(x²+..), char.poly x)",
+     "n_lines": 1102,
+     "kind": "token"
+    }
+   ]
+  },
+  "y": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "y",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "y.x6",
+     "meaning": "y/Y = הרכיב השישי x₆ (עמודת Y)",
+     "n_lines": 4412,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "y.sorted",
+     "meaning": "y = sort(x ∪ {C}) מולטי-קבוצה בת 7",
+     "n_lines": 1757,
+     "kind": "token"
+    }
+   ]
+  },
+  "y_1": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "y",
+   "match": "base symbol",
+   "meanings": [
+    {
+     "meaning_id": "y.x6",
+     "meaning": "y/Y = הרכיב השישי x₆ (עמודת Y)",
+     "n_lines": 4412,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "y.sorted",
+     "meaning": "y = sort(x ∪ {C}) מולטי-קבוצה בת 7",
+     "n_lines": 1757,
+     "kind": "token"
+    }
+   ]
+  },
+  "y_2": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "y",
+   "match": "base symbol",
+   "meanings": [
+    {
+     "meaning_id": "y.x6",
+     "meaning": "y/Y = הרכיב השישי x₆ (עמודת Y)",
+     "n_lines": 4412,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "y.sorted",
+     "meaning": "y = sort(x ∪ {C}) מולטי-קבוצה בת 7",
+     "n_lines": 1757,
+     "kind": "token"
+    }
+   ]
+  },
+  "Δ": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "Δ",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "Del.simplex6",
+     "meaning": "Δ = קבוצת השישיות הממוינות מתוך [37] (|Δ| = 2,324,784), סימפלקס",
+     "n_lines": 15063,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "Del.diff",
+     "meaning": "Δ = הפרש בין רשומה n+1 ל-n (Δx, Δz, ΔC, Δg)",
+     "n_lines": 3206,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "Del.gap",
+     "meaning": "Δ = מרווח ימים (Δ ≥ 7, Δ_{t+1})",
+     "n_lines": 655,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "Del.mod",
+     "meaning": "Δ ≡ 0 (mod q) — שימור מודולרי",
+     "n_lines": 28,
+     "kind": "token"
+    }
+   ]
+  },
+  "Σ": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "Σ",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "Sig.sum",
+     "meaning": "Σ = סכום (Σx, Σs = 31)",
+     "n_lines": 9833,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "Sig.alphabet",
+     "meaning": "Σ = אלפבית הקלט של אוטומט (Σ = (φ, h, ...))",
+     "n_lines": 323,
+     "kind": "token"
+    }
+   ]
+  },
+  "Φ": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "Φ",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "Phi.merge_m",
+     "meaning": "Φ: (x,C) ↦ m ∈ 36Δ_7 (\"המיזוג\", וקטור הפערים של y)",
+     "n_lines": 4095,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "Phi.potential",
+     "meaning": "Φ(Abc) = פונקציית הפוטנציאל הקומבינטורי/המבני",
+     "n_lines": 353,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "Phi.merge_y",
+     "meaning": "Φ: (x,C) ↦ y = sort(x ∪ {C}) (קודומיין y, מטריקת L1)",
+     "n_lines": 50,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "Phi.filters",
+     "meaning": "Φ_Axiomatic / Φ_Total: פרדיקטי סינון",
+     "n_lines": 19,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "Phi.contract",
+     "meaning": "Φ: Ω → Q × {..}, (s,C) ↦ (m, j)",
+     "n_lines": 19,
+     "kind": "token"
+    }
+   ]
+  },
+  "δ": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "δ",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "del.automaton",
+     "meaning": "δ = כלל המעבר של אוטומט δ: Q×Σ→Q (δ_A)",
+     "n_lines": 767,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "del.conserv",
+     "meaning": "δ = 0 \"שימור במובן הצר\"",
+     "n_lines": 191,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "del.diff",
+     "meaning": "δ = הפרש בין רשומות (δg, δs ≡ Δg)",
+     "n_lines": 40,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "del.arc",
+     "meaning": "δ = מרווח − nominal(פאזת ההתחלה) לקשתות",
+     "n_lines": 30,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "del.base",
+     "meaning": "δ: רכיב הבסיס זוהה (φ⁺ = φ + h mod 7)",
+     "n_lines": 5,
+     "kind": "token"
+    }
+   ]
+  },
+  "σ": {
+   "status": "נמצא בשכבה המאומתת",
+   "lookup": "σ",
+   "match": "exact",
+   "meanings": [
+    {
+     "meaning_id": "sig.std",
+     "meaning": "σ = סטיית תקן",
+     "n_lines": 298,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "sig.perm",
+     "meaning": "σ = תמורה (σ = id, σ = (..))",
+     "n_lines": 173,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "sig.singular",
+     "meaning": "σ(A_j) = ערכים סינגולריים",
+     "n_lines": 157,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "sig.input",
+     "meaning": "σ^A_n = קלט הזמן של אוטומט",
+     "n_lines": 152,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "sig.reflect",
+     "meaning": "σ(h) = 7 − h שיקוף על מרווחי הימים",
+     "n_lines": 99,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "sig.scoring",
+     "meaning": "σ: עשר פונקציות ניקוד",
+     "n_lines": 4,
+     "kind": "token"
+    },
+    {
+     "meaning_id": "sig.commute",
+     "meaning": "σ∘f = f∘σ (סימטריה)",
+     "n_lines": 2,
+     "kind": "token"
+    }
+   ]
+  },
+  "ℙ": {
+   "status": "לא מסווג",
+   "lookup": [
+    "ℙ"
+   ],
+   "scanned_lines": {
+    "ℙ": null
+   }
+  },
+  "𝒫": {
+   "status": "לא מסווג",
+   "lookup": [
+    "𝒫"
+   ],
+   "scanned_lines": {
+    "𝒫": 2
+   }
+  }
+ }
+}
