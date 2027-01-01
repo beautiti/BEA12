@@ -1,0 +1,16 @@
+NC01  PASS  vertex 0 replaced by (1,1,1,1,1,1,1,29), a point of S that is not a vertex -> verify_independent exit 1, failed checks ['Q05', 'Q07', 'Q09', 'Q10', 'Q12', 'Q13', 'Q14', 'Q15', 'Q19', 'Q20', 'Q21']
+NC02  PASS  last inequality deleted (with its label and incidence row) -> verify_independent exit 1, failed checks ['Q01', 'Q02', 'Q05', 'Q06', 'Q10', 'Q12', 'Q13', 'Q14', 'Q15', 'Q18', 'Q19', 'Q20']
+NC03  PASS  redundant inequality m0 <= 7 added -> verify_independent exit 1, failed checks ['Q01', 'Q02', 'Q06', 'Q14']
+NC04  PASS  right-hand side of inequality 5 increased by 1 -> verify_independent exit 1, failed checks ['Q02', 'Q06', 'Q07', 'Q10', 'Q12', 'Q14', 'Q15', 'Q19']
+NC05  PASS  one edge removed -> verify_independent exit 1, failed checks ['Q01', 'Q13']
+NC06  PASS  edge [0, 78] replaced by a non-edge -> verify_independent exit 1, failed checks ['Q13']
+NC07  PASS  one simplex removed from the triangulation -> verify_independent exit 1, failed checks ['Q01', 'Q09', 'Q10', 'Q12', 'Q19', 'Q20', 'Q21']
+NC08  PASS  claimed lattice_points + 1 -> verify_independent exit 1, failed checks ['Q17']
+NC09  PASS  claimed h*: h*_7 - 1 and h*_6 + 1 (sum unchanged) -> verify_independent exit 1, failed checks ['Q20']
+NC10  PASS  characterization k_range [1, 7] instead of [1, 6] -> verify_independent exit 1, failed checks ['Q03', 'Q19']
+NC11  PASS  claimed f_vector f3 + 1 -> verify_independent exit 1, failed checks ['Q14']
+NC12  PASS  claimed normalized_volume + 1 -> verify_independent exit 1, failed checks ['Q09']
+EN1   PASS  lrsgmp on the 127 rows without row 0 (m0 >= 0): 22 vertices, 45 rays -> comparison with the 79 certificate vertices fails as it must
+EN2   PASS  scdd_gmp on the 78 vertices without vertex 0: 129 inequalities -> comparison with the 128 certificate inequalities fails as it must
+EN3   PASS  Normaliz -B with vertex 0 replaced by (1,1,1,1,1,1,1): 129 hyperplanes, volume 33498489714 -> both comparisons fail as they must
+TOTAL: 15 corruptions, 15 rejected, 0 NOT rejected

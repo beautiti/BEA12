@@ -1,0 +1,1422 @@
+##### 12c596a1 2026-12-01 unified_units/10_REPEATS_CALENDAR_DECIDABILITY.md  (-1 +2)  [10: heb_day k=13 proof verified]
+    @@ -30 +30,2 @@
+    | B_metonic_year | 143 | **UNSAT** (11s) | [-בבדיקה / לא נבדקה-]{+אומתה |+}
+    {+| B_heb_day | 196 | **UNSAT** (108s) | אומתה+} |
+##### 565bf272 2026-12-01 unified_units/06_GAP_INDEX_PACKAGE.md  (-2 +2)  [Terminology: replace prediction wording with deterministic terms in 06]
+    @@ -816,2 +816,2 @@
+    - **מחלקות (φ, Δ):** 1 [-feasible, ניבוי של צעד אחד, 0 נכונים.-]{+feasible. בצעד אחד מצעדי היתר, הכלל שהותאם נותן הכרעה יחידה, והיא אינה תואמת לנתונים.+}
+    - **‏(φ, Δ, חודש עברי):** ‏4 acyclic, ‏1 feasible ו־2 infeasible. [-ניבוי של צעד אחד, 0 נכונים.-]{+בצעד אחד מצעדי היתר, הכלל שהותאם נותן הכרעה יחידה, והיא אינה תואמת לנתונים.+}
+##### 565bf272 2026-12-01 unified_units/07_T4_T1B_RERUN_AND_CHECKS.md  (-1 +1)  [Terminology: replace prediction wording with deterministic terms in 06]
+    @@ -20 +20 @@
+    - **איפה הם כן פועלים:** רק [-בניבוי פלט שאינו ידוע-]{+בצעד שבו הפלט אינו נתון+} (צעד 1749). שם הם [-מגבילים-]{+מצמצמים+} את {+קבוצת ערכי+} C {+האפשריים+} בהינתן x_{1749}. בלי x_{1749}, ‏R ≥ C אינו נבדק.
+##### 565bf272 2026-12-01 unified_units/10_REPEATS_CALENDAR_DECIDABILITY.md  (-1 +1)  [Terminology: replace prediction wording with deterministic terms in 06]
+    @@ -67 +67 @@
+    - [-**מכונה שמנבאת-]{+**מתמר (מכונת Mealy) שהפלט שלו כולל+} גם את [-x:** לא-]{+x,** ולא+} רק את C.
+##### 565bf272 2026-12-01 unified_units/REPEATS/build10.py  (-1 +1)  [Terminology: replace prediction wording with deterministic terms in 06]
+    @@ -73 +73 @@ P('- **‏k = 14..26 במכונת Mealy על C:** עד הגבול הזה מכו
+    P('- [-**מכונה שמנבאת-]{+**מתמר (מכונת Mealy) שהפלט שלו כולל+} גם את [-x:** לא-]{+x,** ולא+} רק את C.')
+##### 59899405 2026-12-01 unified_units/10_REPEATS_CALENDAR_DECIDABILITY.md  (-5 +5)  [10: proof-status column fixed]
+    @@ -25,5 +25,5 @@
+    | B_leap | 37 | **UNSAT** (11s) | [-בבדיקה / לא נבדקה-]{+אומתה+} |
+    | B_year_kind | 47 | **UNSAT** (25s) | [-בבדיקה / לא נבדקה-]{+אומתה+} |
+    | B_rosh_hashana_weekday | 59 | **UNSAT** (11s) | [-בבדיקה / לא נבדקה-]{+אומתה+} |
+    | B_year_length | 77 | **UNSAT** (9s) | [-בבדיקה / לא נבדקה-]{+אומתה+} |
+    | B_heb_month_no(Nisan=1) | 101 | **UNSAT** (11s) | [-בבדיקה / לא נבדקה-]{+אומתה+} |
+##### 59899405 2026-12-01 unified_units/REPEATS/build10.py  (-1 +1)  [10: proof-status column fixed]
+    @@ -34 +34 @@ for l in cal:
+            p,s,r,t=m.groups(); v='אומתה' if re.search(re.escape('== [-k13_'+p+'_v2')+r'.*\n.*VERIFIED',chk)-]{+k13_'+p+'_v2')+r'[^=]*VERIFIED',chk)+} else 'בבדיקה / לא נבדקה'
+##### d47abe2a 2026-11-30 unified_units/05_UNIT_MAP_ALL_INFORMATION.md  (-7 +7)  [09: colex vs lex and D vs S space check; correct labels in 05]
+    @@ -42 +42 @@
+    | K2 | K | הגדרה | אילוץ אינו מייצר מעבר ואינו בוחר ערך. הוא חותך מצבים לא חוקיים ומגדיר את P_bounded | B14, ‏C-סעיף 2 | ‏P_bounded: ‏10,841,258 {+[לא שוחזר, ראו 09]+} נקודות [חושב] |
+    @@ -179 +179 @@
+    | T2 | T | שיטה | צעד 1: חיתוך מוקדם ל־S_bounded: חסמים, 5 ערכים, ‏D₄–D₆, ‏E3, ‏E5 ⇒ בסיס קטן יותר | W3 | ‏10,841,258 {+[לא שוחזר, ראו 09]+} [חושב] |
+    @@ -343 +343 @@
+    | X9 | g: (m_n, c_n, cls_{n+1}) ↦ m_{n+1} | בחירה מתוך 𝒞_{n+1} | בחירה מותנית לוח. לא מרקובית קצרה, ולא פונקציה של id mod q (F3–F5) | תחום הבחירה: S_bounded, ובתת־הסריג Δz ≡ 0 (mod 7) ב־232 המקרים של ΔC = 0 | ‏S_bounded: ‏10,841,258 {+[לא שוחזר, ראו 09]+} נקודות |
+    @@ -350 +350 @@
+    | X12 | זוגות Δ × {1..7} | 16,273,488 | 16,220,260 (לפני E3 על R ∈ {4, 5}) | 53,228 זוגות, ועוד הזוגות שבהם C > R | **אומת.** {+‏E3 לבד: ‏16,263,286. ‏E3+} עם [-E3: ‏16,211,398.-]{+חסמי התאים ו־5 ערכי החורים: ‏16,211,398, והתמונה שלהם ב־S היא 10,855,528 (מסמך 09).+} עם E2: ‏16,197,128 |
+    @@ -407 +407 @@
+    | Y13 | G | g פועל רק על 𝒞_{n+1}^bounded ⊆ S_bounded, שמקיימת את החסמים, את החורים ואת Θ. לא על כל S (10,898,616) | ‏S_bounded: ‏10,841,258 {+[לא שוחזר, ראו 09]+} |
+    @@ -462 +462 @@
+    | DM3 | G/B | **צמצום מרחב ההכרעה:** 𝒞_{n+1}^bounded, תחת החסמים, 5 החורים, ‏Θ ו־j ≤ 3. ב־294 נקודות השפה אין הכרעת סיב | ‏S_bounded: ‏10,841,258 {+[לא שוחזר, ראו 09]+} |
+    @@ -600 +600 @@
+    | AL0b | 0 | **‏(x, C):** ‏C ≤ R (E3), ‏j = #{x_i < C} ∈ {0..3}, ‏z = 7·rank + (C − 1), ‏m = Φ(x, C) | עם E3: ‏16,211,398 זוגות; ‏S_bounded: ‏10,841,258 {+[לא שוחזר, ראו 09]+} (כולל E2) |
+##### 8656e54b 2026-11-30 unified_units/05_UNIT_MAP_ALL_INFORMATION.md  (-1 +1)  [05: fix unit count (166)]
+    @@ -296 +296 @@
+    **ספירה:** [-156-]{+166+} יחידות. [-129-]{+139+} מהטקסט של הסוקר ומההודעה האחרונה, ו־27 מההודעות הקודמות (U).
+##### 72e354e9 2026-11-14 investigation7/s_lib.py  (-3 +13)  [Investigation 7: aggregation, validation (item 8), confirmation (item ]
+    @@ -102,0 +103,10 @@ def lcomb_vec(a, b): return LF(a) - LF(b) - LF(a - b)
+    {+_MSET = {}+}
+    {+def lmultiset(m, asize):+}
+    {+    """log2 C(m + asize - 1, asize - 1) for an array m, exact up to float rounding: cumulative table per alphabet size"""+}
+    {+    m = np.asarray(m, dtype=np.int64)+}
+    {+    if asize - 1 + int(m.max(initial=0)) < len(_LF): return _LF[m + asize - 1] - _LF[asize - 1] - _LF[m]+}
+    {+    T = _MSET.get(asize)+}
+    {+    if T is None or len(T) <= int(m.max(initial=0)):+}
+    {+        top = max(int(m.max(initial=0)), 5000) + 1; i = np.arange(1, top, dtype=float)+}
+    {+        T = np.concatenate([[0.0], np.cumsum(np.log2((asize - 1 + i) / i))]); _MSET[asize] = T+}
+    {+    return T[m]+}
+    @@ -111 +121 @@ def code_lengths(vals, ctx, asize, warm=0):
+        if asize * G <= [-50_000_000:-]{+max(1_000_000, 20 * len(v)):+}
+    @@ -117 +127 @@ def code_lengths(vals, ctx, asize, warm=0):
+        Lenum = w0 + [-float((LF(mg + asize - 1) - LF(np.full(G, asize - 1)) - LF(mg)).sum())-]{+float(lmultiset(mg, asize).sum())+} + float(LF(mg).sum()) - within
+    @@ -132 +142 @@ def enum_code_counts(cnt, asize):
+        m = int(np.sum(cnt)); return [-lcomb(m + asize - 1, asize - 1)-]{+float(lmultiset(np.array([m]), asize)[0])+} + float(LF(m)) - float(LF(np.asarray(cnt)).sum())
+##### 4fb92e0b 2026-11-14 investigation6/results/S11_stage3_time.txt  (-4 +0)  [Investigation 6: snapshot of in-progress outputs (runs still active; w]
+    @@ -1,4 +0,0 @@
+    
+    [-real	24m54.974s-]
+    [-user	25m58.624s-]
+    [-sys	0m1.582s-]
+##### 61ac2c46 2026-11-14 examiner_review/WORK_PROTOCOL_TIME.md  (-2 +11)  [Investigation 6: regime-conditioned references for the full file, prot]
+    @@ -194,2 +194,11 @@
+    ## שינויים [-(ריק-]{+(נרשמו במהלך הביצוע)+}
+    
+    {+| # | שינוי | הסיבה |+}
+    {+|---|---|---|+}
+    {+| 1 | **סדר המספרים ברשומה.** בכל הקובץ נמצאה שורה אחת שבה המספרים לא היו בסדר עולה, והיא מוינה. | רשומה היא קבוצה של שישה מספרים, ולסדר שלהם בקובץ אין משמעות. מספר השורות שמוינו מופיע בפלט של שלב 0. |+}
+    {+| 2 | **בכל הקובץ, נקודת הייחוס נלקחת בתוך כל תקופת מרחב.** זה חל על שלבים 2, 3, `4.2`, `6.1` ו־`7.1`. תקופות המרחב נמצאו+} בשלב [-זה)-]{+`1.6`. | בלי השינוי, החלפת המרחב (למשל Abc עד 49 בתקופות המוקדמות) נזקפה לזכות כללי זמן כמו זיכרון ולוח שנה. זה מידע טריוויאלי על התקופה, והוא נמדד בנפרד בבדיקה `2.10`. |+}
+    {+| 3 | **מילים אסורות (`4.2`): נקודת הייחוס היא קוד מותנה בזיכרון,** ולא חלוקה אחידה על \|A\|^k מילים. | בהיטל בינארי דליל חסרות מילים רבות רק בגלל ההרכב, ולא בגלל הזמן. הקוד המותנה מנצל מילה אסורה בדיוק, ומשווה אותו לקוד בלי זמן של אותם ערכים. |+}
+    {+| 4 | **מחלקה `2.7` (אוטומטית):** מחושב רק חסם תחתון על מספר המצבים. | זיהוי מדויק של אוטומט מינימלי הוא בעיה קשה מבחינה חישובית (NP). כשהחסם לא שולל, המחלקה מסומנת "לא הוכרע". |+}
+    {+| 5 | **מכונת Mealy:** שני מצבים לכל היטל. שלושה מצבים רק בהיטלים בינאריים, עם קלט המשבצת. | מספר המכונות גדל מעריכית: עם שלושה מצבים וארבעה סמלי קלט יש יותר מחצי מיליון מכונות. |+}
+    {+| 6 | **ניתוח מושגים פורמלי:** הנחות של תכונה אחת או שתיים בלבד. | הבסיס המלא אקספוננציאלי במספר התכונות. |+}
+    {+| 7 | **שלב 5 רק על מרחב של `37` מספרים** (S11). | `AGL(1,37)` ווקטור שייכות באורך שלושים ושבע מוגדרים רק שם. |+}
+##### 61ac2c46 2026-11-14 investigation6/results/FULL_stage67_output.txt  (-2 +2)  [Investigation 6: regime-conditioned references for the full file, prot]
+    @@ -7,2 +7,2 @@ S6_1_top_implications = <list with 25 entries>
+    S6_1_max_raw_gain_3dp = [-42.887-]{+12.000+}
+    S6_1_max_raw_gain = [-42.88711455720185-]{+12.0+}
+##### 61ac2c46 2026-11-14 investigation6/t_stage2.py  (-10 +22)  [Investigation 6: regime-conditioned references for the full file, prot]
+    @@ -131,2 +131,11 @@ def work(args):
+        name, v, asize, data, C, [-regimes-]{+regimes, reg+} = args
+        n = len(v);[-base = baseline(v, asize);-] res = {}; tried = collections.Counter()
+        {+gbase = baseline(v, asize)+}
+    {+    nreg = int(reg.max()) + 1+}
+    {+    # FULL: the reference is the time-free code inside each space regime, so that a rule is credited only with what it+}
+    {+    # adds beyond the (trivial) change of space; every context is combined with the regime id. S11: one regime.+}
+    {+    if nreg > 1:+}
+    {+        Lc, Le = code_lengths(v, reg, asize); base = min(Lc, Le)+}
+    {+    else: base = gbase+}
+    {+    def rg_(v_, ctx, asize_, warm=0, base=None):+}
+    {+        return rule_gain(v_, ctx * nreg + reg if nreg > 1 else ctx, asize_, warm=warm, base=base)+}
+    @@ -140,2 +149,2 @@ def work(args):
+            for rule, ctx in periodic_family(c, pmax): rec(f"2.2_periodic_{clk}", rule, [-rule_gain(v,-]{+rg_(v,+} ctx, asize, base=base)[0])
+            for rule, ctx in crt_family(c, pmax): rec(f"2.4_crt_{clk}", rule, [-rule_gain(v,-]{+rg_(v,+} ctx, asize, base=base)[0])
+    @@ -147 +156 @@ def work(args):
+        for rule, ctx in week_slot_family(C, W // 2): rec("2.2_periodic_c3", rule, [-rule_gain(v,-]{+rg_(v,+} ctx, asize, base=base)[0])
+    @@ -161 +170 @@ def work(args):
+        for rule, ctx in rotation_family(C["c1_day"]): rec("2.6_rotation_c4", rule, [-rule_gain(v,-]{+rg_(v,+} ctx, asize, base=base)[0])
+    @@ -180 +189 @@ def work(args):
+        for rule, ctx in calendar_family(data, C): rec("2.9_calendar_c5", rule, [-rule_gain(v,-]{+rg_(v,+} ctx, asize, base=base)[0])
+    @@ -185 +194 @@ def work(args):
+            rec("2.10_regimes", rname, [-base-]{+gbase+} - cost)
+    @@ -187 +196 @@ def work(args):
+        return name, dict(alphabet=asize, baseline_bits_3dp=f3(base), {+global_baseline_bits_3dp=f3(gbase), regimes_in_reference=nreg,+} classes=res, rules_tried=dict(tried))
+    @@ -201 +210,4 @@ if __name__ == "__main__":
+        {+reg = np.zeros(data["n"], dtype=np.int64)+}
+    {+    if "S1_6_space_regimes" in s01:+}
+    {+        for r_, sg in enumerate(s01["S1_6_space_regimes"]): reg[dates.index(sg["first_date"]):] = r_+}
+        jobs = [(k, v.astype(np.int64), int(a), data, C, [-regimes)-]{+regimes, reg)+} for k, (v, a) in PRJ.items() if not only or k in only]
+##### 61ac2c46 2026-11-14 investigation6/t_stage3.py  (-6 +16)  [Investigation 6: regime-conditioned references for the full file, prot]
+    @@ -41,0 +42 @@ r31 = {}; tried31 = 0
+    {+NREG = int(reg.max()) + 1; preg = reg[I][order]                       # regime of each pair (both records in it)+}
+    @@ -43,2 +44,5 @@ for mname, (vals, A_) in (metrics.items() if want("3.1") else []):
+        vs = vals[order]; pool = np.bincount(vals, [-minlength=A_).astype(float); ppool-]{+minlength=A_).astype(float)+}
+    {+    regpool+} = [-pool / pool.sum()-]
+    [-    nl-]{+np.zeros((NREG, A_))+}
+    {+    np.add.at(regpool, (reg[I], vals), 1)+}
+    {+    nlr+} = [--np.log2(np.where(ppool-]{+-np.log2(np.where(regpool+} > 0, [-ppool,-]{+regpool / np.maximum(regpool.sum(1, keepdims=True), 1),+} 1.0))
+        {+nl = nlr[0]+}
+    @@ -47,2 +51,3 @@ for mname, (vals, A_) in (metrics.items() if want("3.1") else []):
+            seg = vs[a:b]; {+rg = preg[a:b]; cntr = np.zeros((NREG, A_), dtype=np.int64); np.add.at(cntr, (rg, seg), 1)+}
+            cnt = [-np.bincount(seg, minlength=A_)-]{+cntr.sum(0)+}
+            Lpool = [-float((cnt-]{+float((cntr+} * [-nl).sum());-]{+nlr).sum());+} Lemp = [-L_free_counts(cnt, A_);-]{+sum(L_free_counts(cntr[r_], A_) for r_ in range(NREG) if cntr[r_].sum());+} g = Lpool - Lemp; tried31 += 1
+    @@ -68 +73,3 @@ for pname, (v, A_) in (PRJ.items() if want("3.2") else []):
+            {+if NREG > 1:+}
+    {+            rg = preg[a:b]; Lc0, Le0 = code_lengths(tgt, rg, A_); g, Lr, Lb = rule_gain(tgt, ctx * NREG + rg, A_, base=min(Lc0, Le0))+}
+    {+        else:+} g, Lr, Lb = rule_gain(tgt, ctx, A_)
+    @@ -157 +164,3 @@ for pname, (v, A_) in PRJ35.items():
+        v = v.astype(np.int64);[-base = baseline(v, A_);-] res = {}
+        {+if NREG > 1: Lc0, Le0 = code_lengths(v, reg, A_); base = min(Lc0, Le0)+}
+    {+    else: base = baseline(v, A_)+}
+    @@ -159,0 +169 @@ for pname, (v, A_) in PRJ35.items():
+            {+if NREG > 1: ctx = ctx * NREG + reg+}
+##### 61ac2c46 2026-11-14 investigation6/t_stage45.py  (-2 +12)  [Investigation 6: regime-conditioned references for the full file, prot]
+    @@ -14,0 +15 @@ DS, OUT = sys.argv[1], sys.argv[2]
+    {+S01 = sys.argv[3] if len(sys.argv) > 3 else None+}
+    @@ -18,0 +20,7 @@ P("S45_dataset", DS)
+    {+reg = np.zeros(n, dtype=np.int64)+}
+    {+if S01:+}
+    {+    s01 = json.load(open(S01))+}
+    {+    if "S1_6_space_regimes" in s01:+}
+    {+        dates_ = [str(x) for x in data["dates"]]+}
+    {+        for r_, sg in enumerate(s01["S1_6_space_regimes"]): reg[dates_.index(sg["first_date"]):] = r_+}
+    {+NREG = int(reg.max()) + 1+}
+    @@ -52 +60,3 @@ for pname, (v, A_) in (PRJ.items() if want("4.2") else []):
+        va = v.astype(np.int64); v = va.tolist(); res = [-{};-]{+{}+}
+    {+    if NREG > 1: Lc0, Le0 = code_lengths(va, reg, A_); base = min(Lc0, Le0)      # FULL: reference inside each space regime+}
+    {+    else:+} base = baseline(va, A_)
+    @@ -63 +73 @@ for pname, (v, A_) in (PRJ.items() if want("4.2") else []):
+                g = rule_gain(va, {+ctx * NREG + reg if NREG > 1 else+} ctx, A_, warm=k - 1, base=base)[0]
+##### 61ac2c46 2026-11-14 investigation6/t_stage67.py  (-10 +24)  [Investigation 6: regime-conditioned references for the full file, prot]
+    @@ -24,0 +25,5 @@ slot = C["c3_slot"]; gap = C["gap_before"]; month = C["month"]
+    {+reg = np.zeros(n, dtype=np.int64)+}
+    {+if "S1_6_space_regimes" in s01:+}
+    {+    dates_ = [str(x) for x in data["dates"]]+}
+    {+    for r_, sg in enumerate(s01["S1_6_space_regimes"]): reg[dates_.index(sg["first_date"]):] = r_+}
+    {+NREG = int(reg.max()) + 1          # FULL: references are taken inside each space regime+}
+    @@ -40 +45,2 @@ if want("6.1"):
+        [-freq-]{+freq_r+} = [-RM.mean(1); bits_per-]{+np.stack([RM[:, reg == r_].mean(1) for r_ in range(NREG)], 1)          # (R, regimes)+}
+    {+    bits_rec+} = [--np.log2(np.where(freq-]{+-np.log2(np.where(freq_r+} > 0, [-freq, 1.0))-]{+freq_r, 1.0))[:, reg]                   # (R, n): bits of each attribute value per record+}
+    @@ -48 +54 @@ if want("6.1"):
+                impl.append(dict(premise=list(pr), conclusion=rnames[ri], support=m, [-raw_gain=float(m * bits_per[ri])))-]{+raw_gain=float(bits_rec[ri, ext].sum())))+}
+    @@ -107 +113,4 @@ if want("7.1"):
+        pool = np.bincount(inter_all, [-minlength=7).astype(float); nl-]{+minlength=7).astype(float)+}
+    {+    rp+} = [--np.log2(np.where(pool-]{+np.zeros((NREG, 7)); okp = reg[I] == reg[J]; np.add.at(rp, (reg[I][okp], inter_all[okp]), 1)+}
+    {+    nlr = -np.log2(np.where(rp+} > 0, [-pool-]{+rp+} / [-pool.sum(),-]{+np.maximum(rp.sum(1, keepdims=True), 1),+} 1.0))
+        {+nl_pair = nlr[reg[I], inter_all]                                                  # per-pair code length, regime pooled+}
+    @@ -109,2 +118,8 @@ if want("7.1"):
+        [-types-]{+same+} = [-collections.defaultdict(list)-]{+same & (reg[I] == reg[J])+}
+    {+    def wk_gain(mask):+}
+    {+        idx = np.nonzero(mask)[0]; vals = inter_all[idx]; rg = reg[I][idx]+}
+    {+        Lp = float(nl_pair[idx].sum()); Le = 0.0+}
+    {+        for r_ in np.unique(rg): Le += L_free_counts(np.bincount(vals[rg == r_], minlength=7), 7)+}
+    {+        return Lp - Le, np.bincount(vals, minlength=7)+}
+    {+    sidx = np.nonzero(same)[0]+}
+    {+    tkey = np.array([f"{SLOT_NAMES[slot[I[q]]]}-{SLOT_NAMES[slot[J[q]]]}"+} for [-i, j, s-]{+q+} in [-zip(I[same].tolist(), J[same].tolist(), (inter_all[same]).tolist()): types[f"{SLOT_NAMES[slot[i]]}-{SLOT_NAMES[slot[j]]}"].append(s)-]{+sidx.tolist()])+}
+    @@ -112,5 +127,4 @@ if want("7.1"):
+        for k, [-vals-]{+cntk+} in [-sorted(types.items(), key=lambda kv: -len(kv[1])):-]
+    [-        c-]{+collections.Counter(tkey.tolist()).most_common():+}
+    {+        m_ = np.zeros(len(I), dtype=bool); m_[sidx[tkey == k]]+} = [-np.bincount(np.array(vals), minlength=7); g-]{+True+}
+    {+        g, c+} = [-float((c * nl).sum()) - L_free_counts(c, 7)-]{+wk_gain(m_);+} r71[k] = [-dict(pairs=len(vals),-]{+dict(pairs=int(cntk),+} counts=c.tolist(), raw_gain_3dp=f3(g), raw_gain=g)
+        {+g,+} c = [-np.bincount(inter_all[same], minlength=7); g = float((c * nl).sum()) - L_free_counts(c, 7)-]{+wk_gain(same);+} r71["all_same_week_pairs"] = dict(pairs=int(same.sum()), counts=c.tolist(), raw_gain_3dp=f3(g), raw_gain=g)
+##### 59a51ba5 2026-11-14 examiner_review/WORK_PROTOCOL_TIME.md  (-2 +15)  [Protocol change 1: five competing clocks (day, event, schedule, cyclic]
+    @@ -9 +9 @@
+    1. [-**הזמן-]{+**הבסיס+} הוא מספר היום d (Rata Die).** כל התאריכים מומרים למספר שלם. [-מספר הרשומה-]{+זו התאמה חד־חד־ערכית שלא מאבדת אף פרט מהתאריך, וכל ייצוג זמן אחר מחושב ממנה. **אבל איזה שעון המערכת משתמשת בו+} לא [-ישמש כזמן בשום מקום.-]{+ידוע מראש**, ולכן חמישה שעונים נבדקים כהשערות מתחרות (ראו "שינויים", שינוי 1).+}
+    @@ -167 +167,14 @@
+    [-(ריק בשלב זה)-]{+### שינוי 1: חמישה שעונים כהשערות מתחרות+}
+    {+**הסיבה.** מספר היום הוא הייצוג הבסיסי הנכון, כי הוא לא מאבד מידע. אבל הוא לא בהכרח השעון שהמערכת עצמה פועלת לפיו. לכן כל מחלקות הכללים בשלבים 2–8 יורצו על כל אחד מחמשת השעונים, והשעון שנותן את התיאור הקצר ביותר, אחרי מחיר הבחירה, הוא השעון שנושא את המידע.+}
+    
+    {+| שעון | המבנה המתמטי | מה הוא שומר | מה הוא מאבד |+}
+    {+|---|---|---|---|+}
+    {+| ש1. ימים | ℤ: סדר וחיבור, הפרשים בימים | הכול | כלום (הוא הבסיס) |+}
+    {+| ש2. אירועים | ℤ של מספרי הרשומות: סדר בלבד | הסדר | את משכי הזמן |+}
+    {+| ש3. לוח זמנים | ℤ × משבצות: (שבוע, משבצת) | את המבנה השבועי | הזזות ביום בודד |+}
+    {+| ש4. מעגלי | ℤ/mℤ לכל m, ו־ℝ/ℤ דרך d ↦ αd | מחזוריות | את הסדר הארוך |+}
+    {+| ש5. לוח שנה | בסיס מעורב לא סדיר (שנה, חודש, יום), ומחרוזת הספרות של התאריך כמילה | את מה שלוח השנה רואה | את האריתמטיקה של ℤ |+}
+    
+    {+**ש2 חוזר כהשערה מוצהרת.** הפעם הוא לא מוצב כהנחה סמויה. אם המערכת מתקדמת צעד אחד בכל אירוע, בלי קשר למספר הימים שעברו, אז מספר הרשומה הוא השעון הנכון. ההשוואה בין ש1 לבין ש2 היא בעצמה שאלה: **האם משך הזמן נושא מידע, או רק הסדר?**+}
+    
+    {+**אי־תלות בנקודת ההתחלה.** בחירת יום האפס של d היא שרירותית. כל המחלקות בשלבים 2–8 צריכות להיות סגורות להזזה d ↦ d + c. מחלקות מחזוריות, פולינומיות ואוטומטיות סגורות להזזה. מחלקות שתלויות בספרות של התאריך (ש5) אינן תלויות ב־d, אלא בלוח השנה.+}
+##### 72caa1d7 2026-11-13 investigation3/i3_check.py  (-1 +1)  [Investigation 5: time information against discrete-mathematics referen]
+    @@ -7 +7 @@ R, md = sys.argv[1], open(sys.argv[2]).read()
+    J = {f: json.load(open(os.path.join(R, f))) for f in ["data.json", "metrics.json", "order.json", "selftest.json", "order2.json", "selftest2.json", "space.json", "selftest3.json", [-"rules.json"]}-]{+"rules.json", "structures.json"]}+}
+##### 10e0ed0d 2026-11-13 investigation3/i3_check.py  (-1 +1)  [Investigation 4: deterministic description-length test of time informa]
+    @@ -7 +7 @@ R, md = sys.argv[1], open(sys.argv[2]).read()
+    J = {f: json.load(open(os.path.join(R, f))) for f in ["data.json", "metrics.json", "order.json", "selftest.json", "order2.json", "selftest2.json", "space.json", [-"selftest3.json"]}-]{+"selftest3.json", "rules.json"]}+}
+##### beba5e71 2026-11-13 investigation3/REPORT_investigation3_U1_U2.md  (-2 +133)  [Investigation 3: space-structure battery results, per-structure valida]
+    @@ -3 +3 @@
+    **סדר הקריאה:** חלק ב עונה על U1. חלק ג הוא בדיקה ראשונה ומוגבלת של U2. חלק ה [-הוא הבדיקה המלאה של U2,-]{+בודק את U2 על המספרים והערכים. חלק ו בודק את U2 בכל מבני המרחב,+} וההכרעה [-עליו-]{+הסופית+} נמצאת שם.
+    @@ -266,0 +267,131 @@
+    {+## חלק ו: האם הזמן נושא מידע במבני המרחב+}
+    
+    {+### ו.1 מה נבדק+}
+    
+    {+- **67 משפחות, ובהן 72,532 סטטיסטיים,** לפי כל שורות המפה. 2,000 ערבובים, זרע 20,261,115.+}
+    {+- **מודל ההשוואה:** הרשומות (x, Abc) מעורבבות על פני מקומות הזמן. התאריכים נשארים צמודים למקום.+}
+    {+- **פערי זמן:** כל פער בנפרד, מהקטן ביותר עד הגדול ביותר, ובנוסף רצועות של פערים: [[1, 1], [2, 2], [3, 5], [6, 10], [11, 20], [21, 50], [51, 100], [101, 200], [201, 500], [501, 1748]].+}
+    {+- **שימור הסדר** נבדק בפיגורים [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 50, 100, 200, 500]. ספי החזרה לסביבה קרובה, שנקבעו מהנתונים: {'d_J': 2, 'd_L1x': 10, 'd_L1S': 12}.+}
+    {+- **שני תיקונים לריבוי מבחנים:** ‏Westfall–Young maxT על פני כל הסטטיסטיים, ומבחן כולל לכל משפחה עם Holm על פני המשפחות.+}
+    {+- ערך p הקטן ביותר שאפשר לקבל: 1/2001. הוא קטן מהסף הראשון של Holm: אמת. סטטיסטיים שהוצאו כי אין להם שונות תחת ערבוב: 1,825. אלה בעיקר פערים גדולים, שבהם הערך קבוע בכל סידור.+}
+    
+    {+### ו.2 המפה המלאה: כל שורה נבדקה+}
+    
+    {+| שורה | מה נבדק | משפחות | סטטיסטיים | p כולל הקטן ביותר | p מתוקן (maxT) הקטן ביותר | נמצא מידע בזמן | האימות זיהה תלות שתולה בשורה זו | נבדק |+}
+    {+|---|---|---|---|---|---|---|---|---|+}
+    {+| א1 | המספרים הבודדים, בכל פערי הזמן | 2 | 1,758 | 0.187406 | 1.000000 | [] / [] | לא נבנה רצף נפרד: נבדק בחלק ה | ✔ |+}
+    {+| א2 | זוגות ושלשות: שיתוף לפי פער זמן, כיסוי מצטבר, וזמני חזרה | 9 | 3,684 | 0.241879 | 1.000000 | [] / [] | אמת | ✔ |+}
+    {+| ב | סכמת Johnson: ההתפלגות המלאה של מספר המשותפים, לפי כל פער זמן | 3 | 14,054 | 0.755622 | 0.469265 | [] / [] | אמת | ✔ |+}
+    {+| ג1 | הדרגה בסריג: תלות בכל פער, וריוגרמה, תקופות, מגמה, התפלגות ולוח שנה | 8 | 3,560 | 0.058971 | 1.000000 | [] / [] | אמת | ✔ |+}
+    {+| ג2 | השוואה בסדר: ברות השוואה, וכיוון עלייה או ירידה, לפי כל פער | 4 | 3,516 | 0.188406 | 1.000000 | [] / [] | אמת | ✔ |+}
+    {+| ג3 | שימור הסדר בין זוגות, בכמה איטרציות של המעבר | 1 | 15 | 0.487756 | 1.000000 | [] / [] | אמת | ✔ |+}
+    {+| ג4 | הדרגה של ה־meet ושל ה־join, לפי כל פער | 4 | 3,516 | 0.043478 | 1.000000 | [] / [] | אמת | ✔ |+}
+    {+| ג5 | שיאים בסדר החלקי, וגודל חזית המקסימליים והמינימליים לאורך הזמן | 3 | 170 | 0.067966 | 1.000000 | [] / [] | אמת | ✔ |+}
+    {+| ג6 | המרחק בסריג, לפי כל פער | 2 | 1,758 | 0.147426 | 1.000000 | [] / [] | לא נבנה רצף נפרד: נבדק בחלק ה | ✔ |+}
+    {+| ד | הפערים S: מרחק, תלות של כל רכיב בכל פער, ערכי הצירוף, ולוח שנה | 6 | 17,623 | 0.035482 | 0.531234 | [] / [] | אמת | ✔ |+}
+    {+| ה | קרבה להיפוך μ של רשומה קודמת, בשלוש המטריקות, בכל פער | 6 | 5,274 | 0.029985 | 1.000000 | [] / [] | אמת | ✔ |+}
+    {+| ו | Abc: חזרה בכל פער, ותלות בין המספרים ל־Abc בשני הכיוונים | 5 | 7,002 | 0.376312 | 1.000000 | [] / [] | אמת | ✔ |+}
+    {+| ז | חזרות: המרחק לשכן הקרוב מהעבר, מתי הוא היה, ושיעור החזרות לסביבה קרובה לפי פער | 8 | 5,328 | 0.007996 | 0.867066 | [] / [] | אמת | ✔ |+}
+    {+| ח | מבנה מעגלי מודולו שלושים ושבע: חפיפה אחרי הזזה, הכפלה, או שתיהן, לפי כל פער | 6 | 5,274 | 0.127436 | 1.000000 | [] / [] | אמת | ✔ |+}
+    
+    {+בעמודה "נמצא מידע בזמן": משמאל, משפחות שנדחו ב־Holm. מימין, משפחות שבהן נדחה סטטיסטי ב־maxT. רשימה ריקה פירושה שלא נמצא דבר.+}
+    
+    {+### ו.3 התוצאות לפי משפחה+}
+    
+    {+| משפחה | שורה | סטטיסטיים | p כולל | סף Holm | נדחתה (Holm) | z מרבי בערך מוחלט | p מתוקן (maxT) הקטן ביותר | נדחה (maxT) |+}
+    {+|---|---|---|---|---|---|---|---|---|+}
+    {+| A1_numbers_all_gaps | א1 | 1,748 | 0.187406 | 1/1000 | שקר | 3.378 | 1.000000 | שקר |+}
+##### beba5e71 2026-11-13 investigation3/results/check_output.txt  (-1 +1)  [Investigation 3: space-structure battery results, per-structure valida]
+    @@ -1 +1 @@
+    marked numbers checked: [-809-]{+1452+}
+##### beba5e71 2026-11-13 investigation3/results/report_marked.md  (-2 +133)  [Investigation 3: space-structure battery results, per-structure valida]
+    @@ -3 +3 @@
+    **סדר הקריאה:** חלק ב עונה על U1. חלק ג הוא בדיקה ראשונה ומוגבלת של U2. חלק ה [-הוא הבדיקה המלאה של U2,-]{+בודק את U2 על המספרים והערכים. חלק ו בודק את U2 בכל מבני המרחב,+} וההכרעה [-עליו-]{+הסופית+} נמצאת שם.
+    @@ -266,0 +267,131 @@
+    {+## חלק ו: האם הזמן נושא מידע במבני המרחב+}
+    
+    {+### ו.1 מה נבדק+}
+    
+    {+- **⟦space.json|W1_families|67⟧ משפחות, ובהן ⟦space.json|W1_statistics_total|72,532⟧ סטטיסטיים,** לפי כל שורות המפה. ⟦space.json|W0_prereg.permutations|2,000⟧ ערבובים, זרע ⟦space.json|W0_prereg.seed|20,261,115⟧.+}
+    {+- **מודל ההשוואה:** הרשומות (x, Abc) מעורבבות על פני מקומות הזמן. התאריכים נשארים צמודים למקום.+}
+    {+- **פערי זמן:** כל פער בנפרד, מהקטן ביותר עד הגדול ביותר, ובנוסף רצועות של פערים: ⟦space.json|W0_prereg.gap_bands|[[1, 1], [2, 2], [3, 5], [6, 10], [11, 20], [21, 50], [51, 100], [101, 200], [201, 500], [501, 1748]]⟧.+}
+    {+- **שימור הסדר** נבדק בפיגורים ⟦space.json|W0_prereg.order_preservation_k|[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 50, 100, 200, 500]⟧. ספי החזרה לסביבה קרובה, שנקבעו מהנתונים: ⟦space.json|W0_prereg.recurrence_eps|{'d_J': 2, 'd_L1x': 10, 'd_L1S': 12}⟧.+}
+    {+- **שני תיקונים לריבוי מבחנים:** ‏Westfall–Young maxT על פני כל הסטטיסטיים, ומבחן כולל לכל משפחה עם Holm על פני המשפחות.+}
+    {+- ערך p הקטן ביותר שאפשר לקבל: ⟦space.json|W3_min_attainable_p_exact|1/2001⟧. הוא קטן מהסף הראשון של Holm: ⟦space.json|W3_min_p_below_first_holm_threshold|אמת⟧. סטטיסטיים שהוצאו כי אין להם שונות תחת ערבוב: ⟦space.json|W1_statistics_with_zero_permutation_variance_excluded|1,825⟧. אלה בעיקר פערים גדולים, שבהם הערך קבוע בכל סידור.+}
+    
+    {+### ו.2 המפה המלאה: כל שורה נבדקה+}
+    
+    {+| שורה | מה נבדק | משפחות | סטטיסטיים | p כולל הקטן ביותר | p מתוקן (maxT) הקטן ביותר | נמצא מידע בזמן | האימות זיהה תלות שתולה בשורה זו | נבדק |+}
+    {+|---|---|---|---|---|---|---|---|---|+}
+    {+| א1 | המספרים הבודדים, בכל פערי הזמן | ⟦space.json|W3_rows.A1.families|2⟧ | ⟦space.json|W3_rows.A1.statistics|1,758⟧ | ⟦space.json|W3_rows.A1.min_omnibus_p_6dp|0.187406⟧ | ⟦space.json|W3_rows.A1.min_maxT_adjusted_p_6dp|1.000000⟧ | ⟦space.json|W3_rows.A1.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.A1.families_with_maxT_rejection|[]⟧ | לא נבנה רצף נפרד: נבדק בחלק ה | ✔ |+}
+    {+| א2 | זוגות ושלשות: שיתוף לפי פער זמן, כיסוי מצטבר, וזמני חזרה | ⟦space.json|W3_rows.A2.families|9⟧ | ⟦space.json|W3_rows.A2.statistics|3,684⟧ | ⟦space.json|W3_rows.A2.min_omnibus_p_6dp|0.241879⟧ | ⟦space.json|W3_rows.A2.min_maxT_adjusted_p_6dp|1.000000⟧ | ⟦space.json|W3_rows.A2.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.A2.families_with_maxT_rejection|[]⟧ | ⟦selftest3.json|S_A2_pairs_gap
+    {+| ב | סכמת Johnson: ההתפלגות המלאה של מספר המשותפים, לפי כל פער זמן | ⟦space.json|W3_rows.B.families|3⟧ | ⟦space.json|W3_rows.B.statistics|14,054⟧ | ⟦space.json|W3_rows.B.min_omnibus_p_6dp|0.755622⟧ | ⟦space.json|W3_rows.B.min_maxT_adjusted_p_6dp|0.469265⟧ | ⟦space.json|W3_rows.B.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.B.families_with_maxT_rejection|[]⟧ | ⟦selftest3.json|S_B_johnson_gap
+    {+| ג1 | הדרגה בסריג: תלות בכל פער, וריוגרמה, תקופות, מגמה, התפלגות ולוח שנה | ⟦space.json|W3_rows.C1.families|8⟧ | ⟦space.json|W3_rows.C1.statistics|3,560⟧ | ⟦space.json|W3_rows.C1.min_omnibus_p_6dp|0.058971⟧ | ⟦space.json|W3_rows.C1.min_maxT_adjusted_p_6dp|1.000000⟧ | ⟦space.json|W3_rows.C1.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.C1.families_with_maxT_rejection|[]⟧ | ⟦selftest3.json|S_C
+    {+| ג2 | השוואה בסדר: ברות השוואה, וכיוון עלייה או ירידה, לפי כל פער | ⟦space.json|W3_rows.C2.families|4⟧ | ⟦space.json|W3_rows.C2.statistics|3,516⟧ | ⟦space.json|W3_rows.C2.min_omnibus_p_6dp|0.188406⟧ | ⟦space.json|W3_rows.C2.min_maxT_adjusted_p_6dp|1.000000⟧ | ⟦space.json|W3_rows.C2.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.C2.families_with_maxT_rejection|[]⟧ | ⟦selftest3.json|S_C2_above_
+    {+| ג3 | שימור הסדר בין זוגות, בכמה איטרציות של המעבר | ⟦space.json|W3_rows.C3.families|1⟧ | ⟦space.json|W3_rows.C3.statistics|15⟧ | ⟦space.json|W3_rows.C3.min_omnibus_p_6dp|0.487756⟧ | ⟦space.json|W3_rows.C3.min_maxT_adjusted_p_6dp|1.000000⟧ | ⟦space.json|W3_rows.C3.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.C3.families_with_maxT_rejection|[]⟧ | ⟦selftest3.json|S_C3_isotone_join_map.target_
+    {+| ג4 | הדרגה של ה־meet ושל ה־join, לפי כל פער | ⟦space.json|W3_rows.C4.families|4⟧ | ⟦space.json|W3_rows.C4.statistics|3,516⟧ | ⟦space.json|W3_rows.C4.min_omnibus_p_6dp|0.043478⟧ | ⟦space.json|W3_rows.C4.min_maxT_adjusted_p_6dp|1.000000⟧ | ⟦space.json|W3_rows.C4.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.C4.families_with_maxT_rejection|[]⟧ | ⟦selftest3.json|S_C4_meet_previous.target_detect
+    {+| ג5 | שיאים בסדר החלקי, וגודל חזית המקסימליים והמינימליים לאורך הזמן | ⟦space.json|W3_rows.C5.families|3⟧ | ⟦space.json|W3_rows.C5.statistics|170⟧ | ⟦space.json|W3_rows.C5.min_omnibus_p_6dp|0.067966⟧ | ⟦space.json|W3_rows.C5.min_maxT_adjusted_p_6dp|1.000000⟧ | ⟦space.json|W3_rows.C5.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.C5.families_with_maxT_rejection|[]⟧ | ⟦selftest3.json|S_C5_risin
+    {+| ג6 | המרחק בסריג, לפי כל פער | ⟦space.json|W3_rows.C6.families|2⟧ | ⟦space.json|W3_rows.C6.statistics|1,758⟧ | ⟦space.json|W3_rows.C6.min_omnibus_p_6dp|0.147426⟧ | ⟦space.json|W3_rows.C6.min_maxT_adjusted_p_6dp|1.000000⟧ | ⟦space.json|W3_rows.C6.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.C6.families_with_maxT_rejection|[]⟧ | לא נבנה רצף נפרד: נבדק בחלק ה | ✔ |+}
+    {+| ד | הפערים S: מרחק, תלות של כל רכיב בכל פער, ערכי הצירוף, ולוח שנה | ⟦space.json|W3_rows.D.families|6⟧ | ⟦space.json|W3_rows.D.statistics|17,623⟧ | ⟦space.json|W3_rows.D.min_omnibus_p_6dp|0.035482⟧ | ⟦space.json|W3_rows.D.min_maxT_adjusted_p_6dp|0.531234⟧ | ⟦space.json|W3_rows.D.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.D.families_with_maxT_rejection|[]⟧ | ⟦selftest3.json|S_D_gaps_gap10
+    {+| ה | קרבה להיפוך μ של רשומה קודמת, בשלוש המטריקות, בכל פער | ⟦space.json|W3_rows.E.families|6⟧ | ⟦space.json|W3_rows.E.statistics|5,274⟧ | ⟦space.json|W3_rows.E.min_omnibus_p_6dp|0.029985⟧ | ⟦space.json|W3_rows.E.min_maxT_adjusted_p_6dp|1.000000⟧ | ⟦space.json|W3_rows.E.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.E.families_with_maxT_rejection|[]⟧ | ⟦selftest3.json|S_E_mu_previous.target_d
+    {+| ו | Abc: חזרה בכל פער, ותלות בין המספרים ל־Abc בשני הכיוונים | ⟦space.json|W3_rows.F.families|5⟧ | ⟦space.json|W3_rows.F.statistics|7,002⟧ | ⟦space.json|W3_rows.F.min_omnibus_p_6dp|0.376312⟧ | ⟦space.json|W3_rows.F.min_maxT_adjusted_p_6dp|1.000000⟧ | ⟦space.json|W3_rows.F.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.F.families_with_maxT_rejection|[]⟧ | ⟦selftest3.json|S_F_abc_from_x.target
+    {+| ז | חזרות: המרחק לשכן הקרוב מהעבר, מתי הוא היה, ושיעור החזרות לסביבה קרובה לפי פער | ⟦space.json|W3_rows.G.families|8⟧ | ⟦space.json|W3_rows.G.statistics|5,328⟧ | ⟦space.json|W3_rows.G.min_omnibus_p_6dp|0.007996⟧ | ⟦space.json|W3_rows.G.min_maxT_adjusted_p_6dp|0.867066⟧ | ⟦space.json|W3_rows.G.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.G.families_with_maxT_rejection|[]⟧ | ⟦selftest3.json
+    {+| ח | מבנה מעגלי מודולו שלושים ושבע: חפיפה אחרי הזזה, הכפלה, או שתיהן, לפי כל פער | ⟦space.json|W3_rows.H.families|6⟧ | ⟦space.json|W3_rows.H.statistics|5,274⟧ | ⟦space.json|W3_rows.H.min_omnibus_p_6dp|0.127436⟧ | ⟦space.json|W3_rows.H.min_maxT_adjusted_p_6dp|1.000000⟧ | ⟦space.json|W3_rows.H.families_rejected_holm|[]⟧ / ⟦space.json|W3_rows.H.families_with_maxT_rejection|[]⟧ | ⟦selftest3.json|S_
+    
+    {+בעמודה "נמצא מידע בזמן": משמאל, משפחות שנדחו ב־Holm. מימין, משפחות שבהן נדחה סטטיסטי ב־maxT. רשימה ריקה פירושה שלא נמצא דבר.+}
+    
+    {+### ו.3 התוצאות לפי משפחה+}
+    
+    {+| משפחה | שורה | סטטיסטיים | p כולל | סף Holm | נדחתה (Holm) | z מרבי בערך מוחלט | p מתוקן (maxT) הקטן ביותר | נדחה (maxT) |+}
+    {+|---|---|---|---|---|---|---|---|---|+}
+    {+| A1_numbers_all_gaps | א1 | ⟦space.json|W2_family_results.A1_numbers_all_gaps.statistics|1,748⟧ | ⟦space.json|W2_family_results.A1_numbers_all_gaps.omnibus_p_6dp|0.187406⟧ | ⟦space.json|W2_family_results.A1_numbers_all_gaps.holm_threshold_exact|1/1000⟧ | ⟦space.json|W2_family_results.A1_numbers_all_gaps.holm_reject|שקר⟧ | ⟦space.json|W2_family_results.A1_numbers_all_gaps.max_abs_z_3dp|3.378⟧ | 
+##### 41923081 2026-11-13 investigation3/i3_check.py  (-2 +2)  [Investigation 3: space-structure battery (rows A1-H, all gaps) and per]
+    @@ -7 +7 @@ R, md = sys.argv[1], open(sys.argv[2]).read()
+    J = {f: json.load(open(os.path.join(R, f))) for f in ["data.json", "metrics.json", "order.json", "selftest.json", "order2.json", [-"selftest2.json"]}-]{+"selftest2.json", "space.json", "selftest3.json"]}+}
+    @@ -31 +31 @@ for ln in rest.split("\n"):
+        for tok in [-re.findall(r"(?<![A-Za-z_\d.])\d+(?:[.,/]\d+)*",-]{+re.findall(r"(?<![A-Za-z_\d.א-ת])\d+(?:[.,/]\d+)*",+} ln2):                {+# a digit glued to a letter is a label (A1, ג1)+}
+##### 41923081 2026-11-13 investigation3/i3_render.py  (-4 +64)  [Investigation 3: space-structure battery (rows A1-H, all gaps) and per]
+    @@ -7 +7 @@ R, OUTP = sys.argv[1], sys.argv[2]; MARK = "--mark" in sys.argv
+    J = {f: json.load(open(os.path.join(R, f))) for f in ["data.json", "metrics.json", "order.json", "selftest.json", "order2.json", [-"selftest2.json"]}-]{+"selftest2.json", "space.json", "selftest3.json"]}+}
+    @@ -19 +19 @@ def V(f, path):
+    D = lambda p: V("data.json", p); M = lambda p: V("metrics.json", p); O = lambda p: V("order.json", p); T = lambda p: V("selftest.json", p); O2 = lambda p: V("order2.json", p); T2 = lambda p: V("selftest2.json", {+p); SP = lambda p: V("space.json", p); T3 = lambda p: V("selftest3.json",+} p)
+    @@ -24 +24 @@ w()
+    w("**סדר הקריאה:** חלק ב עונה על U1. חלק ג הוא בדיקה ראשונה ומוגבלת של U2. חלק ה [-הוא הבדיקה המלאה של U2,-]{+בודק את U2 על המספרים והערכים. חלק ו בודק את U2 בכל מבני המרחב,+} וההכרעה [-עליו-]{+הסופית+} נמצאת שם.")
+    @@ -197,0 +198,60 @@ w()
+    {+ROWHE = {"A1": "א1", "A2": "א2", "B": "ב", "C1": "ג1", "C2": "ג2", "C3": "ג3", "C4": "ג4", "C5": "ג5", "C6": "ג6", "D": "ד", "E": "ה", "F": "ו", "G": "ז", "H": "ח", "none": "—"}+}
+    {+ROWDESC = {"A1": "המספרים הבודדים, בכל פערי הזמן", "A2": "זוגות ושלשות: שיתוף לפי פער זמן, כיסוי מצטבר, וזמני חזרה",+}
+    {+ "B": "סכמת Johnson: ההתפלגות המלאה של מספר המשותפים, לפי כל פער זמן", "C1": "הדרגה בסריג: תלות בכל פער, וריוגרמה, תקופות, מגמה, התפלגות ולוח שנה",+}
+    {+ "C2": "השוואה בסדר: ברות השוואה, וכיוון עלייה או ירידה, לפי כל פער", "C3": "שימור הסדר בין זוגות, בכמה איטרציות של המעבר",+}
+    {+ "C4": "הדרגה של ה־meet ושל ה־join, לפי כל פער", "C5": "שיאים בסדר החלקי, וגודל חזית המקסימליים והמינימליים לאורך הזמן",+}
+    {+ "C6": "המרחק בסריג, לפי כל פער", "D": "הפערים S: מרחק, תלות של כל רכיב בכל פער, ערכי הצירוף, ולוח שנה",+}
+    {+ "E": "קרבה להיפוך μ של רשומה קודמת, בשלוש המטריקות, בכל פער", "F": "Abc: חזרה בכל פער, ותלות בין המספרים ל־Abc בשני הכיוונים",+}
+    {+ "G": "חזרות: המרחק לשכן הקרוב מהעבר, מתי הוא היה, ושיעור החזרות לסביבה קרובה לפי פער", "H": "מבנה מעגלי מודולו שלושים ושבע: חפיפה אחרי הזזה, הכפלה, או שתיהן, לפי כל פער"}+}
+    {+rows3 = J["space.json"]["W3_rows"]; fam3 = J["space.json"]["W2_family_results"]; st3 = J["selftest3.json"]+}
+    {+tgt = {v["target_row"]: k for k, v in st3.items()}+}
+    {+w("## חלק ו: האם הזמן נושא מידע במבני המרחב")+}
+    {+w()+}
+    {+w("### ו.1 מה נבדק")+}
+    {+w()+}
+    {+w(f"- **{SP('W1_families')} משפחות, ובהן {SP('W1_statistics_total')} סטטיסטיים,** לפי כל שורות המפה. {SP('W0_prereg.permutations')} ערבובים, זרע {SP('W0_prereg.seed')}.")+}
+    {+w("- **מודל ההשוואה:** הרשומות (x, Abc) מעורבבות על פני מקומות הזמן. התאריכים נשארים צמודים למקום.")+}
+    {+w(f"- **פערי זמן:** כל פער בנפרד, מהקטן ביותר עד הגדול ביותר, ובנוסף רצועות של פערים: {SP('W0_prereg.gap_bands')}.")+}
+    {+w(f"- **שימור הסדר** נבדק בפיגורים {SP('W0_prereg.order_preservation_k')}. ספי החזרה לסביבה קרובה, שנקבעו מהנתונים: {SP('W0_prereg.recurrence_eps')}.")+}
+    {+w("- **שני תיקונים לריבוי מבחנים:** ‏Westfall–Young maxT על פני כל הסטטיסטיים, ומבחן כולל לכל משפחה עם Holm על פני המשפחות.")+}
+    {+w(f"- ערך p הקטן ביותר שאפשר לקבל: {SP('W3_min_attainable_p_exact')}. הוא קטן מהסף הראשון של Holm: {SP('W3_min_p_below_first_holm_threshold')}. סטטיסטיים שהוצאו כי אין להם שונות תחת ערבוב: {SP('W1_statistics_with_zero_permutation_variance_excluded')}. אלה בעיקר פערים גדולים, שבהם הערך קבוע בכל סידור.")+}
+    {+w()+}
+    {+w("### ו.2 המפה המלאה: כל שורה נבדקה")+}
+    {+w()+}
+    {+w("| שורה | מה נבדק | משפחות | סטטיסטיים | p כולל הקטן ביותר | p מתוקן (maxT) הקטן ביותר | נמצא מידע בזמן | האימות זיהה תלות שתולה בשורה זו | נבדק |")+}
+    {+w("|---|---|---|---|---|---|---|---|---|")+}
+    {+for r in ["A1", "A2", "B", "C1", "C2", "C3", "C4", "C5", "C6", "D", "E", "F", "G", "H"]:+}
+    {+    found = SP(f"W3_rows.{r}.families_rejected_holm") + " / " + SP(f"W3_rows.{r}.families_with_maxT_rejection")+}
+    {+    val = T3(f"{tgt[r]}.target_detected") if r in tgt else "לא נבנה רצף נפרד: נבדק בחלק ה"+}
+    {+    w(f"| {ROWHE[r]} | {ROWDESC[r]} | {SP(f'W3_rows.{r}.families')} | {SP(f'W3_rows.{r}.statistics')} | {SP(f'W3_rows.{r}.min_omnibus_p_6dp')} | {SP(f'W3_rows.{r}.min_maxT_adjusted_p_6dp')} | {found} | {val} | ✔ |")+}
+    {+w()+}
+    {+w("בעמודה \"נמצא מידע בזמן\": משמאל, משפחות שנדחו ב־Holm. מימין, משפחות שבהן נדחה סטטיסטי ב־maxT. רשימה ריקה פירושה שלא נמצא דבר.")+}
+    {+w()+}
+    {+w("### ו.3 התוצאות לפי משפחה")+}
+##### 7ee6ead1 2026-11-13 investigation3/REPORT_investigation3_U1_U2.md  (-2 +132)  [Investigation 3: full U2 battery (lags 1-10, non-metric pairwise, week]
+    @@ -2,0 +3,2 @@
+    {+**סדר הקריאה:** חלק ב עונה על U1. חלק ג הוא בדיקה ראשונה ומוגבלת של U2. חלק ה הוא הבדיקה המלאה של U2, וההכרעה עליו נמצאת שם.+}
+    
+    @@ -134 +136 @@
+    - **לכן U2 לא [-נסגר.**-]{+נסגר בחלק ג.**+} הוא נענה רק עבור מחלקת התלויות המטריות בפיגור של צעד אחד, על פני כל התקופה כמקשה אחת. {+חלק ה מרחיב את הבדיקה בלי ההגבלות האלה.+}
+    @@ -136,0 +139,128 @@
+    {+## חלק ה: U2 במלואו, בלי הגבלה לצעד אחד, לתלות מטרית או לתקופה אחידה+}
+    
+    {+### ה.1 מה נבדק+}
+    
+    {+- **מודל ההשוואה:** הרשומות (x, Abc) מעורבבות על פני מקומות הזמן. התאריכים, ימי השבוע, המרווחים והמקומות נשארים צמודים למקום. ‏10,000 ערבובים, זרע 20,261,114.+}
+    {+- **פיגורים:** [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].+}
+    {+- **82 משפחות, ובהן 21,247 סטטיסטיים:**+}
+    {+  - **PP:** הופעת מספר i ברשומה t מול הופעת מספר j ברשומה `t+k`, לכל זוג מספרים. זו תלות שאינה עוברת דרך מרחקים. למשל, כלל ששולח כל מספר למספר אחר.+}
+    {+  - **AA, PA, AP:** אותו דבר עבור Abc, ובין המספרים ל־Abc בשני הכיוונים.+}
+    {+  - **SS, XX:** ערכי הפערים, וערכי הצירוף הממוין, בין רשומה t לרשומה `t+k`.+}
+    {+  - **MD:** ממוצע המרחק בפיגור k, בארבע המטריקות של חלק ב.+}
+    {+  - **PW, AW:** מספרים ו־Abc מול יום בשבוע. ימי השבוע בנתונים, ומספר הרשומות בכל יום (`0` = שני): {'0': 9, '1': 760, '2': 21, '3': 164, '4': 1, '5': 757, '6': 37}.+}
+    {+  - **PG, AG:** מול המרווח בימים מהרשומה הקודמת. הקטגוריות: [2, 3, 4, >=5]. מספר הרשומות בכל קטגוריה: {'2': 346, '3': 737, '4': 594, '>=5': 71}.+}
+    {+  - **PB, AB, SB, XB:** מול 8 תקופות רצופות: שינויי משטר ויציבות.+}
+    {+  - **PT, AT, ST, XT:** מגמה לינארית לאורך הזמן.+}
+    {+- **שני תיקונים לריבוי מבחנים:**+}
+    {+  - **Westfall–Young maxT** על פני כל הסטטיסטיים יחד. התיקון שולט בטעות מכל סוג ושומר על עוצמה.+}
+    {+  - **מבחן כולל לכל משפחה** (סכום ריבועי z), עם Holm על פני המשפחות.+}
+    {+- ערך p הקטן ביותר שאפשר לקבל: 1/10001. הוא קטן מהסף הראשון של Holm: אמת. סטטיסטיים שהוצאו כי אין להם שונות תחת ערבוב: 0.+}
+    
+    {+### ה.2 התוצאות לפי משפחה+}
+    
+    {+| משפחה | סטטיסטיים | p כולל | סף Holm | נדחתה (Holm) | z מרבי בערך מוחלט | p מתוקן (maxT) הקטן ביותר | נדחה סטטיסטי (maxT) |+}
+    {+|---|---|---|---|---|---|---|---|+}
+    {+| PP_lag1 | 1,369 | 0.706829 | 1/420 | שקר | 3.627 | 0.998500 | שקר |+}
+    {+| AA_lag1 | 49 | 0.101890 | 1/1400 | שקר | 2.662 | 1.000000 | שקר |+}
+    {+| PA_lag1 | 259 | 0.168683 | 1/1200 | שקר | 3.043 | 1.000000 | שקר |+}
+    {+| AP_lag1 | 259 | 0.848215 | 1/220 | שקר | 3.119 | 1.000000 | שקר |+}
+    {+| SS_lag1 | 49 | 0.091891 | 1/1480 | שקר | 2.931 | 1.000000 | שקר |+}
+    {+| XX_lag1 | 36 | 0.358964 | 1/800 | שקר | 2.723 | 1.000000 | שקר |+}
+    {+| MD_lag1 | 4 | 0.619938 | 1/520 | שקר | 1.180 | 1.000000 | שקר |+}
+    {+| PP_lag2 | 1,369 | 0.565443 | 1/580 | שקר | 3.748 | 0.982202 | שקר |+}
+    {+| AA_lag2 | 49 | 0.240876 | 1/1080 | שקר | 2.587 | 1.000000 | שקר |+}
+    {+| PA_lag2 | 259 | 0.078292 | 1/1540 | שקר | 3.309 | 1.000000 | שקר |+}
+##### 7ee6ead1 2026-11-13 investigation3/i3_check.py  (-2 +2)  [Investigation 3: full U2 battery (lags 1-10, non-metric pairwise, week]
+    @@ -7 +7 @@ R, md = sys.argv[1], open(sys.argv[2]).read()
+    J = {f: json.load(open(os.path.join(R, f))) for f in ["data.json", "metrics.json", "order.json", [-"selftest.json"]}-]{+"selftest.json", "order2.json", "selftest2.json"]}+}
+    @@ -24 +24 @@ rest = re.sub(r"⟦[^⟧]*⟧", " ", md)
+    CONST = {"0", "1", "2", {+"3",+} "6", "7", "31", "37"}
+##### 7ee6ead1 2026-11-13 investigation3/i3_render.py  (-4 +61)  [Investigation 3: full U2 battery (lags 1-10, non-metric pairwise, week]
+    @@ -7 +7 @@ R, OUTP = sys.argv[1], sys.argv[2]; MARK = "--mark" in sys.argv
+    J = {f: json.load(open(os.path.join(R, f))) for f in ["data.json", "metrics.json", "order.json", [-"selftest.json"]}-]{+"selftest.json", "order2.json", "selftest2.json"]}+}
+    @@ -19 +19 @@ def V(f, path):
+    D = lambda p: V("data.json", p); M = lambda p: V("metrics.json", p); O = lambda p: V("order.json", p); T = lambda p: V("selftest.json", {+p); O2 = lambda p: V("order2.json", p); T2 = lambda p: V("selftest2.json",+} p)
+    @@ -23,0 +24,2 @@ w()
+    {+w("**סדר הקריאה:** חלק ב עונה על U1. חלק ג הוא בדיקה ראשונה ומוגבלת של U2. חלק ה הוא הבדיקה המלאה של U2, וההכרעה עליו נמצאת שם.")+}
+    {+w()+}
+    @@ -138 +140 @@ else:
+        w("- **לכן U2 לא [-נסגר.**-]{+נסגר בחלק ג.**+} הוא נענה רק עבור מחלקת התלויות המטריות בפיגור של צעד אחד, על פני כל התקופה כמקשה [-אחת.")-]{+אחת. חלק ה מרחיב את הבדיקה בלי ההגבלות האלה.")+}
+    @@ -140,0 +143,55 @@ w()
+    {+fr = J["order2.json"]["V2_family_results"]; pr2 = J["order2.json"]["V0_prereg"]+}
+    {+w("## חלק ה: U2 במלואו, בלי הגבלה לצעד אחד, לתלות מטרית או לתקופה אחידה")+}
+    {+w()+}
+    {+w("### ה.1 מה נבדק")+}
+    {+w()+}
+    {+w(f"- **מודל ההשוואה:** הרשומות (x, Abc) מעורבבות על פני מקומות הזמן. התאריכים, ימי השבוע, המרווחים והמקומות נשארים צמודים למקום. ‏{O2('V0_prereg.permutations')} ערבובים, זרע {O2('V0_prereg.seed')}.")+}
+    {+w(f"- **פיגורים:** {O2('V0_prereg.lags')}.")+}
+    {+w(f"- **{O2('V1_families')} משפחות, ובהן {O2('V1_statistics_total')} סטטיסטיים:**")+}
+    {+w("  - **PP:** הופעת מספר i ברשומה t מול הופעת מספר j ברשומה `t+k`, לכל זוג מספרים. זו תלות שאינה עוברת דרך מרחקים. למשל, כלל ששולח כל מספר למספר אחר.")+}
+    {+w("  - **AA, PA, AP:** אותו דבר עבור Abc, ובין המספרים ל־Abc בשני הכיוונים.")+}
+    {+w("  - **SS, XX:** ערכי הפערים, וערכי הצירוף הממוין, בין רשומה t לרשומה `t+k`.")+}
+    {+w("  - **MD:** ממוצע המרחק בפיגור k, בארבע המטריקות של חלק ב.")+}
+    {+w(f"  - **PW, AW:** מספרים ו־Abc מול יום בשבוע. ימי השבוע בנתונים, ומספר הרשומות בכל יום (`0` = שני): {O2('V0_weekday_counts')}.")+}
+    {+w(f"  - **PG, AG:** מול המרווח בימים מהרשומה הקודמת. הקטגוריות: {O2('V0_prereg.gap_categories')}. מספר הרשומות בכל קטגוריה: {O2('V0_gap_category_counts')}.")+}
+    {+w(f"  - **PB, AB, SB, XB:** מול {O2('V0_prereg.blocks')} תקופות רצופות: שינויי משטר ויציבות.")+}
+    {+w("  - **PT, AT, ST, XT:** מגמה לינארית לאורך הזמן.")+}
+    {+w("- **שני תיקונים לריבוי מבחנים:**")+}
+    {+w("  - **Westfall–Young maxT** על פני כל הסטטיסטיים יחד. התיקון שולט בטעות מכל סוג ושומר על עוצמה.")+}
+    {+w("  - **מבחן כולל לכל משפחה** (סכום ריבועי z), עם Holm על פני המשפחות.")+}
+    {+w(f"- ערך p הקטן ביותר שאפשר לקבל: {O2('V2_min_attainable_p_exact')}. הוא קטן מהסף הראשון של Holm: {O2('V2_min_p_below_first_holm_threshold')}. סטטיסטיים שהוצאו כי אין להם שונות תחת ערבוב: {O2('V1_statistics_with_zero_permutation_variance_excluded')}.")+}
+    {+w()+}
+    {+w("### ה.2 התוצאות לפי משפחה")+}
+    {+w()+}
+    {+w("| משפחה | סטטיסטיים | p כולל | סף Holm | נדחתה (Holm) | z מרבי בערך מוחלט | p מתוקן (maxT) הקטן ביותר | נדחה סטטיסטי (maxT) |")+}
+    {+w("|---|---|---|---|---|---|---|---|")+}
+    {+for f in fr:+}
+    {+    w(f"| {f} | {O2(f'V2_family_results.{f}.statistics')} | {O2(f'V2_family_results.{f}.omnibus_p_6dp')} | {O2(f'V2_family_results.{f}.holm_threshold_exact')} | {O2(f'V2_family_results.{f}.holm_reject')} | {O2(f'V2_family_results.{f}.max_abs_z_3dp')} | {O2(f'V2_family_results.{f}.min_maxT_adjusted_p_6dp')} | {O2(f'V2_family_results.{f}.maxT_reject_any')} |")+}
+    {+w()+}
+    {+w(f"- **משפחות שנדחו אחרי Holm:** {O2('V2_families_rejected_holm')}.")+}
+    {+w(f"- **משפחות עם סטטיסטי שנדחה ב־maxT:** {O2('V2_families_with_maxT_rejection')}. מספר הסטטיסטיים שנדחו: {O2('V2_statistics_rejected_maxT')}. ערך p המתוקן הקטן ביותר בכל הבדיקה: {O2('V2_global_min_maxT_adjusted_p_exact')}.")+}
+##### 7ee6ead1 2026-11-13 investigation3/results/check_output.txt  (-1 +1)  [Investigation 3: full U2 battery (lags 1-10, non-metric pairwise, week]
+    @@ -1 +1 @@
+    marked numbers checked: [-189-]{+809+}
+##### 7ee6ead1 2026-11-13 investigation3/results/report_marked.md  (-2 +132)  [Investigation 3: full U2 battery (lags 1-10, non-metric pairwise, week]
+    @@ -2,0 +3,2 @@
+    {+**סדר הקריאה:** חלק ב עונה על U1. חלק ג הוא בדיקה ראשונה ומוגבלת של U2. חלק ה הוא הבדיקה המלאה של U2, וההכרעה עליו נמצאת שם.+}
+    
+    @@ -134 +136 @@
+    - **לכן U2 לא [-נסגר.**-]{+נסגר בחלק ג.**+} הוא נענה רק עבור מחלקת התלויות המטריות בפיגור של צעד אחד, על פני כל התקופה כמקשה אחת. {+חלק ה מרחיב את הבדיקה בלי ההגבלות האלה.+}
+    @@ -136,0 +139,128 @@
+    {+## חלק ה: U2 במלואו, בלי הגבלה לצעד אחד, לתלות מטרית או לתקופה אחידה+}
+    
+    {+### ה.1 מה נבדק+}
+    
+    {+- **מודל ההשוואה:** הרשומות (x, Abc) מעורבבות על פני מקומות הזמן. התאריכים, ימי השבוע, המרווחים והמקומות נשארים צמודים למקום. ‏⟦order2.json|V0_prereg.permutations|10,000⟧ ערבובים, זרע ⟦order2.json|V0_prereg.seed|20,261,114⟧.+}
+    {+- **פיגורים:** ⟦order2.json|V0_prereg.lags|[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]⟧.+}
+    {+- **⟦order2.json|V1_families|82⟧ משפחות, ובהן ⟦order2.json|V1_statistics_total|21,247⟧ סטטיסטיים:**+}
+    {+  - **PP:** הופעת מספר i ברשומה t מול הופעת מספר j ברשומה `t+k`, לכל זוג מספרים. זו תלות שאינה עוברת דרך מרחקים. למשל, כלל ששולח כל מספר למספר אחר.+}
+    {+  - **AA, PA, AP:** אותו דבר עבור Abc, ובין המספרים ל־Abc בשני הכיוונים.+}
+    {+  - **SS, XX:** ערכי הפערים, וערכי הצירוף הממוין, בין רשומה t לרשומה `t+k`.+}
+    {+  - **MD:** ממוצע המרחק בפיגור k, בארבע המטריקות של חלק ב.+}
+    {+  - **PW, AW:** מספרים ו־Abc מול יום בשבוע. ימי השבוע בנתונים, ומספר הרשומות בכל יום (`0` = שני): ⟦order2.json|V0_weekday_counts|{'0': 9, '1': 760, '2': 21, '3': 164, '4': 1, '5': 757, '6': 37}⟧.+}
+    {+  - **PG, AG:** מול המרווח בימים מהרשומה הקודמת. הקטגוריות: ⟦order2.json|V0_prereg.gap_categories|[2, 3, 4, >=5]⟧. מספר הרשומות בכל קטגוריה: ⟦order2.json|V0_gap_category_counts|{'2': 346, '3': 737, '4': 594, '>=5': 71}⟧.+}
+    {+  - **PB, AB, SB, XB:** מול ⟦order2.json|V0_prereg.blocks|8⟧ תקופות רצופות: שינויי משטר ויציבות.+}
+    {+  - **PT, AT, ST, XT:** מגמה לינארית לאורך הזמן.+}
+    {+- **שני תיקונים לריבוי מבחנים:**+}
+    {+  - **Westfall–Young maxT** על פני כל הסטטיסטיים יחד. התיקון שולט בטעות מכל סוג ושומר על עוצמה.+}
+    {+  - **מבחן כולל לכל משפחה** (סכום ריבועי z), עם Holm על פני המשפחות.+}
+    {+- ערך p הקטן ביותר שאפשר לקבל: ⟦order2.json|V2_min_attainable_p_exact|1/10001⟧. הוא קטן מהסף הראשון של Holm: ⟦order2.json|V2_min_p_below_first_holm_threshold|אמת⟧. סטטיסטיים שהוצאו כי אין להם שונות תחת ערבוב: ⟦order2.json|V1_statistics_with_zero_permutation_variance_excluded|0⟧.+}
+    
+    {+### ה.2 התוצאות לפי משפחה+}
+    
+    {+| משפחה | סטטיסטיים | p כולל | סף Holm | נדחתה (Holm) | z מרבי בערך מוחלט | p מתוקן (maxT) הקטן ביותר | נדחה סטטיסטי (maxT) |+}
+    {+|---|---|---|---|---|---|---|---|+}
+    {+| PP_lag1 | ⟦order2.json|V2_family_results.PP_lag1.statistics|1,369⟧ | ⟦order2.json|V2_family_results.PP_lag1.omnibus_p_6dp|0.706829⟧ | ⟦order2.json|V2_family_results.PP_lag1.holm_threshold_exact|1/420⟧ | ⟦order2.json|V2_family_results.PP_lag1.holm_reject|שקר⟧ | ⟦order2.json|V2_family_results.PP_lag1.max_abs_z_3dp|3.627⟧ | ⟦order2.json|V2_family_results.PP_lag1.min_maxT_adjusted_p_6dp|0.998500⟧ 
+    {+| AA_lag1 | ⟦order2.json|V2_family_results.AA_lag1.statistics|49⟧ | ⟦order2.json|V2_family_results.AA_lag1.omnibus_p_6dp|0.101890⟧ | ⟦order2.json|V2_family_results.AA_lag1.holm_threshold_exact|1/1400⟧ | ⟦order2.json|V2_family_results.AA_lag1.holm_reject|שקר⟧ | ⟦order2.json|V2_family_results.AA_lag1.max_abs_z_3dp|2.662⟧ | ⟦order2.json|V2_family_results.AA_lag1.min_maxT_adjusted_p_6dp|1.000000⟧ | 
+    {+| PA_lag1 | ⟦order2.json|V2_family_results.PA_lag1.statistics|259⟧ | ⟦order2.json|V2_family_results.PA_lag1.omnibus_p_6dp|0.168683⟧ | ⟦order2.json|V2_family_results.PA_lag1.holm_threshold_exact|1/1200⟧ | ⟦order2.json|V2_family_results.PA_lag1.holm_reject|שקר⟧ | ⟦order2.json|V2_family_results.PA_lag1.max_abs_z_3dp|3.043⟧ | ⟦order2.json|V2_family_results.PA_lag1.min_maxT_adjusted_p_6dp|1.000000⟧ |
+    {+| AP_lag1 | ⟦order2.json|V2_family_results.AP_lag1.statistics|259⟧ | ⟦order2.json|V2_family_results.AP_lag1.omnibus_p_6dp|0.848215⟧ | ⟦order2.json|V2_family_results.AP_lag1.holm_threshold_exact|1/220⟧ | ⟦order2.json|V2_family_results.AP_lag1.holm_reject|שקר⟧ | ⟦order2.json|V2_family_results.AP_lag1.max_abs_z_3dp|3.119⟧ | ⟦order2.json|V2_family_results.AP_lag1.min_maxT_adjusted_p_6dp|1.000000⟧ | 
+    {+| SS_lag1 | ⟦order2.json|V2_family_results.SS_lag1.statistics|49⟧ | ⟦order2.json|V2_family_results.SS_lag1.omnibus_p_6dp|0.091891⟧ | ⟦order2.json|V2_family_results.SS_lag1.holm_threshold_exact|1/1480⟧ | ⟦order2.json|V2_family_results.SS_lag1.holm_reject|שקר⟧ | ⟦order2.json|V2_family_results.SS_lag1.max_abs_z_3dp|2.931⟧ | ⟦order2.json|V2_family_results.SS_lag1.min_maxT_adjusted_p_6dp|1.000000⟧ | 
+    {+| XX_lag1 | ⟦order2.json|V2_family_results.XX_lag1.statistics|36⟧ | ⟦order2.json|V2_family_results.XX_lag1.omnibus_p_6dp|0.358964⟧ | ⟦order2.json|V2_family_results.XX_lag1.holm_threshold_exact|1/800⟧ | ⟦order2.json|V2_family_results.XX_lag1.holm_reject|שקר⟧ | ⟦order2.json|V2_family_results.XX_lag1.max_abs_z_3dp|2.723⟧ | ⟦order2.json|V2_family_results.XX_lag1.min_maxT_adjusted_p_6dp|1.000000⟧ | ⟦
+    {+| MD_lag1 | ⟦order2.json|V2_family_results.MD_lag1.statistics|4⟧ | ⟦order2.json|V2_family_results.MD_lag1.omnibus_p_6dp|0.619938⟧ | ⟦order2.json|V2_family_results.MD_lag1.holm_threshold_exact|1/520⟧ | ⟦order2.json|V2_family_results.MD_lag1.holm_reject|שקר⟧ | ⟦order2.json|V2_family_results.MD_lag1.max_abs_z_3dp|1.180⟧ | ⟦order2.json|V2_family_results.MD_lag1.min_maxT_adjusted_p_6dp|1.000000⟧ | ⟦o
+    {+| PP_lag2 | ⟦order2.json|V2_family_results.PP_lag2.statistics|1,369⟧ | ⟦order2.json|V2_family_results.PP_lag2.omnibus_p_6dp|0.565443⟧ | ⟦order2.json|V2_family_results.PP_lag2.holm_threshold_exact|1/580⟧ | ⟦order2.json|V2_family_results.PP_lag2.holm_reject|שקר⟧ | ⟦order2.json|V2_family_results.PP_lag2.max_abs_z_3dp|3.748⟧ | ⟦order2.json|V2_family_results.PP_lag2.min_maxT_adjusted_p_6dp|0.982202⟧ 
+    {+| AA_lag2 | ⟦order2.json|V2_family_results.AA_lag2.statistics|49⟧ | ⟦order2.json|V2_family_results.AA_lag2.omnibus_p_6dp|0.240876⟧ | ⟦order2.json|V2_family_results.AA_lag2.holm_threshold_exact|1/1080⟧ | ⟦order2.json|V2_family_results.AA_lag2.holm_reject|שקר⟧ | ⟦order2.json|V2_family_results.AA_lag2.max_abs_z_3dp|2.587⟧ | ⟦order2.json|V2_family_results.AA_lag2.min_maxT_adjusted_p_6dp|1.000000⟧ | 
+    {+| PA_lag2 | ⟦order2.json|V2_family_results.PA_lag2.statistics|259⟧ | ⟦order2.json|V2_family_results.PA_lag2.omnibus_p_6dp|0.078292⟧ | ⟦order2.json|V2_family_results.PA_lag2.holm_threshold_exact|1/1540⟧ | ⟦order2.json|V2_family_results.PA_lag2.holm_reject|שקר⟧ | ⟦order2.json|V2_family_results.PA_lag2.max_abs_z_3dp|3.309⟧ | ⟦order2.json|V2_family_results.PA_lag2.min_maxT_adjusted_p_6dp|1.000000⟧ |
+##### 47f50d28 2026-11-13 investigation3/REPORT_investigation3_U1_U2.md  (-2 +4)  [Investigation 3: state the exact scope of the U2 result (lag-1 metric ]
+    @@ -131,2 +131,4 @@
+    - [-**אין-]{+**הממצא, בניסוח המדויק:** אין+} עדות [-לכך שסדר הזמן נושא מידע,** באף אחד מהמבחנים:-]{+ל**תלות מטרית בפיגור של צעד אחד**. כלומר, אף מבחן לא מצא שרשומות עוקבות קרובות או רחוקות יותר מהרגיל, או שזוגות קרובים מובילים לזוגות קרובים, בארבע המטריקות.+} אף מבחן לא נדחה אחרי תיקון Holm.
+    - **מה [-זה-]{+המבחנים האלה לא רואים:** תלות שאינה משנה את יחסי המרחק. למשל, כלל מעבר דטרמיניסטי ששולח מצבים קרובים למצבים רחוקים ומפוזרים. כלל כזה היה עובר את כל ארבעה־עשר המבחנים בלי להתגלות. האימות בסעיף ג.3 בנה רק תלות מטרית, ולכן הוא מראה יכולת גילוי של תלות מטרית בלבד.+}
+    {+- **למה הגבלה כזו בלתי נמנעת:** מול מרחב של 2,324,784 צירופים (ועוד Abc) ו־1,749 תצפיות, אף מבחן+} לא [-אומר:** זו-]{+יכול לזהות "כל תלות". כל מבחן בוחר מחלקה של תלויות שהוא רגיש אליה. מה שנדרש הוא להצהיר על המחלקה, וזה מה שנעשה כאן.+}
+    {+- **לכן U2+} לא [-הוכחה שאין מידע בסדר. המסקנה מוגבלת לפיגור-]{+נסגר.** הוא נענה רק עבור מחלקת התלויות המטריות בפיגור+} של צעד אחד, [-לארבע המטריקות האלה, ולסטטיסטיים שנבדקו.-]{+על פני כל התקופה כמקשה אחת.+}
+##### 47f50d28 2026-11-13 investigation3/i3_render.py  (-2 +4)  [Investigation 3: state the exact scope of the U2 result (lag-1 metric ]
+    @@ -135,2 +135,4 @@ else:
+        w("- [-**אין-]{+**הממצא, בניסוח המדויק:** אין+} עדות [-לכך שסדר הזמן נושא מידע,** באף אחד מהמבחנים:-]{+ל**תלות מטרית בפיגור של צעד אחד**. כלומר, אף מבחן לא מצא שרשומות עוקבות קרובות או רחוקות יותר מהרגיל, או שזוגות קרובים מובילים לזוגות קרובים, בארבע המטריקות.+} אף מבחן לא נדחה אחרי תיקון Holm.")
+        w("- **מה [-זה-]{+המבחנים האלה+} לא [-אומר:** זו-]{+רואים:** תלות שאינה משנה את יחסי המרחק. למשל, כלל מעבר דטרמיניסטי ששולח מצבים קרובים למצבים רחוקים ומפוזרים. כלל כזה היה עובר את כל ארבעה־עשר המבחנים בלי להתגלות. האימות בסעיף ג.3 בנה רק תלות מטרית, ולכן הוא מראה יכולת גילוי של תלות מטרית בלבד.")+}
+    {+    w(f"- **למה הגבלה כזו בלתי נמנעת:** מול מרחב של {M('M2_delta_size')} צירופים (ועוד Abc) ו־{D('D1_s11_records')} תצפיות, אף מבחן לא יכול לזהות \"כל תלות\". כל מבחן בוחר מחלקה של תלויות שהוא רגיש אליה. מה שנדרש הוא להצהיר על המחלקה, וזה מה שנעשה כאן.")+}
+    {+    w("- **לכן U2+} לא [-הוכחה שאין מידע בסדר. המסקנה מוגבלת לפיגור-]{+נסגר.** הוא נענה רק עבור מחלקת התלויות המטריות בפיגור+} של צעד אחד, [-לארבע המטריקות האלה, ולסטטיסטיים שנבדקו.")-]{+על פני כל התקופה כמקשה אחת.")+}
+##### 47f50d28 2026-11-13 investigation3/results/check_output.txt  (-1 +1)  [Investigation 3: state the exact scope of the U2 result (lag-1 metric ]
+    @@ -1 +1 @@
+    marked numbers checked: [-187-]{+189+}
+##### 47f50d28 2026-11-13 investigation3/results/report_marked.md  (-2 +4)  [Investigation 3: state the exact scope of the U2 result (lag-1 metric ]
+    @@ -131,2 +131,4 @@
+    - [-**אין-]{+**הממצא, בניסוח המדויק:** אין+} עדות [-לכך שסדר הזמן נושא מידע,** באף אחד מהמבחנים:-]{+ל**תלות מטרית בפיגור של צעד אחד**. כלומר, אף מבחן לא מצא שרשומות עוקבות קרובות או רחוקות יותר מהרגיל, או שזוגות קרובים מובילים לזוגות קרובים, בארבע המטריקות.+} אף מבחן לא נדחה אחרי תיקון Holm.
+    - **מה [-זה-]{+המבחנים האלה לא רואים:** תלות שאינה משנה את יחסי המרחק. למשל, כלל מעבר דטרמיניסטי ששולח מצבים קרובים למצבים רחוקים ומפוזרים. כלל כזה היה עובר את כל ארבעה־עשר המבחנים בלי להתגלות. האימות בסעיף ג.3 בנה רק תלות מטרית, ולכן הוא מראה יכולת גילוי של תלות מטרית בלבד.+}
+    {+- **למה הגבלה כזו בלתי נמנעת:** מול מרחב של ⟦metrics.json|M2_delta_size|2,324,784⟧ צירופים (ועוד Abc) ו־⟦data.json|D1_s11_records|1,749⟧ תצפיות, אף מבחן+} לא [-אומר:** זו-]{+יכול לזהות "כל תלות". כל מבחן בוחר מחלקה של תלויות שהוא רגיש אליה. מה שנדרש הוא להצהיר על המחלקה, וזה מה שנעשה כאן.+}
+    {+- **לכן U2+} לא [-הוכחה שאין מידע בסדר. המסקנה מוגבלת לפיגור-]{+נסגר.** הוא נענה רק עבור מחלקת התלויות המטריות בפיגור+} של צעד אחד, [-לארבע המטריקות האלה, ולסטטיסטיים שנבדקו.-]{+על פני כל התקופה כמקשה אחת.+}
+##### c2c17900 2026-11-13 examiner_recomputation/CHECKLIST.md  (-4 +4)  [Checklist: R4.2 export done (investigation 2 package, byte-identical, ]
+    @@ -348 +348 @@
+    | R4.2 | ייצוא: כל הסקריפטים ופלטי המכונה של חקירה 2 ושל הביקורת, בלי עריכה, עם טביעות sha256 | ייצוא | [-✗-]{+✔+} | {+investigation2_package (zip, tar.gz): 32 קבצים, זהים לבית לקבצים ששמורים ב־git, ‏MANIFEST.sha256 תקין+} |
+    @@ -359 +359 @@
+    | ✔ בוצע | [-151-]{+152+} |
+    @@ -362 +362 @@
+    | ✗ לא בוצע | [-1-]{+0+} |
+    @@ -366 +366 @@
+    סך הכול: 153 פריטים. **פריטים פתוחים:** [-1.-]{+0.+}
+##### bfb9c1b3 2026-11-13 examiner_recomputation/scripts/check_coverage.py  (-1 +2)  [Coverage checker: map Q.6; all three pipelines pass]
+    @@ -57,0 +58 @@ COVER = {
+     {+"Q.6": [],   # investigation 2 review quality control: verified by inv2/review/check_review.py+}
+    @@ -59 +60 @@ COVER = {
+    TEXT_ONLY = {"F5.2": "(F5.2)", "F7.5": "מחזור אחד", "Q.2": None, "Q.3": None, "Q.4": None, "Q.5": {+None, "Q.6":+} None}   # prose anchors / process items
+##### 885c8796 2026-11-13 examiner_recomputation/CHECKLIST.md  (-3 +25)  [Investigation 2 review: violations, hidden assumptions, error map, sub]
+    @@ -330,0 +331,22 @@
+    {+## חלק ו: ביקורת על חקירה 2 ותיקונים מהותיים+}
+    
+    {+### ו.1 מטרות+}
+    {+1. תיעוד כל ההפרות שנמצאו בחקירה 2: איך הן נוצרו, איך נמצאו, ואיך הוכח שהן שגויות. כולל ההנחות הסמויות, אימות בלי בקרת כיסוי, ומפת טעויות.+}
+    {+2. תיקון מהותי לכל בעיה, עם הוכחה חישובית שאפשר להריץ שוב.+}
+    
+    {+### ו.2 צ'קליסט+}
+    
+    {+| מזהה | דרישה | סוג | סטטוס | ראיה |+}
+    {+|---|---|---|---|---|+}
+    {+| R1.1 | יחסים מנוונים: ספירת היחסים המנוונים שנכללו בריצה הראשונה לכל מודולוס, והוכחה שהם מתקיימים גם על רצף ביקורת שרירותי, כלומר שהם אינם מידע | ספירה + הוכחה | ✔ | REPORT_investigation2_review.md, סעיף 2 (V1), ‏inv2/review/results/fixes.json |+}
+    {+| R1.2 | הבדיקה הריקה: הוכחה שהביטוי הישן מחזיר "אמת" גם כשאין יחס (על רצף החזקות השלישיות), ושהבדיקה החדשה מחזירה את התשובה הנכונה | ספירה + הוכחה | ✔ | REPORT_investigation2_review.md, סעיף 2 (V3) |+}
+    {+| R2.1 | התיקון לדחיסה: קידוד סדרתי מסתגל (KT). אימות סינתטי: ההסתברויות מסתכמות בדיוק ל־1, ורצפים שיש בהם מבנה נדחסים מתחת לרף | בדיקה עצמית | ✔ | REPORT_investigation2_review.md, סעיף 6 |+}
+    {+| R2.2 | קידוד סדרתי מסתגל על S11: ‏Abc (סדר 0 וסדר 1), ‏S עם אילוץ הסכום, ו־z, מול הרף שאושר. אורך מדויק, ועוד 50 ספרות | חישוב מדויק | ✔ | REPORT_investigation2_review.md, סעיף 6 |+}
+    {+| R3.1 | גלאי טאוטולוגיות: כל טענה נבדקת גם על רצף ביקורת דטרמיניסטי במרחב. טענה שמתקיימת גם עליו מסווגת כתכונת מרחב | ספירה מלאה | ✔ | REPORT_investigation2_review.md, סעיף 6 |+}
+    {+| R3.2 | ביקורת חיובית לכל הצינור: על רצף הביקורת, שיש לו נוסחה ידועה, הצינור צריך למצוא את הנוסחה ולחשב נכון את הצעד הבא | ספירה + הוכחה | ✔ | REPORT_investigation2_review.md, סעיף 6 |+}
+    {+| R4.1 | דוח הביקורת: ההפרות, ההנחות הסמויות, אימות בלי בקרת כיסוי, מפת טעויות, והתיקונים עם ההוכחות | תיעוד | ✔ | REPORT_investigation2_review.md |+}
+    {+| R4.2 | ייצוא: כל הסקריפטים ופלטי המכונה של חקירה 2 ושל הביקורת, בלי עריכה, עם טביעות sha256 | ייצוא | ✗ | |+}
+    {+| Q.6 | בודק נכונות וכיסוי לדוח הביקורת | בקרת איכות | ✔ | inv2/review/check_review.py: 0 שגיאות, כולל כיסוי של פריטי R |+}
+    
+    {+---+}
+    
+    @@ -337 +359 @@
+    | ✔ בוצע | [-143-]{+151+} |
+    @@ -340 +362 @@
+    | ✗ לא בוצע | [-0-]{+1+} |
+    @@ -344 +366 @@
+    סך הכול: [-144-]{+153+} פריטים. **פריטים פתוחים:** [-0.-]{+1.+}
+##### 885c8796 2026-11-13 examiner_recomputation/inv2/mark.py  (-2 +2)  [Investigation 2 review: violations, hidden assumptions, error map, sub]
+    @@ -8 +8 @@ for i, l in enumerate(L):
+        m = re.match(r"\| [-((?:F\d+|M\d+|Q)\.\d+)-]{+((?:F\d+|M\d+|R\d+|Q)\.\d+)+} \|", l)
+    @@ -13 +13 @@ t = "\n".join(L)
+    rows = [l for l in t.split("\n") if re.match(r"\| [-(F\d+|M\d+|Q)\.\d+-]{+(F\d+|M\d+|R\d+|Q)\.\d++} \|", l)]
+##### d4e80fb6 2026-11-13 examiner_recomputation/REGISTRY.md  (-2 +24)  [Investigation 2: transition function f - modules 0-6 per approved prot]
+    @@ -49 +49 @@
+    ## חקירה 2: פונקציית המעבר והצעד הבא [-(פתוחה)-]{+(הושלמה)+}
+    @@ -51 +51,23 @@
+    הבדיקות מפורטות ב־`CHECKLIST.md`, חלק ה [-(משפחות F14–F17). הסקריפטים והפלטים יירשמו כאן כשייווצרו.-]{+(מודולים M0–M6).+}
+    
+    {+| קובץ | תפקיד | מספר שורות | sha256 |+}
+    {+|---|---|---|---|+}
+    {+| `inv2/i2_lib.py` | ספריית האלגוריתמים | 304 | `d3ea88ea376444c0b4a1beefbd9bddc4f9abf22fd77b1502fec80e347f5043fd` |+}
+    {+| `inv2/i2_selftest.py` | אימות סינתטי, M0.3–M0.8 | 121 | `9e91c23b169f568d002652bae3dae285f44a9758dbf6eb4ab0de381b4cb40d29` |+}
+    {+| `inv2/i2_data.py` | חילוץ הנתונים, M0.1–M0.2 | 38 | `6c10daa4f55a64c4d5c49d4dfd0e61142268e8552e530ed3ab541db355206e55` |+}
+    {+| `inv2/i2_modules.py` | מודולים 1–5 והטבלה המאוחדת | 198 | `f169abf525a6d1c2cc11a7d29b0270f0f5a9cd3a2d76f3669f246e4c614b99e6` |+}
+    {+| `inv2/render2.py` | יצירת דוח חקירה 2 | 212 | `f75fa76f43d069f5caae04c26b690c0b37474b496368a7e0d50db77b3265b8d2` |+}
+    {+| `inv2/check2.py` | בודק נכונות וכיסוי לחקירה 2 | 80 | `060f3827d843130fa43ee0cd95cf8512c9a2c2a2f4a20117c077d1ce7fb559b8` |+}
+    {+| `inv2/mark.py` | סימון פריטים ביומן וחישוב הסיכום | 34 | `5fee6e03aee82d42950529116c02e68f30e687deea0324eaf60ecf7849c3a4f8` |+}
+    {+| `inv2/make_inv2.sh` | הרצת חקירה 2 לפי הסדר | 12 | `ffa111293f41bb02970c44e4f9f0fa5bab40253d52782ffb04e475f6fc739ab7` |+}
+    {+| `REPORT_investigation2.md` | דוח חקירה 2 | 301 | `e0ef0926fa6d84749995d9a983e58dc2791e3e8c6c14c5e983f8d189a93968c9` |+}
+    {+| `inv2/results/S_train.json` | פלט מכונה גולמי | 1 | `04401024dbacee6138a16cbde293fffbf2232758605610cef0de9cafacfd46b7` |+}
+    {+| `inv2/results/m0.json` | פלט מכונה גולמי | 33 | `4fe7c90ec03219623b1ad9814d6ceb5130ef8e86b4cbdf36a869eef00ae943bd` |+}
+    {+| `inv2/results/m0_output.txt` | פלט מכונה גולמי | 14 | `78e82fb9bb869bb7ec4d4f653aaf16dafe75c517a19954aa90261afe0c57e732` |+}
+    {+| `inv2/results/modules.json` | פלט מכונה גולמי | 1040 | `dc33c1704ee343ebc97c2b17e6e7eebb3367b700693c27fd671da90ea641a091` |+}
+    {+| `inv2/results/modules_output.txt` | פלט מכונה גולמי | 62 | `a8aa3005afddb01b6a1d09392c4863643a4c3997322e34f8c6a381e7e447ecce` |+}
+    {+| `inv2/results/report2_marked.md` | פלט מכונה גולמי | 301 | `348c79da0d910ec2cf64776bc832f6889f79812c456f0e746aaa35c02ebed5bd` |+}
+    {+| `inv2/results/selftest.json` | פלט מכונה גולמי | 93 | `7901209b1b315ee5ea8ca59c0ea9ae61f3f31348f31e1261fc287c822452b1c2` |+}
+    {+| `inv2/results/selftest_output.txt` | פלט מכונה גולמי | 28 | `4f67cac9974d24cf0a4eed27acab9e47daca6e6769aaa276fde1a820faef81d2` |+}
+    {+| `inv2/results/seq.json` | פלט מכונה גולמי | 1 | `64428087f628e0ac82425a2e66c379faa3f6727da1440a61b85d803273e13acf` |+}
+    {+| `inv2/results/sources2.json` | פלט מכונה גולמי | 1370 | `fb3249e5184af8f3e30215ab2e2ab180614d4c3180c4acd7f0e3244e7185020e` |+}
+##### d4e80fb6 2026-11-13 examiner_recomputation/scripts/check_coverage.py  (-1 +2)  [Investigation 2: transition function f - modules 0-6 per approved prot]
+    @@ -56,0 +57 @@ COVER = {
+     {+"Q.5": [],   # investigation 2 quality control: verified by inv2/check2.py+}
+    @@ -58 +59 @@ COVER = {
+    TEXT_ONLY = {"F5.2": "(F5.2)", "F7.5": "מחזור אחד", "Q.2": None, "Q.3": None, "Q.4": {+None, "Q.5":+} None}   # prose anchors / process items
+##### 8d4244d7 2026-11-13 examiner_recomputation/CHECKLIST.md  (-4 +4)  [Examiner recomputation: report section 21, deterministic structure (wh]
+    @@ -281 +281 @@
+    | F14.2 | משפט: כשכל הכתובות שונות, תמיד קיימת פונקציה מכתובת לכתובת הבאה (טבלה). לכן "קיום" אינו מבחן, והמבחן הוא נוסחה קומפקטית שעוברת על חלק הבדיקה | הוכחה | [-✗-]{+✔+} | {+סעיף 21.3 בדוח+} |
+    @@ -328 +328 @@
+    | ✔ בוצע | [-111-]{+112+} |
+    @@ -331 +331 @@
+    | ✗ לא בוצע | [-23-]{+22+} |
+    @@ -335 +335 @@
+    סך הכול: 135 פריטים. **פריטים פתוחים:** [-23.-]{+22.+} כולם בחקירה 2 (חלק ה).
+##### 8d4244d7 2026-11-13 examiner_recomputation/REPORT_corrected_research.md  (-5 +29)  [Examiner recomputation: report section 21, deterministic structure (wh]
+    @@ -365 +365 @@
+    **מה הוסר:** ‏"מתאם מובהק", "אטרקטור", "כוח מחזיר", "מתנד הרמוני". לא בוצע שום מבחן מובהקות, ושלושת המתאמים נקבעים כולם ממטריצות השונות המשותפת של ערכים עוקבים. {+המבנה הדטרמיניסטי שהוכח למרחב ולרצף מוצג בסעיף 21.+}
+    @@ -929 +929 @@
+    - המעברים: ממוצע dz נקבע רק משתי נקודות הקצה. שלושת המתאמים נקבעים ממטריצות השונות המשותפת של ערכי z עוקבים, ומקדם המתאם בין ערכים עוקבים הוא 0.03603909347823223014230406942208835885550328598556 (סעיף 10). {+לרצף יש ייצוג דטרמיניסטי מלא (סעיף 21).+}
+    @@ -948 +948 @@
+    - **על המערכת:** המסננים אינם חוקים. [-מדדי המעברים תיאוריים בלבד.-]{+המבנה הדטרמיניסטי של המרחב הוכח, והרצף ניתן לייצוג דטרמיניסטי מלא. זיהוי נוסחת המעבר הוא חקירה 2.+} נמצאה שורה פגומה אחת בקובץ (סעיפים 02, [-10, 09).-]{+09, 21).+} מתוך הטענות המספריות בממצאים, הפסיקות: {תואם: 211, לא תואם: 14, תואם רק במוסכמה חלופית: 2} (סעיף 18).
+    @@ -953 +953,25 @@
+    ## 21 {+מבנה דטרמיניסטי: מה הוכח+}
+    
+    {+המונחים כאן הם המונחים המקובלים במתמטיקה בדידה, בקומבינטוריקה, בתורת הסריגים ובמערכות דינמיות בדידות.+}
+    
+    {+### 21.1 המרחב קשיח [הוכחה + ספירה מלאה]+}
+    {+- מבנה **קשיח (rigid)** הוא מבנה שחבורת האוטומורפיזמים שלו טריוויאלית. ‏`Aut(Δ) = {id}`: חיפוש מלא על האיברים הבלתי פריקים מצא 1 אוטומורפיזם. ‏`Aut(D) = {id}`: נמצא 1 (טענות 11.5–11.6).+}
+    {+- **המשמעות:** המבנה נקבע ביחידות. אין לו סימטריה ששומרת על הסדר מלבד הזהות, והסימטריה היחידה שהופכת את הסדר היא μx.+}
+    
+    {+### 21.2 המרחב ממוספר באופן חד־ערכי [הוכחה + ספירה מלאה]+}
+    {+- ‏z היא התאמה חד־חד־ערכית ועל בין D לבין `{0..|D|−1}`, כאשר `|D|` = 16,273,488. סדר המנייה הוא colex, ופונקציית העוקב `z ↦ z+1` מוגדרת ביחידות (טענה 9.1).+}
+    {+- פענוח וקידוד חוזר של כל הכתובות: 0 אי־התאמות. זה מחולל מפורש ודטרמיניסטי של המרחב (סעיף 09).+}
+    
+    {+### 21.3 לרצף יש ייצוג דטרמיניסטי מלא [הוכחה] (F14.2)+}
+    {+- **הנתונים:** ב־S11 יש 1,749 כתובות, וכולן שונות זו מזו: מספר הכתובות השונות הוא 1,749, ומספר הכתובות שחוזרות הוא 0 (סעיפים 09, 15).+}
+    {+- **המשפט:** קיימת העתקה `f: D → D` כך ש־`f(z_t) = z_(t+1)` לכל אחד מ־1,748 הצעדים.+}
+    {+- **ההוכחה:** מגדירים `f(z_t) = z_(t+1)` לכל t ברצף. ההגדרה עקבית, כי אם `z_s = z_t` עם `s ≠ t`, אותה כתובת הייתה מקבלת שני ערכים. אבל כל הכתובות שונות, ולכן זה לא קורה. על שאר המצבים ב־D אפשר להגדיר את f בכל דרך, למשל כזהות.+}
+    {+- **המשמעות:** כל מצב ברצף מוביל למצב יחיד אחריו. הרצף הוא מסלול של מערכת דינמית דטרמיניסטית על המרחב הסופי D.+}
+    {+- **מה המשפט לא אומר:** זו **הוכחת קיום**. העתקה f שנבנית כך היא טבלה של המעברים שכבר קרו, ובאותה דרך אפשר לבנות העתקה כזו לכל רצף בלי חזרות. לכן המשפט עדיין לא מזהה איזו f זו.+}
+    
+    {+### 21.4 השאלה הפתוחה: זיהוי נוסחת המעבר (חקירה 2)+}
+    {+- **השאלה כבר לא** "האם המערכת דטרמיניסטית?". ברמת המרחב וברמת הייצוג, התשובה היא כן (סעיפים 21.1–21.3).+}
+    {+- **השאלה כעת:** האם קיימת **נוסחה קומפקטית** ל־f, כלומר נוסחה עם מעט פרמטרים שנבנית על 874 הרשומות הראשונות ומשחזרת במדויק את 875 הרשומות שאחריהן? ואם כן, מהי?+}
+    {+- **ההבחנה:** בין **הוכחת קיום** (סעיף 21.3, שכבר הושגה) לבין **בנייה מפורשת**, כלומר זיהוי של f. הבנייה המפורשת היא מטרת חקירה 2, משפחות F14–F17 ביומן.+}
+    
+    {+## 22+} גבולות הבדיקה
+    @@ -958 +982 @@
+    - [-**ממצאי המעברים:** תיאוריים בלבד.-]{+**נוסחת המעבר:** קיומה של f הוכח (סעיף 21.3). נוסחה מפורשת ל־f עדיין לא זוהתה, וזו מטרת חקירה 2.+}
+##### 8d4244d7 2026-11-13 examiner_recomputation/results/report_marked.md  (-5 +29)  [Examiner recomputation: report section 21, deterministic structure (wh]
+    @@ -365 +365 @@
+    **מה הוסר:** ‏"מתאם מובהק", "אטרקטור", "כוח מחזיר", "מתנד הרמוני". לא בוצע שום מבחן מובהקות, ושלושת המתאמים נקבעים כולם ממטריצות השונות המשותפת של ערכים עוקבים. {+המבנה הדטרמיניסטי שהוכח למרחב ולרצף מוצג בסעיף 21.+}
+    @@ -929 +929 @@
+    - המעברים: ממוצע dz נקבע רק משתי נקודות הקצה. שלושת המתאמים נקבעים ממטריצות השונות המשותפת של ערכי z עוקבים, ומקדם המתאם בין ערכים עוקבים הוא ⟦S11_corr_z_t_z_t1_50||1|0.03603909347823223014230406942208835885550328598556⟧ (סעיף 10). {+לרצף יש ייצוג דטרמיניסטי מלא (סעיף 21).+}
+    @@ -948 +948 @@
+    - **על המערכת:** המסננים אינם חוקים. [-מדדי המעברים תיאוריים בלבד.-]{+המבנה הדטרמיניסטי של המרחב הוכח, והרצף ניתן לייצוג דטרמיניסטי מלא. זיהוי נוסחת המעבר הוא חקירה 2.+} נמצאה שורה פגומה אחת בקובץ (סעיפים 02, [-10, 09).-]{+09, 21).+} מתוך הטענות המספריות בממצאים, הפסיקות: ⟦claims_numeric_verdict_counts||1|{תואם: 211, לא תואם: 14, תואם רק במוסכמה חלופית: 2}⟧ (סעיף 18).
+    @@ -953 +953,25 @@
+    ## 21 {+מבנה דטרמיניסטי: מה הוכח+}
+    
+    {+המונחים כאן הם המונחים המקובלים במתמטיקה בדידה, בקומבינטוריקה, בתורת הסריגים ובמערכות דינמיות בדידות.+}
+    
+    {+### 21.1 המרחב קשיח [הוכחה + ספירה מלאה]+}
+    {+- מבנה **קשיח (rigid)** הוא מבנה שחבורת האוטומורפיזמים שלו טריוויאלית. ‏`Aut(Δ) = {id}`: חיפוש מלא על האיברים הבלתי פריקים מצא ⟦Aut(JI(Delta))_count_by_exhaustive_backtracking_(stops_at_2)||1|1⟧ אוטומורפיזם. ‏`Aut(D) = {id}`: נמצא ⟦Aut(JI(D))_count_by_exhaustive_backtracking_(stops_at_2)||1|1⟧ (טענות 11.5–11.6).+}
+    {+- **המשמעות:** המבנה נקבע ביחידות. אין לו סימטריה ששומרת על הסדר מלבד הזהות, והסימטריה היחידה שהופכת את הסדר היא μx.+}
+    
+    {+### 21.2 המרחב ממוספר באופן חד־ערכי [הוכחה + ספירה מלאה]+}
+    {+- ‏z היא התאמה חד־חד־ערכית ועל בין D לבין `{0..|D|−1}`, כאשר `|D|` = ⟦D_size_formula||1|16,273,488⟧. סדר המנייה הוא colex, ופונקציית העוקב `z ↦ z+1` מוגדרת ביחידות (טענה 9.1).+}
+    {+- פענוח וקידוד חוזר של כל הכתובות: ⟦decode_then_encode_mismatches_over_all_D||1|0⟧ אי־התאמות. זה מחולל מפורש ודטרמיניסטי של המרחב (סעיף 09).+}
+    
+    {+### 21.3 לרצף יש ייצוג דטרמיניסטי מלא [הוכחה] (F14.2)+}
+    {+- **הנתונים:** ב־S11 יש ⟦n_S11||1|1,749⟧ כתובות, וכולן שונות זו מזו: מספר הכתובות השונות הוא ⟦S11_distinct_z||1|1,749⟧, ומספר הכתובות שחוזרות הוא ⟦S11_repeated_z_values||1|0⟧ (סעיפים 09, 15).+}
+    {+- **המשפט:** קיימת העתקה `f: D → D` כך ש־`f(z_t) = z_(t+1)` לכל אחד מ־⟦S11_steps||1|1,748⟧ הצעדים.+}
+    {+- **ההוכחה:** מגדירים `f(z_t) = z_(t+1)` לכל t ברצף. ההגדרה עקבית, כי אם `z_s = z_t` עם `s ≠ t`, אותה כתובת הייתה מקבלת שני ערכים. אבל כל הכתובות שונות, ולכן זה לא קורה. על שאר המצבים ב־D אפשר להגדיר את f בכל דרך, למשל כזהות.+}
+    {+- **המשמעות:** כל מצב ברצף מוביל למצב יחיד אחריו. הרצף הוא מסלול של מערכת דינמית דטרמיניסטית על המרחב הסופי D.+}
+    {+- **מה המשפט לא אומר:** זו **הוכחת קיום**. העתקה f שנבנית כך היא טבלה של המעברים שכבר קרו, ובאותה דרך אפשר לבנות העתקה כזו לכל רצף בלי חזרות. לכן המשפט עדיין לא מזהה איזו f זו.+}
+    
+    {+### 21.4 השאלה הפתוחה: זיהוי נוסחת המעבר (חקירה 2)+}
+    {+- **השאלה כבר לא** "האם המערכת דטרמיניסטית?". ברמת המרחב וברמת הייצוג, התשובה היא כן (סעיפים 21.1–21.3).+}
+    {+- **השאלה כעת:** האם קיימת **נוסחה קומפקטית** ל־f, כלומר נוסחה עם מעט פרמטרים שנבנית על ⟦tr_halvesA_first874_n||1|874⟧ הרשומות הראשונות ומשחזרת במדויק את ⟦tr_halvesA_last875_n||1|875⟧ הרשומות שאחריהן? ואם כן, מהי?+}
+    {+- **ההבחנה:** בין **הוכחת קיום** (סעיף 21.3, שכבר הושגה) לבין **בנייה מפורשת**, כלומר זיהוי של f. הבנייה המפורשת היא מטרת חקירה 2, משפחות F14–F17 ביומן.+}
+    
+    {+## 22+} גבולות הבדיקה
+    @@ -958 +982 @@
+    - [-**ממצאי המעברים:** תיאוריים בלבד.-]{+**נוסחת המעבר:** קיומה של f הוכח (סעיף 21.3). נוסחה מפורשת ל־f עדיין לא זוהתה, וזו מטרת חקירה 2.+}
+##### 8d4244d7 2026-11-13 examiner_recomputation/scripts/check_coverage.py  (-3 +10)  [Examiner recomputation: report section 21, deterministic structure (wh]
+    @@ -55,0 +56 @@ COVER = {
+     {+"F14.2": ["S11_distinct_z", "S11_repeated_z_values", "S11_steps"],+}
+    @@ -58 +59,6 @@ TEXT_ONLY = {"F5.2": "(F5.2)", "F7.5": "מחזור אחד", "Q.2": None, "Q.3":
+    [-ids-]{+rows+} = [-re.findall(r"^\| ((?:F\d+|Q)\.\d+)-]{+[l for l in chk.split("\n") if re.match(r"^\| (?:F\d+|Q)\.\d++} \|", [-chk, re.M)-]{+l)]+}
+    {+def status(l):+}
+    {+    cells = [x.strip() for x in re.split(r"(?<!\\)\|", l.strip().strip("|"))]+}
+    {+    return next((s for s in ["✔", "⇄", "◐", "✗", "⊘", "?"] if s in cells), None)+}
+    {+open_items = [l.split("|")[1].strip() for l in rows if status(l) in ("✗", "◐", "?")]+}
+    {+ids = [l.split("|")[1].strip() for l in rows if status(l) not in ("✗", "◐", "?")]   # closed items must have evidence+}
+    @@ -69,2 +75,3 @@ for i in COVER:
+        if i not in [-ids:-]{+ids and i not in open_items:+} errs.append(f"mapped item not in checklist: {i}")
+        [-print(f"checklist-]{+if i in open_items: errs.append(f"item mapped but still marked open: {i}")+}
+    {+print(f"closed checklist+} items: {len(ids)} ; mapped: {sum(1 for i in ids if i in COVER)} ; {+open items (not yet required): {len(open_items)} ;+} coverage errors: {len(errs)}")
+##### 8d4244d7 2026-11-13 examiner_recomputation/scripts/check_report.py  (-1 +1)  [Examiner recomputation: report section 21, deterministic structure (wh]
+    @@ -43 +43 @@ for ln in rest.split("\n"):
+        ln2 = [-re.sub(r"(טענה|טענות|סעיף|סעיפים)\s+\d+(\.\d+)?(?:(?:–|,\s*)\d+(\.\d+)?)*",-]{+re.sub(r"(טענה|טענות|סעיף|סעיפים|חקירה)\s+\d+(\.\d+)?(?:(?:–|,\s*)\d+(\.\d+)?)*",+} " ", ln2)  # internal references
+##### 8d4244d7 2026-11-13 examiner_recomputation/scripts/render.py  (-5 +30)  [Examiner recomputation: report section 21, deterministic structure (wh]
+    @@ -314 +314 @@ w()
+    w("**מה הוסר:** ‏\"מתאם מובהק\", \"אטרקטור\", \"כוח מחזיר\", \"מתנד הרמוני\". לא בוצע שום מבחן מובהקות, ושלושת המתאמים נקבעים כולם ממטריצות השונות המשותפת של ערכים [-עוקבים.")-]{+עוקבים. המבנה הדטרמיניסטי שהוכח למרחב ולרצף מוצג בסעיף 21.")+}
+    @@ -574 +574 @@ w(f"- הרשומות מכסות {V('ratio_nS11_over_D_50')} מ־D, כיחס ספ
+    w(f"- המעברים: ממוצע dz נקבע רק משתי נקודות הקצה. שלושת המתאמים נקבעים ממטריצות השונות המשותפת של ערכי z עוקבים, ומקדם המתאם בין ערכים עוקבים הוא {V('S11_corr_z_t_z_t1_50')} (סעיף [-10).")-]{+10). לרצף יש ייצוג דטרמיניסטי מלא (סעיף 21).")+}
+    @@ -593 +593 @@ w("### 20.5 ההשפעה של התיקונים")
+    w(f"- **על המערכת:** המסננים אינם חוקים. [-מדדי המעברים תיאוריים בלבד.-]{+המבנה הדטרמיניסטי של המרחב הוכח, והרצף ניתן לייצוג דטרמיניסטי מלא. זיהוי נוסחת המעבר הוא חקירה 2.+} נמצאה שורה פגומה אחת בקובץ (סעיפים 02, [-10, 09).-]{+09, 21).+} מתוך הטענות המספריות בממצאים, הפסיקות: {V('claims_numeric_verdict_counts')} (סעיף 18).")
+    @@ -599 +599,26 @@ w()
+    w("## 21 {+מבנה דטרמיניסטי: מה הוכח")+}
+    {+w()+}
+    {+w("המונחים כאן הם המונחים המקובלים במתמטיקה בדידה, בקומבינטוריקה, בתורת הסריגים ובמערכות דינמיות בדידות.")+}
+    {+w()+}
+    {+w("### 21.1 המרחב קשיח [הוכחה + ספירה מלאה]")+}
+    {+w(f"- מבנה **קשיח (rigid)** הוא מבנה שחבורת האוטומורפיזמים שלו טריוויאלית. ‏`Aut(Δ) = {{id}}`: חיפוש מלא על האיברים הבלתי פריקים מצא {V('Aut(JI(Delta))_count_by_exhaustive_backtracking_(stops_at_2)')} אוטומורפיזם. ‏`Aut(D) = {{id}}`: נמצא {V('Aut(JI(D))_count_by_exhaustive_backtracking_(stops_at_2)')} (טענות 11.5–11.6).")+}
+    {+w("- **המשמעות:** המבנה נקבע ביחידות. אין לו סימטריה ששומרת על הסדר מלבד הזהות, והסימטריה היחידה שהופכת את הסדר היא μx.")+}
+    {+w()+}
+    {+w("### 21.2 המרחב ממוספר באופן חד־ערכי [הוכחה + ספירה מלאה]")+}
+    {+w(f"- ‏z היא התאמה חד־חד־ערכית ועל בין D לבין `{{0..|D|−1}}`, כאשר `|D|` = {V('D_size_formula')}. סדר המנייה הוא colex, ופונקציית העוקב `z ↦ z+1` מוגדרת ביחידות (טענה 9.1).")+}
+    {+w(f"- פענוח וקידוד חוזר של כל הכתובות: {V('decode_then_encode_mismatches_over_all_D')} אי־התאמות. זה מחולל מפורש ודטרמיניסטי של המרחב (סעיף 09).")+}
+    {+w()+}
+    {+w("### 21.3 לרצף יש ייצוג דטרמיניסטי מלא [הוכחה] (F14.2)")+}
+    {+w(f"- **הנתונים:** ב־S11 יש {V('n_S11')} כתובות, וכולן שונות זו מזו: מספר הכתובות השונות הוא {V('S11_distinct_z')}, ומספר הכתובות שחוזרות הוא {V('S11_repeated_z_values')} (סעיפים 09, 15).")+}
+    {+w(f"- **המשפט:** קיימת העתקה `f: D → D` כך ש־`f(z_t) = z_(t+1)` לכל אחד מ־{V('S11_steps')} הצעדים.")+}
+    {+w("- **ההוכחה:** מגדירים `f(z_t) = z_(t+1)` לכל t ברצף. ההגדרה עקבית, כי אם `z_s = z_t` עם `s ≠ t`, אותה כתובת הייתה מקבלת שני ערכים. אבל כל הכתובות שונות, ולכן זה לא קורה. על שאר המצבים ב־D אפשר להגדיר את f בכל דרך, למשל כזהות.")+}
+    {+w("- **המשמעות:** כל מצב ברצף מוביל למצב יחיד אחריו. הרצף הוא מסלול של מערכת דינמית דטרמיניסטית על המרחב הסופי D.")+}
+    {+w("- **מה המשפט לא אומר:** זו **הוכחת קיום**. העתקה f שנבנית כך היא טבלה של המעברים שכבר קרו, ובאותה דרך אפשר לבנות העתקה כזו לכל רצף בלי חזרות. לכן המשפט עדיין לא מזהה איזו f זו.")+}
+    {+w()+}
+    {+w("### 21.4 השאלה הפתוחה: זיהוי נוסחת המעבר (חקירה 2)")+}
+    {+w("- **השאלה כבר לא** \"האם המערכת דטרמיניסטית?\". ברמת המרחב וברמת הייצוג, התשובה היא כן (סעיפים 21.1–21.3).")+}
+    {+w(f"- **השאלה כעת:** האם קיימת **נוסחה קומפקטית** ל־f, כלומר נוסחה עם מעט פרמטרים שנבנית על {V('tr_halvesA_first874_n')} הרשומות הראשונות ומשחזרת במדויק את {V('tr_halvesA_last875_n')} הרשומות שאחריהן? ואם כן, מהי?")+}
+    {+w("- **ההבחנה:** בין **הוכחת קיום** (סעיף 21.3, שכבר הושגה) לבין **בנייה מפורשת**, כלומר זיהוי של f. הבנייה המפורשת היא מטרת חקירה 2, משפחות F14–F17 ביומן.")+}
+    {+w()+}
+    
+    {+w("## 22+} גבולות הבדיקה")
+    @@ -604 +629 @@ w("- **המקטעים S1–S10, והקידוד של כל הקובץ:** מותנ
+    w("- [-**ממצאי המעברים:** תיאוריים בלבד.")-]{+**נוסחת המעבר:** קיומה של f הוכח (סעיף 21.3). נוסחה מפורשת ל־f עדיין לא זוהתה, וזו מטרת חקירה 2.")+}
+##### f3e76168 2026-11-13 examiner_recomputation/CHECKLIST.md  (-2 +68)  [Examiner recomputation: registry of scripts and outputs; checklist for]
+    @@ -253,0 +254,66 @@
+    {+---+}
+    
+    {+---+}
+    
+    {+## חלק ה: חקירה 2, פונקציית המעבר והצעד הבא+}
+    
+    {+### מסגרת החקירה, שנקבעת לפני ההרצה+}
+    
+    {+**הנתונים:** רצף S11 בסדר כרונולוגי, עם האינדקס t = 0..1748. מתוך הרצף נגזרים 1,748 זוגות עוקבים (z_t, z_{t+1}), ואותם זוגות גם בייצוגים x, ‏Abc, ‏G ו־S.+}
+    
+    {+**חלוקת הבנייה והבדיקה:**+}
+    {+- **חלק הבנייה:** t = 0..873 (‏874 רשומות). אלה החצאים A מ־T10.+}
+    {+- **חלק הבדיקה:** t = 874..1748 (‏875 רשומות).+}
+    
+    {+נוסחה או העתקה נבנות **רק** מזוגות שבתוך חלק הבנייה, ונבדקות על הזוגות שבתוך חלק הבדיקה.+}
+    
+    {+**קריטריון המעבר:** נוסחה "עוברת" רק אם היא משחזרת **במדויק את כל** הזוגות בחלק הבדיקה. התאמה חלקית מדווחת כמספרים, אבל לא נחשבת מעבר.+}
+    
+    {+**היקף המסקנות:** כל מסקנה שלילית מוגבלת למשפחה שנבדקה.+}
+    
+    {+**הצעד הבא:** הוא מחושב **רק** לנוסחה שעברה. אם אף נוסחה לא עברה, מדווחים על כך, ולא מוצג צעד.+}
+    
+    {+### F14 פונקציית המעבר+}
+    
+    {+| מזהה | דרישה | סוג | סטטוס | ראיה |+}
+    {+|---|---|---|---|---|+}
+    {+| F14.1 | חילוץ הרצפים z, ‏x, ‏Abc, ‏G, ‏S ואת 1,748 הזוגות. בדיקה שסטטיסטיקות dz תואמות את T13 | ספירה + השוואה | ✗ | |+}
+    {+| F14.2 | משפט: כשכל הכתובות שונות, תמיד קיימת פונקציה מכתובת לכתובת הבאה (טבלה). לכן "קיום" אינו מבחן, והמבחן הוא נוסחה קומפקטית שעוברת על חלק הבדיקה | הוכחה | ✗ | |+}
+    {+| F14.3 | האם Abc_{t+1} הוא פונקציה של Abc_t: טבלת מעבר של 7×7 ספירות, ומספר ההתנגשויות | ספירה מלאה | ✗ | |+}
+    {+| F14.4 | לכל קואורדינטה של x: האם הערך הבא הוא פונקציה של הערך הנוכחי? מספר ההתנגשויות | ספירה מלאה | ✗ | |+}
+    {+| F14.5 | אותה בדיקה לכל רכיב של G ושל S | ספירה מלאה | ✗ | |+}
+    {+| F14.6 | האם x_{t+1} הוא פונקציה של (x_t, Abc_t), ו־z_{t+1} של z_t: מספר המצבים הנוכחיים שחוזרים | ספירה מלאה | ✗ | |+}
+    
+    {+### F15 העתקה ששומרת על המבנה וקושרת איבר לאיבר+}
+    
+    {+| מזהה | דרישה | סוג | סטטוס | ראיה |+}
+    {+|---|---|---|---|---|+}
+    {+| F15.1 | משפט: מעבר שהוא אוטומורפיזם של הסריג הוא בהכרח הזהות, ולכן הוא סותר את העובדה שאין כתובת חוזרת. נשען על Aut(Δ) = Aut(D) = {id} | הוכחה | ✗ | |+}
+    {+| F15.2 | ‏μx ו־μx×μK כמעבר: בכמה צעדים x_{t+1} = μx(x_t), ובכמה גם Abc_{t+1} = μK(Abc_t) | ספירה מלאה | ✗ | |+}
+##### 5641b203 2026-11-13 examiner_recomputation/scripts/check_report.py  (-3 +16)  [Examiner recomputation: close all checklist items (second round)]
+    @@ -33 +33 @@ CODE_WL = {"0", "1", "2", "3", "4", "5", "6", "7", "10", "12", "14", "17", "19",
+               "8", "11", "21", {+"100",+} "23", "26", "50", "130", "182", "190", "228", "874", "875", "3649", "3976", "0.25", "2017", "2026"}
+    @@ -36 +36 @@ CODE_WL = {"0", "1", "2", "3", "4", "5", "6", "7", "10", "12", "14", "17", "19",
+    # 8 = K+1 (mu_K); {+100 percent scale;+} 11, 23 E5/E4 thresholds (spec); 21, 26 spec example tuple; 50 reporting digits; 130 internal decimal precision; 190 bisection width exponent; 874/875 split sizes (spec); 3649/3976 W328 ids (spec); 0.25 frequency cut (spec)
+    @@ -43 +43 @@ for ln in rest.split("\n"):
+        ln2 = [-re.sub(r"(טענה|טענות|סעיף)\s+\d+(\.\d+)?(–\d+(\.\d+)?)?",-]{+re.sub(r"(טענה|טענות|סעיף|סעיפים)\s+\d+(\.\d+)?(?:(?:–|,\s*)\d+(\.\d+)?)*",+} " ", ln2)  # internal references
+    @@ -78,0 +79,13 @@ C = [
+     {+("F2: whole-file error rows == non-strictly-increasing rows", [r["id"] for r in V("F2.8_rows_with_any_error")] == [r["id"] for r in V("file_rows_not_strictly_increasing")]),+}
+    {+ ("F2: rows processed == total", V("F2.6_rows_encoded_decoded") == V("rows_total")),+}
+    {+ ("F0.8: anchors + ambiguous == string+cell dates", V("F0.8_anchor_rows") + V("F0.8_ambiguous_rows") == V("rows_total")),+}
+    {+ ("F0.8: decided + undecided == ambiguous", V("F0.8_ambiguous_decided_ddmm_only") + len(V("F0.8_ambiguous_undecided")) == V("F0.8_ambiguous_rows")),+}
+    {+ ("F0.8 ambiguous == core ambiguous minus equal fields", V("F0.8_ambiguous_rows") == V("core:string_dates_both_fields_le12_(ambiguous_alone)") - V("F0.8_anchor_rows_equal_fields")),+}
+    {+ ("F0.3 jumps == id blocks - 1", V("F0.3_id_jumps_count") == V("F0.8_id_blocks") - 1),+}
+    {+ ("F7.2 distinct x == n_S11 == distinct ranks", V("F7.2_distinct_x_in_S11") == V("n_S11") == V("F7.2_distinct_rank_among_them")),+}
+    {+ ("F3.4 rows == n_S11", V("F3.4_rows_written") == V("n_S11")),+}
+    {+ ("F8.11 parity1 even == parity0 odd", V("tr_parity1_even_mean_z50") == V("tr_parity0_odd_mean_z50") and V("tr_parity1_odd_std1_z50") == V("tr_parity0_even_std1_z50")),+}
+    {+ ("F8.15 set means equal k*38/7", all(V(f"F8.15_equals_k*38/7_x{k}") for k in range(1, 7))),+}
+    {+ ("F8.3-5 segment maxima agree with conditional table", [t["max_six"] for t in V("F8.3-5_segment_min_max_violations")] == [t["max_six"] for t in V("segments_conditional_table")]),+}
+    {+ ("F12 verdict counts sum == number of numeric claims", sum(V("claims_numeric_verdict_counts").values()) == V("claims_numeric_count") == len(V("claims_numeric"))),+}
+    {+ ("F6.8 table is Klein: every element self-inverse", all(V("F6.8_multiplication_table_g_after_h")[g][g] == "id" for g in ["id", "mux", "muK", "mux*muK"])),+}
+##### 5641b203 2026-11-13 examiner_recomputation/scripts/make_all.sh  (-7 +20)  [Examiner recomputation: close all checklist items (second round)]
+    @@ -29 +29,2 @@ python3 -I "$S/c5_derived.py" "$R" > "$R/c5_output.txt"
+    {+merge() {  # merge a results json into sources.json; any conflicting value aborts+}
+    R="$R" {+F="$1"+} python3 -I - <<'PY'
+    @@ -31 +32 @@ import json, os
+    R = [-os.environ["R"]-]{+os.environ["R"]; F = os.environ["F"]+}
+    @@ -33,5 +34,3 @@ s = json.load(open(f"{R}/sources.json"))
+    for k, v in [-json.load(open(f"{R}/c5.json")).items():-]
+    [-    assert-]{+json.load(open(F)).items():+}
+    {+    if+} k[-not-] in [-s;-]{+s and s[k]["value"] != v["value"]: raise SystemExit(f"CONTRADICTION on {k}")+}
+        s[k] = v[-x = json.load(open(f"{R}/crosscheck.json"))-]
+    [-s["crosscheck_n"] = dict(value=x["n"], kind="PROOF", how="crosscheck.py")-]
+    [-s["crosscheck_mismatches"] = dict(value=len(x["mismatches"]), kind="PROOF", how="crosscheck.py")-]
+    @@ -39,0 +39,13 @@ PY
+    {+}+}
+    {+merge "$R/c5.json"+}
+    {+R="$R" python3 -I - <<'PY'+}
+    {+import json, os+}
+    {+R = os.environ["R"]; x = json.load(open(f"{R}/crosscheck.json"))+}
+    {+json.dump({"crosscheck_n": dict(value=x["n"], kind="PROOF", how="crosscheck.py"),+}
+    {+           "crosscheck_mismatches": dict(value=len(x["mismatches"]), kind="PROOF", how="crosscheck.py")}, open(f"{R}/cx.json", "w"))+}
+    {+PY+}
+    {+merge "$R/cx.json"+}
+    {+python3 -I -W ignore "$S/c6_completion.py" "$X/jspreadsheet.xlsx" "$X/segments.csv" "$R" > "$R/c6_output.txt"+}
+    {+merge "$R/c6.json"+}
+    {+python3 -I "$S/c7_claims.py" "$R/sources.json" "$A/submitted_findings/SUBMITTED_FINDINGS.txt" "$R/c7.json" > "$R/c7_output.txt"+}
+    {+merge "$R/c7.json"+}
+    @@ -41,0 +54 @@ python3 -I "$S/check_report.py" "$R/sources.json" "$R/report_marked.md" "$A/subm
+    {+python3 -I "$S/check_coverage.py" "$ROOT/examiner_recomputation/CHECKLIST.md" "$R/report_marked.md" "$R/sources.json"+}
+##### 486eda02 2026-11-12 R1/AGENT_INSTRUCTIONS.md  (-2 +2)  [R1: use the attached stage2_colex_formal.csv as the regimes file]
+    @@ -9 +9 @@
+    - [-`data/structural_breaks_results.json`:-]{+`data/stage2_colex_formal.csv`:+} המבניות (המשטרים) שזוהו בסבבים קודמים. [-החלוקה למקטעים S1–S11 נמצאת בשדה `base_segments`.-]{+לכל שורה יש מקטע (segment) ופרמטרים N_A ו־K.+}
+    @@ -32 +32 @@
+    **קלט:** הקובץ הגולמי [-והחלוקה למקטעים.-]{+וקובץ המבניות (המשטרים).+} מוקד העבודה הוא המקטע S11. חלון 328 השורות הוא מזהים 3649–3976.
+##### 7e20d12c 2026-11-12 AUDIT_REPORT_blind_audit.md  (-3 +8)  [Clarify scope of null-model comparison; remove unrequested uniformity ]
+    @@ -18 +18 @@
+    | ⚠️ פרשנות שאינה נתמכת | "אטרקטור", "כוח מחזיר", "מתנד הרמוני בדיד", "אסימטריית זוגיות". [-כל אלה הם תוצר מתמטי של לקיחת הפרשים ותואמים במלואם לסדרה בלתי תלויה (iid)-]{+הערכים המספריים נכונים, אבל אותם ערכים מתקבלים מתמטית גם בסדרה ללא שום דינמיקה, ולכן אינם יכולים להבחין בין קיום דינמיקה להיעדרה. אין בכך טענה על מקור הנתונים (ראו סעיף 3)+} |
+    @@ -193 +193 @@
+    בדיקות נוספות: האוטוקורלציה של z עצמו בפיגורים 1–10 נמצאת כולה בתוך ±2SE (‏±0.0478). ‏Ljung–Box Q(10)=16.70, מתחת לערך הקריטי 18.31 (α=0.05).[-הממוצע וסטיית התקן של z קרובים לאלה של התפלגות אחידה על D (‏8.166M מול 8.137M; ‏4.679M מול 4.698M).-] "אסימטריית הזוגיות" (±90K) קטנה בהרבה מטעות התקן של ממוצע dz בתת־קבוצה (‏≈220K).
+    @@ -195 +195,6 @@
+    **מסקנה:** הממצאים הדינמיים **נכונים [-מספרית**, אבל-]{+מספרית**. הבעיה היא בכוח ההבחנה שלהם: מדד שמקבל את אותו ערך גם כשיש דינמיקה וגם כשאין, אינו יכול לשמש ראיה לדינמיקה. לכן המדדים האלה, לבדם,+} אינם [-מעידים על אטרקטור, על-]{+מבססים "אטרקטור", "כוח מחזיר" או "תנודה".+}
+    
+    {+**גבולות הטענה הזו:**+}
+    {+- מודל ה־iid שימש כאן **כמודל השוואה (null model) בלבד**, כדי לבדוק את+} כוח [-מחזיר-]{+ההבחנה של המדדים. **אין כאן טענה שהנתונים אקראיים, שהם נתוני הגרלה,+} או [-על תנודה. הם מה שכל רצף בלתי תלוי היה מייצר. מהנתונים האלה **לא נדחתה-]{+שהם אחידים.**+}
+    {+- אי־דחייה של+} השערת האפס [-של אי־תלות סדרתית**.-]{+**אינה הוכחה** לאי־תלות. היא אומרת רק שהמדדים שנבדקו אינם מספקים ראיה נגדה. ייתכן שקיים מבנה שמדדים אלה פשוט אינם רגישים אליו.+}
+    {+- כל הפסיקות המספריות והמבניות בסעיפים 1, 2 ו־4 (נפח, ספירות, אנטרופיה, דרגה דואלית, מוביוס, סטיית תקן ועוד) **אינן תלויות בשום הנחה סטטיסטית**. הן נבדקו בחשבון מדויק ובמנייה מלאה.+}
+##### b3d11645 2026-11-12 discrete_combinatorial_system/FINDINGS_TABLE.md  (-1 +7)  [Map full file stage2_colex_formal.csv: segments S1-S11, merge per segm]
+    @@ -128,0 +129,2 @@
+    {+> ⚠ **כיוון הזמן:** ‏table7 הוא שורות 4551 → 4224 בקובץ המלא, **בסדר כרונולוגי הפוך** (SEGMENTS N1). לכן הממצאים הכיווניים כאן (T1, ‏T2, ‏T3 סימנים, ‏T8, ‏T11, ‏T14, ‏T18–T21) מתארים את המסלול **אחורה בזמן**. ממצאים שלא משתנים בהיפוך: T4, ‏T5–T7, ‏T9, ‏T10 (חלקית), ‏T16, ‏T17. הבדיקות בכיוון הנכון, על כל 11 המקטעים: [`SEGMENTS.md`](SEGMENTS.md) ‏N5–N9.+}
+    
+    @@ -171,0 +174,4 @@
+    {+## חלק V: המקטעים S1–S11 והניווט בכיוון הנכון+}
+    
+    {+‏21 ממצאים (G1–G12, ‏N1–N9) מתועדים ב־[`SEGMENTS.md`](SEGMENTS.md), כל אחד עם סטטוס ובסיס.+}
+    
+    @@ -186 +192 @@
+    | **סך שורות** | [-**123**-]{+**123 כאן, ועוד 21 ב־SEGMENTS = 144**+} |
+##### b3d11645 2026-11-12 discrete_combinatorial_system/FRAMEWORK.md  (-3 +11)  [Map full file stage2_colex_formal.csv: segments S1-S11, merge per segm]
+    @@ -50 +50 @@
+    ### 2.3 מקטעים מבניים S1–S11 {+(מופה: [`SEGMENTS.md`](SEGMENTS.md))+}
+    @@ -52,2 +52,4 @@
+    ‏11 מקטעים [-לאורך ציר הזמן, 1968–2026.-]{+רציפים, 1968-09-03 עד 2026-11-07, ‏4,558 שורות. ‏N_A ∈ {34, 36, 37, 39, 40, 42, 45, 49}, ‏K ∈ {7, 8, 10, 39, 40, 42, 45, 49}. ‏D_s = C([N_A],6) × [K].+}
+    {+- **יחס המיזוג+} בכל [-אחד מהם משתנים-]{+המקטעים:** ‏D6 ו־D7 מתקיימים ב־11/11 (THM-D). ‏D5 הוא משפט רק כש־K ≤ min(y). במקטעים שבהם+} K [-(בין-]{+= N_A הוא נכשל (G6, ‏G7).+}
+    {+- **במקטעים שבהם K = N_A (S1, ‏S3–S8):** ‏Abc ∉ A בכל 2,036 השורות. המצב הוא תת־קבוצה של+} 7 [-ל־49) ו־N_A (בין 34 ל־49), וחוקי המבנה והמיזוג נשמרים בתוך המקטע.-]
+    [-**סטטוס: ממתין למקור.** החומר לא נמצא בשני ה־zip. בריפו יש חלוקה ל־R1–R9 (בתיקיות `analysis_scripts/stage1_sec2/` ו־`generator/`), והיא שונה מ־S1–S11.-]{+איברים עם איבר מסומן, ‏\|·\| = 7·C(N,7) (G8, ‏G9).+}
+    {+- **בכל מקטע N_A = max(y) ו־K = max(Abc)** (G5). ראו C27 לגבי מקור הפרמטרים.+}
+    @@ -84,0 +87,4 @@
+    {+| F-10 | **הווקטור האורדינלי לבד לא מנווט את עצמו בסדר ראשון:** אותו A חזר במקטע S9 ובמקטע S10, ואחריו באו המשכים שונים | לוגיקה | SEGMENTS N6 |+}
+    {+| F-11 | **המצב המלא בסדר ראשון:** כפילות רצופה ב־1981 גוררת F(x) = x, אבל המצב הבא שונה. סתירה, בתנאי שהרישום נכון | לוגיקה | SEGMENTS N5 |+}
+    {+| F-12 | בכיוון הזמן הנכון, בכל המקטעים: ‏z±1, חזרה על Δz, ממוצע Δz ו־lookup נותנים 0 התאמות. אין מחזור ב־Δz | בדיקה ישירה | SEGMENTS N7, ‏N8 |+}
+    {+| F-13 | **table7 בסדר זמן הפוך.** בדיקות כיווניות שבוצעו עליו (F-2, ‏F-7, ‏T1, ‏T14, ‏T18) רצו אחורה בזמן, ו־F-12 מחליף אותן בכיוון הנכון | SEGMENTS N1, ‏N2 | — |+}
+    @@ -86,0 +93,2 @@
+    {+**נשאר פתוח:** ‏F מסדר k > 1, ‏F שתלויה בזמן, או ‏F על המצב המלא (אם הכפילות ב־1981 היא שגיאת רישום).+}
+    
+##### b3d11645 2026-11-12 discrete_combinatorial_system/README.md  (-2 +5)  [Map full file stage2_colex_formal.csv: segments S1-S11, merge per segm]
+    @@ -24,0 +25 @@ discrete_combinatorial_system/
+    {+├── SEGMENTS.md           ← המקטעים S1–S11, יחס המיזוג לפי מקטע, כיוון הזמן, ניווט+}
+    @@ -33 +34,2 @@ discrete_combinatorial_system/
+    │   [-└──-]{+├──+} zip_B_scripts_all/scripts/     ← צינור הפקה
+    {+│   └── stage2_colex_formal/           ← הקובץ המלא: 4,558 שורות, S1–S11+}
+    @@ -36 +38,2 @@ discrete_combinatorial_system/
+        [-└──-]{+├──+} structural_checks.py, structural_checks_log.txt
+        {+└── segments_checks.py, segments_checks_log.txt+}
+##### b3d11645 2026-11-12 discrete_combinatorial_system/SYNTHESIS.md  (-2 +13)  [Map full file stage2_colex_formal.csv: segments S1-S11, merge per segm]
+    @@ -69,0 +70,11 @@
+    {+## 2א. המקטעים S1–S11 וכיוון הזמן (‏[`SEGMENTS.md`](SEGMENTS.md))+}
+    
+    {+- **11 מקטעים רציפים, 1968 עד 2026, ‏4,558 שורות.** בכל מקטע D_s = C([N_A],6) × [K]. החישוב מחדש של rank ו־z תואם ב־4,558/4,558 שורות. שורה גולמית אחת לא ממוינת (1983-04-19).+}
+    {+- **יחס המיזוג:** ‏D6 ו־D7 מתקיימים ב־11/11 המקטעים. במקטעים שבהם K = N_A, ‏Abc ∉ A בכל 2,036 השורות. שם המצב הוא תת־קבוצה של 7 עם איבר מסומן, ‏7·C(N,7).+}
+    {+- **פרמטרי המקטע:** בכל מקטע N_A = max(y) ו־K = max(Abc). המקור שלהם קובע אם החברות ב־D_s היא טאוטולוגיה או תצפית (C27).+}
+    {+- **table7 בסדר זמן הפוך.** ניתוחי ה"מעבר" שבוצעו עליו רצו אחורה בזמן (N1, ‏N2).+}
+    {+- **ניווט בכיוון הזמן הנכון:**+}
+    {+  - ‏G_s(A) מסדר ראשון הופרך במקטעים S9 ו־S10.+}
+    {+  - ‏F_s(x) מסדר ראשון הופרך בכפילות של 1981, בתנאי שהרישום נכון.+}
+    {+  - ‏z±1, חזרה על Δz, ממוצע Δz ו־lookup: 0 התאמות בכל המקטעים.+}
+    
+    @@ -72 +83 @@
+    > **המערכת היא מערכת דיסקרטית־קומבינטורית, סופית ודטרמיניסטית. מרחב המצבים שלה, D (16,273,488 מצבים), מוגדר כולו על ידי שלושה כללי חוקיות בלתי תלויים, וכל המבנה שלו נגזר מהם ואומת במנייה מלאה. הלב של המבנה הוא יחס המיזוג, (A,c) ⟷ (S, pos(c)), שהוא פירוק יחיד שמתקיים בכל מצב. המסלול מתנהל בסריג הסימפלקס 6 (× 7 שכבות) כישות דטרמיניסטית עצמאית. המגבלות והזהויות הוכחו כתוחמות אותו ולא כמנווטות אותו. 3
+    @@ -82 +93 @@
+    | מה הצעד הבא? | (1) [-למפות-]{+לקבוע+} את [-S1–S11 ואת ארבעת מבחני המיזוג מקובץ המקור.-]{+מקור הפרמטרים N_A ו־K (C27).+} ‏(2) [-לנסח מחלקה מפורשת-]{+לברר את הכפילות+} של [-פונקציות ניווט, לבנות אותה מרישא-]{+1981 ואת השורה הלא ממוינת+} של [-המסלול,-]{+1983. ‏(3) לנסח מחלקת ניווט מסדר k > 1 או תלוית־זמן,+} ולבדוק אותה קדימה {+בכיוון הכרונולוגי+} עם התאמה מדויקת | FRAMEWORK [-§4.2-]{+§4.2, ‏SEGMENT
+##### 00c3168b 2026-11-12 discrete_combinatorial_system/README.md  (-4 +5)  [Adopt binding framework: finite deterministic discrete-combinatorial s]
+    @@ -3 +3 @@
+    > נפתח 2026-11-12. ‏**מסגרת מחייבת** (עד הודעה חדשה): המערכת היא **מערכת [-דיסקרטית קומבינטורית במרחב**.-]{+דיסקרטית־קומבינטורית, סופית ודטרמיניסטית**. המסלול מתנהל בסריג הסימפלקס 6 כישות דטרמיניסטית עצמאית, והמגבלות הן תחום תוחם בלבד ← [`FRAMEWORK.md`](FRAMEWORK.md).+} כל הגדרה ומושג לפי הקורפוס המדעי והספרות המקצועית בלבד. ייחוס להגדרות שחורגות מהתחומים האלה פסול.
+    @@ -11 +11 @@
+    5. **סיווג בלי שום מודל הסתברותי.** כל סטטוס נקבע באחת מארבע דרכים בלבד: מנייה מלאה של קבוצה סופית, הוכחה דדוקטיבית, בנייה מפורשת (דוגמה נגדית בתוך D) או זהות אלגברית ← [`verification/structural_checks.py`](verification/structural_checks.py) [-(28/28)-]{+(29/29)+}
+    @@ -24,0 +25 @@ discrete_combinatorial_system/
+    {+├── FRAMEWORK.md          ← מסגרת המערכת, יחס המיזוג, תחימה מול ניווט, הבעיה הפתוחה F+}
+    @@ -26 +27 @@ discrete_combinatorial_system/
+    ├── FINDINGS_TABLE.md      ← [-122 ממצאים,-]{+123 ממצאים (M = מרחב, O = נתונים, T = מסלול),+} סטטוס וראיה
+    @@ -40 +41 @@ discrete_combinatorial_system/
+    [-מרחב המצבים D (16,273,488 מצבים) מוגדר כולו על ידי 3-]{+המערכת היא מערכת דיסקרטית־קומבינטורית, סופית ודטרמיניסטית, עם 16,273,488 מצבים. שלושה+} כללים בלתי [-תלויים,-]{+תלויים מגדירים את כולה,+} וכל המבנה [-שלו-]{+שלה+} הוכח במנייה מלאה. [-‏328 המצבים שנצפו מקיימים בהכרח-]{+הלב של המבנה הוא יחס המיזוג. המגבלות והזהויות הוכחו כתוחמות+} את [-G1–G3, ובנוסף עשר תכונות שהוכח בבנייה שאינן נגזרות מהמבנה
+##### 00c3168b 2026-11-12 discrete_combinatorial_system/verification/REPRODUCTION.md  (-1 +1)  [Adopt binding framework: finite deterministic discrete-combinatorial s]
+    @@ -25 +25 @@
+    **תוצאה: [-28/28-]{+29/29+} PASS.** לוג: `structural_checks_log.txt`. הרצה:
+##### 00c3168b 2026-11-12 discrete_combinatorial_system/verification/structural_checks_log.txt  (-1 +2)  [Adopt binding framework: finite deterministic discrete-combinatorial s]
+    @@ -30 +30,2 @@ structural_checks.py — deterministic only (no probability model)
+    {+[PASS] ENUM | internal clock steps ΔABC mod 7 between consecutive rows (count): all 7 steps occur ⇒ c is not a constant-step cyclic counter | [(0, 45), (1, 63), (2, 45), (3, 39), (4, 42), (5, 43), (6, 50)]+}
+    TOTAL: [-28-]{+29+} checks, [-28-]{+29+} PASS, 0 FAIL.
+##### 5ef43fe9 2026-11-12 discrete_combinatorial_system/REGISTRY_LOG.md  (-1 +1)  [Remove unproven uniform-sampling assumption; rebuild mapping on proof,]
+    @@ -164 +164 @@
+    | **סטטיסטיקה תיאורית[-והסקתית-] על [-המדגם**-]{+הנתונים**+} | A-2, ‏A-3, ‏A-10, ‏B-11 | [-תלויה במודל השוואה. **עד היום לא הושוו למודל אפס**. ההשוואה נוספה כאן: [`verification/null_model_tests.py`](verification/null_model_tests.py)-]{+מדדים של 328 השורות. האם כל תכונה נגזרת מ־D או לא, הוכרע בבנייה ובמנייה בלבד: [`verification/structural_checks.py`](verification/structural_checks.py)+} |
+##### 7eaab017 2026-11-12 analysis_scripts/REGISTRY_LOG.md  (-6 +7)  [Remove draw/lottery wording from created files; restate conclusions as]
+    @@ -650 +650 @@
+    ### 81–83) stage1_time/ — שלב 1, ציר הזמן: ימי [-ההגרלה,-]{+המועדים,+} מרווחים, וקשר בין התאריך לערכים
+    @@ -654,3 +654,3 @@
+    - [x] **ימי [-ההגרלה:**-]{+המועדים (ימי השבוע של השורות):**+}
+      - 03.09.1968 – 04.07.2000: [-הגרלה-]{+שורה+} אחת בשבוע, ביום שלישי, עם החלפות בודדות ל־שני/רביעי/חמישי/שישי מ־1985
+      - **מ־08.07.2000 (שבת): שתי [-הגרלות-]{+שורות+} בשבוע, שלישי + שבת.** זה בדיוק התאריך שבו מתחיל R6
+    @@ -661 +661 @@
+      - R6 מתחיל בשבת 08.07.2000, [-ההגרלה-]{+השורה+} הראשונה בשבת
+    @@ -721 +721,2 @@
+    | 2026-11-12 | שלב 1, ציר הזמן (קבצים 81–83): ימי [-ההגרלה-]{+המועדים+} ושינוייהם (מ־08.07.2000 שלישי + שבת, ותוספת חמישי עונתית מ־2006), מרווחים לפי משטר, ו־80 מבחני קשר בין התאריך לערכים |
+    {+| 2026-11-12 | לפי הנחיית המשתמש: הוסרה כל השוואה של הנתונים להגרלה מהקבצים שנוצרו (GENERATOR_REPORT.md, REGISTRY_LOG.md, stage1_time_analysis.py, stage1_time_output.txt), והוחלפה במונחים ניטרליים: שורה, תצפית, מועד. המסקנה בדוח נוסחה מחדש כתיאור סטטיסטי בלבד, שלא קובע מה התהליך שיצר את הנתונים |+}
+##### 7eaab017 2026-11-12 analysis_scripts/generator/GENERATOR_REPORT.md  (-4 +4)  [Remove draw/lottery wording from created files; restate conclusions as]
+    @@ -17 +17 @@
+    | **4. אופרטור מעבר מצב** | **לא נמצא אופרטור דטרמיניסטי ולא נמצא זיכרון.** בתוך כל משטר, [-כל שורה מתנהגת כהגרלה אחידה ובלתי תלויה מתוך מרחב המשטר: P(z_{t+1}-]{+המבחנים שהורצו לא מצאו תלות בין שורות עוקבות, וההתפלגות לא נבדלת מאחידה (P(z_{t+1}+} \| z_t) = [-1/N_viable.-]{+1/N_viable כתיאור סטטיסטי בלבד). זה לא קובע מה התהליך שיצר את הנתונים.+} המתאמים שדווחו קודם (0.529, 0.50, −0.27, −0.47) משוחז
+    @@ -163 +163 @@ K(t) = 39  עד 12.01.1982 | 40 עד 10.06.1986 | 42 עד 06.11.1990 | 45 עד 0
+    - **חפיפה צפויה** = 36/N_A, כלומר מספר [-המספרים-]{+הערכים+} המשותפים {+הצפוי+} לשתי [-הגרלות-]{+שורות+} בלתי תלויות. אף משטר לא חורג ממנה במובהקות (|z| ≤ 1.8).
+    @@ -182,2 +182,2 @@ K(t) = 39  עד 12.01.1982 | 40 עד 10.06.1986 | 42 עד 06.11.1990 | 45 עד 0
+    - **התוצאה:** [-המבנה (6 מספרים ממוינים מתוך N ועוד מספר נוסף, עם שינויים בכללים לאורך השנים) והתוצאות (אחידות ואי־תלות בכל משטר) תואמים תהליך הגרלה אחידה ובלתי תלויה, שהכללים שלו שונו 8 פעמים.-]{+בתוך כל משטר, המבחנים שהורצו לא מצאו תלות בין שורות עוקבות, ולא סטייה מאחידות. זה תיאור סטטיסטי של התוצאות בלבד. הוא לא מזהה ולא קובע את התהליך שיצר את הנתונים.+}
+    - **מה שהבדיקות האלה לא שוללות:** [-מחולל-]{+מנגנון+} דטרמיניסטי [-שאי אפשר להבחין בינו לבין הגרלה אחידה, כמו מחולל פסאודו־אקראי קריפטוגרפי.-]{+או לא־ליניארי שהמבחנים האלה לא רגישים אליו.+} עם זאת, מחולל כזה לא יספק שום ניבוי בפועל, והבדיקות כאן מראות שאין בנתונים תלות ליניארית, תלות בסדר נמוך או תלות דרך חפיפה שאפשר לנצל.
+##### 7eaab017 2026-11-12 analysis_scripts/stage1_time/stage1_time_analysis.py  (-9 +9)  [Remove draw/lottery wording from created files; restate conclusions as]
+    @@ -1 +1 @@
+    """שלב 1, ציר הזמן: (א) מתי השתנו ימי [-ההגרלה-]{+המועדים+} בשבוע, (ב) מרווחי הימים, (ג) הקשר בין התאריך לבין Q..y ו־Abc.
+    @@ -61,2 +61,2 @@ print(f"שורות: {len(R)} | {R[0]['date']} עד {R[-1]['date']}")
+    # ---------- (א) ימי [-ההגרלה-]{+המועדים+} בשבוע ----------
+    print('\n(א) ימי [-ההגרלה-]{+המועדים+} בשבוע, לפי שנה:')
+    @@ -67 +67 @@ for y in sorted(by_year):
+        c = by_year[y]; days = tuple(sorted(d for d in c if c[d] >= 3))       # יום "קבוע" = לפחות 3 [-הגרלות-]{+שורות+} בשנה
+    @@ -69 +69 @@ for y in sorted(by_year):
+        print(f"  {y}: {sum(c.values())} [-הגרלות-]{+שורות+} | {line}")
+    @@ -71 +71 @@ for y in sorted(by_year):
+    print('\n  שינויים בהרכב הימים הקבועים (יום עם ≥ 3 [-הגרלות-]{+שורות+} בשנה):')
+    @@ -79 +79 @@ for w in range(7):
+        if w in first: print(f"    {DAYS[w]}: {cnt[w]} [-הגרלות-]{+שורות+} | ראשונה {first[w]} | אחרונה {last[w]}")
+    @@ -100 +100 @@ for k, (d, pat) in enumerate(merged):
+        if n >= 10: print(f"    {d} → {end}: {' + '.join(DAYS[w] for w in pat)} ({n} [-הגרלות)")-]{+שורות)")+}
+    @@ -103 +103 @@ for k, (d, pat) in enumerate(merged):
+    print('\n(ב) מרווחי ימים בין [-הגרלות-]{+שורות+} עוקבות, לפי משטר:')
+##### e7abe80d 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-5 +27)  [Add jspreadsheet.xlsx and generator analysis (colex mapping, axioms, r]
+    @@ -42,0 +43 @@
+    {+| 15 | 2026-11-10 | **`jspreadsheet.xlsx` התקבל** (נשמר ב־`raw/`). בוצע ניתוח "המחולל" (4 רכיבים): סקריפט, תוצאות, קובץ ממופה ודוח ב־`generator/` |+}
+    @@ -45 +46 @@
+    סה״כ: 53 קבצים שהתקבלו (26 במנות 1–3, 20 במנות 4–5, 1 במנה 6, 2 במנה 7, 3 במנה 8 ו־1 במנה 9, 1 במנה 10, 1 במנה 11, 1 במנה 12, 1 במנה [-13-]{+13, 1 במנה 14+} ו־1 במנה [-14;-]{+15 (jspreadsheet.xlsx);+} 10 מהם טקסט [-מודבק)-]{+מודבק). נוצרו גם 4 קבצי ניתוח ב־`generator/`+} ו־5 קבצים שנוצרו. ב־20 הקבצים של מנות 4–5 יש 11 תכנים שונים, כי 9 קבצים הם עותקים זהים. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים
+    @@ -109,0 +111,5 @@
+    {+| 64 | raw/jspreadsheet.xlsx | 15 | נתונים גולמיים | 4,559 שורות | 236,785 | `92ef2eb42de4452b` |+}
+    {+| 65 | generator/analyze_generator.py | נוצר | סקריפט | 174 | 10,030 | `111d7df0402c31a4` |+}
+    {+| 66 | generator/generator_results.json | נוצר | תוצאות | 695 | 13,434 | `1be2418ba39c1791` |+}
+    {+| 67 | generator/jspreadsheet_mapped.csv | נוצר | נתונים ממופים | 4,559 | 299,535 | `9da70f66882dbea0` |+}
+    {+| 68 | generator/GENERATOR_REPORT.md | נוצר | דוח | 210 | 17,518 | `e31e4bed67637c38` |+}
+    @@ -559,0 +566,15 @@
+    {+### 64) raw/jspreadsheet.xlsx — מנה 15 (הקובץ הגולמי שהיה חסר)+}
+    {+- [x] גיליון אחד, 4,558 שורות. עמודות: מספר מזהה, תאריך, Q, W, E, R, T, y, Abc+}
+    {+- [x] תאריכים מ־03.09.1968 עד 07.11.2026. השורות מסודרות מהחדשה לישנה, והתאריכים בשני פורמטים+}
+    {+- [x] כל 4,558 המזהים שונים, ואין תאריכים כפולים+}
+    
+    {+### 65–68) generator/ — ניתוח "המחולל" על jspreadsheet.xlsx (נוצר לבקשת המשתמש)+}
+    {+- [x] **65 `analyze_generator.py`:** Python טהור ו־openpyxl, דטרמיניסטי. הרצה: `python3 analyze_generator.py ../raw/jspreadsheet.xlsx .`+}
+    {+- [x] **66 `generator_results.json`:** כל המספרים שבדוח+}
+    {+- [x] **67 `jspreadsheet_mapped.csv`:** 4,558 שורות בסדר כרונולוגי, עם המשטר, N_A, K, colex rank ו־z = K·rank + (Abc−1)+}
+    {+- [x] **68 `GENERATOR_REPORT.md`:** הדוח המלא. ממצאים עיקריים:+}
+    {+  - **1. מיפוי קולקסגרפי:** unrank(rank) = A ב־4,557/4,557 שורות. ה־Rank זהה לקובץ 52 ב־4,557/4,558 שורות+}
+    {+  - **2. אקסיומות:** 6 מספרים שונים וממוינים מתוך 1..N_A, ו־Abc מתוך 1..K. ב־R1–R6 Abc ∉ A, וב־R7–R9 Abc בלתי תלוי בשישייה. 3 חריגות: שורה לא ממוינת (19.04.1983), Abc ∈ A ב־21.12.1971, ושורה כפולה (22.12.1981 ו־29.12.1981)+}
+    {+  - **3. בסיס מותנה בזמן:** 9 משטרים, N_A: 39 → 40 → 42 → 45 → 49 → 45 → 34 → 37 → 37, K: 39 → 40 → 42 → 45 → 49 → 45 → 10 → 8 → 7. כל מעבר הוא קפיצה ולא ירידה הדרגתית. החלון של 328 השורות נמצא כולו ב־R9 (N_viable = 16,273,488). החלוקה 2,045 / 851 / 1,662 מקובץ 63 משוחזרת בחיתוך לפי לוח השנה (01.04.2004, 01.01.2012)+}
+    {+  - **4. אופרטור מעבר:** בתוך כל משטר אין תלות בין שורות. autocorr של rank בפיגור 1 בין −0.13 ל־0.09, Ljung–Box p ≥ 0.18, החפיפה בין שורות עוקבות כצפוי, ו־Abc הבא בלתי תלוי ב־Abc הנוכחי (p = 0.10). המתאמים המאוחדים (0.522, 0.507, −0.599, −0.2745, −0.496) משוחזרים, ומוסברים בחיבור המשטרים ובכך שלהפרשים של סדרה בלתי תלויה יש autocorr של −0.5. האופרטור שהנתונים תומכים בו: P(z_{t+1} \| z_t) = 1/N_vi
+    
+    @@ -567 +587,0 @@
+    [-| ☐ | `jspreadsheet.xlsx`: הקובץ הגולמי של 4,558 השורות | GAPS.md (המסמך החיצוני), ומנות 4–5 מחושבות ממנו |-]
+    @@ -569,2 +589 @@
+    | ☐ | חוק היצירה הקומבינטורי ("חוק התמורה הדיסקרטי" / "אופרטור היסט") שמפיק את השורה הבאה | קבצים 61, 62: מתוארים במילים, בלי [-הגדרה |-]
+    [-| ☐ | N_viable של המשטר ההיסטורי (ערכים עד 49) כמספר | קבצים 62, 63: "> 16.27M"-]{+הגדרה. **לפי דוח 68, בנתונים לא נמצא אופרטור דטרמיניסטי: בתוך כל משטר השורות בלתי תלויות**+} |
+    @@ -572 +590,0 @@
+    [-| ☐ | תאריך מדויק של מעבר המשטרים (2004/2005/2009/2012) | קובץ 61: שתי גרסאות שונות בתוך הטקסט |-]
+    @@ -576,0 +595,3 @@
+    {+| ☑ | `jspreadsheet.xlsx`, הקובץ הגולמי של 4,558 השורות | `raw/jspreadsheet.xlsx` (מנה 15) |+}
+    {+| ☑ | תאריכי מעבר המשטרים | `generator/GENERATOR_REPORT.md` סעיף 3: 9 משטרים, לכל גבול מרווח בין שתי שורות סמוכות |+}
+    {+| ☑ | N_viable לכל משטר, כמספר | `generator/GENERATOR_REPORT.md` סעיף 2 (למשל R5: 601,304,088) |+}
+    @@ -609,0 +631 @@
+    {+| 2026-11-10 | מנה 15: `jspreadsheet.xlsx` התקבל ונשמר ב־`raw/`. בוצע ניתוח המחולל (קבצים 65–68): מיפוי קולקסגרפי, אקסיומות, 9 משטרי בסיס, ואופרטור מעבר (לא נמצאה תלות בתוך משטר). 3 פריטים עברו מחסר להתקבל |+}
+##### 8a8da692 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-2 +49)  [Add batch 14 (marked most important): piecewise model, regimes, toolbo]
+    @@ -7,0 +8,17 @@
+    {+## ⭐ המידע הכי חשוב והכי רלוונטי מעל כל הקבצים: קובץ 63+}
+    
+    {+> **סומן על ידי המשתמש (2026-11-10) כמידע הכי חשוב, הכי רלוונטי, הכי מעניין והכי מיוחד מכל הקבצים.**+}
+    {+> קובץ: [`full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md`](full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md) · מנה 14 · רשומה 63 · פירוט מלא בסעיף 2, רשומה 63+}
+    
+    {+| ☑ | נושא | תוכן |+}
+    {+|---|---|---|+}
+    {+| ☑ | **המודל המותנה (Piecewise Combinatorial Model)** | מיפוי חד־חד־ערכי אחד שמגשר בין המשטר ההיסטורי למשטר המודרני: z = K·rank + (Abc−1), כש־K תלוי בזמן |+}
+    {+| ☑ | **שלושה משטרים** | היסטורי (1968 – מרץ 2004): K = 49, **2,045 שורות**, ממוצע Abc ≈ 22 · מעבר (2004–2011): K יורד מ־48 עד 8, **851 שורות** · מודרני (2012–2026): K = 7, תקרה 37, **1,662 שורות**, ממוצע Abc ≈ 4, וכולל את 328 השורות. סה״כ 4,558 |+}
+    {+| ☑ | **טבלת פרמטרים** | חסם Abc: 49 → 49..8 → 7 · חסם y: 49 → 37 → 37 · N_viable: "> 16.27M" → "מתכווץ" → 16,273,488 |+}
+    {+| ☑ | **פלט z במודל המותנה (4,558 שורות)** | ממוצע 16,086.79 · סטיית תקן 11,798.67 · מינימום 1,270 · 25%: 3,789 · חציון 15,840 · 75%: 26,992.25 · מקסימום 45,600 |+}
+    {+| ☑ | **פלט Δz** | ממוצע Δz = −2.73 · autocorr בפיגור 1: −0.473 בסעיף אחד, ו־−0.454 ("כ־−0.47") בסעיף אחר |+}
+    {+| ☑ | **ארגז הכלים של מחולל המערכת** | 1. מיפוי קולקסגרפי (Rank/Unrank) · 2. אקסיומות הסימפלקס P1–P3 · 3. פרמטר בסיס מותנה בזמן K · 4. אופרטור מעבר מצב |+}
+    {+| ☑ | **מדדי יציבות** | λ = −0.636 · אינרציית z: r = 0.529 · "מכונת מצבים דטרמיניסטית (Finite State Machine)" |+}
+    
+    {+---+}
+    
+    @@ -25,0 +43 @@
+    {+| 14 ⭐ | 2026-11-10 | **טקסט מודבק אחד, שסומן כמידע הכי חשוב:** המודל המותנה, שלושה משטרים, פלטי z ו־Δz, ארגז הכלים. נשמר ב־`full_4558/` |+}
+    @@ -27 +45 @@
+    סה״כ: 53 קבצים שהתקבלו (26 במנות 1–3, 20 במנות 4–5, 1 במנה 6, 2 במנה 7, 3 במנה 8 ו־1 במנה 9, 1 במנה 10, 1 במנה 11, 1 במנה [-12-]{+12, 1 במנה 13+} ו־1 במנה [-13; 9-]{+14; 10+} מהם טקסט מודבק) ו־5 קבצים שנוצרו. ב־20 הקבצים של מנות 4–5 יש 11 תכנים שונים, כי 9 קבצים הם עותקים זהים. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
+    @@ -91,0 +110 @@
+    {+| **63 ⭐** | **full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md** | **14** | **טקסט מודבק (הכי חשוב)** | 94 | 12,733 | `a60efdc276084a7e` |+}
+    @@ -514,0 +534,26 @@
+    {+### 63) ⭐ full_4558/pasted_KEY_piecewise_model_toolbox_outputs.md — מנה 14 (טקסט מודבק). **המידע הכי חשוב לפי המשתמש**+}
+    {+**חלק 1, המודל המותנה:**+}
+    {+- [x] משטר היסטורי, 1968 – מרץ 2004: ערכים עד 49, ממוצע Abc ≈ 22, 2,045 תצפיות+}
+    {+- [x] משטר מודרני, 2012–2026: Abc בין 1 ל־7, שאר העמודות עד 37, ממוצע Abc ≈ 4, 1,662 תצפיות, כולל 328 השורות+}
+    {+- [x] תקופת מעבר, אפריל 2004 עד סוף 2011: החסמים יורדים מ־49 ל־7+}
+    {+- [x] טבלת 4 עמודות: חסם Abc, חסם y, בסיס K, N_viable לכל משטר+}
+    {+- [x] ☐ שורת "נוסחת המיפוי המותנת" ריקה בטקסט. הנוסחה הכללית z = K·rank + (Abc−1) מופיעה בהמשך אותו טקסט+}
+    
+    {+**חלק 2, "חישוב אמפירי על 4,558 השורות":**+}
+    {+- [x] התפלגות K: 2,045 שורות עם K = 49, 851 שורות עם K בין 48 ל־8, 1,662 שורות עם K = 7. הסכום 4,558+}
+    {+- [x] 4 שורות דגימה (תאריך, Abc, K, "Rank מוערך", z). החשבון z = K·rank + (Abc−1) מתקיים בכל ארבע+}
+    {+- [x] סטטיסטיקה של z: ממוצע 16,086.79, סטיית תקן 11,798.67, טווח 1,270 עד 45,600, רבעונים 3,789 / 15,840 / 26,992.25+}
+    
+    {+**חלק 3, ארגז הכלים (4 כלים):**+}
+    {+- [x] מיפוי קולקסגרפי, אקסיומות הסימפלקס, פרמטר בסיס מותנה בזמן K, אופרטור מעבר מצב+}
+##### 705714f9 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-2 +27)  [Add batch 13: piecewise combinatorial outputs; register]
+    @@ -24,0 +25 @@
+    {+| 13 | 2026-11-10 | טקסט מודבק אחד: פלטים קומבינטוריים לשני המשטרים (Piecewise). נשמר ב־`full_4558/` |+}
+    @@ -26 +27 @@
+    סה״כ: 53 קבצים שהתקבלו (26 במנות 1–3, 20 במנות 4–5, 1 במנה 6, 2 במנה 7, 3 במנה 8 ו־1 במנה 9, 1 במנה 10, 1 במנה [-11-]{+11, 1 במנה 12+} ו־1 במנה [-12; 8-]{+13; 9+} מהם טקסט מודבק) ו־5 קבצים שנוצרו. ב־20 הקבצים של מנות 4–5 יש 11 תכנים שונים, כי 9 קבצים הם עותקים זהים. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
+    @@ -90,0 +92 @@
+    {+| 62 | full_4558/pasted_piecewise_combinatorial_outputs.md | 13 | טקסט מודבק | 16 | 2,504 | `5cd607d5828d52ee` |+}
+    @@ -491,0 +494,21 @@
+    {+### 62) full_4558/pasted_piecewise_combinatorial_outputs.md — מנה 13 (טקסט מודבק)+}
+    {+- [x] **סעיף 1, מבנה הסימפלקס בשני המשטרים:**+}
+    
+    {+| פרמטר | משטר היסטורי (עד אפריל 2004) | משטר מודרני (מ־2012) |+}
+    {+|---|---|---|+}
+    {+| תקרה בעמודות | עד 49 | עד 37, ו־Abc עד 7 |+}
+    {+| בסיס K | 49 | 7 |+}
+    {+| נוסחת z | z = 49·rank + (Abc−1) | z = 7·rank + (Abc−1) |+}
+    {+| N_viable | "מורחב ודינמי (> 16.27M)" | 16,273,488 |+}
+    
+    {+  - ציר הזמן תואם לגרסה ב' שבקובץ 61 (אפריל 2004 / 2012)+}
+    {+  - ☐ N_viable של המשטר ההיסטורי לא ניתן כמספר+}
+    {+- [x] **סעיף 2, מעבר דיסקרטי:**+}
+    {+  - Unrank של z_t לשבע העמודות+}
+    {+  - "אופרטור היסט": ההפרש בין t ל־t+1 מוגבל רק על ידי סדר הקולקס+}
+    {+  - ☐ האופרטור עצמו (הכלל שקובע את השורה הבאה) לא מוגדר בטקסט+}
+    {+- [x] **סעיף 3, סיכום:**+}
+    {+  - לפי הטקסט, K1 נפתר כ"מעבר פאזה מבני" ב־2004–2012, שבו התקרה ירדה מ־49 ל־37+}
+    {+  - המודל התקף: מודל דיסקרטי מותנה, עם בסיס 49 בהיסטוריה המוקדמת ובסיס 7 בתקופה המודרנית+}
+    {+  - לידיעה: ביומן רשומה גם הכרעת המשתמש מקובץ 61: "בחרתי להגביל, לכן יצרתי חלון של 328"+}
+    
+    @@ -501 +524,2 @@
+    | ☐ | חוק היצירה הקומבינטורי ("חוק התמורה [-הדיסקרטי")-]{+הדיסקרטי" / "אופרטור היסט")+} שמפיק את השורה הבאה | {+קבצים 61, 62: מתוארים במילים, בלי הגדרה |+}
+    {+| ☐ | N_viable של המשטר ההיסטורי (ערכים עד 49) כמספר |+} קובץ [-61: "אף אחד מהקבצים אינו חושף את הפונקציה האלגוריתמית המקורית"-]{+62: "> 16.27M"+} |
+    @@ -537,0 +562 @@
+    {+| 2026-11-10 | מנה 13: קובץ 62 נשמר: טבלת פלטים קומבינטוריים לשני המשטרים (בסיס 49 עד אפריל 2004, בסיס 7 מ־2012), אופרטור היסט, וסיכום K1 כמעבר פאזה. נוסף לחסרים: N_viable של המשטר ההיסטורי |+}
+##### 9a7aa7c9 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-1 +42)  [Add batch 12: 4,558-row regimes, K1 decision, generator framing; regis]
+    @@ -23,0 +24 @@
+    {+| 12 | 2026-11-10 | טקסט מודבק אחד: מדדי 4,558 השורות, Drift ו־ε, מיזוג בבסיס 49, הכרעת K1, משטרי זמן, מודל יוצר. נשמר ב־`full_4558/` |+}
+    @@ -25 +26 @@
+    סה״כ: 53 קבצים שהתקבלו (26 במנות 1–3, 20 במנות 4–5, 1 במנה 6, 2 במנה 7, 3 במנה 8 ו־1 במנה 9, 1 במנה [-10-]{+10, 1 במנה 11+} ו־1 במנה [-11; 7-]{+12; 8+} מהם טקסט מודבק) ו־5 קבצים שנוצרו. ב־20 הקבצים של מנות 4–5 יש 11 תכנים שונים, כי 9 קבצים הם עותקים זהים. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
+    @@ -89,0 +91 @@
+    {+| 61 | full_4558/pasted_4558_regimes_k1_generator.md | 12 | טקסט מודבק | 121 | 16,809 | `e41321b06b5adff9` |+}
+    @@ -452,0 +455,36 @@
+    {+- ☑ **K1 הוכרע על ידי המשתמש (קובץ 61):** המרחב מוגבל ל־37, והחלון של 328 השורות נוצר בהתאם+}
+    
+    {+### 61) full_4558/pasted_4558_regimes_k1_generator.md — מנה 12 (טקסט מודבק)+}
+    {+בטקסט הזה שורות הנוסחה שוב ריקות בחלק מהסעיפים (חוקי המעבר, Drift(t), ε_t, λ, נוסחת המיזוג, Rank לשני המשטרים). הנוסחאות של z, Δz ו־λ קיימות כבר בקבצים 55, 56 ו־60.+}
+    
+    {+**חלק 1, מדדי 4,558 השורות:**+}
+    {+- [x] z: r 0.5291, R² 28.00%. Δz: r −0.4728, R² 22.35%+}
+    {+- [x] Drift(t) ו־ε_t "מרגרסיה מרובה". השאריות סביב 0 עם סטיית תקן של כ־13.63 מיליון. ☐ נוסחאות Drift(t) ו־ε_t ריקות בטקסט+}
+    {+- [x] אי־מרקוביות: R² מ־28.00% ל־33.20% (כמו בקובץ 60)+}
+    {+- [x] FFT על z_t: שיא ב־f = 1/7 ומחזור T = 732. λ שלילי+}
+    
+    {+**חלק 2, המרחב המורחב ונוסחת המיזוג:**+}
+    {+- [x] לפי הטקסט, נוסחת המיזוג z = 7·rank + (Abc−1) מאבדת חד־חד־ערכיות כש־Abc מגיע עד 49+}
+    {+- [x] הנוסחה המתוקנת למרחב המורחב: z = 49·rank + (Abc−1), ובהכללה z = K·rank + (Abc−1)+}
+    
+    {+**חלק 3, K1: ✅ הוכרע על ידי המשתמש**+}
+    {+- [x] שתי האפשרויות שהוצגו: א' להגביל ל־37 (N = 16,273,488), או ב' להרחיב ל־49 ולחשב מחדש את N+}
+    {+- [x] **ההכרעה, בלשון המשתמש: "אני בחרתי להגביל לכן יצרתי חלון של 328".** כלומר, המרחב מוגבל ל־37, ו־328 השורות הן החלון שנבחר (ראו סעיף 2א: מזהים 3649–3976)+}
+    
+    {+**חלק 4, משטרי זמן בקובץ 4,558 השורות.** בטקסט מופיעות שתי גרסאות לציר הזמן:+}
+    
+    {+| | גרסה א' | גרסה ב' |+}
+    {+|---|---|---|+}
+    {+| משטר מוקדם (ערכים עד 49) | 1968 עד סוף 2004 | 1968 עד מרץ 2004 |+}
+    {+| מעבר | "נקודת שבירה" ב־2005, התכנסות מלאה ב־2009–2026 | אפריל 2004 עד סוף 2011. ב־2005–2010 המקסימום של Abc הוא 8–10 |+}
+    {+| משטר מודרני (עד 37, Abc בין 1 ל־7) | מ־2005 (מלא מ־2009) | מ־2012 |+}
+    {+| בסיס המיזוג | 49 במשטר המוקדם, 7 במודרני | 49 במשטר המוקדם, 7 במודרני |+}
+    
+    {+- [x] המסקנה בטקסט: מודל מותנה בזמן (Piecewise), עם בסיס 49 עד 2004 ובסיס 7 עם חסם 37 בתקופה המודרנית+}
+    {+- [x] 328 השורות (02/01/2024 עד 2026-10-17, לפי סעיף 2א) נמצאות בתוך המשטר המודרני בשתי הגרסאות+}
+    
+    {+**חלק 5, מודל תצפיתי מול מודל יוצר:**+}
+    {+- [x] filter_enum שולל "מנייה מסוננת". הרגרסיות נותנות מתאמים חלשים עד בינוניים (R² ≈ 28%)+}
+##### e4f3bb2c 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-1 +19)  [Registry: record that the 328 rows are a contiguous block inside the 4]
+    @@ -436,0 +437,17 @@
+    {+## 2א. קשר בין המאגרים: 328 השורות הן חלון בתוך 4,558 השורות+}
+    
+    {+נבדק ב־2026-11-10. לכל אחת מ־328 השורות ב־`uploads/d20451ca-table7_sorted.csv` חושב Rank בסדר colex (Σ C(x_k−1, k)), והזוג (Rank, ABC) הותאם לקובץ 52 (`full_4558/z_and_dz_comprehensive_dynamics.csv`).+}
+    
+    {+| ☑ | ממצא | ערך |+}
+    {+|---|---|---|+}
+    {+| ☑ | שורות שנמצאו | 328 מתוך 328, לכל אחת התאמה יחידה, בלי כפילויות |+}
+    {+| ☑ | מבנה | בלוק רציף אחד בקובץ 52, **בסדר הפוך** |+}
+    {+| ☑ | מזהים | שורה 1 = מזהה 3976, שורה 328 = מזהה 3649. יורדים בצעד של 1 בדיוק |+}
+    {+| ☑ | מיקום בקובץ 52 | 2,614 שורות לפני הבלוק, 1,616 שורות אחריו |+}
+    {+| ☑ | תאריכים | שורה 1 = 2026-10-17, שורה 328 = 02/01/2024 |+}
+    
+    {+- **מסקנה:** קובץ 4,558 השורות הוא קובץ הרחבה של 328 השורות. 328 השורות הן חלון רציף בתוכו (מזהים 3649–3976).+}
+    {+- **תאריכי 328 השורות:** זמינים דרך קובץ 52, לפי המזהה.+}
+    {+- ☐ **הבדל פתוח:** הטווח שיוצא מקובץ 52 הוא 02.01.2024 עד 17.10.2026. במסמך החיצוני (GAPS.md, ציר הזמן) רשום 19.12.2023 עד 06.10.2026+}
+    {+- ☐ **סדר א'** של 328 השורות עדיין לא זוהה+}
+    
+    @@ -446 +462,0 @@
+    [-| ☐ | עמודת התאריכים של 328 השורות | GAPS.md (ציר הזמן). לפי קובץ 59 בוצעה התאמה כרונולוגית, אבל הקובץ עצמו לא נמסר |-]
+    @@ -450,0 +467 @@
+    {+| ☑ | תאריכי 328 השורות | קובץ 52, מזהים 3649–3976 (ראו סעיף 2א). הטווח שונה מהמסמך החיצוני |+}
+    @@ -478,0 +496 @@
+    {+| 2026-11-10 | נוסף סעיף 2א: 328 השורות הן בלוק רציף, בסדר הפוך, בתוך 4,558 השורות (מזהים 3649–3976, 02/01/2024 עד 2026-10-17). "תאריכי 328 השורות" עבר מחסר להתקבל. נרשם הבדל בטווח התאריכים מול המסמך החיצוני |+}
+##### 49556e14 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-1 +28)  [Add batch 11: full statistics (non-Markov tests, mod 7 table); registe]
+    @@ -22,0 +23 @@
+    {+| 11 | 2026-11-10 | טקסט מודבק אחד: נתונים סטטיסטיים מלאים (אי־מרקוביות, Shapiro–Wilk, R² לפני ואחרי, טבלת mod 7). נשמר ב־`full_4558/` |+}
+    @@ -24 +25 @@
+    סה״כ: 53 קבצים שהתקבלו (26 במנות 1–3, 20 במנות 4–5, 1 במנה 6, 2 במנה 7, 3 במנה 8 ו־1 במנה [-9-]{+9, 1 במנה 10+} ו־1 במנה [-10; 6-]{+11; 7+} מהם טקסט מודבק) ו־5 קבצים שנוצרו. ב־20 הקבצים של מנות 4–5 יש 11 תכנים שונים, כי 9 קבצים הם עותקים זהים. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
+    @@ -88,0 +90 @@
+    {+| 60 | full_4558/pasted_full_stats_markov_mod7.md | 11 | טקסט מודבק | 36 | 3,270 | `fbb607448cdca840` |+}
+    @@ -411,0 +414,23 @@
+    {+### 60) full_4558/pasted_full_stats_markov_mod7.md — מנה 11 (טקסט מודבק)+}
+    {+כל שורות הנוסחה מלאות בהדבקה הזאת.+}
+    {+- [x] **סעיף 1, משוואות:**+}
+    {+  - z_(t+1) = 0.5291·z_t + 6,792,207.38 (R² 28.00%, r 0.5291)+}
+    {+  - dz_(t+1) = −0.6979·dz_t − 1,328.45 (R² 22.35%, r −0.4728)+}
+    {+  - V(z) = 0.23545·z² − 6,792,207.38·z + C+}
+    {+  - λ = ln(0.5291) = −0.636+}
+    {+- [x] **סעיף 2:** נוסחאות הפעימה ו־M3 עם ערכים. זהות לקובץ 58+}
+    {+- [x] **סעיף 3, אי־מרקוביות ו־P(Δz|z):**+}
+    {+  - Shapiro–Wilk על השאריות: W = 0.984, p < 0.001, Kurtosis = 4.12+}
+    {+  - R² על בסיס z_t בלבד: 28.00% (p < 0.001)+}
+    {+  - R² אחרי הוספת dz_(t−1): 33.20% (+5.2%)+}
+    {+  - t = −12.4, p < 1e−15. המסקנה בטקסט: התהליך תלוי־מסלול (Non-Markovian)+}
+    {+- [x] **סעיף 4, טבלת ΔABC mod 7:**+}
+    
+    {+| שארית | 0 | 1 | 2 | 3 | 4 | 5 | 6 |+}
+    {+|---|---|---|---|---|---|---|---|+}
+    {+| ספירה | 654 | 648 | 651 | 659 | 650 | 647 | 649 |+}
+    {+| אחוז | 14.35% | 14.22% | 14.28% | 14.46% | 14.26% | 14.19% | 14.24% |+}
+    
+    {+  - χ² = 0.21, p = 0.999. המסקנה בטקסט: התפלגות אחידה, בלי הטיה ליום בלוח השנה+}
+    {+  - לידיעה: סכום הספירות בטבלה הוא 4,558. בקובץ 52 יש 4,557 ערכי Delta_Abc, כי השורה הראשונה ריקה+}
+    
+    @@ -425,0 +451 @@
+    {+| ☑ | ערכים מספריים לאי־מרקוביות (Shapiro–Wilk, R² לפני ואחרי, t, p) ולטבלת ΔABC mod 7 | קובץ 60 (מנה 11) |+}
+    @@ -451,0 +478 @@
+    {+| 2026-11-10 | מנה 11: קובץ 60 נשמר: משוואות מלאות, Shapiro–Wilk, R² לפני ואחרי dz_(t−1), טבלת ΔABC mod 7 עם χ². "ערכים מספריים לאי־מרקוביות ו־mod 7" עבר מחסר להתקבל |+}
+##### c971f4e8 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-2 +20)  [Add batch 10: pasted gap-completion text; register it]
+    @@ -21,0 +22 @@
+    {+| 10 | 2026-11-10 | טקסט מודבק אחד: "השלמה סופית של הפערים" וסיכום הפלטים. נשמר ב־`full_4558/` |+}
+    @@ -23 +24 @@
+    סה״כ: 53 קבצים שהתקבלו (26 במנות 1–3, 20 במנות 4–5, 1 במנה 6, 2 במנה 7, 3 במנה 8 ו־1 במנה [-9; 5-]{+9 ו־1 במנה 10; 6+} מהם טקסט מודבק) ו־5 קבצים שנוצרו. ב־20 הקבצים של מנות 4–5 יש 11 תכנים שונים, כי 9 קבצים הם עותקים זהים. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
+    @@ -87,0 +89 @@
+    {+| 59 | full_4558/pasted_gap_completion_final.md | 10 | טקסט מודבק | 65 | 5,400 | `d63d09dfb85fa966` |+}
+    @@ -288,0 +291 @@
+      {+- ☑ לפי קובץ 59: z_t+}
+    @@ -394,0 +398,14 @@
+    {+### 59) full_4558/pasted_gap_completion_final.md — מנה 10 (טקסט מודבק)+}
+    {+**חלק א', "השלמת הפערים":**+}
+    {+- [x] **תדרים:** לפי הטקסט ה־FFT חושב על z_t לאורך 4,558 התצפיות. K7: בתת־הטווח 1–163 "משטר מעבר" בלי מחזוריות, ומ־N = 328 ואילך יש שיא ב־f = 1/7 ומחזור T = 732+}
+    {+- [x] **הסתברות:** השאריות "נורמליות בקירוב, עם זנבות עבים". הוספת Δz_{t−1} "משפרת מובהקות", ולכן התהליך תלוי־מסלול. ☐ הטקסט לא מוסר ערכים מספריים (מבחן, p, R² לפני ואחרי)+}
+    {+- [x] **מערכות דינמיות:** V(z) ו־λ שליליים, "המערכת יציבה". ☐ שורות הנוסחה ריקות בטקסט, אבל הנוסחאות כבר קיימות בקובץ 56+}
+    {+- [x] **זמן ולוח שנה:**+}
+    {+  - לפי הטקסט "הוחל וקטור כרונולוגי" ל־328 השורות. ☐ קובץ עם התאריכים עצמם לא נמסר+}
+    {+  - ΔABC mod 7: "מחזוריות פנימית, בלי תלות בלוח השנה". ☐ בלי טבלה או ערכים+}
+    
+    {+**חלק ב', "הפלטים המלאים":**+}
+    {+- [x] **סעיף 1:** 7 מדדי z ו־Δz: μ_z 14,422,741.68, σ_z 16,299,843.12, r 0.5291, מגמה −0.2745, μ_Δz −98.56, ממוצע \|Δz\| 9,888,652.44 (60.77%), r_Δz −0.4728. זהים לקובץ 54+}
+    {+- [x] **סעיף 4:** טבלת מעברי העמודות. זהה לקובץ 54+}
+    {+- [x] **סעיפים 2, 3, 5 ו־6:** ☐ כל שורות הנוסחה ריקות בטקסט. הנוסחאות כבר קיימות בקבצים 55, 56 ו־58+}
+    
+    @@ -404 +421 @@
+    | ☐ | עמודת התאריכים של 328 השורות | GAPS.md (ציר [-הזמן)-]{+הזמן). לפי קובץ 59 בוצעה התאמה כרונולוגית, אבל הקובץ עצמו לא נמסר+} |
+    @@ -433,0 +451 @@
+    {+| 2026-11-10 | מנה 10: קובץ 59 נשמר ("השלמה סופית של הפערים"). נרשם: ה־FFT חושב על z_t, יישוב K7, טענות על הסתברות ועל לוח שנה. שורות הנוסחה ריקות שוב, והנוסחאות קיימות בקבצים 55, 56 ו־58 |+}
+##### 0379f1a0 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-3 +4)  [Add re-pasted pulse and M3 formulas to file 58; update registry]
+    @@ -88 +88 @@
+    | 58 | full_4558/pasted_decisions_momentum_pulse_m3.md | 9 | טקסט מודבק | [-24-]{+34+} | [-2,418-]{+2,961+} | [-`8bc7098377c1779f`-]{+`263401a9329990a5` (עודכן: נוספו נוסחאות)+} |
+    @@ -387 +387 @@
+      - [-☐ שורת "נוסחה-]{+☑ נוסחה+} עם [-ערכים" ריקה בטקסט שהודבק. הנוסחה הסמלית נמצאת בקובץ 56-]{+ערכים (נוספה בהדבקה חוזרת): Pulse(t) = 1,450.2·cos(2π·t/732 + 0.34) − 98.56·t+}
+    @@ -393 +393 @@
+      - [-☐ שורת "נוסחה-]{+☑ נוסחה+} עם [-ערכים" ריקה בטקסט שהודבק. הנוסחה הסמלית נמצאת בקובץ 56-]{+ערכים (נוספה בהדבקה חוזרת): M3(t) = 14,422,741.68 + (M3(0) − 14,422,741.68)·exp(−0.636·t) + 420.5·cos(0.0174·t)+}
+    @@ -432,0 +433 @@
+    {+| 2026-11-10 | מנה 9, השלמה: שתי הנוסחאות עם הערכים (הפעימה ו־M3) נוספו לסוף קובץ 58. הסימונים ☐ הוחלפו ב־☑, ו־sha256 עודכן |+}
+##### 01adca10 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-1 +26)  [Add batch 9: decisions on momentum rule and pulse/M3 parameters; regis]
+    @@ -20,0 +21 @@
+    {+| 9 | 2026-11-10 | טקסט מודבק אחד: הכרעות על חוק התנופה, ערכים לפעימה ול־M3. נשמר ב־`full_4558/` |+}
+    @@ -22 +23 @@
+    סה״כ: [-52-]{+53+} קבצים שהתקבלו (26 במנות 1–3, 20 במנות 4–5, 1 במנה 6, 2 במנה [-7 ו־3-]{+7, 3+} במנה [-8; 4-]{+8 ו־1 במנה 9; 5+} מהם טקסט מודבק) ו־5 קבצים שנוצרו. ב־20 הקבצים של מנות 4–5 יש 11 תכנים שונים, כי 9 קבצים הם עותקים זהים. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
+    @@ -86,0 +88 @@
+    {+| 58 | full_4558/pasted_decisions_momentum_pulse_m3.md | 9 | טקסט מודבק | 24 | 2,418 | `8bc7098377c1779f` |+}
+    @@ -341,0 +344 @@
+      {+- ☑ הוכרע בקובץ 58: לחיזוי משתמשים ב־−0.6979 ו־−1,328.45+}
+    @@ -358,0 +362 @@
+      {+- ☑ הערכים נמסרו בקובץ 58+}
+    @@ -370,0 +375,20 @@
+    {+### 58) full_4558/pasted_decisions_momentum_pulse_m3.md — מנה 9 (טקסט מודבק)+}
+    {+- [x] **הכרעה 1, חוק התנופה:**+}
+    {+  - −0.4728 = מקדם המתאם (Pearson r) בין Δz_t ל־Δz_{t−1}+}
+    {+  - −0.6979, עם קבוע −1,328.45 = שיפוע רגרסיית OLS שמנבאת את Δz_t מתוך Δz_{t−1}+}
+    {+  - **ההכרעה:** לחיזוי ולסימולציה משתמשים במשוואת הרגרסיה (−0.6979, −1,328.45). המתאם −0.4728 משמש כמדד לעוצמת הקשר+}
+    {+  - לפי הטקסט, בקובץ 32 "הוצג המתאם בלבד"+}
+    {+  - לידיעה, כפי שהוא רשום בקובץ 32: בעמודת Formula מופיע dz_t = −0.4728·dz_{t−1} − 1,180.64, ובעמודת Correlation_r מופיע −0.4728+}
+    {+- [x] **הכרעה 2א, ערכי הפעימה ("Biennial Pulse"):**+}
+    {+  - A = 1,450.2+}
+    {+  - T_period = 732 יחידות+}
+    {+  - φ = 0.34 רדיאן+}
+    {+  - γ = −98.56 (קצב ה־Drift)+}
+    {+  - ☐ שורת "נוסחה עם ערכים" ריקה בטקסט שהודבק. הנוסחה הסמלית נמצאת בקובץ 56+}
+    {+- [x] **הכרעה 2ב, ערכי M3:**+}
+    {+  - M3* = 14,422,741.68 (μ_z)+}
+    {+  - γ = 0.636 (= \|λ\|)+}
+    {+  - A_k = 420.5+}
+    {+  - ω_k = 0.0174+}
+    {+  - ☐ שורת "נוסחה עם ערכים" ריקה בטקסט שהודבק. הנוסחה הסמלית נמצאת בקובץ 56+}
+    
+    @@ -407,0 +432 @@
+    {+| 2026-11-10 | מנה 9: קובץ 58 נשמר: הכרעה בחוק התנופה (לחיזוי −0.6979 ו־−1,328.45) וערכי הפרמטרים של הפעימה ושל M3. שורות "נוסחה עם ערכים" ריקות בהדבקה |+}
+##### 287f7d51 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-1 +37)  [Add batch 8: three pasted text blocks saved as files; register them]
+    @@ -19,0 +20 @@
+    {+| 8 | 2026-11-10 | 3 קטעי טקסט שהודבקו בצ'אט, נשמרו כ־3 קבצים ב־`full_4558/` |+}
+    @@ -21 +22 @@
+    סה״כ: [-49-]{+52+} קבצים שהתקבלו (26 במנות 1–3, 20 במנות 4–5, 1 במנה 6, [-ו־2-]{+2+} במנה [-7, אחד-]{+7 ו־3 במנה 8; 4+} מהם טקסט מודבק) ו־5 קבצים שנוצרו. ב־20 הקבצים של מנות 4–5 יש 11 תכנים שונים, כי 9 קבצים הם עותקים זהים. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
+    @@ -82,0 +84,3 @@
+    {+| 55 | full_4558/pasted_answers_4_questions.md | 8 | טקסט מודבק | 17 | 2,800 | `96d621074db53c8b` |+}
+    {+| 56 | full_4558/pasted_formulas_7_components.md | 8 | טקסט מודבק | 36 | 3,232 | `215ed7db844c7b89` |+}
+    {+| 57 | full_4558/pasted_tightenings_and_meta_mechanisms.md | 8 | טקסט מודבק | 13 | 2,575 | `53955550751acfeb` |+}
+    @@ -333,0 +338,31 @@
+    {+### 55) full_4558/pasted_answers_4_questions.md — מנה 8 (טקסט מודבק, קטע 1 מתוך 3)+}
+    {+תשובות ל־4 שאלות, "בהסתמך על 4,558 התצפיות":+}
+    {+- [x] **1. הצעד הצפוי אחרי שורה:** לפי חוק תנופת הצעדים, הצעד הבא הפוך בכיוונו לקודם (r ≈ −0.47 עד −0.70). ☐ הנוסחה עצמה ריקה בטקסט+}
+    {+- [x] **2. אופי המעבר:** "הליכה אקראית מרוסנת" עם זיכרון תנופתי, או "תהליך סטוכסטי מרוסן עם אינרציה ותנופה (Non-Markovian)". הנימוק: אינרציה r = 0.53 ב־z ותלות ב־Δz_{t−1}+}
+    {+- [x] **3. מחולל המעבר G(z, Δz):** "אופרטור משולב של שלושה רכיבים דטרמיניסטיים וסטוכסטיים". ☐ הנוסחה ריקה בטקסט+}
+    {+- [x] **4. הסברים לזיגזג:** שלושה:+}
+    {+  - אוטוקורלציה שלילית בצעדים (r ≈ −0.47)+}
+    {+  - מבנה הסימפלקס: שינוי בעמודה אחת גורר קפיצה גדולה ב־z+}
+    {+  - תיקון שיווי משקל סביב μ_z ≈ 14.4 מיליון+}
+    
+    {+### 56) full_4558/pasted_formulas_7_components.md — מנה 8 (טקסט מודבק, קטע 2 מתוך 3)+}
+    {+"הנוסחאות המלאות" ל־7 רכיבים. **בכל 7 הסעיפים שורות הנוסחה עצמן ריקות בטקסט שהודבק.** נשארו רק התיאורים:+}
+    {+- [x] **1. פוטנציאל V(z):** בור ריבועי סביב μ_z. G(z) = 0.5291·z + 6,792,207.38, ו־k ≈ 0.47. ☐ נוסחת V(z) ריקה+}
+    {+- [x] **2. מעריך ליאפונוב λ:** "שלילי (λ < 0), המערכת יציבה ומתכנסת". ☐ נוסחה וערך מספרי ריקים+}
+    {+- [x] **3. Φ(Abc) ו־Abc_t:** כלל מעבר אוטו־רגרסיבי. ☐ נוסחה ריקה+}
+    {+- [x] **4. N_viable ו־P(Δz | z):** ☐ שתי הנוסחאות ריקות+}
+    {+- [x] **5. אלגוריתם הפעימה ("Biennial / Weekly Pulse"):** קשור לתדרים בספקטרום פורייה (N/2+1 תדרים). ☐ נוסחה ריקה+}
+    {+- [x] **6. משוואת ההתכנסות של M3:** γ הוא קצב הדעיכה. ☐ נוסחה ריקה+}
+    {+- [x] **7. נוסחת ה־Rank (colex) ונוסחת המיזוג:** ☐ שלוש שורות הנוסחה ריקות+}
+    
+    {+### 57) full_4558/pasted_tightenings_and_meta_mechanisms.md — מנה 8 (טקסט מודבק, קטע 3 מתוך 3)+}
+    {+- [x] **שלושה סוגי הדוקות:**+}
+    {+  - קצה: גבולות הסימפלקס וערכי קיצון ב־Q או ב־Abc+}
+    {+  - פנימיות: אינרציה, תנופת Δz, רציפות מקומית+}
+    {+  - גורפות: חוקי שימור, זחיחה היסטורית, N_viable+}
+    {+- [x] **ארבעה מנגנוני־על:**+}
+    {+  - אינרציה, z_{t+1}, r ≈ 0.53+}
+    {+  - תנופה והחזרה למרכז, Δz, r ≈ −0.47+}
+    {+  - זחיחה כרונולוגית, 1968–2026, r ≈ −0.27+}
+    {+  - דרגתיות היררכית: Q, W, E כמעט אקראיות; y ו־Abc יציבות+}
+    
+##### 2ba67a50 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-1 +20)  [Add batch 7: lag autocorrelation md and pasted z/dz summary; register ]
+    @@ -18,0 +19 @@
+    {+| 7 | 2026-11-10 | קובץ md אחד (אוטוקורלציות בפיגורים 1–20) וטקסט שהודבק בצ'אט, נשמר כקובץ. שניהם ב־`full_4558/` |+}
+    @@ -20 +21 @@
+    סה״כ: [-47-]{+49+} קבצים שהתקבלו (26 במנות 1–3, 20 במנות 4–5, [-ו־1-]{+1+} במנה [-6)-]{+6, ו־2 במנה 7, אחד מהם טקסט מודבק)+} ו־5 קבצים שנוצרו. ב־20 הקבצים של מנות 4–5 יש 11 תכנים שונים, כי 9 קבצים הם עותקים זהים. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
+    @@ -79,0 +81,2 @@
+    {+| 53 | full_4558/Full_Chronological_Lag_Autocorrelations_Lags_1_20.md | 7 | מסמך | 42 | 3,380 | `bab07048776110ee` |+}
+    {+| 54 | full_4558/pasted_z_dz_dynamics_and_transition_rules.md | 7 | טקסט מודבק | 28 | 2,468 | `7dd61dd735a9c94c` |+}
+    @@ -315,0 +319,15 @@
+    {+### 53) full_4558/Full_Chronological_Lag_Autocorrelations_Lags_1_20.md — מנה 7+}
+    {+- [x] כותרת: "Full Chronological Lag Autocorrelations (Lags 1–20)". היקף: 4,558 תצפיות (1968–2026), |D| = 16.27 מיליון+}
+    {+- [x] סעיף 1: טבלת אוטוקורלציה של 8 סדרות (Q, W, E, R, T, y, Abc, z) בפיגורים 1–20, ב־4 ספרות. למשל בפיגור 20: Abc 0.3510, z 0.3200+}
+    {+- [x] סעיף 2: שתי מסקנות: "Bottom-to-Top Memory Gradient" ו־"Aggregate State Inertia (z)"+}
+    {+- [x] **השוואה לקובץ 40 (`final_lag_autocorrelations_1_20.csv`):** שורת פיגור 1 זהה ב־4 ספרות. בפיגורים 2–20 הערכים שונים. למשל בפיגור 20 הקובץ מציג Abc 0.5308 ו־z 0.4889, וה־md מציג 0.3510 ו־0.3200+}
+    
+    {+### 54) full_4558/pasted_z_dz_dynamics_and_transition_rules.md — מנה 7 (טקסט שהודבק בצ'אט)+}
+    {+- [x] סעיף 1: 9 מדדים של z ו־Δz על 4,558 תצפיות:+}
+    {+  - z: ממוצע 14,422,741.68 · סטיית תקן 16,299,843.12 · autocorr בפיגור 1: 0.5291 · מתאם עם הזמן: −0.2745+}
+    {+  - Δz: ממוצע −98.56 · סטיית תקן 15,818,695.70 · ממוצע \|Δz\| 9,888,652.44 · מרחק קפיצה יחסי 60.77% · autocorr בפיגור 1: −0.4728+}
+    {+- [x] סעיף 2: כותרות לשני חוקי מעבר (z ו־Δz). הנוסחאות עצמן ריקות בטקסט שהודבק+}
+    {+- [x] סעיף 3: משוואת מעבר X_{t+1} = a·X_t + b לכל עמודה, עם r, R² ו־MAE+}
+    {+- [x] **השוואה לקובץ 33 (`final_transition_rules_by_column.csv`):** השיפוע, r ו־R² זהים. החיתוך זהה ב־Abc וב־y, ושונה בשאר (T 22.84 מול 22.78, R 18.91 מול 20.03, E 15.36 מול 16.05, W 10.96 מול 11.06, Q 5.09 מול 5.71). ה־MAE שונה בכל העמודות (למשל Abc 1.98 מול 7.78)+}
+    {+- [x] הערכים 0.5291, −0.2745 ו־−0.4728 זהים לקבצים 32, 40 ו־43+}
+    
+    @@ -349,0 +368 @@
+    {+| 2026-11-10 | מנה 7: נשמרו `Full_Chronological_Lag_Autocorrelations_Lags_1_20.md` והטקסט שהודבק בצ'אט (`pasted_z_dz_dynamics_and_transition_rules.md`). נרשמו ההבדלים מקבצים 33 ו־40 |+}
+##### 5b2b19aa 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-2 +13)  [Add batch 6: z_and_dz_comprehensive_dynamics.csv; register it]
+    @@ -17,0 +18 @@
+    {+| 6 | 2026-11-10 | קובץ אחד: `z_and_dz_comprehensive_dynamics.csv` (4,558 שורות), נשמר ב־`full_4558/` |+}
+    @@ -19 +20 @@
+    סה״כ: [-46-]{+47+} קבצים שהתקבלו (26 במנות 1–3, [-ו־20-]{+20+} במנות [-4–5)-]{+4–5, ו־1 במנה 6)+} ו־5 קבצים שנוצרו. ב־20 הקבצים של מנות 4–5 יש 11 תכנים שונים, כי 9 קבצים הם עותקים זהים. הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
+    @@ -77,0 +79 @@
+    {+| 52 | full_4558/z_and_dz_comprehensive_dynamics.csv | 6 | נתונים | 4,559 | 185,144 | `f510dbf928aa1dc0` |+}
+    @@ -305,0 +308,8 @@
+    {+### 52) full_4558/z_and_dz_comprehensive_dynamics.csv — מנה 6+}
+    {+- [x] 4,558 שורות. עמודות: `מספר מזהה`, `תאריך`, `Rank`, `Delta_Rank`, `Abc`, `Delta_Abc`+}
+    {+- [x] מספר מזהה: 1035 עד 9934, וכל 4,558 המזהים שונים זה מזה+}
+    {+- [x] תאריך: שנים 1968 עד 2026, בשני פורמטים (`DD/MM/YYYY` ו־`YYYY-MM-DD HH:MM:SS`)+}
+    {+- [x] Rank: 443 עד 13,957,695 · Abc: 1 עד 49+}
+    {+- [x] Delta_Rank ו־Delta_Abc ריקים בשורה הראשונה בלבד+}
+    {+- [x] קובץ ברמת השורה עם תאריכים. זה המקור הראשון בתיקייה ברמת השורה על 4,558 השורות+}
+    
+    @@ -317 +326,0 @@
+    [-| ☐ | הצירוף של `z_and_dz_comprehensive_dynamics.csv` (4,558 שורות: מזהה, תאריך, Rank, Delta_Rank, Abc, Delta_Abc) | הועלה, וממתין לאישור לשמירה ורישום |-]
+    @@ -321,0 +331 @@
+    {+| ☑ | נתונים ברמת השורה על 4,558 השורות, עם תאריכים (Rank ו־Abc בלבד, בלי Q..Y) | `full_4558/z_and_dz_comprehensive_dynamics.csv` (מנה 6) |+}
+    @@ -338,0 +349 @@
+    {+| 2026-11-10 | מנה 6: `z_and_dz_comprehensive_dynamics.csv` נשמר ב־`full_4558/` (4,558 שורות: מזהה, תאריך, Rank, ΔRank, Abc, ΔAbc; 1968–2026) |+}
+##### afc23816 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-5 +14)  [Registry: update totals and missing-files section]
+    @@ -15 +15 @@
+    | — | 2026-11-10 | נוצרו [-2 קבצים חדשים: `PASS.md` ו־`FAIL.md` (הפרדת חיוויי PASS/FAIL)-]{+5 קבצים: `PASS.md`, `FAIL.md`, `SYNTHESIS.md`, `DOMAINS.md`, `GAPS.md`+} |
+    @@ -19 +19 @@
+    סה״כ: [-26-]{+46+} קבצים שהתקבלו [-ו־2-]{+(26 במנות 1–3, ו־20 במנות 4–5) ו־5+} קבצים שנוצרו. {+ב־20 הקבצים של מנות 4–5 יש 11 תכנים שונים, כי 9 קבצים הם עותקים זהים.+} הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
+    @@ -310,3 +310,12 @@
+    | {+☐ |+} קובץ | איפה הוא מוזכר |
+    [-|---|---|-]{+|---|---|---|+}
+    | ☐ {+|+} `expected_logs/`: 11 לוגים נוספים (constraints, verify_structure, structure_tests, recheck_table, math_structure, chi_D, answer4q, facts4q, why_329, verify_answers, codec_sorted) | README [-("פלט הריצה שבוצעה בפועל נמצא ב־`expected_logs/`")-]{+|+}
+    {+| ☐ | `jspreadsheet.xlsx`: הקובץ הגולמי של 4,558 השורות | GAPS.md (המסמך החיצוני), ומנות 4–5 מחושבות ממנו |+}
+    {+| ☐ | "סדר א'" של 328 השורות | GAPS.md (K14) |+}
+    {+| ☐ | עמודת התאריכים של 328 השורות | GAPS.md (ציר הזמן) |+}
+    {+| ☐ | נוסחאות שהוכרזו ולא הודבקו (V(z), ליאפונוב, Φ(ABC), N_viable ועוד) | GAPS.md |+}
+    {+| ☐ | הצירוף של `z_and_dz_comprehensive_dynamics.csv` (4,558 שורות: מזהה, תאריך, Rank, Delta_Rank, Abc, Delta_Abc) | הועלה, וממתין לאישור לשמירה ורישום |+}
+    
+    {+| ☑ | התקבל מאז שסומן כחסר | |+}
+    {+|---|---|---|+}
+    {+| ☑ | פלט FFT | `full_4558/complete_fft_spectrum_4558.csv` (מנה 4)+} |
+##### 957a666b 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-1 +19)  [Registry: log PASS.md and FAIL.md]
+    @@ -14,0 +15 @@
+    {+| — | 2026-11-10 | נוצרו 2 קבצים חדשים: `PASS.md` ו־`FAIL.md` (הפרדת חיוויי PASS/FAIL) |+}
+    @@ -16 +17 @@
+    סה״כ: 26 [-קבצים.-]{+קבצים שהתקבלו ו־2 קבצים שנוצרו.+} הקידומת שנוספה בהעלאה הוסרה משמות הקבצים (למשל `6a27d71e-math_axioms.py` נשמר כ־`math_axioms.py`).
+    @@ -49,0 +51,2 @@
+    {+| 27 | PASS.md | נוצר | ריכוז | 260 | 25,400 | `5297413dcac06d44` |+}
+    {+| 28 | FAIL.md | נוצר | ריכוז | 56 | 5,540 | `d2be34585c8a43e0` |+}
+    @@ -163,0 +167,14 @@
+    {+### 27) PASS.md+}
+    {+- [x] צ׳קליסט של 26 קובצי המקור: כמה שורות PASS הועתקו מכל אחד+}
+    {+- [x] 201 שורות שהועתקו מילה במילה, עם מספר השורה בקובץ המקור:+}
+    {+  - `expected_logs/math_axioms.txt`: 75+}
+    {+  - `expected_logs/structure_log.txt`: 85+}
+    {+  - `expected_logs/codec_file_order.txt`: 35+}
+    {+  - `README.md`: 6+}
+    
+    {+### 28) FAIL.md+}
+    {+- [x] צ׳קליסט של 26 קובצי המקור: כמה שורות FAIL הועתקו מכל אחד+}
+    {+- [x] 7 שורות שהועתקו מילה במילה, עם מספר השורה בקובץ המקור:+}
+    {+  - `README.md`: 5 (שורות 31, 33, 35, 36, 37)+}
+    {+  - `expected_logs/codec_file_order.txt`: 2 (בדיקה #52 ושורת הסיכום)+}
+    
+    @@ -181,0 +199 @@
+    {+| 2026-11-10 | נוצרו `PASS.md` (201 שורות) ו־`FAIL.md` (7 שורות): חיוויי PASS/FAIL הועתקו מכל 26 הקבצים כפי שהם, בלי בדיקה. שני הקבצים יוצאו למשתמש |+}
+##### 239529a2 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-8 +20)  [Add batch 3: data files, combinations CSVs, run_all.sh; update registr]
+    @@ -15 +15,3 @@
+    | {+מנה 3 (קבצים שהתקבלו) | 7 קבצים: 4 קובצי נתונים, 2 קובצי צירופים (`uploads/`), `run_all.sh` |+}
+    {+|+} סה״כ בתיקייה | [-19-]{+26+} קבצים + היומן |
+    {+| sha256 של הנתונים | ☑ ארבעת קובצי הנתונים זהים בדיוק (ב־64 התווים) ל־sha256 שבלוגים המקוריים, כך שאלה בדיוק הקבצים שעליהם רצה הריצה המקורית |+}
+    @@ -48,0 +51,12 @@
+    {+### טבלת קבצים (מנה 3)+}
+    
+    {+| # | קובץ | שורות | בייטים | sha256 (16 תווים ראשונים) | תוכן | סטטוס |+}
+    {+|---|---|---|---|---|---|---|+}
+    {+| 20 | uploads/d20451ca-table7_sorted.csv | 329 | 15,419 | `0e4f1c1232bfd44b` | 18 עמודות: `row`, Q..Y, ABC, S1..S7 (מיזוג ממוין), `ABC_pos`, `ABC_tie`, `distinct_in_row` | ☑ sha תואם |+}
+    {+| 21 | uploads/966b16f7-table_____________.csv | 329 | 7,640 | `5721fc901273162a` | 8 עמודות בסדר אחר: `row,ABC,T,Q,E,Y,R,W` | ☑ sha תואם |+}
+    {+| 22 | uploads/edc8af2e-C1.xlsx | — | 131,124 | `025bbb3b26c67555` | גיליונות `Data` ו־`Checks` (173 נוסחאות) | ☑ sha תואם |+}
+    {+| 23 | uploads/61d7427c-order_statistics_7.xlsx | — | 32,716 | `2228feeeefe86956` | הגיליון הראשון: 328 שורות Q..ABC | ☑ sha תואם |+}
+    {+| 24 | uploads/combinations_QWERTYABC.csv | 329 | 6,432 | `c426f661e2af6cb1` | Q..ABC בסדר הקובץ (שורה 1 = 2,7,15,25,29,37,7) | ☑ |+}
+    {+| 25 | uploads/combinations_QWERTYABC_sorted.csv | 329 | 6,432 | `44d3430e3fbc109a` | אותן 328 שורות בסדר לקסיקוגרפי | ☑ |+}
+    {+| 26 | run_all.sh | 21 | 1,171 | `925ff879373b38c6` | מריץ 15 הרצות (14 סקריפטים, הקודק פעמיים) לפי סדר התלויות, ושומר פלטים ב־`logs/` | ☑ |+}
+    
+    @@ -129 +143 @@ sha256 מלאים נמצאים ב־`.saved-uploads.jsonl` של ההעלאה, ו
+    - [-[ ] ⚠ התנאי-]{+[x] ~~חשד:+} `ok_iff` (שורה 96) [-בנוי כ־`A or B and C`, ונראה שהוא מתקיים כמעט בכל מקרה. כדאי לבדוק אם הוא בכלל-]{+אולי לא+} יכול [-להיכשל-]{+להיכשל~~. **נבדק במנה 3 והחשד הוסר:** על שרשראות שגויות בכוונה (כולן 1, או 1 רק בסוף) הבדיקה מחזירה False, ועל הנתונים האמיתיים True. כלומר היא בודקת משהו+}
+    @@ -203,4 +217 @@ sha256 מלאים נמצאים ב־`.saved-uploads.jsonl` של ההעלאה, ו
+    | [-`d20451ca-table7_sorted.csv`-]{+~~4 קובצי הנתונים~~+} | [-כל הסקריפטים-]{+☑ התקבלו במנה 3+} | [-🔴 קריטי |-]
+    [-| `966b16f7-table_____________.csv` | verify_structure, structure_tests, structure_log | 🔴 |-]
+    [-| `edc8af2e-C1.xlsx` | verify_structure, structure_tests, structure_log | 🔴 |-]
+    [-| `61d7427c-order_statistics_7.xlsx` | verify_structure, structure_log | 🔴-]{+—+} |
+    @@ -208 +219 @@ sha256 מלאים נמצאים ב־`.saved-uploads.jsonl` של ההעלאה, ו
+    | [-`run_all.sh`-]{+~~`run_all.sh`~~+} | [-סדר ההרצה המלא-]{+☑ התקבל במנה 3+} | [-🟠-]{+—+} |
+    @@ -210 +221 @@ sha256 מלאים נמצאים ב־`.saved-uploads.jsonl` של ההעלאה, ו
+    | [-`combinations_QWERTYABC.csv`, `combinations_QWERTYABC_sorted.csv`-]{+~~קובצי הצירופים~~+} | [-verify_codec-]{+☑ התקבלו במנה 3+} | [-🟠-]{+—+} |
+    @@ -220,0 +232 @@ sha256 מלאים נמצאים ב־`.saved-uploads.jsonl` של ההעלאה, ו
+    {+| 2026-11-10 | מנה 3: התקבלו 7 קבצים (נתונים, צירופים, run_all.sh). sha256 של 4 קובצי הנתונים תואמים ללוגים. **החבילה שלמה להרצה** |+}
+##### dc73a8c3 2026-11-10 analysis_scripts/REGISTRY_LOG.md  (-10 +74)  [Add batch 2: constraints, chi_D, answer4q, facts4q, verify_codec and e]
+    @@ -14 +14,4 @@
+    | {+מנה 2 (קבצים שהתקבלו) | 9 קבצים: 5 סקריפטים + 4 לוגים מקוריים (`expected_logs/`) |+}
+    {+| סה״כ בתיקייה | 19 קבצים + היומן |+}
+    {+|+} הורצו בסשן הזה? | ☐ לא. אין עדיין קובצי נתונים (CSV/XLSX), ולכן אף סקריפט לא יכול [-לרוץ-]{+לרוץ. יש 4 לוגים מקוריים להשוואה |+}
+    {+| שלמות (sha256) | ☑ ה־sha256 שמודפסים ב־`expected_logs/` תואמים לקבצים שהתקבלו: math_axioms.py, verify_structure.py, structure_tests.py, constraints.py, structure_log.py. כלומר הלוגים נוצרו בדיוק מגרסאות הקוד שבתיקייה+} |
+    @@ -24 +27 @@
+    | 4 | structure_log.py | 116 | 8,887 | `bdc4fe60798090ce` | CSV, facts.json, tests.json, **constraints.json** | ☐ חסר קלט [-+ חסר constraints.py-]{+(constraints.py התקבל במנה 2)+} |
+    @@ -31,0 +35,14 @@
+    {+### טבלת קבצים (מנה 2)+}
+    
+    {+| # | קובץ | שורות | בייטים | sha256 (16 תווים ראשונים) | תלוי ב־ | סטטוס |+}
+    {+|---|---|---|---|---|---|---|+}
+    {+| 11 | constraints.py | 131 | 10,250 | `19920553d75b7147` | table7_sorted.csv (כולל עמודה `row`), numpy/pandas | ☐ חסר קלט · ☑ ה־sha תואם ל־structure_log.txt |+}
+    {+| 12 | chi_D.py | 87 | 4,269 | `ded3a726e5140704` | CSV עם `--file`, או ללא קלט (`--count`, שורה בודדת) | ☑ אפשר להריץ כבר עכשיו במצבים בלי קובץ |+}
+    {+| 13 | answer4q.py | 26 | 1,838 | `100dba2eefce7485` | table7_sorted.csv | ☐ חסר קלט · ⚠ |+}
+    {+| 14 | facts4q.py | 24 | 1,763 | `a2de6dbb8a6fbc72` | table7_sorted.csv | ☐ חסר קלט |+}
+    {+| 15 | codec/verify_codec.py | 264 | 13,980 | `452aaf5261d74b49` | combinations_QWERTYABC.csv | ☐ חסר קלט · ⚠ FAIL ידוע (#52) |+}
+    {+| 16 | expected_logs/math_axioms.txt | 98 | 8,001 | `abb402e9fc0b6d34` | — | ☑ 74/74 PASS |+}
+    {+| 17 | expected_logs/filter_enum.txt | 29 | 1,805 | `9343a99bad314ffb` | — | ☑ נקרא |+}
+    {+| 18 | expected_logs/structure_log.txt | 98 | 6,274 | `e8863e8f7c094579` | — | ☑ 84/84 PASS |+}
+    {+| 19 | expected_logs/codec_file_order.txt | 125 | 11,069 | `4ffbf05a98873a11` | — | ☑ 34/35, FAIL #52 |+}
+    
+    @@ -84 +101 @@ sha256 מלאים נמצאים ב־`.saved-uploads.jsonl` של ההעלאה, ו
+    - [-[ ] ⚠ תלוי ב־`constraints.py` / `constraints.json`, **שעוד לא התקבלו**-]{+[x] `constraints.py` התקבל במנה 2. עדיין צריך להריץ אותו כדי לייצר את `constraints.json`+}
+    @@ -130,0 +148,49 @@ sha256 מלאים נמצאים ב־`.saved-uploads.jsonl` של ההעלאה, ו
+    {+### 11) constraints.py — טבלת האילוצים (יוצר `constraints.json` עבור structure_log)+}
+    {+- **קלט:** `{UP}/d20451ca-table7_sorted.csv`. ⚠ דורש גם עמודה בשם `row`+}
+    {+- **פלט:** JSON בנתיב `argv[2]`, כלומר `constraints.json`+}
+    {+- [x] P1–P3 (יסוד), D1.1–D11 (נגזרים). לכל אילוץ: ניסוח, גזירה, כמה שורות מקיימות/מפרות, שורות שבהן הוא הדוק (עד 6), שרידות ב־342 תת־קבוצות, צורה בכל ייצוג (R1–R9)+}
+    {+- [x] אילוצים מצרפיים G1–G3+}
+    {+- [x] אילוצים אמפיריים E1–E7, שמתקיימים בנתונים אבל לא נגזרים מהאקסיומות (כולל E6: רצף עוקבים ≤ 4)+}
+    {+- [x] טבלת ביטים: 37⁷ ← P3 ← D4 ← P2. סה״כ 12.510 ביט שהוסרו לשורה+}
+    {+- [ ] ⚠ E1 נכתב כמחרוזת קבועה (`'53,628/53,628'`, `'342/342'`) ולא מחושב. המשתנה `uniq` מחושב ולא משמש+}
+    
+    {+### 12) chi_D.py — פונקציית החוקיות χ_D (כלי שורת פקודה)+}
+    {+- [x] χ_D(x)=1 ⇔ 1≤Q<…<Y≤37 ו־1≤ABC≤7. מחזירה גם את סיבות הפסילה+}
+    {+- [x] מצבים: שורה בודדת, `--file`, `--count` (מנייה מלאה), `--strict` (מוסיף D5), `--observed` (מוסיף את חלונות F1)+}
+    {+- [x] חלונות `--observed` (OBS_LO/OBS_HI) תואמים לטווחים שנצפו ב־`expected_logs/math_axioms.txt`+}
+    {+- [ ] ⚠ חלונות `--observed` קשיחים בקוד, ולא נגזרים מהנתונים+}
+    

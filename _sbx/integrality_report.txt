@@ -1,0 +1,11 @@
+I1   PASS  S = Phi(D): 16273488 pairs -> 10898616 distinct points
+I2   PASS  all 32224114 lattice points of 36*Delta_7 enumerated; the characterization (k = 1..6) selects 10898616 points, equal to Phi(D) point by point
+I3   PASS  half 1: S ⊆ P_H ∩ Z^8: points of S violating some inequality: 0 (of 10898616)
+I4   PASS  half 2: |P_H ∩ Z^8| = 10898616 = |S| (P_H ∩ Z^8 ⊆ lattice points of 36*Delta_7 because P_H contains m_i >= 0 and m0+...+m6 <= 36)
+I5   PASS  I3 + I4 (finite sets, S ⊆ X and |X| = |S|) give P_H ∩ Z^8 = S; also checked point by point: identical membership on all 32224114 points
+I6   PASS  interior lattice points (all 128 inequalities strict): 4688720
+I7a  FAIL  Normaliz -B NumberLatticePoints: from V None, from H None
+I7b  FAIL  Normaliz Ehrhart h* = []: integers >= 0; h*_0 = 1; sum = None; 8 + h*_1 = None; h*_7 = None = interior count
+I8   INFO  IDP / integrally closed: not determined (Normaliz run did not finish or gave no answer). Not used anywhere above.
+I9   PASS  volume ratio to 36*Delta_7 (normalized volume 36^7 = 78364164096): 5615587475/13060694016
+TOTAL: 9 checks, 7 PASS, 2 FAIL

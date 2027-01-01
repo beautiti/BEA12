@@ -1,0 +1,8 @@
+N1 PASS  damage: f_vector[3] changed from 1775 to 1776 | verify.py exit 1 | failed checks: F2 | expected F2 among them
+N2 PASS  damage: inequality #50 deleted (claimed n_facets set to 127) | verify.py exit 1 | failed checks: C4, G5, G8, G12, F1, F2, T3, T5, T6 | expected G5 among them
+N3 PASS  damage: edge #1 deleted (claimed n_edges set to 464) | verify.py exit 1 | failed checks: G9, F3 | expected G9 among them
+N4 PASS  damage: simplex #1 deleted (claimed n_simplices set to 2914) | verify.py exit 1 | failed checks: T2, T3, T5, T6 | expected T2 among them
+N5 PASS  damage: normalized_volume increased by 1 | verify.py exit 1 | failed checks: T2, T5 | expected T2 among them
+N6 PASS  damage: size_S decreased by 1 | verify.py exit 1 | failed checks: S3 | expected S3 among them
+N7 PASS  damage: vertex #79 deleted with its edges and simplices; all counts adjusted to match | verify.py exit 1 | failed checks: C1, G5, G7, G8, G10, G12, F1, F2, F3, F4, T2, T3, T4, T5, T6, K1 | expected G8 among them
+TOTAL: 7 controls, 7 PASS, 0 FAIL

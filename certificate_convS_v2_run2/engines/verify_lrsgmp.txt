@@ -1,0 +1,14 @@
+verify_lrs_cdd.py lrsgmp ; engine outputs: lrsgmp_H7_to_V.out (sha256 9357c674fd0da64fb3d769a6e698c50c10a25c474bc4252116aa2f904ff6a87d), lrsgmp_V7_to_H.out (sha256 b934f3b9c3958cbb981307cfa1146f6e578fcf17f3ddb1d5c8cbb20db396d558)
+V1   PASS  H->V: engine found 79 vertices, 0 rays, 0 linearities; vertex set equal to the 79 certificate vertices
+H1   PASS  V->H: engine found 128 inequalities (128 distinct after normalization), 0 linearities; set equal to the 128 certificate inequalities
+R1   PASS  non-redundancy: each of the 128 engine facets carries 7 affinely independent engine vertices (listed in verify_lrsgmp.json); facet vertex sets pairwise distinct
+E1   PASS  all 3,081 pairs tested on the engine incidence: 465 pairs have common tight rows of rank 6 and no third vertex; = the 465 certificate edges (pairs with rank 6 but a third vertex on all common rows: 0)
+F1   PASS  f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]
+F2   PASS  Euler-Poincare sanity check (necessary, not a proof): sum (-1)^k f_k = 2
+L1   PASS  lrsgmp volume option: Volume = 1123117495/168 (Lebesgue, coordinates m0..m6); 7! * Volume = 33693524850
+L2   PASS  8-dimensional input with the equality m0+...+m7 = 36 as 'linearity': 79 vertices in R^8 = the certificate vertices, no rays
+L3   PASS  8-dimensional input WITHOUT the equality: lrs reports a linearity (a whole line) in direction ['0', '0', '0', '0', '0', '0', '0', '1']: the 128 rows alone do not bound m7
+L4   PASS  Theorem 4 system P (IDENTITY_36D7_FORMAL.md line 134): 276 vertices, 199 non-integral -> P is not integral, P != conv(S)
+L5   PASS  cross-version: lrs 7.1 (hybrid arithmetic) finds the same 79 vertices
+L6   PASS  no truncation: no lrs input carries a truncation/limit option (maxcobases, maxdepth, maxoutput, maxincidence, truncate, mindepth, startingcobasis, estimates, printcobasis, restart); every lrs output has 'end' and a '*Totals:' line (complete reverse search). lrsgmp_H7_to_V.out: options after 'end' none, Totals line present; lrsgmp_V7_to_H.out: options after 'end' none, Totals line present; lrsgmp_V7_volume.out: options after 'end' ['volume'], Totals line present; lrsgmp_H8_with_equality.out: options after 'end' none, Totals line present; lrsgmp_H8_without_equality.out: options after 'end' none, Totals line present; lrsgmp_P_theorem4.out: options after 'end' none, Totals line present; lrs71hybrid_H7_to_V.out: options after 'end' none, Totals line present
+TOTAL: 12 checks, 12 PASS, 0 FAIL

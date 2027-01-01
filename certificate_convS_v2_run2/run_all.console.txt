@@ -1,0 +1,133 @@
+core.json written: 128 inequalities matched to closed family formulas (F0 1, FI 63, FJ 32, FK 31, FSUM 1); incidence; m* strict
+sign checks: cdd/lrs rows True, normaliz rows True
+lrsgmp_H7_to_V         exit 0  2026-12-21T18:02:10.146143Z -> 2026-12-21T18:02:10.695732Z
+lrsgmp_V7_to_H         exit 0  2026-12-21T18:02:10.696154Z -> 2026-12-21T18:02:10.874324Z
+lrsgmp_V7_volume       exit 0  2026-12-21T18:02:10.874654Z -> 2026-12-21T18:02:11.054454Z
+lrsgmp_H8_with_equality exit 0  2026-12-21T18:02:11.054769Z -> 2026-12-21T18:02:11.519211Z
+lrsgmp_H8_without_equality exit 0  2026-12-21T18:02:11.519566Z -> 2026-12-21T18:02:12.044267Z
+lrsgmp_P_theorem4      exit 0  2026-12-21T18:02:12.044603Z -> 2026-12-21T18:02:12.056797Z
+lrs71hybrid_H7_to_V    exit 0  2026-12-21T18:02:12.057099Z -> 2026-12-21T18:02:12.147553Z
+scddgmp_H7_to_V        exit 0  2026-12-21T18:02:12.148179Z -> 2026-12-21T18:02:12.634165Z
+scddgmp_V7_to_H        exit 0  2026-12-21T18:02:12.634988Z -> 2026-12-21T18:02:12.709902Z
+scddgmp_H8_with_equality exit 0  2026-12-21T18:02:12.710560Z -> 2026-12-21T18:02:13.224180Z
+scddgmp_P_theorem4     exit 0  2026-12-21T18:02:13.224760Z -> 2026-12-21T18:02:13.248630Z
+pycddlib_gmp done
+pynormaliz done
+normaliz_from_V        exit 0  2026-12-21T18:02:17.581493Z -> 2026-12-21T18:02:17.777818Z
+normaliz_from_H        exit 0  2026-12-21T18:02:17.779209Z -> 2026-12-21T18:02:17.860146Z
+normaliz_lattice_points_from_V exit 0  2026-12-21T18:02:17.860739Z -> 2026-12-21T18:02:47.867447Z
+normaliz_lattice_points_from_H exit 0  2026-12-21T18:02:47.868205Z -> 2026-12-21T18:03:34.950372Z
+normaliz_combinatorial_automorphisms exit 0  2026-12-21T18:03:34.951865Z -> 2026-12-21T18:03:34.982362Z
+normaliz_integral_automorphisms exit 0  2026-12-21T18:03:34.983135Z -> 2026-12-21T18:03:35.014647Z
+normaliz_rational_automorphisms exit 0  2026-12-21T18:03:35.015322Z -> 2026-12-21T18:03:35.043579Z
+normaliz_ehrhart_from_V exit 0  2026-12-21T18:03:35.044278Z -> 2026-12-21T19:23:44.903987Z
+runs: 21 ; runs with nonzero exit or missing output: none
+verify_lrs_cdd.py lrsgmp ; engine outputs: lrsgmp_H7_to_V.out (sha256 9357c674fd0da64fb3d769a6e698c50c10a25c474bc4252116aa2f904ff6a87d), lrsgmp_V7_to_H.out (sha256 b934f3b9c3958cbb981307cfa1146f6e578fcf17f3ddb1d5c8cbb20db396d558)
+V1   PASS  H->V: engine found 79 vertices, 0 rays, 0 linearities; vertex set equal to the 79 certificate vertices
+H1   PASS  V->H: engine found 128 inequalities (128 distinct after normalization), 0 linearities; set equal to the 128 certificate inequalities
+R1   PASS  non-redundancy: each of the 128 engine facets carries 7 affinely independent engine vertices (listed in verify_lrsgmp.json); facet vertex sets pairwise distinct
+E1   PASS  all 3,081 pairs tested on the engine incidence: 465 pairs have common tight rows of rank 6 and no third vertex; = the 465 certificate edges (pairs with rank 6 but a third vertex on all common rows: 0)
+F1   PASS  f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]
+F2   PASS  Euler-Poincare sanity check (necessary, not a proof): sum (-1)^k f_k = 2
+L1   PASS  lrsgmp volume option: Volume = 1123117495/168 (Lebesgue, coordinates m0..m6); 7! * Volume = 33693524850
+L2   PASS  8-dimensional input with the equality m0+...+m7 = 36 as 'linearity': 79 vertices in R^8 = the certificate vertices, no rays
+L3   PASS  8-dimensional input WITHOUT the equality: lrs reports a linearity (a whole line) in direction ['0', '0', '0', '0', '0', '0', '0', '1']: the 128 rows alone do not bound m7
+L4   PASS  Theorem 4 system P (IDENTITY_36D7_FORMAL.md line 134): 276 vertices, 199 non-integral -> P is not integral, P != conv(S)
+L5   PASS  cross-version: lrs 7.1 (hybrid arithmetic) finds the same 79 vertices
+L6   PASS  no truncation: no lrs input carries a truncation/limit option (maxcobases, maxdepth, maxoutput, maxincidence, truncate, mindepth, startingcobasis, estimates, printcobasis, restart); every lrs output has 'end' and a '*Totals:' line (complete reverse search). lrsgmp_H7_to_V.out: options after 'end' none, Totals line present; lrsgmp_V7_to_H.out: options after 'end' none, Totals line present; lrsgmp_V7_volume.out: options after 'end' ['volume'], Totals line present; lrsgmp_H8_with_equality.out: options after 'end' none, Totals line present; lrsgmp_H8_without_equality.out: options after 'end' none, Totals line present; lrsgmp_P_theorem4.out: options after 'end' none, Totals line present; lrs71hybrid_H7_to_V.out: options after 'end' none, Totals line present
+TOTAL: 12 checks, 12 PASS, 0 FAIL
+verify_lrs_cdd.py cddgmp ; engine outputs: scddgmp_H7_to_V.ext (sha256 a41755bd22791732773d1d84a704a5e1b1889a59997410c26811f18fa4729d2a), scddgmp_V7_to_H.ine (sha256 9a57d505bd471dc8de43c8795e0d200c6ae26aa7c4725e5ab9414246188cebb9)
+V1   PASS  H->V: engine found 79 vertices, 0 rays, 0 linearities; vertex set equal to the 79 certificate vertices
+H1   PASS  V->H: engine found 128 inequalities (128 distinct after normalization), 0 linearities; set equal to the 128 certificate inequalities
+R1   PASS  non-redundancy: each of the 128 engine facets carries 7 affinely independent engine vertices (listed in verify_cddgmp.json); facet vertex sets pairwise distinct
+E1   PASS  all 3,081 pairs tested on the engine incidence: 465 pairs have common tight rows of rank 6 and no third vertex; = the 465 certificate edges (pairs with rank 6 but a third vertex on all common rows: 0)
+E2   PASS  cddlib's own adjacency output (scddgmp_H7_to_V.ead): 465 adjacent vertex pairs = the 465 certificate edges
+F1   PASS  f_vector from the engine incidence (face closure, exact ranks), aligned [f0..f6] without the empty face and the polytope: [79, 465, 1224, 1775, 1476, 665, 128]
+F2   PASS  Euler-Poincare sanity check (necessary, not a proof): sum (-1)^k f_k = 2
+C1   PASS  pycddlib cdd.gmp H->V: 79 generators = certificate vertices, no linearity
+C2   PASS  cdd.gmp matrix_canonicalize on the 128 rows: 0 redundant rows, 0 implicit linearities, 128 rows remain
+C3   PASS  cdd.gmp matrix_canonicalize on the 79 points: 0 redundant points (every point is a vertex)
+C4   PASS  cdd.gmp tangent cones {d : a.d <= 0 for the tight rows} at the 79 vertices: pointed, 930 extreme rays in total (= 2 x 465)
+C5   PASS  scdd_gmp 8-dimensional input with the equality as linearity: 79 vertices = the certificate vertices
+C6   PASS  Theorem 4 system P: 276 vertices, 199 non-integral (same as lrsgmp)
+C7   PASS  complete runs: every scdd_gmp output (scddgmp_H7_to_V.ext, scddgmp_V7_to_H.ine, scddgmp_H8_with_equality.ext, scddgmp_P_theorem4.ext) has its begin..end block in 'rational' (GMP) format and the logs contain no error/overflow message
+TOTAL: 14 checks, 14 PASS, 0 FAIL
+verify_normaliz.py ; Normaliz outputs: normaliz_from_V.out (425120c7fac55b48), normaliz_from_H.out (57e87a0cb8621f75), normaliz_lattice_points_from_V.out (d63af2f47fe0370d), normaliz_lattice_points_from_H.out (a162c537001f5bb1), normaliz_combinatorial_automorphisms.out (3053874c781b2996), normaliz_integral_automorphisms.out (cf42dad39da68d30), normaliz_rational_automorphisms.out (c89949f753e55a30), normaliz_ehrhart_from_V.out (5a42db1c1457c834), normaliz_idp_hilbert_basis.out (MISSING)
+N1   PASS  input 79 vertices -> Normaliz: 79 vertices, 0 recession rays, 128 support hyperplanes; hyperplane set (row h read as h[:7].x + h[7] >= 0) = the 128 certificate inequalities
+N2   PASS  input 128 inhom_inequalities -> Normaliz: 79 vertices = the 79 certificate vertices, 128 support hyperplanes = the 128 inequalities, no recession rays
+N3   PASS  Normaliz incidence file (128 x 79 bits, 'primal'): every bit recomputed exactly from a.v = b; mismatches: 0
+R1   PASS  non-redundancy: each of the 128 Normaliz facets carries 7 affinely independent Normaliz vertices (listed in verify_normaliz.json)
+E1   PASS  all 3,081 pairs on the Normaliz incidence: 465 pairs with common tight rows of rank 6 and no third vertex = the 465 certificate edges
+     Normaliz log, both runs: 'embedding dimension = 8', 'affine dimension of the polyhedron = 7 (maximal)', 'rank of recession monoid = 0 (polyhedron is polytope)': True
+F1   PASS  Normaliz f-vector from V: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1], from H: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]. Alignment read from the output: 9 entries, first 1 = empty face, second = 79 = number of vertices Normaliz printed, eighth = 128 = number of support hyperplanes it printed, last 1 = the polytope; hence [f0..f6] = entries 2..8 = [79, 465, 1224, 1775, 1476, 665, 128]
+F2   PASS  Normaliz face lattice (.fac): 5814 rows; per row the vertex set is the intersection of its facets and its dimension (exact rank) = 7 - codim printed by Normaliz; counts by dimension -1..7: [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]; the 5,812 nonempty proper faces = the closure of the 128 facet vertex sets
+     face lattice: 29089 covering relations (face of dim d inside face of dim d+1, 0 <= d <= 5) among the nonempty proper faces
+F3   PASS  ridges (faces of dimension 5): 665, each contained in exactly 2 facets
+V1   PASS  'volume (lattice normalized)' printed by Normaliz: from V 33693524850, from H 33693524850 (lattice Z^7 in m0..m6)
+P1   PASS  NumberLatticePoints: from V 10898616, from H 10898616
+PY1  PASS  PyNormaliz 2.24 Cone(polytope=V7): 79 extreme rays [x,1] = the 79 vertices; 128 support hyperplanes = the 128 inequalities; Volume 33693524850; NumberLatticePoints 10898616; FVector [1, 79, 465, 1224, 1775, 1476, 665, 128, 1] = normaliz CLI f-vector [1, 79, 465, 1224, 1775, 1476, 665, 128, 1]
+Traceback (most recent call last):
+  File "/home/user/Mor/certificate_convS_v2_run2/engines/verify_normaliz.py", line 152, in <module>
+    se = nmz_series(nmz_text("normaliz_ehrhart_from_V"))
+  File "/home/user/Mor/certificate_convS_v2_run2/engines/common.py", line 159, in nmz_series
+    fac[int(toks[i].rstrip(":"))] = int(toks[i + 1])
+                                        ~~~~^^^^^^^
+IndexError: list index out of range
+T1   PASS  2915 distinct simplices, 8 distinct vertex indices each, all among the 79 vertices (containment in conv(V))
+T2   PASS  level 1: all 2915 integer determinants are nonzero (no degenerate simplex); min |det| 1, max |det| 5325022086
+T3   PASS  level 1: sum of |det| = 33693524850 = normalized volume (this alone does not exclude overlap or holes)
+     simplices with |det| = 1 (unimodular): 16 of 2915 -> this triangulation is not unimodular
+T4   PASS  level 2 ridge pairing: 23,320 occurrences = 5240 boundary ridges (1 simplex, each inside a facet) + 2 x 9040 interior ridges (2 simplices, opposite sides, not inside a facet)
+T5   PASS  level 2: dual graph connected (2915 of 2915 simplices reached through interior ridges)
+T6   PASS  level 2: covering degree at 3 generic interior points = [1, 1, 1] (each inside exactly one simplex, on no ridge)
+T7   PASS  the list equals the lexicographic pulling triangulation (pull vertex 0 first, then recursively the lowest index of each face): 2915 simplices computed, identical set: True
+T8   PASS  regularity certificate: integer lifting weights w_i = -N^(78-i) with N = 100; for every simplex the lifted affine function equals w on its 8 vertices and is strictly below w on the other 71
+T9   PASS  conclusion: the 2915 simplices are distinct lower facets of the lifted point set (no overlap) whose volumes add up to the normalized volume of conv(V) (no hole): a triangulation of conv(V)
+TOTAL: 9 checks, 9 PASS, 0 FAIL
+I1   PASS  S = Phi(D): 16273488 pairs -> 10898616 distinct points
+I2   PASS  all 32224114 lattice points of 36*Delta_7 enumerated; the characterization (k = 1..6) selects 10898616 points, equal to Phi(D) point by point
+I2b  PASS  explicit sum: |S| = (no zero among m1..m6: C(37,7) - C(30,7) = 8259672, counted 8259672) + sum_{k=1..6} N_k, N_k = sum_{v=1..7} C(v-1,k-1) C(37-v,6-k) = [1731009, 733467, 157962, 15862, 637, 7] (counted in the enumeration: [1731009, 733467, 157962, 15862, 637, 7]); sum N_k = 2638944 = 7*C(36,5); total 10898616
+I3   PASS  half 1: S ⊆ P_H ∩ Z^8: points of S violating some inequality: 0 (of 10898616)
+I4   PASS  half 2: |P_H ∩ Z^8| = 10898616 = |S|; P_H ∩ Z^8 ⊆ lattice points of 36*Delta_7 because the 8 rows -m_i <= 0 (i = 0..6) and m0+...+m6 <= 36 are in the list: True
+I5   PASS  I3 + I4 (finite sets, S ⊆ X and |X| = |S|) give P_H ∩ Z^8 = S; also checked point by point: identical membership on all 32224114 points
+I6   PASS  interior lattice points (all 128 inequalities strict): 4688720
+I7a  PASS  Normaliz -B NumberLatticePoints: from V 10898616, from H 10898616 (= |S| = 10898616)
+Traceback (most recent call last):
+  File "/home/user/Mor/certificate_convS_v2_run2/integrality_report.py", line 88, in <module>
+    se = nmz_series(nmz_text("normaliz_ehrhart_from_V"))
+  File "/home/user/Mor/certificate_convS_v2_run2/engines/common.py", line 159, in nmz_series
+    fac[int(toks[i].rstrip(":"))] = int(toks[i + 1])
+                                        ~~~~^^^^^^^
+IndexError: list index out of range
+X1   PASS  tangent cones: 930 extreme rays in total; at every vertex they match the edges at that vertex one-to-one (ray = positive multiple of w - v)
+X3   PASS  face lattice: 5812 faces, f = [79, 465, 1224, 1775, 1476, 665, 128], each with its exact vertex set and facet set; = closure of the certificate facets; 29089 covering relations
+X2   PASS  ridges: 665, each in exactly 2 facets (labels listed)
+X4   PASS  symmetry: Normaliz orders {'combinatorial': 1, 'Integral': 1, 'Rational': 1}; of the 40,320 coordinate permutations of (m0..m7) only the identity preserves the vertex set
+X5   PASS  old verifier: 25 identifiers in the source, 23 printed as PASS; not printed: ['C0', 'C3'] (printed only on failure); PASS line with constant True: ['C4']
+TOTAL: 5 checks, 5 PASS, 0 FAIL
+Traceback (most recent call last):
+  File "/home/user/Mor/certificate_convS_v2_run2/build_certificate.py", line 13, in <module>
+    md = J("engines/run_metadata.json"); vn = J("engines/verify_normaliz.json"); tw = J("triangulation_witnesses.json"); ir = J("integrality_report.json")
+                                              ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Mor/certificate_convS_v2_run2/build_certificate.py", line 11, in <lambda>
+    J = lambda p: json.load(open(p))
+                            ~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'engines/verify_normaliz.json'
+Traceback (most recent call last):
+  File "/home/user/Mor/certificate_convS_v2_run2/verify_independent.py", line 12, in <module>
+    C = json.load(open(path))
+                  ~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'certificate.json'
+Traceback (most recent call last):
+  File "/home/user/Mor/certificate_convS_v2_run2/negative_controls.py", line 13, in <module>
+    C0 = json.load(open(os.path.join(HERE, "certificate.json")))
+                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/Mor/certificate_convS_v2_run2/certificate.json'
+Traceback (most recent call last):
+  File "/home/user/Mor/certificate_convS_v2_run2/build_report.py", line 18, in <module>
+    REP = {k: parse(v[0]) for k, v in CM.REPORTS.items()}
+              ~~~~~^^^^^^
+  File "/home/user/Mor/certificate_convS_v2_run2/build_report.py", line 13, in parse
+    for l in open(path):
+             ~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'engines/verify_normaliz.txt'
