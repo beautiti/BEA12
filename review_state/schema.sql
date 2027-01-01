@@ -3,7 +3,7 @@ PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS records (
   id TEXT PRIMARY KEY,
   kind TEXT NOT NULL,
-  subject TEXT NOT NULL,
+  subject TEXT NOT NOT NULL,
   status TEXT NOT NULL,
   branch TEXT,
   commit_sha TEXT,
@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS records (
 );
 
 CREATE TABLE IF NOT EXISTS classifications (
-  record_id TEXT NOT UNIQUE,
+  record_id TEXT PRIMARY KEY,
   category TEXT NOT NULL,
   reason TEXT NOT NULL,
   FOREIGN KEY(record_id) REFERENCES records(id)
