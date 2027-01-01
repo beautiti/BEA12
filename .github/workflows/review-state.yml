@@ -1,0 +1,47 @@
+name: Build review state databases
+
+on:
+  push:
+    branches:
+      - titi3
+      - pipeline/review-state
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  attestations: write
+  id-token: write
+
+jobs:
+  review-state:
+    name: Inventory commits and attestation status
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch all branch refs
+        run: git fetch origin '+refs/heads/*:refs/remotes/origin/*'
+
+      - name: Generate SQLite databases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/build-review-databases.py
+
+      - name: Upload databases
+        uses: actions/upload-artifact@v4
+        with:
+          name: BEA12-review-state
+          path: review_state/databases/*.db
+
+      - name: Attest review databases
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            review_state/databases/proved.db
+            review_state/databases/needs_proof.db
