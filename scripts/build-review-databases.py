@@ -61,6 +61,11 @@ for sha in git("rev-list", "--all").splitlines():
     if sha not in git("rev-list", f"{base_sha}").splitlines():
         inventory.setdefault(sha, set()).add("unmerged_or_unreachable-history")
 
+for line in git("fsck", "--unreachable", "--no-reflogs").splitlines():
+    fields = line.split()
+    if len(fields) >= 3 and fields[0] == "unreachable" and fields[1] == "commit":
+        inventory.setdefault(fields[2], set()).add("deleted-or-unreachable-history")
+
 for sha, branch_set in inventory.items():
     branch = sorted(branch_set)[0]
     short = sha[:12]
