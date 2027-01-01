@@ -7,7 +7,6 @@ import re
 import shutil
 import sqlite3
 import subprocess
-import sys
 import tarfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -92,8 +91,8 @@ def test_modules(path, config, tracked):
     if not modules:
         return [], "no per-script test configured"
     for module in modules:
-        test_path = "/".join(module.split(".")[:3])
-        test_path = "/".join(module.split(".")[:3]) + "/" + module.split(".")[3] + ".py"
+        parts = module.split(".")
+        test_path = "/".join(parts[:3]) + ".py"
         if test_path not in tracked or not test_path.startswith("review_state/tests/"):
             return None, f"test is not a tracked review_state/tests module: {module}"
     return modules, "configured isolated unit test"
@@ -108,8 +107,9 @@ def run_isolated_tests(modules):
     command = ["docker", "run", "--rm", "--pull=missing", "--network=none", "--read-only",
                "--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=128m", "--cap-drop=ALL",
                "--security-opt=no-new-privileges", "--pids-limit=64", "--memory=512m",
-               "--cpus=1", "--user=65534:65534", "-v", f"{ROOT}:/repo:ro", "-w", "/repo",
-               "python:3.12-slim", "python", "-m", "unittest", "-v", *modules]
+               "--cpus=1", "--user=65534:65534", "-e", "PYTHONDONTWRITEBYTECODE=1",
+               "-v", f"{ROOT}:/repo:ro", "-w", "/repo", "python:3.12-slim",
+               "python", "-m", "unittest", "-v", *modules]
     ok, detail = run(command, timeout=300)
     if ok is None:
         return "not_run", detail
@@ -129,8 +129,7 @@ def scan(output_dir):
             raw = os.fsencode(os.readlink(source)) if source.is_symlink() else source.read_bytes()
             digest = hashlib.sha256(raw).hexdigest()
         except OSError as exc:
-            raw = b""
-            digest = hashlib.sha256(raw).hexdigest()
+            digest = hashlib.sha256(b"").hexdigest()
             static_status, static_detail = "failed", f"cannot hash: {exc}"
         else:
             static_status, static_detail = static_check(path, EXTENSIONS[Path(path).suffix.lower()])
@@ -160,6 +159,11 @@ def scan(output_dir):
             archive.add(ROOT / path, arcname=path, recursive=False)
 
 
+def disposition(static_status, test_status, codeql_clean, bundle_attested):
+    return "proved" if (static_status == "passed" and test_status == "passed"
+                        and codeql_clean and bundle_attested) else "needs_proof"
+
+
 def classify(output_dir, codeql_clean, bundle_attested):
     report = json.loads((output_dir / "script-report.json").read_text())
     schema = SCHEMA.read_text()
@@ -174,15 +178,14 @@ def classify(output_dir, codeql_clean, bundle_attested):
     needs = sqlite3.connect(output_dir / "needs_proof.db")
     now = datetime.now(timezone.utc).isoformat()
     for record in report["scripts"]:
-        is_proved = (record["static_status"] == "passed" and record["test_status"] == "passed"
-                     and codeql_clean and bundle_attested)
         record.update({"codeql_clean": bool(codeql_clean), "bundle_attested": bool(bundle_attested),
-                       "disposition": "proved" if is_proved else "needs_proof"})
-        conn = proved if is_proved else needs
+                       "disposition": disposition(record["static_status"], record["test_status"],
+                                                  codeql_clean, bundle_attested)})
+        conn = proved if record["disposition"] == "proved" else needs
         conn.execute("""INSERT INTO scripts
           (path, sha256, language, static_status, static_detail, test_status, test_detail,
            codeql_clean, bundle_attested, disposition, commit_sha, updated_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"",
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
           (record["path"], record["sha256"], record["language"], record["static_status"],
            record["static_detail"], record["test_status"], record["test_detail"],
            int(codeql_clean), int(bundle_attested), record["disposition"], report["commit_sha"], now))
