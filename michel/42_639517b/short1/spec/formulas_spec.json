@@ -1,0 +1,239 @@
+{
+  "_note": "Auditor decisions (not system rules). tokens: every symbol of the formula as written; the checker verifies each token occurs in the normalized formula. adjacent_patterns: regexes on normalized corpus lines for NEAR forms (different symbols / fragments); hits go ONLY to the section 'not requested'. Population markers: see population_markers.",
+  "formulas": {
+    "F01": {
+      "tokens": [
+        "x_{t+1}",
+        "F",
+        "x_t",
+        "u_t",
+        "s'",
+        "\\delta",
+        "s",
+        "\\sigma"
+      ],
+      "adjacent_patterns": [
+        "x_[tn]\\+1=[A-Za-zΓΘΦΨ]\\w*\\(x_[tn]",
+        "[sSq]_[tn]\\+1=δ\\w*\\(",
+        "s_[tn]\\+1=Γ\\(",
+        "δ_?A?\\(q_n,σ\\)"
+      ]
+    },
+    "F02": {
+      "tokens": [
+        "\\frac{dx}{dt}",
+        "f",
+        "x(t)",
+        "t",
+        "t_0",
+        "x_0",
+        "x"
+      ],
+      "adjacent_patterns": [
+        "dx/dt",
+        "d[a-z]/dt=",
+        "x\\(t_0\\)"
+      ]
+    },
+    "F03": {
+      "tokens": [
+        "x_{t+1}",
+        "\\arg\\min",
+        "c",
+        "M_t",
+        "\\Phi",
+        "x_t",
+        "t"
+      ],
+      "adjacent_patterns": [
+        "argmin",
+        "𝓜_t",
+        "(?<![A-Za-z0-9_])M_t(?![A-Za-z0-9])"
+      ]
+    },
+    "F04": {
+      "tokens": [
+        "s_{t+1}",
+        "s_t",
+        "\\Delta",
+        "\\bmod",
+        "K"
+      ],
+      "adjacent_patterns": [
+        "_[tn]\\+1=\\(.*\\)mod",
+        "modK(?![A-Za-z0-9_])",
+        "Δ\\(s"
+      ]
+    },
+    "F05": {
+      "tokens": [
+        "s_{t+1}",
+        "s_t",
+        "\\Delta",
+        "\\bmod",
+        "K"
+      ],
+      "adjacent_patterns": [
+        "_[tn]\\+1=\\(.*\\)mod",
+        "modK(?![A-Za-z0-9_])",
+        "Δ\\(s"
+      ]
+    },
+    "F06": {
+      "tokens": [
+        "s_{t+1}",
+        "s_t",
+        "\\Delta",
+        "\\bmod",
+        "K"
+      ],
+      "adjacent_patterns": [
+        "_[tn]\\+1=\\(.*\\)mod",
+        "modK(?![A-Za-z0-9_])",
+        "Δ\\(s"
+      ]
+    },
+    "F07": {
+      "tokens": [
+        "g",
+        "s",
+        "c",
+        "g_1",
+        "g_2",
+        "P",
+        "\\neg"
+      ],
+      "adjacent_patterns": [
+        "_[tn]\\+1=g\\(",
+        "(?<![A-Za-z0-9_])g\\(s,c\\)",
+        "g_1\\(s\\)",
+        "P\\(s,c\\)"
+      ]
+    },
+    "F08": {
+      "tokens": [
+        "\\forall",
+        "x",
+        "X",
+        "y_1",
+        "y_2",
+        "Y",
+        "f",
+        "\\land",
+        "\\implies"
+      ],
+      "adjacent_patterns": [
+        "y_1=f\\(x\\)",
+        "מוגדר(ת)?היטב",
+        "well-defined",
+        "אינופונקציה",
+        "notafunction",
+        "חד[-־]?ערכי"
+      ]
+    },
+    "F09": {
+      "tokens": [
+        "\\delta",
+        "S",
+        "\\times",
+        "\\Sigma",
+        "\\to",
+        "s'",
+        "s",
+        "\\sigma"
+      ],
+      "adjacent_patterns": [
+        "δ\\w*:[A-Za-z𝒬]+×Σ→",
+        "Q×Σ→Q",
+        "S×Σ"
+      ]
+    },
+    "F10": {
+      "tokens": [
+        "\\delta",
+        "S",
+        "\\times",
+        "\\Sigma",
+        "\\to",
+        "\\mathcal{P}",
+        "\\mathcal{P}(S)",
+        "P",
+        "s'",
+        "\\mid",
+        "s",
+        "\\mathbb{P}",
+        "S_{t+1}",
+        "S_t"
+      ],
+      "adjacent_patterns": [
+        "→𝒫\\(",
+        "(?<![A-Za-z0-9_])P\\(s'?\\|",
+        "ℙ\\(",
+        "Markov",
+        "מרקוב"
+      ]
+    },
+    "F11": {
+      "tokens": [
+        "y",
+        "f",
+        "x"
+      ],
+      "adjacent_patterns": [
+        "(?<![A-Za-z0-9_])y=f\\(",
+        "(?<![A-Za-z0-9_])=f\\(x\\)"
+      ]
+    },
+    "F12": {
+      "tokens": [
+        "x_{t+1}",
+        "F",
+        "x_t",
+        "u_t"
+      ],
+      "adjacent_patterns": [
+        "x_[tn]\\+1=[A-Za-zΓΘΦΨ]\\w*\\(x_[tn]"
+      ]
+    },
+    "F13": {
+      "tokens": [
+        "\\frac{dx}{dt}",
+        "f",
+        "x(t)",
+        "t",
+        "t_0",
+        "x_0",
+        "x"
+      ],
+      "adjacent_patterns": [
+        "dx/dt",
+        "d[a-z]/dt=",
+        "x\\(t_0\\)"
+      ]
+    },
+    "F14": {
+      "tokens": [
+        "x_{t+1}",
+        "\\arg\\min",
+        "c",
+        "M_t",
+        "\\Phi",
+        "x_t",
+        "t"
+      ],
+      "adjacent_patterns": [
+        "argmin",
+        "𝓜_t",
+        "(?<![A-Za-z0-9_])M_t(?![A-Za-z0-9])"
+      ]
+    }
+  },
+  "population_markers": {
+    "_note": "Auditor decision. A line carries a population only through these explicit markers. Bare S1..S10 are NOT population markers (in the curated layer S1, S5 etc. carry several non-regime meanings). A range S1–S11 / S1..S11 / S1<…<S11 means all regimes (ALL_4558), not S11. A line that also names another law code ([ADGLMPZ]+digit, other than the law's own string) is a mixed line: no population is taken from it for a law (step 5).",
+    "S11": "(?<!S1–)(?<!S1-)(?<!S1\\.\\.)(?<!S1 – )(?<![A-Za-z0-9_])S11(?![0-9])|1,749|1,748",
+    "SYS": "(?<![A-Za-z0-9_])SYS(?![A-Za-z0-9_])|2,505",
+    "W328": "W328|328/328",
+    "ALL_4558": "4,558|4,557|כל הקובץ|כל המשטרים|S1\\s*[–-]\\s*S11|S1\\s*\\.\\.\\s*S11|S1\\s*<\\s*…\\s*<\\s*S11",
+    "REGIME_r": "K_r|Ω_r|Ω_\\{r|N_A|בתוך משטר|לפי המשטר"
+  }
+}

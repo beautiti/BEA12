@@ -1,0 +1,7 @@
+Exit code 127
+/bin/bash: line 15: column: command not found
+Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+    if rr: print(y,len(rr),max(max(r['x']) for r in rr),min(r['abc'] for r in rr),max(r['abc'] for r in rr))
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe

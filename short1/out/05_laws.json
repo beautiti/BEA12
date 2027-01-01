@@ -1,0 +1,457 @@
+{
+ "laws": [
+  {
+   "law_id": "A1.reset",
+   "meaning": "חוק האיפוס A1 (≡AP1), כולל A1a/A1b",
+   "string": "A1",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [
+    "נקבע"
+   ],
+   "data_checks": [],
+   "population": "לא מפורשת",
+   "status": "[נקבע]",
+   "source_kind": "formal",
+   "formal_source": {
+    "tag": "[נקבע]",
+    "source_location": "mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:192",
+    "table": "mapping/duplicates/labels_meanings.tsv:58",
+    "quote": "**חוק A1 (רק הזמן מאפס את המערכת).** **[נקבע]** אירועי האיפוס הם פונקציה של הזמן בלבד:"
+   },
+   "statement": "**חוק A1 (רק הזמן מאפס את המערכת).** **[נקבע]** אירועי האיפוס הם פונקציה של הזמן בלבד:",
+   "evidence": "",
+   "included": false,
+   "reason": "לא מסווג: יש מקור פורמלי, אבל באף שורת ציטוט שלו אין סמן אוכלוסייה מפורש (spec/formulas_spec.json population_markers)"
+  },
+  {
+   "law_id": "A1.cdfchain",
+   "meaning": "חוק A1: שרשרת ההתפלגויות המצטברות / שליטה סטוכסטית (רשימת חוקים H1–H7, A1–A3)",
+   "string": "A1",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [],
+   "data_checks": [],
+   "population": "",
+   "status": "לא נכלל",
+   "source_kind": "none",
+   "statement": "['A1', 'חציה בין ההתפלגויות המצטברות של שתי עמודות', 'שרשרת התפלגויות', '0', V + ' 342/342', V, V + ' מתפרק לשורות', '—'],",
+   "evidence": "",
+   "reason": "אין מספר מחושב שתואם, ואין תג [נקבע]/[הגדרה] באף שורת ציטוט שלו, והוא לא הוצהר פורמלי",
+   "included": false
+  },
+  {
+   "law_id": "A2.meanchain",
+   "meaning": "חוק A2: שרשרת הממוצעים Q̄ < W̄ < … < Ȳ",
+   "string": "A2",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [],
+   "data_checks": [],
+   "population": "",
+   "status": "לא נכלל",
+   "source_kind": "none",
+   "statement": "['A2', 'ממוצע בסדר הפוך', L('Q̄ &lt; … &lt; Ȳ'), '0', V + ' 342/342', V + ' R8', V + ' מינימום 1 בכל שורה', '—'],",
+   "evidence": "",
+   "reason": "אין מספר מחושב שתואם, ואין תג [נקבע]/[הגדרה] באף שורת ציטוט שלו, והוא לא הוצהר פורמלי",
+   "included": false
+  },
+  {
+   "law_id": "D1.dyn",
+   "meaning": "חוק הדינמיקה D1 (≡DN1): s_{n+1} = Γ(H_n, t_{n+1}) ∈ Ω",
+   "string": "D1",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [],
+   "data_checks": [],
+   "population": "REGIME_r",
+   "status": "[נקבע]/[הגדרה]",
+   "source_kind": "formal",
+   "formal_source": {
+    "tag": "[נקבע]/[הגדרה]",
+    "source_location": "spec/user_declared_formal.json",
+    "table": "אין תג [נקבע]/[הגדרה] באף שורת ציטוט של החוק בטבלאות; הסיווג הפורמלי נלקח מהצהרת המתודולוגיה",
+    "quote": ""
+   },
+   "statement": "Γ   : s_n+1 = Γ(H_n, t_n+1) ∈ Ω_{r(t_n+1)}                 (D1)",
+   "evidence": "mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:225",
+   "included": true,
+   "reason": ""
+  },
+  {
+   "law_id": "D1.time_law",
+   "meaning": "חוק D1 בטבלת חוקי הבעלים: \"התקדמות הזמן\" [הגדרה]",
+   "string": "D1",
+   "n_quote_lines_in_tables": 5,
+   "tags_on_quote_lines": [
+    "הגדרה"
+   ],
+   "data_checks": [],
+   "population": "ALL_4558",
+   "status": "[הגדרה]",
+   "source_kind": "formal",
+   "formal_source": {
+    "tag": "[הגדרה]",
+    "source_location": "Mor:Titi:branch_docs/Mor99/titi2/angel33/exports/angel33_package.zip :: angel33/laws_separation/LAWS_SEPARATION.md:63",
+    "table": "mapping/duplicates/labels_meanings.tsv:431",
+    "quote": "| D1 | **התקדמות הזמן** | `t_n+1 = t_n + h_n` | [הגדרה] |"
+   },
+   "statement": "…(auto-extracted unit) LAWS_SEPARATION:63 blob cd5ab58f69c5 [הגדרה] || col:מעמד=[הגדרה] heading:S1–S11 @הפרדת החוקים של המערכת S1–S11: מבניים־מחוללים ודינמיים | D1 | **התקדמות הזמן** | `t_n+1 = t_n + h_n` | [הגדרה] | -",
+   "evidence": "Mor:commit ff6cb0e69c:mapping/sources_inventory/FULL_LIST.tsv:9579",
+   "included": true,
+   "reason": ""
+  },
+  {
+   "law_id": "D2.weekday_law",
+   "meaning": "חוק D2 בטבלת חוקי הבעלים: משוואת המעבר של היום בשבוע",
+   "string": "D2",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [
+    "הוכח",
+    "חושב 4,557/4,557"
+   ],
+   "data_checks": [],
+   "population": "ALL_4558",
+   "status": "[מחושב]",
+   "source_kind": "computed",
+   "computational_source": {
+    "script": "scripts/04_compute.py",
+    "output_file": "out/04_numbers.json",
+    "locator": "num_id=N19"
+   },
+   "statement": "φ_n+1 ≡ φ_n + h_n (mod 7), h_n = t_n+1 − t_n, על כל המעברים העוקבים בקובץ ממוין לפי תאריך",
+   "evidence": "mapping/duplicates/raw/curated_quotes.tsv:554",
+   "included": true,
+   "reason": ""
+  },
+  {
+   "law_id": "D4.order",
+   "meaning": "חוק D4 בטבלת חוקי הבעלים: סדר קפדני h_n ≥ 2",
+   "string": "D4",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [
+    "חושב 4,557/4,557"
+   ],
+   "data_checks": [],
+   "population": "ALL_4558",
+   "status": "[מחושב]",
+   "source_kind": "computed",
+   "computational_source": {
+    "script": "scripts/04_compute.py",
+    "output_file": "out/04_numbers.json",
+    "locator": "num_id=N22"
+   },
+   "statement": "h_n ≥ 2 על כל המעברים העוקבים",
+   "evidence": "mapping/duplicates/raw/curated_quotes.tsv:649",
+   "included": true,
+   "reason": ""
+  },
+  {
+   "law_id": "G1.owner_law2",
+   "meaning": "חוק G1 בטבלת חוקי הבעלים: שרשרת וטווח (חוק מספר 2)",
+   "string": "G1",
+   "n_quote_lines_in_tables": 5,
+   "tags_on_quote_lines": [
+    "חושב 4,557/4,558"
+   ],
+   "data_checks": [],
+   "population": "ALL_4558",
+   "status": "[מחושב]",
+   "source_kind": "computed",
+   "computational_source": {
+    "script": "scripts/04_compute.py",
+    "output_file": "out/04_numbers.json",
+    "locator": "num_id=N23,N24"
+   },
+   "statement": "x_1 < … < x_6 (חלק השרשרת בלבד)",
+   "evidence": "mapping/duplicates/raw/curated_quotes.tsv:1434",
+   "included": true,
+   "reason": ""
+  },
+  {
+   "law_id": "L1.law",
+   "meaning": "חוק צעד L1: v_n = m_{n+1} − m_n ∈ A_7 (Σv=0)",
+   "string": "L1",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [],
+   "data_checks": [],
+   "population": "",
+   "status": "לא נכלל",
+   "source_kind": "none",
+   "statement": "### 7) math_axioms.py — גאומטריה, אקסיומות AX1–AX4, חוקים L1–L4",
+   "evidence": "",
+   "reason": "אין מספר מחושב שתואם, ואין תג [נקבע]/[הגדרה] באף שורת ציטוט שלו, והוא לא הוצהר פורמלי",
+   "included": false
+  },
+  {
+   "law_id": "M1.law",
+   "meaning": "חוק M1: שרשרת וטווח החוק k ≤ x_k ≤ N_A−6+k",
+   "string": "M1",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [
+    "נקבע"
+   ],
+   "data_checks": [
+    "N28",
+    "N32"
+   ],
+   "population": "REGIME_r",
+   "status": "[נקבע]",
+   "source_kind": "formal",
+   "formal_source": {
+    "tag": "[נקבע]",
+    "source_location": "mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:113",
+    "table": "mapping/duplicates/labels_meanings.tsv:313",
+    "quote": "**חוק M1 (שרשרת וטווח החוק).** `k ≤ x_k ≤ N_A − 6 + k`, `k = 1..6`. **[נקבע]**"
+   },
+   "statement": "**חוק M1 (שרשרת וטווח החוק).** `k ≤ x_k ≤ N_A − 6 + k`, `k = 1..6`. **[נקבע]**",
+   "evidence": "mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:113",
+   "included": true,
+   "reason": ""
+  },
+  {
+   "law_id": "M3.law",
+   "meaning": "חוק M3: רכיב C, 1 ≤ C ≤ K",
+   "string": "M3",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [
+    "נקבע"
+   ],
+   "data_checks": [
+    "N29"
+   ],
+   "population": "REGIME_r",
+   "status": "[נקבע]",
+   "source_kind": "formal",
+   "formal_source": {
+    "tag": "[נקבע]",
+    "source_location": "mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:135",
+    "table": "mapping/duplicates/labels_meanings.tsv:356",
+    "quote": "**חוק M3 (רכיב C).** `1 ≤ C ≤ K_r`. C מופיע בכל רשומה. **[נקבע]**"
+   },
+   "statement": "**חוק M3 (רכיב C).** `1 ≤ C ≤ K_r`. C מופיע בכל רשומה. **[נקבע]**",
+   "evidence": "mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:135",
+   "included": true,
+   "reason": ""
+  },
+  {
+   "law_id": "M3.theta_frame",
+   "meaning": "חוק M3 ברשימה \"מזהה\": המסגרת L1–L4 חלה, הסינון Θ",
+   "string": "M3",
+   "n_quote_lines_in_tables": 5,
+   "tags_on_quote_lines": [],
+   "data_checks": [],
+   "population": "",
+   "status": "לא נכלל",
+   "source_kind": "none",
+   "statement": "| M3 | L/Θ | חוק | המסגרת (L1–L4) חלה על 1,748/1,748. הסינון Θ חל רק על מחלקות מוגדרות, ומצמצם ב־39 מתוך 1,748 מעברים. ב־1,709 נשארת כל S | — | P105, P109 |",
+   "evidence": "",
+   "reason": "אין מספר מחושב שתואם, ואין תג [נקבע]/[הגדרה] באף שורת ציטוט שלו, והוא לא הוצהר פורמלי",
+   "included": false
+  },
+  {
+   "law_id": "M4.law",
+   "meaning": "חוק M4: C קובע את x בתוך הרשומה (C∉x / C ≤ x_4)",
+   "string": "M4",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [
+    "נקבע"
+   ],
+   "data_checks": [
+    "N30",
+    "N31"
+   ],
+   "population": "REGIME_r",
+   "status": "[נקבע]",
+   "source_kind": "formal",
+   "formal_source": {
+    "tag": "[נקבע]",
+    "source_location": "mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:137",
+    "table": "mapping/duplicates/labels_meanings.tsv:603",
+    "quote": "**חוק M4 (C קובע את x בתוך הרשומה).** **[נקבע]** התוכן המדויק משתנה לפי המשטר:"
+   },
+   "statement": "**חוק M4 (C קובע את x בתוך הרשומה).** **[נקבע]** התוכן המדויק משתנה לפי המשטר:",
+   "evidence": "mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:137",
+   "included": true,
+   "reason": ""
+  },
+  {
+   "law_id": "M4.mod7",
+   "meaning": "חוק M4 ברשימה \"מזהה\": z mod 7 = C−1, ΔC ≡ Δz",
+   "string": "M4",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [],
+   "data_checks": [],
+   "population": "",
+   "status": "לא נכלל",
+   "source_kind": "none",
+   "statement": "| S3 | L | חוק | TOOL4: z mod 7 = C − 1 בכל מצב. בטקסט, הנוסחה של \"בכל מעבר מתקיימים\" ריקה, וכנראה אבדה בהעתקה. ממקום אחר בטקסט (M4, C5): ΔC ≡ Δz (mod 7), ו־m = A_j·u + b_j | M4, RA3, C5 | P142 |",
+   "evidence": "",
+   "reason": "אין מספר מחושב שתואם, ואין תג [נקבע]/[הגדרה] באף שורת ציטוט שלו, והוא לא הוצהר פורמלי",
+   "included": false
+  },
+  {
+   "law_id": "P1.axiom",
+   "meaning": "אקסיומה P1: 1 ≤ Q..Y ≤ 37 (P1–P3 אקסיומות הסימפלקס)",
+   "string": "P1",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [],
+   "data_checks": [],
+   "population": "W328",
+   "status": "[מחושב]",
+   "source_kind": "computed",
+   "computational_source": {
+    "script": "scripts/04_compute.py",
+    "output_file": "out/04_numbers.json",
+    "locator": "num_id=N25"
+   },
+   "statement": "1 ≤ Q..Y ≤ 37 בכל שורה",
+   "evidence": "mapping/duplicates/raw/curated_quotes.tsv:1954",
+   "included": true,
+   "reason": ""
+  },
+  {
+   "law_id": "S1.cons",
+   "meaning": "חוק שימור S1 (≡SH1) בתוך {S1–S5} של 𝓢",
+   "string": "S1",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [],
+   "data_checks": [],
+   "population": "",
+   "status": "לא נכלל",
+   "source_kind": "none",
+   "statement": "…גות (ש' 118–120) | Q4 פלט | s11_questions/s11_questions_space_output.json:114 | branch2-scientific-protocol-6m3gms | Mor | 2026-11-18 | קיים ומאומת | גוף: S11 (S1–S11), K=7, abc∈QWERTY (𝒟 / Q=36·Δ_7) | נבדק ע״י המאמת: מאומת |",
+   "evidence": "",
+   "reason": "אין מספר מחושב שתואם, ואין תג [נקבע]/[הגדרה] באף שורת ציטוט שלו, והוא לא הוצהר פורמלי",
+   "included": false
+  },
+  {
+   "law_id": "S1.psi",
+   "meaning": "חוק S1 = הביג׳קציה Ψ(x,C)=(Φ,j) (רשימת חוקים \"מזהה\")",
+   "string": "S1",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [],
+   "data_checks": [],
+   "population": "",
+   "status": "לא נכלל",
+   "source_kind": "none",
+   "statement": "| S1 | S | חוק | Ψ(x, C) = (Φ, j) = (m, j) ∈ 36Δ_7 × {0..6}, חח\"ע ועל, עם הופכי מפורש | — | P037 |",
+   "evidence": "",
+   "reason": "אין מספר מחושב שתואם, ואין תג [נקבע]/[הגדרה] באף שורת ציטוט שלו, והוא לא הוצהר פורמלי",
+   "included": false
+  },
+  {
+   "law_id": "S5.cons",
+   "meaning": "חוק שימור S5 (≡SH5): r, N_A, K, Ω_r נשמרים בתוך משטר",
+   "string": "S5",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [],
+   "data_checks": [],
+   "population": "",
+   "status": "לא נכלל",
+   "source_kind": "none",
+   "statement": "| S5 | `r`, `N_A`, `K`, `Ω_r` נשמרים | בתוך משטר |",
+   "evidence": "",
+   "reason": "אין מספר מחושב שתואם, ואין תג [נקבע]/[הגדרה] באף שורת ציטוט שלו, והוא לא הוצהר פורמלי",
+   "included": false
+  },
+  {
+   "law_id": "Z1.law",
+   "meaning": "חוק זמן Z1 (≡ZT1): משוואת היום בשבוע φ_{n+1} ≡ φ_n + h_n",
+   "string": "Z1",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [
+    "מחושב 4,557/4,557"
+   ],
+   "data_checks": [],
+   "population": "ALL_4558",
+   "status": "[מחושב]",
+   "source_kind": "computed",
+   "computational_source": {
+    "script": "scripts/04_compute.py",
+    "output_file": "out/04_numbers.json",
+    "locator": "num_id=N18"
+   },
+   "statement": "φ_n+1 ≡ φ_n + h_n (mod 7), h_n = t_n+1 − t_n (D1.time_law), φ = מספר הימים mod 7, על כל המעברים העוקבים בקובץ ממוין לפי תאריך",
+   "evidence": "mapping/duplicates/raw/curated_quotes.tsv:2613",
+   "included": true,
+   "reason": ""
+  },
+  {
+   "law_id": "Z1.cal",
+   "meaning": "חוק Z1 ברשימה \"מזהה\": d_{n+1} = θ_cal(d_n), שלישי/שבת",
+   "string": "Z1",
+   "n_quote_lines_in_tables": 5,
+   "tags_on_quote_lines": [
+    "חושב"
+   ],
+   "data_checks": [],
+   "population": "",
+   "status": "לא נכלל",
+   "source_kind": "none",
+   "statement": "| Z1 | Z | חוק | d_n+1 = θ_cal(d_n), חד־ערכי. השלד: שלישי/שבת, 3 + 4 = 7 ימים. הוספות לסירוגין בימי חמישי. הזזות לפי מועדי הלוח העברי | Z9, RA1, C4 | P094; חמישי: 164 רשומות [חושב] |",
+   "evidence": "",
+   "reason": "אין מספר מחושב שתואם, ואין תג [נקבע]/[הגדרה] באף שורת ציטוט שלו, והוא לא הוצהר פורמלי",
+   "included": false
+  },
+  {
+   "law_id": "Z2.slots",
+   "meaning": "חוק זמן Z2 (≡ZT2): משבצות נומינליות",
+   "string": "Z2",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [
+    "נקבע"
+   ],
+   "data_checks": [],
+   "population": "S11",
+   "status": "[נקבע]",
+   "source_kind": "formal",
+   "formal_source": {
+    "tag": "[נקבע]",
+    "source_location": "mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:49",
+    "table": "mapping/duplicates/labels_meanings.tsv:1049",
+    "quote": "**חוק Z2 (משבצות נומינליות).** `Slot(r) = {1}` כאשר r ∈ {S1, …, S7}, ו-`Slot(r) = {1, 5}` כאשר r ∈ {S8, …, S11}. **[נקבע]**"
+   },
+   "statement": "**חוק Z2 (משבצות נומינליות).** `Slot(r) = {1}` כאשר r ∈ {S1, …, S7}, ו-`Slot(r) = {1, 5}` כאשר r ∈ {S8, …, S11}. **[נקבע]**",
+   "evidence": "mor99:commit cd6db52faf:angel33/formal_map/SYSTEM_MAP_FORMAL.md:49",
+   "included": true,
+   "reason": ""
+  },
+  {
+   "law_id": "Z2.phi",
+   "meaning": "חוק Z2 ברשימה \"מזהה\": φ_{n+1} = (φ_n + h_{n+1}) mod 7",
+   "string": "Z2",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [],
+   "data_checks": [],
+   "population": "ALL_4558",
+   "status": "[מחושב]",
+   "source_kind": "computed",
+   "computational_source": {
+    "script": "scripts/04_compute.py",
+    "output_file": "out/04_numbers.json",
+    "locator": "num_id=N21"
+   },
+   "statement": "φ_n+1 = (φ_n + h_n+1) mod 7, h_n+1 = t_n+1 − t_n, על כל המעברים העוקבים בקובץ",
+   "evidence": "mapping/duplicates/raw/curated_quotes.tsv:2707",
+   "included": true,
+   "reason": ""
+  },
+  {
+   "law_id": "Z2.phi",
+   "meaning": "חוק Z2 ברשימה \"מזהה\": φ_{n+1} = (φ_n + h_{n+1}) mod 7",
+   "string": "Z2",
+   "n_quote_lines_in_tables": 6,
+   "tags_on_quote_lines": [],
+   "data_checks": [],
+   "population": "S11",
+   "status": "[מחושב]",
+   "source_kind": "computed",
+   "computational_source": {
+    "script": "scripts/04_compute.py",
+    "output_file": "out/04_numbers.json",
+    "locator": "num_id=N20"
+   },
+   "statement": "φ_n+1 = (φ_n + h_n+1) mod 7, h_n+1 = t_n+1 − t_n, בתוך S11",
+   "evidence": "mapping/duplicates/raw/curated_quotes.tsv:2707",
+   "included": true,
+   "reason": ""
+  }
+ ]
+}

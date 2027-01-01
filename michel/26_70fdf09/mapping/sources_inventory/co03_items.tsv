@@ -1,0 +1,18 @@
+item	source	status_as_written	population_as_written	statement_as_written	raw_result	verdict
+CO-0	C__03_CO_combinatorial_optimization.md header	דוח 3 (CO)	S11; |𝒟|=16,273,488; Q=36·Δ₇	\"אין בגוף ממצאים על K=31 או K=36\"; הקבוצה החוקית D_eff; חסמים: שובך יונים, Erdős–Szekeres, Wendel/Cover, Radon, Schönheim	—	—
+CO-1	C__03_CO_combinatorial_optimization.md §2.1, M-B147	computed	S11	|F(m_n)|: {0:820, 1:554, 2:212, 3:61, 4:63, 5:17, 6:6, 8:11, 9:3, 16:2}	לא נבדק (דורש P₁₂₈)	לא נבדק
+CO-2	C__03_CO_combinatorial_optimization.md §2.1, M-B182	computed + הסבר כפי שנכתב: \"E2 ו-E3 קושרים את Abc ל-R\"	𝒟	7·|Δ_eff|−|D_eff|=23,597 מצבים נשללים רק בגלל הצימוד	23,597	משוחזר
+CO-3	C__03_CO_combinatorial_optimization.md §2.2, M-B150, M-B151	כפי שנכתב	S11 / מיון	‖a−b‖₁ monovariant של המיון (בהוכחת משפט 7); \"פוטנציאל לאורך מסלול S11: לא נמצא… Δ מתפלג על 0..12\"	Δ∈{0..12} שוחזר (DS-5)	משוחזר חלקית; פוטנציאל — חסר
+CO-4	C__03_CO_combinatorial_optimization.md §2.2, M-B153	computed	S11	\"חוקי שימור φ:𝒟→ℤ_m: נבדקו 1,002 מועמדים, ולא נמצא אף חוק שימור מדויק. הקרוב ביותר c mod 2, עם 749 חריגות\"	בקריאתי (שינוי זוגיות C בין צעדים): 899/1,748	לא שוחזר (הגדרת \"חריגה\" אינה בציטוט)
+CO-5	C__03_CO_combinatorial_optimization.md §2.3, M-B064	כפי שנכתב	P	P⊋conv(S), 199/276 קודקודים לא שלמים; integrality gap לא חושב; TUM/TDI לא נמצאו בשום ענף	—	פתוח
+CO-6	C__03_CO_combinatorial_optimization.md §3.1, M-B155, M-B157, M-B158, M-B163	computed	S11 על P₁₂₈	d_P לכל צעד: 0:1,490, 1:243, 2:15; 424 זוגות פאות נושאות על 133 צמתים; F0 16,273,488, F1 16,178,162	לא נבדק	לא נבדק
+CO-7	C__03_CO_combinatorial_optimization.md §3.3, M-B156, M-B159, M-B161, M-B162	כפי שנכתב	S11	det בבסיס A₇ = 1; det(X_coord)=41,688 \"לא אומר שהמצבים בלתי תלויים\"; [M|y] ב-d=2: דרגה 46 מול 45 ⇒ אין חוק מדויק (7 הזזות); dim=37⁷	—	לא נבדק
+CO-8	C__03_CO_combinatorial_optimization.md §4.1, M-B185, M-B186	כפי שנכתב	S11	משפט 7 מוכח באינדוקציה (צעד+סיום); על מסלול S11 אין הוכחת אינווריאנט לולאה (\"קיים חלקית\")	—	פתוח
+CO-9	C__03_CO_combinatorial_optimization.md §4.2, M-B174, M-B175	computed	S11 / 𝒟	L4: C∈x ⟹ f=1 (294/294); C∉x ⟹ f≥j+1 (0/1,455); מונה עם sum(slack)==36: 0/16,273,488	294/294; 0/1,455	משוחזר
+CO-10	C__03_CO_combinatorial_optimization.md §4.3, M-B165–M-B172	משפטי מנייה כפי שנכתבו (מכוננים לגבולות ההכרעה)	S11	F:D→D מחזורית בסופו של דבר; 307/217 הדרות כפויות מעוצמה; כלל השער: G1 0, G2a 0, G2b 47, G2c 32 ⇒ A; W(9,7)=494/512, W(12,7)=743/1024, W(14,7)/2¹⁴=½; Radon בממד 7: 9 נקודות; 156/158 הפרדות מנוונות; 22 מחלקות: 4 קונוסים+2 הפרדות, 18: 4+1	לא נבדק	לא נבדק
+CO-11	C__03_CO_combinatorial_optimization.md §4.3, M-B173	computed	S / S11	קוטר L₁ על S: max d_M=32; ב-S11 בין 3 ל-30	S11: min 3, max 30 (d_M=½‖Δm‖₁, קריאה שלי)	משוחזר (S11)
+CO-12	C__03_CO_combinatorial_optimization.md §4.3, M-B184	computed	S11 (z)	LIS=74, LDS=79, 74·79=5,846≥1,749	74/79	משוחזר
+CO-13	C__03_CO_combinatorial_optimization.md §4.3, M-B187–M-B190	חסמי שחזור/הפרכה כפי שנכתבו	S11	W=1,740, S=10 ⇒ חוק עם ≤173 חריגות (אפיני), 27 (מעלה 2), 7 (מעלה 3); d=5: 1,287 נעלמים < 1,748 ⇒ ניתן להפרכה; d=6: 3,003 > 1,748	173/27/7; C(13,5)=1,287; C(14,6)=3,003	משוחזר (חשבון)
+CO-14	C__03_CO_combinatorial_optimization.md §4.3, M-B191	computed	S11 (סדר Gale×C בסיבי w)	\"שימור סדר של f: τ≥1,164 מול הסף 874 ⇒ מופרך; 118,074 זוגות ניתנים להשוואה\"	בקריאתי (Gale×C, אותו יום-בשבוע): 118,155 (הפרש 81); Gale על x: 516,111	לא שוחזר בדיוק
+CO-15	C__03_CO_combinatorial_optimization.md §4.3, M-B192	\"קיים חלקית\"	D^n	קוד חסר-רישות: #{s∈Dⁿ: L(s)≤L₀−k}≤|D|ⁿ·2⁻ᵏ	—	הגדרה/חסם
+CO-16	C__03_CO_combinatorial_optimization.md §4.4, M-B176–M-B183, M-B193	[הוכחה] כפי שנכתב	𝒟	נוסחאות סגורות לספירות E2–E7 (ראו CR-03); ספר 45 הזהויות: כולן נסגרות (34 של system_report + 11 על S11)	ספירות E משוחזרות (CR-03)	משוחזר חלקית

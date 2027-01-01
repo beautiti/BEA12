@@ -1,0 +1,303 @@
+{
+ "lines_scanned": 389854,
+ "formulas": {
+  "F01": {
+   "alternatives": [
+    {
+     "components": [
+      "x_t+1=F(x_t,u_t)"
+     ],
+     "lines_with_all_components": 0
+    },
+    {
+     "components": [
+      "s'=δ(s,σ)"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "x_t+1=F(x_t,u_t)": 0,
+    "s'=δ(s,σ)": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "x_[tn]\\+1=[A-Za-zΓΘΦΨ]\\w*\\(x_[tn]": 346,
+    "[sSq]_[tn]\\+1=δ\\w*\\(": 65,
+    "s_[tn]\\+1=Γ\\(": 78,
+    "δ_?A?\\(q_n,σ\\)": 16
+   }
+  },
+  "F02": {
+   "alternatives": [
+    {
+     "components": [
+      "dx/dt=f(x(t))",
+      "x(t_0)=x_0"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "dx/dt=f(x(t))": 0,
+    "x(t_0)=x_0": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "dx/dt": 0,
+    "d[a-z]/dt=": 0,
+    "x\\(t_0\\)": 0
+   }
+  },
+  "F03": {
+   "alternatives": [
+    {
+     "components": [
+      "x_t+1=argmin_c∈M_tΦ(c,x_t,t)"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "x_t+1=argmin_c∈M_tΦ(c,x_t,t)": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "argmin": 15,
+    "𝓜_t": 36,
+    "(?<![A-Za-z0-9_])M_t(?![A-Za-z0-9])": 4
+   }
+  },
+  "F04": {
+   "alternatives": [
+    {
+     "components": [
+      "s_t+1=(s_t+Δ(s_t))modK"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "s_t+1=(s_t+Δ(s_t))modK": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "_[tn]\\+1=\\(.*\\)mod": 208,
+    "modK(?![A-Za-z0-9_])": 290,
+    "Δ\\(s": 0
+   }
+  },
+  "F05": {
+   "alternatives": [
+    {
+     "components": [
+      "s_t+1=(s_t+Δ(s_t))modK"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "s_t+1=(s_t+Δ(s_t))modK": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "_[tn]\\+1=\\(.*\\)mod": 208,
+    "modK(?![A-Za-z0-9_])": 290,
+    "Δ\\(s": 0
+   }
+  },
+  "F06": {
+   "alternatives": [
+    {
+     "components": [
+      "s_t+1=(s_t+Δ(s_t))modK"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "s_t+1=(s_t+Δ(s_t))modK": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "_[tn]\\+1=\\(.*\\)mod": 208,
+    "modK(?![A-Za-z0-9_])": 290,
+    "Δ\\(s": 0
+   }
+  },
+  "F07": {
+   "alternatives": [
+    {
+     "components": [
+      "g(s,c)=",
+      "g_1(s)",
+      "P(s,c)",
+      "g_2(s)",
+      "¬P(s,c)"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "g(s,c)=": 0,
+    "g_1(s)": 0,
+    "P(s,c)": 0,
+    "g_2(s)": 0,
+    "¬P(s,c)": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "_[tn]\\+1=g\\(": 42,
+    "(?<![A-Za-z0-9_])g\\(s,c\\)": 0,
+    "g_1\\(s\\)": 0,
+    "P\\(s,c\\)": 0
+   }
+  },
+  "F08": {
+   "alternatives": [
+    {
+     "components": [
+      "∀x∈X,∀y_1,y_2∈Y:(y_1=f(x)∧y_2=f(x))⟹y_1=y_2"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "∀x∈X,∀y_1,y_2∈Y:(y_1=f(x)∧y_2=f(x))⟹y_1=y_2": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "y_1=f\\(x\\)": 0,
+    "מוגדר(ת)?היטב": 440,
+    "well-defined": 55,
+    "אינופונקציה": 145,
+    "notafunction": 141,
+    "חד[-־]?ערכי": 1644
+   }
+  },
+  "F09": {
+   "alternatives": [
+    {
+     "components": [
+      "δ:S×Σ→S",
+      "s'=δ(s,σ)"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "δ:S×Σ→S": 0,
+    "s'=δ(s,σ)": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "δ\\w*:[A-Za-z𝒬]+×Σ→": 29,
+    "Q×Σ→Q": 43,
+    "S×Σ": 36
+   }
+  },
+  "F10": {
+   "alternatives": [
+    {
+     "components": [
+      "δ:S×Σ→𝒫(S)"
+     ],
+     "lines_with_all_components": 0
+    },
+    {
+     "components": [
+      "P(s'|s)=ℙ(S_t+1=s'|S_t=s)"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "δ:S×Σ→𝒫(S)": 0,
+    "P(s'|s)=ℙ(S_t+1=s'|S_t=s)": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "→𝒫\\(": 0,
+    "(?<![A-Za-z0-9_])P\\(s'?\\|": 0,
+    "ℙ\\(": 0,
+    "Markov": 44,
+    "מרקוב": 104
+   }
+  },
+  "F11": {
+   "alternatives": [
+    {
+     "components": [
+      "y=f(x)"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "y=f(x)": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "(?<![A-Za-z0-9_])y=f\\(": 0,
+    "(?<![A-Za-z0-9_])=f\\(x\\)": 10
+   }
+  },
+  "F12": {
+   "alternatives": [
+    {
+     "components": [
+      "x_t+1=F(x_t,u_t)"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "x_t+1=F(x_t,u_t)": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "x_[tn]\\+1=[A-Za-zΓΘΦΨ]\\w*\\(x_[tn]": 346
+   }
+  },
+  "F13": {
+   "alternatives": [
+    {
+     "components": [
+      "dx/dt=f(x(t))",
+      "x(t_0)=x_0"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "dx/dt=f(x(t))": 0,
+    "x(t_0)=x_0": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "dx/dt": 0,
+    "d[a-z]/dt=": 0,
+    "x\\(t_0\\)": 0
+   }
+  },
+  "F14": {
+   "alternatives": [
+    {
+     "components": [
+      "x_t+1=argmin_c∈M_tΦ(c,x_t,t)"
+     ],
+     "lines_with_all_components": 0
+    }
+   ],
+   "component_line_counts": {
+    "x_t+1=argmin_c∈M_tΦ(c,x_t,t)": 0
+   },
+   "exact_found": false,
+   "adjacent_line_counts": {
+    "argmin": 15,
+    "𝓜_t": 36,
+    "(?<![A-Za-z0-9_])M_t(?![A-Za-z0-9])": 4
+   }
+  }
+ }
+}

@@ -1,0 +1,292 @@
+[
+ {
+  "id": "MEA-9f9850ad",
+  "string": "A1",
+  "mid": "A1.reset",
+  "meaning": "חוק האיפוס A1 (≡AP1), כולל A1a/A1b",
+  "lid": "A1",
+  "basis": [
+   "[נקבע]"
+  ],
+  "test": null,
+  "test_ok": null,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-f901c924",
+  "string": "A1",
+  "mid": "A1.cdfchain",
+  "meaning": "חוק A1: שרשרת ההתפלגויות המצטברות / שליטה סטוכסטית (רשימת חוקים H1–H7, A1–A3)",
+  "lid": "A1",
+  "basis": [],
+  "test": "cdf_chain",
+  "test_ok": true,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-41c01ba6",
+  "string": "A2",
+  "mid": "A2.meanchain",
+  "meaning": "חוק A2: שרשרת הממוצעים Q̄ < W̄ < … < Ȳ",
+  "lid": "A2",
+  "basis": [],
+  "test": "mean_chain",
+  "test_ok": true,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-6cde1428",
+  "string": "D1",
+  "mid": "D1.derived",
+  "meaning": "אילוץ נגזר D1 (D1.1–D1.6: תחום לפי מקום k ≤ x_k ≤ 31+k; D1–D11)",
+  "lid": "D1",
+  "basis": [],
+  "test": null,
+  "test_ok": null,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-465c8e58",
+  "string": "D1",
+  "mid": "D1.dyn",
+  "meaning": "חוק הדינמיקה D1 (≡DN1): s_{n+1} = Γ(H_n, t_{n+1}) ∈ Ω",
+  "lid": "D1",
+  "basis": [
+   "[נקבע]"
+  ],
+  "test": null,
+  "test_ok": null,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-382899b3",
+  "string": "D1",
+  "mid": "D1.time_law",
+  "meaning": "חוק D1 בטבלת חוקי הבעלים: \"התקדמות הזמן\" [הגדרה]",
+  "lid": "D1",
+  "basis": [
+   "[הגדרה]"
+  ],
+  "test": null,
+  "test_ok": null,
+  "quotes": "5/5"
+ },
+ {
+  "id": "MEA-cc968b07",
+  "string": "D2",
+  "mid": "D2.weekday_law",
+  "meaning": "חוק D2 בטבלת חוקי הבעלים: משוואת המעבר של היום בשבוע",
+  "lid": "D2",
+  "basis": [
+   "[מחושב]"
+  ],
+  "test": "weekday_equation",
+  "test_ok": true,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-ffa057ed",
+  "string": "D4",
+  "mid": "D4.order",
+  "meaning": "חוק D4 בטבלת חוקי הבעלים: סדר קפדני h_n ≥ 2",
+  "lid": "D4",
+  "basis": [
+   "[מחושב]"
+  ],
+  "test": "strict_order_h_ge_2",
+  "test_ok": true,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-8b351d9f",
+  "string": "G1",
+  "mid": "G1.excl",
+  "meaning": "G1: הדרה מלווה באילוץ גאומטרי",
+  "lid": null,
+  "basis": [
+   "[מחושב]"
+  ],
+  "test": null,
+  "test_ok": null,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-0da3de79",
+  "string": "G1",
+  "mid": "G1.owner_law2",
+  "meaning": "חוק G1 בטבלת חוקי הבעלים: שרשרת וטווח (חוק מספר 2)",
+  "lid": "G1",
+  "basis": [
+   "[מחושב]"
+  ],
+  "test": null,
+  "test_ok": null,
+  "quotes": "5/5"
+ },
+ {
+  "id": "MEA-9acdc55a",
+  "string": "L1",
+  "mid": "L1.law",
+  "meaning": "חוק צעד L1: v_n = m_{n+1} − m_n ∈ A_7 (Σv=0)",
+  "lid": "L1",
+  "basis": [],
+  "test": null,
+  "test_ok": null,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-af9d7776",
+  "string": "M1",
+  "mid": "M1.law",
+  "meaning": "חוק M1: שרשרת וטווח החוק k ≤ x_k ≤ N_A−6+k",
+  "lid": "M1",
+  "basis": [
+   "[נקבע]"
+  ],
+  "test": "M1_chain_range",
+  "test_ok": false,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-9b5721f4",
+  "string": "M3",
+  "mid": "M3.law",
+  "meaning": "חוק M3: רכיב C, 1 ≤ C ≤ K",
+  "lid": "M3",
+  "basis": [
+   "[נקבע]"
+  ],
+  "test": "M3_C_range",
+  "test_ok": true,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-8486b941",
+  "string": "M3",
+  "mid": "M3.theta_frame",
+  "meaning": "חוק M3 ברשימה \"מזהה\": המסגרת L1–L4 חלה, הסינון Θ",
+  "lid": "M3",
+  "basis": [],
+  "test": null,
+  "test_ok": null,
+  "quotes": "5/5"
+ },
+ {
+  "id": "MEA-c6f47a01",
+  "string": "M4",
+  "mid": "M4.law",
+  "meaning": "חוק M4: C קובע את x בתוך הרשומה (C∉x / C ≤ x_4)",
+  "lid": "M4",
+  "basis": [
+   "[נקבע]"
+  ],
+  "test": "M4_C_not_in_x",
+  "test_ok": false,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-439575cb",
+  "string": "M4",
+  "mid": "M4.mod7",
+  "meaning": "חוק M4 ברשימה \"מזהה\": z mod 7 = C−1, ΔC ≡ Δz",
+  "lid": "M4",
+  "basis": [],
+  "test": "z_mod7",
+  "test_ok": true,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-83ee7063",
+  "string": "S1",
+  "mid": "S1.cons",
+  "meaning": "חוק שימור S1 (≡SH1) בתוך {S1–S5} של 𝓢",
+  "lid": "S1",
+  "basis": [],
+  "test": null,
+  "test_ok": null,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-8a870152",
+  "string": "S1",
+  "mid": "S1.psi",
+  "meaning": "חוק S1 = הביג׳קציה Ψ(x,C)=(Φ,j) (רשימת חוקים \"מזהה\")",
+  "lid": "S1",
+  "basis": [],
+  "test": null,
+  "test_ok": null,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-f3279d1b",
+  "string": "S5",
+  "mid": "S5.cons",
+  "meaning": "חוק שימור S5 (≡SH5): r, N_A, K, Ω_r נשמרים בתוך משטר",
+  "lid": "S5",
+  "basis": [],
+  "test": null,
+  "test_ok": null,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-576a59fe",
+  "string": "Z1",
+  "mid": "Z1.law",
+  "meaning": "חוק זמן Z1 (≡ZT1): משוואת היום בשבוע φ_{n+1} ≡ φ_n + h_n",
+  "lid": "Z1",
+  "basis": [
+   "[מחושב]"
+  ],
+  "test": "weekday_equation",
+  "test_ok": true,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-ca9787a0",
+  "string": "Z1",
+  "mid": "Z1.cal",
+  "meaning": "חוק Z1 ברשימה \"מזהה\": d_{n+1} = θ_cal(d_n), שלישי/שבת",
+  "lid": "Z1",
+  "basis": [
+   "[מחושב]"
+  ],
+  "test": null,
+  "test_ok": null,
+  "quotes": "5/5"
+ },
+ {
+  "id": "MEA-6846675d",
+  "string": "Z2",
+  "mid": "Z2.slots",
+  "meaning": "חוק זמן Z2 (≡ZT2): משבצות נומינליות",
+  "lid": "Z2",
+  "basis": [
+   "[נקבע]"
+  ],
+  "test": null,
+  "test_ok": null,
+  "quotes": "5/6"
+ },
+ {
+  "id": "MEA-54c6216b",
+  "string": "Z2",
+  "mid": "Z2.phi",
+  "meaning": "חוק Z2 ברשימה \"מזהה\": φ_{n+1} = (φ_n + h_{n+1}) mod 7",
+  "lid": "Z2",
+  "basis": [],
+  "test": "weekday_equation",
+  "test_ok": true,
+  "quotes": "6/6"
+ },
+ {
+  "id": "MEA-0d27d610",
+  "string": "z",
+  "mid": "z.mod7",
+  "meaning": "z mod 7 = C − 1 (חוק M4 ברשימה \"מזהה\")",
+  "lid": "M4",
+  "basis": [],
+  "test": "z_mod7",
+  "test_ok": true,
+  "quotes": "6/6"
+ }
+]
